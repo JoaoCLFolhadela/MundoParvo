@@ -58,20 +58,23 @@ function RankTag({ indicator }: { indicator: string }) {
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
 function StatRow({ stat }: { stat: Stat }) {
   const god = useGodMode();
-  const [open, setOpen] = useState(false);
+  // Details start folded (open in God mode); the small arrow after the name toggles them
+  const [open, setOpen] = useState(god);
   const hasMeta = Boolean(stat.year || stat.note || stat.source);
-  const expandable = hasMeta && !god;
-  const shown = hasMeta && (god || open);
+  const shown = hasMeta && open;
   // Grid: seal | name (rank and details beneath it) | value
   return (
     <div
-      className={`stat${expandable ? ' expandable' : ''}${shown ? ' open' : ''}`}
-      onClick={expandable ? () => setOpen((o) => !o) : undefined}
-      role={expandable ? 'button' : undefined}
-      aria-expanded={expandable ? open : undefined}
+      className={`stat${hasMeta ? ' expandable' : ''}${shown ? ' open' : ''}`}
+      onClick={hasMeta ? () => setOpen((o) => !o) : undefined}
+      role={hasMeta ? 'button' : undefined}
+      aria-expanded={hasMeta ? open : undefined}
     >
       <Seal c={stat.confidence} />
-      <span className="stat-label">{stat.label}</span>
+      <span className="stat-label">
+        {stat.label}
+        {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
+      </span>
       <span className="stat-value">{stat.value}</span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
