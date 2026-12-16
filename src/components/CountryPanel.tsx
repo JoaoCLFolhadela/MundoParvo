@@ -59,7 +59,7 @@ function RankTag({ indicator }: { indicator: string }) {
 function StatRow({ stat }: { stat: Stat }) {
   const god = useGodMode();
   const [open, setOpen] = useState(false);
-  const hasMeta = Boolean(stat.year || stat.note || stat.source || stat.indicator);
+  const hasMeta = Boolean(stat.year || stat.note || stat.source);
   const shown = hasMeta && (god || open);
   return (
     <div className={`stat${hasMeta && !god ? ' expandable' : ''}${shown ? ' open' : ''}`}>
@@ -73,17 +73,18 @@ function StatRow({ stat }: { stat: Stat }) {
           <Seal c={stat.confidence} /> {stat.label}
         </span>
         <span className="stat-dots" />
+        {stat.indicator && <RankTag indicator={stat.indicator} />}
         <span className="stat-value">{stat.value}</span>
       </div>
-      {shown && <StatMeta stat={stat} />}
+      {shown && <StatMeta stat={stat} rank={false} />}
     </div>
   );
 }
 
-function StatMeta({ stat }: { stat: Stat }) {
+function StatMeta({ stat, rank = true }: { stat: Stat; rank?: boolean }) {
   return (
     <div className="stat-meta">
-      {stat.indicator && <RankTag indicator={stat.indicator} />}
+      {rank && stat.indicator && <RankTag indicator={stat.indicator} />}
       {stat.year && <span className="year">{stat.year}</span>}
       {stat.note && <span>{stat.note}</span>}
       <SourceLink source={stat.source} />
