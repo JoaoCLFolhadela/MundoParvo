@@ -141,7 +141,7 @@ interface Tile {
 /** Tiles show the gist of a long value ("Portuguese; Mirandese (…)" → "Portuguese"); the rest is in the detail. */
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
 
-function Headlines({ tiles, onDeepDive, max = 4 }: { tiles: Tile[]; onDeepDive?: () => void; max?: number }) {
+function Headlines({ tiles, max = 4 }: { tiles: Tile[]; max?: number }) {
   const [open, setOpen] = useState<number | null>(null);
   const active = open !== null ? tiles[open] : null;
   return (
@@ -156,12 +156,6 @@ function Headlines({ tiles, onDeepDive, max = 4 }: { tiles: Tile[]; onDeepDive?:
         ))}
       </div>
       {active?.detail && <div className="tile-detail">{active.detail}</div>}
-      {onDeepDive && (
-        <button className="deep-dive" onClick={onDeepDive}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
-          Trends &amp; world ranks
-        </button>
-      )}
     </div>
   );
 }
@@ -490,7 +484,7 @@ function collectSources(value: unknown, out = new Map<string, Source>()): Map<st
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
-function OverviewView({ country, onDeepDive }: { country: CountryProfile; onDeepDive: () => void }) {
+function OverviewView({ country }: { country: CountryProfile }) {
   const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
   const byIndicator = (k: IndicatorKey) => all.find((s) => s.indicator === k);
   const byLabel = (l: string) => all.find((s) => s.label === l);
@@ -507,7 +501,7 @@ function OverviewView({ country, onDeepDive }: { country: CountryProfile; onDeep
   ];
   return (
     <>
-      <Headlines tiles={tiles} max={6} onDeepDive={onDeepDive} />
+      <Headlines tiles={tiles} max={6} />
       <dl className="overview-facts">
         {facts.map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
@@ -544,6 +538,12 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
             {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}
           </div>
         </header>
+        {country && (
+          <button className="trends-btn" onClick={onOpenTrends}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
+            Open trends &amp; world ranks
+          </button>
+        )}
         {fact && (
           <div className="fact" title="Changes every day">
             <span className="fact-label">Fact of the day</span>
@@ -568,17 +568,17 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
             </nav>
             <CountryCode.Provider value={country.iso3}>
               <div className="ledger" key={(tab ?? 'overview') + modeKey}>
-                {tab === null && <OverviewView country={country} onDeepDive={onOpenTrends} />}
+                {tab === null && <OverviewView country={country} />}
                 {tab === 'economy' && (
                   <>
-                    <Headlines tiles={pickHeadlines(country.economy, ['gdpPerCapita', 'gdpGrowth', 'unemployment', 'debt'])} onDeepDive={onOpenTrends} />
+                    <Headlines tiles={pickHeadlines(country.economy, ['gdpPerCapita', 'gdpGrowth', 'unemployment', 'debt'])} />
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
                 {tab === 'politics' && <PoliticsView country={country} />}
                 {tab === 'population' && (
                   <>
-                    <Headlines tiles={pickHeadlines(country.population, ['population', 'lifeExpectancy', 'fertility'])} onDeepDive={onOpenTrends} />
+                    <Headlines tiles={pickHeadlines(country.population, ['population', 'lifeExpectancy', 'fertility'])} />
                     {country.population.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
