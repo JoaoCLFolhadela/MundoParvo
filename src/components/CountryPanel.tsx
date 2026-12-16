@@ -1,5 +1,5 @@
-import { Children, createContext, useContext, useState, type ReactNode } from 'react';
-import type { CountryProfile, Confidence, ShareBar, Stat, StatSection, Source } from '../data/types';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import type { CountryProfile, Confidence, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
 import { latestRank, ordinal, type IndicatorKey } from '../data/indicators';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
@@ -73,9 +73,9 @@ function StatRow({ stat }: { stat: Stat }) {
           <Seal c={stat.confidence} /> {stat.label}
         </span>
         <span className="stat-dots" />
-        {stat.indicator && <RankTag indicator={stat.indicator} />}
         <span className="stat-value">{stat.value}</span>
       </div>
+      {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
   );
@@ -92,20 +92,6 @@ function StatMeta({ stat, rank = true }: { stat: Stat; rank?: boolean }) {
   );
 }
 
-/** Shows the first `cap` children; the rest wait behind "Show more" (all shown in God mode). */
-function Capped({ cap = 5, children }: { cap?: number; children: ReactNode }) {
-  const god = useGodMode();
-  const [all, setAll] = useState(false);
-  const items = Children.toArray(children);
-  if (god || all || items.length <= cap + 1) return <>{items}</>;
-  return (
-    <>
-      {items.slice(0, cap)}
-      <button className="more-btn" onClick={() => setAll(true)}>Show {items.length - cap} more</button>
-    </>
-  );
-}
-
 /**
  * A ledger section, open by default; its title folds it away.
  */
@@ -115,7 +101,6 @@ function Fold({ title, count, children }: { title: string; count?: number; child
     <section className={`ledger-section fold${open ? ' open' : ''}`}>
       <h3>
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          <span className="fold-arrow" aria-hidden>{open ? '▾' : '▸'}</span>
           {title}
           {!open && count ? <small>{count}</small> : null}
         </button>
@@ -238,16 +223,14 @@ function Section({ section }: { section: StatSection }) {
     <>
       {section.intro && <Intro text={section.intro} />}
       {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
-      {section.stats && <Capped>{section.stats.map((s) => <StatRow key={s.label} stat={s} />)}</Capped>}
+      {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
       {section.items && (
         <ol className="roster">
-          <Capped>
             {section.items.map((i) => (
               <Tip as="li" key={i.name} text={i.detail}>
                 <strong>{i.name}</strong>
               </Tip>
             ))}
-          </Capped>
         </ol>
       )}
     </>
@@ -262,6 +245,38 @@ function SectionFold({ section }: { section: StatSection }) {
   );
 }
 
+/** Title and name only; portrait, bio and dates appear on hover (tap on phone). */
+function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className={`leader${open ? ' open' : ''}`}
+      tabIndex={0}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      aria-expanded={open}
+    >
+      <small>{leader.title}</small>
+      <strong>{leader.name}</strong>
+      <div className="leader-pop" role="tooltip">
+        {leader.portrait && (
+          <figure>
+            <img src={leader.portrait} alt={`Portrait of ${leader.name}`} />
+            {leader.portraitCredit && <figcaption>{leader.portraitCredit}</figcaption>}
+          </figure>
+        )}
+        <div>
+          <strong>{leader.name}</strong>
+          <span className="leader-since">{leader.title} since {leader.since}{detail ? ` · ${detail}` : ''}</span>
+          {leader.bio && <p>{leader.bio}</p>}
+          {leader.wiki && <a className="source" href={leader.wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>✒ Wikipedia</a>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PoliticsView({ country }: { country: CountryProfile }) {
   const p = country.politics;
   const govSeats = p.parliament.parties.filter((x) => x.inGovernment).reduce((a, x) => a + x.seats, 0);
@@ -272,8 +287,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       <Fold title="Court & Crown" count={2}>
         <div className="stat"><div className="stat-line"><span className="stat-label">System</span><span className="stat-dots" /><span className="stat-value">{p.system}</span></div></div>
         <div className="ruler">
-          <div><small>{p.headOfState.title}</small><strong>{p.headOfState.name}</strong><span>since {p.headOfState.since}</span></div>
-          <div><small>{p.headOfGovernment.title}</small><strong>{p.headOfGovernment.name}</strong><span>{p.headOfGovernment.party} · since {p.headOfGovernment.since}</span></div>
+          <LeaderCard leader={p.headOfState} />
+          <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
         </div>
       </Fold>
 
@@ -300,18 +315,15 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       </Fold>
 
       <Fold title="Prevailing ideas" count={p.ideas.length}>
-        <Capped cap={3}>
           {p.ideas.map((i) => (
             <Tip className="idea" key={i.title} text={i.text}>
               <strong>{i.title}</strong>
             </Tip>
           ))}
-        </Capped>
       </Fold>
 
       <Fold title="Laws of the realm" count={p.laws.length}>
         <ul className="laws">
-          <Capped>
             {p.laws.map((l) => (
               <Tip as="li" key={l.topic} text={l.summary}>
                 <span className={`law-badge law-${l.status}`}>{l.status}</span>
@@ -321,7 +333,6 @@ function PoliticsView({ country }: { country: CountryProfile }) {
                 </div>
               </Tip>
             ))}
-          </Capped>
         </ul>
         <div className="source-list">
           {p.lawSources.map((s) => <SourceLink key={s.url} source={s} />)}
@@ -352,29 +363,23 @@ function CultureView({ country }: { country: CountryProfile }) {
           </div>
         )}
         <ol className="roster">
-          <Capped>
             {c.gastronomy.dishes.map((d) => (
               <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
             ))}
-          </Capped>
         </ol>
       </Fold>
 
       <Fold title="Music" count={c.music.length}>
-        <Capped cap={3}>
           {c.music.map((m) => (
             <Tip className="idea" key={m.name} text={m.detail}><strong>{m.name}</strong></Tip>
           ))}
-        </Capped>
       </Fold>
 
       <Fold title="Chronicle" count={c.history.length}>
         <ol className="timeline">
-          <Capped>
             {c.history.map((h) => (
               <li key={h.year}><span className="when">{h.year}</span><p>{h.event}</p></li>
             ))}
-          </Capped>
         </ol>
       </Fold>
 
@@ -407,11 +412,9 @@ function CultureView({ country }: { country: CountryProfile }) {
         ))}
         <SourceLink source={c.behaviour.source} />
         <div style={{ marginTop: '0.8rem' }}>
-          <Capped cap={3}>
             {c.behaviour.traits.map((t) => (
               <Tip className="idea" key={t.title} text={t.text}><strong>{t.title}</strong></Tip>
             ))}
-          </Capped>
         </div>
       </Fold>
     </>
@@ -438,11 +441,9 @@ function GeographyView({ country }: { country: CountryProfile }) {
       ))}
       {g.landscapes && (
         <Fold title="Landscapes" count={g.landscapes.length}>
-          <Capped cap={3}>
             {g.landscapes.map((l) => (
               <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
             ))}
-          </Capped>
         </Fold>
       )}
     </>
