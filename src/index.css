@@ -590,3 +590,10 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* Keep icons from being squeezed by long labels */
 .tabs button { min-width: 0; white-space: nowrap; }
 .deep-dive svg, .mode-buttons button span, .fold-arrow { flex: none; }
+
+/* Overview: the default view before a section is picked */
+.overview-facts { margin: 0.9rem 0 0; }
+.overview-facts > div { display: flex; gap: 0.6rem; padding: 0.3rem 0; border-bottom: 1px dotted rgba(90,70,50,0.35); }
+.overview-facts dt { flex: none; width: 8.5rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding-top: 0.2rem; }
+.overview-facts dd { margin: 0; font-weight: 600; }
+.overview-hint { margin: 0.9rem 0 0; text-align: center; font-style: italic; color: var(--ink-soft); font-size: 0.92rem; }

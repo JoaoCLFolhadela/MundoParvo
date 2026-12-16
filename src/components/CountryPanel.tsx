@@ -140,13 +140,13 @@ interface Tile {
 /** Tiles show the gist of a long value ("Portuguese; Mirandese (…)" → "Portuguese"); the rest is in the detail. */
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
 
-function Headlines({ tiles, onDeepDive }: { tiles: Tile[]; onDeepDive?: () => void }) {
+function Headlines({ tiles, onDeepDive, max = 4 }: { tiles: Tile[]; onDeepDive?: () => void; max?: number }) {
   const [open, setOpen] = useState<number | null>(null);
   const active = open !== null ? tiles[open] : null;
   return (
     <div className="headlines">
       <div className="tiles">
-        {tiles.slice(0, 4).map((t, i) => (
+        {tiles.slice(0, max).map((t, i) => (
           <button key={t.label} className={`tile${open === i ? ' active' : ''}`} onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
             <span className="tile-label">{t.label}</span>
             <span className={`tile-value${brief(t.value).length > 14 ? ' long' : ''}`}>{brief(t.value)}</span>
@@ -488,6 +488,35 @@ function collectSources(value: unknown, out = new Map<string, Source>()): Map<st
   return out;
 }
 
+/** The default view when a country opens: its basic stats at a glance, before any section is picked. */
+function OverviewView({ country, onDeepDive }: { country: CountryProfile; onDeepDive: () => void }) {
+  const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
+  const byIndicator = (k: IndicatorKey) => all.find((s) => s.indicator === k);
+  const byLabel = (l: string) => all.find((s) => s.label === l);
+  const tiles = (['population', 'gdpPerCapita', 'gdpGrowth', 'area', 'lifeExpectancy', 'unemployment'] as IndicatorKey[])
+    .map(byIndicator)
+    .filter((s): s is Stat => Boolean(s))
+    .map(statTile);
+  const p = country.politics;
+  const facts: [string, string][] = [
+    ['Capital', country.capital],
+    [p.headOfGovernment.title, p.headOfGovernment.name],
+    ['System', p.system],
+    ...(['Languages', 'Currency'].map((l) => [l, byLabel(l)?.value]).filter((x): x is [string, string] => Boolean(x[1]))),
+  ];
+  return (
+    <>
+      <Headlines tiles={tiles} max={6} onDeepDive={onDeepDive} />
+      <dl className="overview-facts">
+        {facts.map(([k, v]) => (
+          <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
+        ))}
+      </dl>
+      <p className="overview-hint">Pick a section above to read more of the ledger.</p>
+    </>
+  );
+}
+
 interface Props {
   country: CountryProfile | null;
   fallbackName: string;
@@ -496,7 +525,8 @@ interface Props {
 }
 
 export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: Props) {
-  const [tab, setTab] = useState<Tab>('economy');
+  // No tab selected = the overview. Clicking the open tab again goes back to it.
+  const [tab, setTab] = useState<Tab | null>(null);
   const god = useGodMode();
   const fact = country ? factOfTheDay(country) : null;
   // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
@@ -529,14 +559,15 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
           <>
             <nav className="tabs">
               {TABS.map((t) => (
-                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>
+                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
                   {t.label}
                 </button>
               ))}
             </nav>
             <CountryCode.Provider value={country.iso3}>
-              <div className="ledger" key={tab + modeKey}>
+              <div className="ledger" key={(tab ?? 'overview') + modeKey}>
+                {tab === null && <OverviewView country={country} onDeepDive={onOpenTrends} />}
                 {tab === 'economy' && (
                   <>
                     <Headlines tiles={pickHeadlines(country.economy, ['gdpPerCapita', 'gdpGrowth', 'unemployment', 'debt'])} onDeepDive={onOpenTrends} />
