@@ -644,3 +644,5 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .stat.expandable:hover .stat-label { color: #6b2a1d; text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
 .stat.expandable:not(.open) .stat-value::after { content: none; }
 .stat > .stat-meta { margin-top: 0.2rem; }
+.stat-toggle { display: inline-block; margin-left: 0.35rem; font-size: 0.7rem; color: var(--bronze-dark); vertical-align: 0.1em; text-decoration: none; }
+.stat.expandable:hover .stat-toggle { color: #6b2a1d; }
