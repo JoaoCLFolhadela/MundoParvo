@@ -565,3 +565,23 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .ascension-choices .stay:hover { color: var(--ink); background: rgba(122,90,34,0.12); }
 .ascension .ascension-note { margin: 0; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* Descriptions as hover (desktop) / tap (phone) hints */
+.tip { position: relative; cursor: help; outline: none; }
+.tip > strong, .tip .about, .tip.dimension-head > span { text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
+.tip-pop {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 5;
+  padding: 0.45rem 0.65rem; font-size: 0.92rem; font-style: normal; font-weight: 400; line-height: 1.3; text-align: left; color: var(--ink);
+  background: linear-gradient(180deg, #fbf3dd, #eadfc3);
+  border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
+  animation: fade 120ms ease-out;
+}
+.tip.open > .tip-pop, .tip:focus-visible > .tip-pop { display: block; }
+@media (hover: hover) { .tip:hover > .tip-pop { display: block; } }
+.tip:hover > strong, .tip.open > strong { color: #6b2a1d; }
+.tip-inline { margin: 0.1rem 0 0; line-height: 1.35; font-size: 0.95rem; color: var(--ink-soft); }
+.idea { margin-bottom: 0.35rem; }
+.laws li.tip { cursor: help; }
+.intro-tip { display: inline-block; margin: 0 0 0.4rem; }
+.intro-tip .tip-pop { width: min(380px, 80vw); right: auto; font-style: italic; }
+.about { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }

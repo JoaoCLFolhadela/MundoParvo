@@ -206,20 +206,53 @@ function Bar({ bar }: { bar: ShareBar }) {
   );
 }
 
+/**
+ * A name whose description shows on hover (desktop) or on tap (phone), to keep the ledger short.
+ * God mode prints the description inline instead.
+ */
+function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
+  const god = useGodMode();
+  const [open, setOpen] = useState(false);
+  if (god) {
+    return <Tag className={className}>{children}<p className="tip-inline">{text}</p></Tag>;
+  }
+  return (
+    <Tag
+      className={`tip ${className}${open ? ' open' : ''}`}
+      tabIndex={0}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      aria-expanded={open}
+    >
+      {children}
+      <span className="tip-pop" role="tooltip">{text}</span>
+    </Tag>
+  );
+}
+
+/** A section's introduction, folded into a small "About" hint. */
+function Intro({ text }: { text: string }) {
+  return (
+    <Tip className="intro-tip" text={text}>
+      <span className="about">ⓘ About this</span>
+    </Tip>
+  );
+}
+
 function Section({ section }: { section: StatSection }) {
   return (
     <>
-      {section.intro && <p className="intro">{section.intro}</p>}
+      {section.intro && <Intro text={section.intro} />}
       {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
       {section.stats && <Capped>{section.stats.map((s) => <StatRow key={s.label} stat={s} />)}</Capped>}
       {section.items && (
         <ol className="roster">
           <Capped>
             {section.items.map((i) => (
-              <li key={i.name}>
+              <Tip as="li" key={i.name} text={i.detail}>
                 <strong>{i.name}</strong>
-                <span>{i.detail}</span>
-              </li>
+              </Tip>
             ))}
           </Capped>
         </ol>
@@ -286,10 +319,9 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       <Fold title="Prevailing ideas" count={p.ideas.length}>
         <Capped cap={3}>
           {p.ideas.map((i) => (
-            <div className="idea" key={i.title}>
+            <Tip className="idea" key={i.title} text={i.text}>
               <strong>{i.title}</strong>
-              <p>{i.text}</p>
-            </div>
+            </Tip>
           ))}
         </Capped>
       </Fold>
@@ -298,14 +330,13 @@ function PoliticsView({ country }: { country: CountryProfile }) {
         <ul className="laws">
           <Capped>
             {p.laws.map((l) => (
-              <li key={l.topic}>
+              <Tip as="li" key={l.topic} text={l.summary}>
                 <span className={`law-badge law-${l.status}`}>{l.status}</span>
                 <div>
                   <strong><Seal c={l.confidence} /> {l.topic}</strong>
                   {l.since && <span className="year">{l.since}</span>}
-                  <p>{l.summary}</p>
                 </div>
-              </li>
+              </Tip>
             ))}
           </Capped>
         </ul>
@@ -318,6 +349,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
 }
 
 function CultureView({ country }: { country: CountryProfile }) {
+  const god = useGodMode();
   const c = country.culture;
   const r = c.gastronomy.ranking;
   const dish = c.gastronomy.dishes[0];
@@ -349,7 +381,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         <ol className="roster">
           <Capped>
             {c.gastronomy.dishes.map((d) => (
-              <li key={d.name}><strong>{d.name}</strong><span>{d.detail}</span></li>
+              <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
             ))}
           </Capped>
         </ol>
@@ -358,7 +390,7 @@ function CultureView({ country }: { country: CountryProfile }) {
       <Fold title="Music" count={c.music.length}>
         <Capped cap={3}>
           {c.music.map((m) => (
-            <div className="idea" key={m.name}><strong>{m.name}</strong><p>{m.detail}</p></div>
+            <Tip className="idea" key={m.name} text={m.detail}><strong>{m.name}</strong></Tip>
           ))}
         </Capped>
       </Fold>
@@ -374,10 +406,14 @@ function CultureView({ country }: { country: CountryProfile }) {
       </Fold>
 
       <Fold title="Temperament" count={c.behaviour.dimensions.length}>
-        <p className="intro">How people tend to behave at work and in life, each on a 0–100 scale between two poles.</p>
+        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles." />
         {c.behaviour.dimensions.map((d) => (
           <div className="dimension" key={d.id}>
-            <div className="dimension-head"><span>{d.name}</span><b>{d.score}</b></div>
+            {d.note ? (
+              <Tip className="dimension-head" text={`${d.note}${d.year ? ` (${d.year})` : ''}`}><span>{d.name}</span><b>{d.score}</b></Tip>
+            ) : (
+              <div className="dimension-head"><span>{d.name}</span><b>{d.score}</b></div>
+            )}
             <div className="dimension-row">
               <TemperamentIcon id={d.id} end="low" />
               <div className="dimension-track">
@@ -387,7 +423,7 @@ function CultureView({ country }: { country: CountryProfile }) {
               <TemperamentIcon id={d.id} end="high" />
             </div>
             <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
-            {(d.note || d.source) && (
+            {god && (d.note || d.source) && (
               <div className="stat-meta flush">
                 {d.year && <span className="year">{d.year}</span>}
                 {d.note && <span>{d.note}</span>}
@@ -400,7 +436,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         <div style={{ marginTop: '0.8rem' }}>
           <Capped cap={3}>
             {c.behaviour.traits.map((t) => (
-              <div className="idea" key={t.title}><strong>{t.title}</strong><p>{t.text}</p></div>
+              <Tip className="idea" key={t.title} text={t.text}><strong>{t.title}</strong></Tip>
             ))}
           </Capped>
         </div>
@@ -432,7 +468,7 @@ function GeographyView({ country }: { country: CountryProfile }) {
         <Fold title="Landscapes" count={g.landscapes.length}>
           <Capped cap={3}>
             {g.landscapes.map((l) => (
-              <div className="idea" key={l.name}><strong>{l.name}</strong><p>{l.detail}</p></div>
+              <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
             ))}
           </Capped>
         </Fold>
