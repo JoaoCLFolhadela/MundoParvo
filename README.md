@@ -5,6 +5,19 @@ Click a country to open its ledger with five sections: **Economy**, **Politics**
 
 Portugal is the first fully charted nation. Other countries open an "uncharted" ledger for now.
 
+## Simple first, God mode later
+
+Mundo Parvo shows a little at a time, and every deeper step is one click away:
+
+1. **Glance**: hover a country for a small card (flag, capital, people, wealth per person, fact of the day).
+2. **Summary**: click it; each tab leads with 3–4 headline numbers and their world rank.
+3. **Detail**: click a headline or a ledger line to unfold its year, note and source in place. Sections stay folded until opened, and long lists show "Show more".
+4. **Deep dive**: the trends window, with charts and world ranks.
+
+**God mode** shows everything at once: map modes that recolour the world by any indicator, every section open, every note shown, and an "All sources" list.
+It is offered after 10 countries opened or 3 trend windows (`src/hooks/useExplorer.ts`), or early by typing `olympus` anywhere.
+Once earned, the Observer / God switch in the top bar flips between the two; the choice is remembered in the browser.
+
 ## Run it
 
 ```bash

@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { WorldMap } from './components/WorldMap';
 import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
+import { AscensionPrompt } from './components/AscensionPrompt';
 import { countries } from './data';
+import { explorer, useExplorer } from './hooks/useExplorer';
+
+const SECRET = 'olympus';
 
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -10,45 +14,81 @@ export default function App() {
   const [selected, setSelected] = useState<{ id: string; name: string } | null>(null);
   const [trendsOpen, setTrendsOpen] = useState(false);
   const profile = selected ? countries[selected.id] ?? null : null;
+  const ex = useExplorer();
+  const god = ex.mode === 'god';
+
+  // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
+  useEffect(() => {
+    let typed = '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-SECRET.length);
+      if (typed === SECRET) explorer.secret();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const select = (id: string, name: string) => {
+    setSelected({ id, name });
+    explorer.recordCountry(id);
+  };
+  const openTrends = () => {
+    setTrendsOpen(true);
+    explorer.recordTrends();
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || ex.prompt) return;
       // Close the top-most layer only: the trends window first, then the ledger
       if (trendsOpen) setTrendsOpen(false);
       else setSelected(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [trendsOpen]);
+  }, [trendsOpen, ex.prompt]);
 
   return (
-    <div className="app">
+    <div className={`app${god ? ' god' : ''}`}>
       <header className="topbar">
         <div className="title">
-          <span className="emblem">◈</span>
+          <span className="emblem">{god ? '☼' : '◈'}</span>
           <h1>Mundo Parvo</h1>
-          <span className="tagline">Atlas of Nations</span>
+          <span className="tagline">{god ? 'Seen from Olympus' : 'Atlas of Nations'}</span>
         </div>
         <div className="topbar-stats">
+          {ex.unlockedBy && (
+            <div className="mode-switch" role="radiogroup" aria-label="Viewing mode">
+              <button role="radio" aria-checked={!god} className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')} title="Simple view: the essentials first">
+                ◉<span className="mode-label"> Observer</span>
+              </button>
+              <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes, all details, all sources">
+                ♛<span className="mode-label"> God</span>
+              </button>
+            </div>
+          )}
+          <span className="surveyed" title="Lands you have opened">🧭 {ex.seen.length} surveyed</span>
           <span title="Countries with a full ledger">⚑ {Object.keys(countries).length} charted</span>
           <span className="date">{today}</span>
         </div>
       </header>
       <main className="stage">
-        <WorldMap selectedId={selected?.id ?? null} onSelect={(id, name) => setSelected({ id, name })} />
+        <WorldMap selectedId={selected?.id ?? null} onSelect={select} god={god} />
         {selected && (
           <CountryPanel
             key={selected.id}
             country={profile}
             fallbackName={selected.name}
             onClose={() => setSelected(null)}
-            onOpenTrends={() => setTrendsOpen(true)}
+            onOpenTrends={openTrends}
           />
         )}
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
+        {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
     </div>
   );

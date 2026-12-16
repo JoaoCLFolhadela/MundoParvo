@@ -11,8 +11,8 @@ Open questions: where to get historical borders (e.g. open historical-boundaries
 and how far back to go.
 
 ## Map modes
-Recolour the whole world by one indicator (GDP per person, debt, growth, life expectancy...),
-like the map modes of a strategy game. The data is already in `src/data/generated/indicators.json`.
+Done in God mode (`src/data/mapModes.ts`). Next: per-mode colour schemes (diverging for growth),
+and the ledger's own figures for charted countries.
 
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.

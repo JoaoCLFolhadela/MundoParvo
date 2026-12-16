@@ -15,6 +15,8 @@ export interface Stat {
   label: string;
   /** Links the stat to a world time series, for its world rank and trend chart */
   indicator?: IndicatorKey;
+  /** Lead with this stat in the tab's 3–4 headline numbers (otherwise picked automatically) */
+  headline?: boolean;
   value: string;
   year?: string;
   note?: string;

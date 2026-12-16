@@ -8,6 +8,11 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import world from 'world-atlas/countries-50m.json';
 import { countries } from '../data';
+import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
+import { factOfTheDay } from '../data/factOfTheDay';
+import { formatValue, ordinal } from '../data/indicators';
+import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
+import { useIndicators } from '../hooks/useIndicators';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
 
@@ -27,14 +32,88 @@ const colourFor = (id: string) => PALETTE[(Number(id) * 7 + id.length) % PALETTE
 interface Props {
   selectedId: string | null;
   onSelect: (id: string, name: string) => void;
+  /** God mode: map modes and fuller glance cards */
+  god: boolean;
 }
 
-export function WorldMap({ selectedId, onSelect }: Props) {
+type Hover = { id: string; name: string; x: number; y: number };
+
+/** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
+function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
+  const data = useIndicators();
+  const profile = countries[hover.id];
+  const iso3 = NUMERIC_TO_ISO3[hover.id];
+  const pop = data && iso3 ? glance(data, 'population', iso3) : null;
+  const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
+  const m = data && iso3 && mode !== 'political' ? glance(data, mode, iso3) : null;
+  const fact = profile ? factOfTheDay(profile) : null;
+  // Keep the card on screen near the right and bottom edges
+  const left = Math.min(hover.x + 14, window.innerWidth - 270);
+  const top = hover.y + 200 > window.innerHeight ? hover.y - 14 : hover.y + 14;
+  return (
+    <div className={`map-tooltip glance${top < hover.y ? ' above' : ''}`} style={{ left, top }}>
+      <div className="glance-head">
+        {profile && <span className="glance-flag">{profile.flag}</span>}
+        <div>
+          <strong>{hover.name}</strong>
+          <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
+        </div>
+      </div>
+      {m && (
+        <div className="glance-mode">
+          <span>{m.label}</span>
+          <b>{formatValue(m.value, m.unit)}</b>
+          {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
+        </div>
+      )}
+      {(pop || gdp) && (
+        <dl className="glance-stats">
+          {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
+          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'usd')}</dd></>}
+        </dl>
+      )}
+      {fact && <p className="glance-fact">{fact}</p>}
+      {profile && <em className="glance-cta">Click to open the ledger</em>}
+    </div>
+  );
+}
+
+/** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
+function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void }) {
+  const data = useIndicators();
+  const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
+  const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
+  return (
+    <div className="map-modes">
+      <div className="mode-buttons" role="radiogroup" aria-label="Map mode">
+        {MAP_MODES.map((m) => (
+          <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
+            <span aria-hidden>{m.glyph}</span>{m.label}
+          </button>
+        ))}
+      </div>
+      {scale && unit && (
+        <div className="mode-legend">
+          <span>{formatValue(scale.min, unit, true)}</span>
+          <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit)}`} />)}</div>
+          <span>{formatValue(scale.max, unit, true)}</span>
+          <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function WorldMap({ selectedId, onSelect, god }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [transform, setTransform] = useState<ZoomTransform>(zoomIdentity);
   const [narrow, setNarrow] = useState(() => window.innerWidth < 700);
-  const [hover, setHover] = useState<{ name: string; x: number; y: number; charted: boolean } | null>(null);
+  const [hover, setHover] = useState<Hover | null>(null);
+  const [modeChoice, setMode] = useState<MapMode['id']>('political');
+  const mode = god ? modeChoice : 'political';
+  const data = useIndicators();
+  const scale = useMemo(() => (data && mode !== 'political' ? choropleth(data, mode) : null), [data, mode]);
 
   const [cities, setCities] = useState<City[]>([]);
   useEffect(() => {
@@ -116,7 +195,7 @@ export function WorldMap({ selectedId, onSelect }: Props) {
 
   return (
     <div className="map-frame">
-      <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className="world-map" role="img" aria-label="World map">
+      <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale ? " recoloured" : ""}`} role="img" aria-label="World map">
         <defs>
           <radialGradient id="sea" cx="50%" cy="45%" r="70%">
             <stop offset="0%" stopColor="#4f7378" />
@@ -134,14 +213,16 @@ export function WorldMap({ selectedId, onSelect }: Props) {
           {features.map((f) => {
             const id = String(f.id);
             const charted = id in countries;
+            const iso3 = NUMERIC_TO_ISO3[id];
+            const fill = scale ? (iso3 && scale.colour[iso3]) || NO_DATA : colourFor(id);
             return (
               <path
                 key={id + f.properties.name}
                 d={path(f) ?? ''}
                 className={`country${charted ? ' charted' : ''}${id === selectedId ? ' selected' : ''}`}
-                fill={colourFor(id)}
+                fill={fill}
                 strokeWidth={0.5 * strokeScale}
-                onMouseMove={(e) => setHover({ name: f.properties.name, x: e.clientX, y: e.clientY, charted })}
+                onMouseMove={(e) => setHover({ id, name: f.properties.name, x: e.clientX, y: e.clientY })}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => onSelect(id, f.properties.name)}
               />
@@ -175,15 +256,14 @@ export function WorldMap({ selectedId, onSelect }: Props) {
         </g>
         <rect width={WIDTH} height={HEIGHT} filter="url(#paper)" pointerEvents="none" fill="#000" />
       </svg>
-      {hover && (
-        <div className="map-tooltip" style={{ left: hover.x + 14, top: hover.y + 14 }}>
-          <strong>{hover.name}</strong>
-          <span>{hover.charted ? 'Ledger available' : 'Uncharted'}</span>
+      {hover && !narrow && <GlanceCard hover={hover} mode={mode} />}
+      {god ? (
+        <MapModes mode={mode} onMode={setMode} />
+      ) : (
+        <div className="map-legend">
+          <span className="legend-pin" /> Charted nation · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
         </div>
       )}
-      <div className="map-legend">
-        <span className="legend-pin" /> Charted nation · {narrow ? 'tap a country, pinch to zoom' : 'scroll to zoom, drag to pan'}
-      </div>
     </div>
   );
 }
