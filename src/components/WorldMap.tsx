@@ -9,6 +9,12 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import world from 'world-atlas/countries-50m.json';
 import { countries } from '../data';
 
+interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
+
+/** Zoom level at which a city appears: capitals first, then the biggest cities. */
+const minZoom = (c: City) =>
+  c.c ? (c.r <= 1 ? 1.3 : 2) : c.p >= 5e6 ? 2.5 : c.p >= 2e6 ? 3.2 : c.p >= 1e6 ? 3.8 : c.p >= 5e5 ? 6 : 8;
+
 const WIDTH = 1000;
 const HEIGHT = 520;
 
@@ -30,7 +36,12 @@ export function WorldMap({ selectedId, onSelect }: Props) {
   const [narrow, setNarrow] = useState(() => window.innerWidth < 700);
   const [hover, setHover] = useState<{ name: string; x: number; y: number; charted: boolean } | null>(null);
 
-  const { features, path, graticule, outline } = useMemo(() => {
+  const [cities, setCities] = useState<City[]>([]);
+  useEffect(() => {
+    import('../data/generated/cities.json').then((m) => setCities(m.default as City[])).catch(() => {});
+  }, []);
+
+  const { features, path, graticule, outline, projection } = useMemo(() => {
     const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
@@ -40,6 +51,7 @@ export function WorldMap({ selectedId, onSelect }: Props) {
       path: p,
       graticule: p(geoGraticule10()) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
+      projection,
     };
   }, []);
 
@@ -82,6 +94,24 @@ export function WorldMap({ selectedId, onSelect }: Props) {
   }, [selectedId, features, path, narrow]);
 
   const strokeScale = 1 / transform.k;
+
+  // Cities shown at this zoom, most important first, skipping any whose label would overlap one already placed
+  const visibleCities = useMemo(() => {
+    const k = transform.k;
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const out: { c: City; x: number; y: number }[] = [];
+    for (const c of cities) {
+      if (k < minZoom(c)) continue;
+      const pt = projection([c.x, c.y]);
+      if (!pt) continue;
+      const [x, y] = pt;
+      const box = { x0: x - 4 / k, y0: y - 7 / k, x1: x + (8 + c.n.length * (c.c ? 7.2 : 5.6)) / k, y1: y + 7 / k };
+      if (placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) continue;
+      placed.push(box);
+      out.push({ c, x, y });
+    }
+    return out;
+  }, [cities, projection, transform.k]);
   const selected = features.find((f) => String(f.id) === selectedId);
 
   return (
@@ -129,6 +159,15 @@ export function WorldMap({ selectedId, onSelect }: Props) {
                 </g>
               );
             })}
+          {/* Cities: appear progressively as the map zooms in */}
+          <g className="cities" pointerEvents="none">
+            {visibleCities.map(({ c, x, y }) => (
+              <g key={c.n + c.x} transform={`translate(${x},${y}) scale(${strokeScale})`} className={c.c ? 'city capital' : 'city'}>
+                {c.c ? <rect x={-3} y={-3} width={6} height={6} transform="rotate(45)" /> : <circle r={2.2} />}
+                <text x={5} y={3.5}>{c.n}</text>
+              </g>
+            ))}
+          </g>
           {selected && (
             <path d={path(selected) ?? ''} fill="none" stroke="#f3d27a" strokeWidth={2 * strokeScale} pointerEvents="none" className="selected-outline" />
           )}

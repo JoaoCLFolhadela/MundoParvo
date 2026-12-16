@@ -5,7 +5,7 @@
 // Behind an HTTPS proxy on Node >= 22.21, run: NODE_USE_ENV_PROXY=1 npm run data
 import { writeFile, mkdir } from 'node:fs/promises';
 
-const FROM = 2000;
+const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year; drops IMF forecasts
 const OUT = new URL('../src/data/generated/indicators.json', import.meta.url);
 
@@ -20,6 +20,8 @@ const WB = [
   { key: 'population', code: 'SP.POP.TOTL', label: 'Population', unit: 'count', group: 'Population' },
   { key: 'lifeExpectancy', code: 'SP.DYN.LE00.IN', label: 'Life expectancy', unit: 'years', group: 'Population' },
   { key: 'fertility', code: 'SP.DYN.TFRT.IN', label: 'Births per woman', unit: 'number', group: 'Population' },
+  { key: 'area', code: 'AG.SRF.TOTL.K2', label: 'Surface area', unit: 'km2', group: 'Geography' },
+  { key: 'forest', code: 'AG.LND.FRST.ZS', label: 'Forest cover', unit: 'pctLand', group: 'Geography' },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
 
@@ -65,7 +67,7 @@ async function main() {
 
   // Fallback for public debt: Eurostat general-government gross debt, % of GDP (EU + EFTA countries)
   async function addEurostatDebt(ind) {
-    const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=${FROM}`;
+    const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=${Math.max(FROM, 1995)}`;
     const js = await getJson(url);
     const iso2to3 = Object.fromEntries(list.map((c) => [c.iso2Code, c.id]));
     Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', EU27_2020: 'EUU' });

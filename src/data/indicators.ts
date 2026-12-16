@@ -1,5 +1,5 @@
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'usd' | 'pct' | 'pctGdp' | 'count' | 'years' | 'number';
+export type Unit = 'usd' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -20,7 +20,7 @@ export interface IndicatorData {
 
 export type IndicatorKey =
   | 'gdpUsd' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
-  | 'population' | 'lifeExpectancy' | 'fertility';
+  | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest';
 
 let cache: Promise<IndicatorData | null> | null = null;
 
@@ -94,6 +94,8 @@ export function formatValue(v: number, unit: Unit, short = false): string {
     case 'pct': return `${v.toFixed(1)}%`;
     case 'pctGdp': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of GDP`;
     case 'years': return `${v.toFixed(1)} yrs`;
+    case 'pctLand': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of land`;
+    case 'km2': return `${big(v)} km²`;
     default: return v.toFixed(2);
   }
 }

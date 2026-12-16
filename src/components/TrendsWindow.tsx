@@ -28,7 +28,7 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
   const then = valueAt(points, last[0] - 10);
   if (then === undefined) return null;
   const diff = last[1] - then;
-  const rel = unit === 'pct' || unit === 'pctGdp' || unit === 'years' || unit === 'number'
+  const rel = unit === 'pct' || unit === 'pctGdp' || unit === 'pctLand' || unit === 'years' || unit === 'number'
     ? `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}${unit === 'years' ? ' yrs' : unit === 'number' ? '' : ' pts'}`
     : `${diff >= 0 ? '+' : ''}${((diff / Math.abs(then)) * 100).toFixed(0)}%`;
   return (
@@ -42,22 +42,33 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
   const keys = Object.keys(data.indicators).filter((k) => data.indicators[k].series[iso3]);
   const [key, setKey] = useState(keys.includes('gdpGrowth') ? 'gdpGrowth' : keys[0]);
   const [table, setTable] = useState(false);
+  const [showEU, setShowEU] = useState(false);
+  const [showWorld, setShowWorld] = useState(false);
   const ind = data.indicators[key];
+
+  // Year range: limited to the years this country has data for
+  const own = ind?.series[iso3] ?? [];
+  const minYear = own.length ? own[0][0] : 1960;
+  const maxYear = own.length ? own[own.length - 1][0] : new Date().getFullYear();
+  const [range, setRange] = useState<{ from: number | null; to: number | null }>({ from: null, to: null });
+  const from = Math.max(minYear, Math.min(range.from ?? minYear, maxYear));
+  const to = Math.min(maxYear, Math.max(range.to ?? maxYear, from));
+  const years = Array.from({ length: maxYear - minYear + 1 }, (_, i) => minYear + i);
+  const preset = (n: number | null) => setRange({ from: n === null ? null : maxYear - n, to: null });
 
   const lines: Line[] = useMemo(() => {
     if (!ind) return [];
-    const out: Line[] = [{ name, points: ind.series[iso3] ?? [], color: COUNTRY_COLOR, width: 2.5 }];
-    if (ind.series.EUU && iso3 !== 'EUU') out.push({ name: 'EU', points: ind.series.EUU, color: EU_COLOR, width: 2 });
-    if (ind.unit !== 'usd' && ind.unit !== 'count') {
-      out.push({ name: 'World median', points: medianSeries(data, key), color: WORLD_COLOR, width: 2, dash: '5 4' });
-    }
+    const clip = (pts: Point[]) => pts.filter(([y]) => y >= from && y <= to);
+    const out: Line[] = [{ name, points: clip(ind.series[iso3] ?? []), color: COUNTRY_COLOR, width: 2.5 }];
+    if (showEU && ind.series.EUU && iso3 !== 'EUU') out.push({ name: 'EU', points: clip(ind.series.EUU), color: EU_COLOR, width: 2 });
+    if (showWorld) out.push({ name: 'World median', points: clip(medianSeries(data, key)), color: WORLD_COLOR, width: 2, dash: '5 4' });
     return out;
-  }, [data, ind, iso3, key, name]);
+  }, [data, ind, iso3, key, name, showEU, showWorld, from, to]);
 
   if (!ind) return null;
   const last = latest(ind.series[iso3]);
   const rank = latestRank(data, key, iso3);
-  const rankThen = last ? rankIn(data, key, iso3, last[0] - 10) : undefined;
+  const rankThen = last && from < last[0] ? rankIn(data, key, iso3, from) : undefined;
   const groups = [...new Set(keys.map((k) => data.indicators[k].group))];
 
   return (
@@ -98,18 +109,39 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
             </div>
           )}
         </div>
-        <div className="legend-row">
-          {lines.map((l) => (
-            <span key={l.name}><i style={{ background: l.color }} className={l.dash ? 'dashed' : ''} />{l.name}</span>
-          ))}
+        <div className="chart-controls">
+          <span className="legend-key"><i style={{ background: COUNTRY_COLOR }} />{name}</span>
+          <label className={`toggle${ind.series.EUU ? '' : ' disabled'}`}>
+            <input type="checkbox" checked={showEU} disabled={!ind.series.EUU} onChange={(e) => setShowEU(e.target.checked)} />
+            <i style={{ background: EU_COLOR }} />EU
+          </label>
+          <label className="toggle">
+            <input type="checkbox" checked={showWorld} onChange={(e) => setShowWorld(e.target.checked)} />
+            <i className="dashed" />World median
+          </label>
           <button className="link-btn" onClick={() => setTable((t) => !t)}>{table ? 'Show chart' : 'Show table'}</button>
+        </div>
+        <div className="chart-controls range">
+          <span>Years</span>
+          <select aria-label="From year" value={from} onChange={(e) => setRange((r) => ({ ...r, from: Number(e.target.value) }))}>
+            {years.map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+          <span>to</span>
+          <select aria-label="To year" value={to} onChange={(e) => setRange((r) => ({ ...r, to: Number(e.target.value) }))}>
+            {years.filter((y) => y >= from).map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+          <span className="presets">
+            <button onClick={() => preset(10)}>10 yrs</button>
+            <button onClick={() => preset(25)}>25 yrs</button>
+            <button onClick={() => preset(null)}>All</button>
+          </span>
         </div>
         {table ? (
           <div className="trend-table">
             <table>
               <thead><tr><th>Year</th>{lines.map((l) => <th key={l.name}>{l.name}</th>)}</tr></thead>
               <tbody>
-                {(ind.series[iso3] ?? []).slice().reverse().map(([y]) => (
+                {lines[0].points.slice().reverse().map(([y]) => (
                   <tr key={y}><td>{y}</td>{lines.map((l) => {
                     const v = valueAt(l.points, y);
                     return <td key={l.name}>{v === undefined ? '–' : formatValue(v, ind.unit)}</td>;

@@ -1,7 +1,7 @@
 # Mundo Parvo — Atlas of Nations
 
 A simple, game-styled world map for checking up-to-date country statistics.
-Click a country to open its ledger with four sections: **Economy**, **Politics**, **Population** and **Culture**, plus a **Fact of the day** that changes daily.
+Click a country to open its ledger with five sections: **Economy**, **Politics**, **Population**, **Land** (geography) and **Culture**, plus a **Fact of the day** that changes daily.
 
 Portugal is the first fully charted nation. Other countries open an "uncharted" ledger for now.
 
@@ -15,12 +15,15 @@ npm run build    # production build in dist/
 
 ## World data, rankings and trends
 
-`npm run data` downloads 2000–latest series for every country (World Bank; public debt from the IMF,
+`npm run data` downloads 1960–latest series for every country (World Bank; public debt from the IMF,
 or Eurostat if the IMF API refuses) into `src/data/generated/indicators.json`. The app uses it for:
 - the world-rank tag on ledger stats (e.g. "45th of 186"),
 - the **Trends** window: indicator list with sparklines, and a chart of the country vs the EU and the world median.
 
 Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE_USE_ENV_PROXY=1 npm run data`).
+
+`npm run cities` downloads capitals and major cities (Natural Earth, public domain) into
+`src/data/generated/cities.json`; they appear on the map as you zoom in.
 
 ## Deploy
 

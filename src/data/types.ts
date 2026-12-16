@@ -109,6 +109,22 @@ export interface Culture {
   };
 }
 
+export interface Geography {
+  /** e.g. Territory, Climate, Terrain, Land & resources */
+  sections: StatSection[];
+  /** Notable landscapes / natural regions, shown as a roster */
+  landscapes?: { name: string; detail: string }[];
+  /** Monthly climate normals for one reference city (12 values each, Jan–Dec) */
+  climateNormals?: {
+    city: string;
+    period: string;
+    source: Source;
+    highC: number[];
+    lowC: number[];
+    rainMm: number[];
+  };
+}
+
 export interface CountryProfile {
   /** ISO 3166-1 numeric code, as used by the world-atlas map ids */
   id: string;
@@ -123,6 +139,7 @@ export interface CountryProfile {
   politics: Politics;
   population: StatSection[];
   culture: Culture;
+  geography: Geography;
   /** Pool for the "Fact of the Day"; one is picked per calendar day */
   facts: string[];
 }

@@ -4,6 +4,7 @@ import { politics } from './politics';
 import { population } from './population';
 import { culture } from './culture';
 import { facts } from './facts';
+import { geography } from './geography';
 
 export const portugal: CountryProfile = {
   id: '620',
@@ -18,5 +19,6 @@ export const portugal: CountryProfile = {
   politics,
   population,
   culture,
+  geography,
   facts,
 };

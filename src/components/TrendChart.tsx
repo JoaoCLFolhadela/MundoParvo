@@ -38,7 +38,7 @@ export function TrendChart({ lines, unit }: { lines: Line[]; unit: Unit }) {
     const vals = all.map((p) => p[1]);
     let lo = Math.min(...vals);
     const hi = Math.max(...vals);
-    if (lo > 0 && (unit === 'pct' || unit === 'pctGdp') && lo < hi * 0.5) lo = 0;
+    if (lo > 0 && (unit === 'pct' || unit === 'pctGdp' || unit === 'pctLand') && lo < hi * 0.5) lo = 0;
     const ticks = niceTicks(lo, hi);
     const y0 = ticks[0];
     const y1 = ticks[ticks.length - 1];
@@ -49,7 +49,10 @@ export function TrendChart({ lines, unit }: { lines: Line[]; unit: Unit }) {
 
   if (!geo) return <p className="intro">No data for this indicator.</p>;
   const { x0, x1, ticks, sx, sy } = geo;
-  const yearTicks = Array.from({ length: Math.floor((x1 - x0) / 5) + 1 }, (_, i) => x0 + i * 5);
+  const span = x1 - x0;
+  const yStep = span > 40 ? 10 : span > 16 ? 5 : span > 6 ? 2 : 1;
+  const firstTick = Math.ceil(x0 / yStep) * yStep;
+  const yearTicks = Array.from({ length: Math.floor((x1 - firstTick) / yStep) + 1 }, (_, i) => firstTick + i * yStep);
 
   // End labels: nudge apart so they don't overlap
   const ends = lines

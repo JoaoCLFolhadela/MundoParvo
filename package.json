@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "data": "node scripts/fetch-indicators.mjs"
+    "data": "node scripts/fetch-indicators.mjs",
+    "cities": "node scripts/fetch-cities.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",
