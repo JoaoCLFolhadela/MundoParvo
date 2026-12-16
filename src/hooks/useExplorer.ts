@@ -1,0 +1,86 @@
+import { useSyncExternalStore } from 'react';
+
+/**
+ * Exploration progress and God mode, kept in localStorage.
+ * Simple ("observer") mode is the default. After enough exploring the visitor is offered God mode,
+ * which shows everything at once. Typing "olympus" anywhere unlocks it early.
+ */
+export type Mode = 'observer' | 'god';
+export type UnlockReason = 'countries' | 'trends' | 'secret';
+
+export interface ExplorerState {
+  /** Map ids of the lands opened so far */
+  seen: string[];
+  /** How many times the trends window was opened */
+  trends: number;
+  mode: Mode;
+  /** Set once God mode has been earned; the top-bar toggle appears from then on */
+  unlockedBy: UnlockReason | null;
+  /** True while the ascension prompt should be shown */
+  prompt: boolean;
+}
+
+export const UNLOCK_COUNTRIES = 10;
+export const UNLOCK_TRENDS = 3;
+
+const KEY = 'mundoparvo.explorer.v1';
+const initial: ExplorerState = { seen: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+
+function load(): ExplorerState {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? { ...initial, ...JSON.parse(raw), prompt: false } : initial;
+  } catch {
+    return initial;
+  }
+}
+
+let state = load();
+const listeners = new Set<() => void>();
+
+function set(next: Partial<ExplorerState>) {
+  state = { ...state, ...next };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* private mode: progress lasts for this visit only */
+  }
+  listeners.forEach((l) => l());
+}
+
+/** Offers God mode the first time a threshold is crossed. */
+function checkUnlock() {
+  if (state.unlockedBy) return;
+  if (state.seen.length >= UNLOCK_COUNTRIES) set({ unlockedBy: 'countries', prompt: true });
+  else if (state.trends >= UNLOCK_TRENDS) set({ unlockedBy: 'trends', prompt: true });
+}
+
+export const explorer = {
+  recordCountry(id: string) {
+    if (!state.seen.includes(id)) set({ seen: [...state.seen, id] });
+    checkUnlock();
+  },
+  recordTrends() {
+    set({ trends: state.trends + 1 });
+    checkUnlock();
+  },
+  /** The hidden shortcut: always shows the prompt, even if it was declined before. */
+  secret() {
+    if (state.mode === 'god') return;
+    set({ unlockedBy: state.unlockedBy ?? 'secret', prompt: true });
+  },
+  ascend: () => set({ mode: 'god', prompt: false }),
+  decline: () => set({ prompt: false }),
+  setMode: (mode: Mode) => set({ mode }),
+};
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+
+export function useExplorer(): ExplorerState {
+  return useSyncExternalStore(subscribe, () => state);
+}
+
+export const useGodMode = () => useExplorer().mode === 'god';

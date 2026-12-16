@@ -1,7 +1,9 @@
-import { createContext, useContext, useState } from 'react';
-import type { CountryProfile, Confidence, ShareBar, Stat, StatSection, Source } from '../data/types';
-import { latestRank, ordinal } from '../data/indicators';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import type { CountryProfile, Confidence, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
+import { latestRank, ordinal, type IndicatorKey } from '../data/indicators';
+import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
+import { useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
@@ -53,27 +55,112 @@ function RankTag({ indicator }: { indicator: string }) {
   );
 }
 
+/** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
 function StatRow({ stat }: { stat: Stat }) {
+  const god = useGodMode();
+  // Details start folded (open in God mode); the small arrow after the name toggles them
+  const [open, setOpen] = useState(god);
+  const hasMeta = Boolean(stat.year || stat.note || stat.source);
+  const shown = hasMeta && open;
+  // Grid: seal | name (rank and details beneath it) | value
   return (
-    <div className="stat">
-      <div className="stat-line">
-        <span className="stat-label">
-          <Seal c={stat.confidence} /> {stat.label}
-        </span>
-        <span className="stat-dots" />
-        <span className="stat-value">{stat.value}</span>
-      </div>
-      {(stat.year || stat.note || stat.source || stat.indicator) && (
-        <div className="stat-meta">
-          {stat.indicator && <RankTag indicator={stat.indicator} />}
-          {stat.year && <span className="year">{stat.year}</span>}
-          {stat.note && <span>{stat.note}</span>}
-          <SourceLink source={stat.source} />
-        </div>
-      )}
+    <div
+      className={`stat${hasMeta ? ' expandable' : ''}${shown ? ' open' : ''}`}
+      onClick={hasMeta ? () => setOpen((o) => !o) : undefined}
+      role={hasMeta ? 'button' : undefined}
+      aria-expanded={hasMeta ? open : undefined}
+    >
+      <Seal c={stat.confidence} />
+      <span className="stat-label">
+        {stat.label}
+        {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
+      </span>
+      <span className="stat-value">{stat.value}</span>
+      {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
+      {shown && <StatMeta stat={stat} rank={false} />}
     </div>
   );
 }
+
+function StatMeta({ stat, rank = true }: { stat: Stat; rank?: boolean }) {
+  return (
+    <div className="stat-meta">
+      {rank && stat.indicator && <RankTag indicator={stat.indicator} />}
+      {stat.year && <span className="year">{stat.year}</span>}
+      {stat.note && <span>{stat.note}</span>}
+      <SourceLink source={stat.source} />
+    </div>
+  );
+}
+
+/**
+ * A ledger section, open by default; its title folds it away.
+ */
+function Fold({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <section className={`ledger-section fold${open ? ' open' : ''}`}>
+      <h3>
+        <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          {title}
+          {!open && count ? <small>{count}</small> : null}
+        </button>
+      </h3>
+      {open && <div className="fold-body">{children}</div>}
+    </section>
+  );
+}
+
+/* ---------- Headlines: the 3–4 numbers each tab leads with ---------- */
+
+interface Tile {
+  label: string;
+  value: string;
+  sub?: string;
+  indicator?: IndicatorKey;
+  /** Shown in place when the tile is clicked */
+  detail?: ReactNode;
+}
+
+/** Tiles show the gist of a long value ("Portuguese; Mirandese (…)" → "Portuguese"); the rest is in the detail. */
+const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
+
+function Headlines({ tiles, max = 4 }: { tiles: Tile[]; max?: number }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const active = open !== null ? tiles[open] : null;
+  return (
+    <div className="headlines">
+      <div className="tiles">
+        {tiles.slice(0, max).map((t, i) => (
+          <button key={t.label} className={`tile${open === i ? ' active' : ''}`} onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+            <span className="tile-label">{t.label}</span>
+            <span className={`tile-value${brief(t.value).length > 14 ? ' long' : ''}`}>{brief(t.value)}</span>
+            {t.indicator ? <RankTag indicator={t.indicator} /> : t.sub ? <span className="tile-sub">{t.sub}</span> : null}
+          </button>
+        ))}
+      </div>
+      {active?.detail && <div className="tile-detail">{active.detail}</div>}
+    </div>
+  );
+}
+
+const statTile = (s: Stat): Tile => ({
+  label: s.label,
+  value: s.value,
+  indicator: s.indicator,
+  detail: <><strong><Seal c={s.confidence} /> {s.label}: {s.value}</strong><StatMeta stat={s} /></>,
+});
+
+/** Picks the overview's headline stats: marked ones first, then by preferred indicators, then in ledger order. */
+function pickHeadlines(sections: StatSection[], prefer: IndicatorKey[], n = 4): Tile[] {
+  const all = sections.flatMap((s) => s.stats ?? []);
+  const marked = all.filter((s) => s.headline);
+  const byIndicator = prefer.map((k) => all.find((s) => s.indicator === k)).filter((s): s is Stat => Boolean(s));
+  const picked = [...new Set([...marked, ...byIndicator, ...all])].slice(0, n);
+  return picked.map(statTile);
+}
+
+const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
 function Bar({ bar }: { bar: ShareBar }) {
   return (
@@ -98,24 +185,96 @@ function Bar({ bar }: { bar: ShareBar }) {
   );
 }
 
+/**
+ * A name whose description shows on hover (desktop) or on tap (phone), to keep the ledger short.
+ * God mode prints the description inline instead.
+ */
+function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
+  const god = useGodMode();
+  const [open, setOpen] = useState(false);
+  if (god) {
+    return <Tag className={className}>{children}<p className="tip-inline">{text}</p></Tag>;
+  }
+  return (
+    <Tag
+      className={`tip ${className}${open ? ' open' : ''}`}
+      tabIndex={0}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      aria-expanded={open}
+    >
+      {children}
+      <span className="tip-pop" role="tooltip">{text}</span>
+    </Tag>
+  );
+}
+
+/** A section's introduction, folded into a small "About" hint. */
+function Intro({ text }: { text: string }) {
+  return (
+    <Tip className="intro-tip" text={text}>
+      <span className="about">ⓘ About this</span>
+    </Tip>
+  );
+}
+
 function Section({ section }: { section: StatSection }) {
   return (
-    <section className="ledger-section">
-      <h3>{section.title}</h3>
-      {section.intro && <p className="intro">{section.intro}</p>}
+    <>
+      {section.intro && <Intro text={section.intro} />}
       {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
       {section.items && (
         <ol className="roster">
-          {section.items.map((i) => (
-            <li key={i.name}>
-              <strong>{i.name}</strong>
-              <span>{i.detail}</span>
-            </li>
-          ))}
+            {section.items.map((i) => (
+              <Tip as="li" key={i.name} text={i.detail}>
+                <strong>{i.name}</strong>
+              </Tip>
+            ))}
         </ol>
       )}
-    </section>
+    </>
+  );
+}
+
+function SectionFold({ section }: { section: StatSection }) {
+  return (
+    <Fold title={section.title} count={sectionCount(section)}>
+      <Section section={section} />
+    </Fold>
+  );
+}
+
+/** Title and name only; portrait, bio and dates appear on hover (tap on phone). */
+function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className={`leader${open ? ' open' : ''}`}
+      tabIndex={0}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      aria-expanded={open}
+    >
+      <small>{leader.title}</small>
+      <strong>{leader.name}</strong>
+      <div className="leader-pop" role="tooltip">
+        {leader.portrait && (
+          <figure>
+            <img src={leader.portrait} alt={`Portrait of ${leader.name}`} />
+            {leader.portraitCredit && <figcaption>{leader.portraitCredit}</figcaption>}
+          </figure>
+        )}
+        <div>
+          <strong>{leader.name}</strong>
+          <span className="leader-since">{leader.title} since {leader.since}{detail ? ` · ${detail}` : ''}</span>
+          {leader.bio && <p>{leader.bio}</p>}
+          {leader.wiki && <a className="source" href={leader.wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>✒ Wikipedia</a>}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -125,17 +284,16 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const majority = Math.floor(p.parliament.seats / 2) + 1;
   return (
     <>
-      <section className="ledger-section">
-        <h3>Court &amp; Crown</h3>
-        <div className="stat"><div className="stat-line"><span className="stat-label">System</span><span className="stat-dots" /><span className="stat-value">{p.system}</span></div></div>
-        <div className="ruler">
-          <div><small>{p.headOfState.title}</small><strong>{p.headOfState.name}</strong><span>since {p.headOfState.since}</span></div>
-          <div><small>{p.headOfGovernment.title}</small><strong>{p.headOfGovernment.name}</strong><span>{p.headOfGovernment.party} · since {p.headOfGovernment.since}</span></div>
-        </div>
-      </section>
 
-      <section className="ledger-section">
-        <h3>{p.parliament.name}</h3>
+      <Fold title="Court & Crown" count={2}>
+        <div className="stat"><span aria-hidden /><span className="stat-label">System</span><span className="stat-value">{p.system}</span></div>
+        <div className="ruler">
+          <LeaderCard leader={p.headOfState} />
+          <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
+        </div>
+      </Fold>
+
+      <Fold title={p.parliament.name} count={p.parliament.parties.length}>
         <Hemicycle parties={p.parliament.parties} total={p.parliament.seats} />
         <p className="intro center">
           {p.parliament.seats} seats · majority {majority} · government holds <b>{govSeats}</b>
@@ -155,57 +313,46 @@ function PoliticsView({ country }: { country: CountryProfile }) {
           ))}
         </ul>
         <SourceLink source={p.parliament.source} />
-      </section>
+      </Fold>
 
-      <section className="ledger-section">
-        <h3>Prevailing ideas</h3>
-        {p.ideas.map((i) => (
-          <div className="idea" key={i.title}>
-            <strong>{i.title}</strong>
-            <p>{i.text}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="ledger-section">
-        <h3>Laws of the realm</h3>
-        <ul className="laws">
-          {p.laws.map((l) => (
-            <li key={l.topic}>
-              <span className={`law-badge law-${l.status}`}>{l.status}</span>
-              <div>
-                <strong><Seal c={l.confidence} /> {l.topic}</strong>
-                {l.since && <span className="year">{l.since}</span>}
-                <p>{l.summary}</p>
-              </div>
-            </li>
+      <Fold title="Prevailing ideas" count={p.ideas.length}>
+          {p.ideas.map((i) => (
+            <Tip className="idea" key={i.title} text={i.text}>
+              <strong>{i.title}</strong>
+            </Tip>
           ))}
+      </Fold>
+
+      <Fold title="Laws of the realm" count={p.laws.length}>
+        <ul className="laws">
+            {p.laws.map((l) => (
+              <Tip as="li" key={l.topic} text={l.summary}>
+                <span className={`law-badge law-${l.status}`}>{l.status}</span>
+                <div>
+                  <strong><Seal c={l.confidence} /> {l.topic}</strong>
+                  {l.since && <span className="year">{l.since}</span>}
+                </div>
+              </Tip>
+            ))}
         </ul>
         <div className="source-list">
           {p.lawSources.map((s) => <SourceLink key={s.url} source={s} />)}
         </div>
-      </section>
+      </Fold>
     </>
   );
 }
 
-/** Picks one fact per calendar day (local time), offset per country so neighbours differ. */
-function factOfTheDay(country: CountryProfile): string | null {
-  if (!country.facts.length) return null;
-  const now = new Date();
-  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
-  return country.facts[(day + Number(country.id)) % country.facts.length];
-}
-
 function CultureView({ country }: { country: CountryProfile }) {
+  const god = useGodMode();
   const c = country.culture;
   const r = c.gastronomy.ranking;
   return (
     <>
-      <Section section={c.customs} />
 
-      <section className="ledger-section">
-        <h3>Gastronomy</h3>
+      <SectionFold section={c.customs} />
+
+      <Fold title="Gastronomy" count={c.gastronomy.dishes.length}>
         {r && (
           <div className="rank-medal">
             <div className="medal"><small>No.</small>{r.rank}</div>
@@ -217,34 +364,35 @@ function CultureView({ country }: { country: CountryProfile }) {
           </div>
         )}
         <ol className="roster">
-          {c.gastronomy.dishes.map((d) => (
-            <li key={d.name}><strong>{d.name}</strong><span>{d.detail}</span></li>
-          ))}
+            {c.gastronomy.dishes.map((d) => (
+              <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
+            ))}
         </ol>
-      </section>
+      </Fold>
 
-      <section className="ledger-section">
-        <h3>Music</h3>
-        {c.music.map((m) => (
-          <div className="idea" key={m.name}><strong>{m.name}</strong><p>{m.detail}</p></div>
-        ))}
-      </section>
+      <Fold title="Music" count={c.music.length}>
+          {c.music.map((m) => (
+            <Tip className="idea" key={m.name} text={m.detail}><strong>{m.name}</strong></Tip>
+          ))}
+      </Fold>
 
-      <section className="ledger-section">
-        <h3>Chronicle</h3>
+      <Fold title="Chronicle" count={c.history.length}>
         <ol className="timeline">
-          {c.history.map((h) => (
-            <li key={h.year}><span className="when">{h.year}</span><p>{h.event}</p></li>
-          ))}
+            {c.history.map((h) => (
+              <li key={h.year}><span className="when">{h.year}</span><p>{h.event}</p></li>
+            ))}
         </ol>
-      </section>
+      </Fold>
 
-      <section className="ledger-section">
-        <h3>Temperament</h3>
-        <p className="intro">How people tend to behave at work and in life, each on a 0–100 scale between two poles.</p>
+      <Fold title="Temperament" count={c.behaviour.dimensions.length}>
+        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles." />
         {c.behaviour.dimensions.map((d) => (
           <div className="dimension" key={d.id}>
-            <div className="dimension-head"><span>{d.name}</span><b>{d.score}</b></div>
+            {d.note ? (
+              <Tip className="dimension-head" text={`${d.note}${d.year ? ` (${d.year})` : ''}`}><span>{d.name}</span><b>{d.score}</b></Tip>
+            ) : (
+              <div className="dimension-head"><span>{d.name}</span><b>{d.score}</b></div>
+            )}
             <div className="dimension-row">
               <TemperamentIcon id={d.id} end="low" />
               <div className="dimension-track">
@@ -254,7 +402,7 @@ function CultureView({ country }: { country: CountryProfile }) {
               <TemperamentIcon id={d.id} end="high" />
             </div>
             <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
-            {(d.note || d.source) && (
+            {god && (d.note || d.source) && (
               <div className="stat-meta flush">
                 {d.year && <span className="year">{d.year}</span>}
                 {d.note && <span>{d.note}</span>}
@@ -265,11 +413,11 @@ function CultureView({ country }: { country: CountryProfile }) {
         ))}
         <SourceLink source={c.behaviour.source} />
         <div style={{ marginTop: '0.8rem' }}>
-          {c.behaviour.traits.map((t) => (
-            <div className="idea" key={t.title}><strong>{t.title}</strong><p>{t.text}</p></div>
-          ))}
+            {c.behaviour.traits.map((t) => (
+              <Tip className="idea" key={t.title} text={t.text}><strong>{t.title}</strong></Tip>
+            ))}
         </div>
-      </section>
+      </Fold>
     </>
   );
 }
@@ -280,27 +428,62 @@ function GeographyView({ country }: { country: CountryProfile }) {
     <>
       {g.sections.map((s, i) => (
         <div key={s.title}>
-          <Section section={s} />
+          <SectionFold section={s} />
           {i === 1 && g.climateNormals && (
-            <div className="ledger-section">
-              <h3>Climate of {g.climateNormals.city}</h3>
+            <Fold title={`Climate of ${g.climateNormals.city}`}>
               <ClimateChart normals={g.climateNormals} />
               <div className="stat-meta flush">
                 <span className="year">{g.climateNormals.period}</span>
                 <SourceLink source={g.climateNormals.source} />
               </div>
-            </div>
+            </Fold>
           )}
         </div>
       ))}
       {g.landscapes && (
-        <section className="ledger-section">
-          <h3>Landscapes</h3>
-          {g.landscapes.map((l) => (
-            <div className="idea" key={l.name}><strong>{l.name}</strong><p>{l.detail}</p></div>
-          ))}
-        </section>
+        <Fold title="Landscapes" count={g.landscapes.length}>
+            {g.landscapes.map((l) => (
+              <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
+            ))}
+        </Fold>
       )}
+    </>
+  );
+}
+
+/** Every source cited anywhere in a country's ledger, for God mode's "All sources" list. */
+function collectSources(value: unknown, out = new Map<string, Source>()): Map<string, Source> {
+  if (Array.isArray(value)) value.forEach((v) => collectSources(v, out));
+  else if (value && typeof value === 'object') {
+    const o = value as Record<string, unknown>;
+    if (typeof o.url === 'string' && typeof o.name === 'string') out.set(o.url, { name: o.name, url: o.url });
+    else Object.values(o).forEach((v) => collectSources(v, out));
+  }
+  return out;
+}
+
+/** The default view when a country opens: its basic stats at a glance, before any section is picked. */
+function OverviewView({ country }: { country: CountryProfile }) {
+  const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
+  const byLabel = (l: string) => all.find((s) => s.label === l);
+  const sections = [...country.economy, ...country.population, ...country.geography.sections];
+  const tiles = pickHeadlines(sections, ['population', 'gdpPerCapita', 'gdpGrowth', 'area', 'lifeExpectancy', 'unemployment'], 6);
+  const p = country.politics;
+  const facts: [string, string][] = [
+    ['Capital', country.capital],
+    [p.headOfGovernment.title, p.headOfGovernment.name],
+    ['System', p.system],
+    ...(['Languages', 'Currency'].map((l) => [l, byLabel(l)?.value]).filter((x): x is [string, string] => Boolean(x[1]))),
+  ];
+  return (
+    <>
+      <Headlines tiles={tiles} max={6} />
+      <dl className="overview-facts">
+        {facts.map(([k, v]) => (
+          <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
+        ))}
+      </dl>
+      <p className="overview-hint">Pick a section above to read more of the ledger.</p>
     </>
   );
 }
@@ -313,10 +496,15 @@ interface Props {
 }
 
 export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: Props) {
-  const [tab, setTab] = useState<Tab>('economy');
+  // No tab selected = the overview. Clicking the open tab again goes back to it.
+  const [tab, setTab] = useState<Tab | null>(null);
+  const god = useGodMode();
+  const fact = country ? factOfTheDay(country) : null;
+  // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
+  const modeKey = god ? 'god' : 'observer';
 
   return (
-    <aside className="panel" aria-label={`${country?.name ?? fallbackName} ledger`}>
+    <aside className={`panel${god ? ' god' : ''}`} aria-label={`${country?.name ?? fallbackName} ledger`}>
       <div className="panel-inner">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head">
@@ -332,10 +520,10 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
             Open trends &amp; world ranks
           </button>
         )}
-        {country && factOfTheDay(country) && (
+        {fact && (
           <div className="fact" title="Changes every day">
             <span className="fact-label">Fact of the day</span>
-            <p>{factOfTheDay(country)}</p>
+            <p>{fact}</p>
           </div>
         )}
 
@@ -348,20 +536,36 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
           <>
             <nav className="tabs">
               {TABS.map((t) => (
-                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>
+                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
                   {t.label}
                 </button>
               ))}
             </nav>
             <CountryCode.Provider value={country.iso3}>
-            <div className="ledger">
-              {tab === 'economy' && country.economy.map((s) => <Section key={s.title} section={s} />)}
-              {tab === 'politics' && <PoliticsView country={country} />}
-              {tab === 'population' && country.population.map((s) => <Section key={s.title} section={s} />)}
-              {tab === 'geography' && <GeographyView country={country} />}
-              {tab === 'culture' && <CultureView country={country} />}
-            </div>
+              <div className="ledger" key={(tab ?? 'overview') + modeKey}>
+                {tab === null && <OverviewView country={country} />}
+                {tab === 'economy' && (
+                  <>
+                    {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}
+                  </>
+                )}
+                {tab === 'politics' && <PoliticsView country={country} />}
+                {tab === 'population' && (
+                  <>
+                    {country.population.map((s) => <SectionFold key={s.title} section={s} />)}
+                  </>
+                )}
+                {tab === 'geography' && <GeographyView country={country} />}
+                {tab === 'culture' && <CultureView country={country} />}
+                {god && (
+                  <Fold title="All sources" count={collectSources(country).size}>
+                    <div className="source-list column">
+                      {[...collectSources(country).values()].map((s) => <SourceLink key={s.url} source={s} />)}
+                    </div>
+                  </Fold>
+                )}
+              </div>
             </CountryCode.Provider>
             <footer className="panel-foot">
               <span><Seal c="official" /> official</span>

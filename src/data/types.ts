@@ -15,6 +15,8 @@ export interface Stat {
   label: string;
   /** Links the stat to a world time series, for its world rank and trend chart */
   indicator?: IndicatorKey;
+  /** Lead with this stat in the tab's 3–4 headline numbers (otherwise picked automatically) */
+  headline?: boolean;
   value: string;
   year?: string;
   note?: string;
@@ -61,10 +63,24 @@ export interface Law {
   confidence: Confidence;
 }
 
+/** A head of state or government. Portrait and bio show on hover. */
+export interface Leader {
+  title: string;
+  name: string;
+  since: string;
+  /** Bundled image URL (import the file so Vite ships it) */
+  portrait?: string;
+  /** Who made the photo and its licence, shown under it */
+  portraitCredit?: string;
+  /** Two or three sentences, from the person's Wikipedia article */
+  bio?: string;
+  wiki?: string;
+}
+
 export interface Politics {
   system: string;
-  headOfState: { title: string; name: string; since: string };
-  headOfGovernment: { title: string; name: string; party: string; since: string };
+  headOfState: Leader;
+  headOfGovernment: Leader & { party: string };
   parliament: {
     name: string;
     seats: number;

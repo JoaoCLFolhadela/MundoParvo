@@ -1,4 +1,7 @@
 import type { Politics, Source } from '../../types';
+// Portraits from Wikimedia Commons (thumbnails of the photos used on each English Wikipedia article)
+import seguroPortrait from './portraits/seguro.jpg';
+import montenegroPortrait from './portraits/montenegro.jpg';
 
 const PARLIAMENT: Source = {
   name: 'Assembleia da República',
@@ -7,12 +10,24 @@ const PARLIAMENT: Source = {
 
 export const politics: Politics = {
     system: 'Semi-presidential parliamentary republic',
-    headOfState: { title: 'President', name: 'António José Seguro', since: '9 March 2026' },
+    headOfState: {
+      title: 'President',
+      name: 'António José Seguro',
+      since: '9 March 2026',
+      portrait: seguroPortrait,
+      portraitCredit: 'Ricardo Stuckert / Presidency of Brazil, via Wikimedia Commons',
+      bio: 'Socialist Party (PS) politician who won the 2026 presidential election. He led the PS as secretary-general from 2011 to 2014, when he was also leader of the opposition.',
+      wiki: 'https://en.wikipedia.org/wiki/Ant%C3%B3nio_Jos%C3%A9_Seguro',
+    },
     headOfGovernment: {
       title: 'Prime Minister',
       name: 'Luís Montenegro',
       party: 'PSD (Democratic Alliance)',
       since: 'April 2024',
+      portrait: montenegroPortrait,
+      portraitCredit: 'Frédéric Sierakowski / European Union, via Wikimedia Commons',
+      bio: 'Lawyer and politician who has led the Social Democratic Party (PSD) since 2022. He heads the 25th Constitutional Government.',
+      wiki: 'https://en.wikipedia.org/wiki/Lu%C3%ADs_Montenegro',
     },
     parliament: {
       name: 'Assembleia da República',
