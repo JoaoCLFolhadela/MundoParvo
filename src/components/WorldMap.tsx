@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
-import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
+import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
 import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
@@ -16,9 +16,21 @@ import { useIndicators } from '../hooks/useIndicators';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
 
-/** Zoom level at which a city appears: capitals first, then the biggest cities. */
+/**
+ * Zoom level at which a city appears. Natural Earth's scalerank (0 = most important) drives it, so
+ * the world view stays clean: only the great capitals at first, then other capitals, then big cities.
+ */
 const minZoom = (c: City) =>
-  c.c ? (c.r <= 1 ? 1.3 : 2) : c.p >= 5e6 ? 2.5 : c.p >= 2e6 ? 3.2 : c.p >= 1e6 ? 3.8 : c.p >= 5e5 ? 6 : 8;
+  c.c
+    ? c.r <= 0 ? 1.6 : c.r <= 2 ? 2.4 : c.r <= 3 ? 3.4 : 4.8
+    : c.r <= 1 ? 3 : c.r <= 2 ? 4.2 : c.r <= 3 ? 5.6 : c.r <= 4 ? 7.5 : 10;
+
+/** Free space (screen units) kept around every city label so they never crowd each other. */
+const LABEL_PAD_X = 10;
+const LABEL_PAD_Y = 3;
+
+/** Zoom snapped down to quarter-octave steps: city placement only recomputes when this changes. */
+const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 
 const WIDTH = 1000;
 const HEIGHT = 520;
@@ -106,8 +118,10 @@ function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['
 
 export function WorldMap({ selectedId, onSelect, god }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
-  const [transform, setTransform] = useState<ZoomTransform>(zoomIdentity);
+  // Zoom level snapped to steps; the live transform is written straight to the DOM, not to React state
+  const [kStep, setKStep] = useState(1);
   const [narrow, setNarrow] = useState(() => window.innerWidth < 700);
   const [hover, setHover] = useState<Hover | null>(null);
   const [modeChoice, setMode] = useState<MapMode['id']>('political');
@@ -120,13 +134,16 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     import('../data/generated/cities.json').then((m) => setCities(m.default as City[])).catch(() => {});
   }, []);
 
-  const { features, path, graticule, outline, projection } = useMemo(() => {
+  // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
+  const { features, paths, path, graticule, outline, projection } = useMemo(() => {
     const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
     const p = geoPath(projection);
+    const features = fc.features.filter((f) => f.properties.name !== 'Antarctica') as CountryFeature[];
     return {
-      features: fc.features.filter((f) => f.properties.name !== 'Antarctica') as CountryFeature[],
+      features,
+      paths: features.map((f) => p(f) ?? ''),
       path: p,
       graticule: p(geoGraticule10()) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
@@ -142,12 +159,33 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
 
   useEffect(() => {
     if (!svgRef.current) return;
+    let frame = 0;
+    let latest = zoomIdentity;
+    let step = 1;
+    // Apply at most once per animation frame: move the whole map with one transform and let CSS keep
+    // strokes, pins and labels at a constant on-screen size through the --k variable.
+    const apply = () => {
+      frame = 0;
+      const g = viewRef.current;
+      if (!g) return;
+      g.setAttribute('transform', latest.toString());
+      g.style.setProperty('--k', String(latest.k));
+      const s = zoomStep(latest.k);
+      if (s !== step) {
+        step = s;
+        setKStep(s);
+      }
+    };
     const behaviour = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, 12])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
-      .on('zoom', (e) => setTransform(e.transform));
+      .on('zoom', (e) => {
+        latest = e.transform;
+        if (!frame) frame = requestAnimationFrame(apply);
+      });
     zoomRef.current = behaviour;
     select(svgRef.current).call(behaviour);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
@@ -172,90 +210,99 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
   }, [selectedId, features, path, narrow]);
 
-  const strokeScale = 1 / transform.k;
-
-  // Cities shown at this zoom, most important first, skipping any whose label would overlap one already placed
-  const visibleCities = useMemo(() => {
-    const k = transform.k;
-    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
-    const out: { c: City; x: number; y: number }[] = [];
-    for (const c of cities) {
-      if (k < minZoom(c)) continue;
+  const projected = useMemo(
+    () => cities.flatMap((c) => {
       const pt = projection([c.x, c.y]);
-      if (!pt) continue;
-      const [x, y] = pt;
-      const box = { x0: x - 4 / k, y0: y - 7 / k, x1: x + (8 + c.n.length * (c.c ? 7.2 : 5.6)) / k, y1: y + 7 / k };
+      return pt ? [{ c, x: pt[0], y: pt[1], min: minZoom(c) }] : [];
+    }),
+    [cities, projection],
+  );
+
+  // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
+  // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so
+  // labels only gain space between steps.
+  const visibleCities = useMemo(() => {
+    const k = kStep;
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const out: typeof projected = [];
+    for (const p of projected) {
+      if (k < p.min) continue;
+      const { c, x, y } = p;
+      const box = {
+        x0: x - (4 + LABEL_PAD_X) / k,
+        y0: y - (7 + LABEL_PAD_Y) / k,
+        x1: x + (8 + c.n.length * (c.c ? 7.2 : 5.6) + LABEL_PAD_X) / k,
+        y1: y + (7 + LABEL_PAD_Y) / k,
+      };
       if (placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) continue;
       placed.push(box);
-      out.push({ c, x, y });
+      out.push(p);
     }
     return out;
-  }, [cities, projection, transform.k]);
-  const selected = features.find((f) => String(f.id) === selectedId);
+  }, [projected, kStep]);
+
+  const pins = useMemo(
+    () => features.filter((f) => String(f.id) in countries).map((f) => ({ id: String(f.id), at: path.centroid(f) })),
+    [features, path],
+  );
+  const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
+
+  // One set of listeners for all countries; the hovered country is read from the path's data attributes.
+  const onSelectRef = useRef(onSelect);
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
+  const countryAt = (e: MouseEvent) => {
+    const el = e.target as SVGElement;
+    return el.dataset.id ? { id: el.dataset.id, name: el.dataset.name ?? '' } : null;
+  };
+  const onMove = useCallback((e: MouseEvent) => {
+    const c = countryAt(e);
+    setHover(c ? { ...c, x: e.clientX, y: e.clientY } : null);
+  }, []);
+  const onLeave = useCallback(() => setHover(null), []);
+  const onClick = useCallback((e: MouseEvent) => {
+    const c = countryAt(e);
+    if (c) onSelectRef.current(c.id, c.name);
+  }, []);
+
+  const fills = useMemo(
+    () => features.map((f) => {
+      const id = String(f.id);
+      const iso3 = NUMERIC_TO_ISO3[id];
+      return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : colourFor(id);
+    }),
+    [features, scale],
+  );
 
   return (
     <div className="map-frame">
-      <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale ? " recoloured" : ""}`} role="img" aria-label="World map">
-        <defs>
-          <radialGradient id="sea" cx="50%" cy="45%" r="70%">
-            <stop offset="0%" stopColor="#4f7378" />
-            <stop offset="100%" stopColor="#2b4448" />
-          </radialGradient>
-          <filter id="paper" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
-            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0" />
-            <feComposite in2="SourceGraphic" operator="in" />
-          </filter>
-        </defs>
-        <g transform={transform.toString()}>
-          <path d={outline} fill="url(#sea)" />
-          <path d={graticule} fill="none" stroke="#9fc1bd" strokeOpacity={0.18} strokeWidth={0.6 * strokeScale} />
-          {features.map((f) => {
-            const id = String(f.id);
-            const charted = id in countries;
-            const iso3 = NUMERIC_TO_ISO3[id];
-            const fill = scale ? (iso3 && scale.colour[iso3]) || NO_DATA : colourFor(id);
-            return (
-              <path
-                key={id + f.properties.name}
-                d={path(f) ?? ''}
-                className={`country${charted ? ' charted' : ''}${id === selectedId ? ' selected' : ''}`}
-                fill={fill}
-                strokeWidth={0.5 * strokeScale}
-                onMouseMove={(e) => setHover({ id, name: f.properties.name, x: e.clientX, y: e.clientY })}
-                onMouseLeave={() => setHover(null)}
-                onClick={() => onSelect(id, f.properties.name)}
-              />
-            );
-          })}
-          {/* Banners over charted nations */}
-          {features
-            .filter((f) => String(f.id) in countries)
-            .map((f) => {
-              const [x, y] = path.centroid(f);
-              return (
-                <g key={'pin' + f.id} transform={`translate(${x},${y}) scale(${strokeScale})`} className="pin" pointerEvents="none">
-                  <circle r={5} fill="#c9a24a" stroke="#3a2a14" strokeWidth={1.2} />
-                  <circle r={2} fill="#3a2a14" />
-                </g>
-              );
-            })}
-          {/* Cities: appear progressively as the map zooms in */}
-          <g className="cities" pointerEvents="none">
-            {visibleCities.map(({ c, x, y }) => (
-              <g key={c.n + c.x} transform={`translate(${x},${y}) scale(${strokeScale})`} className={c.c ? 'city capital' : 'city'}>
-                {c.c ? <rect x={-3} y={-3} width={6} height={6} transform="rotate(45)" /> : <circle r={2.2} />}
-                <text x={5} y={3.5}>{c.n}</text>
+      <div className="map-box">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale ? ' recoloured' : ''}`} role="img" aria-label="World map">
+          <defs>
+            <radialGradient id="sea" cx="50%" cy="45%" r="70%">
+              <stop offset="0%" stopColor="#4f7378" />
+              <stop offset="100%" stopColor="#2b4448" />
+            </radialGradient>
+          </defs>
+          <g ref={viewRef} className="map-view">
+            <path d={outline} fill="url(#sea)" />
+            <path d={graticule} className="graticule" />
+            <Countries features={features} paths={paths} fills={fills} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            {/* Banners over charted nations */}
+            {pins.map(({ id, at: [x, y] }) => (
+              <g key={'pin' + id} style={screenSized(x, y)} className="pin" pointerEvents="none">
+                <circle r={5} fill="#c9a24a" stroke="#3a2a14" strokeWidth={1.2} />
+                <circle r={2} fill="#3a2a14" />
               </g>
             ))}
+            <Cities cities={visibleCities} />
+            {selectedIndex >= 0 && <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />}
+            <path d={outline} className="sphere-edge" />
           </g>
-          {selected && (
-            <path d={path(selected) ?? ''} fill="none" stroke="#f3d27a" strokeWidth={2 * strokeScale} pointerEvents="none" className="selected-outline" />
-          )}
-          <path d={outline} fill="none" stroke="#1d2b2d" strokeWidth={2 * strokeScale} />
-        </g>
-        <rect width={WIDTH} height={HEIGHT} filter="url(#paper)" pointerEvents="none" fill="#000" />
-      </svg>
+        </svg>
+        <PaperGrain narrow={narrow} />
+      </div>
       {hover && !narrow && <GlanceCard hover={hover} mode={mode} />}
       {god ? (
         <MapModes mode={mode} onMode={setMode} />
@@ -267,3 +314,68 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     </div>
   );
 }
+
+/** Keeps a marker at a fixed on-screen size wherever the map is zoomed (--k is the live zoom). */
+const screenSized = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px) scale(calc(1 / var(--k, 1)))` });
+
+interface CountriesProps {
+  features: CountryFeature[];
+  paths: string[];
+  fills: string[];
+  selectedId: string | null;
+  onMove: (e: MouseEvent) => void;
+  onLeave: () => void;
+  onClick: (e: MouseEvent) => void;
+}
+
+/** The heavy layer (every border on Earth). Memoised so it only re-renders when colours or the selection change. */
+const Countries = memo(function Countries({ features, paths, fills, selectedId, onMove, onLeave, onClick }: CountriesProps) {
+  return (
+    <g onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick}>
+      {features.map((f, i) => {
+        const id = String(f.id);
+        return (
+          <path
+            key={id + f.properties.name}
+            d={paths[i]}
+            data-id={id}
+            data-name={f.properties.name}
+            className={`country${id in countries ? ' charted' : ''}${id === selectedId ? ' selected' : ''}`}
+            fill={fills[i]}
+          />
+        );
+      })}
+    </g>
+  );
+});
+
+const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; y: number }[] }) {
+  return (
+    <g className="cities" pointerEvents="none">
+      {cities.map(({ c, x, y }) => (
+        <g key={c.n + c.x} style={screenSized(x, y)} className={c.c ? 'city capital' : 'city'}>
+          {c.c ? <rect x={-3} y={-3} width={6} height={6} transform="rotate(45)" /> : <circle r={2.2} />}
+          <text x={5} y={3.5}>{c.n}</text>
+        </g>
+      ))}
+    </g>
+  );
+});
+
+/**
+ * The paper grain sits in its own layer above the map. Being separate and static, the browser draws
+ * its (costly) noise filter once instead of on every frame of a zoom or pan.
+ */
+const PaperGrain = memo(function PaperGrain({ narrow }: { narrow: boolean }) {
+  return (
+    <svg className="paper-grain" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} aria-hidden>
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0" />
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+      {/* Oversized so the grain also covers the strips beyond the map's own aspect ratio */}
+      <rect x={-WIDTH} y={-HEIGHT} width={WIDTH * 3} height={HEIGHT * 3} filter="url(#paper)" fill="#000" />
+    </svg>
+  );
+});
