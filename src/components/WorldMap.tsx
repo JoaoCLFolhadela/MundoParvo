@@ -164,7 +164,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
     const offX = (rect.width - WIDTH * s) / 2;
     const offY = (rect.height - HEIGHT * s) / 2;
-    const screenX = narrow ? rect.width / 2 : (rect.width - 474) / 2;
+    const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
     const screenY = narrow ? rect.height * 0.16 : rect.height / 2;
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;

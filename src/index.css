@@ -113,7 +113,7 @@ button { font: inherit; cursor: pointer; }
 /* ---------- Ledger panel ---------- */
 .panel {
   position: absolute; top: 14px; right: 14px; bottom: 14px;
-  width: min(460px, calc(100% - 28px));
+  width: min(540px, calc(100% - 28px));
   padding: 7px;
   background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
   border: 2px solid var(--bronze-dark);
@@ -429,7 +429,8 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .map-frame { padding: 6px; }
   .world-map { border-width: 4px; }
   .map-legend { left: 14px; bottom: 14px; font-size: 0.78rem; }
-  .tabs button { font-size: 0.62rem; letter-spacing: 0.02em; }
+  .tabs button { font-size: 0.6rem; letter-spacing: 0; padding-inline: 0.1rem; overflow: hidden; text-overflow: ellipsis; }
+  .tabs { gap: 2px; padding-inline: 0.4rem; }
   .tabs button svg { display: none; }
   .panel-head { padding: 0.6rem 2.6rem 0.5rem 0.7rem; }
   .crest { width: 44px; height: 44px; font-size: 1.5rem; }
@@ -527,7 +528,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .panel.god .panel-inner { box-shadow: inset 0 0 40px rgba(110,75,30,0.45), 0 0 0 1px var(--bronze-light), 0 0 24px rgba(243,210,122,0.35); }
 
 .map-modes {
-  position: absolute; left: 28px; bottom: 26px; max-width: min(640px, calc(100% - 520px));
+  position: absolute; left: 28px; bottom: 26px; max-width: min(640px, calc(100% - 600px));
   padding: 0.4rem; display: flex; flex-direction: column; gap: 0.35rem;
   background: rgba(30,21,16,0.9); border: 1px solid var(--bronze-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.5);
 }
@@ -585,3 +586,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .intro-tip { display: inline-block; margin: 0 0 0.4rem; }
 .intro-tip .tip-pop { width: min(380px, 80vw); right: auto; font-style: italic; }
 .about { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }
+
+/* Keep icons from being squeezed by long labels */
+.tabs button { min-width: 0; white-space: nowrap; }
+.deep-dive svg, .mode-buttons button span, .fold-arrow { flex: none; }
