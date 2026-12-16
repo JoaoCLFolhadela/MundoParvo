@@ -107,12 +107,10 @@ function Capped({ cap = 5, children }: { cap?: number; children: ReactNode }) {
 }
 
 /**
- * A folded ledger section: just its title until opened. Open by default in God mode.
- * Keyed by mode at the call site, so switching modes resets it.
+ * A ledger section, open by default; its title folds it away.
  */
 function Fold({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
-  const god = useGodMode();
-  const [open, setOpen] = useState(god);
+  const [open, setOpen] = useState(true);
   return (
     <section className={`ledger-section fold${open ? ' open' : ''}`}>
       <h3>
@@ -167,12 +165,12 @@ const statTile = (s: Stat): Tile => ({
   detail: <><strong><Seal c={s.confidence} /> {s.label}: {s.value}</strong><StatMeta stat={s} /></>,
 });
 
-/** Picks the headline stats: marked ones first, then by preferred indicators, then in ledger order. */
-function pickHeadlines(sections: StatSection[], prefer: IndicatorKey[]): Tile[] {
+/** Picks the overview's headline stats: marked ones first, then by preferred indicators, then in ledger order. */
+function pickHeadlines(sections: StatSection[], prefer: IndicatorKey[], n = 4): Tile[] {
   const all = sections.flatMap((s) => s.stats ?? []);
   const marked = all.filter((s) => s.headline);
   const byIndicator = prefer.map((k) => all.find((s) => s.indicator === k)).filter((s): s is Stat => Boolean(s));
-  const picked = [...new Set([...marked, ...byIndicator, ...all])].slice(0, 4);
+  const picked = [...new Set([...marked, ...byIndicator, ...all])].slice(0, n);
   return picked.map(statTile);
 }
 
@@ -268,18 +266,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const p = country.politics;
   const govSeats = p.parliament.parties.filter((x) => x.inGovernment).reduce((a, x) => a + x.seats, 0);
   const majority = Math.floor(p.parliament.seats / 2) + 1;
-  const tiles: Tile[] = [
-    { label: p.headOfGovernment.title, value: p.headOfGovernment.name, sub: `${p.headOfGovernment.party} · since ${p.headOfGovernment.since}`,
-      detail: <p>{p.system}. {p.headOfState.title}: <b>{p.headOfState.name}</b> (since {p.headOfState.since}).</p> },
-    { label: 'Government seats', value: `${govSeats} of ${p.parliament.seats}`, sub: govSeats < majority ? 'minority' : 'majority',
-      detail: <p>A majority needs {majority} seats in the {p.parliament.name}. Last election {p.parliament.lastElection}.</p> },
-    { label: 'Next election', value: p.parliament.nextElection, sub: `last ${p.parliament.lastElection}` },
-    { label: 'Laws charted', value: String(p.laws.length), sub: `${p.laws.filter((l) => l.status === 'legal').length} legal`,
-      detail: <p>{p.laws.map((l) => `${l.topic}: ${l.status}`).join(' · ')}</p> },
-  ];
   return (
     <>
-      <Headlines tiles={tiles} />
 
       <Fold title="Court & Crown" count={2}>
         <div className="stat"><div className="stat-line"><span className="stat-label">System</span><span className="stat-dots" /><span className="stat-value">{p.system}</span></div></div>
@@ -347,18 +335,8 @@ function CultureView({ country }: { country: CountryProfile }) {
   const god = useGodMode();
   const c = country.culture;
   const r = c.gastronomy.ranking;
-  const dish = c.gastronomy.dishes[0];
-  const music = c.music[0];
-  const custom = c.customs.stats?.[0];
-  const tiles: Tile[] = [
-    ...(r ? [{ label: 'Cuisine', value: `${ordinal(r.rank)} of ${r.of}`, sub: 'TasteAtlas', detail: <p>{r.edition} <SourceLink source={r.source} /></p> }] : []),
-    ...(dish ? [{ label: 'Signature dish', value: dish.name, detail: <p>{dish.detail}</p> }] : []),
-    ...(music ? [{ label: 'Music', value: music.name, detail: <p>{music.detail}</p> }] : []),
-    ...(custom ? [statTile(custom)] : []),
-  ];
   return (
     <>
-      <Headlines tiles={tiles} />
 
       <SectionFold section={c.customs} />
 
@@ -444,7 +422,6 @@ function GeographyView({ country }: { country: CountryProfile }) {
   const g = country.geography;
   return (
     <>
-      <Headlines tiles={pickHeadlines(g.sections, ['area', 'forest'])} />
       {g.sections.map((s, i) => (
         <div key={s.title}>
           <SectionFold section={s} />
@@ -486,12 +463,9 @@ function collectSources(value: unknown, out = new Map<string, Source>()): Map<st
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
 function OverviewView({ country }: { country: CountryProfile }) {
   const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
-  const byIndicator = (k: IndicatorKey) => all.find((s) => s.indicator === k);
   const byLabel = (l: string) => all.find((s) => s.label === l);
-  const tiles = (['population', 'gdpPerCapita', 'gdpGrowth', 'area', 'lifeExpectancy', 'unemployment'] as IndicatorKey[])
-    .map(byIndicator)
-    .filter((s): s is Stat => Boolean(s))
-    .map(statTile);
+  const sections = [...country.economy, ...country.population, ...country.geography.sections];
+  const tiles = pickHeadlines(sections, ['population', 'gdpPerCapita', 'gdpGrowth', 'area', 'lifeExpectancy', 'unemployment'], 6);
   const p = country.politics;
   const facts: [string, string][] = [
     ['Capital', country.capital],
@@ -571,14 +545,12 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
                 {tab === null && <OverviewView country={country} />}
                 {tab === 'economy' && (
                   <>
-                    <Headlines tiles={pickHeadlines(country.economy, ['gdpPerCapita', 'gdpGrowth', 'unemployment', 'debt'])} />
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
                 {tab === 'politics' && <PoliticsView country={country} />}
                 {tab === 'population' && (
                   <>
-                    <Headlines tiles={pickHeadlines(country.population, ['population', 'lifeExpectancy', 'fertility'])} />
                     {country.population.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
