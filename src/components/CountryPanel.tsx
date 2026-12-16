@@ -60,21 +60,19 @@ function StatRow({ stat }: { stat: Stat }) {
   const god = useGodMode();
   const [open, setOpen] = useState(false);
   const hasMeta = Boolean(stat.year || stat.note || stat.source);
+  const expandable = hasMeta && !god;
   const shown = hasMeta && (god || open);
+  // Grid: seal | name (rank and details beneath it) | value
   return (
-    <div className={`stat${hasMeta && !god ? ' expandable' : ''}${shown ? ' open' : ''}`}>
-      <div
-        className="stat-line"
-        onClick={hasMeta && !god ? () => setOpen((o) => !o) : undefined}
-        role={hasMeta && !god ? 'button' : undefined}
-        aria-expanded={hasMeta && !god ? open : undefined}
-      >
-        <span className="stat-label">
-          <Seal c={stat.confidence} /> {stat.label}
-        </span>
-        <span className="stat-dots" />
-        <span className="stat-value">{stat.value}</span>
-      </div>
+    <div
+      className={`stat${expandable ? ' expandable' : ''}${shown ? ' open' : ''}`}
+      onClick={expandable ? () => setOpen((o) => !o) : undefined}
+      role={expandable ? 'button' : undefined}
+      aria-expanded={expandable ? open : undefined}
+    >
+      <Seal c={stat.confidence} />
+      <span className="stat-label">{stat.label}</span>
+      <span className="stat-value">{stat.value}</span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
@@ -285,7 +283,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
     <>
 
       <Fold title="Court & Crown" count={2}>
-        <div className="stat"><div className="stat-line"><span className="stat-label">System</span><span className="stat-dots" /><span className="stat-value">{p.system}</span></div></div>
+        <div className="stat"><span aria-hidden /><span className="stat-label">System</span><span className="stat-value">{p.system}</span></div>
         <div className="ruler">
           <LeaderCard leader={p.headOfState} />
           <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
