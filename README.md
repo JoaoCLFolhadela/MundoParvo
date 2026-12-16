@@ -1,0 +1,65 @@
+# Mundo Parvo — Atlas of Nations
+
+A simple, game-styled world map for checking up-to-date country statistics.
+Click a country to open its ledger with four sections: **Economy**, **Politics**, **Population** and **Culture**, plus a **Fact of the day** that changes daily.
+
+Portugal is the first fully charted nation. Other countries open an "uncharted" ledger for now.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
+
+## World data, rankings and trends
+
+`npm run data` downloads 2000–latest series for every country (World Bank; public debt from the IMF,
+or Eurostat if the IMF API refuses) into `src/data/generated/indicators.json`. The app uses it for:
+- the world-rank tag on ledger stats (e.g. "45th of 186"),
+- the **Trends** window: indicator list with sparklines, and a chart of the country vs the EU and the world median.
+
+Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE_USE_ENV_PROXY=1 npm run data`).
+
+## Deploy
+
+Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).
+
+## Stack
+
+- **Vite + React + TypeScript**: fast dev server, static build you can host anywhere.
+- **d3-geo + world-atlas (Natural Earth 1:50m)**: the map is plain SVG, no map service or API key.
+- **d3-zoom**: scroll to zoom, drag to pan; the camera flies to the selected country.
+- **Cinzel + EB Garamond** (Google Fonts) for the grand-strategy atlas look.
+
+## Data model
+
+Each country is a folder in `src/data/countries/` with one file per section
+(`economy.ts`, `politics.ts`, `population.ts`, `culture.ts`, `facts.ts`) assembled in its `index.ts`, typed by `src/data/types.ts`,
+and registered in `src/data/index.ts` under its ISO 3166-1 numeric code (Portugal = `620`),
+which is the id the map uses.
+
+Every figure carries a `confidence` flag, shown as a coloured seal in the UI:
+
+| Seal | Meaning |
+|------|---------|
+| green  | `official`: from a statistics office, government or parliament |
+| blue   | `computed`: calculated by us from official figures (the formula is in the note) |
+| amber  | `estimate`: approximate, still to be verified against a primary source |
+
+…and, where possible, a `source` link and a `year`.
+
+### Adding a country
+
+1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
+2. Set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
+3. Import its `index.ts` in `src/data/index.ts`.
+
+## Ideas for next steps
+
+See [IDEAS.md](IDEAS.md). Also:
+
+- Pull comparable indicators (GDP, debt, growth, population) automatically from the
+  World Bank / IMF / Eurostat APIs so every country gets a baseline ledger.
+- Map colouring modes ("colour the world by debt", "by growth").

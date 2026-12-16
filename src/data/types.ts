@@ -1,0 +1,128 @@
+import type { IndicatorKey } from './indicators';
+
+/** How trustworthy a figure is. Shown in the UI so estimates are never mistaken for official data. */
+export type Confidence =
+  | 'official' // taken from an official/primary source (stats office, government, parliament)
+  | 'computed' // derived by us from official figures (formula in `note`)
+  | 'estimate'; // approximate / secondary source, needs verification
+
+export interface Source {
+  name: string;
+  url: string;
+}
+
+export interface Stat {
+  label: string;
+  /** Links the stat to a world time series, for its world rank and trend chart */
+  indicator?: IndicatorKey;
+  value: string;
+  year?: string;
+  note?: string;
+  confidence: Confidence;
+  source?: Source;
+}
+
+/** A proportional bar, e.g. "share of GVA" or "age structure". Values are percentages. */
+export interface ShareBar {
+  title: string;
+  year?: string;
+  confidence: Confidence;
+  source?: Source;
+  segments: { label: string; value: number; color: string }[];
+}
+
+export interface StatSection {
+  title: string;
+  intro?: string;
+  stats?: Stat[];
+  bars?: ShareBar[];
+  /** Simple named list, e.g. largest companies */
+  items?: { name: string; detail: string }[];
+}
+
+export interface Party {
+  short: string;
+  name: string;
+  seats: number;
+  color: string;
+  ideology: string;
+  /** Left–right position used for seating in the hemicycle: -3 (far left) to +3 (far right) */
+  spectrum: number;
+  inGovernment?: boolean;
+}
+
+export type LawStatus = 'legal' | 'restricted' | 'banned';
+
+export interface Law {
+  topic: string;
+  status: LawStatus;
+  summary: string;
+  since?: string;
+  confidence: Confidence;
+}
+
+export interface Politics {
+  system: string;
+  headOfState: { title: string; name: string; since: string };
+  headOfGovernment: { title: string; name: string; party: string; since: string };
+  parliament: {
+    name: string;
+    seats: number;
+    lastElection: string;
+    nextElection: string;
+    source: Source;
+    parties: Party[];
+  };
+  ideas: { title: string; text: string }[];
+  laws: Law[];
+  lawSources: Source[];
+}
+
+export type TemperamentId =
+  | 'powerDistance' | 'individualism' | 'achievement' | 'uncertainty' | 'longTerm' | 'indulgence' | 'trust';
+
+export interface Culture {
+  customs: StatSection;
+  gastronomy: {
+    ranking?: { rank: number; of: number; edition: string; source: Source };
+    dishes: { name: string; detail: string }[];
+  };
+  music: { name: string; detail: string }[];
+  /** Short timeline of key events, oldest first */
+  history: { year: string; event: string }[];
+  behaviour: {
+    /** Cultural dimension scores, 0–100 */
+    /** Scores 0–100. `id` picks the icons shown at each end of the axis. */
+    dimensions: {
+      id: TemperamentId;
+      name: string;
+      score: number;
+      low: string;
+      high: string;
+      /** Set when a dimension comes from a different source than `behaviour.source` */
+      source?: Source;
+      year?: string;
+      note?: string;
+    }[];
+    source: Source;
+    traits: { title: string; text: string }[];
+  };
+}
+
+export interface CountryProfile {
+  /** ISO 3166-1 numeric code, as used by the world-atlas map ids */
+  id: string;
+  iso3: string;
+  name: string;
+  nativeName: string;
+  capital: string;
+  flag: string;
+  /** Date the profile was last reviewed (YYYY-MM-DD) */
+  updated: string;
+  economy: StatSection[];
+  politics: Politics;
+  population: StatSection[];
+  culture: Culture;
+  /** Pool for the "Fact of the Day"; one is picked per calendar day */
+  facts: string[];
+}
