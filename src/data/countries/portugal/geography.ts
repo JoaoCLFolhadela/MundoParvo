@@ -102,7 +102,7 @@ export const geography: Geography = {
         },
         {
           label: 'Exclusive economic zone',
-          value: '≈ 1.7 million km²',
+          value: '≈ 1.7 M km²',
           confidence: 'official',
           note: 'About 18 times the land area, one of the largest EEZs in Europe. A continental-shelf claim under UN review could take the sea area under Portuguese jurisdiction to about 4.1 million km².',
           source: EU_BLUE,
@@ -115,7 +115,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Highest on the mainland',
+          label: 'Highest (mainland)',
           value: '1,993 m',
           confidence: 'estimate',
           note: 'Torre, the summit plateau of the Serra da Estrela.',
@@ -126,7 +126,7 @@ export const geography: Geography = {
         },
         {
           label: 'Longest river',
-          value: 'Tagus (Tejo), 1,009 km',
+          value: 'Tagus, 1,009 km',
           confidence: 'estimate',
           note: 'Total length, most of it in Spain. It reaches the sea at Lisbon; 24,900 km² of its 79,800 km² basin lies in Portugal.',
           source: INFOPEDIA_TEJO,
@@ -152,7 +152,7 @@ export const geography: Geography = {
           note: 'Azores mostly temperate oceanic, wet all year; Madeira subtropical-Mediterranean, Funchal averages 20.0 °C (IPMA 1991–2020).',
         },
         {
-          label: 'Mean temperature (mainland)',
+          label: 'Mean temp. (mainland)',
           value: '16.5 °C',
           year: '2025',
           confidence: 'official',
@@ -160,8 +160,8 @@ export const geography: Geography = {
           source: IPMA_2025,
         },
         {
-          label: 'Rainfall, north vs south',
-          value: '1,147 mm vs 455 mm',
+          label: 'Rain, Porto / Faro',
+          value: '1,147 / 455 mm',
           year: '1991–2020',
           confidence: 'official',
           note: 'Annual normals for Porto (Pedras Rubras) and Faro. Minho is the wettest region, interior Baixo Alentejo the driest.',
@@ -211,7 +211,7 @@ export const geography: Geography = {
         },
         {
           label: 'Mean temperature range',
-          value: '≈ 7 °C to 18 °C',
+          value: '7–18 °C',
           year: '1961–1990',
           confidence: 'official',
           note: 'Annual mean from the high interior north and centre to the southern coast.',
@@ -239,7 +239,7 @@ export const geography: Geography = {
           source: PORDATA_FOREST,
         },
         {
-          label: 'Cork & holm oak (montado)',
+          label: 'Montado (cork & holm oak)',
           value: '1.06 million ha',
           year: '2015',
           confidence: 'official',
@@ -274,7 +274,7 @@ export const geography: Geography = {
           },
         },
         {
-          label: 'Protected land (mainland)',
+          label: 'Protected land',
           value: '22.5%',
           year: '2023',
           confidence: 'official',

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { CountryProfile, Confidence, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
+import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
 import { latestRank, ordinal, type IndicatorKey } from '../data/indicators';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
@@ -75,7 +75,7 @@ function StatRow({ stat }: { stat: Stat }) {
         {stat.label}
         {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
       </span>
-      <span className="stat-value">{stat.value}</span>
+      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}</span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
@@ -219,12 +219,66 @@ function Intro({ text }: { text: string }) {
   );
 }
 
+/** A company card: original crest with initials, sector, one key figure; caveats unfold on click. */
+function CompanyCard({ company: c }: { company: Company }) {
+  const [open, setOpen] = useState(false);
+  const more = Boolean(c.note || c.source || c.sourceName);
+  return (
+    <div className={`company${open ? ' open' : ''}`} onClick={more ? () => setOpen((o) => !o) : undefined} role={more ? 'button' : undefined} aria-expanded={more ? open : undefined}>
+      <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
+      <div className="company-body">
+        <div className="company-head">
+          <strong>{c.name}{more && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}</strong>
+          <span className="company-sector">{c.sector}</span>
+        </div>
+        <div className="company-figure"><b>{c.figure}</b> <span>{c.figureLabel}</span></div>
+        {c.detail && <div className="company-detail">{c.detail}</div>}
+        {open && (
+          <div className="stat-meta flush">
+            <Seal c={c.confidence} />
+            {c.note && <span>{c.note}</span>}
+            {c.source ? <SourceLink source={c.source} /> : c.sourceName && <span className="source">✒ {c.sourceName}</span>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** UNESCO World Heritage: picture cards; a click shows the story in place. */
+function HeritageCard({ site }: { site: HeritageSite }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <figure className={`heritage${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
+      <img src={site.image} alt={site.name} loading="lazy" />
+      <figcaption>
+        <strong>{site.name}</strong>
+        <span>{site.place} · {site.inscribed}</span>
+        {open && (
+          <>
+            <p>{site.detail}</p>
+            <span className="heritage-credit">
+              Photo: <a href={site.imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{site.imageCredit}</a>
+              {site.wiki && <> · <a href={site.wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
+            </span>
+          </>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
 function Section({ section }: { section: StatSection }) {
   return (
     <>
       {section.intro && <Intro text={section.intro} />}
       {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
+      {section.companies && (
+        <div className="companies">
+          {section.companies.map((c) => <CompanyCard key={c.name} company={c} />)}
+        </div>
+      )}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (
@@ -351,6 +405,15 @@ function CultureView({ country }: { country: CountryProfile }) {
     <>
 
       <SectionFold section={c.customs} />
+
+      {c.heritage && (
+        <Fold title="World Heritage">
+          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited <SourceLink source={c.heritage.source} /></p>
+          <div className="heritage-grid">
+            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
+          </div>
+        </Fold>
+      )}
 
       <Fold title="Gastronomy" count={c.gastronomy.dishes.length}>
         {r && (
