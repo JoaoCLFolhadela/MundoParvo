@@ -48,10 +48,6 @@ const KOPPEN: Source = {
 
 
 
-const DESTATIS_POWER: Source = {
-  name: 'Destatis / AGEB, gross electricity generation (Oct 2026)',
-  url: 'https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Energie/Erzeugung/Tabellen/bruttostromerzeugung.html',
-};
 
 
 const BERLIN_9120: Source = {
@@ -252,22 +248,6 @@ export const geography: Geography = {
           confidence: 'official',
           note: 'Share of land under Natura 2000 or national protection, counted once; much of it is loosely protected landscape. Natura 2000 alone covers 15.5% (BMUV); nature reserves and national parks 4.6% (UBA, 2020).',
           source: EUROSTAT_PROTECTED,
-        },
-        {
-          label: 'Renewable electricity',
-          value: '57.2%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Share of gross generation (509.8 TWh): wind 26.3%, solar 18.1%. Fraunhofer ISE puts renewables at 55.9% of public net generation.',
-          source: DESTATIS_POWER,
-        },
-        {
-          label: 'Top power source',
-          value: 'Wind, 26.3%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Share of gross generation. Solar followed with 18.1%, then natural gas 17.1% and lignite 14.5%; coal in all 20.3%. Fraunhofer ISE counts 132 TWh of wind, 26 TWh offshore.',
-          source: DESTATIS_POWER,
         },
       ],
       items: [

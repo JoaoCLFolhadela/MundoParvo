@@ -1,33 +1,90 @@
-import { latest, latestRank, type IndicatorData, type IndicatorKey } from './indicators';
+import { latest, type IndicatorData, type IndicatorKey } from './indicators';
+import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
+
+import type { LayerIconId } from '../components/LayerIcons';
+
+/**
+ * God mode's map layers live in categories, so the picker stays short however many layers exist.
+ * Adding a layer is one line in MAP_MODES: give it a category and (optionally) its own icon.
+ * A category with no layers yet is not shown.
+ */
+export type LayerCategoryId = 'land' | 'people' | 'faith' | 'economy' | 'energy' | 'military' | 'science' | 'culture';
+
+export interface LayerCategory {
+  id: LayerCategoryId;
+  label: string;
+  /** Tab name under the icon, when the full one is too long (the full one shows on hover) */
+  short?: string;
+  icon: LayerIconId;
+}
+
+export const LAYER_CATEGORIES: LayerCategory[] = [
+  { id: 'land', label: 'Land', icon: 'land' },
+  { id: 'people', label: 'People', icon: 'people' },
+  { id: 'faith', label: 'Faith and society', short: 'Faith', icon: 'faith' },
+  { id: 'economy', label: 'Economy', icon: 'economy' },
+  { id: 'energy', label: 'Energy', icon: 'energy' },
+  { id: 'military', label: 'Military and power', short: 'Military', icon: 'military' },
+  { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
+  { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
+];
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
-  /** 'density' is a picture layer rather than a colour per country (see density.ts) */
-  id: 'political' | 'density' | IndicatorKey;
+  /**
+   * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
+   * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts).
+   */
+  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | IndicatorKey | TriviaKey;
   label: string;
-  /** Short glyph for the mode button */
-  glyph: string;
+  category: LayerCategoryId;
+  /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
+  icon?: LayerIconId;
 }
 
 export const MAP_MODES: MapMode[] = [
-  { id: 'political', label: 'Political', glyph: '⚑' },
-  { id: 'gdpPerCapita', label: 'Wealth per person', glyph: '¤' },
-  { id: 'gdpGrowth', label: 'Growth', glyph: '↗' },
-  { id: 'population', label: 'Population', glyph: '☗' },
-  { id: 'density', label: 'Where people live', glyph: '⁂' },
-  { id: 'lifeExpectancy', label: 'Life expectancy', glyph: '♥' },
-  { id: 'hdi', label: 'Human development', glyph: '☀' },
-  { id: 'happiness', label: 'Happiness', glyph: '☺' },
-  { id: 'fertility', label: 'Births per woman', glyph: '✿' },
-  { id: 'unemployment', label: 'Unemployment', glyph: '⚒' },
-  { id: 'inflation', label: 'Inflation', glyph: '⚖' },
-  { id: 'forest', label: 'Forest cover', glyph: '♣' },
-  { id: 'debt', label: 'Public debt (EU)', glyph: '⛓' },
+  { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
+  { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree' },
+
+  { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
+  { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
+  { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
+  { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
+  { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
+  { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
+
+  { id: 'gdpPerCapita', label: 'Wealth per person', category: 'economy', icon: 'coins' },
+  { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
+  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
+  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
+  { id: 'debt', label: 'Public debt (EU)', category: 'economy', icon: 'chain' },
+
+  { id: 'religion', label: 'Religion', category: 'faith' },
+
+  { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
+  { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
+  { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
+
+  { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
+
+  { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
+  { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
+  { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'culture' },
+  { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'culture' },
+
 ];
+
+/** Modes that draw their own legend instead of the indicator ramp. */
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors']);
+
+export const modeIcon = (m: MapMode): LayerIconId =>
+  m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
 
 /** One hue (oxblood), parchment-light to dark: more = darker. */
 export const RAMP = ['#efe3c4', '#e3c99a', '#d6ab74', '#c48957', '#a8653f', '#86432c', '#5e2518'];
 export const NO_DATA = '#8b8478';
+/** Curiosity layers: a nation with none at all (no medals, no wins), in plain stone grey outside the warm scale */
+export const NONE = '#d3cdbf';
 
 export interface Choropleth {
   /** ISO3 → ramp colour */
@@ -36,34 +93,52 @@ export interface Choropleth {
   breaks: number[];
   min: number;
   max: number;
+  /** Paint and list "none" (curiosity layers where absence means zero) */
+  none?: boolean;
 }
 
-/** Quantile classes over every real country's latest value. */
+/** Quantile classes over every real country's latest value. Zeros on curiosity layers are "none", outside the scale. */
 export function choropleth(data: IndicatorData, key: string): Choropleth | null {
-  const ind = data.indicators[key];
+  const ind = layerIndicator(data, key);
   if (!ind) return null;
+  const mode = key.split('/')[0];
+  const trivia = isTrivia(mode);
   const vals: [string, number][] = [];
+  const colour: Record<string, string> = {};
   for (const [iso, s] of Object.entries(ind.series)) {
-    if (!(iso in data.countries)) continue;
+    if (!trivia && !(iso in data.countries)) continue;
     const p = latest(s);
-    if (p) vals.push([iso, p[1]]);
+    if (!p) continue;
+    if (trivia && p[1] === 0) colour[iso] = NONE;
+    else vals.push([iso, p[1]]);
   }
   if (!vals.length) return null;
   const sorted = vals.map((v) => v[1]).sort((a, b) => a - b);
   const n = RAMP.length;
-  const breaks = RAMP.map((_, i) => sorted[Math.min(sorted.length - 1, Math.floor(((i + 1) * sorted.length) / n) - 1)]);
-  const colour: Record<string, string> = {};
+  const breaks = RAMP.map((_, i) => sorted[Math.max(0, Math.min(sorted.length - 1, Math.floor(((i + 1) * sorted.length) / n) - 1))]);
   for (const [iso, v] of vals) {
     const step = breaks.findIndex((b) => v <= b);
-    colour[iso] = RAMP[step < 0 ? n - 1 : step];
+    // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
+    colour[iso] = RAMP[sorted[0] === sorted[sorted.length - 1] || step < 0 ? n - 1 : step];
   }
-  return { colour, breaks, min: sorted[0], max: sorted[sorted.length - 1] };
+  return { colour, breaks, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
 }
 
-/** Latest value + world rank, for the hover glance card. */
+/** Latest value + world rank (ties share a rank), for the hover glance card. */
 export function glance(data: IndicatorData, key: string, iso3: string) {
-  const ind = data.indicators[key];
+  const ind = layerIndicator(data, key);
   const p = latest(ind?.series[iso3]);
   if (!ind || !p) return null;
-  return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank: latestRank(data, key, iso3) };
+  const trivia = isTrivia(key.split('/')[0]);
+  let higher = 0;
+  let of = 0;
+  for (const [iso, s] of Object.entries(ind.series)) {
+    if (!trivia && !(iso in data.countries)) continue;
+    const q = latest(s);
+    if (!q || q[0] !== p[0] || (trivia && q[1] === 0)) continue;
+    of++;
+    if (q[1] > p[1]) higher++;
+  }
+  const rank = p[1] === 0 && trivia ? undefined : { rank: higher + 1, of };
+  return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank };
 }

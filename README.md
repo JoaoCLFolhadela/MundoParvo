@@ -42,6 +42,9 @@ Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE
 and draws `public/density/` (a half-size base plus full-size tiles), the "Where people live" layer in God mode, already in the map's
 projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live in `src/data/density.ts`.
 
+`npm run energy` downloads electricity and energy series and each country's power mix (Our World in Data,
+CC BY 4.0) and the nuclear reactor list (GeoNuclearData, ODbL) into `src/data/generated/energy.json`.
+
 ## Deploy
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).

@@ -26,6 +26,30 @@ const SYMBOLS: Record<ReligionIconId, React.ReactNode> = {
       <path d="M17.6 9.6l.62 1.62 1.73.08-1.35 1.08.46 1.67-1.46-.95-1.45.95.46-1.67-1.35-1.08 1.73-.08z" />
     </>
   ),
+  // Trident (trishula)
+  hindu: (
+    <>
+      <path d="M10.9 7.5h2.2V20.5h-2.2z" />
+      <path d="M12 3.2l1.6 3.2h-3.2z" />
+      <path d="M5.6 6.4c.2 3.6 2.4 5.6 6.4 5.6s6.2-2 6.4-5.6l-1.9-.1c-.2 2.4-1.6 3.7-4.5 3.7s-4.3-1.3-4.5-3.7z" />
+      <path d="M5.6 6.4l-1-2.2 2.9.2zM18.4 6.4l1-2.2-2.9.2z" />
+    </>
+  ),
+  // Lotus
+  buddhist: (
+    <>
+      <path d="M12 5c2 2.2 2.6 5.6 0 9.6-2.6-4-2-7.4 0-9.6z" />
+      <path d="M4.4 9.4c3 .2 5.8 2 6.9 5.8-3.4.4-6.2-1.6-6.9-5.8zM19.6 9.4c-3 .2-5.8 2-6.9 5.8 3.4.4 6.2-1.6 6.9-5.8z" />
+      <path d="M5 16.2h14c-1.2 2.2-3.8 3.3-7 3.3s-5.8-1.1-7-3.3z" />
+    </>
+  ),
+  // Six-pointed star
+  jewish: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M12 4.2l6.8 11.7H5.2z" />
+      <path d="M12 19.8L5.2 8.1h13.6z" />
+    </g>
+  ),
   // Eight-spoked wheel, for the many other faiths
   other: (
     <g fill="none" stroke="currentColor" strokeLinecap="round">

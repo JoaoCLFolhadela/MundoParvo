@@ -87,12 +87,21 @@ show it as an indicative ratio, marked as computed.
 | [Eurostat](https://ec.europa.eu/eurostat/databrowser/) | Same figure for every EU country: median age and age bands (`demo_pjanind`), residents by citizenship (`migr_pop1ctz`) and birthplace (`migr_pop3ctb`), value added by firm size (`sbs_sc_ovw`), protected land (`env_bio4`) | JSON API `ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}` | No | CC BY 4.0 |
 | [Kontur Population 2023](https://data.humdata.org/dataset/kontur-population-dataset) | People per H3 hexagon (about 36 km² at resolution 6), from GHSL, Facebook HRSL, Microsoft Buildings and OpenStreetMap. Used for God mode's "Where people live" layer (`npm run density`) | `.gpkg.gz` on Kontur's public S3 bucket | No | CC BY 4.0 |
 
+### Energy
+
+| Source | What | Access | Key? | Licence |
+|---|---|---|---|---|
+| [Our World in Data energy dataset](https://github.com/owid/energy-data) | Electricity produced, per person, by source (Ember, Energy Institute), and energy use per person, 1985 on. Used for the Energy layers and the ledger's Energy rows (`npm run energy`). The repo is archived (last update Apr 2026); the new release on catalog.ourworldindata.org was not reachable from the build sandbox | CSV on raw.githubusercontent.com | No | CC BY 4.0 |
+| [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) | Every power reactor with coordinates, status and capacity, from IAEA PRIS. Last updated March 2024, so reactors connected since then still show as being built | JSON on raw.githubusercontent.com | No | ODbL 1.0 (database), DbCL (contents) |
+| [IAEA PRIS](https://pris.iaea.org/) | The official reactor register: use it to check or refresh the reactor layer (427 working, 75 being built in Aug 2026 per Wikipedia) | Web pages (blocked from the build sandbox) | No | IAEA terms |
+
 ### Culture and character
 
 | Source | Data | Access | Key | Licence |
 |---|---|---|---|---|
 | [Hofstede data matrix](https://geerthofstede.com/research-and-vsm/dimension-data-matrix/) | Six dimensions, ~100 countries | xls, csv | No | Research use free; commercial: ask |
 | [World Values Survey](https://www.worldvaluessurvey.org) | Values, trust, Inglehart–Welzel map | Download after registration | Registration | Non-commercial |
+| [Pew Research Center, Religious Composition by Country 2010–2020](https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/) | Seven religious groups for 201 countries, 2020. Used for God mode's "Religion" layer (`npm run religion`, read from the table on Wikipedia's [Religions by country](https://en.wikipedia.org/wiki/Religions_by_country), as pewresearch.org is not reachable from the build sandbox) | Wikipedia API | No | Pew terms: free use with attribution |
 | [World Happiness Report 2026](https://worldhappiness.report/data-sharing/) | Life evaluations and factors | xlsx | No | CC BY 4.0 |
 | [CAF World Giving Report](https://cafamerica.org/reports/world-giving-report/) | Generosity by country | Report | – | **(check)** |
 | [TasteAtlas](https://www.tasteatlas.com) | Cuisine ranking | Web only | – | Proprietary: store the yearly top list with credit and link |
@@ -106,6 +115,7 @@ show it as an indicative ratio, marked as computed.
 
 | Source | Data | Access | Licence |
 |---|---|---|---|
+| [English Wikipedia](https://en.wikipedia.org) | Positions, opening years and stories of God mode's landmarks: spaceports, military bases, telescopes and great experiments (`src/data/landmarks.ts`, hand-checked Dec 2026; each card links its article) | Wikipedia API | CC BY-SA 4.0 (facts restated in our own words) |
 | [Natural Earth](https://www.naturalearthdata.com) | Country borders at 1:10m, 50m, 110m | Shapefile, GeoJSON | Public domain |
 | [world-atlas](https://github.com/topojson/world-atlas) | TopoJSON from Natural Earth (used now) | npm | ISC |
 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) | World borders by year (1492, 1880, 1938...) | GeoJSON on GitHub | GPL-3.0 |
