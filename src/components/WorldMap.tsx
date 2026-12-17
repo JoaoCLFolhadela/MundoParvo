@@ -15,7 +15,7 @@ import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../d
 import { useIndicators } from '../hooks/useIndicators';
 import { LocalMoney } from './LocalMoney';
 
-interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
+interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
 
 /**
  * Zoom level at which a city appears. Natural Earth's scalerank (0 = most important) drives it, so
@@ -23,7 +23,7 @@ interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number
  */
 const minZoom = (c: City) =>
   c.c
-    ? c.r <= 0 ? 1.6 : c.r <= 2 ? 2.4 : c.r <= 3 ? 3.4 : 4.8
+    ? c.r <= 0 ? 1.6 : c.r <= 2 ? 2.4 : c.r <= 4 ? 3.4 : 4.8
     : c.r <= 1 ? 3 : c.r <= 2 ? 4.2 : c.r <= 3 ? 5.6 : c.r <= 4 ? 7.5 : 10;
 
 /** Free space (screen units) kept around every city label so they never crowd each other. */
@@ -214,13 +214,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
   }, [selectedId, features, path, narrow]);
 
-  const projected = useMemo(
-    () => cities.flatMap((c) => {
+  // A country's capital always appears first: no other city of that country shows before it
+  // (otherwise Geneva would stand in for Bern at the European view).
+  const projected = useMemo(() => {
+    const capitalZoom = new Map<string, number>();
+    for (const c of cities) if (c.c) capitalZoom.set(c.a, Math.min(capitalZoom.get(c.a) ?? Infinity, minZoom(c)));
+    return cities.flatMap((c) => {
       const pt = projection([c.x, c.y]);
-      return pt ? [{ c, x: pt[0], y: pt[1], min: minZoom(c) }] : [];
-    }),
-    [cities, projection],
-  );
+      const min = c.c ? minZoom(c) : Math.max(minZoom(c), capitalZoom.get(c.a) ?? 0);
+      return pt ? [{ c, x: pt[0], y: pt[1], min }] : [];
+    });
+  }, [cities, projection]);
 
   // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
   // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so
