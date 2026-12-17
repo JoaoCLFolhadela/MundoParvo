@@ -988,3 +988,39 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .sources-head h3 { font-size: 0.88rem; letter-spacing: 0.06em; white-space: nowrap; }
   .sources-back { white-space: nowrap; font-size: 0.62rem; }
 }
+
+/* God mode: religion map mode and landmark layers */
+.faith-legend { display: flex; flex-wrap: wrap; gap: 0.15rem 0.7rem; font-size: 0.8rem; color: var(--parchment); padding: 0 0.2rem; }
+.faith-legend span { display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.map-tooltip .glance-faith b { display: flex; align-items: center; gap: 0.3rem; margin-right: 0.5rem; font-size: 0.85rem; }
+.landmark-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; font-size: 0.8rem; }
+.landmark-toggles .hint { font-style: italic; color: var(--parchment-dark); padding: 0 0.2rem; }
+.landmark-toggles button {
+  display: flex; align-items: center; gap: 0.3rem; padding: 0.12rem 0.5rem 0.12rem 0.25rem;
+  font-family: var(--display); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em;
+  color: var(--parchment-dark); background: rgba(0,0,0,0.25); border: 1px dashed var(--bronze-dark); border-radius: 999px; cursor: pointer;
+}
+.landmark-toggles button .landmark-badge { opacity: 0.55; filter: grayscale(0.7); }
+.landmark-toggles button:hover { color: var(--bronze-light); }
+.landmark-toggles button.active { color: #fff3cf; border-style: solid; border-color: var(--bronze-light); background: rgba(243,210,122,0.14); }
+.landmark-toggles button.active .landmark-badge { opacity: 1; filter: none; }
+.landmark { cursor: pointer; }
+.landmark-hit { fill: transparent; }
+.landmark:hover .pin-rim { stroke: #fff3cf; }
+.landmark.active .pin-rim { stroke: #f3d27a; }
+.landmark-card .belt-card-head strong { display: flex; align-items: center; gap: 0.35rem; }
+.landmark-card .landmark-meta { font-size: 0.78rem; }
+.landmark-wiki { align-self: flex-end; font-family: var(--display); font-size: 0.68rem; letter-spacing: 0.08em; color: #6b2a1d; }
+@media (max-width: 700px) {
+  .landmark-toggles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .landmark-toggles button { flex: none; white-space: nowrap; }
+  .faith-legend { font-size: 0.74rem; gap: 0.1rem 0.5rem; }
+}
+.landmark-name {
+  font-family: var(--body); font-style: italic; font-weight: 600; font-size: 10.5px;
+  fill: #2b1d12; paint-order: stroke; stroke: rgba(244,236,218,0.92); stroke-width: 3px; stroke-linejoin: round;
+}
+.layer-source.inline { margin-left: auto; align-self: center; }
+@media (max-width: 700px) {
+  .faith-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
