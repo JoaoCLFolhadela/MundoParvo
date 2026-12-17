@@ -183,8 +183,9 @@ function Section({ section }: { section: StatSection }) {
         </div>
       )}
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
-      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
+      {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
+      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (
@@ -403,26 +404,27 @@ function CultureView({ country }: { country: CountryProfile }) {
 
 function GeographyView({ country }: { country: CountryProfile }) {
   const g = country.geography;
+  // Order: Territory, Climate (+ its chart), Terrain (+ the landscapes it shapes), Land & resources
   return (
     <>
-      {g.sections.map((s, i) => (
+      {g.sections.map((s) => (
         <div key={s.title}>
           <SectionFold section={s} />
-          {i === 1 && g.climateNormals && (
+          {s.title === 'Climate' && g.climateNormals && (
             <Fold title={`Climate of ${g.climateNormals.city}`}>
               <ClimateChart normals={g.climateNormals} />
               <div className="stat-meta flush"><span className="year">{g.climateNormals.period}</span></div>
             </Fold>
           )}
+          {s.title === 'Terrain' && g.landscapes && (
+            <Fold title="Landscapes" count={g.landscapes.length}>
+                {g.landscapes.map((l) => (
+                  <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
+                ))}
+            </Fold>
+          )}
         </div>
       ))}
-      {g.landscapes && (
-        <Fold title="Landscapes" count={g.landscapes.length}>
-            {g.landscapes.map((l) => (
-              <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
-            ))}
-        </Fold>
-      )}
     </>
   );
 }
