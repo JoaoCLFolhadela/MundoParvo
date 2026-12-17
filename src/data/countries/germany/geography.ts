@@ -273,10 +273,10 @@ export const geography: Geography = {
         },
         {
           label: 'Wind power',
-          value: '≈ 132 TWh',
+          value: '132 TWh',
           year: '2025',
           confidence: 'estimate',
-          note: 'Net public generation, the largest single source: about 106 TWh onshore, 26 TWh offshore. Solar (≈ 87 TWh) overtook lignite for the first time.',
+          note: 'Net public generation, the largest single source: about 106 TWh onshore, 26 TWh offshore. Solar (about 87 TWh) overtook lignite for the first time.',
           source: ISE_2025,
         },
         {

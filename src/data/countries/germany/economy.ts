@@ -69,7 +69,7 @@ export const economy: StatSection[] = [
         },
         {
           label: 'GDP per person', indicator: 'gdpPerCapita',
-          value: '≈ €54,250',
+          value: '€54,250',
           year: '2025',
           confidence: 'computed',
           note: '€4,529.7 billion ÷ 83.5 million people (end of 2025).',
@@ -140,31 +140,31 @@ export const economy: StatSection[] = [
         {
           name: 'Volkswagen', logo: volkswagenLogo, initials: 'VW', color: '#1b3f73', sector: 'Cars',
           figure: '€321.9 bn', figureLabel: 'sales 2025', detail: 'VW, Audi, Porsche, Škoda, Seat; profit €6.9 bn',
-          note: 'Sales worldwide ≈ 7.1% of GDP in size, mostly made abroad. Profit fell 44% on US tariffs and Porsche costs.',
+          note: 'Sales worldwide is about 7.1% of GDP in size, mostly made abroad. Profit fell 44% on US tariffs and Porsche costs.',
           confidence: 'official', sourceName: 'Volkswagen Group 2025 results',
         },
         {
           name: 'Allianz', logo: allianzLogo, initials: 'A', color: '#003781', sector: 'Insurance',
           figure: '€186.9 bn', figureLabel: 'business volume 2025', detail: 'Record operating profit €17.4 bn',
-          note: 'Insurers have no "sales": this is total business volume (premiums and fees). ≈ 4.1% of GDP in size.',
+          note: 'Insurers have no "sales": this is total business volume (premiums and fees). About 4.1% of GDP in size.',
           confidence: 'official', sourceName: 'Allianz 12M 2025 results',
         },
         {
           name: 'Schwarz Group', initials: 'S', color: '#0050aa', sector: 'Food retail',
           figure: '€185.6 bn', figureLabel: 'sales 2025', detail: 'Lidl and Kaufland; family-owned',
-          note: '≈ 4.1% of GDP in size, but most sales are abroad (Lidl €140.2 bn, Kaufland €36.7 bn). Year to February 2026.',
+          note: '4.1% of GDP in size, but most sales are abroad (Lidl €140.2 bn, Kaufland €36.7 bn). Year to February 2026.',
           confidence: 'official', sourceName: 'Schwarz Group, Jun 2026',
         },
         {
           name: 'BMW', logo: bmwLogo, initials: 'BMW', color: '#1c69d4', sector: 'Cars',
           figure: '€133.5 bn', figureLabel: 'revenue 2025', detail: 'BMW, Mini, Rolls-Royce; profit €7.5 bn',
-          note: 'Revenue worldwide ≈ 2.9% of GDP in size; profit ≈ 0.2% of GDP.',
+          note: 'Revenue worldwide is about 2.9% of GDP in size; profit about 0.2% of GDP.',
           confidence: 'official', sourceName: 'BMW Group, Mar 2026',
         },
         {
           name: 'Mercedes-Benz', logo: mercedesLogo, initials: 'MB', color: '#333333', sector: 'Cars',
           figure: '€132.2 bn', figureLabel: 'revenue 2025', detail: 'Adjusted operating profit €8.2 bn',
-          note: 'Revenue worldwide ≈ 2.9% of GDP in size, down 9% on 2024.',
+          note: 'Revenue worldwide is about 2.9% of GDP in size, down 9% on 2024.',
           confidence: 'official', sourceName: 'Mercedes-Benz Group, Feb 2026',
         },
       ],
@@ -187,7 +187,7 @@ export const economy: StatSection[] = [
       stats: [
         {
           label: 'Top 5 firms',
-          value: '≈ 21% of GDP',
+          value: '21% of GDP',
           year: '2025',
           confidence: 'computed',
           note: '(€321.9 + 186.9 + 185.6 + 133.5 + 132.2 bn) = €960 bn in worldwide sales ÷ GDP of €4,530 bn. Much is earned abroad.',
@@ -198,7 +198,7 @@ export const economy: StatSection[] = [
           value: '13.9%',
           year: '2024',
           confidence: 'official',
-          note: '≈ €309 bn of ≈ €2,227 bn value added by all firms, in real terms. Value added, not sales.',
+          note: 'About €309 bn of the €2,227 bn value added by all firms, in real terms. Value added, not sales.',
           source: MONOPOLKOMMISSION_2026,
         },
       ],

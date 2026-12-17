@@ -102,7 +102,7 @@ export const geography: Geography = {
         },
         {
           label: 'Exclusive economic zone',
-          value: '≈ 1.7 M km²',
+          value: '1.7 M km²',
           confidence: 'official',
           note: 'About 18 times the land area, one of the largest EEZs in Europe. A continental-shelf claim under UN review could take the sea area under Portuguese jurisdiction to about 4.1 million km².',
           source: EU_BLUE,
@@ -187,7 +187,7 @@ export const geography: Geography = {
         },
         {
           label: 'Burned area',
-          value: '≈ 270,000 ha',
+          value: '270,000 ha',
           year: '2025',
           confidence: 'estimate',
           note: 'Preliminary, to 30 November. 4th worst year this century; hot, dry summers make wildfires a recurring threat.',
