@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { formatValue, latest, latestRank, medianSeries, ordinal, rankIn, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
 import { TrendChart, type Line } from './TrendChart';
-import { LocalMoney } from './LocalMoney';
+import { useMoney } from '../hooks/useCurrency';
 
 const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
@@ -48,6 +48,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
   const [showEU, setShowEU] = useState(false);
   const [showWorld, setShowWorld] = useState(false);
   const ind = data.indicators[key];
+  const money = useMoney();
 
   // Year range: limited to the years this country has data for
   const own = ind?.series[iso3] ?? [];
@@ -87,7 +88,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
               return (
                 <button key={k} className={k === key ? 'active' : ''} onClick={() => setKey(k)}>
                   <span className="tl-name">{it.label}</span>
-                  <span className="tl-value">{l ? formatValue(l[1], it.unit, true) : '–'}</span>
+                  <span className="tl-value">{l ? formatValue(l[1], it.unit, true, money) : '–'}</span>
                   <Sparkline points={s} color={COUNTRY_COLOR} />
                   <Delta points={s} unit={it.unit} />
                 </button>
@@ -100,7 +101,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
         <div className="trend-head">
           <div>
             <h3>{ind.label}</h3>
-            {last && <div className="big-value">{formatValue(last[1], ind.unit)} {ind.unit === 'eur' && <LocalMoney eur={last[1]} />} <span className="year">{last[0]}</span></div>}
+            {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} <span className="year">{last[0]}</span></div>}
           </div>
           {rank && (
             <div className="rank-medal small">
@@ -147,14 +148,14 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
                 {lines[0].points.slice().reverse().map(([y]) => (
                   <tr key={y}><td>{y}</td>{lines.map((l) => {
                     const v = valueAt(l.points, y);
-                    return <td key={l.name}>{v === undefined ? '–' : formatValue(v, ind.unit)}</td>;
+                    return <td key={l.name}>{v === undefined ? '–' : formatValue(v, ind.unit, false, money)}</td>;
                   })}</tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : (
-          <TrendChart lines={lines} unit={ind.unit} />
+          <TrendChart lines={lines} unit={ind.unit} money={money} />
         )}
         <p className="trend-source">
           Source: <a className="source" href={ind.source.url} target="_blank" rel="noreferrer">{ind.source.name}</a>
