@@ -133,6 +133,7 @@ function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: Map
 }
 
 /** Legend for the density layer: the ink ramp, then the story of whichever named belt is picked. */
+/** Lists only the famous belts (the rest are named on the map as you zoom), so the legend stays short. */
 function DensityLegend({ region, belts, onPick }: BeltPick) {
   return (
     <div className="density-legend">
@@ -147,17 +148,13 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
           ))}
         </div>
       </div>
-      {region ? (
-        <p className="region-note">
-          <b>{region.name}.</b> {region.note}
-          <button className="region-close" onClick={() => onPick(null)} aria-label="Clear the highlight">×</button>
-        </p>
-      ) : (
-        <p className="region-note belt-list">
-          <span className="hint">Crowded belts:</span>
-          {belts.map(({ r }) => <button key={r.name} onClick={() => onPick(r)}>{r.name}</button>)}
-        </p>
-      )}
+      <p className="region-note belt-list">
+        <span className="hint">Crowded belts:</span>
+        {belts.filter(({ r }) => r.minZoom <= 1).map(({ r }) => (
+          <button key={r.name} className={r === region ? 'active' : ''} onClick={() => onPick(r === region ? null : r)}>{r.name}</button>
+        ))}
+        {region && <button className="region-close" onClick={() => onPick(null)} aria-label="Clear the highlight">×</button>}
+      </p>
       <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{DENSITY_SOURCE.name}, CC BY 4.0</a>
     </div>
   );
@@ -171,6 +168,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const [kStep, setKStep] = useState(1);
   const [narrow, setNarrow] = useState(() => window.innerWidth < 700);
   const [hover, setHover] = useState<Hover | null>(null);
+  /** The belt whose story card is open, and where on screen to show it */
+  const [beltCard, setBeltCard] = useState<BeltCardAt | null>(null);
   const [modeChoice, setMode] = useState<MapMode['id']>('political');
   const mode = god ? modeChoice : 'political';
   const data = useIndicators();
@@ -230,6 +229,10 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const behaviour = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, 12])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
+      .on('start', (e) => {
+        // A drag or wheel by the visitor (not a camera flight) puts the belt card away
+        if (e.sourceEvent) setBeltCard(null);
+      })
       .on('zoom', (e) => {
         latest = e.transform;
         if (!frame) frame = requestAnimationFrame(apply);
@@ -269,6 +272,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const pickFromLegend = useCallback((r: Megaregion | null) => {
     setRegion(r);
     const label = r && beltLabels.find((l) => l.r === r);
+    if (!r) setBeltCard(null);
     if (!label || !svgRef.current || !zoomRef.current) return;
     const xs = label.pts.map((p) => p[0]);
     const ys = label.pts.map((p) => p[1]);
@@ -283,6 +287,14 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const ty = (screenY - (rect.height - HEIGHT * s) / 2) / s;
     const target = zoomIdentity.translate(tx, ty).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
+    // Open the belt's card beside where the belt will sit once the camera arrives
+    const toScreen = (x: number, y: number) => {
+      const [px, py] = target.apply([x, y]);
+      return [rect.left + (rect.width - WIDTH * s) / 2 + px * s, rect.top + (rect.height - HEIGHT * s) / 2 + py * s];
+    };
+    const [left, top] = toScreen(x0, y0);
+    const [right, bottom] = toScreen(x1, y1);
+    setBeltCard({ r: label.r, box: { left, top, right, bottom } });
   }, [narrow, beltLabels]);
 
   const projected = useMemo(() => {
@@ -339,6 +351,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   }, []);
   const onLeave = useCallback(() => setHover(null), []);
   const onClick = useCallback((e: MouseEvent) => {
+    setBeltCard(null);
     const c = countryAt(e);
     if (c) onSelectRef.current(c.id, c.name);
   }, []);
@@ -377,13 +390,29 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
               </>
             )}
             <Cities cities={visibleCities} />
-            {density && <Megaregions labels={belts} active={region} onPick={setRegion} />}
+            {density && (
+              <Megaregions
+                labels={belts}
+                active={region}
+                onPick={(r, x, y, tapped) => {
+                  setRegion(r);
+                  setBeltCard({ r, box: { left: x, right: x, top: y, bottom: y } });
+                  // A tap opens the card clear of the painted belt, measured once it is drawn
+                  if (tapped) requestAnimationFrame(() => {
+                    const band = svgRef.current?.querySelector('.belt-band .wash')?.getBoundingClientRect();
+                    if (band) setBeltCard({ r, box: { left: band.left, right: band.right, top: band.top, bottom: band.bottom } });
+                  });
+                }}
+                onLeave={() => { if (!narrow) setBeltCard(null); }}
+              />
+            )}
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && <GlanceCard hover={hover} mode={mode} />}
+      {hover && !narrow && !beltCard && <GlanceCard hover={hover} mode={mode} />}
+      {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
         <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
       ) : (
@@ -562,8 +591,40 @@ function beltBoxes({ r, x, y, angle }: BeltLabel, k: number) {
   return boxes;
 }
 
+/** A belt's story, in a small card by its name: on hover (desktop), on tap or when picked from the legend. */
+interface BeltCardAt {
+  r: Megaregion;
+  /** Screen box to keep clear: the hovered point, or the painted belt */
+  box: { left: number; top: number; right: number; bottom: number };
+}
+
+function BeltCard({ r, box, onClose }: BeltCardAt & { onClose: () => void }) {
+  const width = Math.min(280, window.innerWidth - 24);
+  const height = 170;
+  const cx = (box.left + box.right) / 2;
+  const left = Math.max(12, Math.min(cx - width / 2, window.innerWidth - width - 12));
+  // Below the belt if it fits, else above it, else in the top corner of the map
+  const fitsBelow = box.bottom + 18 + height < window.innerHeight - 120;
+  const fitsAbove = box.top - 18 - height > 60;
+  const style = fitsBelow ? { top: box.bottom + 18 } : fitsAbove ? { top: box.top - 18 } : { top: 80 };
+  return (
+    <div className={`map-tooltip belt-card${!fitsBelow && fitsAbove ? ' above' : ''}`} style={{ left, width, ...style }} role="dialog" aria-label={r.name}>
+      <div className="belt-card-head">
+        <strong>{r.name}</strong>
+        <button onClick={onClose} aria-label="Close">×</button>
+      </div>
+      <p>{r.note}</p>
+    </div>
+  );
+}
+
 /** Names of the great crowded belts, lettered along their length like an old atlas. Tap or hover to read about one. */
-function Megaregions({ labels, active, onPick }: { labels: BeltLabel[]; active: Megaregion | null; onPick: (r: Megaregion) => void }) {
+function Megaregions({ labels, active, onPick, onLeave }: {
+  labels: BeltLabel[];
+  active: Megaregion | null;
+  onPick: (r: Megaregion, x: number, y: number, tapped: boolean) => void;
+  onLeave: () => void;
+}) {
   return (
     <g className="megaregions">
       {labels.map(({ r, x, y, angle }) => (
@@ -571,8 +632,9 @@ function Megaregions({ labels, active, onPick }: { labels: BeltLabel[]; active: 
           key={r.name}
           className={`megaregion${active === r ? ' active' : ''}`}
           style={{ transform: `translate(${x}px, ${y}px) scale(calc(1 / var(--k, 1))) rotate(${angle}deg)` }}
-          onMouseEnter={() => onPick(r)}
-          onClick={(e) => { e.stopPropagation(); onPick(r); }}
+          onMouseEnter={(e) => onPick(r, e.clientX, e.clientY, false)}
+          onMouseLeave={onLeave}
+          onClick={(e) => { e.stopPropagation(); onPick(r, e.clientX, e.clientY, true); }}
           role="button"
           aria-label={r.name}
         >
