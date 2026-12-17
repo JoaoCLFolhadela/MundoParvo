@@ -72,6 +72,43 @@ const ICONS = {
   ),
 
   // ── Layers ──────────────────────────────────────────────────
+  // A medallion on its ribbon
+  medallion: (
+    <>
+      <path d="M7 2.4h3.4l2.2 6.2-2.4 1.6zM17 2.4h-3.4l-1 3 1.5 4.2 2.6.8z" />
+      <circle cx="12" cy="15.2" r="6.2" />
+      <path d="M12 11.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A victor's podium
+  podium: (
+    <>
+      <path d="M8.6 9.6h6.8v11.4H8.6zM2.6 13.4h6v7.6h-6zM15.4 15.6h6v5.4h-6z" />
+      <path d="M12 2.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" />
+    </>
+  ),
+  // A singer's microphone on its stand
+  microphone: (
+    <>
+      <rect x="9" y="2.4" width="6" height="10.4" rx="3" />
+      <path d="M6.4 10.4c0 3.4 2.4 5.6 5.6 5.6s5.6-2.2 5.6-5.6M12 16v3.6M8 21.2h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </>
+  ),
+  // An American football with its laces
+  football: (
+    <>
+      <path d="M4.2 19.8C3 15 4.4 9.6 8 6s9-5 13.8-3.8C23 7 21.6 12.4 18 16s-9 5-13.8 3.8z" />
+      <path d="M9.6 14.4l4.8-4.8M10.4 11.6l2 2M11.8 10.2l2 2M9 13l2 2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.2" strokeLinecap="round" />
+    </>
+  ),
+  // A bar of chocolate, scored in squares
+  chocolate: (
+    <>
+      <path d="M6 2.6h12v18.8H6z" />
+      <path d="M6 8.6h12M6 14.6h12M12 2.6v18.8" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.2" />
+    </>
+  ),
+
   // A banner on its pole
   banner: (
     <>
