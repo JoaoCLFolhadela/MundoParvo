@@ -8,6 +8,7 @@ import { useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
+import { LocalMoney } from './LocalMoney';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -76,7 +77,7 @@ function StatRow({ stat }: { stat: Stat }) {
         {stat.label}
         {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
       </span>
-      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}</span>
+      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}<LocalMoney text={stat.value} block /></span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
@@ -195,7 +196,7 @@ function CompanyCard({ company: c }: { company: Company }) {
         <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
       )}
       <strong className="company-name">{c.name}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></strong>
-      <b className="company-figure">{c.figure}</b>
+      <b className="company-figure">{c.figure}<LocalMoney text={c.figure} block /></b>
       {open && (
           <div className="company-more">
             <span className="company-sector">{c.sector} · {c.figureLabel}</span>
@@ -518,7 +519,7 @@ function changeText(points: Point[], unit: Unit) {
   const sign = d >= 0 ? '+' : '−';
   const abs = Math.abs(d);
   const text =
-    unit === 'usd' || unit === 'count' ? `${sign}${((abs / Math.abs(v0)) * 100).toFixed(1)}%`
+    unit === 'eur' || unit === 'count' ? `${sign}${((abs / Math.abs(v0)) * 100).toFixed(1)}%`
     : unit === 'index' ? `${sign}${abs.toFixed(3)}`
     : unit === 'score' ? `${sign}${abs.toFixed(2)} pts`
     : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
@@ -553,6 +554,7 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{brief(value)}</span>
+        {ind?.unit === 'eur' && <LocalMoney eur={stat ? undefined : last?.[1]} text={stat?.value} />}
         {ind && <RankTag indicator={k} />}
       </button>
       {open && ind && (

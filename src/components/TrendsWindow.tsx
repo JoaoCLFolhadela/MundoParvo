@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { formatValue, latest, latestRank, medianSeries, ordinal, rankIn, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
 import { TrendChart, type Line } from './TrendChart';
+import { LocalMoney } from './LocalMoney';
 
 const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
@@ -99,7 +100,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
         <div className="trend-head">
           <div>
             <h3>{ind.label}</h3>
-            {last && <div className="big-value">{formatValue(last[1], ind.unit)} <span className="year">{last[0]}</span></div>}
+            {last && <div className="big-value">{formatValue(last[1], ind.unit)} {ind.unit === 'eur' && <LocalMoney eur={last[1]} />} <span className="year">{last[0]}</span></div>}
           </div>
           {rank && (
             <div className="rank-medal small">

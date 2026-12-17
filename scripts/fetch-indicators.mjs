@@ -11,8 +11,9 @@ const OUT = new URL('../src/data/generated/indicators.json', import.meta.url);
 
 /** World Bank indicators. `rank` says how ranking text reads ("34th highest of 190"). */
 const WB = [
-  { key: 'gdpUsd', code: 'NY.GDP.MKTP.CD', label: 'GDP', unit: 'usd', group: 'Economy' },
-  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per person', unit: 'usd', group: 'Economy' },
+  // Money is shown in euros: these come in US$ and are converted year by year below (see toEuros)
+  { key: 'gdp', code: 'NY.GDP.MKTP.CD', label: 'GDP', unit: 'eur', group: 'Economy', usd: true },
+  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per person', unit: 'eur', group: 'Economy', usd: true },
   { key: 'gdpGrowth', code: 'NY.GDP.MKTP.KD.ZG', label: 'Real GDP growth', unit: 'pct', group: 'Economy' },
   { key: 'inflation', code: 'FP.CPI.TOTL.ZG', label: 'Inflation', unit: 'pct', group: 'Economy' },
   { key: 'unemployment', code: 'SL.UEM.TOTL.ZS', label: 'Unemployment', unit: 'pct', group: 'Economy' },
@@ -31,6 +32,13 @@ const OWID = [
     source: { name: 'World Happiness Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' } },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
+
+/** Official exchange rate, local currency units per US$, yearly average. */
+const FX_CODE = 'PA.NUS.FCRF';
+/** Deutsche Mark per euro, fixed in 1999: stands in for the euro before it existed (the "synthetic euro"). */
+const DEM_PER_EUR = 1.95583;
+/** ISO 3166 → ISO 4217 table (country → currency code). */
+const CURRENCY_CSV = 'https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv';
 
 const round = (v) => (v === null || v === undefined ? null : Number(Number(v).toPrecision(4)));
 
@@ -52,21 +60,75 @@ async function main() {
   const KEEP_AGGREGATES = { EUU: 'European Union', WLD: 'World' };
 
   const indicators = {};
-  async function addWorldBank(ind) {
-    const url = `https://api.worldbank.org/v2/country/all/indicator/${ind.code}?format=json&date=${FROM}:${TO}&per_page=20000`;
+  async function worldBankRows(code, raw = false) {
+    const url = `https://api.worldbank.org/v2/country/all/indicator/${code}?format=json&date=${FROM}:${TO}&per_page=20000`;
     const [, rows] = await getJson(url);
     const series = {};
     for (const r of rows ?? []) {
       const iso3 = r.countryiso3code;
       if (!iso3 || r.value === null) continue;
-      if (!(iso3 in countries) && !(iso3 in KEEP_AGGREGATES)) continue;
-      (series[iso3] ??= []).push([Number(r.date), round(r.value)]);
+      if (!(iso3 in countries) && !(iso3 in KEEP_AGGREGATES) && !(raw && iso3 === 'EMU')) continue;
+      (series[iso3] ??= []).push([Number(r.date), raw ? r.value : round(r.value)]);
     }
     for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
+    return series;
+  }
+
+  // Exchange rates: euros per US$ for each year (euro area from 1999, Deutsche Mark before), and
+  // each country's own currency per euro for the latest year, for the "in your money" conversion.
+  const fxRows = await worldBankRows(FX_CODE, true);
+  const eurPerUsd = {};
+  for (const [y, v] of fxRows.DEU ?? []) if (y < 1999) eurPerUsd[y] = v / DEM_PER_EUR;
+  for (const [y, v] of fxRows.EMU ?? []) eurPerUsd[y] = v;
+  const toEuros = (series) => {
+    for (const [iso, pts] of Object.entries(series)) {
+      series[iso] = pts.filter(([y]) => eurPerUsd[y]).map(([y, v]) => [y, round(v * eurPerUsd[y])]);
+      if (!series[iso].length) delete series[iso];
+    }
+    return series;
+  };
+
+  const csv = await (await fetch(CURRENCY_CSV)).text();
+  const [head, ...lines] = csv.trim().split('\n');
+  const split = (line) => line.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
+  const cols = split(head);
+  const [a3, a2, cur] = ['ISO3166-1-Alpha-3', 'ISO3166-1-Alpha-2', 'ISO4217-currency_alphabetic_code'].map((c) => cols.indexOf(c));
+  const currencyOf = {};
+  const iso2to3 = {};
+  for (const line of lines) {
+    const c = split(line);
+    if (c[a3] && c[a2]) iso2to3[c[a2]] = c[a3];
+    const code = c[cur]?.split(',')[0];
+    if (c[a3] && /^[A-Z]{3}$/.test(code ?? '')) currencyOf[c[a3]] = code;
+  }
+  const rates = { EUR: 1 };
+  const rateYear = {};
+  for (const [iso, pts] of Object.entries(fxRows)) {
+    const code = currencyOf[iso];
+    const [y, lcuPerUsd] = pts[pts.length - 1];
+    // Skip stale rates (e.g. after hyperinflation or a redenomination), and euro-area members
+    if (!code || code === 'EUR' || rates[code] || y < TO - 1 || !eurPerUsd[y]) continue;
+    rates[code] = Number((lcuPerUsd / eurPerUsd[y]).toPrecision(5));
+    rateYear[code] = y;
+  }
+  const fxYear = Math.max(...Object.keys(eurPerUsd).map(Number));
+  // Country (ISO2, as browsers report it) → currency, only where we have a rate
+  const currencyByRegion = {};
+  for (const [iso2, iso3] of Object.entries(iso2to3)) if (rates[currencyOf[iso3]]) currencyByRegion[iso2] = currencyOf[iso3];
+  const fx = {
+    year: fxYear, rates, rateYear, currencyByRegion,
+    source: { name: `World Bank (${FX_CODE}), yearly average official rates`, url: `https://data.worldbank.org/indicator/${FX_CODE}` },
+  };
+  console.log(`fx: ${Object.keys(rates).length} currencies, euro per US$ ${FROM}–${fxYear}`);
+
+  async function addWorldBank(ind) {
+    const series = await worldBankRows(ind.code);
     indicators[ind.key] = {
       label: ind.label, unit: ind.unit, group: ind.group,
-      source: { name: `World Bank (${ind.code})`, url: `https://data.worldbank.org/indicator/${ind.code}` },
-      series,
+      source: ind.usd
+        ? { name: `World Bank (${ind.code}), in euros at each year's average rate`, url: `https://data.worldbank.org/indicator/${ind.code}` }
+        : { name: `World Bank (${ind.code})`, url: `https://data.worldbank.org/indicator/${ind.code}` },
+      series: ind.usd ? toEuros(series) : series,
     };
     console.log(`${ind.key}: ${Object.keys(series).length} countries`);
   }
@@ -162,7 +224,7 @@ async function main() {
   }
 
   await mkdir(new URL('.', OUT), { recursive: true });
-  const out = { generatedAt: new Date().toISOString().slice(0, 10), countries, aggregates: KEEP_AGGREGATES, indicators };
+  const out = { generatedAt: new Date().toISOString().slice(0, 10), countries, aggregates: KEEP_AGGREGATES, fx, indicators };
   await writeFile(OUT, JSON.stringify(out));
   console.log(`Wrote ${OUT.pathname}`);
 }

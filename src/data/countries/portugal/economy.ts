@@ -58,7 +58,7 @@ export const economy: StatSection[] = [
       title: 'Treasury',
       stats: [
         {
-          label: 'GDP (nominal)', indicator: 'gdpUsd',
+          label: 'GDP (nominal)', indicator: 'gdp',
           value: '€306.7 bn',
           year: '2025',
           confidence: 'official',

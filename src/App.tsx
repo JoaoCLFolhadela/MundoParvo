@@ -3,6 +3,7 @@ import { WorldMap } from './components/WorldMap';
 import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
 import { AscensionPrompt } from './components/AscensionPrompt';
+import { CurrencyPicker } from './components/CurrencyPicker';
 import { countries } from './data';
 import { explorer, useExplorer } from './hooks/useExplorer';
 
@@ -71,6 +72,7 @@ export default function App() {
           )}
           <span className="surveyed" title="Lands you have opened">🧭 {ex.seen.length} surveyed</span>
           <span title="Countries with a full ledger">⚑ {Object.keys(countries).length} charted</span>
+          <CurrencyPicker />
           <span className="date">{today}</span>
         </div>
       </header>
