@@ -4,7 +4,7 @@ import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
  * World-rank laurel: a metal coin with the rank, wrapped in a wreath that grows the higher a country stands.
- *   1st/2nd/3rd  a large gold / silver / bronze star standing on top of the coin (plus their tier below)
+ *   1st/2nd/3rd  a large gold / silver / bronze star overlapping the top of the coin (plus their tier below)
  *   1st          golden wreath
  *   top 10%      full golden wreath
  *   top 25%      silver coin, green wreath to the shoulders
@@ -33,11 +33,11 @@ const PODIUM = [
 // Coin and star, in the wreath's own coordinates
 const CX = 297.6;
 const CY = 418;
-const STAR_Y = 172; // its lower points rest on the coin's top rim (y 250)
+const STAR_Y = 200; // big enough that its lower points overlap the coin (top at y 250)
 const STAR = (() => {
   const pts = [];
   for (let i = 0; i < 10; i++) {
-    const r = i % 2 ? 46 : 112;
+    const r = i % 2 ? 58 : 142;
     const a = (Math.PI / 5) * i - Math.PI / 2;
     pts.push(`${(CX + r * Math.cos(a)).toFixed(1)},${(STAR_Y + r * Math.sin(a)).toFixed(1)}`);
   }
@@ -115,7 +115,7 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
         >
           {rank}
         </text>
-        {/* Podium star stands on top of the coin */}
+        {/* Podium star overlaps the top of the coin */}
         {rank <= 3 && <path className={`star podium-${rank}`} d={STAR} fill={`url(#${id}s)`} />}
       </svg>
       <span className="laurel-note" role="tooltip">{label}</span>
