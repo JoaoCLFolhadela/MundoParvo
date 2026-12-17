@@ -2,7 +2,7 @@ import { useCurrency } from '../hooks/useCurrency';
 
 const SCALE: Record<string, number> = { tn: 1e12, trillion: 1e12, bn: 1e9, billion: 1e9, m: 1e6, million: 1e6, k: 1e3 };
 
-/** Reads the first euro amount in a ledger value such as '≈ €26,850', '€306.7 bn' or '€920 / mo'. */
+/** Reads the first euro amount in a ledger value such as '€26,850', '€306.7 bn' or '€920 / mo'. */
 export function parseEuros(text: string): number | null {
   const m = text.match(/€\s?(\d[\d,]*(?:\.\d+)?)\s*(tn|trillion|bn|billion|m|million|k)?\b/i);
   if (!m) return null;
@@ -42,7 +42,7 @@ export function formatLocal(v: number, code: string) {
 }
 
 /**
- * The euro amount converted into the visitor's money, e.g. "≈ R$ 179,240".
+ * The euro amount converted into the visitor's money, e.g. "R$ 179,240".
  * Shows nothing when the visitor uses euros, or when there is no amount to convert.
  */
 export function LocalMoney({ eur, text, block = false }: { eur?: number | null; text?: string; block?: boolean }) {
@@ -54,7 +54,7 @@ export function LocalMoney({ eur, text, block = false }: { eur?: number | null; 
       className={`local-money${block ? ' block' : ''}`}
       title={`In ${currencyName(current.code)}, at the ${current.year} average rate (€1 = ${formatLocal(current.rate, current.code)}). ${current.source.name}.`}
     >
-      ≈ {formatLocal(amount * current.rate, current.code)}
+      {formatLocal(amount * current.rate, current.code)}
     </span>
   );
 }
