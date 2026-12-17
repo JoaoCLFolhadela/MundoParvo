@@ -144,7 +144,8 @@ export const economy: StatSection[] = [
       stats: [],
       bars: [
         {
-          title: 'What the economy makes',
+          title: 'What it makes',
+          pie: true,
           year: '2025',
           confidence: 'computed',
           source: EUROSTAT_GVA_2025,
@@ -159,7 +160,8 @@ export const economy: StatSection[] = [
           ],
         },
         {
-          title: 'What it sells abroad',
+          title: 'What it exports',
+          pie: true,
           year: '2025',
           confidence: 'computed',
           source: INE_TRADE_2025,
