@@ -458,7 +458,6 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .tagline, .topbar-stats .date, .topbar-stats .surveyed { display: none; }
   .mode-switch button { padding: 0.25rem 0.6rem; font-size: 1rem; }
   .mode-switch .mode-label { display: none; }
-  .map-modes { left: 8px; right: 8px; bottom: 8px; }
   .tile-value { font-size: 1.05rem; }
   .topbar { padding: 0.45rem 0.8rem; }
   .title h1 { font-size: 1.15rem; }
@@ -802,3 +801,38 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) { .pies { gap: 0.5rem; } .pie-caption, .pie-legend { font-size: 0.8rem; } }
 .pie.open .pie-caption { display: none; }
 .pie .stat-meta { justify-content: center; text-align: center; }
+
+/* God mode layer: where people live */
+.density-image { image-rendering: auto; }
+.density-borders { fill: none; stroke: #3a2a1a; stroke-opacity: 0.55; stroke-width: calc(0.5px / var(--k, 1)); }
+.megaregion { cursor: pointer; }
+.megaregion text {
+  font-family: var(--body); font-style: italic; font-weight: 600; font-size: 13px; letter-spacing: 0.14em;
+  fill: #1f3a4a; paint-order: stroke; stroke: rgba(244,236,218,0.9); stroke-width: 3px; stroke-linejoin: round;
+}
+.megaregion:hover text, .megaregion.active text { fill: #8c2a1c; }
+.density-legend { display: flex; flex-direction: column; gap: 0.3rem; }
+.mode-legend .ramp.labelled { gap: 0; }
+.mode-legend .ramp.labelled span { display: flex; flex-direction: column; align-items: flex-start; }
+.mode-legend .ramp.labelled i { width: 34px; }
+.mode-legend .ramp.labelled small { font-size: 0.68rem; line-height: 1.1; margin-top: 1px; }
+.region-note { margin: 0; padding: 0 0.2rem; font-size: 0.85rem; line-height: 1.3; color: var(--parchment); max-width: 46ch; }
+.region-note b { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--bronze-light); }
+.region-note.hint { font-style: italic; color: var(--parchment-dark); }
+.layer-source { align-self: flex-end; font-size: 0.68rem; color: var(--parchment-dark); opacity: 0.8; }
+
+/* Tablets: no ledger beside the map to make room for, so the mode box may use the width */
+@media (max-width: 1100px) {
+  .map-modes { max-width: min(640px, calc(100% - 56px)); }
+}
+
+/* Phones: the map-mode box spans the bottom (this sits after the desktop rules above so it wins) */
+@media (max-width: 700px) {
+  .map-modes { left: 8px; right: 8px; bottom: 8px; max-width: none; }
+  /* One swipeable row of modes, so the picker doesn't cover the map */
+  .mode-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .mode-buttons button { flex: none; white-space: nowrap; }
+  .mode-legend { flex-wrap: wrap; }
+  .mode-legend .ramp.labelled i { width: 30px; }
+  .region-note { font-size: 0.8rem; max-width: none; }
+}

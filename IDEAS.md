@@ -14,6 +14,10 @@ and how far back to go.
 Done in God mode (`src/data/mapModes.ts`). Next: per-mode colour schemes (diverging for growth),
 and the ledger's own figures for charted countries.
 
+Picture layers (finer than one colour per country): "Where people live" is done
+(`src/data/density.ts`, `npm run density`). Candidates next: night lights, terrain and rivers,
+languages, religions, climate zones, historical empires.
+
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.
 

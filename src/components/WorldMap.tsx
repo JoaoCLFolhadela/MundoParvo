@@ -3,7 +3,7 @@ import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
-import { feature } from 'topojson-client';
+import { feature, mesh } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import world from 'world-atlas/countries-50m.json';
@@ -12,6 +12,7 @@ import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
+import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { useIndicators } from '../hooks/useIndicators';
 import { useMoney } from '../hooks/useCurrency';
 
@@ -62,6 +63,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
   const m = data && iso3 && mode !== 'political' ? glance(data, mode, iso3) : null;
+  const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
   // Keep the card on screen near the right and bottom edges
   const left = Math.min(hover.x + 14, window.innerWidth - 270);
@@ -82,6 +84,12 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
+      {pop && area && area.value > 0 && (
+        <div className="glance-mode">
+          <span>People per km², country average</span>
+          <b>{Math.round(pop.value / area.value).toLocaleString('en-GB')}</b>
+        </div>
+      )}
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
@@ -95,7 +103,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 }
 
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
-function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void }) {
+function MapModes({ mode, onMode, region }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; region: Megaregion | null }) {
   const data = useIndicators();
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
@@ -117,6 +125,32 @@ function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
+      {mode === 'density' && <DensityLegend region={region} />}
+    </div>
+  );
+}
+
+/** Legend for the density layer: the ink ramp, then the story of whichever named belt is picked. */
+function DensityLegend({ region }: { region: Megaregion | null }) {
+  return (
+    <div className="density-legend">
+      <div className="mode-legend">
+        <span>People per km²</span>
+        <div className="ramp labelled">
+          {DENSITY_COLOURS.map((c, i) => (
+            <span key={c}>
+              <i style={{ background: c }} />
+              <small>{DENSITY_BREAKS[i].toLocaleString('en-GB')}{i === DENSITY_BREAKS.length - 1 ? '+' : ''}</small>
+            </span>
+          ))}
+        </div>
+      </div>
+      {region ? (
+        <p className="region-note"><b>{region.name}.</b> {region.note}</p>
+      ) : (
+        <p className="region-note hint">Pick a named belt on the map to read about it.</p>
+      )}
+      <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{DENSITY_SOURCE.name}, CC BY 4.0</a>
     </div>
   );
 }
@@ -133,6 +167,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const mode = god ? modeChoice : 'political';
   const data = useIndicators();
   const scale = useMemo(() => (data && mode !== 'political' ? choropleth(data, mode) : null), [data, mode]);
+  const density = mode === 'density';
+  const [region, setRegion] = useState<Megaregion | null>(null);
 
   const [cities, setCities] = useState<City[]>([]);
   useEffect(() => {
@@ -140,7 +176,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, path, graticule, outline, projection } = useMemo(() => {
+  const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
     const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
@@ -151,6 +187,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       paths: features.map((f) => p(f) ?? ''),
       path: p,
       graticule: p(geoGraticule10()) ?? '',
+      // Every border as one path, redrawn above the density picture so nations stay readable under the ink
+      borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
       projection,
     };
@@ -230,9 +268,14 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
   // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so
   // labels only gain space between steps.
+  // Named belts of the density layer, laid out once along their span
+  const beltLabels = useMemo(() => layoutBelts(projection), [projection]);
+  const belts = useMemo(() => (density ? beltLabels.filter((l) => kStep >= l.r.minZoom) : []), [density, beltLabels, kStep]);
+
   const visibleCities = useMemo(() => {
     const k = kStep;
-    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    // Belt names go down first, so city labels give way to them instead of printing on top
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = belts.flatMap((l) => beltBoxes(l, k));
     const out: typeof projected = [];
     for (const p of projected) {
       if (k < p.min) continue;
@@ -248,7 +291,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       out.push(p);
     }
     return out;
-  }, [projected, kStep]);
+  }, [projected, kStep, belts]);
 
   const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
 
@@ -275,15 +318,16 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     () => features.map((f) => {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
+      if (density) return DENSITY_LAND;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale],
+    [features, scale, density],
   );
 
   return (
     <div className="map-frame">
       <div className="map-box">
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale ? ' recoloured' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density ? ' recoloured' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -293,8 +337,10 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale)} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            {density && <DensityLayer borders={borders} />}
             <Cities cities={visibleCities} />
+            {density && <Megaregions labels={belts} active={region} onPick={setRegion} />}
             {selectedIndex >= 0 && (
               <>
                 {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
@@ -309,7 +355,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       </div>
       {hover && !narrow && <GlanceCard hover={hover} mode={mode} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} />
+        <MapModes mode={mode} onMode={setMode} region={density ? region : null} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
@@ -370,6 +416,72 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
     </g>
   );
 });
+
+/**
+ * The density picture, made by `npm run density` already in this map's projection and frame, so it
+ * lies exactly over the countries. It ignores the pointer, so hovering and clicking nations still work.
+ */
+const DensityLayer = memo(function DensityLayer({ borders }: { borders: string }) {
+  return (
+    <g pointerEvents="none">
+      <image href={`${import.meta.env.BASE_URL}density.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />
+      <path d={borders} className="density-borders" />
+    </g>
+  );
+});
+
+interface BeltLabel { r: Megaregion; x: number; y: number; angle: number }
+
+/** Centre and angle of each belt's name, from its two ends (never upside down). */
+function layoutBelts(projection: (p: [number, number]) => [number, number] | null): BeltLabel[] {
+  return MEGAREGIONS.flatMap((r) => {
+    const a = projection(r.span[0]);
+    const b = r.span[1] ? projection(r.span[1]) : a;
+    if (!a || !b) return [];
+    let angle = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    if (angle > 90) angle -= 180;
+    if (angle < -90) angle += 180;
+    return [{ r, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, angle }];
+  });
+}
+
+/** Belt name width in screen pixels (13px italic, widely spaced). */
+const beltWidth = (name: string) => name.length * 8.6;
+
+/** Small boxes strung along a (possibly slanted) belt name, in map units at zoom k, for label collisions. */
+function beltBoxes({ r, x, y, angle }: BeltLabel, k: number) {
+  const half = beltWidth(r.name) / 2;
+  const dx = Math.cos((angle * Math.PI) / 180);
+  const dy = Math.sin((angle * Math.PI) / 180);
+  const boxes = [];
+  for (let t = -half; t <= half; t += 10) {
+    const cx = x + (t * dx) / k;
+    const cy = y + (t * dy) / k;
+    boxes.push({ x0: cx - 9 / k, y0: cy - 9 / k, x1: cx + 9 / k, y1: cy + 9 / k });
+  }
+  return boxes;
+}
+
+/** Names of the great crowded belts, lettered along their length like an old atlas. Tap or hover to read about one. */
+function Megaregions({ labels, active, onPick }: { labels: BeltLabel[]; active: Megaregion | null; onPick: (r: Megaregion) => void }) {
+  return (
+    <g className="megaregions">
+      {labels.map(({ r, x, y, angle }) => (
+        <g
+          key={r.name}
+          className={`megaregion${active === r ? ' active' : ''}`}
+          style={{ transform: `translate(${x}px, ${y}px) scale(calc(1 / var(--k, 1))) rotate(${angle}deg)` }}
+          onMouseEnter={() => onPick(r)}
+          onClick={(e) => { e.stopPropagation(); onPick(r); }}
+          role="button"
+          aria-label={r.name}
+        >
+          <text textAnchor="middle" y={4}>{r.name}</text>
+        </g>
+      ))}
+    </g>
+  );
+}
 
 const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; y: number }[] }) {
   return (

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "data": "node scripts/fetch-indicators.mjs",
     "cities": "node scripts/fetch-cities.mjs",
-    "check": "node scripts/check-ledgers.mjs"
+    "check": "node scripts/check-ledgers.mjs",
+    "density": "node scripts/fetch-density.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",
