@@ -4,7 +4,7 @@ import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
  * World-rank laurel: a metal coin with the rank, wrapped in a wreath that grows the higher a country stands.
- *   1st/2nd/3rd  a gold / silver / bronze star crest over the coin (plus their tier below)
+ *   1st/2nd/3rd  a gold / silver / bronze star floating above the coin (plus their tier below)
  *   1st          golden wreath
  *   top 10%      full golden wreath
  *   top 25%      silver coin, green wreath to the shoulders
@@ -33,12 +33,13 @@ const PODIUM = [
 // Coin and star, in the wreath's own coordinates
 const CX = 297.6;
 const CY = 418;
+const STAR_Y = 156; // floats in the wreath's open crown, clear of the coin (top at y 250)
 const STAR = (() => {
   const pts = [];
   for (let i = 0; i < 10; i++) {
-    const r = i % 2 ? 31 : 76;
+    const r = i % 2 ? 29 : 72;
     const a = (Math.PI / 5) * i - Math.PI / 2;
-    pts.push(`${(CX + r * Math.cos(a)).toFixed(1)},${(196 + r * Math.sin(a)).toFixed(1)}`);
+    pts.push(`${(CX + r * Math.cos(a)).toFixed(1)},${(STAR_Y + r * Math.sin(a)).toFixed(1)}`);
   }
   return `M${pts.join('L')}Z`;
 })();
@@ -114,8 +115,13 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
         >
           {rank}
         </text>
-        {/* The star sits over the coin's rim, like a crest on a medal */}
-        {rank <= 3 && <path className={`star podium-${rank}`} d={STAR} fill={`url(#${id}s)`} />}
+        {/* Podium star floats above the coin, with a faint shadow on the coin's rim */}
+        {rank <= 3 && (
+          <>
+            <ellipse className="star-shadow" cx={CX} cy={CY - 160} rx="44" ry="9" />
+            <path className={`star podium-${rank}`} d={STAR} fill={`url(#${id}s)`} />
+          </>
+        )}
       </svg>
       <span className="laurel-note" role="tooltip">{label}</span>
     </span>

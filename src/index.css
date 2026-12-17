@@ -330,7 +330,7 @@ button { font: inherit; cursor: pointer; }
   width: 2.35rem; height: 2.07rem; margin: -0.25rem 0 -0.2rem -0.08rem; cursor: help; outline: none;
 }
 /* The podium star rises above the wreath: leave it room under the stat name */
-.laurel.podium { margin-top: 0.2rem; }
+.laurel.podium { margin-top: 0.4rem; }
 .laurel.t-bronze { --c1: #ffd9b0; --c2: #b8743a; --c3: #5e3412; --ct: #fff6ea; }
 .laurel.t-silver { --c1: #ffffff; --c2: #c3c8ce; --c3: #666c73; --ct: #1f2327; }
 .laurel.t-gold, .laurel.t-first { --c1: #fff4c4; --c2: #e1b13e; --c3: #85600f; --ct: #33220a; }
@@ -340,6 +340,7 @@ button { font: inherit; cursor: pointer; }
 .laurel .coin { stroke: var(--wood); stroke-width: 16; }
 .laurel .coin-rim { fill: none; stroke: var(--c1); stroke-width: 7; opacity: 0.55; }
 .laurel .star { stroke: #5c3f08; stroke-width: 9; stroke-linejoin: round; }
+.laurel .star-shadow { fill: rgba(30,20,10,0.28); }
 .laurel .star.podium-2 { stroke: #3d4248; }
 .laurel .star.podium-3 { stroke: #4a2810; }
 .laurel .coin-num { font-family: var(--display); font-weight: 700; fill: var(--ct); }
