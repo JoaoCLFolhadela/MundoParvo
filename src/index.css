@@ -328,8 +328,10 @@ button { font: inherit; cursor: pointer; }
 .laurel {
   --c1: #b9b3aa; --c2: #6b655e; --c3: #2f2b27; --ct: #f4ede1;
   position: relative; display: inline-block; vertical-align: middle;
-  width: 2.35rem; height: 2.07rem; margin: -0.25rem 0 -0.2rem -0.45rem; cursor: help; outline: none;
+  width: 2.35rem; height: 2.07rem; margin: -0.25rem 0 -0.2rem -0.08rem; cursor: help; outline: none;
 }
+/* The podium star rises above the wreath: leave it room under the stat name */
+.laurel.podium { margin-top: 0.6rem; }
 .laurel.t-bronze { --c1: #ffd9b0; --c2: #b8743a; --c3: #5e3412; --ct: #fff6ea; }
 .laurel.t-silver { --c1: #ffffff; --c2: #c3c8ce; --c3: #666c73; --ct: #1f2327; }
 .laurel.t-gold, .laurel.t-first { --c1: #fff4c4; --c2: #e1b13e; --c3: #85600f; --ct: #33220a; }
