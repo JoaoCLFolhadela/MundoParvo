@@ -11,8 +11,9 @@ import { countries } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
+import { isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { useIndicators } from '../hooks/useIndicators';
 import { useMoney } from '../hooks/useCurrency';
@@ -56,14 +57,15 @@ interface Props {
 type Hover = { id: string; name: string; x: number; y: number };
 
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
-function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
+function GlanceCard({ hover, mode, layer }: { hover: Hover; mode: MapMode['id']; layer: string }) {
   const data = useIndicators();
   const money = useMoney();
   const profile = countries[hover.id];
   const iso3 = NUMERIC_TO_ISO3[hover.id];
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
-  const m = data && iso3 && mode !== 'political' ? glance(data, mode, iso3) : null;
+  const m = data && iso3 && mode !== 'political' ? glance(data, layer, iso3) : null;
+  const home = isTrivia(mode) && TRIVIA[mode].home?.iso3 === iso3 ? TRIVIA[mode].home : undefined;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
   // Keep the card on screen near the right and bottom edges
@@ -78,10 +80,17 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
           <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
-      {m && (
+      {home && (
+        <div className="glance-mode">
+          <span>{TRIVIA[mode as keyof typeof TRIVIA].label}</span>
+          <b>{home.title}</b>
+          <small>{home.text}</small>
+        </div>
+      )}
+      {m && !home && (
         <div className="glance-mode">
           <span>{m.label}</span>
-          <b>{formatValue(m.value, m.unit, false, money)}</b>
+          <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
@@ -106,11 +115,15 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
-function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick }) {
+interface PerCapita { on: boolean; set: (on: boolean) => void }
+
+function MapModes({ mode, onMode, pick, perCapita }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; perCapita: PerCapita }) {
   const data = useIndicators();
   const money = useMoney();
-  const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
-  const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
+  const layer = layerKey(mode, perCapita.on);
+  const scale = data && mode !== 'political' ? choropleth(data, layer) : null;
+  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
+  const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
   const [open, setOpen] = useState<LayerCategoryId>(current.category);
@@ -145,7 +158,20 @@ function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: Map
           <span>{formatValue(scale.min, unit, true, money)}</span>
           <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
           <span>{formatValue(scale.max, unit, true, money)}</span>
+          {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
+          {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+        </div>
+      )}
+      {snap && (
+        <div className="mode-extra">
+          <label className="per-capita">
+            <input type="checkbox" checked={perCapita.on} onChange={(e) => perCapita.set(e.target.checked)} />
+            Per capita
+          </label>
+          <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
+            {snap.source.name} · {snap.year}{snap.confidence === 'estimate' ? ' · estimate' : ''}
+          </a>
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
@@ -193,8 +219,11 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const [beltCard, setBeltCard] = useState<BeltCardAt | null>(null);
   const [modeChoice, setMode] = useState<MapMode['id']>('political');
   const mode = god ? modeChoice : 'political';
+  /** Curiosity layers: totals, or per million people (kg a head for chocolate) */
+  const [perCapita, setPerCapita] = useState(false);
+  const layer = layerKey(mode, perCapita);
   const data = useIndicators();
-  const scale = useMemo(() => (data && mode !== 'political' ? choropleth(data, mode) : null), [data, mode]);
+  const scale = useMemo(() => (data && mode !== 'political' ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
   const [region, setRegion] = useState<Megaregion | null>(null);
 
@@ -432,10 +461,10 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && <GlanceCard hover={hover} mode={mode} />}
+      {hover && !narrow && !beltCard && <GlanceCard hover={hover} mode={mode} layer={layer} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
+        <MapModes mode={mode} onMode={setMode} perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}

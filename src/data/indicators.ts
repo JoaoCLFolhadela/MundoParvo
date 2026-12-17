@@ -1,6 +1,6 @@
 import { EURO, formatMoney, type Money } from './money';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'tonnes' | 'perMillion' | 'kgPerPerson';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -110,6 +110,12 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
     case 'km2': return `${big(v)} km²`;
     case 'index': return v.toFixed(3);
     case 'score': return `${v.toFixed(2)} / 10`;
+    case 'tonnes': return `${big(v)} t`;
+    case 'perMillion': {
+      const n = v < 0.01 ? v.toPrecision(1) : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(short ? 1 : 2) : v.toFixed(0);
+      return short ? n : `${n} per million`;
+    }
+    case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg a head`;
     default: return v.toFixed(2);
   }
 }
