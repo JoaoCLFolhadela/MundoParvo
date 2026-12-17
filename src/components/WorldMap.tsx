@@ -45,6 +45,36 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 const WIDTH = 1000;
 const HEIGHT = 520;
 
+/** The density picture: a half-size base for the whole world, then full-size tiles (see scripts/fetch-density.mjs). */
+const TILE_COLS = 8;
+const TILE_ROWS = 4;
+const BASE_PX_PER_UNIT = 3;
+
+/** Screen scale of the map's viewBox, and its offset inside the svg (the box is fitted or cropped on phones). */
+function viewBoxFit(rect: { width: number; height: number }, narrow: boolean) {
+  const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
+  return { s, offX: (rect.width - WIDTH * s) / 2, offY: (rect.height - HEIGHT * s) / 2 };
+}
+
+/**
+ * Full-size density tiles needed for what is on screen, as "col-row" keys. None while the base picture
+ * is already sharp enough for the screen, so the world view decodes one small picture only.
+ */
+function tilesInView(t: { x: number; y: number; k: number }, rect: { width: number; height: number }, narrow: boolean) {
+  const { s, offX, offY } = viewBoxFit(rect, narrow);
+  if (s * t.k * (window.devicePixelRatio || 1) <= BASE_PX_PER_UNIT * 1.1) return '';
+  const toMap = (px: number, py: number) => [((px - offX) / s - t.x) / t.k, ((py - offY) / s - t.y) / t.k];
+  const [x0, y0] = toMap(0, 0);
+  const [x1, y1] = toMap(rect.width, rect.height);
+  const tw = WIDTH / TILE_COLS;
+  const th = HEIGHT / TILE_ROWS;
+  const keys: string[] = [];
+  for (let r = Math.max(0, Math.floor(y0 / th)); r <= Math.min(TILE_ROWS - 1, Math.floor(y1 / th)); r++) {
+    for (let c = Math.max(0, Math.floor(x0 / tw)); c <= Math.min(TILE_COLS - 1, Math.floor(x1 / tw)); c++) keys.push(`${c}-${r}`);
+  }
+  return keys.join(',');
+}
+
 type CountryFeature = Feature<Geometry, { name: string }>;
 
 // Muted "old atlas" political colours. Each country gets a stable one from its id.
@@ -313,6 +343,21 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const energyFill = mode === 'powerMix' || mode === 'reactors';
   const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
+  /** Full-size density tiles on screen ("col-row" keys), kept up to date while the density layer is on */
+  const [tiles, setTiles] = useState('');
+  const densityRef = useRef(density);
+  const narrowRef = useRef(narrow);
+  const transformRef = useRef(zoomIdentity);
+  const refreshTiles = useCallback(() => {
+    const svg = svgRef.current;
+    if (!svg || !densityRef.current) return;
+    setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current));
+  }, []);
+  useEffect(() => {
+    densityRef.current = density;
+    narrowRef.current = narrow;
+    refreshTiles();
+  }, [density, narrow, refreshTiles]);
   const faithsMode = mode === 'religion';
   const [religion, setReligion] = useState<ReligionData | null>(null);
   useEffect(() => {
@@ -371,8 +416,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     };
   }, []);
 
+  /** Screen pixels per map unit at zoom 1 */
+  const [fitScale, setFitScale] = useState(1);
   useEffect(() => {
-    const onResize = () => setNarrow(window.innerWidth < 700);
+    const onResize = () => {
+      const isNarrow = window.innerWidth < 700;
+      setNarrow(isNarrow);
+      if (svgRef.current) setFitScale(viewBoxFit(svgRef.current.getBoundingClientRect(), isNarrow).s);
+    };
+    onResize();
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -390,10 +442,12 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       if (!g) return;
       g.setAttribute('transform', latest.toString());
       g.style.setProperty('--k', String(latest.k));
+      transformRef.current = latest;
       const s = zoomStep(latest.k);
       if (s !== step) {
         step = s;
         setKStep(s);
+        refreshTiles();
       }
     };
     const behaviour = zoom<SVGSVGElement, unknown>()
@@ -409,11 +463,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       .on('zoom', (e) => {
         latest = e.transform;
         if (!frame) frame = requestAnimationFrame(apply);
+      })
+      .on('end', (e) => {
+        transformRef.current = e.transform;
+        refreshTiles();
       });
     zoomRef.current = behaviour;
     select(svgRef.current).call(behaviour);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [refreshTiles]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
@@ -426,9 +484,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const cy = (y0 + y1) / 2;
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
-    const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
-    const offX = (rect.width - WIDTH * s) / 2;
-    const offY = (rect.height - HEIGHT * s) / 2;
+    const { s, offX, offY } = viewBoxFit(rect, narrow);
     const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
     const screenY = narrow ? rect.height * 0.16 : rect.height / 2;
     const tx = (screenX - offX) / s;
@@ -595,8 +651,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            {density && <DensityLayer borders={borders} />}
-            {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} />}
+            {density && <DensityLayer borders={borders} tiles={tiles} />}
+            {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedIndex >= 0 && (
               <>
                 {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
@@ -713,10 +769,18 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
  * The density picture, made by `npm run density` already in this map's projection and frame, so it
  * lies exactly over the countries. It ignores the pointer, so hovering and clicking nations still work.
  */
-const DensityLayer = memo(function DensityLayer({ borders }: { borders: string }) {
+const DensityLayer = memo(function DensityLayer({ borders, tiles }: { borders: string; tiles: string }) {
+  const dir = `${import.meta.env.BASE_URL}density/`;
+  const tw = WIDTH / TILE_COLS;
+  const th = HEIGHT / TILE_ROWS;
   return (
     <g pointerEvents="none">
-      <image href={`${import.meta.env.BASE_URL}density.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />
+      <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />
+      {/* Sharp tiles over the base, only where you look; each overlaps its neighbours a hair to hide seams */}
+      {tiles && tiles.split(',').map((key) => {
+        const [c, r] = key.split('-').map(Number);
+        return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
+      })}
       <path d={borders} className="density-borders" />
     </g>
   );
@@ -780,7 +844,7 @@ function smoothPath(p: [number, number][], closed = false) {
  * without hiding it (blend mode "color"), a darker rim where the paint pools, and edges roughened by
  * a noise filter, as on hand-drawn atlas maps.
  */
-function BeltBand({ label, k }: { label?: BeltLabel; k: number }) {
+function BeltBand({ label, k, pxPerUnit }: { label?: BeltLabel; k: number; pxPerUnit: number }) {
   if (!label) return null;
   const xs = label.pts.map((p) => p[0]);
   const ys = label.pts.map((p) => p[1]);
@@ -789,17 +853,26 @@ function BeltBand({ label, k }: { label?: BeltLabel; k: number }) {
   const w = label.filled
     ? Math.max(Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 0.25, 22 / k)
     : Math.max(label.width, 22 / k);
+  // Filter only the band's own box: a filter as big as the whole map grew past what phone browsers
+  // allow once zoomed in, and they then dropped the highlight altogether
+  const pad = w * 1.2;
+  const fx = Math.min(...xs) - pad;
+  const fy = Math.min(...ys) - pad;
+  const fw = Math.max(...xs) - Math.min(...xs) + pad * 2;
+  const fh = Math.max(...ys) - Math.min(...ys) + pad * 2;
+  // Past about 4000 device pixels a side, paint the band with clean edges instead
+  const brush = Math.max(fw, fh) * pxPerUnit < 4000;
   const paint = label.filled
     ? { className: 'wash filled', style: { strokeWidth: w * 0.16 } }
     : { className: 'wash', style: { strokeWidth: w } };
   return (
     <g className="belt-band" pointerEvents="none">
-      <filter id="brush" filterUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}>
+      <filter id="brush" filterUnits="userSpaceOnUse" x={fx} y={fy} width={fw} height={fh}>
         <feTurbulence type="fractalNoise" baseFrequency={(0.7 / w).toFixed(4)} numOctaves={2} seed={7} result="noise" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale={w * 0.16} xChannelSelector="R" yChannelSelector="G" result="ragged" />
         <feGaussianBlur in="ragged" stdDeviation={w * 0.03} />
       </filter>
-      <g filter="url(#brush)" className="wash-layer">
+      <g filter={brush ? 'url(#brush)' : undefined} className="wash-layer">
         <path d={label.d} {...paint} />
         {!label.filled && <path d={label.d} className="wash core" style={{ strokeWidth: w * 0.55 }} />}
       </g>

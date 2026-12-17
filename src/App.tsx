@@ -72,7 +72,7 @@ export default function App() {
             </div>
           )}
           <span className="surveyed" title="Lands you have opened"><LayerIcon id="compass" /> {ex.seen.length} surveyed</span>
-          <span title="Countries with a full ledger">⚑ {Object.keys(countries).length} charted</span>
+          <span className="charted" title="Countries with a full ledger">⚑ {Object.keys(countries).length}<span className="charted-word"> charted</span></span>
           <CurrencyPicker />
           <span className="date">{today}</span>
         </div>
