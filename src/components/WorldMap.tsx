@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -11,7 +11,8 @@ import { countries } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
+import { choropleth, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { LayerIcon } from './LayerIcons';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { useIndicators } from '../hooks/useIndicators';
 import { useMoney } from '../hooks/useCurrency';
@@ -105,20 +106,49 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
-function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick }) {
+/**
+ * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
+ * any map mode. A category with extras is shown even before it has a map mode of its own.
+ */
+type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
+
+function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; extras?: CategoryExtras }) {
   const data = useIndicators();
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
   const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
+  const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
+  // The open category: the current layer's, until another is picked. Empty categories stay hidden.
+  const [open, setOpen] = useState<LayerCategoryId>(current.category);
+  const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
+  const layers = MAP_MODES.filter((m) => m.category === open);
   return (
     <div className="map-modes">
-      <div className="mode-buttons" role="radiogroup" aria-label="Map mode">
-        {MAP_MODES.map((m) => (
-          <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
-            <span aria-hidden>{m.glyph}</span>{m.label}
+      <div className="layer-cats" role="tablist" aria-label="Map layer categories">
+        {cats.map((c) => (
+          <button
+            key={c.id}
+            role="tab"
+            aria-selected={open === c.id}
+            className={`${open === c.id ? 'open' : ''}${current.category === c.id ? ' holds' : ''}`}
+            onClick={() => setOpen(c.id)}
+            title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
+          >
+            <LayerIcon id={c.icon} />
+            <span className="cat-label">{c.short ?? c.label}</span>
           </button>
         ))}
       </div>
+      {layers.length > 0 && (
+        <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
+          {layers.map((m) => (
+            <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
+              <LayerIcon id={modeIcon(m)} />{m.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {extras[open]}
       {scale && unit && (
         <div className="mode-legend">
           <span>{formatValue(scale.min, unit, true, money)}</span>

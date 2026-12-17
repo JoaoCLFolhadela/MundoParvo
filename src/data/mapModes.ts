@@ -1,29 +1,63 @@
 import { latest, latestRank, type IndicatorData, type IndicatorKey } from './indicators';
 
+import type { LayerIconId } from '../components/LayerIcons';
+
+/**
+ * God mode's map layers live in categories, so the picker stays short however many layers exist.
+ * Adding a layer is one line in MAP_MODES: give it a category and (optionally) its own icon.
+ * A category with no layers yet is not shown.
+ */
+export type LayerCategoryId = 'land' | 'people' | 'faith' | 'economy' | 'energy' | 'military' | 'science' | 'culture';
+
+export interface LayerCategory {
+  id: LayerCategoryId;
+  label: string;
+  /** Tab name under the icon, when the full one is too long (the full one shows on hover) */
+  short?: string;
+  icon: LayerIconId;
+}
+
+export const LAYER_CATEGORIES: LayerCategory[] = [
+  { id: 'land', label: 'Land', icon: 'land' },
+  { id: 'people', label: 'People', icon: 'people' },
+  { id: 'faith', label: 'Faith and society', short: 'Faith', icon: 'faith' },
+  { id: 'economy', label: 'Economy', icon: 'economy' },
+  { id: 'energy', label: 'Energy', icon: 'energy' },
+  { id: 'military', label: 'Military and power', short: 'Military', icon: 'military' },
+  { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
+  { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
+];
+
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
   /** 'density' is a picture layer rather than a colour per country (see density.ts) */
   id: 'political' | 'density' | IndicatorKey;
   label: string;
-  /** Short glyph for the mode button */
-  glyph: string;
+  category: LayerCategoryId;
+  /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
+  icon?: LayerIconId;
 }
 
 export const MAP_MODES: MapMode[] = [
-  { id: 'political', label: 'Political', glyph: '⚑' },
-  { id: 'gdpPerCapita', label: 'Wealth per person', glyph: '¤' },
-  { id: 'gdpGrowth', label: 'Growth', glyph: '↗' },
-  { id: 'population', label: 'Population', glyph: '☗' },
-  { id: 'density', label: 'Where people live', glyph: '⁂' },
-  { id: 'lifeExpectancy', label: 'Life expectancy', glyph: '♥' },
-  { id: 'hdi', label: 'Human development', glyph: '☀' },
-  { id: 'happiness', label: 'Happiness', glyph: '☺' },
-  { id: 'fertility', label: 'Births per woman', glyph: '✿' },
-  { id: 'unemployment', label: 'Unemployment', glyph: '⚒' },
-  { id: 'inflation', label: 'Inflation', glyph: '⚖' },
-  { id: 'forest', label: 'Forest cover', glyph: '♣' },
-  { id: 'debt', label: 'Public debt (EU)', glyph: '⛓' },
+  { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
+  { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree' },
+
+  { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
+  { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
+  { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
+  { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
+  { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
+  { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
+
+  { id: 'gdpPerCapita', label: 'Wealth per person', category: 'economy', icon: 'coins' },
+  { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
+  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
+  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
+  { id: 'debt', label: 'Public debt (EU)', category: 'economy', icon: 'chain' },
 ];
+
+export const modeIcon = (m: MapMode): LayerIconId =>
+  m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
 
 /** One hue (oxblood), parchment-light to dark: more = darker. */
 export const RAMP = ['#efe3c4', '#e3c99a', '#d6ab74', '#c48957', '#a8653f', '#86432c', '#5e2518'];

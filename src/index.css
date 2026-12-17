@@ -591,15 +591,42 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   padding: 0.4rem; display: flex; flex-direction: column; gap: 0.35rem;
   background: rgba(30,21,16,0.9); border: 1px solid var(--bronze-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.5);
 }
+/* Layer icons: engraved drawings inked in the button's colour; --icon-cut is the colour of cut-out details */
+.layer-icon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; --icon-cut: var(--wood-dark); }
+.topbar-stats .surveyed .layer-icon { color: var(--bronze-light); }
+
+/* Category tabs: a row of engraved tiles, icon over a small name, above the layers of the open one */
+.layer-cats { display: flex; gap: 2px; border-bottom: 1px solid var(--bronze-dark); }
+.layer-cats button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  min-width: 3.7rem; padding: 0.35rem 0.4rem 0.3rem; margin-bottom: -1px; white-space: nowrap;
+  font-family: var(--display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--parchment-dark); background: transparent; border: 1px solid transparent; border-bottom: none; cursor: pointer;
+}
+.layer-cats button .layer-icon { width: 1.4rem; height: 1.4rem; --icon-cut: var(--wood-dark); }
+.layer-cats button:hover { color: var(--bronze-light); }
+.layer-cats button.open {
+  color: var(--bronze-light); background: linear-gradient(180deg, var(--wood-light), rgba(30,21,16,0.9));
+  border-color: var(--bronze-dark);
+}
+.layer-cats button.open .layer-icon { --icon-cut: var(--wood-light); }
+/* A gold pip marks the category whose layer is on the map */
+.layer-cats button.holds::after {
+  content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; transform: rotate(45deg);
+  background: var(--bronze-light); box-shadow: 0 0 4px rgba(243,210,122,0.8);
+}
+
 .mode-buttons { display: flex; flex-wrap: wrap; gap: 3px; }
 .mode-buttons button {
-  display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem;
+  display: flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.55rem 0.22rem 0.4rem;
   font-family: var(--display); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
   color: var(--parchment-dark); background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
-  border: 1px solid var(--bronze-dark);
+  border: 1px solid var(--bronze-dark); cursor: pointer;
 }
-.mode-buttons button:hover { color: var(--bronze-light); }
+.mode-buttons button .layer-icon { width: 1rem; height: 1rem; color: var(--bronze); --icon-cut: var(--wood); }
+.mode-buttons button:hover, .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 .mode-buttons button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+.mode-buttons button.active .layer-icon { color: var(--ink); --icon-cut: var(--bronze); }
 .mode-legend { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--parchment-dark); padding: 0 0.2rem; }
 .mode-legend .ramp { display: flex; gap: 2px; }
 .mode-legend .ramp i { width: 22px; height: 10px; }
@@ -921,7 +948,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .map-modes { left: 8px; right: 8px; bottom: 8px; max-width: none; }
   /* One swipeable row of modes, so the picker doesn't cover the map */
   .mode-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .mode-buttons button { flex: none; white-space: nowrap; }
+  .mode-buttons button { flex: none; white-space: nowrap; padding-top: 0.32rem; padding-bottom: 0.32rem; }
+  /* Category tabs share the width; only the open one keeps its name under the icon */
+  .layer-cats button { flex: 1 1 0; min-width: 0; padding: 0.35rem 0.1rem 0.3rem; font-size: 0.52rem; letter-spacing: 0.03em; }
+  .layer-cats button:not(.open) .cat-label { visibility: hidden; }
+  .layer-cats button.open { flex-grow: 1.6; }
   .mode-legend { flex-wrap: wrap; }
   .mode-legend .ramp.labelled i { width: 30px; }
   .region-note { font-size: 0.8rem; max-width: none; }

@@ -1,0 +1,212 @@
+/**
+ * Engraved-style icons for God mode's map layers and their categories. Original drawings in a
+ * 24×24 box, inked in currentColor so they take the button's colour (cream at rest, ink when lit).
+ *
+ * Adding a layer: draw its symbol here under a new id, then name that id in mapModes.ts.
+ * A layer without its own drawing falls back to its category's icon.
+ */
+const ICONS = {
+  // ── Categories ──────────────────────────────────────────────
+  // A globe with its meridians
+  land: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="12" cy="12" r="8.6" />
+      <ellipse cx="12" cy="12" rx="3.8" ry="8.6" />
+      <path d="M3.6 9.2h16.8M3.6 14.8h16.8" />
+    </g>
+  ),
+  // Two busts, one before the other
+  people: (
+    <>
+      <circle cx="15.6" cy="7.4" r="2.6" opacity="0.6" />
+      <path d="M10.4 18.5c.4-3.4 2.4-5.6 5.2-5.6s4.8 2.2 5.2 5.6z" opacity="0.6" />
+      <circle cx="9" cy="8.6" r="3.1" />
+      <path d="M2.6 20.5c.5-4 3-6.6 6.4-6.6s5.9 2.6 6.4 6.6z" />
+    </>
+  ),
+  // A tied purse of coin
+  economy: (
+    <>
+      <path d="M9.2 3.2h5.6l-1.6 3.2h-2.4z" />
+      <path d="M10.4 7.6C6.2 9 4.4 12.6 4.4 15.8c0 3.2 3 4.9 7.6 4.9s7.6-1.7 7.6-4.9c0-3.2-1.8-6.8-6-8.2z" />
+      <path d="M9.4 7h5.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M6.6 12.6c3.4.9 7.4.9 10.8 0" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" strokeLinecap="round" />
+    </>
+  ),
+  // A candle and its flame: belief and the bonds of society, no single creed
+  faith: (
+    <>
+      <path d="M12 2.4c1.9 2.3 2.6 3.9 2.6 5.2a2.6 2.6 0 0 1-5.2 0c0-1.3.7-2.9 2.6-5.2z" />
+      <path d="M11.4 10.6h1.2v1.4h-1.2z" />
+      <path d="M9.2 12.2h5.6v7.4H9.2z" />
+      <path d="M5.4 19.4h13.2c0 1.3-1.1 2.2-2.4 2.2H7.8c-1.3 0-2.4-.9-2.4-2.2z" />
+    </>
+  ),
+  // Two swords crossed
+  military: (
+    <>
+      <path d="M4.2 3l10.4 10.4-1.2 1.2L3 4.2V3zM19.8 3 9.4 13.4l1.2 1.2L21 4.2V3z" />
+      <path d="M8.6 14.8l1.2-1.2 1.6 1.6-1.2 1.2zM15.4 14.8l-1.2-1.2-1.6 1.6 1.2 1.2z" />
+      <path d="M7.4 14.4l2.2 2.2-1.6 1.6-2.2-2.2zM16.6 14.4l-2.2 2.2 1.6 1.6 2.2-2.2z" />
+      <path d="M5.8 18.4l-2 2M18.2 18.4l2 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  // A thunderbolt
+  energy: <path d="M14 2.2 4.6 13.6h6.2l-1.6 8.2 10.2-12.4h-6.4z" />,
+  // A ringed planet with a star
+  science: (
+    <>
+      <circle cx="11" cy="13" r="5" />
+      <ellipse cx="11" cy="13" rx="9.2" ry="2.8" transform="rotate(-22 11 13)" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M19 2.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" />
+    </>
+  ),
+  // A lyre
+  culture: (
+    <>
+      <path d="M7.4 3.4C5 6.4 5.2 10.6 8 13.6M16.6 3.4c2.4 3 2.2 7.2-.6 10.2M6.6 6.6h10.8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M10 6.6v7M12 6.6v7M14 6.6v7" fill="none" stroke="currentColor" strokeWidth="0.9" />
+      <path d="M7.6 13.4h8.8l-1.2 5.4H8.8z" />
+      <path d="M7.4 20h9.2v1.4H7.4z" />
+    </>
+  ),
+
+  // ── Layers ──────────────────────────────────────────────────
+  // A banner on its pole
+  banner: (
+    <>
+      <path d="M5.4 2.6h1.6v19H5.4z" />
+      <path d="M7 3.6h12l-2.8 4 2.8 4H7z" />
+      <path d="M3.8 21h4.8v1.2H3.8z" />
+    </>
+  ),
+  // A stack of coins
+  coins: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5">
+      <ellipse cx="12" cy="6.4" rx="6.6" ry="2.4" fill="currentColor" />
+      <path d="M5.4 6.4v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4V6.4" />
+      <path d="M5.4 10v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4V10" />
+      <path d="M5.4 13.6v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4v-3.6" />
+    </g>
+  ),
+  // Rising bars and an arrow
+  growth: (
+    <>
+      <path d="M4.6 20.4v-4h3.2v4zM10.4 20.4v-6.8h3.2v6.8zM16.2 20.4v-9.6h3.2v9.6z" />
+      <path d="M3 21.4h18" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M3.6 11.4 10 6.8l3.2 2.2 6.2-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15.6 3.4h4.8v4.8z" />
+    </>
+  ),
+  // A crowd of three
+  crowd: (
+    <>
+      <circle cx="5.6" cy="9" r="2.1" opacity="0.7" />
+      <circle cx="18.4" cy="9" r="2.1" opacity="0.7" />
+      <path d="M1.4 18.6c.3-3 1.9-4.8 4.2-4.8 1 0 1.9.3 2.6 1M22.6 18.6c-.3-3-1.9-4.8-4.2-4.8-1 0-1.9.3-2.6 1" opacity="0.7" />
+      <circle cx="12" cy="7.6" r="2.9" />
+      <path d="M6.6 20.4c.4-3.9 2.5-6.3 5.4-6.3s5 2.4 5.4 6.3z" />
+    </>
+  ),
+  // Settlements thick in the middle, thinning outwards
+  dots: (
+    <>
+      <circle cx="12" cy="12" r="2.4" />
+      <circle cx="8" cy="10.4" r="1.7" />
+      <circle cx="15.8" cy="9.6" r="1.8" />
+      <circle cx="14.6" cy="15.2" r="1.7" />
+      <circle cx="9" cy="15" r="1.5" />
+      <circle cx="11.6" cy="7" r="1.3" />
+      <circle cx="4.4" cy="13.4" r="1" />
+      <circle cx="19.4" cy="13" r="1.1" />
+      <circle cx="17.6" cy="18.6" r="0.9" />
+      <circle cx="6.2" cy="5.6" r="0.9" />
+      <circle cx="18.6" cy="5" r="0.8" />
+      <circle cx="11.4" cy="19.8" r="1" />
+      <circle cx="4" cy="19" r="0.7" />
+    </>
+  ),
+  // An hourglass
+  hourglass: (
+    <>
+      <path d="M5.4 2.6h13.2v1.8H5.4zM5.4 19.6h13.2v1.8H5.4z" />
+      <path d="M7.4 4.4c0 4 4.2 5.4 4.2 7.6s-4.2 3.6-4.2 7.6M16.6 4.4c0 4-4.2 5.4-4.2 7.6s4.2 3.6 4.2 7.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M9.2 7h5.6c-.6 1.3-1.6 2.2-2.8 2.9-1.2-.7-2.2-1.6-2.8-2.9zM9.2 19.6h5.6c0-1.6-1.2-2.7-2.8-3.3-1.6.6-2.8 1.7-2.8 3.3z" />
+    </>
+  ),
+  // A temple front: a people's institutions
+  temple: (
+    <>
+      <path d="M12 2.4 21.4 6.8H2.6z" />
+      <path d="M4 7.8h16v1.6H4z" />
+      <path d="M5.4 10.2h2.2v7.6H5.4zM10.9 10.2h2.2v7.6h-2.2zM16.4 10.2h2.2v7.6h-2.2z" />
+      <path d="M4 18.6h16v1.4H4zM2.8 20.6h18.4v1.4H2.8z" />
+    </>
+  ),
+  // A sun in splendour
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4.4" />
+      <path d="M12 1.8l1 4h-2zM12 22.2l1-4h-2zM1.8 12l4-1v2zM22.2 12l-4-1v2zM4.8 4.8l3.5 2.1-1.4 1.4zM19.2 19.2l-3.5-2.1 1.4-1.4zM19.2 4.8l-2.1 3.5-1.4-1.4zM4.8 19.2l2.1-3.5 1.4 1.4z" />
+    </>
+  ),
+  // A cradle on its rockers
+  cradle: (
+    <>
+      <path d="M4.6 10.4C4.6 6.4 7.8 3.6 12 3.6v6.8z" />
+      <path d="M4 10.4h16l-1.6 6.4H5.6z" />
+      <path d="M3 19.2c3.6 2 14.4 2 18 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M7 16.6l-.8 3M17 16.6l.8 3" stroke="currentColor" strokeWidth="1.4" />
+    </>
+  ),
+  // A hammer laid down
+  hammer: (
+    <g transform="rotate(-40 12 12)">
+      <path d="M6 3.4h10.4l1.6 1.6v2.4H6z" />
+      <path d="M10.8 7.4h2.4v14h-2.4z" />
+    </g>
+  ),
+  // Merchant's scales
+  scales: (
+    <>
+      <circle cx="12" cy="3.8" r="1.4" />
+      <path d="M11.2 4.6h1.6v15h-1.6zM8 19.4h8v1.8H8z" />
+      <path d="M4 7h16v1.4H4z" />
+      <path d="M5 8.4 2.6 14M5 8.4 7.4 14M19 8.4 16.6 14M19 8.4 21.4 14" fill="none" stroke="currentColor" strokeWidth="0.9" />
+      <path d="M2 14h6c0 1.4-1.3 2.4-3 2.4S2 15.4 2 14zM16 14h6c0 1.4-1.3 2.4-3 2.4s-3-1-3-2.4z" />
+    </>
+  ),
+  // A fir tree
+  tree: (
+    <>
+      <path d="M12 2.2l5 6h-2.4l4 5h-2.8l3.6 5.2H4.6l3.6-5.2H5.4l4-5H7z" />
+      <path d="M10.9 18.4h2.2v3.4h-2.2z" />
+    </>
+  ),
+  // Two chain links
+  chain: (
+    <g fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="2.4" y="8.2" width="11" height="6" rx="3" transform="rotate(-35 7.9 11.2)" />
+      <rect x="10.6" y="9.8" width="11" height="6" rx="3" transform="rotate(-35 16.1 12.8)" />
+    </g>
+  ),
+  // A compass rose, for the lands you have surveyed
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M12 3.6l2.2 8.4h-4.4z" />
+      <path d="M12 20.4 9.8 12h4.4z" opacity="0.55" />
+      <circle cx="12" cy="12" r="1.2" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+} satisfies Record<string, React.ReactNode>;
+
+export type LayerIconId = keyof typeof ICONS;
+
+export function LayerIcon({ id, className }: { id: LayerIconId; className?: string }) {
+  return (
+    <svg className={`layer-icon${className ? ` ${className}` : ''}`} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      {ICONS[id]}
+    </svg>
+  );
+}
