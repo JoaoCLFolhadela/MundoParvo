@@ -8,6 +8,7 @@ import { useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
+import { TEMPERAMENT_INFO } from '../data/temperament';
 import { LocalMoney } from './LocalMoney';
 import { RankLaurel } from './RankLaurel';
 
@@ -382,8 +383,36 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   );
 }
 
-function CultureView({ country }: { country: CountryProfile }) {
+type Dim = CountryProfile['culture']['behaviour']['dimensions'][number];
+
+/** One Temperament axis; hovering (or tapping) the name explains it in a line or two. */
+function Dimension({ d }: { d: Dim }) {
   const god = useGodMode();
+  const tip = [TEMPERAMENT_INFO[d.id], d.example].filter(Boolean).join(' ');
+  return (
+    <div className="dimension">
+      <Tip className="dimension-head" text={tip}><span>{d.name}</span><b>{d.score}</b></Tip>
+      <div className="dimension-row">
+        <TemperamentIcon id={d.id} end="low" />
+        <div className="dimension-track">
+          <div className="dimension-fill" style={{ width: `${d.score}%` }} />
+          <div className="dimension-marker" style={{ left: `${d.score}%` }} />
+        </div>
+        <TemperamentIcon id={d.id} end="high" />
+      </div>
+      <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
+      {god && (d.note || d.source) && (
+        <div className="stat-meta flush">
+          {d.year && <span className="year">{d.year}</span>}
+          {d.note && <span>{d.note}</span>}
+          <SourceLink source={d.source} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking;
   return (
@@ -392,32 +421,8 @@ function CultureView({ country }: { country: CountryProfile }) {
       <SectionFold section={c.customs} />
 
       <Fold title="Temperament" count={c.behaviour.dimensions.length}>
-        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles." />
-        {c.behaviour.dimensions.map((d) => (
-          <div className="dimension" key={d.id}>
-            {d.note ? (
-              <Tip className="dimension-head" text={`${d.note}${d.year ? ` (${d.year})` : ''}`}><span>{d.name}</span><b>{d.score}</b></Tip>
-            ) : (
-              <div className="dimension-head"><span>{d.name}</span><b>{d.score}</b></div>
-            )}
-            <div className="dimension-row">
-              <TemperamentIcon id={d.id} end="low" />
-              <div className="dimension-track">
-                <div className="dimension-fill" style={{ width: `${d.score}%` }} />
-                <div className="dimension-marker" style={{ left: `${d.score}%` }} />
-              </div>
-              <TemperamentIcon id={d.id} end="high" />
-            </div>
-            <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
-            {god && (d.note || d.source) && (
-              <div className="stat-meta flush">
-                {d.year && <span className="year">{d.year}</span>}
-                {d.note && <span>{d.note}</span>}
-                <SourceLink source={d.source} />
-              </div>
-            )}
-          </div>
-        ))}
+        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles. Scores compare countries with each other: 50 is the middle, not the average person. Hover a trait to see what it means." />
+        {c.behaviour.dimensions.map((d) => <Dimension key={d.id} d={d} />)}
         <SourceLink source={c.behaviour.source} />
         <div style={{ marginTop: '0.8rem' }}>
             {c.behaviour.traits.map((t) => (

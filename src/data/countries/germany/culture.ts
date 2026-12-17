@@ -76,14 +76,15 @@ export const culture: Culture = {
     behaviour: {
       source: { name: 'Hofstede cultural dimensions (The Culture Factor)', url: 'https://www.theculturefactor.com/country-comparison-tool?countries=germany' },
       dimensions: [
-        { id: 'powerDistance', name: 'Power distance', score: 35, low: 'Flat, equal', high: 'Hierarchical' },
-        { id: 'individualism', name: 'Individualism', score: 79, low: 'Group & family first', high: 'Self first' },
-        { id: 'achievement', name: 'Achievement drive', score: 66, low: 'Consensus, quality of life', high: 'Competition, success' },
-        { id: 'uncertainty', name: 'Uncertainty avoidance', score: 65, low: 'Relaxed with risk', high: 'Needs rules & security' },
-        { id: 'longTerm', name: 'Long-term orientation', score: 57, low: 'Tradition, quick results', high: 'Pragmatic, saves' },
-        { id: 'indulgence', name: 'Indulgence', score: 40, low: 'Restrained', high: 'Enjoys life freely' },
+        { id: 'powerDistance', name: 'Power distance', score: 35, low: 'Flat, equal', high: 'Hierarchical', example: 'Bosses are expected to be competent rather than obeyed for rank, and workers sit on company boards (Mitbestimmung).' },
+        { id: 'individualism', name: 'Individualism', score: 79, low: 'Group & family first', high: 'Self first', example: 'Privacy, personal responsibility and direct, frank speech are the norm.' },
+        { id: 'achievement', name: 'Achievement drive', score: 66, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Pride in doing the job well and in engineering quality; performance is judged on results.' },
+        { id: 'uncertainty', name: 'Uncertainty avoidance', score: 65, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Planning, punctuality and clear rules are prized: there is a norm (DIN) for almost everything.' },
+        { id: 'longTerm', name: 'Long-term orientation', score: 57, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: 'Germans save a lot and favour long apprenticeships and steady investment over quick wins.' },
+        { id: 'indulgence', name: 'Indulgence', score: 40, low: 'Restrained', high: 'Enjoys life freely', example: 'Leisure is protected (quiet Sundays, long holidays), but restraint and order still shape public life.' },
         {
           id: 'trust',
+          example: 'About four in ten trust strangers: higher than southern Europe, well below Scandinavia.',
           name: 'Trust in strangers',
           score: 42,
           low: 'Careful with strangers',
