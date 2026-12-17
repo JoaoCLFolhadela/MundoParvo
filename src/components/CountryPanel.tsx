@@ -13,6 +13,8 @@ import { useMoney } from '../hooks/useCurrency';
 import { convertText } from '../data/money';
 import { RankLaurel } from './RankLaurel';
 import { SourcesView } from './SourcesView';
+import { ReligionToken } from './ReligionIcons';
+import { LivingTier } from './LivingTier';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -114,11 +116,16 @@ function slice(a: number, b: number) {
   return `M0,0L${pt(a)}A1,1 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b)}Z`;
 }
 
+/** A legend swatch: the faith token when the slice has a symbol, otherwise a plain square. */
+const Swatch = ({ s }: { s: ShareBar['segments'][number] }) =>
+  s.icon ? <ReligionToken icon={s.icon} color={s.color} /> : <i style={{ background: s.color }} />;
+
 /**
- * A split shown as a pie. Only the title and the largest slice show at a glance; hovering (or tapping)
- * a slice names it, and hovering the pie shows the whole legend; tapping the title pins it. Year, note and source are in the Sources view.
+ * A split shown as a pie. Two side by side show only the title and the largest slice at a glance; hovering
+ * (or tapping) a slice names it, and hovering the pie shows the whole legend; tapping the title pins it.
+ * A lone pie has room for its legend, so it stands beside the pie, always shown. Year, note and source are in the Sources view.
  */
-function Pie({ bar }: { bar: ShareBar }) {
+function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
@@ -129,36 +136,48 @@ function Pie({ bar }: { bar: ShareBar }) {
   const named = (i: number) => !/other/i.test(bar.segments[i].label);
   const top = bar.segments.reduce((m, s, i) => (named(i) && (!named(m) || s.value > bar.segments[m].value) ? i : m), 0);
   const shown = bar.segments[active ?? top];
+  const legend = (
+    <div className="pie-legend" role={side ? undefined : 'tooltip'}>
+      {bar.segments.map((s, i) => (
+        <span key={s.label} className={active === i ? 'on' : ''} onPointerEnter={side ? () => setActive(i) : undefined}>
+          <Swatch s={s} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
+        </span>
+      ))}
+    </div>
+  );
   return (
-    <div className={`pie${open ? ' open' : ''}`}>
-      <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <Seal c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
-      </button>
-      <div className="pie-body" onPointerLeave={() => setActive(null)}>
-        <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={bar.segments.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
-          <circle r="1.05" className="pie-rim" />
-          {bar.segments.map((s, i) => (
-            <path
-              key={s.label}
-              d={arcs[i]}
-              fill={s.color}
-              className={active === i ? 'on' : ''}
-              onPointerEnter={() => setActive(i)}
-              onClick={() => setActive((x) => (x === i ? null : i))}
-            />
-          ))}
-        </svg>
-        <div className="pie-legend" role="tooltip">
-          {bar.segments.map((s, i) => (
-            <span key={s.label} className={active === i ? 'on' : ''}>
-              <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
-            </span>
-          ))}
+    <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}`}>
+      {side ? (
+        <div className="share-title"><Seal c={bar.confidence} /> {bar.title}</div>
+      ) : (
+        <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          <Seal c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
+        </button>
+      )}
+      <div className="pie-row" onPointerLeave={() => setActive(null)}>
+        <div className="pie-body">
+          <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={bar.segments.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
+            <circle r="1.05" className="pie-rim" />
+            {bar.segments.map((s, i) => (
+              <path
+                key={s.label}
+                d={arcs[i]}
+                fill={s.color}
+                className={active === i ? 'on' : ''}
+                onPointerEnter={() => setActive(i)}
+                onClick={() => setActive((x) => (x === i ? null : i))}
+              />
+            ))}
+          </svg>
+          {!side && legend}
         </div>
+        {side && legend}
       </div>
-      <div className="pie-caption">
-        <i style={{ background: shown.color }} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
-      </div>
+      {!side && (
+        <div className="pie-caption">
+          <Swatch s={shown} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
+        </div>
+      )}
     </div>
   );
 }
@@ -249,8 +268,12 @@ const HeritageCard = ({ site }: { site: HeritageSite }) => (
 const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={dress.region} className="heritage dress" />;
 
 function Section({ section }: { section: StatSection }) {
+  const iso3 = useContext(CountryCode);
+  const pies = section.bars?.filter((b) => b.pie) ?? [];
+  const hdi = Number(section.stats?.find((s) => s.indicator === 'hdi')?.value);
   return (
     <>
+      {section.livingTier && <LivingTier iso3={iso3} fallback={Number.isFinite(hdi) ? hdi : undefined} />}
       {/* Companies lead; their share of the economy follows under its own small heading */}
       {section.companies && (
         <div className="companies">
@@ -271,8 +294,8 @@ function Section({ section }: { section: StatSection }) {
         </ol>
       )}
       {/* Pies close the section, so a list stays next to the row it lists (e.g. Religion after the foreign groups) */}
-      {section.bars?.some((b) => b.pie) && (
-        <div className="pies">{section.bars.filter((b) => b.pie).map((b) => <Pie key={b.title} bar={b} />)}</div>
+      {pies.length > 0 && (
+        <div className="pies">{pies.map((b) => <Pie key={b.title} bar={b} side={pies.length === 1} />)}</div>
       )}
     </>
   );

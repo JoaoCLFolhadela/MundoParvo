@@ -30,15 +30,21 @@ export interface ShareBar {
   year?: string;
   confidence: Confidence;
   source?: Source;
-  segments: { label: string; value: number; color: string }[];
+  /** `icon` names a small symbol drawn beside the label (see ReligionIcons) */
+  segments: { label: string; value: number; color: string; icon?: ReligionIconId }[];
   /** How the split was worked out, shown when the bar is opened */
   note?: string;
   /** Draw as a pie: the legend shows on hover (tap on phone) */
   pie?: boolean;
 }
 
+/** Faith symbols shown in the Religion legend */
+export type ReligionIconId = 'catholic' | 'protestant' | 'christian' | 'muslim' | 'other' | 'none';
+
 export interface StatSection {
   title: string;
+  /** Lead the section with the overall Standard of living tier medallion (from HDI) */
+  livingTier?: boolean;
   intro?: string;
   stats?: Stat[];
   bars?: ShareBar[];

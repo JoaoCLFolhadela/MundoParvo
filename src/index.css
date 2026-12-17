@@ -833,6 +833,51 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) { .pies { gap: 0.5rem; } .pie-caption, .pie-legend { font-size: 0.8rem; } }
 .pie.open .pie-caption { display: none; }
 .pie .stat-meta { justify-content: center; text-align: center; }
+/* A lone pie (Religion) has room: legend beside it, always shown, faith tokens as swatches */
+.pie.side { align-items: stretch; }
+.pie.side .share-title { text-align: left; margin-bottom: 0.3rem; }
+.pie-row { display: contents; }
+.pie.side .pie-row { display: flex; align-items: center; gap: 1.1rem; }
+.pie.side .pie-body { flex: 0 0 auto; width: 150px; }
+.pie.side .pie-legend {
+  display: flex; position: static; transform: none; box-shadow: none; background: none; border: 0;
+  padding: 0; gap: 0.3rem; font-size: 0.95rem; pointer-events: auto; white-space: normal; flex: 1; min-width: 0; max-width: 17rem;
+}
+.pie.side .pie-legend span { display: grid; grid-template-columns: 1.5rem 1fr auto; align-items: center; gap: 0.4rem; cursor: default; }
+.pie.side .pie-legend b { font-variant-numeric: tabular-nums; }
+.faith-token { display: inline-block; width: 1.05rem; height: 1.05rem; margin-right: 0.15rem; vertical-align: -0.2em; }
+.pie.side .faith-token { width: 1.5rem; height: 1.5rem; margin: 0; }
+.pie.side .pie-legend span.on .faith-token { filter: drop-shadow(0 0 2px rgba(201,162,74,0.9)); }
+@media (max-width: 700px) { .pie.side .pie-body { width: 104px; } .pie.side .pie-row { gap: 0.8rem; } .pie.side .pie-legend { font-size: 0.85rem; } }
+
+/* Standard of living: the overall tier medallion that leads the section */
+.sol {
+  display: flex; align-items: center; gap: 0.8rem; margin: 0.2rem 0 0.6rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem;
+  background: linear-gradient(180deg, rgba(255,250,235,0.55), rgba(214,197,156,0.35));
+  border: 1px solid rgba(122,90,34,0.45); border-radius: 3px; cursor: help;
+}
+.sol .m-iron, .sol-medal.m-iron { --c1: #d8d3cb; --c2: #7d776f; --c3: #3a3631; }
+.sol .m-bronze, .sol-medal.m-bronze { --c1: #ffd9b0; --c2: #b8743a; --c3: #5e3412; }
+.sol .m-silver, .sol-medal.m-silver { --c1: #ffffff; --c2: #c3c8ce; --c3: #666c73; }
+.sol .m-gold, .sol-medal.m-gold { --c1: #fff4c4; --c2: #e1b13e; --c3: #85600f; }
+.sol-medal { flex: 0 0 auto; width: 64px; height: 64px; color: #2b1d12; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
+.sol-medal.m-iron { color: #f0e9dc; }
+.sol-edge { stroke: var(--wood); stroke-width: 2.5; }
+.sol-rim { fill: none; stroke: var(--c3); stroke-width: 1.6; opacity: 0.7; }
+.sol-text { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: baseline; column-gap: 0.6rem; row-gap: 0.3rem; min-width: 0; }
+.sol-name { font-family: var(--display); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.03em; color: #4a2516; }
+.sol-score { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.sol-ladder { grid-column: 1 / -1; display: flex; gap: 3px; }
+.sol-ladder i { width: 18px; height: 6px; border: 1px solid rgba(46,33,25,0.55); background: rgba(46,33,25,0.08); }
+.sol-ladder i.lit { background: linear-gradient(180deg, var(--c1), var(--c2) 60%, var(--c3)); }
+.sol-ladder i.here { height: 9px; margin-top: -1.5px; box-shadow: 0 0 0 1px var(--wood); }
+.sol-pop { left: 0; right: auto; width: min(300px, 80vw); }
+.sol-pop ol { list-style: none; margin: 0 0 0.35rem; padding: 0; }
+.sol-pop li { display: grid; grid-template-columns: 0.9rem 1fr auto; gap: 0.45rem; align-items: center; padding: 0.05rem 0.25rem; }
+.sol-pop li i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1px solid var(--wood); background: radial-gradient(circle at 35% 30%, var(--c1), var(--c2) 55%, var(--c3)); }
+.sol-pop li.here { background: rgba(201,162,74,0.28); font-weight: 600; }
+.sol-pop li b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.sol-pop p { margin: 0; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
 
 /* God mode layer: where people live */
 .density-image { image-rendering: auto; }
