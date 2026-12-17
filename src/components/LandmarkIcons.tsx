@@ -1,0 +1,77 @@
+import type { LandmarkKind } from '../data/landmarks';
+
+/** Medallion colours per landmark kind: rim, field. Original art, drawn in a 20×20 box centred on 0,0. */
+const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
+  spaceport: { field: '#24476b', rim: '#9cc3e6' },
+  base: { field: '#7a2419', rim: '#e7a48f' },
+  telescope: { field: '#4b2f6b', rim: '#c8b0ea' },
+  experiment: { field: '#245a49', rim: '#9fd9be' },
+};
+
+const GLYPH = '#f6ecd2';
+
+/** Just the glyph, centred on 0,0, about 12 units tall. */
+export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
+  switch (kind) {
+    case 'spaceport':
+      // A rocket rising, with fins and a short flame
+      return (
+        <g fill={GLYPH}>
+          <path d="M0,-6.5 C2.6,-4.3 2.7,-0.6 2.1,2.6 L-2.1,2.6 C-2.7,-0.6 -2.6,-4.3 0,-6.5Z" />
+          <path d="M-2,0.4 L-4.2,3.8 L-2,3.1Z M2,0.4 L4.2,3.8 L2,3.1Z" />
+          <path d="M-1.2,3.4 L0,6.4 L1.2,3.4Z" fill="#f3b64a" />
+          <circle cy={-2.2} r={0.9} fill="#24476b" />
+        </g>
+      );
+    case 'base':
+      // A star on a shield
+      return (
+        <g>
+          <path d="M0,-6.2 L5.2,-4.2 C5.2,1 3.4,4.6 0,6.4 C-3.4,4.6 -5.2,1 -5.2,-4.2Z" fill="none" stroke={GLYPH} strokeWidth={1.2} />
+          <path d="M0,-3.3 L0.95,-0.6 L3.7,-0.6 L1.5,1.1 L2.3,3.8 L0,2.2 L-2.3,3.8 L-1.5,1.1 L-3.7,-0.6 L-0.95,-0.6Z" fill={GLYPH} />
+        </g>
+      );
+    case 'telescope':
+      // A radio dish on its mount, looking up at a star
+      return (
+        <g fill={GLYPH}>
+          <path d="M-5.6,-2.8 Q-1.2,4.6 5,0.4 Z" transform="rotate(-18)" />
+          <path d="M-0.4,0.6 L1.2,-3.4" stroke={GLYPH} strokeWidth={0.9} />
+          <path d="M-0.6,1.6 L-2.6,6 L2.2,6Z" />
+          <path d="M4,-6.2 l0.5,1.2 1.2,0.5 -1.2,0.5 -0.5,1.2 -0.5,-1.2 -1.2,-0.5 1.2,-0.5Z" />
+        </g>
+      );
+    case 'experiment':
+      // An atom: three orbits around a nucleus
+      return (
+        <g fill="none" stroke={GLYPH} strokeWidth={0.95}>
+          <ellipse rx={6} ry={2.2} />
+          <ellipse rx={6} ry={2.2} transform="rotate(60)" />
+          <ellipse rx={6} ry={2.2} transform="rotate(-60)" />
+          <circle r={1.3} fill={GLYPH} stroke="none" />
+        </g>
+      );
+  }
+}
+
+/** The map pin: a round medallion with a rim, as on a campaign map. */
+export function LandmarkMedallion({ kind }: { kind: LandmarkKind }) {
+  const ink = LANDMARK_INK[kind];
+  return (
+    <g>
+      <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
+      <circle className="pin-rim" r={9.5} fill={ink.field} stroke={ink.rim} strokeWidth={1.3} />
+      <circle r={7.6} fill="none" stroke={ink.rim} strokeWidth={0.5} strokeOpacity={0.7} />
+      <g transform="scale(0.92)"><LandmarkGlyph kind={kind} /></g>
+    </g>
+  );
+}
+
+/** A small medallion for buttons and cards. */
+export function LandmarkBadge({ kind, size = 16 }: { kind: LandmarkKind; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
+      <LandmarkMedallion kind={kind} />
+    </svg>
+  );
+}

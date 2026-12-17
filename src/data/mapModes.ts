@@ -31,8 +31,8 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
-  /** 'density' is a picture layer rather than a colour per country (see density.ts) */
-  id: 'political' | 'density' | IndicatorKey | TriviaKey;
+  /** 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts) */
+  id: 'political' | 'density' | 'religion' | IndicatorKey | TriviaKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -56,12 +56,15 @@ export const MAP_MODES: MapMode[] = [
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
   { id: 'debt', label: 'Public debt (EU)', category: 'economy', icon: 'chain' },
 
+  { id: 'religion', label: 'Religion', category: 'faith' },
+
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
   { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'culture' },
   { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'culture' },
+
 ];
 
 export const modeIcon = (m: MapMode): LayerIconId =>
