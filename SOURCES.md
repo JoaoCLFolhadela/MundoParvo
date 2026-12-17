@@ -93,6 +93,7 @@ show it as an indicative ratio, marked as computed.
 |---|---|---|---|---|
 | [Hofstede data matrix](https://geerthofstede.com/research-and-vsm/dimension-data-matrix/) | Six dimensions, ~100 countries | xls, csv | No | Research use free; commercial: ask |
 | [World Values Survey](https://www.worldvaluessurvey.org) | Values, trust, Inglehart–Welzel map | Download after registration | Registration | Non-commercial |
+| [Pew Research Center, Religious Composition by Country 2010–2020](https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/) | Seven religious groups for 201 countries, 2020. Used for God mode's "Religion" layer (`npm run religion`, read from the table on Wikipedia's [Religions by country](https://en.wikipedia.org/wiki/Religions_by_country), as pewresearch.org is not reachable from the build sandbox) | Wikipedia API | No | Pew terms: free use with attribution |
 | [World Happiness Report 2026](https://worldhappiness.report/data-sharing/) | Life evaluations and factors | xlsx | No | CC BY 4.0 |
 | [CAF World Giving Report](https://cafamerica.org/reports/world-giving-report/) | Generosity by country | Report | – | **(check)** |
 | [TasteAtlas](https://www.tasteatlas.com) | Cuisine ranking | Web only | – | Proprietary: store the yearly top list with credit and link |
@@ -106,6 +107,7 @@ show it as an indicative ratio, marked as computed.
 
 | Source | Data | Access | Licence |
 |---|---|---|---|
+| [English Wikipedia](https://en.wikipedia.org) | Positions, opening years and stories of God mode's landmarks: spaceports, military bases, telescopes and great experiments (`src/data/landmarks.ts`, hand-checked Dec 2026; each card links its article) | Wikipedia API | CC BY-SA 4.0 (facts restated in our own words) |
 | [Natural Earth](https://www.naturalearthdata.com) | Country borders at 1:10m, 50m, 110m | Shapefile, GeoJSON | Public domain |
 | [world-atlas](https://github.com/topojson/world-atlas) | TopoJSON from Natural Earth (used now) | npm | ISC |
 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) | World borders by year (1492, 1880, 1938...) | GeoJSON on GitHub | GPL-3.0 |
