@@ -29,6 +29,32 @@ export const politics: Politics = {
       bio: 'Lawyer and politician who has led the Social Democratic Party (PSD) since 2022. He heads the 25th Constitutional Government.',
       wiki: 'https://en.wikipedia.org/wiki/Lu%C3%ADs_Montenegro',
     },
+    power: {
+      summary: 'The Prime Minister governs; the President referees. Unlike France, the President does not lead the government.',
+      holders: [
+        {
+          name: 'Prime Minister',
+          role: 'Runs the country',
+          detail: 'Leads the government: sets policy, writes the budget and picks the ministers. Holds office only while parliament tolerates it, so a minority government lives deal by deal.',
+        },
+        {
+          name: 'Parliament',
+          role: 'Makes the laws, can topple the government',
+          detail: 'Passes laws and the budget. A censure motion backed by an absolute majority (116 of 230) brings the government down, and rejecting its budget usually does too.',
+        },
+        {
+          name: 'President',
+          role: 'Referee with a few strong weapons',
+          detail: 'Directly elected for five years and no executive role, but appoints the Prime Minister, can veto laws (parliament can override), send laws to the Constitutional Court and dissolve parliament, the "atomic bomb", which ends governments.',
+        },
+        {
+          name: 'Constitutional Court',
+          role: 'Guards the constitution',
+          detail: 'Strikes down laws that break the constitution, often on a request from the President before a law takes effect.',
+        },
+      ],
+      source: { name: 'Constitution of Portugal', url: 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx' },
+    },
     parliament: {
       name: 'Assembleia da República',
       seats: 230,

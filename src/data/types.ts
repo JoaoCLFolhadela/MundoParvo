@@ -31,6 +31,8 @@ export interface ShareBar {
   confidence: Confidence;
   source?: Source;
   segments: { label: string; value: number; color: string }[];
+  /** How the split was worked out, shown when the bar is opened */
+  note?: string;
 }
 
 export interface StatSection {
@@ -40,12 +42,16 @@ export interface StatSection {
   bars?: ShareBar[];
   /** Simple named list, e.g. largest companies */
   items?: { name: string; detail: string }[];
-  /** Company cards: crest, sector, one key figure; caveats fold away */
+  /** Company cards: logo, name and revenue; sector, profit and caveats fold away */
   companies?: Company[];
+  /** Heading over the bars and stats when the section also has companies */
+  shareTitle?: string;
 }
 
 export interface Company {
   name: string;
+  /** Bundled company logo (Wikimedia Commons); falls back to the initials crest */
+  logo?: string;
   /** Letters on the crest */
   initials: string;
   /** Crest colour */
@@ -110,6 +116,12 @@ export interface Politics {
     nextElection: string;
     source: Source;
     parties: Party[];
+  };
+  /** Who actually wields power in this country's version of its system */
+  power?: {
+    summary: string;
+    holders: { name: string; role: string; detail: string }[];
+    source?: Source;
   };
   ideas: { title: string; text: string }[];
   laws: Law[];
