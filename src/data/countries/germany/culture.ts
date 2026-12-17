@@ -1,5 +1,13 @@
 import type { Culture } from '../../types';
 import { heritage } from './heritage';
+// Dish photos: Wikimedia Commons, credited in each dish's tooltip
+import apfelkuchen from './dishes/apfelkuchen.jpg';
+import schwarzwaelder from './dishes/schwarzwaelder.jpg';
+import franzbroetchen from './dishes/franzbroetchen.jpg';
+import zwiebelrostbraten from './dishes/zwiebelrostbraten.jpg';
+import weisswurst from './dishes/weisswurst.jpg';
+import brot from './dishes/brot.jpg';
+import bier from './dishes/bier.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -40,13 +48,13 @@ export const culture: Culture = {
         source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/best/cuisines' },
       },
       dishes: [
-        { name: 'Apfelkuchen & Baumkuchen', detail: 'Apple cake and the layered "tree cake"; No. 25 and No. 38 in TasteAtlas\'s 100 Best Cakes' },
-        { name: 'Schwarzwälder Kirschtorte', detail: 'Black Forest gâteau: chocolate sponge, cherries, cream and kirsch; No. 42 in TasteAtlas\'s 100 Best Cakes' },
-        { name: 'Franzbrötchen', detail: 'Hamburg\'s cinnamon-butter pastry; No. 28 in TasteAtlas\'s 100 Best Pastries' },
-        { name: 'Zwiebelrostbraten & Bratkartoffeln', detail: 'Swabian roast beef with fried onions, and pan-fried potatoes; TasteAtlas "must try" dishes for German cuisine' },
-        { name: 'Weißwurst & Brezel', detail: 'Munich\'s white veal sausage with sweet mustard and a pretzel, eaten before noon' },
-        { name: 'Bread', detail: 'Over 3,000 registered varieties; German bread culture is on the national list of intangible heritage' },
-        { name: 'Beer', detail: 'Brewed under the 1516 Purity Law tradition; Hefeweizen and Doppelbock are in TasteAtlas\'s 100 Most Iconic Alcoholic Drinks' },
+        { name: 'Apfelkuchen & Baumkuchen', detail: 'Apple cake and the layered "tree cake"; No. 25 and No. 38 in TasteAtlas\'s 100 Best Cakes', image: apfelkuchen, imageCredit: 'Manfred & Barbara Aulbach, CC BY-SA 3.0' },
+        { name: 'Schwarzwälder Kirschtorte', detail: 'Black Forest gâteau: chocolate sponge, cherries, cream and kirsch; No. 42 in TasteAtlas\'s 100 Best Cakes', image: schwarzwaelder, imageCredit: 'Mikelo, CC BY-SA 2.0' },
+        { name: 'Franzbrötchen', detail: 'Hamburg\'s cinnamon-butter pastry; No. 28 in TasteAtlas\'s 100 Best Pastries', image: franzbroetchen, imageCredit: 'Wmeinhart, CC BY-SA 3.0' },
+        { name: 'Zwiebelrostbraten & Bratkartoffeln', detail: 'Swabian roast beef with fried onions, and pan-fried potatoes; TasteAtlas "must try" dishes for German cuisine', image: zwiebelrostbraten, imageCredit: '4028mdk09, CC BY-SA 3.0' },
+        { name: 'Weißwurst & Brezel', detail: 'Munich\'s white veal sausage with sweet mustard and a pretzel, eaten before noon', image: weisswurst, imageCredit: 'Rainer Zenz, CC BY-SA 3.0' },
+        { name: 'Bread', detail: 'Over 3,000 registered varieties; German bread culture is on the national list of intangible heritage', image: brot, imageCredit: 'Rainer Zenz, CC BY-SA 3.0' },
+        { name: 'Beer', detail: 'Brewed under the 1516 Purity Law tradition; Hefeweizen and Doppelbock are in TasteAtlas\'s 100 Most Iconic Alcoholic Drinks', image: bier, imageCredit: 'Tim Bartel, CC BY-SA 3.0' },
       ],
     },
     music: [
