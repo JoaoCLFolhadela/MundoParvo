@@ -294,14 +294,14 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale)} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            <Cities cities={visibleCities} />
             {selectedIndex >= 0 && (
               <>
-                {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
+                {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
                 <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
                 <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
               </>
             )}
+            <Cities cities={visibleCities} />
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
