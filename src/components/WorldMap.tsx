@@ -11,8 +11,10 @@ import { countries } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
+import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
+import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { useIndicators } from '../hooks/useIndicators';
 import { useMoney } from '../hooks/useCurrency';
@@ -63,8 +65,12 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
   const iso3 = NUMERIC_TO_ISO3[hover.id];
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
-  const m = data && iso3 && mode !== 'political' ? glance(data, mode, iso3) : null;
+  const energy = useEnergy();
+  const m = data && iso3 && !CUSTOM_MODES.has(mode) ? glance(data, mode, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
+  const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
+  const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
+  const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
   // Keep the card on screen near the right and bottom edges
   const left = Math.min(hover.x + 14, window.innerWidth - 270);
@@ -85,6 +91,15 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
+      {perPerson && (
+        <div className="glance-mode">
+          <span>Per person</span>
+          <b>{formatValue(perPerson.value, perPerson.unit)}</b>
+          {perPerson.rank && <small>{ordinal(perPerson.rank.rank)} of {perPerson.rank.of}</small>}
+        </div>
+      )}
+      {mix && <MixGlance mix={mix} />}
+      {nuclear && <NuclearGlance {...nuclear} />}
       {pop && area && area.value > 0 && (
         <div className="glance-mode">
           <span>People per km², country average</span>
@@ -115,8 +130,9 @@ type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
 function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; extras?: CategoryExtras }) {
   const data = useIndicators();
   const money = useMoney();
-  const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
-  const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
+  const energy = useEnergy();
+  const scale = data && !CUSTOM_MODES.has(mode) ? choropleth(data, mode) : null;
+  const unit = data && !CUSTOM_MODES.has(mode) ? data.indicators[mode]?.unit : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
   const [open, setOpen] = useState<LayerCategoryId>(current.category);
@@ -158,6 +174,9 @@ function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; on
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
+      {mode === 'power' && energy && <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{energy.mix.source.name}</a>}
+      {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
+      {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
     </div>
   );
 }
@@ -203,8 +222,11 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const [modeChoice, setMode] = useState<MapMode['id']>('political');
   const mode = god ? modeChoice : 'political';
   const data = useIndicators();
-  const scale = useMemo(() => (data && mode !== 'political' ? choropleth(data, mode) : null), [data, mode]);
+  const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, mode) : null), [data, mode]);
   const density = mode === 'density';
+  const energy = useEnergy();
+  const energyFill = mode === 'powerMix' || mode === 'reactors';
+  const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
 
   const [cities, setCities] = useState<City[]>([]);
@@ -364,6 +386,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     return out;
   }, [projected, kStep, belts]);
 
+  // Nuclear sites, biggest drawn first so small ones sit on top and stay hoverable
+  const sites = useMemo(
+    () => (mode === 'reactors' && energy ? energy.nuclear.sites.flatMap((s) => {
+      const pt = projection([s.x, s.y]);
+      return pt ? [{ s, x: pt[0], y: pt[1] }] : [];
+    }).sort((a, b) => b.s.op + b.s.uc - (a.s.op + a.s.uc)) : []),
+    [mode, energy, projection],
+  );
+
   const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
@@ -382,6 +413,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const onLeave = useCallback(() => setHover(null), []);
   const onClick = useCallback((e: MouseEvent) => {
     setBeltCard(null);
+    setSite(null);
     const c = countryAt(e);
     if (c) onSelectRef.current(c.id, c.name);
   }, []);
@@ -391,15 +423,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
       if (density) return DENSITY_LAND;
+      if (energyFill) return energyColour(mode, energy, iso3);
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale, density],
+    [features, scale, density, energyFill, mode, energy],
   );
 
   return (
     <div className="map-frame">
-      <div className="map-box">
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density ? ' recoloured' : ''}`} role="img" aria-label="World map">
+      {/* A tap anywhere else on the map puts the nuclear site card away (site taps stop here) */}
+      <div className="map-box" onClick={() => setSite(null)}>
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -409,7 +443,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} />}
             {selectedIndex >= 0 && (
@@ -420,6 +454,12 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
               </>
             )}
             <Cities cities={visibleCities} />
+            {sites.length > 0 && (
+              <NuclearSites
+                sites={sites}
+                onPick={(s, x, y) => setSite(s ? { s, x, y } : null)}
+              />
+            )}
             {density && (
               <Megaregions
                 labels={belts}
@@ -441,7 +481,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && <GlanceCard hover={hover} mode={mode} />}
+      {hover && !narrow && !beltCard && !site && <GlanceCard hover={hover} mode={mode} />}
+      {site && mode === 'reactors' && <SiteCard {...site} onClose={() => setSite(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
         <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
@@ -705,3 +746,160 @@ const PaperGrain = memo(function PaperGrain({ narrow }: { narrow: boolean }) {
     </svg>
   );
 });
+
+// ── Energy layers ────────────────────────────────────────────────────────────
+
+/** Nuclear share of electricity, in three washes of the nuclear violet, for the reactors layer's land. */
+const NUCLEAR_STEPS = [
+  { upTo: 20, colour: '#ddd0e6', label: 'under 20%' },
+  { upTo: 50, colour: '#bfa6d2', label: '20–50%' },
+  { upTo: 101, colour: '#9a78b8', label: 'over half' },
+];
+
+/** Land colour for the energy layers: the main power source, or how much power comes from the atom. */
+function energyColour(mode: MapMode['id'], energy: EnergyData | null | undefined, iso3?: string) {
+  const mix = iso3 ? energy?.mix.countries[iso3] : undefined;
+  if (mode === 'powerMix') return mix ? mixSlices(mix)[0]?.colour ?? NO_DATA : NO_DATA;
+  if (!mix || mix.nuclear < 0.5) return DENSITY_LAND;
+  return NUCLEAR_STEPS.find((s) => mix.nuclear < s.upTo)!.colour;
+}
+
+/** A country's reactors, operating and building, and its nuclear share of electricity. */
+function nuclearCount(energy: EnergyData, iso3: string) {
+  let op = 0;
+  let uc = 0;
+  for (const s of energy.nuclear.sites) if (s.c === iso3) { op += s.op; uc += s.uc; }
+  return { op, uc, share: energy.mix.countries[iso3]?.nuclear };
+}
+
+const pct = (v: number) => `${v < 10 ? v.toFixed(1) : Math.round(v)}%`;
+
+/** Pie path of radius 1 from fraction a to b of the turn, clockwise from 12 o'clock. */
+function arc(a: number, b: number) {
+  if (b - a >= 0.9999) return 'M0,-1A1,1 0 1 1 0,1A1,1 0 1 1 0,-1Z';
+  const pt = (f: number) => `${Math.sin(f * 2 * Math.PI).toFixed(4)},${(-Math.cos(f * 2 * Math.PI)).toFixed(4)}`;
+  return `M0,0L${pt(a)}A1,1 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b)}Z`;
+}
+
+/** The hovered country's electricity mix: a small pie and its five biggest sources. */
+function MixGlance({ mix }: { mix: Mix }) {
+  const slices = mixSlices(mix);
+  const total = slices.reduce((a, s) => a + s.value, 0);
+  const ends = slices.map((_, i) => slices.slice(0, i + 1).reduce((a, s) => a + s.value, 0) / total);
+  const rest = slices.slice(5).reduce((a, s) => a + s.value, 0);
+  return (
+    <div className="glance-mix">
+      <svg viewBox="-1.05 -1.05 2.1 2.1" aria-hidden>
+        {slices.map((s, i) => <path key={s.id} d={arc(i ? ends[i - 1] : 0, ends[i])} fill={s.colour} />)}
+      </svg>
+      <div>
+        <span className="glance-mix-title">Electricity, {mix.year}</span>
+        <ul>
+          {slices.slice(0, 5).map((s) => (
+            <li key={s.id}><i style={{ background: s.colour }} />{s.label}<b>{pct(s.value)}</b></li>
+          ))}
+          {rest >= 0.5 && <li className="rest"><i />Others<b>{pct(rest)}</b></li>}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function NuclearGlance({ op, uc, share }: { op: number; uc: number; share?: number }) {
+  return (
+    <div className="glance-mode">
+      <span>Nuclear reactors</span>
+      <b>{op ? `${op} working` : 'None working'}{uc ? `, ${uc} being built` : ''}</b>
+      {share !== undefined && share >= 0.5 && <small>{pct(share)} of its electricity</small>}
+    </div>
+  );
+}
+
+function MixLegend({ energy }: { energy: EnergyData }) {
+  // Only sources that lead somewhere, so the key stays short
+  const leaders = new Set(Object.values(energy.mix.countries).map((m) => mixSlices(m)[0]?.id));
+  return (
+    <>
+      <div className="mode-legend swatches">
+        {POWER_SOURCES.filter((s) => leaders.has(s.id)).map((s) => (
+          <span key={s.id} className="swatch"><i style={{ background: s.colour }} />{s.label}</span>
+        ))}
+        <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+      </div>
+      <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{energy.mix.source.name}</a>
+    </>
+  );
+}
+
+const month = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return m ? `${new Date(y, m - 1).toLocaleString('en-GB', { month: 'long' })} ${y}` : ym;
+};
+
+function ReactorLegend({ energy }: { energy: EnergyData }) {
+  const op = energy.nuclear.sites.reduce((a, s) => a + s.op, 0);
+  const uc = energy.nuclear.sites.reduce((a, s) => a + s.uc, 0);
+  return (
+    <>
+      <div className="mode-legend swatches">
+        <span className="swatch"><svg viewBox="-8 -8 16 16" className="site-key"><circle r="5" className="site-op" /></svg>{op} reactors working</span>
+        <span className="swatch"><svg viewBox="-8 -8 16 16" className="site-key"><circle r="5" className="site-uc-under" /><circle r="5" className="site-uc" /></svg>{uc} being built</span>
+        <span className="legend-gap">Nuclear share of power:</span>
+        {NUCLEAR_STEPS.map((s) => <span key={s.label} className="swatch"><i style={{ background: s.colour }} />{s.label}</span>)}
+      </div>
+      <a className="layer-source" href={energy.nuclear.source.url} target="_blank" rel="noreferrer">
+        Reactors as of {month(energy.nuclear.asOf)}: {energy.nuclear.source.name}
+      </a>
+    </>
+  );
+}
+
+type PlacedSite = { s: NuclearSite; x: number; y: number };
+
+/**
+ * Nuclear sites as engraved seals: a solid gold disc for reactors at work (bigger with more units),
+ * a dashed ring for those being built. Sizes stay constant on screen whatever the zoom.
+ */
+const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: PlacedSite[]; onPick: (s: NuclearSite | null, x: number, y: number) => void }) {
+  return (
+    <g className="nuclear-sites">
+      {sites.map(({ s, x, y }) => {
+        const r = 1.9 + Math.sqrt(s.op + s.uc) * 1.15;
+        return (
+          <g
+            key={s.c + s.n}
+            style={screenSized(x, y)}
+            className="site"
+            // Hover is for a mouse only; a tap opens the card through the click below and keeps it open
+            onPointerEnter={(e) => e.pointerType === 'mouse' && onPick(s, e.clientX, e.clientY)}
+            onPointerLeave={(e) => e.pointerType === 'mouse' && onPick(null, 0, 0)}
+            onClick={(e) => { e.stopPropagation(); onPick(s, e.clientX, e.clientY); }}
+            role="button"
+            aria-label={s.n}
+          >
+            <circle r={r + 5} className="site-hit" />
+            {s.uc > 0 && <><circle r={s.op ? r + 2.2 : r + 0.6} className="site-uc-under" /><circle r={s.op ? r + 2.2 : r + 0.6} className="site-uc" /></>}
+            {s.op > 0 && <circle r={r} className="site-op" />}
+            {s.op > 0 && r > 3 && <circle r={0.9} className="site-core" />}
+          </g>
+        );
+      })}
+    </g>
+  );
+});
+
+function SiteCard({ s, x, y, onClose }: PlacedSite & { onClose: () => void }) {
+  const left = Math.max(12, Math.min(x + 14, window.innerWidth - 252));
+  const top = y + 150 > window.innerHeight ? y - 14 : y + 14;
+  const gw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${mw} MW`);
+  return (
+    <div className={`map-tooltip site-card${top < y ? ' above' : ''}`} style={{ left, top }} role="dialog" aria-label={s.n}>
+      <div className="belt-card-head">
+        <strong>{s.n}</strong>
+        <button onClick={onClose} aria-label="Close">×</button>
+      </div>
+      {s.op > 0 && <p><b>{s.op}</b> {s.op === 1 ? 'reactor' : 'reactors'} working, {gw(s.mw)}</p>}
+      {s.uc > 0 && <p><b>{s.uc}</b> being built, {gw(s.ucmw)}</p>}
+    </div>
+  );
+}

@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import volkswagenLogo from './logos/volkswagen.svg';
 import allianzLogo from './logos/allianz.svg';
@@ -70,6 +71,19 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
+
+const OWID_ENERGY: Source = {
+  name: 'Our World in Data energy dataset (Ember, Energy Institute)',
+  url: 'https://github.com/owid/energy-data',
+};
+
+const GND: Source = {
+  name: 'GeoNuclearData (from IAEA PRIS)',
+  url: 'https://github.com/cristianst85/GeoNuclearData',
+};
+
+/** Power source inks, the same as the map's Energy layers */
+const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
     {
@@ -184,6 +198,86 @@ export const economy: StatSection[] = [
             { label: 'Chemicals', value: 8.6, color: '#6f7a5a' },
             { label: 'Medicines', value: 7.5, color: '#a8a27a' },
             { label: 'Other', value: 45.2, color: '#d8cdb0' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Energy',
+      stats: [
+        {
+          label: 'Power produced', indicator: 'power',
+          value: '496 TWh',
+          year: '2024',
+          confidence: 'official',
+          note: 'Electricity generated in Germany. 2025: 500.5 TWh; Destatis counts 509.8 TWh gross.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Power per person', indicator: 'powerPerPerson',
+          value: '5,866 kWh',
+          year: '2024',
+          confidence: 'computed',
+          note: 'Electricity generated divided by residents.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Renewable electricity', indicator: 'renewableShare',
+          value: '58.6%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Share of electricity generated. 2025: 59.1%; Destatis puts 2025 at 57.2% of gross generation.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Energy use per person', indicator: 'energyPerPerson',
+          value: '37,598 kWh',
+          year: '2023',
+          confidence: 'computed',
+          note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Top power source',
+          value: 'Wind, 28.5%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Coal (lignite and hard coal) followed with 21.4%, then gas 15.8% and solar 14.9%.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Nuclear reactors',
+          value: 'None since 2023',
+          year: '2026',
+          confidence: 'official',
+          note: 'The last three (Isar 2, Emsland, Neckarwestheim 2) shut on 15 April 2023, ending the phase-out decided after Fukushima.',
+          source: GND,
+        },
+        {
+          label: 'Power imports',
+          value: '5% of use',
+          year: '2024',
+          confidence: 'computed',
+          note: 'Net imports: 26.3 TWh of 522 TWh used.',
+          source: OWID_ENERGY,
+        },
+      ],
+      bars: [
+        {
+          title: 'Where power comes from',
+          pie: true,
+          year: '2024',
+          confidence: 'official',
+          source: OWID_ENERGY,
+          note: 'Share of electricity generated, by source.',
+          segments: [
+            { label: 'Wind', value: 28.5, color: POWER.wind },
+            { label: 'Coal', value: 21.4, color: POWER.coal },
+            { label: 'Gas', value: 15.8, color: POWER.gas },
+            { label: 'Solar', value: 14.9, color: POWER.solar },
+            { label: 'Bioenergy', value: 10.3, color: POWER.bio },
+            { label: 'Hydro', value: 4.8, color: POWER.hydro },
+            { label: 'Oil', value: 4.1, color: POWER.oil },
           ],
         },
       ],

@@ -30,8 +30,11 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
-  /** 'density' is a picture layer rather than a colour per country (see density.ts) */
-  id: 'political' | 'density' | IndicatorKey;
+  /**
+   * 'density' is a picture layer rather than a colour per country (see density.ts); 'powerMix'
+   * colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts).
+   */
+  id: 'political' | 'density' | 'powerMix' | 'reactors' | IndicatorKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -54,7 +57,14 @@ export const MAP_MODES: MapMode[] = [
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
   { id: 'debt', label: 'Public debt (EU)', category: 'economy', icon: 'chain' },
+
+  { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
+  { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
+  { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
 ];
+
+/** Modes that draw their own legend instead of the indicator ramp. */
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'powerMix', 'reactors']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;

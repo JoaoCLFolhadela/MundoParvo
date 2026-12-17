@@ -199,6 +199,33 @@ const ICONS = {
       <circle cx="12" cy="12" r="1.2" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
+  // A lattice pylon carrying its lines
+  pylon: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M9.6 21.6 12 2.6l2.4 19M9.6 21.6h4.8" />
+      <path d="M4.4 7.2h15.2M6 11.2h12M4.4 7.2v1.6M19.6 7.2v1.6M6 11.2v1.6M18 11.2v1.6" />
+      <path d="M10.9 11.2l2.5 4.2M13.1 11.2l-2.5 4.2M11.3 7.2l1.6 4M12.7 7.2l-1.6 4" strokeWidth="1" />
+    </g>
+  ),
+  // A pie cut in three
+  mix: (
+    <>
+      <path d="M12 3a9 9 0 0 1 8.4 5.8L12 12z" />
+      <path d="M20.4 8.8A9 9 0 0 1 7 19.5L12 12z" opacity="0.55" />
+      <path d="M12 3v9L7 19.5A9 9 0 0 1 12 3z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </>
+  ),
+  // An atom: three orbits round a nucleus
+  atom: (
+    <>
+      <g fill="none" stroke="currentColor" strokeWidth="1.3">
+        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" />
+        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" transform="rotate(120 12 12)" />
+      </g>
+      <circle cx="12" cy="12" r="2.1" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;

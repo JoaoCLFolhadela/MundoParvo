@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons / Wikipedia, shown to identify each firm
 import galpLogo from './logos/galp.svg';
 import edpLogo from './logos/edp.png';
@@ -60,6 +61,19 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
+
+const OWID_ENERGY: Source = {
+  name: 'Our World in Data energy dataset (Ember, Energy Institute)',
+  url: 'https://github.com/owid/energy-data',
+};
+
+const GND: Source = {
+  name: 'GeoNuclearData (from IAEA PRIS)',
+  url: 'https://github.com/cristianst85/GeoNuclearData',
+};
+
+/** Power source inks, the same as the map's Energy layers */
+const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
     {
@@ -173,6 +187,86 @@ export const economy: StatSection[] = [
             { label: 'Vehicles', value: 12.4, color: '#6f7a5a' },
             { label: 'Metals', value: 9.8, color: '#a8a27a' },
             { label: 'Other', value: 31.5, color: '#d8cdb0' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Energy',
+      stats: [
+        {
+          label: 'Power produced', indicator: 'power',
+          value: '47.3 TWh',
+          year: '2024',
+          confidence: 'official',
+          note: 'Electricity generated in Portugal. 2025 rose to 51.1 TWh.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Power per person', indicator: 'powerPerPerson',
+          value: '4,534 kWh',
+          year: '2024',
+          confidence: 'computed',
+          note: 'Electricity generated divided by residents.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Renewable electricity', indicator: 'renewableShare',
+          value: '85.2%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Share of electricity generated. A dry 2025 fell to 81.0%; APREN puts mainland 2025 at 75.6%.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Energy use per person', indicator: 'energyPerPerson',
+          value: '25,499 kWh',
+          year: '2023',
+          confidence: 'computed',
+          note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Top power source',
+          value: 'Hydro, 31.5%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Wind followed close behind with 30.3%. In windier, drier 2025 wind came first (Electricity Maps, 30.3%).',
+          source: OWID_ENERGY,
+        },
+        {
+          label: 'Nuclear reactors',
+          value: 'None, ever',
+          year: '2026',
+          confidence: 'official',
+          note: 'Portugal has never built a nuclear power plant; a 1970s plan at Ferrel was dropped after protests.',
+          source: GND,
+        },
+        {
+          label: 'Power imports',
+          value: '18% of use',
+          year: '2024',
+          confidence: 'computed',
+          note: 'Net imports, mostly from Spain: 10.5 TWh of 57.7 TWh used.',
+          source: OWID_ENERGY,
+        },
+      ],
+      bars: [
+        {
+          title: 'Where power comes from',
+          pie: true,
+          year: '2024',
+          confidence: 'official',
+          source: OWID_ENERGY,
+          note: 'Share of electricity generated, by source.',
+          segments: [
+            { label: 'Hydro', value: 31.5, color: POWER.hydro },
+            { label: 'Wind', value: 30.3, color: POWER.wind },
+            { label: 'Solar', value: 15.0, color: POWER.solar },
+            { label: 'Gas', value: 11.9, color: POWER.gas },
+            { label: 'Bioenergy', value: 7.9, color: POWER.bio },
+            { label: 'Oil', value: 2.9, color: POWER.oil },
+            { label: 'Geothermal & other', value: 0.4, color: POWER.other },
           ],
         },
       ],
