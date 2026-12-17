@@ -1,5 +1,5 @@
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'usd' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -15,11 +15,21 @@ export interface IndicatorData {
   generatedAt: string;
   countries: Record<string, string>;
   aggregates: Record<string, string>;
+  /** Exchange rates (World Bank yearly averages). Money series are already in euros. */
+  fx: {
+    year: number;
+    /** Currency code → units per euro */
+    rates: Record<string, number>;
+    rateYear: Record<string, number>;
+    /** Country (ISO 3166 alpha-2) → its currency code */
+    currencyByRegion: Record<string, string>;
+    source: { name: string; url: string };
+  };
   indicators: Record<string, Indicator>;
 }
 
 export type IndicatorKey =
-  | 'gdpUsd' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
+  | 'gdp' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
   | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'hdi' | 'happiness';
 
 let cache: Promise<IndicatorData | null> | null = null;
@@ -89,7 +99,7 @@ export function formatValue(v: number, unit: Unit, short = false): string {
   const big = (x: number) =>
     x >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : x >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : x >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
   switch (unit) {
-    case 'usd': return `$${big(v)}`;
+    case 'eur': return `€${big(v)}`;
     case 'count': return big(v);
     case 'pct': return `${v.toFixed(1)}%`;
     case 'pctGdp': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of GDP`;

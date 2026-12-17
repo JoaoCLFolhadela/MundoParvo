@@ -131,6 +131,12 @@ use the `rest_v1` route and keep a fallback.
 - **Share-alike or non-commercial terms** apply to V-Dem, IPU, Hofstede, World Values
   Survey and Freedom House. Fine for a free app, but revisit before any monetisation.
 - **Link only, do not copy:** EIU, TasteAtlas full data, Spotify, OEC API, UNESCO feeds.
+- **Money is in euros.** World Bank figures come in US$ and are converted with each
+  year's average rate (World Bank `PA.NUS.FCRF`; before 1999 via the Deutsche Mark at
+  1.95583 DM per euro). The small "≈" figure in the visitor's own currency uses the
+  latest yearly average rate, with the currency guessed from the browser's language
+  region (no location lookup). Country → currency table:
+  [datasets/country-codes](https://github.com/datasets/country-codes) (ODC-PDDL).
 
 ## Artwork
 
