@@ -698,3 +698,19 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .heritage-credit { font-size: 0.72rem; color: var(--ink-soft); }
 .heritage-credit a { color: #6b2a1d; }
 .heritage:hover strong { color: #6b2a1d; }
+
+/* Overview cards: the button holds label/value/rank; the sparkline and change open beneath */
+.tile { padding: 0; cursor: default; }
+.tile-main {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%;
+  padding: 0.45rem 0.6rem; text-align: left; color: inherit; background: none; border: none; cursor: pointer;
+}
+.tile-label .stat-toggle { font-size: 0.6rem; }
+.tile-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; padding: 0 0.6rem 0.5rem; animation: fade 160ms ease-out; }
+.tile-more .spark { width: 100%; height: 30px; }
+.tile-change { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
+.tile-change.up { color: #2f6b5a; }
+.tile-change.down { color: #8a2f22; }
+.tile-change small { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--ink-soft); }
+.tile-src { width: 100%; font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
+.headlines .tiles { align-items: start; }

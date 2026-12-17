@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
-import { latestRank, ordinal, type IndicatorKey } from '../data/indicators';
+import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
 import { useGodMode } from '../hooks/useExplorer';
@@ -111,55 +112,8 @@ function Fold({ title, count, children }: { title: string; count?: number; child
   );
 }
 
-/* ---------- Headlines: the 3–4 numbers each tab leads with ---------- */
-
-interface Tile {
-  label: string;
-  value: string;
-  sub?: string;
-  indicator?: IndicatorKey;
-  /** Shown in place when the tile is clicked */
-  detail?: ReactNode;
-}
-
 /** Tiles show the gist of a long value ("Portuguese; Mirandese (…)" → "Portuguese"); the rest is in the detail. */
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
-
-function Headlines({ tiles, max = 4 }: { tiles: Tile[]; max?: number }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const active = open !== null ? tiles[open] : null;
-  return (
-    <div className="headlines">
-      <div className="tiles">
-        {tiles.slice(0, max).map((t, i) => (
-          <button key={t.label} className={`tile${open === i ? ' active' : ''}`} onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-            <span className="tile-label">{t.label}</span>
-            <span className={`tile-value${brief(t.value).length > 14 ? ' long' : ''}`}>{brief(t.value)}</span>
-            {t.indicator ? <RankTag indicator={t.indicator} /> : t.sub ? <span className="tile-sub">{t.sub}</span> : null}
-          </button>
-        ))}
-      </div>
-      {active?.detail && <div className="tile-detail">{active.detail}</div>}
-    </div>
-  );
-}
-
-const statTile = (s: Stat): Tile => ({
-  label: s.label,
-  value: s.value,
-  indicator: s.indicator,
-  detail: <><strong><Seal c={s.confidence} /> {s.label}: {s.value}</strong><StatMeta stat={s} /></>,
-});
-
-/** Picks the overview's headline stats: marked ones first, then by preferred indicators, then in ledger order. */
-function pickHeadlines(sections: StatSection[], prefer: IndicatorKey[], n = 4): Tile[] {
-  const all = sections.flatMap((s) => s.stats ?? []);
-  const marked = all.filter((s) => s.headline);
-  const byIndicator = prefer.map((k) => all.find((s) => s.indicator === k)).filter((s): s is Stat => Boolean(s));
-  const picked = [...new Set([...marked, ...byIndicator, ...all])].slice(0, n);
-  return picked.map(statTile);
-}
-
 const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
 function Bar({ bar }: { bar: ShareBar }) {
@@ -526,11 +480,78 @@ function collectSources(value: unknown, out = new Map<string, Source>()): Map<st
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
+/** Change on the previous year: % for money and counts, plain points for rates and indexes. */
+function changeText(points: Point[], unit: Unit) {
+  if (points.length < 2) return null;
+  const [y1, v1] = points[points.length - 1];
+  const [y0, v0] = points[points.length - 2];
+  const d = v1 - v0;
+  const sign = d >= 0 ? '+' : '−';
+  const abs = Math.abs(d);
+  const text =
+    unit === 'usd' || unit === 'count' ? `${sign}${((abs / Math.abs(v0)) * 100).toFixed(1)}%`
+    : unit === 'index' ? `${sign}${abs.toFixed(3)}`
+    : unit === 'score' ? `${sign}${abs.toFixed(2)} pts`
+    : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
+    : `${sign}${abs.toFixed(1)} pts`;
+  return { text, up: d >= 0, since: y0, year: y1 };
+}
+
+const OVERVIEW: { key: IndicatorKey; label: string }[] = [
+  { key: 'population', label: 'Population' },
+  { key: 'gdpPerCapita', label: 'GDP per person' },
+  { key: 'area', label: 'Total area' },
+  { key: 'lifeExpectancy', label: 'Life expectancy' },
+  { key: 'hdi', label: 'Human development' },
+  { key: 'happiness', label: 'Happiness' },
+];
+
+/**
+ * Overview card: the ledger's own figure where it has one (national sources), else the world series.
+ * Clicking shows a 15-year sparkline and the change on the previous year.
+ */
+function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; label: string; stat?: Stat; open: boolean; onToggle: () => void }) {
+  const iso3 = useContext(CountryCode);
+  const data = useIndicators();
+  const ind = data?.indicators[k];
+  const series = ind?.series[iso3] ?? [];
+  const last = series[series.length - 1];
+  const value = stat?.value ?? (last && ind ? formatValue(last[1], ind.unit) : '–');
+  const change = ind && k !== 'area' ? changeText(series, ind.unit) : null;
+  const density = k === 'area' && data ? latest(data.indicators.population?.series[iso3]) : undefined;
+  return (
+    <div className={`tile${open ? ' active' : ''}`}>
+      <button className="tile-main" onClick={onToggle} aria-expanded={open}>
+        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{brief(value)}</span>
+        {ind && <RankTag indicator={k} />}
+      </button>
+      {open && ind && (
+        <div className="tile-more">
+          {k === 'area' ? (
+            <span>{density && last ? `${Math.round(density[1] / last[1])} people per km²` : 'Borders rarely move.'}</span>
+          ) : (
+            <>
+              <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
+              {change && (
+                <span className={`tile-change ${change.up ? 'up' : 'down'}`}>
+                  {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
+                </span>
+              )}
+            </>
+          )}
+          <small className="tile-src">{last ? `${last[0]} · ` : ''}{ind.source.name}</small>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The default view when a country opens: its basic stats at a glance, before any section is picked. */
 function OverviewView({ country }: { country: CountryProfile }) {
+  const [open, setOpen] = useState<IndicatorKey | null>(null);
   const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
   const byLabel = (l: string) => all.find((s) => s.label === l);
-  const sections = [...country.economy, ...country.population, ...country.geography.sections];
-  const tiles = pickHeadlines(sections, ['population', 'gdpPerCapita', 'gdpGrowth', 'area', 'lifeExpectancy', 'unemployment'], 6);
   const p = country.politics;
   const facts: [string, string][] = [
     ['Capital', country.capital],
@@ -540,7 +561,20 @@ function OverviewView({ country }: { country: CountryProfile }) {
   ];
   return (
     <>
-      <Headlines tiles={tiles} max={6} />
+      <div className="headlines">
+        <div className="tiles">
+          {OVERVIEW.map((o) => (
+            <OverviewCard
+              key={o.key}
+              k={o.key}
+              label={o.label}
+              stat={all.find((s) => s.indicator === o.key)}
+              open={open === o.key}
+              onToggle={() => setOpen(open === o.key ? null : o.key)}
+            />
+          ))}
+        </div>
+      </div>
       <dl className="overview-facts">
         {facts.map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
