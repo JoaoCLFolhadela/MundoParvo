@@ -65,7 +65,7 @@ export default function App() {
               <button role="radio" aria-checked={!god} className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')} title="Simple view: the essentials first">
                 ◉<span className="mode-label"> Observer</span>
               </button>
-              <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes, all details, all sources">
+              <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes and all details">
                 ♛<span className="mode-label"> God</span>
               </button>
             </div>
