@@ -35,8 +35,8 @@ export interface Megaregion {
 export const MEGAREGIONS: Megaregion[] = [
   {
     name: 'Blue Banana',
-    line: [[-2.2, 53.5], [-0.1, 51.5], [4.4, 51.0], [6.9, 50.9], [8.6, 50.1], [8.5, 47.4], [9.2, 45.5]],
-    km: 170,
+    line: [[-2.6, 53.4], [0.3, 51.7], [4.8, 51.1], [7.6, 49.8], [8.6, 47.4], [9.1, 45.5]],
+    km: 240,
     minZoom: 1,
     note: 'Europe’s spine of cities, from Manchester and London through the Low Countries and the Rhine to Milan. French geographers named it in 1989.',
   },

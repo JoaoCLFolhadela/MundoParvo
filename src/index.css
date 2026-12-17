@@ -811,9 +811,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   fill: #1f3a4a; paint-order: stroke; stroke: rgba(244,236,218,0.9); stroke-width: 3px; stroke-linejoin: round;
 }
 .megaregion:hover text, .megaregion.active text { stroke: #f3d27a; stroke-width: 4px; }
-.belt-band path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.belt-edge { stroke: #f3d27a; }
-.belt-fill { stroke: #f3d27a; stroke-opacity: 0.3; }
+.belt-band path { fill: none; stroke: #2f5d9e; stroke-linecap: round; stroke-linejoin: round; }
 .belt-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
 .belt-list .hint { font-style: italic; color: var(--parchment-dark); }
 .belt-list button, .region-close {
