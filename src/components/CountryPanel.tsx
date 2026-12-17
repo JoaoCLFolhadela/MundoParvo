@@ -118,6 +118,8 @@ const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.leng
 function Bar({ bar }: { bar: ShareBar }) {
   const god = useGodMode();
   const [open, setOpen] = useState(god);
+  // One decimal for every segment when any has one, so "16.0%" never shows as "16%" beside "15.6%"
+  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className={`share${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
       <div className="share-title">
@@ -125,13 +127,13 @@ function Bar({ bar }: { bar: ShareBar }) {
       </div>
       <div className="share-bar">
         {bar.segments.map((s) => (
-          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value}%`} />
+          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
         ))}
       </div>
       <div className="share-legend">
         {bar.segments.map((s) => (
           <span key={s.label}>
-            <i style={{ background: s.color }} /> {s.label} <b>{s.value}%</b>
+            <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
           </span>
         ))}
       </div>

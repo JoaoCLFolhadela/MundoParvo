@@ -56,6 +56,21 @@ const EUROSTAT_SIZE_2023: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
+};
+
+const EXPORT_GOODS_2025: Source = {
+  name: 'Destatis via IHK, top 30 export goods 2025',
+  url: 'https://www.ihk.de/blueprint/servlet/resource/blob/6983124/4c4cbe531884c65db62e740a10cd38db/top-30-gueter-brd-25-barrierefrei-data.pdf',
+};
+
+const SECTOR_COLORS = {
+  farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
+  trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
+};
+
 export const economy: StatSection[] = [
     {
       title: 'Treasury',
@@ -133,6 +148,42 @@ export const economy: StatSection[] = [
           source: FITCH_2026,
         },
         { label: 'Currency', value: 'Euro (€)', note: 'Since 1999; the Deutsche Mark before.', confidence: 'official' },
+      ],
+    },
+    {
+      title: 'Industry & trade',
+      stats: [],
+      bars: [
+        {
+          title: 'What the economy makes',
+          year: '2025',
+          confidence: 'computed',
+          source: EUROSTAT_GVA_2025,
+          note: '€4,104 bn of value added. Manufacturing alone makes 19.4%. Other: property 10.8%, business services 11.9%, finance 3.9%, information 4.8%, arts 3.4%.',
+          segments: [
+            { label: 'Farming & fishing', value: 0.9, color: SECTOR_COLORS.farming },
+            { label: 'Industry & energy', value: 22.8, color: SECTOR_COLORS.industry },
+            { label: 'Construction', value: 5.1, color: SECTOR_COLORS.construction },
+            { label: 'Trade, transport & tourism', value: 16.1, color: SECTOR_COLORS.trade },
+            { label: 'State, schools & health', value: 20.3, color: SECTOR_COLORS.state },
+            { label: 'Finance, property & other', value: 34.8, color: SECTOR_COLORS.other },
+          ],
+        },
+        {
+          title: 'What it sells abroad',
+          year: '2025',
+          confidence: 'computed',
+          source: EXPORT_GOODS_2025,
+          note: '€1,563 bn of goods. Next: electrical equipment, 7.1%.',
+          segments: [
+            { label: 'Cars & parts', value: 16.3, color: '#8c3b2e' },
+            { label: 'Machinery', value: 13.7, color: '#c98b3a' },
+            { label: 'Electronics', value: 8.7, color: '#4f6b7a' },
+            { label: 'Chemicals', value: 8.6, color: '#6f7a5a' },
+            { label: 'Medicines', value: 7.5, color: '#a8a27a' },
+            { label: 'Other', value: 45.2, color: '#d8cdb0' },
+          ],
+        },
       ],
     },
     {
