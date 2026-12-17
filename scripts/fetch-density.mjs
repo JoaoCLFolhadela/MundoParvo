@@ -1,5 +1,7 @@
-// Builds the God-mode "Population density" layer: a transparent PNG already drawn in the map's own
-// projection, so the app simply lays it over the countries.
+// Builds the God-mode "Population density" layer: transparent PNGs already drawn in the map's own
+// projection, so the app simply lays them over the countries. One half-size base picture for the
+// whole world, plus full-size tiles that the map only loads for the part you are zoomed into (one
+// 6000 x 3120 picture was too heavy for phones to decode and redraw while panning).
 //
 // Source: Kontur Population 2023 (CC BY 4.0), people per H3 hexagon (resolution 6, about 36 km²),
 // itself made from GHSL, Facebook HRSL, Microsoft Buildings and OpenStreetMap.
@@ -8,7 +10,7 @@
 //   npm run density -- <file>  (use an already unzipped .gpkg)
 //
 // Needs Node 22+ (node:sqlite). In the sandbox prefix NODE_USE_ENV_PROXY=1.
-import { createWriteStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { Readable } from 'node:stream';
 import { createGunzip, deflateSync } from 'node:zlib';
@@ -19,7 +21,10 @@ import { feature } from 'topojson-client';
 
 const SOURCE_URL = 'https://geodata-eu-central-1-kontur-public.s3.amazonaws.com/kontur_datasets/kontur_population_20231101_r6.gpkg.gz';
 const CACHE = new URL('../.cache/', import.meta.url).pathname;
-const OUT = new URL('../public/density.png', import.meta.url).pathname;
+const OUT = new URL('../public/density/', import.meta.url).pathname;
+/** Full-size tiles: columns x rows. Mirrors TILE_COLS / TILE_ROWS in src/components/WorldMap.tsx. */
+const COLS = 8;
+const ROWS = 4;
 
 // Must match WorldMap.tsx (viewBox 1000 x 520, sphere fitted with an 8-unit margin)
 const WIDTH = 1000;
@@ -167,7 +172,7 @@ for (let i = 0; i < idx.length; i++) {
 }
 console.log('pixels per class', counts.join(' / '));
 
-// 6. Write an indexed PNG (palette + transparency), which compresses far better than RGBA.
+// 6. Write indexed PNGs (palette + transparency), which compress far better than RGBA.
 function crc32(buf) {
   let c = ~0;
   for (const b of buf) { c ^= b; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); }
@@ -179,20 +184,49 @@ function chunk(type, data) {
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(body));
   return Buffer.concat([len, body, crc]);
 }
-const ihdr = Buffer.alloc(13);
-ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4);
-ihdr[8] = 8; ihdr[9] = 3; // 8-bit, indexed colour
 const plte = Buffer.from([[0, 0, 0], ...COLOURS.map((h) => [1, 3, 5].map((o) => parseInt(h.slice(o, o + 2), 16)))].flat());
 const trns = Buffer.from([0, ...COLOURS.map(() => 255)]);
-const raw = Buffer.alloc((W + 1) * H);
-for (let y = 0; y < H; y++) {
-  raw[y * (W + 1)] = 1; // "Sub" filter: long runs of one class become runs of zeros
-  for (let x = 0; x < W; x++) raw[y * (W + 1) + 1 + x] = (idx[y * W + x] - (x ? idx[y * W + x - 1] : 0)) & 255;
+/** The w x h window at (x0, y0) of a palette-index image `src` that is `sw` wide. */
+function png(src, sw, x0, y0, w, h) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8; ihdr[9] = 3; // 8-bit, indexed colour
+  const raw = Buffer.alloc((w + 1) * h);
+  for (let y = 0; y < h; y++) {
+    const row = (y0 + y) * sw + x0;
+    raw[y * (w + 1)] = 1; // "Sub" filter: long runs of one class become runs of zeros
+    for (let x = 0; x < w; x++) raw[y * (w + 1) + 1 + x] = (src[row + x] - (x ? src[row + x - 1] : 0)) & 255;
+  }
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr), chunk('PLTE', plte), chunk('tRNS', trns),
+    chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0)),
+  ]);
 }
-const png = Buffer.concat([
-  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-  chunk('IHDR', ihdr), chunk('PLTE', plte), chunk('tRNS', trns),
-  chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0)),
-]);
-writeFileSync(OUT, png);
-console.log(`Wrote ${OUT} (${W}×${H}, ${Math.round(png.length / 1024)} KB)`);
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+let bytes = 0;
+const write = (name, buf) => { writeFileSync(OUT + name, buf); bytes += buf.length; };
+
+// Base: half size. Each 2 x 2 block takes the average class of its land pixels (empty if mostly sea).
+const BW = W / 2;
+const BH = H / 2;
+const base = new Uint8Array(BW * BH);
+for (let y = 0; y < BH; y++) {
+  for (let x = 0; x < BW; x++) {
+    let n = 0;
+    let sum = 0;
+    for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      const c = idx[(y * 2 + dy) * W + x * 2 + dx];
+      if (c) { n++; sum += c; }
+    }
+    base[y * BW + x] = n >= 2 ? Math.round(sum / n) : 0;
+  }
+}
+write('base.png', png(base, BW, 0, 0, BW, BH));
+
+const TW = W / COLS;
+const TH = H / ROWS;
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) write(`t${c}-${r}.png`, png(idx, W, c * TW, r * TH, TW, TH));
+console.log(`Wrote ${OUT} (base ${BW}×${BH}, ${COLS * ROWS} tiles of ${TW}×${TH}, ${Math.round(bytes / 1024)} KB in all)`);

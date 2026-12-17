@@ -958,3 +958,50 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .sources-head h3 { font-size: 0.88rem; letter-spacing: 0.06em; white-space: nowrap; }
   .sources-back { white-space: nowrap; font-size: 0.62rem; }
 }
+
+/* ---------- Phones: a one-line top bar, and the ledger as a sheet dragged by its diamond ---------- */
+.sheet-handle { display: none; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 700px) {
+  /* Plain wood, no grain stripes; every control the same height */
+  .topbar {
+    gap: 0.5rem; padding: 0.4rem 0.6rem;
+    background: linear-gradient(180deg, var(--wood-light), var(--wood) 55%, var(--wood-dark));
+    border-bottom-width: 2px;
+  }
+  .title { align-items: center; gap: 0.4rem; min-width: 0; }
+  .title h1 { font-size: clamp(0.9rem, 4.4vw, 1.1rem); letter-spacing: 0.08em; white-space: nowrap; }
+  .emblem { font-size: 0.95rem; line-height: 1; }
+  .topbar-stats { flex: none; align-items: center; gap: 0.3rem; }
+  .topbar-stats > span, .purse, .mode-switch { height: 30px; display: flex; align-items: center; }
+  .topbar-stats > span, .purse { padding: 0 0.55rem; font-size: 0.8rem; line-height: 1; white-space: nowrap; }
+  .charted-word { display: none; }
+  .mode-switch button { display: grid; place-items: center; width: 30px; height: 100%; padding: 0; font-size: 0.85rem; line-height: 1; }
+
+  /* The sheet fills the map edge to edge (one frame, not two nested ones) and opens all the way up */
+  .panel {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 0 4px 4px; border-width: 2px 0 0;
+    box-shadow: inset 0 1px 0 var(--bronze), 0 -8px 24px rgba(0,0,0,0.6);
+    animation-name: rise;
+  }
+  .panel::before, .panel::after { display: none; }
+  .panel-inner { height: auto; flex: 1; min-height: 0; }
+  .sheet-handle {
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex: none;
+    width: 100%; height: 26px; padding: 0; border: 0; background: none;
+    color: var(--bronze-light); touch-action: none; cursor: grab;
+  }
+  .sheet-handle::before, .sheet-handle::after { content: ''; width: 36px; height: 1px; background: var(--bronze); opacity: 0.6; }
+  .sheet-handle span { font-size: 0.9rem; line-height: 1; text-shadow: 0 0 4px #000; }
+  .panel-head { touch-action: none; }
+}
+
+/* Tablets: keep the top bar on one line too */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .tagline, .topbar-stats .date { display: none; }
+  .title h1 { white-space: nowrap; }
+  .topbar-stats > span, .purse { white-space: nowrap; display: flex; align-items: center; }
+  .charted-word { margin-left: 0.3em; }
+}
