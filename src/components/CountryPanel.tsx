@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
-import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
@@ -55,7 +55,7 @@ function RankTag({ indicator }: { indicator: string }) {
 }
 
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
-function StatRow({ stat }: { stat: Stat }) {
+function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number } }) {
   const god = useGodMode();
   // Details start folded (open in God mode); the small arrow after the name toggles them
   const [open, setOpen] = useState(god);
@@ -75,7 +75,8 @@ function StatRow({ stat }: { stat: Stat }) {
         {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
       </span>
       <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}<LocalMoney text={stat.value} block /></span>
-      {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
+      {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>
+        : stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
   );
@@ -412,6 +413,8 @@ function Dimension({ d }: { d: Dim }) {
   );
 }
 
+const COURSE = { starter: 'Starter', main: 'Main', dessert: 'Dessert' } as const;
+
 function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking;
@@ -441,20 +444,25 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       <Fold title="Gastronomy" count={c.gastronomy.dishes.length}>
         {r && (
-          <div className="rank-medal">
-            <div className="medal"><small>No.</small>{r.rank}</div>
-            <div>
-              <strong>{ordinal(r.rank)} best cuisine of {r.of}</strong>
-              <span>{r.edition}</span>
-              <SourceLink source={r.source} />
-            </div>
-          </div>
+          <StatRow
+            rank={r}
+            stat={{
+              label: 'Cuisine',
+              value: `${r.score.toFixed(2)} of 5`,
+              year: r.edition,
+              confidence: 'official',
+              source: r.source,
+            }}
+          />
         )}
         <ol className="dishes">
             {c.gastronomy.dishes.map((d) => (
-              <li key={d.name}>
+              <li key={d.course}>
                 {d.image && <img src={d.image} alt={d.name} loading="lazy" />}
-                <Tip text={d.imageCredit ? `${d.detail.replace(/\.$/, '')}. Photo: ${d.imageCredit}, Wikimedia Commons.` : d.detail}><strong>{d.name}</strong></Tip>
+                <div>
+                  <small className="course">{COURSE[d.course]}</small>
+                  <Tip text={d.imageCredit ? `${d.detail.replace(/\.$/, '')}. Photo: ${d.imageCredit}, Wikimedia Commons.` : d.detail}><strong>{d.name}</strong></Tip>
+                </div>
               </li>
             ))}
         </ol>
