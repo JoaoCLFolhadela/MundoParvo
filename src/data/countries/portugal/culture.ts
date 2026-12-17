@@ -1,5 +1,6 @@
 import type { Culture } from '../../types';
 import { heritage } from './heritage';
+import { dress } from './dress';
 // Dish photos: Wikimedia Commons, credited in each dish's tooltip (bacalhau.jpg: supplied by the project owner, not from Commons)
 import nata from './dishes/nata.jpg';
 import bacalhau from './dishes/bacalhau.jpg';
@@ -21,6 +22,7 @@ export const culture: Culture = {
       ],
     },
     heritage,
+    dress,
     gastronomy: {
       ranking: {
         rank: 3,

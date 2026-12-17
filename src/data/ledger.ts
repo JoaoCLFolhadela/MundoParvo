@@ -79,7 +79,7 @@ export const LEDGER = {
   /** Gastronomy: one dish per course, in this order */
   courses: ['starter', 'main', 'dessert'],
   /** Minimum list lengths */
-  min: { landscapes: 6, heritageSites: 6, music: 5, history: 12, traits: 5, ideas: 5, powerHolders: 4, parties: 4, facts: 30 },
+  min: { landscapes: 6, heritageSites: 6, dress: 5, music: 5, history: 12, traits: 5, ideas: 5, powerHolders: 4, parties: 4, facts: 30 },
 } satisfies {
   economy: SectionTemplate[];
   population: SectionTemplate[];
@@ -150,6 +150,8 @@ export function checkLedger(c: CountryProfile): string[] {
   const courses = cu.gastronomy.dishes.map((d) => d.course);
   if (!same(courses, L.courses)) out.push(`Culture › dishes are [${courses.join(', ')}], expected [${L.courses.join(', ')}]`);
   for (const d of cu.gastronomy.dishes) if (!d.image) out.push(`Culture › dishes › ${d.name}: no photo`);
+  atLeast('Culture › traditional dress', cu.dress.length, L.min.dress);
+  for (const d of cu.dress) if (!d.image) out.push(`Culture › traditional dress › ${d.name}: no photo`);
   atLeast('Culture › music', cu.music.length, L.min.music);
   atLeast('Culture › chronicle', cu.history.length, L.min.history);
   atLeast('Culture › traits', cu.behaviour.traits.length, L.min.traits);

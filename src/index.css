@@ -773,6 +773,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .heritage-credit { font-size: 0.72rem; color: var(--ink-soft); }
 .heritage-credit a { color: #6b2a1d; }
 .heritage:hover strong { color: #6b2a1d; }
+/* Traditional dress: three portrait cards a row; an opened card puts the photo beside its story */
+.dress-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; }
+.dress img { aspect-ratio: 3 / 4; object-position: 50% 25%; }
+.dress.open { display: grid; grid-template-columns: 38% 1fr; }
+.dress.open img { aspect-ratio: 3 / 4; align-self: start; border-bottom: 0; border-right: 2px solid var(--bronze); }
 
 /* Overview cards: the button holds label/value/rank; the sparkline and change open beneath */
 .tile { padding: 0; cursor: default; }
