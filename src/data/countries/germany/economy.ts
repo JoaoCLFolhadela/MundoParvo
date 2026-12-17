@@ -1,0 +1,206 @@
+import type { StatSection, Source } from '../../types';
+// Company logos from Wikimedia Commons, shown to identify each firm
+import volkswagenLogo from './logos/volkswagen.svg';
+import allianzLogo from './logos/allianz.svg';
+import bmwLogo from './logos/bmw.svg';
+import mercedesLogo from './logos/mercedes-benz.svg';
+
+const DESTATIS_GDP_2025: Source = {
+  name: 'Destatis (Aug 2026)',
+  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/08/PD26_303_811.html',
+};
+
+const DESTATIS_GROWTH_2025: Source = {
+  name: 'Destatis (Jan 2026)',
+  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_017_811.html',
+};
+
+const DESTATIS_DEFICIT_2025: Source = {
+  name: 'Destatis (Feb 2026)',
+  url: 'https://www.destatis.de/EN/Press/2026/02/PE26_060_813.html',
+};
+
+const BUNDESBANK_DEBT_2025: Source = {
+  name: 'Deutsche Bundesbank (Mar 2026)',
+  url: 'https://www.bundesbank.de/en/press/press-releases/deutsche-staatsschulden-992720',
+};
+
+const DESTATIS_JOBS_2025: Source = {
+  name: 'Destatis (Jan 2026)',
+  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_001_13321.html',
+};
+
+const DESTATIS_CPI_2025: Source = {
+  name: 'Destatis (Jan 2026)',
+  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_019_611.html',
+};
+
+const DESTATIS_TRADE_2025: Source = {
+  name: 'Destatis, foreign-trade ratios (May 2026)',
+  url: 'https://www.destatis.de/DE/Themen/Wirtschaft/Globalisierungsindikatoren/Tabellen/01_02_03_AH.html',
+};
+
+const DESTATIS_POP_2025: Source = {
+  name: 'Destatis (Jun 2026)',
+  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_203_124.html',
+};
+
+const FITCH_2026: Source = {
+  name: 'Fitch via German Finance Agency (Nov 2026)',
+  url: 'https://www.deutsche-finanzagentur.de/fileadmin/user_upload/Finanzagentur/pdf/ratingberichte/20261113_Fitch_Ratings.pdf',
+};
+
+const MONOPOLKOMMISSION_2026: Source = {
+  name: 'Monopolkommission, Competition 2026',
+  url: 'https://www.monopolkommission.de/en/publications/main-reports/competition-2026-towards-a-competition-oriented-economic-policy',
+};
+
+export const economy: StatSection[] = [
+    {
+      title: 'Treasury',
+      stats: [
+        {
+          label: 'GDP (nominal)', indicator: 'gdpUsd',
+          value: '€4,530 bn',
+          year: '2025',
+          confidence: 'official',
+          note: '€4,529.7 billion at current prices, up 3.3% on 2024 (after the summer 2026 revision).',
+          source: DESTATIS_GDP_2025,
+        },
+        {
+          label: 'GDP per person', indicator: 'gdpPerCapita',
+          value: '≈ €54,250',
+          year: '2025',
+          confidence: 'computed',
+          note: '€4,529.7 billion ÷ 83.5 million people (end of 2025).',
+          source: DESTATIS_POP_2025,
+        },
+        {
+          label: 'Real GDP growth', indicator: 'gdpGrowth',
+          value: '+0.2%',
+          year: '2025',
+          confidence: 'official',
+          note: 'First growth after two weak years; 2024 was revised to zero growth.',
+          source: DESTATIS_GROWTH_2025,
+        },
+        {
+          label: 'Public debt', indicator: 'debt',
+          value: '63.5% of GDP',
+          year: '2025',
+          confidence: 'official',
+          note: '€2.84 trillion, up €144 bn in a year (62.2% in 2024).',
+          source: BUNDESBANK_DEBT_2025,
+        },
+        {
+          label: 'Budget balance',
+          value: '−2.7% deficit',
+          year: '2025',
+          confidence: 'official',
+          note: 'A deficit of €119.1 bn, the same ratio as in 2024.',
+          source: DESTATIS_DEFICIT_2025,
+        },
+        {
+          label: 'Unemployment', indicator: 'unemployment',
+          value: '3.5%',
+          year: '2025',
+          confidence: 'official',
+          note: 'International (ILO) measure, up from 3.1%: about 1.7 million people. The national register counts more: 6.3% (2.95 million, Federal Employment Agency).',
+          source: DESTATIS_JOBS_2025,
+        },
+        {
+          label: 'Inflation (CPI)', indicator: 'inflation',
+          value: '2.2%',
+          year: '2025',
+          confidence: 'official',
+          note: 'Yearly average of the national consumer price index.',
+          source: DESTATIS_CPI_2025,
+        },
+        {
+          label: 'Exports', indicator: 'exports',
+          value: '35.0% of GDP',
+          year: '2025',
+          confidence: 'official',
+          note: 'Goods only (foreign-trade statistics), down from 41.1% in 2022. Services would add more.',
+          source: DESTATIS_TRADE_2025,
+        },
+        {
+          label: 'Credit rating (Fitch)',
+          value: 'AAA',
+          year: '2026',
+          confidence: 'official',
+          note: 'Top grade, affirmed in November 2026 with a stable outlook.',
+          source: FITCH_2026,
+        },
+        { label: 'Currency', value: 'Euro (€)', note: 'Since 1999; the Deutsche Mark before.', confidence: 'official' },
+      ],
+    },
+    {
+      title: 'Great companies',
+      companies: [
+        {
+          name: 'Volkswagen', logo: volkswagenLogo, initials: 'VW', color: '#1b3f73', sector: 'Cars',
+          figure: '€321.9 bn', figureLabel: 'sales 2025', detail: 'VW, Audi, Porsche, Škoda, Seat; profit €6.9 bn',
+          note: 'Sales worldwide ≈ 7.1% of GDP in size, mostly made abroad. Profit fell 44% on US tariffs and Porsche costs.',
+          confidence: 'official', sourceName: 'Volkswagen Group 2025 results',
+        },
+        {
+          name: 'Allianz', logo: allianzLogo, initials: 'A', color: '#003781', sector: 'Insurance',
+          figure: '€186.9 bn', figureLabel: 'business volume 2025', detail: 'Record operating profit €17.4 bn',
+          note: 'Insurers have no "sales": this is total business volume (premiums and fees). ≈ 4.1% of GDP in size.',
+          confidence: 'official', sourceName: 'Allianz 12M 2025 results',
+        },
+        {
+          name: 'Schwarz Group', initials: 'S', color: '#0050aa', sector: 'Food retail',
+          figure: '€185.6 bn', figureLabel: 'sales 2025', detail: 'Lidl and Kaufland; family-owned',
+          note: '≈ 4.1% of GDP in size, but most sales are abroad (Lidl €140.2 bn, Kaufland €36.7 bn). Year to February 2026.',
+          confidence: 'official', sourceName: 'Schwarz Group, Jun 2026',
+        },
+        {
+          name: 'BMW', logo: bmwLogo, initials: 'BMW', color: '#1c69d4', sector: 'Cars',
+          figure: '€133.5 bn', figureLabel: 'revenue 2025', detail: 'BMW, Mini, Rolls-Royce; profit €7.5 bn',
+          note: 'Revenue worldwide ≈ 2.9% of GDP in size; profit ≈ 0.2% of GDP.',
+          confidence: 'official', sourceName: 'BMW Group, Mar 2026',
+        },
+        {
+          name: 'Mercedes-Benz', logo: mercedesLogo, initials: 'MB', color: '#333333', sector: 'Cars',
+          figure: '€132.2 bn', figureLabel: 'revenue 2025', detail: 'Adjusted operating profit €8.2 bn',
+          note: 'Revenue worldwide ≈ 2.9% of GDP in size, down 9% on 2024.',
+          confidence: 'official', sourceName: 'Mercedes-Benz Group, Feb 2026',
+        },
+      ],
+      shareTitle: 'Their share of the economy',
+      intro:
+        'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP.',
+      bars: [
+        {
+          title: 'Who makes the business economy',
+          year: '2024',
+          confidence: 'official',
+          source: MONOPOLKOMMISSION_2026,
+          note: 'Share of the value added of all firms made in Germany by the 100 largest (ranked by domestic value added). Down from about 19% in 1980.',
+          segments: [
+            { label: '100 largest firms', value: 13.9, color: '#8c3b2e' },
+            { label: 'All other firms', value: 86.1, color: '#a8a27a' },
+          ],
+        },
+      ],
+      stats: [
+        {
+          label: 'Top 5 firms',
+          value: '≈ 21% of GDP',
+          year: '2025',
+          confidence: 'computed',
+          note: '(€321.9 + 186.9 + 185.6 + 133.5 + 132.2 bn) = €960 bn in worldwide sales ÷ GDP of €4,530 bn. Much is earned abroad.',
+          source: DESTATIS_GDP_2025,
+        },
+        {
+          label: '100 largest firms',
+          value: '13.9%',
+          year: '2024',
+          confidence: 'official',
+          note: '≈ €309 bn of ≈ €2,227 bn value added by all firms, in real terms. Value added, not sales.',
+          source: MONOPOLKOMMISSION_2026,
+        },
+      ],
+    },
+  ];
