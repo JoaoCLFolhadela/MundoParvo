@@ -10,6 +10,8 @@ const PARLIAMENT: Source = {
 
 export const politics: Politics = {
     system: 'Federal parliamentary republic',
+    systemDefinition:
+      'Power is split between the federal government and 16 states with their own parliaments and laws. The Chancellor is elected by, and answers to, parliament; the President is head of state with a mostly ceremonial role.',
     headOfState: {
       title: 'Federal President',
       name: 'Frank-Walter Steinmeier',
@@ -30,7 +32,6 @@ export const politics: Politics = {
       wiki: 'https://en.wikipedia.org/wiki/Friedrich_Merz',
     },
     power: {
-      summary: 'The Chancellor governs; the President is mostly ceremonial. Power is split between Berlin and the 16 states (Länder), and a strong court watches over both.',
       holders: [
         {
           name: 'Chancellor',

@@ -163,6 +163,7 @@ button { font: inherit; cursor: pointer; }
   border: 3px solid var(--bronze); border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
   box-shadow: 0 0 0 2px var(--wood), 0 3px 6px rgba(0,0,0,0.35);
 }
+.crest img { width: 34px; height: 25px; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.06em; color: var(--ink); }
 .subtitle { margin: 0.1rem 0 0; font-style: italic; color: var(--ink-soft); }
 
@@ -481,7 +482,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .map-tooltip.glance.above { transform: translateY(-100%); }
 .glance-head { display: flex; align-items: center; gap: 0.5rem; }
 .glance-head > div { display: flex; flex-direction: column; }
-.glance-flag { font-size: 1.6rem; line-height: 1; }
+.glance-flag { width: 32px; height: 24px; flex: none; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .glance-stats { display: grid; grid-template-columns: 1fr auto; gap: 0.05rem 0.6rem; margin: 0; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); }
 .glance-stats dt { color: var(--ink-soft); }
 .glance-stats dd { margin: 0; font-weight: 600; text-align: right; }
@@ -715,7 +716,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .share-title .stat-toggle { margin-left: 0.3rem; }
 
 /* Who holds power */
-.power-summary { margin: 0 0 0.4rem; font-style: italic; line-height: 1.35; }
+.stat.system-row > .stat-value { max-width: none; text-align: right; font-weight: 600; text-decoration: none; }
+.stat.system-row.tip > .stat-value { text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
 .power-list { list-style: none; margin: 0 0 0.3rem; padding: 0; display: grid; gap: 4px; }
 .power-list li {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.3rem 0.5rem;

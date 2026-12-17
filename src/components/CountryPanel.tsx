@@ -304,7 +304,13 @@ function PoliticsView({ country }: { country: CountryProfile }) {
     <>
 
       <Fold title="Court & Crown" count={2}>
-        <div className="stat"><span aria-hidden /><span className="stat-label">System</span><span className="stat-value">{p.system}</span></div>
+        {p.systemDefinition ? (
+          <Tip className="stat system-row" text={p.systemDefinition}>
+            <span aria-hidden /><span className="stat-label">System</span><strong className="stat-value">{p.system}</strong>
+          </Tip>
+        ) : (
+          <div className="stat system-row"><span aria-hidden /><span className="stat-label">System</span><span className="stat-value">{p.system}</span></div>
+        )}
         <div className="ruler">
           <LeaderCard leader={p.headOfState} />
           <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
@@ -312,7 +318,6 @@ function PoliticsView({ country }: { country: CountryProfile }) {
         {p.power && (
           <div className="power">
             <h4 className="subhead">Who holds power</h4>
-            <p className="power-summary">{p.power.summary}</p>
             <ol className="power-list">
               {p.power.holders.map((h) => (
                 <Tip as="li" key={h.name} text={h.detail}>
@@ -630,7 +635,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
       <div className="panel-inner">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head">
-          <div className="crest">{country?.flag ?? '⚑'}</div>
+          <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
             {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}

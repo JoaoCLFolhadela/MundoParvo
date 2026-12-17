@@ -1,4 +1,5 @@
 import type { CountryProfile } from '../../types';
+import flag from './flag.svg';
 import { economy } from './economy';
 import { politics } from './politics';
 import { population } from './population';
@@ -12,7 +13,7 @@ export const portugal: CountryProfile = {
   name: 'Portugal',
   nativeName: 'República Portuguesa',
   capital: 'Lisbon',
-  flag: '🇵🇹',
+  flag,
   updated: '2026-12-16',
 
   economy,

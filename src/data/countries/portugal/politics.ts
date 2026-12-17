@@ -10,6 +10,8 @@ const PARLIAMENT: Source = {
 
 export const politics: Politics = {
     system: 'Semi-presidential republic',
+    systemDefinition:
+      'A republic with both a directly elected President and a Prime Minister who answers to parliament. They share executive power; how much the President holds varies by country. In Portugal the government leads and the President arbitrates.',
     headOfState: {
       title: 'President',
       name: 'António José Seguro',
@@ -30,7 +32,6 @@ export const politics: Politics = {
       wiki: 'https://en.wikipedia.org/wiki/Lu%C3%ADs_Montenegro',
     },
     power: {
-      summary: 'The Prime Minister governs; the President referees. Unlike France, the President does not lead the government.',
       holders: [
         {
           name: 'Prime Minister',
