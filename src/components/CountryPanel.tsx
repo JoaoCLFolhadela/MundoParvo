@@ -120,6 +120,8 @@ const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.leng
 function Bar({ bar }: { bar: ShareBar }) {
   const god = useGodMode();
   const [open, setOpen] = useState(god);
+  // One decimal for every segment when any has one, so "16.0%" never shows as "16%" beside "15.6%"
+  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className={`share${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
       <div className="share-title">
@@ -127,15 +129,80 @@ function Bar({ bar }: { bar: ShareBar }) {
       </div>
       <div className="share-bar">
         {bar.segments.map((s) => (
-          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value}%`} />
+          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
         ))}
       </div>
       <div className="share-legend">
         {bar.segments.map((s) => (
           <span key={s.label}>
-            <i style={{ background: s.color }} /> {s.label} <b>{s.value}%</b>
+            <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
           </span>
         ))}
+      </div>
+      {open && (
+        <div className="stat-meta flush">
+          <Seal c={bar.confidence} />
+          {bar.year && <span className="year">{bar.year}</span>}
+          {bar.note && <span>{bar.note}</span>}
+          <SourceLink source={bar.source} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A slice path for a pie of radius 1 centred on 0,0, from fraction a to b of the turn (clockwise from 12 o'clock). */
+function slice(a: number, b: number) {
+  if (b - a >= 0.9999) return 'M0,-1A1,1 0 1 1 0,1A1,1 0 1 1 0,-1Z';
+  const pt = (f: number) => `${Math.sin(f * 2 * Math.PI).toFixed(4)},${(-Math.cos(f * 2 * Math.PI)).toFixed(4)}`;
+  return `M0,0L${pt(a)}A1,1 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b)}Z`;
+}
+
+/**
+ * A split shown as a pie. Only the title and the largest slice show at a glance; hovering (or tapping)
+ * a slice names it, and hovering the pie shows the whole legend. The title unfolds year, note and source.
+ */
+function Pie({ bar }: { bar: ShareBar }) {
+  const god = useGodMode();
+  const [open, setOpen] = useState(god);
+  const [active, setActive] = useState<number | null>(null);
+  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
+  const total = bar.segments.reduce((a, s) => a + s.value, 0);
+  const ends = bar.segments.map((_, i) => bar.segments.slice(0, i + 1).reduce((a, s) => a + s.value, 0) / total);
+  const arcs = ends.map((end, i) => slice(i ? ends[i - 1] : 0, end));
+  // At a glance, name the largest slice that is not a catch-all "other"
+  const named = (i: number) => !/other/i.test(bar.segments[i].label);
+  const top = bar.segments.reduce((m, s, i) => (named(i) && (!named(m) || s.value > bar.segments[m].value) ? i : m), 0);
+  const shown = bar.segments[active ?? top];
+  return (
+    <div className={`pie${open ? ' open' : ''}`}>
+      <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      <div className="pie-body" onPointerLeave={() => setActive(null)}>
+        <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={bar.segments.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
+          <circle r="1.05" className="pie-rim" />
+          {bar.segments.map((s, i) => (
+            <path
+              key={s.label}
+              d={arcs[i]}
+              fill={s.color}
+              className={active === i ? 'on' : ''}
+              onPointerEnter={() => setActive(i)}
+              onClick={() => setActive((x) => (x === i ? null : i))}
+            />
+          ))}
+        </svg>
+        <div className="pie-legend" role="tooltip">
+          {bar.segments.map((s, i) => (
+            <span key={s.label} className={active === i ? 'on' : ''}>
+              <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="pie-caption">
+        <i style={{ background: shown.color }} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
       </div>
       {open && (
         <div className="stat-meta flush">
@@ -248,7 +315,10 @@ function Section({ section }: { section: StatSection }) {
       {section.intro && <Intro text={section.intro} />}
       {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
-      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
+      {section.bars?.some((b) => b.pie) && (
+        <div className="pies">{section.bars.filter((b) => b.pie).map((b) => <Pie key={b.title} bar={b} />)}</div>
+      )}
+      {section.bars?.filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (

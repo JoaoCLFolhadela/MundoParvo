@@ -26,6 +26,11 @@ export const LEDGER = {
       ],
     },
     {
+      title: 'Industry & trade',
+      stats: [],
+      bars: ['What it makes', 'What it exports'],
+    },
+    {
       title: 'Great companies',
       stats: ['Top 5 firms', 'Large firms'],
       bars: ['Who makes the business economy'],
