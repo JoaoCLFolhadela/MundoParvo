@@ -65,7 +65,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
   return (
     <div className={`map-tooltip glance${top < hover.y ? ' above' : ''}`} style={{ left, top }}>
       <div className="glance-head">
-        {profile && <span className="glance-flag">{profile.flag}</span>}
+        {profile && <img className="glance-flag" src={profile.flag} alt="" />}
         <div>
           <strong>{hover.name}</strong>
           <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>

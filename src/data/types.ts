@@ -107,6 +107,8 @@ export interface Leader {
 
 export interface Politics {
   system: string;
+  /** What the system means, shown on hover or tap */
+  systemDefinition?: string;
   headOfState: Leader;
   headOfGovernment: Leader & { party: string };
   parliament: {
@@ -119,7 +121,6 @@ export interface Politics {
   };
   /** Who actually wields power in this country's version of its system */
   power?: {
-    summary: string;
     holders: { name: string; role: string; detail: string }[];
     source?: Source;
   };
@@ -199,6 +200,7 @@ export interface CountryProfile {
   name: string;
   nativeName: string;
   capital: string;
+  /** Bundled flag image (SVG from the MIT-licensed flag-icons set); emoji flags show as letters on Windows */
   flag: string;
   /** Date the profile was last reviewed (YYYY-MM-DD) */
   updated: string;
