@@ -4,6 +4,8 @@
  * Positions and dates from each place's Wikipedia article (checked Dec 2026).
  */
 
+import type { LayerCategoryId } from './mapModes';
+
 export type LandmarkKind = 'spaceport' | 'base' | 'telescope' | 'experiment';
 
 export interface LandmarkLayer {
@@ -11,13 +13,15 @@ export interface LandmarkLayer {
   label: string;
   /** Singular, for the card */
   one: string;
+  /** The layer tab whose pins switch it on */
+  category: LayerCategoryId;
 }
 
 export const LANDMARK_LAYERS: LandmarkLayer[] = [
-  { kind: 'spaceport', label: 'Spaceports', one: 'Spaceport' },
-  { kind: 'base', label: 'Military bases', one: 'Military base' },
-  { kind: 'telescope', label: 'Telescopes', one: 'Observatory' },
-  { kind: 'experiment', label: 'Great experiments', one: 'Experiment' },
+  { kind: 'spaceport', label: 'Spaceports', one: 'Spaceport', category: 'science' },
+  { kind: 'base', label: 'Military bases', one: 'Military base', category: 'military' },
+  { kind: 'telescope', label: 'Telescopes', one: 'Observatory', category: 'science' },
+  { kind: 'experiment', label: 'Great experiments', one: 'Experiment', category: 'science' },
 ];
 
 export interface Landmark {

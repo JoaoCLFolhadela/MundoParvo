@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -118,9 +118,20 @@ function GlanceCard({ hover, mode, faith }: { hover: Hover; mode: MapMode['id'];
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
-interface LayerPick { on: Set<LandmarkKind>; onToggle: (k: LandmarkKind) => void }
+/**
+ * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
+ * any map mode. A category with extras is shown even before it has a map mode of its own.
+ */
+type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
 
-function MapModes({ mode, onMode, pick, landmarks }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; landmarks: LayerPick }) {
+function MapModes({ mode, onMode, pick, extras = {}, lit }: {
+  mode: MapMode['id'];
+  onMode: (m: MapMode['id']) => void;
+  pick: BeltPick;
+  extras?: CategoryExtras;
+  /** Categories with pins switched on, which get the same gold pip as the current layer's */
+  lit?: Set<LayerCategoryId>;
+}) {
   const data = useIndicators();
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
@@ -128,7 +139,7 @@ function MapModes({ mode, onMode, pick, landmarks }: { mode: MapMode['id']; onMo
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
   const [open, setOpen] = useState<LayerCategoryId>(current.category);
-  const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
+  const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
   const layers = MAP_MODES.filter((m) => m.category === open);
   return (
     <div className="map-modes">
@@ -138,7 +149,7 @@ function MapModes({ mode, onMode, pick, landmarks }: { mode: MapMode['id']; onMo
             key={c.id}
             role="tab"
             aria-selected={open === c.id}
-            className={`${open === c.id ? 'open' : ''}${current.category === c.id ? ' holds' : ''}`}
+            className={`${open === c.id ? 'open' : ''}${current.category === c.id || lit?.has(c.id) ? ' holds' : ''}`}
             onClick={() => setOpen(c.id)}
             title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
           >
@@ -147,13 +158,16 @@ function MapModes({ mode, onMode, pick, landmarks }: { mode: MapMode['id']; onMo
           </button>
         ))}
       </div>
-      <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
-        {layers.map((m) => (
-          <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
-            <LayerIcon id={modeIcon(m)} />{m.label}
-          </button>
-        ))}
-      </div>
+      {layers.length > 0 && (
+        <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
+          {layers.map((m) => (
+            <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
+              <LayerIcon id={modeIcon(m)} />{m.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {extras[open]}
       {scale && unit && (
         <div className="mode-legend">
           <span>{formatValue(scale.min, unit, true, money)}</span>
@@ -164,14 +178,20 @@ function MapModes({ mode, onMode, pick, landmarks }: { mode: MapMode['id']; onMo
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
       {mode === 'religion' && <FaithLegend />}
-      <div className="landmark-toggles" role="group" aria-label="Landmarks">
-        <span className="hint">Landmarks:</span>
-        {LANDMARK_LAYERS.map((l) => (
-          <button key={l.kind} aria-pressed={landmarks.on.has(l.kind)} className={landmarks.on.has(l.kind) ? 'active' : ''} onClick={() => landmarks.onToggle(l.kind)}>
-            <LandmarkBadge kind={l.kind} />{l.label}
-          </button>
-        ))}
-      </div>
+    </div>
+  );
+}
+
+/** Pin switches for one category's landmarks (they sit over any map mode). */
+function LandmarkToggles({ category, on, onToggle }: { category: LayerCategoryId; on: Set<LandmarkKind>; onToggle: (k: LandmarkKind) => void }) {
+  return (
+    <div className="landmark-toggles" role="group" aria-label="Pins on the map">
+      <span className="hint">Pins:</span>
+      {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
+        <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
+          <LandmarkBadge kind={l.kind} />{l.label}
+        </button>
+      ))}
     </div>
   );
 }
@@ -267,6 +287,13 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       return next;
     });
   }, []);
+  const landmarkExtras = useMemo(
+    () => Object.fromEntries(
+      [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [c, <LandmarkToggles key={c} category={c} on={layersOn} onToggle={toggleLayer} />]),
+    ),
+    [layersOn, toggleLayer],
+  );
+  const litCategories = useMemo(() => new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category)), [layersOn]);
   /** The landmark whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [spot, setSpot] = useState<{ l: Landmark; x: number; y: number; pinned: boolean } | null>(null);
 
@@ -551,7 +578,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} landmarks={{ on: layersOn, onToggle: toggleLayer }} />
+        <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
