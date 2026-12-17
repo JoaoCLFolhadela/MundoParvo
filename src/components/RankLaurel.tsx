@@ -1,64 +1,54 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { ordinal } from '../data/indicators';
+import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
- * World-rank laurel: a coin with the rank, wrapped in a wreath that grows the higher a country stands.
- *   1st          imperial: full golden wreath, closed by a star
- *   top 10%      gold: full golden wreath
- *   top 25%      silver coin, green wreath
- *   top half     bronze coin, short sprigs
+ * World-rank laurel: a metal coin with the rank, wrapped in a wreath that grows the higher a country stands.
+ *   1st          golden wreath, star in its crown
+ *   top 10%      full golden wreath
+ *   top 25%      silver coin, green wreath to the shoulders
+ *   top half     bronze coin, short green sprigs
  *   lower half   iron coin, no wreath
- * "of N" and the source sit in a small note shown on hover, focus or tap.
+ * "Nth of M" shows in a small note on hover, focus or tap.
  */
-export type LaurelTier = 'first' | 'gold' | 'silver' | 'bronze' | 'iron';
+type Tier = 'first' | 'gold' | 'silver' | 'bronze' | 'iron';
 
-function laurelTier(rank: number, of: number): LaurelTier {
+function tierOf(rank: number, of: number): Tier {
   if (rank === 1) return 'first';
   const p = rank / of;
   return p <= 0.1 ? 'gold' : p <= 0.25 ? 'silver' : p <= 0.5 ? 'bronze' : 'iron';
 }
 
-const LEAVES: Record<LaurelTier, number> = { first: 7, gold: 7, silver: 5, bronze: 3, iron: 0 };
-const R = 11.9; // wreath radius in the 30×30 box
+// Leaves per side, counted from the bottom of the wreath (19 = full)
+const LEAF_COUNT: Record<Tier, number> = { first: 19, gold: 19, silver: 14, bronze: 8, iron: 0 };
 
-/** One branch of leaves, climbing from the bottom of the coin up one side. */
-function Branch({ side, n }: { side: 1 | -1; n: number }) {
-  const leaves = [];
-  const step = n > 5 ? 22 : 24;
-  for (let i = 0; i < n; i++) {
-    const f = 28 + i * step; // degrees from straight down
-    const rad = (f * Math.PI) / 180;
-    const x = 15 + side * R * Math.sin(rad);
-    const y = 15 + R * Math.cos(rad);
-    leaves.push(
-      <ellipse key={i} cx={x.toFixed(2)} cy={y.toFixed(2)} rx="1.65" ry="3.3" transform={`rotate(${(side * (90 - f)).toFixed(1)} ${x.toFixed(2)} ${y.toFixed(2)})`} />,
-    );
+// Coin and star, in the wreath's own coordinates
+const CX = 297.6;
+const CY = 418;
+const STAR = (() => {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 31 : 76;
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    pts.push(`${(CX + r * Math.cos(a)).toFixed(1)},${(196 + r * Math.sin(a)).toFixed(1)}`);
   }
-  const at = (deg: number) => {
-    const a = (deg * Math.PI) / 180;
-    return `${(15 + side * R * Math.sin(a)).toFixed(2)} ${(15 + R * Math.cos(a)).toFixed(2)}`;
-  };
-  // Stem follows the wreath circle from near the bottom to the last leaf
-  const stem = `M${at(6)} A${R} ${R} 0 0 ${side === 1 ? 0 : 1} ${at(28 + (n - 1) * step)}`;
-  return (
-    <g>
-      <path className="stem" d={stem} />
-      {leaves}
-    </g>
-  );
-}
+  return `M${pts.join('L')}Z`;
+})();
 
-export function RankLaurel({ rank, of, detail }: { rank: number; of: number; detail?: string }) {
+export function RankLaurel({ rank, of }: { rank: number; of: number }) {
   const [open, setOpen] = useState(false);
-  const tier = laurelTier(rank, of);
-  const n = LEAVES[tier];
+  const id = useId().replace(/:/g, '');
+  const tier = tierOf(rank, of);
+  const n = LEAF_COUNT[tier];
+  const golden = tier === 'gold' || tier === 'first';
   const label = `${ordinal(rank)} of ${of}`;
+  const long = String(rank).length >= 3;
   return (
     <span
       className={`laurel t-${tier}${open ? ' open' : ''}`}
       tabIndex={0}
       role="note"
-      aria-label={detail ? `${label}. ${detail}` : label}
+      aria-label={label}
       onClick={(e) => {
         // A tap shows the note instead of folding the ledger line it sits in
         e.stopPropagation();
@@ -67,22 +57,52 @@ export function RankLaurel({ rank, of, detail }: { rank: number; of: number; det
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
       onBlur={() => setOpen(false)}
     >
-      <svg viewBox="0 0 30 30" aria-hidden>
+      <svg viewBox="-20 140 635 560" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="1">
+            {golden ? (
+              <>
+                <stop offset="0" stopColor="#fff0a8" />
+                <stop offset="0.45" stopColor="#e2b23c" />
+                <stop offset="1" stopColor="#9a6b12" />
+              </>
+            ) : (
+              <>
+                <stop offset="0" stopColor="#9cc25a" />
+                <stop offset="0.5" stopColor="#5e8a2c" />
+                <stop offset="1" stopColor="#35561a" />
+              </>
+            )}
+          </linearGradient>
+          <radialGradient id={`${id}c`} cx="0.38" cy="0.32" r="0.75">
+            <stop offset="0" stopColor="var(--c1)" />
+            <stop offset="0.55" stopColor="var(--c2)" />
+            <stop offset="1" stopColor="var(--c3)" />
+          </radialGradient>
+        </defs>
         {n > 0 && (
-          <g className="wreath">
-            <Branch side={-1} n={n} />
-            <Branch side={1} n={n} />
+          <g className="wreath" fill={`url(#${id}l)`}>
+            {LEAVES_LEFT.slice(0, n).map((d, i) => <path key={`l${i}`} d={d} />)}
+            {LEAVES_RIGHT.slice(0, n).map((d, i) => <path key={`r${i}`} d={d} />)}
           </g>
         )}
-        {tier === 'first' && <path className="star" d="M15 0.6l1.15 2.35 2.6.38-1.88 1.83.44 2.58L15 6.52l-2.31 1.22.44-2.58-1.88-1.83 2.6-.38z" />}
-        <circle className="coin" cx="15" cy="15" r="8.5" />
-        <circle className="coin-rim" cx="15" cy="15" r="7.2" />
+        <circle className="coin" cx={CX} cy={CY} r="168" fill={`url(#${id}c)`} />
+        <circle className="coin-rim" cx={CX} cy={CY} r="146" />
+        <text
+          x={CX}
+          y={CY}
+          dy="0.36em"
+          textAnchor="middle"
+          className="coin-num"
+          fontSize={long ? 162 : 196}
+          {...(long ? { textLength: 250, lengthAdjust: 'spacingAndGlyphs' } : {})}
+        >
+          {rank}
+        </text>
+        {/* The star sits over the coin's rim, like a crest on a medal */}
+        {tier === 'first' && <path className="star" d={STAR} fill={`url(#${id}c)`} />}
       </svg>
-      <b className={rank >= 100 ? 'long' : undefined}>{rank}</b>
-      <span className="laurel-note" role="tooltip">
-        <strong>{label}</strong>
-        {detail && <small>{detail}</small>}
-      </span>
+      <span className="laurel-note" role="tooltip">{label}</span>
     </span>
   );
 }

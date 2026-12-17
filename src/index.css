@@ -323,35 +323,31 @@ button { font: inherit; cursor: pointer; }
 .dimension-ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-soft); font-style: italic; }
 .stat-meta.flush { padding-left: 0; margin-top: 0.15rem; }
 
-/* World-rank laurel: coin with the rank, wreath by standing; "of N" in a note on hover / tap */
+/* World-rank laurel: coin with the rank, wreath by standing; "Nth of M" in a note on hover / tap */
 .laurel {
-  --c1: #9a948c; --c2: #5f5a54; --c3: #2f2b27; --ct: #f1e9dc;
-  --leaf: #5b7a35; --leaf-dark: #2c3d1a;
-  position: relative; display: inline-grid; place-items: center; vertical-align: middle;
-  width: 2rem; height: 2rem; margin: -0.2rem 0 -0.15rem -0.3rem; cursor: help; outline: none;
-  font-family: var(--display);
+  --c1: #b9b3aa; --c2: #6b655e; --c3: #2f2b27; --ct: #f4ede1;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: 2.35rem; height: 2.07rem; margin: -0.25rem 0 -0.2rem -0.45rem; cursor: help; outline: none;
 }
-.laurel.t-bronze { --c1: #f4c79a; --c2: #b9763f; --c3: #6a3d18; --ct: #fff3e2; }
-.laurel.t-silver { --c1: #ffffff; --c2: #c4c8cc; --c3: #6f757b; --ct: #24282c; }
-.laurel.t-gold, .laurel.t-first { --c1: #fff1b8; --c2: #e0b440; --c3: #8a6416; --ct: #3a2708; --leaf: #d6a935; --leaf-dark: #7a5a22; }
-.laurel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.laurel .wreath ellipse { fill: var(--leaf); stroke: var(--leaf-dark); stroke-width: 0.45; }
-.laurel .wreath .stem { fill: none; stroke: var(--leaf-dark); stroke-width: 0.8; stroke-linecap: round; }
-.laurel .coin { fill: var(--c2); stroke: var(--wood); stroke-width: 1.1; }
-.laurel .coin-rim { fill: none; stroke: var(--c1); stroke-width: 0.5; opacity: 0.7; }
-.laurel .star { fill: var(--c2); stroke: var(--c3); stroke-width: 0.5; }
-.laurel > b { position: relative; font-size: 0.64rem; font-weight: 700; color: var(--ct); line-height: 1; }
-.laurel > b.long { font-size: 0.54rem; letter-spacing: -0.02em; }
+.laurel.t-bronze { --c1: #ffd9b0; --c2: #b8743a; --c3: #5e3412; --ct: #fff6ea; }
+.laurel.t-silver { --c1: #ffffff; --c2: #c3c8ce; --c3: #666c73; --ct: #1f2327; }
+.laurel.t-gold, .laurel.t-first { --c1: #fff4c4; --c2: #e1b13e; --c3: #85600f; --ct: #33220a; }
+.laurel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.laurel .wreath path { stroke: rgba(30,20,10,0.55); stroke-width: 5; paint-order: stroke; }
+.laurel.t-gold .wreath path, .laurel.t-first .wreath path { stroke: #6e4c0c; }
+.laurel .coin { stroke: var(--wood); stroke-width: 16; }
+.laurel .coin-rim { fill: none; stroke: var(--c1); stroke-width: 7; opacity: 0.55; }
+.laurel .star { stroke: #5c3f08; stroke-width: 9; stroke-linejoin: round; }
+.laurel .coin-num { font-family: var(--display); font-weight: 700; fill: var(--ct); }
 .laurel-note {
-  display: none; position: absolute; z-index: 7; left: 0.15rem; bottom: calc(100% + 2px);
-  flex-direction: column; align-items: flex-start; gap: 0.05rem; padding: 0.25rem 0.55rem; width: max-content; max-width: min(78vw, 24rem);
-  font-family: var(--body); color: #fbf3dd; background: var(--wood); border: 1px solid var(--bronze);
+  display: none; position: absolute; z-index: 7; left: 0.3rem; bottom: calc(100% + 1px);
+  padding: 0.15rem 0.5rem; white-space: nowrap;
+  font-family: var(--display); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--bronze-light); background: var(--wood); border: 1px solid var(--bronze);
   box-shadow: 0 4px 10px rgba(0,0,0,0.4); pointer-events: none; animation: fade 120ms ease-out;
 }
-.laurel-note strong { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.03em; color: var(--bronze-light); }
-.laurel-note small { font-size: 0.75rem; font-style: italic; opacity: 0.85; }
-.laurel.open .laurel-note, .laurel:focus-visible .laurel-note { display: flex; }
-@media (hover: hover) { .laurel:hover .laurel-note { display: flex; } }
+.laurel.open .laurel-note, .laurel:focus-visible .laurel-note { display: block; }
+@media (hover: hover) { .laurel:hover .laurel-note { display: block; } }
 
 /* ---------- Trends window ---------- */
 .modal-backdrop {

@@ -49,10 +49,7 @@ function RankTag({ indicator }: { indicator: string }) {
   if (!data) return null;
   const r = latestRank(data, indicator, iso3);
   if (!r) return null;
-  const src = data.indicators[indicator].source.name;
-  return (
-    <RankLaurel rank={r.rank} of={r.of} detail={`Ranked from highest · ${r.year} · ${src}`} />
-  );
+  return <RankLaurel rank={r.rank} of={r.of} />;
 }
 
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
