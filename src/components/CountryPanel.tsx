@@ -267,30 +267,28 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
   );
 }
 
-/** 3399869 → "3.4M", 357116 → "357k" */
+/** 3399869 → "3.4M", 357116 → "357K" */
 function shortCount(n: number) {
   if (n >= 1e6) return `${+(n / 1e6).toFixed(1)}M`;
-  return `${Math.round(n / 1e3)}k`;
+  return `${Math.round(n / 1e3)}K`;
 }
 
 /** Visitors a year: a short line on the card */
 function VisitorLine({ v }: { v?: Visitors }) {
-  if (!v) return <span className="heritage-visitors none">No yearly count published</span>;
+  if (!v) return <span className="heritage-visitors none">No visitor count</span>;
   return (
     <span className="heritage-visitors">
       <Seal c={v.confidence} />
-      {v.qualifier && `${v.qualifier} `}{shortCount(v.count)} visitors a year{v.covers && ` (${v.covers})`}
+      {shortCount(v.count)} yearly visitors
     </span>
   );
 }
 
-/** Once the card is open: the exact figure, its year and source */
+/** Once the card is open: year and source (notes live in the Sources view) */
 function VisitorDetail({ v }: { v: Visitors }) {
   return (
     <span className="heritage-visitors-detail">
-      {v.qualifier && `${v.qualifier[0].toUpperCase()}${v.qualifier.slice(1)} `}{v.count.toLocaleString('en')} visitors in {v.year} ·{' '}
-      <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{v.source.name}</a>
-      {v.note && <>. {v.note}</>}
+      {v.year} · <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{v.source.name}</a>
     </span>
   );
 }
