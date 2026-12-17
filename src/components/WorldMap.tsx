@@ -11,7 +11,8 @@ import { countries } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
+import { choropleth, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { LayerIcon } from './LayerIcons';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { useIndicators } from '../hooks/useIndicators';
 import { useMoney } from '../hooks/useCurrency';
@@ -110,12 +111,32 @@ function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: Map
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
   const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
+  const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
+  // The open category: the current layer's, until another is picked. Empty categories stay hidden.
+  const [open, setOpen] = useState<LayerCategoryId>(current.category);
+  const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
+  const layers = MAP_MODES.filter((m) => m.category === open);
   return (
     <div className="map-modes">
-      <div className="mode-buttons" role="radiogroup" aria-label="Map mode">
-        {MAP_MODES.map((m) => (
+      <div className="layer-cats" role="tablist" aria-label="Map layer categories">
+        {cats.map((c) => (
+          <button
+            key={c.id}
+            role="tab"
+            aria-selected={open === c.id}
+            className={`${open === c.id ? 'open' : ''}${current.category === c.id ? ' holds' : ''}`}
+            onClick={() => setOpen(c.id)}
+            title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
+          >
+            <LayerIcon id={c.icon} />
+            <span className="cat-label">{c.short ?? c.label}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
+        {layers.map((m) => (
           <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
-            <span aria-hidden>{m.glyph}</span>{m.label}
+            <LayerIcon id={modeIcon(m)} />{m.label}
           </button>
         ))}
       </div>
