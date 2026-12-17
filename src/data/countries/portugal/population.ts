@@ -68,6 +68,18 @@ export const population: StatSection[] = [
       ],
     },
     {
+      title: 'Standard of living',
+      // Overall tier medallion (HDI × 100) leads the section
+      livingTier: true,
+      stats: [
+        { label: 'Human Development Index', indicator: 'hdi', value: '0.892', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
+        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.85 years', year: '2023–25', confidence: 'official', note: 'Men 79.22, women 84.26.', source: INE_LIFE_2025 },
+        { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
+        { label: 'Avg. monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
+        { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
+      ],
+    },
+    {
       title: 'Peoples',
       intro:
         "Portugal's census does not record ethnicity. Residents are counted by nationality, and naturalised citizens count as Portuguese. INE estimates and AIMA's residence-permit register give slightly different numbers.",
@@ -92,12 +104,12 @@ export const population: StatSection[] = [
           source: { name: 'INE, Censos 2021', url: 'https://tabulador.ine.pt/indicador/?id=0011644&lang=EN' },
           note: 'Residents aged 15 and over who answered the optional religion question (97.5% did). Other Christian: Jehovah\'s Witnesses 0.72%, Orthodox 0.69%, other 1.04%. Other religions: Hindu 0.22%, Buddhist 0.19%, Jewish 0.03%, other 0.28%.',
           segments: [
-            { label: 'Catholic', value: 80.2, color: RELIGION_COLORS.catholic },
-            { label: 'Protestant', value: 2.1, color: RELIGION_COLORS.protestant },
-            { label: 'Other Christian', value: 2.4, color: RELIGION_COLORS.christian },
-            { label: 'Muslim', value: 0.4, color: RELIGION_COLORS.muslim },
-            { label: 'Other religions', value: 0.7, color: RELIGION_COLORS.other },
-            { label: 'No religion', value: 14.1, color: RELIGION_COLORS.none },
+            { label: 'Catholic', value: 80.2, color: RELIGION_COLORS.catholic, icon: 'catholic' },
+            { label: 'Protestant', value: 2.1, color: RELIGION_COLORS.protestant, icon: 'protestant' },
+            { label: 'Other Christian', value: 2.4, color: RELIGION_COLORS.christian, icon: 'christian' },
+            { label: 'Muslim', value: 0.4, color: RELIGION_COLORS.muslim, icon: 'muslim' },
+            { label: 'Other religions', value: 0.7, color: RELIGION_COLORS.other, icon: 'other' },
+            { label: 'No religion', value: 14.1, color: RELIGION_COLORS.none, icon: 'none' },
           ],
         },
       ],
@@ -112,16 +124,6 @@ export const population: StatSection[] = [
         { name: 'India', detail: '91,405 residents (AIMA register, 2025)' },
         { name: 'Ukraine', detail: '84,889 residents (AIMA register, 2025)' },
         { name: 'Cape Verde', detail: '71,005 residents (AIMA register, 2025)' },
-      ],
-    },
-    {
-      title: 'Standard of living',
-      stats: [
-        { label: 'Human Development Index', indicator: 'hdi', value: '0.892', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.85 years', year: '2023–25', confidence: 'official', note: 'Men 79.22, women 84.26.', source: INE_LIFE_2025 },
-        { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Avg. monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
-        { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
       ],
     },
   ];

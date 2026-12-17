@@ -44,14 +44,14 @@ export const LEDGER = {
       bars: ['Age structure'],
     },
     {
+      title: 'Standard of living',
+      stats: ['Human Development Index', 'Life expectancy at birth', 'Minimum wage', 'Avg. monthly pay', 'At risk of poverty'],
+    },
+    {
       title: 'Peoples',
       stats: ['Foreign residents', 'Born abroad', 'Largest foreign group'],
       bars: ['Residents by citizenship', 'Religion'],
       items: 5,
-    },
-    {
-      title: 'Standard of living',
-      stats: ['Human Development Index', 'Life expectancy at birth', 'Minimum wage', 'Avg. monthly pay', 'At risk of poverty'],
     },
   ],
   geography: [

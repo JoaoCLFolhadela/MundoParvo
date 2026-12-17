@@ -73,6 +73,18 @@ export const population: StatSection[] = [
       ],
     },
     {
+      title: 'Standard of living',
+      // Overall tier medallion (HDI × 100) leads the section
+      livingTier: true,
+      stats: [
+        { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
+        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
+        { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
+        { label: 'Avg. monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
+        { label: 'At risk of poverty', value: '16.1%', year: '2025', confidence: 'official', note: 'About 13.3 M people; line is €1,446/month for one person. Up from 15.5%.', source: DESTATIS_POVERTY_2025 },
+      ],
+    },
+    {
       title: 'Peoples',
       intro:
         "Germany does not record ethnicity. Destatis counts origin by 'immigration history' (Einwanderungsgeschichte): people who moved to Germany since 1950, or whose parents both did. The bar and the born-abroad count use Eurostat's citizenship and country-of-birth figures, which every EU country reports the same way.",
@@ -97,11 +109,11 @@ export const population: StatSection[] = [
           source: { name: 'fowid (Forschungsgruppe Weltanschauungen in Deutschland), via Giordano Bruno Stiftung', url: 'https://www.giordano-bruno-stiftung.de/en/node/3394' },
           note: 'End of 2023. Protestant means members of the EKD churches. The census only records church membership, so these shares combine church statistics with estimates.',
           segments: [
-            { label: 'Catholic', value: 24.0, color: RELIGION_COLORS.catholic },
-            { label: 'Protestant', value: 21.9, color: RELIGION_COLORS.protestant },
-            { label: 'Muslim', value: 3.8, color: RELIGION_COLORS.muslim },
-            { label: 'Other religions', value: 4.1, color: RELIGION_COLORS.other },
-            { label: 'No religion', value: 46.2, color: RELIGION_COLORS.none },
+            { label: 'Catholic', value: 24.0, color: RELIGION_COLORS.catholic, icon: 'catholic' },
+            { label: 'Protestant', value: 21.9, color: RELIGION_COLORS.protestant, icon: 'protestant' },
+            { label: 'Muslim', value: 3.8, color: RELIGION_COLORS.muslim, icon: 'muslim' },
+            { label: 'Other religions', value: 4.1, color: RELIGION_COLORS.other, icon: 'other' },
+            { label: 'No religion', value: 46.2, color: RELIGION_COLORS.none, icon: 'none' },
           ],
         },
       ],
@@ -116,16 +128,6 @@ export const population: StatSection[] = [
         { name: 'Syria', detail: '856,000 residents (Destatis, 2025)' },
         { name: 'Romania', detail: '763,000 residents (Destatis, 2025)' },
         { name: 'Poland', detail: '700,000 residents (Destatis, 2025)' },
-      ],
-    },
-    {
-      title: 'Standard of living',
-      stats: [
-        { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
-        { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Avg. monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
-        { label: 'At risk of poverty', value: '16.1%', year: '2025', confidence: 'official', note: 'About 13.3 M people; line is €1,446/month for one person. Up from 15.5%.', source: DESTATIS_POVERTY_2025 },
       ],
     },
   ];

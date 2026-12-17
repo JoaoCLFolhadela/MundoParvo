@@ -1,5 +1,6 @@
 import type { CountryProfile, Confidence, Source, StatSection } from '../data/types';
 import { useIndicators } from '../hooks/useIndicators';
+import { LIVING_TIERS } from '../data/livingTiers';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
 export type SourceTab = 'economy' | 'politics' | 'population' | 'geography' | 'culture' | null;
@@ -24,6 +25,16 @@ interface Group {
 function sectionEntries(s: StatSection): Entry[] {
   const out: Entry[] = [];
   if (s.intro) out.push({ label: s.title, note: s.intro });
+  if (s.livingTier) {
+    const hdi = s.stats?.find((st) => st.indicator === 'hdi');
+    out.push({
+      label: 'Standard of living tier',
+      year: hdi?.year,
+      confidence: 'computed',
+      note: `Score = Human Development Index × 100, rounded. Tiers: ${LIVING_TIERS.map((t) => `${t.name} ${t.from}+`).join(', ')}.`,
+      source: hdi?.source,
+    });
+  }
   s.companies?.forEach((c) => out.push({
     label: c.name, year: c.figureLabel, note: c.note, confidence: c.confidence,
     source: c.source ?? (c.sourceName ? { name: c.sourceName, url: '' } : undefined),
