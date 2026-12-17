@@ -60,7 +60,7 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
-  { id: 'nfl', icon: 'football', label: 'NFL players', category: 'culture' },
+  { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'culture' },
   { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'culture' },
 ];
 
@@ -105,11 +105,9 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   const breaks = RAMP.map((_, i) => sorted[Math.max(0, Math.min(sorted.length - 1, Math.floor(((i + 1) * sorted.length) / n) - 1))]);
   for (const [iso, v] of vals) {
     const step = breaks.findIndex((b) => v <= b);
-    colour[iso] = RAMP[step < 0 ? n - 1 : step];
+    // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
+    colour[iso] = RAMP[sorted[0] === sorted[sorted.length - 1] || step < 0 ? n - 1 : step];
   }
-  // The NFL's home sits apart from the scale, in the darkest ink
-  const home = trivia ? TRIVIA[mode as TriviaKey].home : undefined;
-  if (home) colour[home.iso3] = RAMP[n - 1];
   return { colour, breaks, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
 }
 

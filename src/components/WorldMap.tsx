@@ -65,7 +65,6 @@ function GlanceCard({ hover, mode, layer }: { hover: Hover; mode: MapMode['id'];
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
   const m = data && iso3 && mode !== 'political' ? glance(data, layer, iso3) : null;
-  const home = isTrivia(mode) && TRIVIA[mode].home?.iso3 === iso3 ? TRIVIA[mode].home : undefined;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
   // Keep the card on screen near the right and bottom edges
@@ -80,14 +79,7 @@ function GlanceCard({ hover, mode, layer }: { hover: Hover; mode: MapMode['id'];
           <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
-      {home && (
-        <div className="glance-mode">
-          <span>{TRIVIA[mode as keyof typeof TRIVIA].label}</span>
-          <b>{home.title}</b>
-          <small>{home.text}</small>
-        </div>
-      )}
-      {m && !home && (
+      {m && (
         <div className="glance-mode">
           <span>{m.label}</span>
           <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
@@ -164,9 +156,15 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {} }: { mode: MapMod
       {extras[open]}
       {scale && unit && (
         <div className="mode-legend">
-          <span>{formatValue(scale.min, unit, true, money)}</span>
-          <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
-          <span>{formatValue(scale.max, unit, true, money)}</span>
+          {scale.min === scale.max ? (
+            <span className="no-data"><i style={{ background: RAMP[RAMP.length - 1] }} /> {formatValue(scale.max, unit, true, money)}</span>
+          ) : (
+            <>
+              <span>{formatValue(scale.min, unit, true, money)}</span>
+              <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+              <span>{formatValue(scale.max, unit, true, money)}</span>
+            </>
+          )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>

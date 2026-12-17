@@ -26,18 +26,13 @@ interface TriviaDef {
   absentIsNone: boolean;
   /** The snapshot holds kg per person, so the total is that times the population */
   storedPerPerson?: boolean;
-  /** A country shown apart from the scale, with a line of its own */
-  home?: { iso3: string; title: string; text: string };
 }
 
 export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   nobel: { label: 'Nobel laureates', unit: 'count', perCapitaLabel: 'Nobel laureates per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   chocolate: { label: 'Chocolate eaten per year', unit: 'tonnes', perCapitaLabel: 'Chocolate eaten per person, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   eurovision: { label: 'Eurovision wins', unit: 'count', perCapitaLabel: 'Eurovision wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
-  nfl: {
-    label: 'NFL players born here', unit: 'count', perCapitaLabel: 'NFL players born here, per million people', perCapitaUnit: 'perMillion', absentIsNone: false,
-    home: { iso3: 'USA', title: 'Home of the NFL', text: 'Nearly every player was born here' },
-  },
+  nfl: { label: 'Super Bowl wins', unit: 'count', perCapitaLabel: 'Super Bowl wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   olympics: { label: 'Olympic medals', unit: 'count', perCapitaLabel: 'Olympic medals per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
 };
 

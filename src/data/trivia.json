@@ -162,18 +162,14 @@
  },
  "nfl": {
   "source": {
-   "name": "PFR via Yahoo Sports",
-   "url": "https://sports.yahoo.com/articles/nearly-700-nfl-players-born-130129806.html"
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions"
   },
   "year": 2026,
-  "confidence": "estimate",
-  "note": "Only the five biggest birth countries outside the US are known (all-time, players who appeared in the NFL); about 700 foreign-born players from 84 countries in all. The US, home of the league, is shown apart.",
+  "confidence": "official",
+  "note": "Super Bowls I to LX (1967 to 2026). Every NFL team is American, so every win is the United States'.",
   "values": {
-   "CAN": 138,
-   "DEU": 88,
-   "GBR": 46,
-   "JAM": 43,
-   "NGA": 40
+   "USA": 60
   }
  },
  "olympics": {
