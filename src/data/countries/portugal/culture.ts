@@ -1,42 +1,44 @@
 import type { Culture } from '../../types';
+import { heritage } from './heritage';
 
 export const culture: Culture = {
     customs: {
       title: 'Customs',
       stats: [
-        { label: 'Languages', value: 'Portuguese; Mirandese (regional, recognised 1999)', confidence: 'official' },
+        { label: 'Languages', value: 'Portuguese, Mirandese', note: 'Mirandese: regional language, recognised 1999.', confidence: 'official' },
         {
           label: 'Religion',
-          value: '80.2% Roman Catholic; 14.1% no religion',
-          year: '2021 census',
-          note: 'Share of residents aged 15 and over who answered the optional religion question',
+          value: '80% Catholic',
+          year: '2021',
+          note: '80.2% Roman Catholic, 14.1% no religion (census). Share of residents aged 15 and over who answered the optional religion question',
           confidence: 'official',
           source: { name: 'INE, Censos 2021', url: 'https://censos.ine.pt' },
         },
         { label: 'National day', value: '10 June, Day of Portugal', confidence: 'official' },
         {
           label: 'UNESCO World Heritage sites',
-          value: '17 (latest added 2019: Mafra and Bom Jesus do Monte)',
+          value: '17',
           year: '2026',
           confidence: 'official',
           source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/pt' },
         },
       ],
     },
+    heritage,
     gastronomy: {
       ranking: {
         rank: 3,
         of: 100,
-        edition: 'TasteAtlas Awards 26/27 (score 4.54)',
+        edition: 'TasteAtlas 26/27 · score 4.54',
         source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/best/cuisines' },
       },
       dishes: [
-        { name: 'Pastel de nata (Pastel de Belém)', detail: 'Custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries' },
+        { name: 'Pastel de nata', detail: 'Pastel de Belém: custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries' },
         { name: 'Leitão assado', detail: 'Roast suckling pig from Bairrada; No. 45 in TasteAtlas\'s 100 Best Dishes' },
         { name: 'Carne de porco à Alentejana', detail: 'Pork and clams with fried potatoes; No. 56 in TasteAtlas\'s 100 Best Dishes' },
         { name: 'Frango assado com piri piri', detail: 'Grilled chicken with chilli; No. 89 in TasteAtlas\'s 100 Best Dishes' },
         { name: 'Amêijoas à Bulhão Pato', detail: 'Clams in garlic, olive oil and coriander; No. 91 in TasteAtlas\'s 100 Best Dishes' },
-        { name: 'Queijo de Azeitão & Serra da Estrela', detail: 'Soft sheep\'s cheeses; No. 5 and No. 6 in TasteAtlas\'s 100 Best Cheeses' },
+        { name: 'Azeitão & Serra cheeses', detail: 'Queijo de Azeitão and Serra da Estrela: soft sheep\'s cheeses; No. 5 and No. 6 in TasteAtlas\'s 100 Best Cheeses' },
         { name: 'Bacalhau', detail: 'Salted cod, said to have a recipe for every day of the year' },
       ],
     },

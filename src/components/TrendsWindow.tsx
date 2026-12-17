@@ -7,7 +7,7 @@ const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
 const WORLD_COLOR = '#7d7466';
 
-function Sparkline({ points, color }: { points: Point[]; color: string }) {
+export function Sparkline({ points, color, stretch = false }: { points: Point[]; color: string; stretch?: boolean }) {
   if (points.length < 2) return <svg className="spark" />;
   const xs = points.map((p) => p[0]);
   const vs = points.map((p) => p[1]);
@@ -16,8 +16,8 @@ function Sparkline({ points, color }: { points: Point[]; color: string }) {
     .map((p) => `${((p[0] - x0) / (x1 - x0 || 1)) * 76 + 2},${22 - ((p[1] - v0) / (v1 - v0 || 1)) * 18}`)
     .join(' ');
   return (
-    <svg className="spark" viewBox="0 0 80 26" aria-hidden>
-      <polyline points={d} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" />
+    <svg className="spark" viewBox="0 0 80 26" preserveAspectRatio={stretch ? 'none' : undefined} aria-hidden>
+      <polyline points={d} fill="none" stroke={color} strokeWidth={1.6} strokeLinejoin="round" vectorEffect={stretch ? 'non-scaling-stroke' : undefined} />
     </svg>
   );
 }
@@ -28,7 +28,9 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
   const then = valueAt(points, last[0] - 10);
   if (then === undefined) return null;
   const diff = last[1] - then;
-  const rel = unit === 'pct' || unit === 'pctGdp' || unit === 'pctLand' || unit === 'years' || unit === 'number'
+  const rel = unit === 'index' || unit === 'score'
+    ? `${diff >= 0 ? '+' : ''}${diff.toFixed(unit === 'index' ? 3 : 2)}`
+    : unit === 'pct' || unit === 'pctGdp' || unit === 'pctLand' || unit === 'years' || unit === 'number'
     ? `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}${unit === 'years' ? ' yrs' : unit === 'number' ? '' : ' pts'}`
     : `${diff >= 0 ? '+' : ''}${((diff / Math.abs(then)) * 100).toFixed(0)}%`;
   return (

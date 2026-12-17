@@ -37,17 +37,17 @@ export const population: StatSection[] = [
     {
       title: 'Census',
       stats: [
-        { label: 'Population', indicator: 'population', value: '11,424,031', year: 'end 2025', confidence: 'official', source: INE_POP_2025 },
-        { label: 'Foreign residents', value: '1,597,539 (14%)', year: 'end 2025', confidence: 'official', note: '89.5% of them come from outside the EU.', source: INE_POP_2025 },
+        { label: 'Population', indicator: 'population', value: '11,424,031', year: '2025', confidence: 'official', source: INE_POP_2025 },
+        { label: 'Foreign residents', value: '1.6 M (14%)', year: '2025', confidence: 'official', note: '1,597,539 people; 89.5% of them come from outside the EU.', source: INE_POP_2025 },
         { label: 'Births minus deaths', value: '−34,053', year: '2025', confidence: 'official', source: INE_POP_2025 },
         { label: 'Net migration', value: '+70,862', year: '2025', confidence: 'official', note: 'Migration is the only reason the population grows.', source: INE_POP_2025 },
         { label: 'Ageing index', value: '188.8', year: '2025', confidence: 'official', note: 'People aged 65+ for every 100 under 15.', source: INE_POP_2025 },
-        { label: 'Aged 65 and over', value: '23.3%', year: 'end 2025', confidence: 'computed', note: '100% − 12.4% (under 15) − 64.3% (15–64), both from INE.', source: INE_AGE_2025 },
+        { label: 'Aged 65 and over', value: '23.3%', year: '2025', confidence: 'computed', note: '100% − 12.4% (under 15) − 64.3% (15–64), both from INE.', source: INE_AGE_2025 },
       ],
       bars: [
         {
           title: 'Age structure',
-          year: 'end 2025',
+          year: '2025',
           confidence: 'computed',
           source: INE_AGE_2025,
           segments: [
@@ -65,7 +65,7 @@ export const population: StatSection[] = [
       bars: [
         {
           title: 'Residents by nationality',
-          year: 'end 2025',
+          year: '2025',
           confidence: 'computed',
           source: INE_POP_2025,
           segments: [
@@ -76,25 +76,25 @@ export const population: StatSection[] = [
         },
       ],
       stats: [
-        { label: 'Largest foreign community', value: 'Brazilians: 574,195', year: 'end 2025', confidence: 'official', note: '35.9% of all foreign residents (INE estimate).', source: INE_POP_2025 },
-        { label: 'Foreigners on AIMA register', value: '1,585,854', year: '31 Dec 2025', confidence: 'official', note: 'Includes pending cases and temporary protection. Brazilians: 493,622 (31.1%). Top-5 counts below are AIMA figures as reported by Lusa.', source: AIMA_RMA_2025 },
+        { label: 'Brazilian residents', value: '574,195', year: '2025', confidence: 'official', note: 'Largest foreign community: 35.9% of all foreign residents (INE estimate).', source: INE_POP_2025 },
+        { label: 'AIMA register', value: '1,585,854', year: '2025', confidence: 'official', note: 'Foreigners registered by 31 Dec 2025. Includes pending cases and temporary protection. Brazilians: 493,622 (31.1%). Top-5 counts below are AIMA figures as reported by Lusa.', source: AIMA_RMA_2025 },
       ],
       items: [
-        { name: '1. Brazil', detail: '493,622 residents (AIMA, end 2025)' },
-        { name: '2. Angola', detail: '99,050 residents (AIMA, end 2025)' },
-        { name: '3. India', detail: '91,405 residents (AIMA, end 2025)' },
-        { name: '4. Ukraine', detail: '84,889 residents (AIMA, end 2025)' },
-        { name: '5. Cape Verde', detail: '71,005 residents (AIMA, end 2025)' },
+        { name: 'Brazil', detail: '493,622 residents (AIMA register, 2025)' },
+        { name: 'Angola', detail: '99,050 residents (AIMA register, 2025)' },
+        { name: 'India', detail: '91,405 residents (AIMA register, 2025)' },
+        { name: 'Ukraine', detail: '84,889 residents (AIMA register, 2025)' },
+        { name: 'Cape Verde', detail: '71,005 residents (AIMA register, 2025)' },
       ],
     },
     {
       title: 'Standard of living',
       stats: [
-        { label: 'Human Development Index', value: '0.892 (very high), rank 43', year: 'HDR 2026 (2025 data)', confidence: 'official', note: 'Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
+        { label: 'Human Development Index', value: '0.892', year: '2025', confidence: 'official', note: 'Very high, 43rd (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
         { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.85 years', year: '2023–25', confidence: 'official', note: 'Men 79.22, women 84.26.', source: INE_LIFE_2025 },
-        { label: 'Minimum wage', value: '€920 / month (paid 14×)', year: '2026', confidence: 'official', note: 'About €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Average gross monthly pay', value: '€1,696', year: 'Q3 2026', confidence: 'official', note: 'Per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
-        { label: 'At risk of poverty', value: '16.6%', year: '2025 incomes', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
+        { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
+        { label: 'Avg. monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
+        { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
       ],
     },
   ];

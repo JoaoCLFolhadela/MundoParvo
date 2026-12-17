@@ -14,6 +14,8 @@ export const MAP_MODES: MapMode[] = [
   { id: 'gdpGrowth', label: 'Growth', glyph: '↗' },
   { id: 'population', label: 'Population', glyph: '☗' },
   { id: 'lifeExpectancy', label: 'Life expectancy', glyph: '♥' },
+  { id: 'hdi', label: 'Human development', glyph: '☀' },
+  { id: 'happiness', label: 'Happiness', glyph: '☺' },
   { id: 'fertility', label: 'Births per woman', glyph: '✿' },
   { id: 'unemployment', label: 'Unemployment', glyph: '⚒' },
   { id: 'inflation', label: 'Inflation', glyph: '⚖' },

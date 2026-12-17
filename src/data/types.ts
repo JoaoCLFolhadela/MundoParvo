@@ -40,6 +40,28 @@ export interface StatSection {
   bars?: ShareBar[];
   /** Simple named list, e.g. largest companies */
   items?: { name: string; detail: string }[];
+  /** Company cards: crest, sector, one key figure; caveats fold away */
+  companies?: Company[];
+}
+
+export interface Company {
+  name: string;
+  /** Letters on the crest */
+  initials: string;
+  /** Crest colour */
+  color: string;
+  sector: string;
+  /** Key figure, e.g. '€36 bn' */
+  figure: string;
+  /** What the figure is, e.g. 'sales 2025' */
+  figureLabel: string;
+  /** One short line, shown under the name */
+  detail?: string;
+  /** Caveats and comparisons, shown when the card is opened */
+  note?: string;
+  confidence: Confidence;
+  source?: Source;
+  sourceName?: string;
 }
 
 export interface Party {
@@ -97,8 +119,25 @@ export interface Politics {
 export type TemperamentId =
   | 'powerDistance' | 'individualism' | 'achievement' | 'uncertainty' | 'longTerm' | 'indulgence' | 'trust';
 
+export interface HeritageSite {
+  name: string;
+  place: string;
+  /** Year inscribed on the UNESCO list */
+  inscribed: string;
+  /** Bundled image URL */
+  image: string;
+  imageCredit: string;
+  /** Commons file page, for the licence */
+  imagePage: string;
+  /** Shown when the card is opened */
+  detail: string;
+  wiki?: string;
+}
+
 export interface Culture {
   customs: StatSection;
+  /** UNESCO World Heritage: the most visited sites, with pictures */
+  heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
   gastronomy: {
     ranking?: { rank: number; of: number; edition: string; source: Source };
     dishes: { name: string; detail: string }[];

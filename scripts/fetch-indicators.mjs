@@ -23,6 +23,13 @@ const WB = [
   { key: 'area', code: 'AG.SRF.TOTL.K2', label: 'Surface area', unit: 'km2', group: 'Geography' },
   { key: 'forest', code: 'AG.LND.FRST.ZS', label: 'Forest cover', unit: 'pctLand', group: 'Geography' },
 ];
+/** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
+const OWID = [
+  { key: 'hdi', slug: 'human-development-index', column: 'hdi__sex_total', label: 'Human Development Index', unit: 'index', group: 'Population',
+    source: { name: 'UNDP Human Development Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/human-development-index' } },
+  { key: 'happiness', slug: 'happiness-cantril-ladder', column: 'cantril_ladder_score', label: 'Happiness (0–10)', unit: 'score', group: 'Population',
+    source: { name: 'World Happiness Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' } },
+];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
 
 const round = (v) => (v === null || v === undefined ? null : Number(Number(v).toPrecision(4)));
@@ -124,6 +131,34 @@ async function main() {
       series,
     };
     console.log(`${ind.key}: ${Object.keys(series).length} countries`);
+  }
+
+  for (const ind of OWID) {
+    const res = await fetch(`https://ourworldindata.org/grapher/${ind.slug}.csv?v=1&csvType=full&useColumnShortNames=true`, {
+      headers: { 'user-agent': 'mundoparvo-data-script' },
+    });
+    if (!res.ok) {
+      console.warn(`${ind.key}: Our World in Data unavailable (${res.status}), skipped.`);
+      continue;
+    }
+    const [head, ...rows] = (await res.text()).trim().split('\n');
+    // Entity names can hold commas inside quotes, so read code/year/value from the right-hand columns
+    const cols = head.split(',');
+    const ci = cols.indexOf('code');
+    const yi = cols.indexOf('year');
+    const vi = cols.indexOf(ind.column);
+    const series = {};
+    for (const line of rows) {
+      const cells = line.match(/("[^"]*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
+      const code = cells[ci];
+      const year = Number(cells[yi]);
+      const v = cells[vi];
+      if (!(code in countries) || v === '' || year < FROM || year > TO) continue;
+      (series[code] ??= []).push([year, round(v)]);
+    }
+    for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
+    indicators[ind.key] = { label: ind.label, unit: ind.unit, group: ind.group, source: ind.source, series };
+    console.log(`${ind.key}: ${Object.keys(series).length} countries (OWID)`);
   }
 
   await mkdir(new URL('.', OUT), { recursive: true });

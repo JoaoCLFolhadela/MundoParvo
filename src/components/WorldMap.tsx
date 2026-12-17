@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -288,16 +288,23 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
-            <Countries features={features} paths={paths} fills={fills} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale)} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {/* Banners over charted nations */}
             {pins.map(({ id, at: [x, y] }) => (
               <g key={'pin' + id} style={screenSized(x, y)} className="pin" pointerEvents="none">
+                <circle r={5.4} cy={1} fill="rgba(0,0,0,0.45)" />
                 <circle r={5} fill="#c9a24a" stroke="#3a2a14" strokeWidth={1.2} />
                 <circle r={2} fill="#3a2a14" />
               </g>
             ))}
             <Cities cities={visibleCities} />
-            {selectedIndex >= 0 && <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />}
+            {selectedIndex >= 0 && (
+              <>
+                {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
+                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
+                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
+              </>
+            )}
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
@@ -322,6 +329,7 @@ interface CountriesProps {
   features: CountryFeature[];
   paths: string[];
   fills: string[];
+  recoloured: boolean;
   selectedId: string | null;
   onMove: (e: MouseEvent) => void;
   onLeave: () => void;
@@ -329,19 +337,36 @@ interface CountriesProps {
 }
 
 /** The heavy layer (every border on Earth). Memoised so it only re-renders when colours or the selection change. */
-const Countries = memo(function Countries({ features, paths, fills, selectedId, onMove, onLeave, onClick }: CountriesProps) {
+/**
+ * Lighten / saturate a hex colour in JS. CSS filters on map paths made Chrome reuse a cached,
+ * low-resolution image while zooming (the map looked blurred for a moment), so tints are baked in.
+ */
+function tint(hex: string, light: number, sat: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const grey = (rgb[0] + rgb[1] + rgb[2]) / 3;
+  const out = rgb.map((c) => Math.max(0, Math.min(255, Math.round((grey + (c - grey) * sat) * light))));
+  return `#${out.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+}
+
+const Countries = memo(function Countries({ features, paths, fills, recoloured, selectedId, onMove, onLeave, onClick }: CountriesProps) {
   return (
     <g onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick}>
       {features.map((f, i) => {
         const id = String(f.id);
+        const charted = id in countries;
+        const selected = id === selectedId;
+        const base = fills[i];
+        const fill = selected ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
         return (
           <path
             key={id + f.properties.name}
             d={paths[i]}
             data-id={id}
             data-name={f.properties.name}
-            className={`country${id in countries ? ' charted' : ''}${id === selectedId ? ' selected' : ''}`}
-            fill={fills[i]}
+            className={`country${charted ? ' charted' : ''}${selected ? ' selected' : ''}`}
+            fill={fill}
+            style={{ '--hover': tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
           />
         );
       })}

@@ -82,7 +82,7 @@ export const economy: StatSection[] = [
         },
         {
           label: 'Budget balance',
-          value: '+0.7% of GDP (surplus)',
+          value: '+0.7% surplus',
           year: '2025',
           confidence: 'official',
           note: 'A surplus of more than €2 bn.',
@@ -120,13 +120,13 @@ export const economy: StatSection[] = [
           note: 'Raised from A in September 2026, on lower debt and stronger public finances.',
           source: FITCH_2026,
         },
-        { label: 'Currency', value: 'Euro (€), since 1999', confidence: 'official' },
+        { label: 'Currency', value: 'Euro (€)', note: 'Since 1999.', confidence: 'official' },
       ],
     },
     {
       title: 'Great companies',
       intro:
-        'How much of the economy the biggest firms account for. Careful: turnover (sales) is not the same as value added, so sales can exceed GDP even though no firm "owns" that share of it.',
+        'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP.',
       bars: [
         {
           title: 'Business value added (GVA) by type of firm',
@@ -142,63 +142,68 @@ export const economy: StatSection[] = [
       ],
       stats: [
         {
-          label: 'Firms in business groups',
-          value: '7.9% of firms → 59.3% of GVA',
+          label: 'Business groups',
+          value: '59.3% of GVA',
           year: '2024',
           confidence: 'official',
-          note: 'They also hold 63.6% of business turnover and 40.6% of jobs.',
+          note: 'Only 7.9% of firms, but 63.6% of business turnover and 40.6% of jobs.',
           source: INE_GROUPS_2024,
         },
         {
           label: 'Multinational groups',
-          value: '≈ 50.6% of business GVA',
+          value: '≈ 50.6% of GVA',
           year: '2024',
           confidence: 'computed',
           note: 'Multinationals produce 85.4% of group GVA; 85.4% × 59.3% ≈ 50.6%.',
           source: INE_GROUPS_2024,
         },
         {
-          label: '5,000 largest companies',
-          value: '> €305 bn turnover',
+          label: 'Top 5,000 firms',
+          value: '> €305 bn sales',
           year: '2024',
           confidence: 'official',
           note: 'About the size of GDP in sales (not value added); 1.19 million jobs.',
           source: IBERINFORM_5000,
         },
         {
-          label: 'Stock-exchange (PSI) firms',
-          value: '€89.9 bn revenue',
+          label: 'PSI-listed firms',
+          value: '€89.9 bn sales',
           year: '2025',
           confidence: 'official',
           note: 'Non-financial PSI companies, revenue worldwide, ≈ 30% of GDP in size.',
           source: ECO_PSI_2025,
         },
       ],
-      items: [
+      companies: [
         {
-          name: 'Jerónimo Martins',
-          detail:
-            'Food retail · 2025 sales ≈ €36 bn (≈ 11.7% of GDP in size), but most of it is in Poland (Biedronka). In Portugal, Pingo Doce (€5.3 bn) + Recheio (€1.4 bn) ≈ €6.7 bn, ≈ 2.2% of GDP. Source: Forbes Portugal, Jan 2026.',
+          name: 'Jerónimo Martins', initials: 'JM', color: '#2f5d3a', sector: 'Food retail',
+          figure: '€36 bn', figureLabel: 'sales 2025', detail: 'Pingo Doce, Recheio; mostly Poland (Biedronka)',
+          note: '≈ 11.7% of GDP in size, but most sales are in Poland. In Portugal, Pingo Doce (€5.3 bn) + Recheio (€1.4 bn) ≈ €6.7 bn, ≈ 2.2% of GDP.',
+          confidence: 'official', sourceName: 'Forbes Portugal, Jan 2026',
         },
         {
-          name: 'Galp',
-          detail:
-            'Oil & energy · 2025 turnover €19.5 bn worldwide (≈ 6.4% of GDP in size); record profit €1.15 bn (≈ 0.4% of GDP). Source: Galp 4Q25 results.',
+          name: 'Galp', initials: 'G', color: '#c8602a', sector: 'Oil & energy',
+          figure: '€19.5 bn', figureLabel: 'sales 2025', detail: 'Record profit €1.15 bn',
+          note: 'Turnover worldwide ≈ 6.4% of GDP in size; profit ≈ 0.4% of GDP.',
+          confidence: 'official', sourceName: 'Galp 4Q25 results',
         },
         {
-          name: 'EDP',
-          detail:
-            'Electricity · 2025 revenue ≈ €15.6 bn worldwide (≈ 5.1% of GDP in size; figure from StockAnalysis, not the company report); profit €1.15 bn (≈ 0.4% of GDP).',
+          name: 'EDP', initials: 'EDP', color: '#a3321f', sector: 'Electricity',
+          figure: '€15.6 bn', figureLabel: 'revenue 2025', detail: 'Profit €1.15 bn',
+          note: 'Revenue worldwide ≈ 5.1% of GDP in size (StockAnalysis figure, not the company report); profit ≈ 0.4% of GDP.',
+          confidence: 'estimate', sourceName: 'StockAnalysis',
         },
         {
-          name: 'Sonae',
-          detail:
-            'Retail (Continente) & investments · 2025 turnover €11.4 bn (≈ 3.7% of GDP in size); about 80% of sales in Portugal. Source: ECO, Mar 2026.',
+          name: 'Sonae', initials: 'S', color: '#1f4f8a', sector: 'Retail & investments',
+          figure: '€11.4 bn', figureLabel: 'sales 2025', detail: 'Continente; ~80% of sales in Portugal',
+          note: '≈ 3.7% of GDP in size.',
+          confidence: 'official', sourceName: 'ECO, Mar 2026',
         },
         {
-          name: 'BCP (Millennium)',
-          detail:
-            'Largest private bank · 2025 profit €1.02 bn (≈ 0.3% of GDP). Banks have no "sales", so turnover is not comparable.',
+          name: 'BCP (Millennium)', initials: 'BCP', color: '#7a2a4a', sector: 'Banking',
+          figure: '€1.02 bn', figureLabel: 'profit 2025', detail: 'Largest private bank',
+          note: '≈ 0.3% of GDP. Banks have no "sales", so turnover is not comparable.',
+          confidence: 'official',
         },
       ],
     },
