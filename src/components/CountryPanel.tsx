@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
@@ -15,6 +15,7 @@ import { RankLaurel } from './RankLaurel';
 import { SourcesView } from './SourcesView';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
+import { seasonFor, type Season, type SeasonKind } from '../data/season';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -653,17 +654,59 @@ function OverviewView({ country }: { country: CountryProfile }) {
 
 interface Props {
   country: CountryProfile | null;
+  /** Map id of the selected land, charted or not */
+  id: string;
   fallbackName: string;
   onClose: () => void;
   onOpenTrends: () => void;
 }
 
-export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: Props) {
+const SEASON_ICON: Record<SeasonKind, string> = {
+  winter: 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 3 3-3M9 20.5l3-3 3 3',
+  spring: 'M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 8-8 7zM12 16c0-3-2-5.5-6.5-5.5 0 4 2.5 6 6.5 5.5',
+  summer: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1',
+  autumn: 'M5 19C5 10 10 5 20 4c0 10-5 15-15 15zM5 19l9-9M3 21l2-2',
+  wet: 'M7 14a4 4 0 0 1 .4-8A5.5 5.5 0 0 1 17.6 8 3 3 0 0 1 17 14zM8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3',
+  dry: 'M12 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM2 17h20M5 21l2.5-4 1.5 2 3-2M15 21l1.5-4 3 2.5',
+  equatorial: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1M1 12h22',
+};
+
+/** The season the land is in today, shown under its name; a sentence on what it means on hover/tap. */
+function SeasonTag({ season }: { season: Season }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  // A tap anywhere else closes the card
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+  return (
+    <span
+      ref={ref}
+      className={`season season-${season.kind}${open ? ' open' : ''}`}
+      tabIndex={0}
+      role="button"
+      aria-expanded={open}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden><path d={SEASON_ICON[season.kind]} /></svg>
+      {season.label}
+      <span className="season-pop" role="tooltip">{season.detail}</span>
+    </span>
+  );
+}
+
+export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends }: Props) {
   // No tab selected = the overview. Clicking the open tab again goes back to it.
   const [tab, setTab] = useState<Tab | null>(null);
   const [sources, setSources] = useState(false);
   const god = useGodMode();
   const fact = country ? factOfTheDay(country) : null;
+  const [season] = useState(() => seasonFor(id, country?.geography.climateNormals?.rainMm));
   // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
   const modeKey = god ? 'god' : 'observer';
 
@@ -676,6 +719,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
             {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}
+            {season && <SeasonTag season={season} />}
           </div>
         </header>
         {country && (
