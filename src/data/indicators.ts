@@ -56,9 +56,10 @@ export function rankIn(data: IndicatorData, key: string, iso3: string, year: num
     const v = valueAt(s, year);
     if (v !== undefined) vals.push({ iso, v });
   }
-  vals.sort((a, b) => b.v - a.v);
-  const idx = vals.findIndex((x) => x.iso === iso3);
-  return idx < 0 ? undefined : { rank: idx + 1, of: vals.length, year };
+  const own = vals.find((x) => x.iso === iso3);
+  if (!own) return undefined;
+  // Ties share a rank (two countries on 0.892 are both 43rd)
+  return { rank: 1 + vals.filter((x) => x.v > own.v).length, of: vals.length, year };
 }
 
 /** Latest-year rank for a country. */
