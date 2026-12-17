@@ -7,6 +7,7 @@ import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
 import { countries } from './data';
 import { explorer, useExplorer } from './hooks/useExplorer';
+import wordmark from './assets/wordmark.svg';
 
 const SECRET = 'olympus';
 
@@ -56,8 +57,7 @@ export default function App() {
     <div className={`app${god ? ' god' : ''}`}>
       <header className="topbar">
         <div className="title">
-          <span className="emblem">{god ? '☼' : '◈'}</span>
-          <h1>Mundo Parvo</h1>
+          <h1><img className="wordmark" src={wordmark} alt="Mundo Parvo" /></h1>
           <span className="tagline">{god ? 'Seen from Olympus' : 'Atlas of Nations'}</span>
         </div>
         <div className="topbar-stats">
