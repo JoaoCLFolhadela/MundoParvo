@@ -1,4 +1,7 @@
 import type { StatSection, Source } from '../../types';
+// Company logos from Wikimedia Commons / Wikipedia, shown to identify each firm
+import galpLogo from './logos/galp.svg';
+import edpLogo from './logos/edp.png';
 
 const INE_GDP_2025: Source = {
   name: 'INE via RTP (Feb 2026)',
@@ -43,6 +46,11 @@ const IBERINFORM_5000: Source = {
 const ECO_PSI_2025: Source = {
   name: 'ECO (Mar 2026)',
   url: 'https://eco.sapo.pt/2026/03/23/trio-com-lucros-acima-de-mil-milhoes-leva-cotadas-do-psi-a-novo-ano-de-resultados-recorde/',
+};
+
+const BCP_2025: Source = {
+  name: 'Jornal Económico (Feb 2026)',
+  url: 'https://jornaleconomico.sapo.pt/?p=1382681',
 };
 
 export const economy: StatSection[] = [
@@ -125,55 +133,6 @@ export const economy: StatSection[] = [
     },
     {
       title: 'Great companies',
-      intro:
-        'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP.',
-      bars: [
-        {
-          title: 'Business value added (GVA) by type of firm',
-          year: '2024',
-          confidence: 'official',
-          source: INE_GROUPS_2024,
-          segments: [
-            { label: 'Multinational groups', value: 50.6, color: '#8c3b2e' },
-            { label: 'Domestic groups', value: 8.7, color: '#c98b3a' },
-            { label: 'Independent firms', value: 40.7, color: '#a8a27a' },
-          ],
-        },
-      ],
-      stats: [
-        {
-          label: 'Business groups',
-          value: '59.3% of GVA',
-          year: '2024',
-          confidence: 'official',
-          note: 'Only 7.9% of firms, but 63.6% of business turnover and 40.6% of jobs.',
-          source: INE_GROUPS_2024,
-        },
-        {
-          label: 'Multinational groups',
-          value: '≈ 50.6% of GVA',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Multinationals produce 85.4% of group GVA; 85.4% × 59.3% ≈ 50.6%.',
-          source: INE_GROUPS_2024,
-        },
-        {
-          label: 'Top 5,000 firms',
-          value: '> €305 bn sales',
-          year: '2024',
-          confidence: 'official',
-          note: 'About the size of GDP in sales (not value added); 1.19 million jobs.',
-          source: IBERINFORM_5000,
-        },
-        {
-          label: 'PSI-listed firms',
-          value: '€89.9 bn sales',
-          year: '2025',
-          confidence: 'official',
-          note: 'Non-financial PSI companies, revenue worldwide, ≈ 30% of GDP in size.',
-          source: ECO_PSI_2025,
-        },
-      ],
       companies: [
         {
           name: 'Jerónimo Martins', initials: 'JM', color: '#2f5d3a', sector: 'Food retail',
@@ -182,13 +141,13 @@ export const economy: StatSection[] = [
           confidence: 'official', sourceName: 'Forbes Portugal, Jan 2026',
         },
         {
-          name: 'Galp', initials: 'G', color: '#c8602a', sector: 'Oil & energy',
+          name: 'Galp', logo: galpLogo, initials: 'G', color: '#c8602a', sector: 'Oil & energy',
           figure: '€19.5 bn', figureLabel: 'sales 2025', detail: 'Record profit €1.15 bn',
           note: 'Turnover worldwide ≈ 6.4% of GDP in size; profit ≈ 0.4% of GDP.',
           confidence: 'official', sourceName: 'Galp 4Q25 results',
         },
         {
-          name: 'EDP', initials: 'EDP', color: '#a3321f', sector: 'Electricity',
+          name: 'EDP', logo: edpLogo, initials: 'EDP', color: '#a3321f', sector: 'Electricity',
           figure: '€15.6 bn', figureLabel: 'revenue 2025', detail: 'Profit €1.15 bn',
           note: 'Revenue worldwide ≈ 5.1% of GDP in size (StockAnalysis figure, not the company report); profit ≈ 0.4% of GDP.',
           confidence: 'estimate', sourceName: 'StockAnalysis',
@@ -200,10 +159,45 @@ export const economy: StatSection[] = [
           confidence: 'official', sourceName: 'ECO, Mar 2026',
         },
         {
-          name: 'BCP (Millennium)', initials: 'BCP', color: '#7a2a4a', sector: 'Banking',
-          figure: '€1.02 bn', figureLabel: 'profit 2025', detail: 'Largest private bank',
-          note: '≈ 0.3% of GDP. Banks have no "sales", so turnover is not comparable.',
+          name: 'Millennium BCP', initials: 'BCP', color: '#7a2a4a', sector: 'Banking',
+          figure: '≈ €3.7 bn', figureLabel: 'banking income 2025', detail: 'Largest private bank; record profit €1.02 bn',
+          note: 'Banks have no "sales": this is net interest income (€2,898 m) + fees (€847 m). ≈ 1.2% of GDP in size; profit ≈ 0.3% of GDP.',
+          confidence: 'computed', source: BCP_2025,
+        },
+      ],
+      shareTitle: 'Their share of the economy',
+      intro:
+        'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP.',
+      bars: [
+        {
+          title: 'Who makes the business economy',
+          year: '2024',
           confidence: 'official',
+          source: INE_GROUPS_2024,
+          note: 'Share of business value added (GVA). Groups are 7.9% of firms but 59.3% of GVA, 63.6% of turnover and 40.6% of jobs; multinationals make 85.4% of group GVA.',
+          segments: [
+            { label: 'Multinationals', value: 50.6, color: '#8c3b2e' },
+            { label: 'Domestic groups', value: 8.7, color: '#c98b3a' },
+            { label: 'Independent firms', value: 40.7, color: '#a8a27a' },
+          ],
+        },
+      ],
+      stats: [
+        {
+          label: 'Top 5,000 firms',
+          value: '≈ 105% of GDP',
+          year: '2024',
+          confidence: 'computed',
+          note: 'Over €305 bn in sales vs GDP of ≈ €290 bn. Sales count what firms buy from each other, so they can top GDP. 1.19 million jobs.',
+          source: IBERINFORM_5000,
+        },
+        {
+          label: 'Stock-market firms (PSI)',
+          value: '≈ 29% of GDP',
+          year: '2025',
+          confidence: 'computed',
+          note: '€89.9 bn in worldwide sales by the non-financial PSI companies, vs GDP of €306.7 bn.',
+          source: ECO_PSI_2025,
         },
       ],
     },

@@ -116,11 +116,14 @@ function Fold({ title, count, children }: { title: string; count?: number; child
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
 const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
+/** A split bar. Its year, note and source unfold on click, like a ledger line. */
 function Bar({ bar }: { bar: ShareBar }) {
+  const god = useGodMode();
+  const [open, setOpen] = useState(god);
   return (
-    <div className="share">
+    <div className={`share${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
       <div className="share-title">
-        <Seal c={bar.confidence} /> {bar.title} {bar.year && <span className="year">{bar.year}</span>}
+        {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
       </div>
       <div className="share-bar">
         {bar.segments.map((s) => (
@@ -134,7 +137,14 @@ function Bar({ bar }: { bar: ShareBar }) {
           </span>
         ))}
       </div>
-      <SourceLink source={bar.source} />
+      {open && (
+        <div className="stat-meta flush">
+          <Seal c={bar.confidence} />
+          {bar.year && <span className="year">{bar.year}</span>}
+          {bar.note && <span>{bar.note}</span>}
+          <SourceLink source={bar.source} />
+        </div>
+      )}
     </div>
   );
 }
@@ -173,28 +183,30 @@ function Intro({ text }: { text: string }) {
   );
 }
 
-/** A company card: original crest with initials, sector, one key figure; caveats unfold on click. */
+/** A company card: logo, name and revenue only; sector, year, profit and caveats unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
-  const [open, setOpen] = useState(false);
-  const more = Boolean(c.note || c.source || c.sourceName);
+  const god = useGodMode();
+  const [open, setOpen] = useState(god);
   return (
-    <div className={`company${open ? ' open' : ''}`} onClick={more ? () => setOpen((o) => !o) : undefined} role={more ? 'button' : undefined} aria-expanded={more ? open : undefined}>
-      <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
-      <div className="company-body">
-        <div className="company-head">
-          <strong>{c.name}{more && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}</strong>
-          <span className="company-sector">{c.sector}</span>
-        </div>
-        <div className="company-figure"><b>{c.figure}</b> <span>{c.figureLabel}</span></div>
-        {c.detail && <div className="company-detail">{c.detail}</div>}
-        {open && (
-          <div className="stat-meta flush">
-            <Seal c={c.confidence} />
-            {c.note && <span>{c.note}</span>}
-            {c.source ? <SourceLink source={c.source} /> : c.sourceName && <span className="source">✒ {c.sourceName}</span>}
+    <div className={`company${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
+      {c.logo ? (
+        <div className="company-logo"><img src={c.logo} alt="" loading="lazy" /></div>
+      ) : (
+        <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
+      )}
+      <strong className="company-name">{c.name}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></strong>
+      <b className="company-figure">{c.figure}</b>
+      {open && (
+          <div className="company-more">
+            <span className="company-sector">{c.sector} · {c.figureLabel}</span>
+            {c.detail && <span>{c.detail}</span>}
+            <div className="stat-meta flush">
+              <Seal c={c.confidence} />
+              {c.note && <span>{c.note}</span>}
+              {c.source ? <SourceLink source={c.source} /> : c.sourceName && <span className="source">✒ {c.sourceName}</span>}
+            </div>
           </div>
-        )}
-      </div>
+      )}
     </div>
   );
 }
@@ -225,14 +237,16 @@ function HeritageCard({ site }: { site: HeritageSite }) {
 function Section({ section }: { section: StatSection }) {
   return (
     <>
-      {section.intro && <Intro text={section.intro} />}
-      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
-      {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
+      {/* Companies lead; their share of the economy follows under its own small heading */}
       {section.companies && (
         <div className="companies">
           {section.companies.map((c) => <CompanyCard key={c.name} company={c} />)}
         </div>
       )}
+      {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
+      {section.intro && <Intro text={section.intro} />}
+      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
+      {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (
@@ -299,6 +313,21 @@ function PoliticsView({ country }: { country: CountryProfile }) {
           <LeaderCard leader={p.headOfState} />
           <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
         </div>
+        {p.power && (
+          <div className="power">
+            <h4 className="subhead">Who holds power</h4>
+            <p className="power-summary">{p.power.summary}</p>
+            <ol className="power-list">
+              {p.power.holders.map((h) => (
+                <Tip as="li" key={h.name} text={h.detail}>
+                  <strong>{h.name}</strong>
+                  <span>{h.role}</span>
+                </Tip>
+              ))}
+            </ol>
+            <SourceLink source={p.power.source} />
+          </div>
+        )}
       </Fold>
 
       <Fold title={p.parliament.name} count={p.parliament.parties.length}>
@@ -360,47 +389,6 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       <SectionFold section={c.customs} />
 
-      {c.heritage && (
-        <Fold title="World Heritage">
-          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited <SourceLink source={c.heritage.source} /></p>
-          <div className="heritage-grid">
-            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
-          </div>
-        </Fold>
-      )}
-
-      <Fold title="Gastronomy" count={c.gastronomy.dishes.length}>
-        {r && (
-          <div className="rank-medal">
-            <div className="medal"><small>No.</small>{r.rank}</div>
-            <div>
-              <strong>{ordinal(r.rank)} best cuisine of {r.of}</strong>
-              <span>{r.edition}</span>
-              <SourceLink source={r.source} />
-            </div>
-          </div>
-        )}
-        <ol className="roster">
-            {c.gastronomy.dishes.map((d) => (
-              <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
-            ))}
-        </ol>
-      </Fold>
-
-      <Fold title="Music" count={c.music.length}>
-          {c.music.map((m) => (
-            <Tip className="idea" key={m.name} text={m.detail}><strong>{m.name}</strong></Tip>
-          ))}
-      </Fold>
-
-      <Fold title="Chronicle" count={c.history.length}>
-        <ol className="timeline">
-            {c.history.map((h) => (
-              <li key={h.year}><span className="when">{h.year}</span><p>{h.event}</p></li>
-            ))}
-        </ol>
-      </Fold>
-
       <Fold title="Temperament" count={c.behaviour.dimensions.length}>
         <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles." />
         {c.behaviour.dimensions.map((d) => (
@@ -435,6 +423,47 @@ function CultureView({ country }: { country: CountryProfile }) {
             ))}
         </div>
       </Fold>
+
+      <Fold title="Chronicle" count={c.history.length}>
+        <ol className="timeline">
+            {c.history.map((h) => (
+              <li key={h.year}><span className="when">{h.year}</span><p>{h.event}</p></li>
+            ))}
+        </ol>
+      </Fold>
+
+      <Fold title="Gastronomy" count={c.gastronomy.dishes.length}>
+        {r && (
+          <div className="rank-medal">
+            <div className="medal"><small>No.</small>{r.rank}</div>
+            <div>
+              <strong>{ordinal(r.rank)} best cuisine of {r.of}</strong>
+              <span>{r.edition}</span>
+              <SourceLink source={r.source} />
+            </div>
+          </div>
+        )}
+        <ol className="roster">
+            {c.gastronomy.dishes.map((d) => (
+              <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
+            ))}
+        </ol>
+      </Fold>
+
+      <Fold title="Music" count={c.music.length}>
+          {c.music.map((m) => (
+            <Tip className="idea" key={m.name} text={m.detail}><strong>{m.name}</strong></Tip>
+          ))}
+      </Fold>
+
+      {c.heritage && (
+        <Fold title="World Heritage">
+          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited <SourceLink source={c.heritage.source} /></p>
+          <div className="heritage-grid">
+            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
+          </div>
+        </Fold>
+      )}
     </>
   );
 }

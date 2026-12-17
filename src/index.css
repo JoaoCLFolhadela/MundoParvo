@@ -656,30 +656,49 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .stat > .stat-value.short { white-space: nowrap; max-width: none; }
 .stat > .seal { align-self: start; margin-top: 0.5em; }
 
-/* Company cards */
-.companies { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin-top: 0.6rem; }
+/* Company cards: logo, name, revenue; the rest unfolds */
+.companies { display: grid; gap: 4px; margin: 0.2rem 0 0.4rem; }
 .company {
-  display: flex; gap: 0.6rem; padding: 0.5rem 0.6rem; cursor: pointer;
+  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 0 0.7rem; padding: 0.35rem 0.6rem 0.35rem 0.4rem; cursor: pointer;
   background: linear-gradient(180deg, #f6ecd2, #e6d6ae); border: 1px solid var(--bronze-dark);
   box-shadow: inset 0 0 10px rgba(110,75,30,0.2);
 }
-.company:hover strong { color: #6b2a1d; }
-.company.open { grid-column: 1 / -1; }
+.company:hover .company-name { color: #6b2a1d; }
+.company-logo, .company-crest { width: 64px; height: 34px; }
+.company-logo {
+  display: grid; place-items: center; padding: 3px 5px; background: #fffaf0;
+  border: 1px solid var(--bronze); border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.company-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .company-crest {
-  flex: none; width: 42px; height: 48px; display: grid; place-items: center;
-  font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; color: #fbf3dd;
-  border: 2px solid var(--bronze); border-radius: 4px 4px 50% 50% / 4px 4px 40% 40%;
-  box-shadow: 0 0 0 1px var(--wood), inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -6px 8px rgba(0,0,0,0.25);
+  display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; color: #fbf3dd;
+  border: 1px solid var(--bronze); border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--wood) inset, inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -6px 8px rgba(0,0,0,0.25);
   text-shadow: 0 1px 0 rgba(0,0,0,0.5);
 }
-.company-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 0.1rem; }
-.company-head { display: flex; flex-direction: column; }
-.company-head strong { font-size: 1rem; line-height: 1.15; }
-.company-sector { font-family: var(--display); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
-.company-figure b { font-family: var(--display); font-size: 1.15rem; }
-.company-figure span { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }
-.company-detail { font-size: 0.88rem; line-height: 1.25; color: var(--ink-soft); }
-.company .stat-meta { margin-top: 0.25rem; }
+.company-name { font-size: 1rem; line-height: 1.15; }
+.company-figure { font-family: var(--display); font-size: 1.05rem; white-space: nowrap; }
+.company-more { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.25rem; font-size: 0.88rem; line-height: 1.3; color: var(--ink-soft); }
+.company-sector { font-family: var(--display); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Small heading inside a fold, e.g. "Their share of the economy", "Who holds power" */
+.subhead {
+  margin: 0.9rem 0 0.35rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: #6b2a1d;
+}
+.subhead + .intro-tip { margin-bottom: 0.2rem; }
+.share { cursor: pointer; }
+.share-title .stat-toggle { margin-left: 0.3rem; }
+
+/* Who holds power */
+.power-summary { margin: 0 0 0.4rem; font-style: italic; line-height: 1.35; }
+.power-list { list-style: none; margin: 0 0 0.3rem; padding: 0; display: grid; gap: 4px; }
+.power-list li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.3rem 0.5rem;
+  border-left: 3px solid var(--bronze); background: rgba(246,236,210,0.55);
+}
+.power-list li > span:not(.tip-pop) { font-size: 0.9rem; color: var(--ink-soft); }
 
 /* World Heritage */
 .heritage-intro { margin: 0 0 0.5rem; font-style: italic; color: var(--ink-soft); font-size: 0.92rem; }
