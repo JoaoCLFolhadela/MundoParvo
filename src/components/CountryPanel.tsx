@@ -119,8 +119,7 @@ function slice(a: number, b: number) {
  * a slice names it, and hovering the pie shows the whole legend; tapping the title pins it. Year, note and source are in the Sources view.
  */
 function Pie({ bar }: { bar: ShareBar }) {
-  const god = useGodMode();
-  const [open, setOpen] = useState(god);
+  const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   const total = bar.segments.reduce((a, s) => a + s.value, 0);
@@ -166,14 +165,10 @@ function Pie({ bar }: { bar: ShareBar }) {
 
 /**
  * A name whose description shows on hover (desktop) or on tap (phone), to keep the ledger short.
- * God mode prints the description inline instead.
+ * The same in both modes: details stay behind hover, never printed open.
  */
 function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
-  const god = useGodMode();
   const [open, setOpen] = useState(false);
-  if (god) {
-    return <Tag className={className}>{children}<p className="tip-inline">{text}</p></Tag>;
-  }
   return (
     <Tag
       className={`tip ${className}${open ? ' open' : ''}`}
@@ -191,9 +186,8 @@ function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' |
 
 /** A company card: logo, name and revenue only; sector and a short line unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
-  const god = useGodMode();
   const money = useMoney();
-  const [open, setOpen] = useState(god);
+  const [open, setOpen] = useState(false);
   return (
     <div className={`company${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
       {c.logo ? (
