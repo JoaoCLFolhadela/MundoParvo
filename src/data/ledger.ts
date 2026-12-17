@@ -26,6 +26,11 @@ export const LEDGER = {
       ],
     },
     {
+      title: 'Industry & trade',
+      stats: [],
+      bars: ['What it makes', 'What it exports'],
+    },
+    {
       title: 'Great companies',
       stats: ['Top 5 firms', 'Large firms'],
       bars: ['Who makes the business economy'],
@@ -71,8 +76,10 @@ export const LEDGER = {
     'Drug possession', 'Face coverings', 'Citizenship', 'Family reunification', 'Death penalty',
   ],
   temperament: ['powerDistance', 'individualism', 'achievement', 'uncertainty', 'longTerm', 'indulgence', 'trust'],
+  /** Gastronomy: one dish per course, in this order */
+  courses: ['starter', 'main', 'dessert'],
   /** Minimum list lengths */
-  min: { landscapes: 6, heritageSites: 6, dishes: 6, music: 5, history: 12, traits: 5, ideas: 5, powerHolders: 4, parties: 4, facts: 30 },
+  min: { landscapes: 6, heritageSites: 6, music: 5, history: 12, traits: 5, ideas: 5, powerHolders: 4, parties: 4, facts: 30 },
 } satisfies {
   economy: SectionTemplate[];
   population: SectionTemplate[];
@@ -80,6 +87,7 @@ export const LEDGER = {
   customs: SectionTemplate;
   laws: string[];
   temperament: string[];
+  courses: string[];
   min: Record<string, number>;
 };
 
@@ -139,7 +147,8 @@ export function checkLedger(c: CountryProfile): string[] {
   if (!cu.heritage) out.push('Culture: no heritage sites');
   else atLeast('Culture › heritage sites', cu.heritage.sites.length, L.min.heritageSites);
   if (!cu.gastronomy.ranking) out.push('Culture › gastronomy: no ranking');
-  atLeast('Culture › dishes', cu.gastronomy.dishes.length, L.min.dishes);
+  const courses = cu.gastronomy.dishes.map((d) => d.course);
+  if (!same(courses, L.courses)) out.push(`Culture › dishes are [${courses.join(', ')}], expected [${L.courses.join(', ')}]`);
   for (const d of cu.gastronomy.dishes) if (!d.image) out.push(`Culture › dishes › ${d.name}: no photo`);
   atLeast('Culture › music', cu.music.length, L.min.music);
   atLeast('Culture › chronicle', cu.history.length, L.min.history);

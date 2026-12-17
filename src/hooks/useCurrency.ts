@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { useIndicators } from './useIndicators';
+import { EURO, type Money } from '../data/money';
 
 /**
- * Money is shown in euros. Next to it, a small "in your money" conversion in the visitor's
- * own currency, guessed from the browser's language region (e.g. pt-BR → Brazilian real).
- * No location lookup is made. The visitor can pick another currency, or euros only.
+ * Money is shown in one currency at a time: euros unless the visitor picks another.
+ * The visitor's likely own currency, guessed from the browser's language region
+ * (e.g. pt-BR → Brazilian real, no location lookup), is offered first in the list.
  */
 const KEY = 'mundoparvo.currency.v1';
 
@@ -59,16 +60,22 @@ export interface Currency {
   source: { name: string; url: string };
 }
 
-/** The visitor's currency, guessed or chosen. EUR when nothing better is known. */
+/** The picked currency. EUR until the visitor picks another. */
 export function useCurrency(): { current: Currency | null; codes: string[]; detected: string } {
   const picked = useSyncExternalStore(subscribe, () => choice, () => null);
   const fx = useIndicators()?.fx;
   if (!fx) return { current: null, codes: [], detected: 'EUR' };
   const detected = browserRegions().map((r) => fx.currencyByRegion[r]).find(Boolean) ?? 'EUR';
-  const code = picked && fx.rates[picked] ? picked : detected;
+  const code = picked && fx.rates[picked] ? picked : 'EUR';
   return {
     current: { code, rate: fx.rates[code], year: fx.rateYear[code] ?? fx.year, source: fx.source },
     codes: Object.keys(fx.rates).sort(),
     detected,
   };
+}
+
+/** The picked currency as a conversion for formatValue / convertText. */
+export function useMoney(): Money {
+  const { current } = useCurrency();
+  return current ?? EURO;
 }

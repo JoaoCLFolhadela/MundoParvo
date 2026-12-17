@@ -1,3 +1,4 @@
+import { EURO, formatMoney, type Money } from './money';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
 export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score';
 export type Point = [year: number, value: number];
@@ -96,11 +97,11 @@ export const ordinal = (n: number) => {
   return `${n}${suffix}`;
 };
 
-export function formatValue(v: number, unit: Unit, short = false): string {
+export function formatValue(v: number, unit: Unit, short = false, money: Money = EURO): string {
   const big = (x: number) =>
     x >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : x >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : x >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
   switch (unit) {
-    case 'eur': return `€${big(v)}`;
+    case 'eur': return formatMoney(v * money.rate, money.code, short);
     case 'count': return big(v);
     case 'pct': return `${v.toFixed(1)}%`;
     case 'pctGdp': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of GDP`;

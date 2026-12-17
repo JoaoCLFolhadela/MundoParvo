@@ -33,6 +33,8 @@ export interface ShareBar {
   segments: { label: string; value: number; color: string }[];
   /** How the split was worked out, shown when the bar is opened */
   note?: string;
+  /** Draw as a pie: the legend shows on hover (tap on phone) */
+  pie?: boolean;
 }
 
 export interface StatSection {
@@ -152,8 +154,11 @@ export interface Culture {
   /** UNESCO World Heritage: the most visited sites, with pictures */
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
   gastronomy: {
-    ranking?: { rank: number; of: number; edition: string; source: Source };
+    /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
+    ranking?: { rank: number; of: number; score: number; edition: string; source: Source };
+    /** Exactly three, in menu order: a starter, a main dish and a dessert */
     dishes: {
+      course: 'starter' | 'main' | 'dessert';
       name: string;
       detail: string;
       /** Bundled photo URL (Wikimedia Commons, freely licensed) */

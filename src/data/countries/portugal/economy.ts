@@ -46,6 +46,21 @@ const EUROSTAT_SIZE_2023: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
+};
+
+const INE_TRADE_2025: Source = {
+  name: 'INE via GEE, international trade summary (2026)',
+  url: 'https://gee.gov.pt/pt/lista-publicacoes/sintese-de-comercio-internacional/2026-6/10515-seci-n-2-2026/file',
+};
+
+const SECTOR_COLORS = {
+  farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
+  trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
+};
+
 export const economy: StatSection[] = [
     {
       title: 'Treasury',
@@ -122,6 +137,44 @@ export const economy: StatSection[] = [
           source: FITCH_2026,
         },
         { label: 'Currency', value: 'Euro (€)', note: 'Since 1999.', confidence: 'official' },
+      ],
+    },
+    {
+      title: 'Industry & trade',
+      stats: [],
+      bars: [
+        {
+          title: 'What it makes',
+          pie: true,
+          year: '2025',
+          confidence: 'computed',
+          source: EUROSTAT_GVA_2025,
+          note: '€267.9 bn of value added. Other: property 11.2%, business services 9.8%, finance 5.8%, information 5.0%, arts 2.9%.',
+          segments: [
+            { label: 'Farming & fishing', value: 2.3, color: SECTOR_COLORS.farming },
+            { label: 'Industry & energy', value: 15.9, color: SECTOR_COLORS.industry },
+            { label: 'Construction', value: 5.5, color: SECTOR_COLORS.construction },
+            { label: 'Trade, transport & tourism', value: 23.1, color: SECTOR_COLORS.trade },
+            { label: 'State, schools & health', value: 18.5, color: SECTOR_COLORS.state },
+            { label: 'Finance, property & other', value: 34.7, color: SECTOR_COLORS.other },
+          ],
+        },
+        {
+          title: 'What it exports',
+          pie: true,
+          year: '2025',
+          confidence: 'computed',
+          source: INE_TRADE_2025,
+          note: '€79.3 bn of goods. Tourism, not a good, brought in a record €29.1 bn (Banco de Portugal).',
+          segments: [
+            { label: 'Chemicals & plastics', value: 16.0, color: '#8c3b2e' },
+            { label: 'Machinery', value: 15.6, color: '#c98b3a' },
+            { label: 'Food & farm goods', value: 14.7, color: '#4f6b7a' },
+            { label: 'Vehicles', value: 12.4, color: '#6f7a5a' },
+            { label: 'Metals', value: 9.8, color: '#a8a27a' },
+            { label: 'Other', value: 31.5, color: '#d8cdb0' },
+          ],
+        },
       ],
     },
     {

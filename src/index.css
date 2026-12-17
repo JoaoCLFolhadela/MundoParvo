@@ -231,11 +231,11 @@ button { font: inherit; cursor: pointer; }
 .roster li { margin-bottom: 0.3rem; }
 .roster li::marker { font-family: var(--display); color: #6b2a1d; }
 .roster strong { display: block; }
-.dishes { list-style: none; counter-reset: dish; margin: 0.6rem 0 0; padding: 0; }
-.dishes li { counter-increment: dish; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
-.dishes li::before { content: counter(dish) "."; min-width: 1.1rem; font-family: var(--display); color: #6b2a1d; }
+.dishes { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.dishes li { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.45rem; }
+.dishes li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dishes .course { font-family: var(--display); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b2a1d; }
 .dishes img { flex: none; width: 64px; height: 48px; object-fit: cover; border: 2px solid var(--bronze); border-radius: 3px; filter: sepia(0.15) saturate(0.95); }
-.dishes .tip { flex: 1; min-width: 0; }
 .roster span { font-size: 0.92rem; color: var(--ink-soft); }
 
 .ruler { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.6rem; }
@@ -483,7 +483,6 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .tagline, .topbar-stats .date, .topbar-stats .surveyed { display: none; }
   .mode-switch button { padding: 0.25rem 0.6rem; font-size: 1rem; }
   .mode-switch .mode-label { display: none; }
-  .map-modes { left: 8px; right: 8px; bottom: 8px; }
   .tile-value { font-size: 1.05rem; }
   .topbar { padding: 0.45rem 0.8rem; }
   .title h1 { font-size: 1.15rem; }
@@ -791,13 +790,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .tile-src { width: 100%; font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
 .headlines .tiles { align-items: start; }
 
-/* ---------- Money: euros first, the visitor's own currency beside ---------- */
-.local-money {
-  margin-left: 0.35em; font-family: var(--body); font-weight: 400; font-size: 0.78em;
-  color: var(--ink-soft); font-style: italic; white-space: nowrap;
-}
-.local-money.block { display: block; margin-left: 0; margin-top: 0.05em; }
-.map-tooltip .local-money, .glance .local-money { color: inherit; opacity: 0.7; }
+/* ---------- Money: one currency at a time, picked in the top-bar purse ---------- */
 .purse {
   position: relative; display: flex; align-items: center;
   padding: 0.25rem 0.8rem;
@@ -806,9 +799,90 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   box-shadow: inset 0 1px 0 rgba(243,210,122,0.25);
   border-radius: 2px; cursor: pointer; white-space: nowrap;
 }
+.purse-caret { font-size: 0.7em; opacity: 0.7; }
 .purse:hover, .purse:focus-within { border-color: var(--bronze); color: var(--bronze-light); }
 /* The native list opens on tap (good on phones); the chip shows only the symbols */
 .purse select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+
+/* Pies (Industry & trade): two side by side; the legend shows on hover or tap */
+.pies { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.4rem 0 0.8rem; }
+.pie { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.pie .share-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; text-align: center; }
+.pie-body { position: relative; width: min(150px, 100%); }
+.pie svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pie-rim { fill: none; stroke: var(--wood); stroke-width: 0.05; }
+.pie path { stroke: #f3ead6; stroke-width: 0.015; cursor: pointer; transition: transform 120ms ease-out; }
+.pie path.on { transform: scale(1.05); }
+.pie-legend {
+  display: none; position: absolute; z-index: 5; top: calc(100% + 0.2rem); left: 50%; transform: translateX(-50%);
+  flex-direction: column; gap: 0.1rem; padding: 0.4rem 0.6rem; white-space: nowrap; font-size: 0.85rem;
+  background: #f6eedb; border: 1px solid var(--bronze); box-shadow: 0 3px 10px rgba(0,0,0,0.3); pointer-events: none;
+}
+.pie-legend span.on { color: #6b2a1d; font-weight: 600; }
+.pie-legend i, .pie-caption i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.15rem; border: 1px solid var(--wood); vertical-align: -0.05em; }
+@media (hover: hover) { .pie-body:hover .pie-legend { display: flex; } }
+.pie.open .pie-legend { display: flex; position: static; transform: none; box-shadow: none; margin-top: 0.4rem; background: none; border: 0; padding: 0; }
+.pie-caption { margin-top: 0.35rem; font-size: 0.9rem; text-align: center; line-height: 1.25; }
+@media (max-width: 700px) { .pies { gap: 0.5rem; } .pie-caption, .pie-legend { font-size: 0.8rem; } }
+.pie.open .pie-caption { display: none; }
+.pie .stat-meta { justify-content: center; text-align: center; }
+
+/* God mode layer: where people live */
+.density-image { image-rendering: auto; }
+.density-borders { fill: none; stroke: #3a2a1a; stroke-opacity: 0.55; stroke-width: calc(0.5px / var(--k, 1)); }
+.megaregion { cursor: pointer; }
+.megaregion text {
+  font-family: var(--body); font-style: italic; font-weight: 600; font-size: 13px; letter-spacing: 0.14em;
+  fill: #1f3a4a; paint-order: stroke; stroke: rgba(244,236,218,0.9); stroke-width: 3px; stroke-linejoin: round;
+}
+.megaregion:hover text, .megaregion.active text { stroke: #f3d27a; stroke-width: 4px; }
+.belt-band path { stroke-linecap: round; stroke-linejoin: round; }
+/* Blue tint that keeps the density's light and dark showing through */
+.wash-layer { mix-blend-mode: color; }
+.wash { fill: none; stroke: #2a56a8; stroke-opacity: 0.8; }
+.wash.core { stroke-opacity: 0.35; }
+.wash.filled { fill: #2a56a8; fill-opacity: 0.72; stroke-opacity: 0.95; }
+.belt-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
+.belt-list .hint { font-style: italic; color: var(--parchment-dark); }
+.belt-list button, .region-close {
+  padding: 0; border: 0; background: none; font: inherit; color: var(--bronze-light); cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.belt-list button:hover { color: #fff3cf; }
+.region-close { margin-left: 0.4rem; text-decoration: none; font-size: 1rem; line-height: 1; }
+.density-legend { display: flex; flex-direction: column; gap: 0.3rem; }
+.mode-legend .ramp.labelled { gap: 0; }
+.mode-legend .ramp.labelled span { display: flex; flex-direction: column; align-items: flex-start; }
+.mode-legend .ramp.labelled i { width: 34px; }
+.mode-legend .ramp.labelled small { font-size: 0.68rem; line-height: 1.1; margin-top: 1px; }
+.region-note { margin: 0; padding: 0 0.2rem; font-size: 0.85rem; line-height: 1.3; color: var(--parchment); max-width: 46ch; }
+.region-note b { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--bronze-light); }
+.layer-source { align-self: flex-end; font-size: 0.68rem; color: var(--parchment-dark); opacity: 0.8; }
+
+/* Tablets: no ledger beside the map to make room for, so the mode box may use the width */
+@media (max-width: 1100px) {
+  .map-modes { max-width: min(640px, calc(100% - 56px)); }
+}
+
+/* Phones: the map-mode box spans the bottom (this sits after the desktop rules above so it wins) */
+@media (max-width: 700px) {
+  .map-modes { left: 8px; right: 8px; bottom: 8px; max-width: none; }
+  /* One swipeable row of modes, so the picker doesn't cover the map */
+  .mode-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .mode-buttons button { flex: none; white-space: nowrap; }
+  .mode-legend { flex-wrap: wrap; }
+  .mode-legend .ramp.labelled i { width: 30px; }
+  .region-note { font-size: 0.8rem; max-width: none; }
+}
+
+/* A belt's story card, opened from its name on the map or the legend */
+.map-tooltip.belt-card { pointer-events: auto; gap: 0.25rem; padding: 0.5rem 0.7rem 0.6rem; }
+.map-tooltip.belt-card.above { transform: translateY(-100%); }
+.belt-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.belt-card-head strong { font-family: var(--display); letter-spacing: 0.04em; }
+.belt-card-head button { padding: 0 0.2rem; border: 0; background: none; font-size: 1.1rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+.belt-card p { margin: 0; font-size: 0.9rem; line-height: 1.3; color: var(--ink-soft); }
+.belt-list button.active { color: #fff3cf; font-weight: 600; text-decoration-style: solid; }
 
 /* Phone footer: one compact line, Sources still in the middle */
 @media (max-width: 520px) {

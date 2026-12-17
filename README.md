@@ -38,6 +38,10 @@ Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE
 `npm run cities` downloads capitals and major cities (Natural Earth, public domain) into
 `src/data/generated/cities.json`; they appear on the map as you zoom in.
 
+`npm run density` downloads Kontur Population 2023 (CC BY 4.0, about 185 MB, cached in `.cache/`)
+and draws `public/density.png`, the "Where people live" layer in God mode, already in the map's
+projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live in `src/data/density.ts`.
+
 ## Deploy
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).
