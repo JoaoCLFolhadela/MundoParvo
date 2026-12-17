@@ -9,6 +9,7 @@ import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
 import { LocalMoney } from './LocalMoney';
+import { RankLaurel } from './RankLaurel';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -42,19 +43,14 @@ function Seal({ c }: { c: Confidence }) {
   return <span className={`seal seal-${c}`} title={CONFIDENCE_LABEL[c]} aria-label={CONFIDENCE_LABEL[c]} />;
 }
 
-/** "34th of 190" world-rank tag, from the World Bank / IMF snapshot. */
+/** World-rank laurel ("34th of 190" on hover/tap), from the World Bank / IMF snapshot. */
 function RankTag({ indicator }: { indicator: string }) {
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
   if (!data) return null;
   const r = latestRank(data, indicator, iso3);
   if (!r) return null;
-  const src = data.indicators[indicator].source.name;
-  return (
-    <span className="rank-tag" title={`${ordinal(r.rank)} highest of ${r.of} countries in ${r.year} (${src})`}>
-      ♜ {ordinal(r.rank)} of {r.of}
-    </span>
-  );
+  return <RankLaurel rank={r.rank} of={r.of} />;
 }
 
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
@@ -658,7 +654,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
         {!country ? (
           <div className="uncharted">
             <p>Our cartographers have not yet charted this land.</p>
-            <p className="intro">Only Portugal has a full ledger so far. More nations will be added.</p>
+            <p className="intro">Only Portugal and Germany have a full ledger so far. More nations will be added.</p>
           </div>
         ) : (
           <>

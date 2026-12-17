@@ -137,3 +137,7 @@ use the `rest_v1` route and keep a fallback.
   latest yearly average rate, with the currency guessed from the browser's language
   region (no location lookup). Country → currency table:
   [datasets/country-codes](https://github.com/datasets/country-codes) (ODC-PDDL).
+
+## Artwork
+
+- Laurel leaves on the world-rank badge: ["Greek Roman Laurel wreath vector"](https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg) by Dalovar, Wikimedia Commons, CC0. Recoloured and cut into tiers in `src/components/RankLaurel.tsx`.
