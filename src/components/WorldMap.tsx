@@ -13,6 +13,7 @@ import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
 import { useIndicators } from '../hooks/useIndicators';
+import { LocalMoney } from './LocalMoney';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
 
@@ -75,13 +76,14 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
         <div className="glance-mode">
           <span>{m.label}</span>
           <b>{formatValue(m.value, m.unit)}</b>
+          {m.unit === 'eur' && <LocalMoney eur={m.value} />}
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'usd')}</dd></>}
+          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'eur')} <LocalMoney eur={gdp.value} /></dd></>}
         </dl>
       )}
       {fact && <p className="glance-fact">{fact}</p>}
