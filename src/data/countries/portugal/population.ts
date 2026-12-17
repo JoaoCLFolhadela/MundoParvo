@@ -43,7 +43,6 @@ export const population: StatSection[] = [
       title: 'Census',
       stats: [
         { label: 'Population', indicator: 'population', value: '11,424,031', year: '2025', confidence: 'official', source: INE_POP_2025 },
-        { label: 'Foreign residents', value: '1.6 M (14%)', year: '2025', confidence: 'official', note: '1,597,539 people; 89.5% of them come from outside the EU.', source: INE_POP_2025 },
         { label: 'Births minus deaths', value: '−34,053', year: '2025', confidence: 'official', source: INE_POP_2025 },
         { label: 'Net migration', value: '+70,862', year: '2025', confidence: 'official', note: 'Migration is the only reason the population grows.', source: INE_POP_2025 },
         { label: 'Median age', value: '45.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. Ageing index 188.8: 189 people aged 65+ for every 100 under 15 (INE, 2025).', source: EUROSTAT_AGE_2025 },
@@ -82,6 +81,7 @@ export const population: StatSection[] = [
         },
       ],
       stats: [
+        { label: 'Foreign residents', value: '1.6 M (14%)', year: '2025', confidence: 'official', note: '1,597,539 people; 89.5% of them come from outside the EU.', source: INE_POP_2025 },
         { label: 'Born abroad', value: '2.3 M (20.2%)', year: '2025', confidence: 'official', note: '2,296,974 people born outside Portugal on 1 January 2025, Portuguese citizens born abroad included.', source: EUROSTAT_CITIZENSHIP_2025 },
         { label: 'Largest foreign group', value: 'Brazilian, 574,195', year: '2025', confidence: 'official', note: '35.9% of all foreign residents (INE estimate). AIMA registered 1,585,854 foreigners by 31 Dec 2025, 493,622 of them Brazilian; the top-5 counts below are AIMA figures as reported by Lusa.', source: INE_POP_2025 },
       ],
@@ -96,7 +96,7 @@ export const population: StatSection[] = [
     {
       title: 'Standard of living',
       stats: [
-        { label: 'Human Development Index', value: '0.892', year: '2025', confidence: 'official', note: 'Very high, 43rd (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
+        { label: 'Human Development Index', indicator: 'hdi', value: '0.892', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
         { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.85 years', year: '2023–25', confidence: 'official', note: 'Men 79.22, women 84.26.', source: INE_LIFE_2025 },
         { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
         { label: 'Avg. monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },

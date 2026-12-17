@@ -13,9 +13,9 @@ import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, glance, MAP_MODES, NO_DATA, RAMP, type MapMode } from '../data/mapModes';
 import { useIndicators } from '../hooks/useIndicators';
-import { LocalMoney } from './LocalMoney';
+import { useMoney } from '../hooks/useCurrency';
 
-interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number }
+interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
 
 /**
  * Zoom level at which a city appears. Natural Earth's scalerank (0 = most important) drives it, so
@@ -23,7 +23,7 @@ interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number
  */
 const minZoom = (c: City) =>
   c.c
-    ? c.r <= 0 ? 1.6 : c.r <= 2 ? 2.4 : c.r <= 3 ? 3.4 : 4.8
+    ? c.r <= 0 ? 1.6 : c.r <= 2 ? 2.4 : c.r <= 4 ? 3.4 : 4.8
     : c.r <= 1 ? 3 : c.r <= 2 ? 4.2 : c.r <= 3 ? 5.6 : c.r <= 4 ? 7.5 : 10;
 
 /** Free space (screen units) kept around every city label so they never crowd each other. */
@@ -56,6 +56,7 @@ type Hover = { id: string; name: string; x: number; y: number };
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
 function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
   const data = useIndicators();
+  const money = useMoney();
   const profile = countries[hover.id];
   const iso3 = NUMERIC_TO_ISO3[hover.id];
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
@@ -77,15 +78,14 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
       {m && (
         <div className="glance-mode">
           <span>{m.label}</span>
-          <b>{formatValue(m.value, m.unit)}</b>
-          {m.unit === 'eur' && <LocalMoney eur={m.value} />}
+          <b>{formatValue(m.value, m.unit, false, money)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'eur')} <LocalMoney eur={gdp.value} /></dd></>}
+          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
         </dl>
       )}
       {fact && <p className="glance-fact">{fact}</p>}
@@ -97,6 +97,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void }) {
   const data = useIndicators();
+  const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
   const unit = data && mode !== 'political' ? data.indicators[mode]?.unit : undefined;
   return (
@@ -110,9 +111,9 @@ function MapModes({ mode, onMode }: { mode: MapMode['id']; onMode: (m: MapMode['
       </div>
       {scale && unit && (
         <div className="mode-legend">
-          <span>{formatValue(scale.min, unit, true)}</span>
-          <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit)}`} />)}</div>
-          <span>{formatValue(scale.max, unit, true)}</span>
+          <span>{formatValue(scale.min, unit, true, money)}</span>
+          <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+          <span>{formatValue(scale.max, unit, true, money)}</span>
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
@@ -214,13 +215,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
   }, [selectedId, features, path, narrow]);
 
-  const projected = useMemo(
-    () => cities.flatMap((c) => {
+  // A country's capital always appears first: no other city of that country shows before it
+  // (otherwise Geneva would stand in for Bern at the European view).
+  const projected = useMemo(() => {
+    const capitalZoom = new Map<string, number>();
+    for (const c of cities) if (c.c) capitalZoom.set(c.a, Math.min(capitalZoom.get(c.a) ?? Infinity, minZoom(c)));
+    return cities.flatMap((c) => {
       const pt = projection([c.x, c.y]);
-      return pt ? [{ c, x: pt[0], y: pt[1], min: minZoom(c) }] : [];
-    }),
-    [cities, projection],
-  );
+      const min = c.c ? minZoom(c) : Math.max(minZoom(c), capitalZoom.get(c.a) ?? 0);
+      return pt ? [{ c, x: pt[0], y: pt[1], min }] : [];
+    });
+  }, [cities, projection]);
 
   // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
   // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so

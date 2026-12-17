@@ -47,7 +47,6 @@ export const population: StatSection[] = [
       title: 'Census',
       stats: [
         { label: 'Population', indicator: 'population', value: '83,467,117', year: '2025', confidence: 'official', note: 'On 31 Dec 2025; down about 110,000 (−0.1%), the first fall since 2020.', source: DESTATIS_POP_TABLE_2025 },
-        { label: 'Foreign residents', value: '12.4 M (14.9%)', year: '2025', confidence: 'official', note: '12,430,895 people without German citizenship on 31 Dec 2025.', source: DESTATIS_POP_TABLE_2025 },
         { label: 'Births minus deaths', value: '−352,000', year: '2025', confidence: 'official', note: 'Largest gap since the war. 654,241 births; about 1.01 M deaths.', source: DESTATIS_POP_2025 },
         { label: 'Net migration', value: '+235,000', year: '2025', confidence: 'official', note: 'Down from +430,000 in 2024; no longer enough to offset the gap.', source: DESTATIS_POP_2025 },
         { label: 'Median age', value: '45.5 years', year: '2025', confidence: 'official', note: 'Half the people are older. Destatis puts the average age at 45.0 in 2025, up from 43.9 in 2011.', source: EUROSTAT_AGE_2025 },
@@ -87,6 +86,7 @@ export const population: StatSection[] = [
         },
       ],
       stats: [
+        { label: 'Foreign residents', value: '12.4 M (14.9%)', year: '2025', confidence: 'official', note: '12,430,895 people without German citizenship on 31 Dec 2025.', source: DESTATIS_POP_TABLE_2025 },
         { label: 'Born abroad', value: '17.2 M (20.5%)', year: '2025', confidence: 'official', note: '17,153,545 people born outside Germany on 1 January 2025. Counting children of two immigrants, 21.8 M (26.3%) have an immigration history (Destatis microcensus), up from 16.0% in 2005.', source: EUROSTAT_CITIZENSHIP_2025 },
         { label: 'Largest foreign group', value: 'Turkish, 1.39 M', year: '2025', confidence: 'official', note: '1,385,000 Turkish citizens in 2025, about 11% of foreign nationals. Foreign nationals grew only +39,000 in 2025, after +283,000 in 2024. Top-5 counts below are from the same release.', source: DESTATIS_POP_2025 },
       ],
@@ -101,7 +101,7 @@ export const population: StatSection[] = [
     {
       title: 'Standard of living',
       stats: [
-        { label: 'Human Development Index', value: '0.963', year: '2025', confidence: 'official', note: 'Very high, 6th (UNDP HDR 2026).', source: UNDP_HDR_2026 },
+        { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
         { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
         { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
         { label: 'Avg. monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },

@@ -1,20 +1,18 @@
 import { setCurrency, useCurrency } from '../hooks/useCurrency';
-import { currencyName, symbolOf } from './LocalMoney';
+import { currencyName, formatMoney, symbolOf } from '../data/money';
 
-/**
- * Top-bar purse: which money the euro figures are also shown in.
- * Starts on the visitor's own currency (from the browser's region); "Euros only" hides the conversion.
- */
+/** Top-bar purse: the one currency all money is shown in. Euros unless the visitor picks another. */
 export function CurrencyPicker() {
   const { current, codes, detected } = useCurrency();
   if (!current) return null;
-  const label = (c: string) => (c === 'EUR' ? 'Euros only' : `${c} · ${currencyName(c)}`);
+  const label = (c: string) => `${c} · ${currencyName(c)}`;
+  const rate = current.code === 'EUR' ? '' : ` at the ${current.year} average rate (€1 = ${formatMoney(current.rate, current.code)})`;
   return (
-    <label className="purse" title={`Money is shown in euros, also converted into: ${current.code === 'EUR' ? 'nothing' : currencyName(current.code)}`}>
-      <span aria-hidden>€{current.code !== 'EUR' && <> ⇄ {symbolOf(current.code)}</>}</span>
-      <select value={current.code} onChange={(e) => setCurrency(e.target.value)} aria-label="Also show money in">
-        {detected !== 'EUR' && <option value={detected}>{label(detected)} (yours)</option>}
+    <label className="purse" title={`Money is shown in ${currencyName(current.code)}${rate}. ${current.source.name}.`}>
+      <span aria-hidden>{symbolOf(current.code)} <small className="purse-caret">▾</small></span>
+      <select value={current.code} onChange={(e) => setCurrency(e.target.value)} aria-label="Show money in">
         <option value="EUR">{label('EUR')}</option>
+        {detected !== 'EUR' && <option value={detected}>{label(detected)}</option>}
         {codes.filter((c) => c !== 'EUR' && c !== detected).map((c) => (
           <option key={c} value={c}>{label(c)}</option>
         ))}
