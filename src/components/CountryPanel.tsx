@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection } from '../data/types';
+import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -236,10 +236,14 @@ interface PictureCardProps {
   imagePage: string;
   wiki?: string;
   className: string;
+  /** Extra line under `sub` */
+  extra?: ReactNode;
+  /** Shown after `detail` once the card is open */
+  extraOpen?: ReactNode;
 }
 
 /** Picture card (World Heritage, traditional dress); a click shows the story in place. */
-function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className }: PictureCardProps) {
+function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen }: PictureCardProps) {
   const [open, setOpen] = useState(false);
   return (
     <figure className={`${className}${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
@@ -247,9 +251,11 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
       <figcaption>
         <strong>{name}</strong>
         <span>{sub}</span>
+        {extra}
         {open && (
           <>
             <p>{detail}</p>
+            {extraOpen}
             <span className="heritage-credit">
               Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a>
               {wiki && <> · <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
@@ -261,8 +267,42 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
   );
 }
 
+/** 3399869 → "3.4M", 357116 → "357k" */
+function shortCount(n: number) {
+  if (n >= 1e6) return `${+(n / 1e6).toFixed(1)}M`;
+  return `${Math.round(n / 1e3)}k`;
+}
+
+/** Visitors a year: a short line on the card */
+function VisitorLine({ v }: { v?: Visitors }) {
+  if (!v) return <span className="heritage-visitors none">No yearly count published</span>;
+  return (
+    <span className="heritage-visitors">
+      <Seal c={v.confidence} />
+      {v.qualifier && `${v.qualifier} `}{shortCount(v.count)} visitors a year{v.covers && ` (${v.covers})`}
+    </span>
+  );
+}
+
+/** Once the card is open: the exact figure, its year and source */
+function VisitorDetail({ v }: { v: Visitors }) {
+  return (
+    <span className="heritage-visitors-detail">
+      {v.qualifier && `${v.qualifier[0].toUpperCase()}${v.qualifier.slice(1)} `}{v.count.toLocaleString('en')} visitors in {v.year} ·{' '}
+      <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{v.source.name}</a>
+      {v.note && <>. {v.note}</>}
+    </span>
+  );
+}
+
 const HeritageCard = ({ site }: { site: HeritageSite }) => (
-  <PictureCard {...site} sub={`${site.place} · ${site.inscribed}`} className="heritage" />
+  <PictureCard
+    {...site}
+    sub={`${site.place} · ${site.inscribed}`}
+    className="heritage"
+    extra={<VisitorLine v={site.visitors} />}
+    extraOpen={site.visitors && <VisitorDetail v={site.visitors} />}
+  />
 );
 
 const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={dress.region} className="heritage dress" />;

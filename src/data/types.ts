@@ -154,6 +154,19 @@ export interface Dress {
   wiki?: string;
 }
 
+/** Yearly visitors to a heritage site */
+export interface Visitors {
+  count: number;
+  /** For rounded published figures: "about 6 million", "over 1 million" */
+  qualifier?: 'about' | 'over';
+  year: string;
+  confidence: Confidence;
+  source: Source;
+  /** What the figure covers when it isn't the whole site, e.g. "Clérigos Tower" */
+  covers?: string;
+  note?: string;
+}
+
 export interface HeritageSite {
   name: string;
   place: string;
@@ -167,6 +180,8 @@ export interface HeritageSite {
   /** Shown when the card is opened */
   detail: string;
   wiki?: string;
+  /** Left out when no yearly count is published */
+  visitors?: Visitors;
 }
 
 export interface Culture {
