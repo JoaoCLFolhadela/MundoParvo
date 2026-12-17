@@ -154,8 +154,11 @@ export interface Culture {
   /** UNESCO World Heritage: the most visited sites, with pictures */
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
   gastronomy: {
-    ranking?: { rank: number; of: number; edition: string; source: Source };
+    /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
+    ranking?: { rank: number; of: number; score: number; edition: string; source: Source };
+    /** Exactly three, in menu order: a starter, a main dish and a dessert */
     dishes: {
+      course: 'starter' | 'main' | 'dessert';
       name: string;
       detail: string;
       /** Bundled photo URL (Wikimedia Commons, freely licensed) */
