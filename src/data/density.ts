@@ -1,6 +1,6 @@
 /**
  * God mode "Population density" layer: a picture of where people actually live, drawn by
- * `npm run density` into public/density.png from Kontur Population 2023 (CC BY 4.0), with the
+ * `npm run density` into public/density/ (base + tiles) from Kontur Population 2023 (CC BY 4.0), with the
  * great crowded belts named on top, as an old atlas would.
  */
 

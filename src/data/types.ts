@@ -39,7 +39,7 @@ export interface ShareBar {
 }
 
 /** Faith symbols shown in the Religion legend */
-export type ReligionIconId = 'catholic' | 'protestant' | 'christian' | 'muslim' | 'other' | 'none';
+export type ReligionIconId = 'catholic' | 'protestant' | 'christian' | 'muslim' | 'hindu' | 'buddhist' | 'jewish' | 'other' | 'none';
 
 export interface StatSection {
   title: string;
