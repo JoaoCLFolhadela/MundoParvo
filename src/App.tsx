@@ -83,6 +83,7 @@ export default function App() {
           <CountryPanel
             key={selected.id}
             country={profile}
+            id={selected.id}
             fallbackName={selected.name}
             onClose={() => setSelected(null)}
             onOpenTrends={openTrends}
