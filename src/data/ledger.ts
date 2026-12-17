@@ -31,6 +31,14 @@ export const LEDGER = {
       bars: ['What it makes', 'What it exports'],
     },
     {
+      title: 'Energy',
+      stats: [
+        'Power produced', 'Power per person', 'Renewable electricity', 'Energy use per person',
+        'Top power source', 'Nuclear reactors', 'Power imports',
+      ],
+      bars: ['Where power comes from'],
+    },
+    {
       title: 'Great companies',
       stats: ['Top 5 firms', 'Large firms'],
       bars: ['Who makes the business economy'],
@@ -66,7 +74,7 @@ export const LEDGER = {
     { title: 'Terrain', stats: ['Mean elevation'], items: 6 },
     {
       title: 'Land & resources',
-      stats: ['Forest cover', 'Commonest tree', 'Agricultural land', 'Protected land', 'Renewable electricity', 'Top power source'],
+      stats: ['Forest cover', 'Commonest tree', 'Agricultural land', 'Protected land'],
       items: 6,
     },
   ],

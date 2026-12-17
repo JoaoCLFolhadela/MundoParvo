@@ -52,18 +52,10 @@ const IFN6_DN: Source = {
 };
 
 
-const APREN_2025: Source = {
-  name: 'APREN, 2025 electricity review (Jan 2026)',
-  url: 'https://www.apren.pt/wp-content/uploads/2026/01/PR-APREN-Analise-2025.pdf',
-};
 
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-const EMAPS_2025: Source = {
-  name: 'Electricity Maps, grid review 2025: Portugal',
-  url: 'https://www.electricitymaps.com/grid-in-review-2025/portugal',
 };
 
 export const geography: Geography = {
@@ -247,22 +239,6 @@ export const geography: Geography = {
           confidence: 'official',
           note: 'Share of land under Natura 2000 or national protection, counted once. Adding Ramsar sites, biosphere reserves and geoparks: 34.8% of the mainland (Portuguese Government, 2023).',
           source: EUROSTAT_PROTECTED,
-        },
-        {
-          label: 'Renewable electricity',
-          value: '75.6%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Share of mainland electricity generation (48.9 TWh). Renewables covered 68% of consumption.',
-          source: APREN_2025,
-        },
-        {
-          label: 'Top power source',
-          value: 'Wind, 30.3%',
-          year: '2025',
-          confidence: 'estimate',
-          note: 'Share of electricity produced in Portugal. Hydro followed with 27.7%, gas 16.9% and solar 13.8%.',
-          source: EMAPS_2025,
         },
       ],
       items: [

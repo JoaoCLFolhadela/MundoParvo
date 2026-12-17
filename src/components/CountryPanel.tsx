@@ -16,6 +16,7 @@ import { SourcesView } from './SourcesView';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { seasonFor, type Season, type SeasonKind } from '../data/season';
+import { useSheetDrag } from '../hooks/useSheetDrag';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -709,12 +710,18 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
   const [season] = useState(() => seasonFor(id, country?.geography.climateNormals?.rainMm));
   // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
   const modeKey = god ? 'god' : 'observer';
+  const panelRef = useRef<HTMLElement>(null);
+  const drag = useSheetDrag(panelRef);
 
   return (
-    <aside className={`panel${god ? ' god' : ''}`} aria-label={`${country?.name ?? fallbackName} ledger`}>
+    <aside ref={panelRef} className={`panel${god ? ' god' : ''}`} aria-label={`${country?.name ?? fallbackName} ledger`}>
+      {/* Phones only: drag the diamond (or the header) to slide the ledger up and down */}
+      <button className="sheet-handle" aria-label="Drag to raise or lower the ledger" {...drag}>
+        <span aria-hidden>◆</span>
+      </button>
       <div className="panel-inner">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
-        <header className="panel-head">
+        <header className="panel-head" {...drag}>
           <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
