@@ -103,7 +103,9 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 }
 
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
-function MapModes({ mode, onMode, region }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; region: Megaregion | null }) {
+interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
+
+function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick }) {
   const data = useIndicators();
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
@@ -125,13 +127,13 @@ function MapModes({ mode, onMode, region }: { mode: MapMode['id']; onMode: (m: M
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
-      {mode === 'density' && <DensityLegend region={region} />}
+      {mode === 'density' && <DensityLegend {...pick} />}
     </div>
   );
 }
 
 /** Legend for the density layer: the ink ramp, then the story of whichever named belt is picked. */
-function DensityLegend({ region }: { region: Megaregion | null }) {
+function DensityLegend({ region, belts, onPick }: BeltPick) {
   return (
     <div className="density-legend">
       <div className="mode-legend">
@@ -146,9 +148,15 @@ function DensityLegend({ region }: { region: Megaregion | null }) {
         </div>
       </div>
       {region ? (
-        <p className="region-note"><b>{region.name}.</b> {region.note}</p>
+        <p className="region-note">
+          <b>{region.name}.</b> {region.note}
+          <button className="region-close" onClick={() => onPick(null)} aria-label="Clear the highlight">×</button>
+        </p>
       ) : (
-        <p className="region-note hint">Pick a named belt on the map to read about it.</p>
+        <p className="region-note belt-list">
+          <span className="hint">Crowded belts:</span>
+          {belts.map(({ r }) => <button key={r.name} onClick={() => onPick(r)}>{r.name}</button>)}
+        </p>
       )}
       <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{DENSITY_SOURCE.name}, CC BY 4.0</a>
     </div>
@@ -255,6 +263,28 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
 
   // A country's capital always appears first: no other city of that country shows before it
   // (otherwise Geneva would stand in for Bern at the European view).
+  const beltLabels = useMemo(() => layoutBelts(projection), [projection]);
+
+  // Picking a belt from the legend flies the camera to it (hovering a name on the map does not)
+  const pickFromLegend = useCallback((r: Megaregion | null) => {
+    setRegion(r);
+    const label = r && beltLabels.find((l) => l.r === r);
+    if (!label || !svgRef.current || !zoomRef.current) return;
+    const xs = label.pts.map((p) => p[0]);
+    const ys = label.pts.map((p) => p[1]);
+    const pad = label.width;
+    const [x0, x1, y0, y1] = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad, Math.max(...ys) + pad];
+    const k = Math.max(1.6, Math.min(6, 0.45 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)));
+    const rect = svgRef.current.getBoundingClientRect();
+    const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
+    const screenX = narrow ? rect.width / 2 : rect.width * 0.55;
+    const screenY = narrow ? rect.height * 0.32 : rect.height * 0.4;
+    const tx = (screenX - (rect.width - WIDTH * s) / 2) / s;
+    const ty = (screenY - (rect.height - HEIGHT * s) / 2) / s;
+    const target = zoomIdentity.translate(tx, ty).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
+  }, [narrow, beltLabels]);
+
   const projected = useMemo(() => {
     const capitalZoom = new Map<string, number>();
     for (const c of cities) if (c.c) capitalZoom.set(c.a, Math.min(capitalZoom.get(c.a) ?? Infinity, minZoom(c)));
@@ -268,8 +298,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
   // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so
   // labels only gain space between steps.
-  // Named belts of the density layer, laid out once along their span
-  const beltLabels = useMemo(() => layoutBelts(projection), [projection]);
+  // Belt names showing at this zoom
   const belts = useMemo(() => (density ? beltLabels.filter((l) => kStep >= l.r.minZoom) : []), [density, beltLabels, kStep]);
 
   const visibleCities = useMemo(() => {
@@ -339,6 +368,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <path d={graticule} className="graticule" />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} />}
+            {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} />}
             <Cities cities={visibleCities} />
             {density && <Megaregions labels={belts} active={region} onPick={setRegion} />}
             {selectedIndex >= 0 && (
@@ -355,7 +385,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       </div>
       {hover && !narrow && <GlanceCard hover={hover} mode={mode} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} region={density ? region : null} />
+        <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
@@ -430,19 +460,57 @@ const DensityLayer = memo(function DensityLayer({ borders }: { borders: string }
   );
 });
 
-interface BeltLabel { r: Megaregion; x: number; y: number; angle: number }
+interface BeltLabel {
+  r: Megaregion;
+  x: number;
+  y: number;
+  angle: number;
+  /** The belt's course as an SVG path, and the band's width, both in map units */
+  d: string;
+  width: number;
+  pts: [number, number][];
+}
 
-/** Centre and angle of each belt's name, from its two ends (never upside down). */
+/** Name position and angle (from the belt's two ends, never upside down) and its highlight band. */
 function layoutBelts(projection: (p: [number, number]) => [number, number] | null): BeltLabel[] {
   return MEGAREGIONS.flatMap((r) => {
-    const a = projection(r.span[0]);
-    const b = r.span[1] ? projection(r.span[1]) : a;
-    if (!a || !b) return [];
-    let angle = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+    const pts = r.line.map((p) => projection(p));
+    if (pts.some((p) => !p)) return [];
+    const xy = pts as [number, number][];
+    const a = xy[0];
+    const b = xy[xy.length - 1];
+    let angle = xy.length > 1 && !r.labelAt ? (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI : 0;
     if (angle > 90) angle -= 180;
     if (angle < -90) angle += 180;
-    return [{ r, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, angle }];
+    const at = r.labelAt ? projection(r.labelAt) : null;
+    const [x, y] = at ?? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    // Map units per km here: one degree of latitude is about 111 km
+    const [lon, lat] = r.line[0];
+    const north = projection([lon, lat + 1]);
+    const perKm = north ? Math.hypot(north[0] - a[0], north[1] - a[1]) / 111 : 0.03;
+    const d = xy.length > 1
+      ? `M${xy.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join('L')}`
+      : `M${a[0].toFixed(2)},${a[1].toFixed(2)}l0.01,0`;
+    return [{ r, x, y, angle, d, width: r.km * perKm, pts: xy }];
   });
+}
+
+/** The picked belt, shaded on the map as a soft gold band along its course. */
+function BeltBand({ label }: { label?: BeltLabel }) {
+  if (!label) return null;
+  // Its true width, but never thinner than 18 screen pixels so it still shows from orbit
+  const band = `max(${label.width.toFixed(2)}px, calc(18px / var(--k, 1)))`;
+  return (
+    <g className="belt-band" pointerEvents="none">
+      {/* The rim: the band's full width minus a slightly narrower copy, so the edge is a clean outline */}
+      <mask id="belt-rim" maskUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}>
+        <path d={label.d} stroke="#fff" style={{ strokeWidth: band }} />
+        <path d={label.d} stroke="#000" style={{ strokeWidth: `calc(${band} - 2.4px / var(--k, 1))` }} />
+      </mask>
+      <path d={label.d} className="belt-fill" style={{ strokeWidth: band }} />
+      <path d={label.d} className="belt-edge" style={{ strokeWidth: band }} mask="url(#belt-rim)" />
+    </g>
+  );
 }
 
 /** Belt name width in screen pixels (13px italic, widely spaced). */
