@@ -53,7 +53,7 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
   const long = String(rank).length >= 3;
   return (
     <span
-      className={`laurel t-${tier}${open ? ' open' : ''}`}
+      className={`laurel t-${tier}${rank <= 3 ? ' podium' : ''}${open ? ' open' : ''}`}
       tabIndex={0}
       role="note"
       aria-label={label}
