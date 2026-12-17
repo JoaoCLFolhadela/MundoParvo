@@ -658,7 +658,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
           <>
             <nav className="tabs">
               {TABS.map((t) => (
-                <button key={t.id} className={tab === t.id && !sources ? 'active' : ''} onClick={() => { setSources(false); setTab(tab === t.id && !sources ? null : t.id); }} aria-pressed={tab === t.id && !sources}>
+                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
                   {t.label}
                 </button>
@@ -666,7 +666,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
             </nav>
             <CountryCode.Provider value={country.iso3}>
               <div className="ledger" key={(sources ? 'sources' : tab ?? 'overview') + modeKey}>
-                {sources && <SourcesView country={country} onClose={() => setSources(false)} />}
+                {sources && <SourcesView country={country} tab={tab} onClose={() => setSources(false)} />}
                 {!sources && tab === null && <OverviewView country={country} />}
                 {!sources && tab === 'economy' && (
                   <>

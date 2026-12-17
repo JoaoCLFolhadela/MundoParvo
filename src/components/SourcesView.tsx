@@ -1,9 +1,14 @@
 import type { CountryProfile, Confidence, Source, StatSection } from '../data/types';
 import { useIndicators } from '../hooks/useIndicators';
 
+/** The ledger tab whose sources are listed; null is the overview (world series). */
+export type SourceTab = 'economy' | 'politics' | 'population' | 'geography' | 'culture' | null;
+
 /** One cited figure: what it is, its year, how it was worked out and where it comes from. */
 interface Entry {
   label: string;
+  /** Further sources for the same item, e.g. one per law */
+  more?: Source[];
   year?: string;
   note?: string;
   confidence?: Confidence;
@@ -11,6 +16,7 @@ interface Entry {
 }
 
 interface Group {
+  id: SourceTab;
   title: string;
   entries: Entry[];
 }
@@ -50,14 +56,23 @@ function groupsFor(c: CountryProfile): Group[] {
     ...(cu.heritage ? [{ label: 'World Heritage', note: cu.heritage.note, source: cu.heritage.source }] : []),
   ];
   return [
-    { title: 'Economy', entries: c.economy.flatMap(sectionEntries) },
-    { title: 'Politics', entries: politics },
-    { title: 'Population', entries: c.population.flatMap(sectionEntries) },
-    { title: 'Land', entries: land },
-    { title: 'Culture', entries: culture },
-  ]
-    .map((gr) => ({ ...gr, entries: gr.entries.filter((e) => e.source || e.note) }))
-    .filter((gr) => gr.entries.length);
+    { id: 'economy' as const, title: 'Economy', entries: c.economy.flatMap(sectionEntries) },
+    { id: 'politics' as const, title: 'Politics', entries: politics },
+    { id: 'population' as const, title: 'Population', entries: c.population.flatMap(sectionEntries) },
+    { id: 'geography' as const, title: 'Land', entries: land },
+    { id: 'culture' as const, title: 'Culture', entries: culture },
+  ].map((gr) => ({ ...gr, entries: merge(gr.entries.filter((e) => e.source || e.note)) }));
+}
+
+/** One line per item: repeated plain entries ("Laws of the realm" × 9) become one with all their sources. */
+function merge(entries: Entry[]): Entry[] {
+  const out: Entry[] = [];
+  for (const e of entries) {
+    const prev = out[out.length - 1];
+    if (prev && prev.label === e.label && !e.note && !e.year && e.source) prev.more = [...(prev.more ?? []), e.source];
+    else out.push({ ...e });
+  }
+  return out;
 }
 
 function SourceName({ source }: { source: Source }) {
@@ -66,23 +81,24 @@ function SourceName({ source }: { source: Source }) {
 }
 
 /** The ledger's bibliography: opened from the panel's footer, so the ledger itself stays clean. */
-export function SourcesView({ country, onClose }: { country: CountryProfile; onClose: () => void }) {
+/** Lists the sources of the open tab only (the overview lists the world series), so the page stays short. */
+export function SourcesView({ country, tab, onClose }: { country: CountryProfile; tab: SourceTab; onClose: () => void }) {
   const data = useIndicators();
   // World ranks, trends and the overview come from the yearly snapshot; one line per distinct source
-  const world = data
+  const group = tab ? groupsFor(country).find((g) => g.id === tab) : undefined;
+  const world = !tab && data
     ? [...new Map(Object.values(data.indicators).map((i) => [i.source.url, i.source])).values(), data.fx.source]
     : [];
   return (
     <div className="sources-view">
       <div className="sources-head">
-        <h3>Sources</h3>
-        <button className="sources-back" onClick={onClose}>Back to the ledger</button>
+        <h3>Sources · {group?.title ?? 'Overview'}</h3>
+        <button className="sources-back" onClick={onClose}>Back to ledger</button>
       </div>
-      {groupsFor(country).map((gr) => (
-        <section key={gr.title} className="sources-group">
-          <h4 className="subhead">{gr.title}</h4>
+      {group && (
+        <section className="sources-group">
           <ul>
-            {gr.entries.map((e, i) => (
+            {group.entries.map((e, i) => (
               <li key={`${e.label}-${i}`}>
                 <div className="src-line">
                   {e.confidence && <span className={`seal seal-${e.confidence}`} aria-hidden />}
@@ -91,14 +107,15 @@ export function SourcesView({ country, onClose }: { country: CountryProfile; onC
                 </div>
                 {e.note && <p className="src-note">{e.note}</p>}
                 {e.source && <SourceName source={e.source} />}
+                {e.more?.map((m) => <SourceName key={m.url} source={m} />)}
               </li>
             ))}
           </ul>
+          {!group.entries.length && <p className="src-note">No sources recorded yet.</p>}
         </section>
-      ))}
+      )}
       {world.length > 0 && (
         <section className="sources-group">
-          <h4 className="subhead">World ranks &amp; trends</h4>
           <ul>
             {world.map((s) => <li key={s.url}><SourceName source={s} /></li>)}
           </ul>
