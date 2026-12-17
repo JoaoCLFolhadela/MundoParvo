@@ -41,6 +41,8 @@ type CountryFeature = Feature<Geometry, { name: string }>;
 // Muted "old atlas" political colours. Each country gets a stable one from its id.
 const PALETTE = ['#b9a57a', '#a7b07f', '#c4a27f', '#9fae96', '#c9b48a', '#b49a86', '#a3a988', '#bfae95', '#9db0a2', '#c2a98e'];
 const colourFor = (id: string) => PALETTE[(Number(id) * 7 + id.length) % PALETTE.length] ?? PALETTE[0];
+/** Nations without a ledger yet stay blank, like unpainted land on an old chart. */
+const UNCHARTED = '#efe8da';
 
 interface Props {
   selectedId: string | null;
@@ -243,10 +245,6 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     return out;
   }, [projected, kStep]);
 
-  const pins = useMemo(
-    () => features.filter((f) => String(f.id) in countries).map((f) => ({ id: String(f.id), at: path.centroid(f) })),
-    [features, path],
-  );
   const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
@@ -272,7 +270,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     () => features.map((f) => {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
-      return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : colourFor(id);
+      return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
     [features, scale],
   );
@@ -291,14 +289,6 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale)} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            {/* Banners over charted nations */}
-            {pins.map(({ id, at: [x, y] }) => (
-              <g key={'pin' + id} style={screenSized(x, y)} className="pin" pointerEvents="none">
-                <circle r={5.4} cy={1} fill="rgba(0,0,0,0.45)" />
-                <circle r={5} fill="#c9a24a" stroke="#3a2a14" strokeWidth={1.2} />
-                <circle r={2} fill="#3a2a14" />
-              </g>
-            ))}
             <Cities cities={visibleCities} />
             {selectedIndex >= 0 && (
               <>
@@ -317,7 +307,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         <MapModes mode={mode} onMode={setMode} />
       ) : (
         <div className="map-legend">
-          <span className="legend-pin" /> Charted nation · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
+          <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
         </div>
       )}
     </div>
@@ -359,7 +349,7 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
         const charted = id in countries;
         const selected = id === selectedId;
         const base = fills[i];
-        const fill = selected ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
+        const fill = selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
         return (
           <path
             key={id + f.properties.name}
@@ -368,7 +358,7 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
             data-name={f.properties.name}
             className={`country${charted ? ' charted' : ''}${selected ? ' selected' : ''}`}
             fill={fill}
-            style={{ '--hover': tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
+            style={{ '--hover': !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
           />
         );
       })}

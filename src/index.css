@@ -114,7 +114,7 @@ button { font: inherit; cursor: pointer; }
   border: 1px solid var(--bronze-dark); font-size: 0.85rem;
   display: flex; align-items: center; gap: 0.4rem;
 }
-.legend-pin { width: 10px; height: 10px; border-radius: 50%; background: var(--bronze); border: 2px solid #3a2a14; }
+.legend-swatch { width: 12px; height: 9px; background: #c9b48a; border: 1px solid #3a2a14; }
 
 /* ---------- Ledger panel ---------- */
 .panel {
