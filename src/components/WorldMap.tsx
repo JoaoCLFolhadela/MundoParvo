@@ -369,15 +369,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} />}
-            <Cities cities={visibleCities} />
-            {density && <Megaregions labels={belts} active={region} onPick={setRegion} />}
             {selectedIndex >= 0 && (
               <>
-                {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
+                {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
                 <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
                 <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
               </>
             )}
+            <Cities cities={visibleCities} />
+            {density && <Megaregions labels={belts} active={region} onPick={setRegion} />}
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
