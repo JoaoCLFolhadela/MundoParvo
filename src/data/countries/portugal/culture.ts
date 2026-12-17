@@ -10,14 +10,6 @@ export const culture: Culture = {
       title: 'Customs',
       stats: [
         { label: 'Languages', value: 'Portuguese, Mirandese', note: 'Mirandese: regional language, recognised 1999.', confidence: 'official' },
-        {
-          label: 'Religion',
-          value: '80% Catholic',
-          year: '2021',
-          note: '80.2% Roman Catholic, 14.1% no religion (census). Share of residents aged 15 and over who answered the optional religion question',
-          confidence: 'official',
-          source: { name: 'INE, Censos 2021', url: 'https://censos.ine.pt' },
-        },
         { label: 'National day', value: '10 June, Day of Portugal', confidence: 'official' },
         {
           label: 'UNESCO World Heritage sites',

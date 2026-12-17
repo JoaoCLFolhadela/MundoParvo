@@ -38,6 +38,11 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 
+const RELIGION_COLORS = {
+  catholic: '#7a2e3a', protestant: '#4f6b7a', christian: '#a8a27a',
+  muslim: '#2f6b5a', other: '#c98b3a', none: '#c9b99a',
+};
+
 export const population: StatSection[] = [
     {
       title: 'Census',
@@ -77,6 +82,22 @@ export const population: StatSection[] = [
             { label: 'Portuguese', value: 86.5, color: '#2f6b5a' },
             { label: 'Other EU', value: 1.4, color: '#d9b23d' },
             { label: 'Non-EU', value: 12.1, color: '#a8a27a' },
+          ],
+        },
+        {
+          title: 'Religion',
+          year: '2021',
+          confidence: 'official',
+          pie: true,
+          source: { name: 'INE, Censos 2021', url: 'https://tabulador.ine.pt/indicador/?id=0011644&lang=EN' },
+          note: 'Residents aged 15 and over who answered the optional religion question (97.5% did). Other Christian: Jehovah\'s Witnesses 0.72%, Orthodox 0.69%, other 1.04%. Other religions: Hindu 0.22%, Buddhist 0.19%, Jewish 0.03%, other 0.28%.',
+          segments: [
+            { label: 'Catholic', value: 80.2, color: RELIGION_COLORS.catholic },
+            { label: 'Protestant', value: 2.1, color: RELIGION_COLORS.protestant },
+            { label: 'Other Christian', value: 2.4, color: RELIGION_COLORS.christian },
+            { label: 'Muslim', value: 0.4, color: RELIGION_COLORS.muslim },
+            { label: 'Other religions', value: 0.7, color: RELIGION_COLORS.other },
+            { label: 'No religion', value: 14.1, color: RELIGION_COLORS.none },
           ],
         },
       ],

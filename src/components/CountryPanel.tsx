@@ -248,9 +248,6 @@ function Section({ section }: { section: StatSection }) {
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
       {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
-      {section.bars?.some((b) => b.pie) && (
-        <div className="pies">{section.bars.filter((b) => b.pie).map((b) => <Pie key={b.title} bar={b} />)}</div>
-      )}
       {section.bars?.filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
@@ -260,6 +257,10 @@ function Section({ section }: { section: StatSection }) {
               </Tip>
             ))}
         </ol>
+      )}
+      {/* Pies close the section, so a list stays next to the row it lists (e.g. Religion after the foreign groups) */}
+      {section.bars?.some((b) => b.pie) && (
+        <div className="pies">{section.bars.filter((b) => b.pie).map((b) => <Pie key={b.title} bar={b} />)}</div>
       )}
     </>
   );
