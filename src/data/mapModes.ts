@@ -31,8 +31,11 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
-  /** 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts) */
-  id: 'political' | 'density' | 'religion' | IndicatorKey | TriviaKey;
+  /**
+   * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
+   * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts).
+   */
+  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | IndicatorKey | TriviaKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -58,6 +61,10 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'religion', label: 'Religion', category: 'faith' },
 
+  { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
+  { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
+  { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
+
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
@@ -66,6 +73,9 @@ export const MAP_MODES: MapMode[] = [
   { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'culture' },
 
 ];
+
+/** Modes that draw their own legend instead of the indicator ramp. */
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;

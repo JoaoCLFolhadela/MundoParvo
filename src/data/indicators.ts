@@ -1,6 +1,7 @@
 import { EURO, formatMoney, type Money } from './money';
+import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'tonnes' | 'perMillion' | 'kgPerPerson';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -31,15 +32,22 @@ export interface IndicatorData {
 
 export type IndicatorKey =
   | 'gdp' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
-  | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'hdi' | 'happiness';
+  | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'hdi' | 'happiness'
+  | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson';
 
 let cache: Promise<IndicatorData | null> | null = null;
 
-/** Lazy-loads the snapshot (it is large), so the map appears first. Null if not generated yet. */
+/**
+ * Lazy-loads the snapshot (it is large), so the map appears first. Null if not generated yet.
+ * The energy series (`npm run energy`) are merged in, so they rank and chart like any other indicator.
+ */
 export function loadIndicators(): Promise<IndicatorData | null> {
-  cache ??= import('./generated/indicators.json')
-    .then((m) => m.default as unknown as IndicatorData)
-    .then((d) => (d && d.indicators && Object.keys(d.indicators).length ? d : null))
+  cache ??= Promise.all([import('./generated/indicators.json'), loadEnergy()])
+    .then(([m, energy]) => {
+      const d = m.default as unknown as IndicatorData;
+      if (!d?.indicators || !Object.keys(d.indicators).length) return null;
+      return energy ? { ...d, indicators: { ...d.indicators, ...energy.indicators } } : d;
+    })
     .catch(() => null);
   return cache;
 }
@@ -110,6 +118,8 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
     case 'km2': return `${big(v)} km²`;
     case 'index': return v.toFixed(3);
     case 'score': return `${v.toFixed(2)} / 10`;
+    case 'twh': return v < 0.1 ? `${Math.round(v * 1000)} GWh` : `${v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(v >= 10 ? 0 : 1)} TWh`;
+    case 'kwh': return `${Math.round(v).toLocaleString('en-GB')} kWh`;
     case 'tonnes': return `${big(v)} t`;
     case 'perMillion': {
       const n = v < 0.01 ? v.toPrecision(1) : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(short ? 1 : 2) : v.toFixed(0);
