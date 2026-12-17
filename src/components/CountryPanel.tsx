@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection, Source } from '../data/types';
+import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection } from '../data/types';
 import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -11,6 +11,7 @@ import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
 import { LocalMoney } from './LocalMoney';
 import { RankLaurel } from './RankLaurel';
+import { SourcesView } from './SourcesView';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -31,15 +32,6 @@ const CONFIDENCE_LABEL: Record<Confidence, string> = {
   estimate: 'Estimate, to be verified',
 };
 
-function SourceLink({ source }: { source?: Source }) {
-  if (!source) return null;
-  return (
-    <a className="source" href={source.url} target="_blank" rel="noreferrer" title={source.name}>
-      ✒ {source.name}
-    </a>
-  );
-}
-
 function Seal({ c }: { c: Confidence }) {
   return <span className={`seal seal-${c}`} title={CONFIDENCE_LABEL[c]} aria-label={CONFIDENCE_LABEL[c]} />;
 }
@@ -54,40 +46,15 @@ function RankTag({ indicator }: { indicator: string }) {
   return <RankLaurel rank={r.rank} of={r.of} />;
 }
 
-/** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
+/** A ledger line: name, value and world rank. Year, notes and source live in the Sources view. */
 function StatRow({ stat }: { stat: Stat }) {
-  const god = useGodMode();
-  // Details start folded (open in God mode); the small arrow after the name toggles them
-  const [open, setOpen] = useState(god);
-  const hasMeta = Boolean(stat.year || stat.note || stat.source);
-  const shown = hasMeta && open;
-  // Grid: seal | name (rank and details beneath it) | value
+  // Grid: seal | name (rank beneath it) | value
   return (
-    <div
-      className={`stat${hasMeta ? ' expandable' : ''}${shown ? ' open' : ''}`}
-      onClick={hasMeta ? () => setOpen((o) => !o) : undefined}
-      role={hasMeta ? 'button' : undefined}
-      aria-expanded={hasMeta ? open : undefined}
-    >
+    <div className="stat">
       <Seal c={stat.confidence} />
-      <span className="stat-label">
-        {stat.label}
-        {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
-      </span>
-      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}<LocalMoney text={stat.value} block /></span>
+      <span className="stat-label">{stat.label}</span>
+      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`} title={stat.year}>{stat.value}<LocalMoney text={stat.value} block /></span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
-      {shown && <StatMeta stat={stat} rank={false} />}
-    </div>
-  );
-}
-
-function StatMeta({ stat, rank = true }: { stat: Stat; rank?: boolean }) {
-  return (
-    <div className="stat-meta">
-      {rank && stat.indicator && <RankTag indicator={stat.indicator} />}
-      {stat.year && <span className="year">{stat.year}</span>}
-      {stat.note && <span>{stat.note}</span>}
-      <SourceLink source={stat.source} />
     </div>
   );
 }
@@ -114,15 +81,11 @@ function Fold({ title, count, children }: { title: string; count?: number; child
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
 const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
-/** A split bar. Its year, note and source unfold on click, like a ledger line. */
+/** A split bar. Its year, note and source are in the Sources view. */
 function Bar({ bar }: { bar: ShareBar }) {
-  const god = useGodMode();
-  const [open, setOpen] = useState(god);
   return (
-    <div className={`share${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
-      <div className="share-title">
-        {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
-      </div>
+    <div className="share">
+      <div className="share-title"><Seal c={bar.confidence} /> {bar.title}</div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value}%`} />
@@ -135,14 +98,6 @@ function Bar({ bar }: { bar: ShareBar }) {
           </span>
         ))}
       </div>
-      {open && (
-        <div className="stat-meta flush">
-          <Seal c={bar.confidence} />
-          {bar.year && <span className="year">{bar.year}</span>}
-          {bar.note && <span>{bar.note}</span>}
-          <SourceLink source={bar.source} />
-        </div>
-      )}
     </div>
   );
 }
@@ -172,16 +127,7 @@ function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' |
   );
 }
 
-/** A section's introduction, folded into a small "About" hint. */
-function Intro({ text }: { text: string }) {
-  return (
-    <Tip className="intro-tip" text={text}>
-      <span className="about">ⓘ About this</span>
-    </Tip>
-  );
-}
-
-/** A company card: logo, name and revenue only; sector, year, profit and caveats unfold on click. */
+/** A company card: logo, name and revenue only; sector and a short line unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
   const god = useGodMode();
   const [open, setOpen] = useState(god);
@@ -196,13 +142,8 @@ function CompanyCard({ company: c }: { company: Company }) {
       <b className="company-figure">{c.figure}<LocalMoney text={c.figure} block /></b>
       {open && (
           <div className="company-more">
-            <span className="company-sector">{c.sector} · {c.figureLabel}</span>
+            <span className="company-sector"><Seal c={c.confidence} /> {c.sector} · {c.figureLabel}</span>
             {c.detail && <span>{c.detail}</span>}
-            <div className="stat-meta flush">
-              <Seal c={c.confidence} />
-              {c.note && <span>{c.note}</span>}
-              {c.source ? <SourceLink source={c.source} /> : c.sourceName && <span className="source">✒ {c.sourceName}</span>}
-            </div>
           </div>
       )}
     </div>
@@ -242,7 +183,6 @@ function Section({ section }: { section: StatSection }) {
         </div>
       )}
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
-      {section.intro && <Intro text={section.intro} />}
       {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
       {section.items && (
@@ -291,7 +231,6 @@ function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
           <strong>{leader.name}</strong>
           <span className="leader-since">{leader.title} since {leader.since}{detail ? ` · ${detail}` : ''}</span>
           {leader.bio && <p>{leader.bio}</p>}
-          {leader.wiki && <a className="source" href={leader.wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>✒ Wikipedia</a>}
         </div>
       </div>
     </div>
@@ -328,7 +267,6 @@ function PoliticsView({ country }: { country: CountryProfile }) {
                 </Tip>
               ))}
             </ol>
-            <SourceLink source={p.power.source} />
           </div>
         )}
       </Fold>
@@ -352,7 +290,6 @@ function PoliticsView({ country }: { country: CountryProfile }) {
             </li>
           ))}
         </ul>
-        <SourceLink source={p.parliament.source} />
       </Fold>
 
       <Fold title="Prevailing ideas" count={p.ideas.length}>
@@ -375,9 +312,6 @@ function PoliticsView({ country }: { country: CountryProfile }) {
               </Tip>
             ))}
         </ul>
-        <div className="source-list">
-          {p.lawSources.map((s) => <SourceLink key={s.url} source={s} />)}
-        </div>
       </Fold>
     </>
   );
@@ -387,7 +321,6 @@ type Dim = CountryProfile['culture']['behaviour']['dimensions'][number];
 
 /** One Temperament axis; hovering (or tapping) the name explains it in a line or two. */
 function Dimension({ d }: { d: Dim }) {
-  const god = useGodMode();
   const tip = [TEMPERAMENT_INFO[d.id], d.example].filter(Boolean).join(' ');
   return (
     <div className="dimension">
@@ -401,13 +334,6 @@ function Dimension({ d }: { d: Dim }) {
         <TemperamentIcon id={d.id} end="high" />
       </div>
       <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
-      {god && (d.note || d.source) && (
-        <div className="stat-meta flush">
-          {d.year && <span className="year">{d.year}</span>}
-          {d.note && <span>{d.note}</span>}
-          <SourceLink source={d.source} />
-        </div>
-      )}
     </div>
   );
 }
@@ -421,9 +347,7 @@ function CultureView({ country }: { country: CountryProfile }) {
       <SectionFold section={c.customs} />
 
       <Fold title="Temperament" count={c.behaviour.dimensions.length}>
-        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles. Scores compare countries with each other: 50 is the middle, not the average person. Hover a trait to see what it means." />
         {c.behaviour.dimensions.map((d) => <Dimension key={d.id} d={d} />)}
-        <SourceLink source={c.behaviour.source} />
         <div style={{ marginTop: '0.8rem' }}>
             {c.behaviour.traits.map((t) => (
               <Tip className="idea" key={t.title} text={t.text}><strong>{t.title}</strong></Tip>
@@ -446,7 +370,6 @@ function CultureView({ country }: { country: CountryProfile }) {
             <div>
               <strong>{ordinal(r.rank)} best cuisine of {r.of}</strong>
               <span>{r.edition}</span>
-              <SourceLink source={r.source} />
             </div>
           </div>
         )}
@@ -468,7 +391,7 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       {c.heritage && (
         <Fold title="World Heritage">
-          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited <SourceLink source={c.heritage.source} /></p>
+          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited</p>
           <div className="heritage-grid">
             {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
           </div>
@@ -488,10 +411,7 @@ function GeographyView({ country }: { country: CountryProfile }) {
           {i === 1 && g.climateNormals && (
             <Fold title={`Climate of ${g.climateNormals.city}`}>
               <ClimateChart normals={g.climateNormals} />
-              <div className="stat-meta flush">
-                <span className="year">{g.climateNormals.period}</span>
-                <SourceLink source={g.climateNormals.source} />
-              </div>
+              <div className="stat-meta flush"><span className="year">{g.climateNormals.period}</span></div>
             </Fold>
           )}
         </div>
@@ -505,17 +425,6 @@ function GeographyView({ country }: { country: CountryProfile }) {
       )}
     </>
   );
-}
-
-/** Every source cited anywhere in a country's ledger, for God mode's "All sources" list. */
-function collectSources(value: unknown, out = new Map<string, Source>()): Map<string, Source> {
-  if (Array.isArray(value)) value.forEach((v) => collectSources(v, out));
-  else if (value && typeof value === 'object') {
-    const o = value as Record<string, unknown>;
-    if (typeof o.url === 'string' && typeof o.name === 'string') out.set(o.url, { name: o.name, url: o.url });
-    else Object.values(o).forEach((v) => collectSources(v, out));
-  }
-  return out;
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
@@ -580,7 +489,7 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
               )}
             </>
           )}
-          <small className="tile-src">{last ? `${last[0]} · ` : ''}{ind.source.name}</small>
+          {last && <small className="tile-src">{last[0]}</small>}
         </div>
       )}
     </div>
@@ -620,7 +529,6 @@ function OverviewView({ country }: { country: CountryProfile }) {
           <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
         ))}
       </dl>
-      <p className="overview-hint">Pick a section above to read more of the ledger.</p>
     </>
   );
 }
@@ -635,6 +543,7 @@ interface Props {
 export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: Props) {
   // No tab selected = the overview. Clicking the open tab again goes back to it.
   const [tab, setTab] = useState<Tab | null>(null);
+  const [sources, setSources] = useState(false);
   const god = useGodMode();
   const fact = country ? factOfTheDay(country) : null;
   // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
@@ -673,42 +582,42 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
           <>
             <nav className="tabs">
               {TABS.map((t) => (
-                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
+                <button key={t.id} className={tab === t.id && !sources ? 'active' : ''} onClick={() => { setSources(false); setTab(tab === t.id && !sources ? null : t.id); }} aria-pressed={tab === t.id && !sources}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
                   {t.label}
                 </button>
               ))}
             </nav>
             <CountryCode.Provider value={country.iso3}>
-              <div className="ledger" key={(tab ?? 'overview') + modeKey}>
-                {tab === null && <OverviewView country={country} />}
-                {tab === 'economy' && (
+              <div className="ledger" key={(sources ? 'sources' : tab ?? 'overview') + modeKey}>
+                {sources && <SourcesView country={country} onClose={() => setSources(false)} />}
+                {!sources && tab === null && <OverviewView country={country} />}
+                {!sources && tab === 'economy' && (
                   <>
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
-                {tab === 'politics' && <PoliticsView country={country} />}
-                {tab === 'population' && (
+                {!sources && tab === 'politics' && <PoliticsView country={country} />}
+                {!sources && tab === 'population' && (
                   <>
                     {country.population.map((s) => <SectionFold key={s.title} section={s} />)}
                   </>
                 )}
-                {tab === 'geography' && <GeographyView country={country} />}
-                {tab === 'culture' && <CultureView country={country} />}
-                {god && (
-                  <Fold title="All sources" count={collectSources(country).size}>
-                    <div className="source-list column">
-                      {[...collectSources(country).values()].map((s) => <SourceLink key={s.url} source={s} />)}
-                    </div>
-                  </Fold>
-                )}
+                {!sources && tab === 'geography' && <GeographyView country={country} />}
+                {!sources && tab === 'culture' && <CultureView country={country} />}
               </div>
             </CountryCode.Provider>
             <footer className="panel-foot">
-              <span><Seal c="official" /> official</span>
-              <span><Seal c="computed" /> calculated</span>
-              <span><Seal c="estimate" /> estimate</span>
-              <span className="updated">Reviewed {country.updated}</span>
+              <span className="foot-legend">
+                <span><Seal c="official" /> official</span>
+                <span><Seal c="computed" /> calculated</span>
+                <span><Seal c="estimate" /> estimate</span>
+              </span>
+              <button className={`sources-btn${sources ? ' active' : ''}`} onClick={() => setSources((o) => !o)} aria-pressed={sources}>
+                <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
+                Sources
+              </button>
+              <span className="updated"><span className="updated-word">Reviewed </span>{country.updated}</span>
             </footer>
           </>
         )}
