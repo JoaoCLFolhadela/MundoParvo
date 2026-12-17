@@ -1,7 +1,7 @@
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -120,6 +120,12 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
     case 'score': return `${v.toFixed(2)} / 10`;
     case 'twh': return v < 0.1 ? `${Math.round(v * 1000)} GWh` : `${v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(v >= 10 ? 0 : 1)} TWh`;
     case 'kwh': return `${Math.round(v).toLocaleString('en-GB')} kWh`;
+    case 'tonnes': return `${big(v)} t`;
+    case 'perMillion': {
+      const n = v < 0.01 ? v.toPrecision(1) : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(short ? 1 : 2) : v.toFixed(0);
+      return short ? n : `${n} per million`;
+    }
+    case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg a head`;
     default: return v.toFixed(2);
   }
 }

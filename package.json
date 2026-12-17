@@ -12,7 +12,8 @@
     "cities": "node scripts/fetch-cities.mjs",
     "check": "node scripts/check-ledgers.mjs",
     "density": "node scripts/fetch-density.mjs",
-    "energy": "node scripts/fetch-energy.mjs"
+    "energy": "node scripts/fetch-energy.mjs",
+    "religion": "node scripts/fetch-religion.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",

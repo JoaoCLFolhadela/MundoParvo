@@ -11,12 +11,17 @@ import { countries } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
+import { isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
+import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
+import { LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
+import { LandmarkBadge, LandmarkMedallion } from './LandmarkIcons';
+import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
@@ -58,7 +63,7 @@ interface Props {
 type Hover = { id: string; name: string; x: number; y: number };
 
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
-function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
+function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode['id']; layer: string; faith?: Record<Faith, number> }) {
   const data = useIndicators();
   const money = useMoney();
   const profile = countries[hover.id];
@@ -66,7 +71,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
   const energy = useEnergy();
-  const m = data && iso3 && !CUSTOM_MODES.has(mode) ? glance(data, mode, iso3) : null;
+  const m = data && iso3 && !CUSTOM_MODES.has(mode) ? glance(data, layer, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
@@ -87,7 +92,7 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
       {m && (
         <div className="glance-mode">
           <span>{m.label}</span>
-          <b>{formatValue(m.value, m.unit, false, money)}</b>
+          <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
         </div>
       )}
@@ -100,6 +105,14 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
       )}
       {mix && <MixGlance mix={mix} />}
       {nuclear && <NuclearGlance {...nuclear} />}
+      {mode === 'religion' && faith && (
+        <div className="glance-mode glance-faith">
+          <span>Faith, 2020</span>
+          {faithsOf(faith).filter((f) => f.share >= 1).slice(0, 3).map((f) => (
+            <b key={f.id}><ReligionToken icon={f.icon} color={f.shades[1]} />{f.label} {Math.round(f.share)}%</b>
+          ))}
+        </div>
+      )}
       {pop && area && area.value > 0 && (
         <div className="glance-mode">
           <span>People per km², country average</span>
@@ -121,18 +134,30 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
+interface PerCapita { on: boolean; set: (on: boolean) => void }
+
 /**
  * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
  * any map mode. A category with extras is shown even before it has a map mode of its own.
  */
 type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
 
-function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; extras?: CategoryExtras }) {
+function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
+  mode: MapMode['id'];
+  onMode: (m: MapMode['id']) => void;
+  pick: BeltPick;
+  perCapita: PerCapita;
+  extras?: CategoryExtras;
+  /** Categories with pins switched on, which get the same gold pip as the current layer's */
+  lit?: Set<LayerCategoryId>;
+}) {
   const data = useIndicators();
   const money = useMoney();
   const energy = useEnergy();
-  const scale = data && !CUSTOM_MODES.has(mode) ? choropleth(data, mode) : null;
-  const unit = data && !CUSTOM_MODES.has(mode) ? data.indicators[mode]?.unit : undefined;
+  const layer = layerKey(mode, perCapita.on);
+  const scale = data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null;
+  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
+  const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
   const [open, setOpen] = useState<LayerCategoryId>(current.category);
@@ -146,7 +171,7 @@ function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; on
             key={c.id}
             role="tab"
             aria-selected={open === c.id}
-            className={`${open === c.id ? 'open' : ''}${current.category === c.id ? ' holds' : ''}`}
+            className={`${open === c.id ? 'open' : ''}${current.category === c.id || lit?.has(c.id) ? ' holds' : ''}`}
             onClick={() => setOpen(c.id)}
             title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
           >
@@ -167,16 +192,73 @@ function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; on
       {extras[open]}
       {scale && unit && (
         <div className="mode-legend">
-          <span>{formatValue(scale.min, unit, true, money)}</span>
-          <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
-          <span>{formatValue(scale.max, unit, true, money)}</span>
+          {scale.min === scale.max ? (
+            <span className="no-data"><i style={{ background: RAMP[RAMP.length - 1] }} /> {formatValue(scale.max, unit, true, money)}</span>
+          ) : (
+            <>
+              <span>{formatValue(scale.min, unit, true, money)}</span>
+              <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+              <span>{formatValue(scale.max, unit, true, money)}</span>
+            </>
+          )}
+          {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
+          {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+        </div>
+      )}
+      {snap && (
+        <div className="mode-extra">
+          <label className="per-capita">
+            <input type="checkbox" checked={perCapita.on} onChange={(e) => perCapita.set(e.target.checked)} />
+            Per capita
+          </label>
+          <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
+            {snap.source.name} · {snap.year}{snap.confidence === 'estimate' ? ' · estimate' : ''}
+          </a>
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
       {mode === 'power' && energy && <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{energy.mix.source.name}</a>}
       {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
+      {mode === 'religion' && <FaithLegend />}
+    </div>
+  );
+}
+
+/** Pin switches for one category's landmarks (they sit over any map mode). */
+function LandmarkToggles({ category, on, onToggle }: { category: LayerCategoryId; on: Set<LandmarkKind>; onToggle: (k: LandmarkKind) => void }) {
+  return (
+    <div className="landmark-toggles" role="group" aria-label="Pins on the map">
+      <span className="hint">Pins:</span>
+      {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
+        <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
+          <LandmarkBadge kind={l.kind} />{l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Legend for the faith mode: one token per faith, then what the shades mean. */
+function FaithLegend() {
+  return (
+    <div className="density-legend">
+      <div className="faith-legend">
+        {FAITHS.map((f) => (
+          <span key={f.id}><ReligionToken icon={f.icon} color={f.shades[1]} />{f.label}</span>
+        ))}
+      </div>
+      <div className="mode-legend">
+        <span>Largest faith holds</span>
+        <div className="ramp labelled">
+          {SHADE_STEPS.map((label, i) => (
+            <span key={label}><i style={{ background: FAITHS[0].shades[i] }} /><small>{label}</small></span>
+          ))}
+        </div>
+        <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+        <span className="layer-source inline">Pew Research Center, 2020</span>
+      </div>
     </div>
   );
 }
@@ -221,13 +303,49 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const [beltCard, setBeltCard] = useState<BeltCardAt | null>(null);
   const [modeChoice, setMode] = useState<MapMode['id']>('political');
   const mode = god ? modeChoice : 'political';
+  /** Curiosity layers: totals, or per million people (kg a head for chocolate) */
+  const [perCapita, setPerCapita] = useState(false);
+  const layer = layerKey(mode, perCapita);
   const data = useIndicators();
-  const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, mode) : null), [data, mode]);
+  const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
   const energy = useEnergy();
   const energyFill = mode === 'powerMix' || mode === 'reactors';
   const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
+  const faithsMode = mode === 'religion';
+  const [religion, setReligion] = useState<ReligionData | null>(null);
+  useEffect(() => {
+    if (faithsMode && !religion) loadReligion().then(setReligion);
+  }, [faithsMode, religion]);
+  const faithFill = useMemo(() => (religion ? faithColours(religion) : null), [religion]);
+
+  // Landmark layers switched on (they sit over any map mode), remembered between visits
+  const [layersOn, setLayersOn] = useState<Set<LandmarkKind>>(() => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem('mundoparvo.landmarks.v1') ?? '[]') as LandmarkKind[]);
+    } catch {
+      return new Set();
+    }
+  });
+  const toggleLayer = useCallback((k: LandmarkKind) => {
+    setLayersOn((prev) => {
+      const next = new Set(prev);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      localStorage.setItem('mundoparvo.landmarks.v1', JSON.stringify([...next]));
+      return next;
+    });
+  }, []);
+  const landmarkExtras = useMemo(
+    () => Object.fromEntries(
+      [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [c, <LandmarkToggles key={c} category={c} on={layersOn} onToggle={toggleLayer} />]),
+    ),
+    [layersOn, toggleLayer],
+  );
+  const litCategories = useMemo(() => new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category)), [layersOn]);
+  /** The landmark whose card is showing: on hover (desktop) or pinned by a click or tap */
+  const [spot, setSpot] = useState<{ l: Landmark; x: number; y: number; pinned: boolean } | null>(null);
 
   const [cities, setCities] = useState<City[]>([]);
   useEffect(() => {
@@ -283,7 +401,10 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
-        if (e.sourceEvent) setBeltCard(null);
+        if (e.sourceEvent) {
+          setBeltCard(null);
+          setSpot(null);
+        }
       })
       .on('zoom', (e) => {
         latest = e.transform;
@@ -365,10 +486,38 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   // Belt names showing at this zoom
   const belts = useMemo(() => (density ? beltLabels.filter((l) => kStep >= l.r.minZoom) : []), [density, beltLabels, kStep]);
 
+  const projectedLandmarks = useMemo(
+    () => LANDMARKS.flatMap((l) => {
+      const pt = projection(l.at);
+      return pt ? [{ l, x: pt[0], y: pt[1] }] : [];
+    }),
+    [projection],
+  );
+
+  // Landmarks shown at this zoom: famous ones first, the rest once there is room; none overlap
+  const landmarkPins = useMemo(() => {
+    if (!god || !layersOn.size) return [];
+    const k = kStep;
+    const gap = 19 / k;
+    const out: typeof projectedLandmarks = [];
+    // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, base: 3 };
+    const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
+    for (const p of order) {
+      if (!layersOn.has(p.l.kind) || (p.l.tier === 2 && k < 2)) continue;
+      if (out.some((q) => Math.abs(q.x - p.x) < gap && Math.abs(q.y - p.y) < gap)) continue;
+      out.push(p);
+    }
+    return out;
+  }, [god, layersOn, projectedLandmarks, kStep]);
+
   const visibleCities = useMemo(() => {
     const k = kStep;
-    // Belt names go down first, so city labels give way to them instead of printing on top
-    const placed: { x0: number; y0: number; x1: number; y1: number }[] = belts.flatMap((l) => beltBoxes(l, k));
+    // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [
+      ...belts.flatMap((l) => beltBoxes(l, k)),
+      ...landmarkPins.map(({ l, x, y }) => ({ x0: x - 10 / k, y0: y - 10 / k, x1: x + (k >= PIN_NAMES_AT ? 14 + l.name.length * 6.4 : 10) / k, y1: y + 10 / k })),
+    ];
     const out: typeof projected = [];
     for (const p of projected) {
       if (k < p.min) continue;
@@ -384,7 +533,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       out.push(p);
     }
     return out;
-  }, [projected, kStep, belts]);
+  }, [projected, kStep, belts, landmarkPins]);
 
   // Nuclear sites, biggest drawn first so small ones sit on top and stay hoverable
   const sites = useMemo(
@@ -414,6 +563,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const onClick = useCallback((e: MouseEvent) => {
     setBeltCard(null);
     setSite(null);
+    setSpot(null);
     const c = countryAt(e);
     if (c) onSelectRef.current(c.id, c.name);
   }, []);
@@ -424,16 +574,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       const iso3 = NUMERIC_TO_ISO3[id];
       if (density) return DENSITY_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
+      if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale, density, energyFill, mode, energy],
+    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill],
   );
 
   return (
     <div className="map-frame">
-      {/* A tap anywhere else on the map puts the nuclear site card away (site taps stop here) */}
-      <div className="map-box" onClick={() => setSite(null)}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+      {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
+      <div className="map-box" onClick={() => { setSite(null); setSpot(null); }}>
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -443,7 +594,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} />}
             {selectedIndex >= 0 && (
@@ -476,16 +627,27 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
                 onLeave={() => { if (!narrow) setBeltCard(null); }}
               />
             )}
+            {landmarkPins.length > 0 && (
+              <LandmarkPins
+                pins={landmarkPins}
+                named={kStep >= PIN_NAMES_AT}
+                active={spot?.l ?? null}
+                onHover={(l, x, y) => { if (!narrow && !spot?.pinned) setSpot({ l, x, y, pinned: false }); }}
+                onLeave={() => setSpot((s) => (s?.pinned ? s : null))}
+                onPick={(l, x, y) => setSpot({ l, x, y, pinned: true })}
+              />
+            )}
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && !site && <GlanceCard hover={hover} mode={mode} />}
+      {hover && !narrow && !beltCard && !site && !spot && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
       {site && mode === 'reactors' && <SiteCard {...site} onClose={() => setSite(null)} />}
+      {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} />
+        <MapModes mode={mode} onMode={setMode} perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
@@ -713,6 +875,64 @@ function Megaregions({ labels, active, onPick, onLeave }: {
         </g>
       ))}
     </g>
+  );
+}
+
+/** Zoom from which pins carry their names. */
+const PIN_NAMES_AT = 3;
+
+/** Landmark pins: medallions kept at one on-screen size. Hover (desktop) or tap to read about one. */
+function LandmarkPins({ pins, named, active, onHover, onLeave, onPick }: {
+  pins: { l: Landmark; x: number; y: number }[];
+  /** Zoomed in far enough to letter each pin's name beside it */
+  named: boolean;
+  active: Landmark | null;
+  onHover: (l: Landmark, x: number, y: number) => void;
+  onLeave: () => void;
+  onPick: (l: Landmark, x: number, y: number) => void;
+}) {
+  return (
+    <g className="landmarks">
+      {pins.map(({ l, x, y }) => (
+        <g
+          key={l.name}
+          style={screenSized(x, y)}
+          className={`landmark${l === active ? ' active' : ''}`}
+          role="button"
+          aria-label={l.name}
+          onMouseEnter={(e) => onHover(l, e.clientX, e.clientY)}
+          onMouseLeave={onLeave}
+          onClick={(e) => {
+            e.stopPropagation();
+            const r = (e.currentTarget as SVGGElement).getBoundingClientRect();
+            onPick(l, r.left + r.width / 2, r.top + r.height / 2);
+          }}
+        >
+          <circle r={13} className="landmark-hit" />
+          <g transform="scale(0.82)"><LandmarkMedallion kind={l.kind} /></g>
+          {named && <text x={12} y={3.5} className="landmark-name">{l.name}</text>}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** A landmark's story card, beside its pin. */
+function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  const kind = LANDMARK_LAYERS.find((k) => k.kind === l.kind);
+  const width = Math.min(290, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
+  const above = y + 220 > window.innerHeight - 120;
+  return (
+    <div className={`map-tooltip belt-card landmark-card${above ? ' above' : ''}`} style={{ left, width, top: above ? y - 16 : y + 16 }} role="dialog" aria-label={l.name}>
+      <div className="belt-card-head">
+        <strong><LandmarkBadge kind={l.kind} size={18} />{l.name}</strong>
+        {pinned && <button onClick={onClose} aria-label="Close">×</button>}
+      </div>
+      <span className="landmark-meta">{kind?.one} · {l.where} · {/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`}</span>
+      <p>{l.note}</p>
+      {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
+    </div>
   );
 }
 
