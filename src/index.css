@@ -338,6 +338,8 @@ button { font: inherit; cursor: pointer; }
 .laurel .coin { stroke: var(--wood); stroke-width: 16; }
 .laurel .coin-rim { fill: none; stroke: var(--c1); stroke-width: 7; opacity: 0.55; }
 .laurel .star { stroke: #5c3f08; stroke-width: 9; stroke-linejoin: round; }
+.laurel .star.podium-2 { stroke: #3d4248; }
+.laurel .star.podium-3 { stroke: #4a2810; }
 .laurel .coin-num { font-family: var(--display); font-weight: 700; fill: var(--ct); }
 .laurel-note {
   display: none; position: absolute; z-index: 7; left: 0.3rem; bottom: calc(100% + 1px);

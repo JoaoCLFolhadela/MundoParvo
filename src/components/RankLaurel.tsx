@@ -4,7 +4,8 @@ import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
  * World-rank laurel: a metal coin with the rank, wrapped in a wreath that grows the higher a country stands.
- *   1st          golden wreath, star in its crown
+ *   1st/2nd/3rd  a gold / silver / bronze star crest over the coin (plus their tier below)
+ *   1st          golden wreath
  *   top 10%      full golden wreath
  *   top 25%      silver coin, green wreath to the shoulders
  *   top half     bronze coin, short green sprigs
@@ -21,6 +22,13 @@ function tierOf(rank: number, of: number): Tier {
 
 // Leaves per side, counted from the bottom of the wreath (19 = full)
 const LEAF_COUNT: Record<Tier, number> = { first: 19, gold: 19, silver: 14, bronze: 8, iron: 0 };
+
+// Star metals for the podium: gold, silver, bronze (light, mid, dark)
+const PODIUM = [
+  ['#fff4c4', '#e1b13e', '#85600f'],
+  ['#ffffff', '#c3c8ce', '#666c73'],
+  ['#ffd9b0', '#b8743a', '#5e3412'],
+];
 
 // Coin and star, in the wreath's own coordinates
 const CX = 297.6;
@@ -79,6 +87,13 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
             <stop offset="0.55" stopColor="var(--c2)" />
             <stop offset="1" stopColor="var(--c3)" />
           </radialGradient>
+          {rank <= 3 && (
+            <radialGradient id={`${id}s`} cx="0.4" cy="0.35" r="0.7">
+              <stop offset="0" stopColor={PODIUM[rank - 1][0]} />
+              <stop offset="0.55" stopColor={PODIUM[rank - 1][1]} />
+              <stop offset="1" stopColor={PODIUM[rank - 1][2]} />
+            </radialGradient>
+          )}
         </defs>
         {n > 0 && (
           <g className="wreath" fill={`url(#${id}l)`}>
@@ -100,7 +115,7 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
           {rank}
         </text>
         {/* The star sits over the coin's rim, like a crest on a medal */}
-        {tier === 'first' && <path className="star" d={STAR} fill={`url(#${id}c)`} />}
+        {rank <= 3 && <path className={`star podium-${rank}`} d={STAR} fill={`url(#${id}s)`} />}
       </svg>
       <span className="laurel-note" role="tooltip">{label}</span>
     </span>
