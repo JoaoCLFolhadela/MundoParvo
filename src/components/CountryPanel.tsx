@@ -652,7 +652,7 @@ export function CountryPanel({ country, fallbackName, onClose, onOpenTrends }: P
         {!country ? (
           <div className="uncharted">
             <p>Our cartographers have not yet charted this land.</p>
-            <p className="intro">Only Portugal has a full ledger so far. More nations will be added.</p>
+            <p className="intro">Only Portugal and Germany have a full ledger so far. More nations will be added.</p>
           </div>
         ) : (
           <>
