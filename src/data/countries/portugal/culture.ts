@@ -2,7 +2,7 @@ import type { Culture } from '../../types';
 import { heritage } from './heritage';
 // Dish photos: Wikimedia Commons, credited in each dish's tooltip
 import nata from './dishes/nata.jpg';
-import leitao from './dishes/leitao.jpg';
+import bacalhau from './dishes/bacalhau.jpg';
 import ameijoas from './dishes/ameijoas.jpg';
 
 export const culture: Culture = {
@@ -39,7 +39,7 @@ export const culture: Culture = {
       },
       dishes: [
         { course: 'starter', name: 'Amêijoas à Bulhão Pato', detail: 'Clams in garlic, olive oil and coriander; No. 91 in TasteAtlas\'s 100 Best Dishes', image: ameijoas, imageCredit: 'Mariana Aurelio, CC BY-SA 2.0' },
-        { course: 'main', name: 'Leitão assado', detail: 'Roast suckling pig from Bairrada; No. 45 in TasteAtlas\'s 100 Best Dishes', image: leitao, imageCredit: 'Adriao, CC BY 3.0' },
+        { course: 'main', name: 'Bacalhau', detail: 'Salted cod, said to have a recipe for every day of the year', image: bacalhau, imageCredit: 'Karl Ragnar Gjertsen, CC BY-SA 3.0' },
         { course: 'dessert', name: 'Pastel de nata', detail: 'Custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries', image: nata, imageCredit: 'Mon Œil, CC BY 2.0' },
       ],
     },
