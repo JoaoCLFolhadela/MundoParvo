@@ -42,6 +42,11 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 
+const RELIGION_COLORS = {
+  catholic: '#7a2e3a', protestant: '#4f6b7a', christian: '#a8a27a',
+  muslim: '#2f6b5a', other: '#c98b3a', none: '#c9b99a',
+};
+
 export const population: StatSection[] = [
     {
       title: 'Census',
@@ -82,6 +87,21 @@ export const population: StatSection[] = [
             { label: 'German', value: 85.2, color: '#2f6b5a' },
             { label: 'Other EU', value: 5.2, color: '#d9b23d' },
             { label: 'Non-EU', value: 9.6, color: '#a8a27a' },
+          ],
+        },
+        {
+          title: 'Religion',
+          year: '2023',
+          confidence: 'estimate',
+          pie: true,
+          source: { name: 'fowid (Forschungsgruppe Weltanschauungen in Deutschland), via Giordano Bruno Stiftung', url: 'https://www.giordano-bruno-stiftung.de/en/node/3394' },
+          note: 'End of 2023. Protestant means members of the EKD churches. The census only records church membership, so these shares combine church statistics with estimates.',
+          segments: [
+            { label: 'Catholic', value: 24.0, color: RELIGION_COLORS.catholic },
+            { label: 'Protestant', value: 21.9, color: RELIGION_COLORS.protestant },
+            { label: 'Muslim', value: 3.8, color: RELIGION_COLORS.muslim },
+            { label: 'Other religions', value: 4.1, color: RELIGION_COLORS.other },
+            { label: 'No religion', value: 46.2, color: RELIGION_COLORS.none },
           ],
         },
       ],

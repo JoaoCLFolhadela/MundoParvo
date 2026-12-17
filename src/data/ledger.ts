@@ -46,7 +46,7 @@ export const LEDGER = {
     {
       title: 'Peoples',
       stats: ['Foreign residents', 'Born abroad', 'Largest foreign group'],
-      bars: ['Residents by citizenship'],
+      bars: ['Residents by citizenship', 'Religion'],
       items: 5,
     },
     {
@@ -70,7 +70,7 @@ export const LEDGER = {
       items: 6,
     },
   ],
-  customs: { title: 'Customs', stats: ['Languages', 'Religion', 'National day', 'UNESCO World Heritage sites'] },
+  customs: { title: 'Customs', stats: ['Languages', 'National day', 'UNESCO World Heritage sites'] },
   laws: [
     'Same-sex marriage', 'Abortion', "Women's rights", 'Gender self-identification', 'Assisted dying',
     'Drug possession', 'Face coverings', 'Citizenship', 'Family reunification', 'Death penalty',

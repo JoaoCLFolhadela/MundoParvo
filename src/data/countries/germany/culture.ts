@@ -16,14 +16,6 @@ export const culture: Culture = {
           confidence: 'official',
           source: { name: 'Council of Europe, European Charter for Regional or Minority Languages', url: 'https://rm.coe.int/revised-table-languages-covered-english/1680a7659a' },
         },
-        {
-          label: 'Religion',
-          value: '24% Catholic, 22% Protestant',
-          year: '2023',
-          note: '24.0% Roman Catholic, 21.9% Protestant (EKD), about 3.8% Muslim, 4.1% other, 46.2% no religious affiliation (end of 2023). The census only records church membership, so these shares combine church statistics with estimates.',
-          confidence: 'estimate',
-          source: { name: 'fowid (Forschungsgruppe Weltanschauungen in Deutschland), via Giordano Bruno Stiftung', url: 'https://www.giordano-bruno-stiftung.de/en/node/3394' },
-        },
         { label: 'National day', value: '3 October, German Unity Day', note: 'Marks reunification in 1990.', confidence: 'official' },
         {
           label: 'UNESCO World Heritage sites',

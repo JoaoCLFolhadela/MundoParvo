@@ -804,9 +804,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* The native list opens on tap (good on phones); the chip shows only the symbols */
 .purse select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 
-/* Pies (Industry & trade): two side by side; the legend shows on hover or tap */
+/* Pies (Industry & trade, Religion): two side by side; the legend shows on hover or tap */
 .pies { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.4rem 0 0.8rem; }
 .pie { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+/* A lone pie (e.g. Religion) sits centred under the bars, not in half a row */
+.pie:only-child { grid-column: 1 / -1; }
 .pie .share-title { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; text-align: center; }
 .pie-body { position: relative; width: min(150px, 100%); }
 .pie svg { display: block; width: 100%; height: auto; overflow: visible; }
