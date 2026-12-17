@@ -171,6 +171,8 @@ export interface Culture {
       source?: Source;
       year?: string;
       note?: string;
+      /** What this score looks like in this country, one or two sentences */
+      example?: string;
     }[];
     source: Source;
     traits: { title: string; text: string }[];

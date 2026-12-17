@@ -69,14 +69,15 @@ export const culture: Culture = {
     behaviour: {
       source: { name: 'Hofstede cultural dimensions (The Culture Factor)', url: 'https://www.theculturefactor.com/country-comparison-tool?countries=portugal' },
       dimensions: [
-        { id: 'powerDistance', name: 'Power distance', score: 63, low: 'Flat, equal', high: 'Hierarchical' },
-        { id: 'individualism', name: 'Individualism', score: 27, low: 'Group & family first', high: 'Self first' },
-        { id: 'achievement', name: 'Achievement drive', score: 31, low: 'Consensus, quality of life', high: 'Competition, success' },
-        { id: 'uncertainty', name: 'Uncertainty avoidance', score: 99, low: 'Relaxed with risk', high: 'Needs rules & security' },
-        { id: 'longTerm', name: 'Long-term orientation', score: 28, low: 'Tradition, quick results', high: 'Pragmatic, saves' },
-        { id: 'indulgence', name: 'Indulgence', score: 33, low: 'Restrained', high: 'Enjoys life freely' },
+        { id: 'powerDistance', name: 'Power distance', score: 63, low: 'Flat, equal', high: 'Hierarchical', example: 'Titles like "Senhor Doutor" are used daily and decisions at work usually wait for the boss.' },
+        { id: 'individualism', name: 'Individualism', score: 27, low: 'Group & family first', high: 'Self first', example: 'Family ties run deep: many adults live near their parents and jobs often come through a "cunha" (a contact).' },
+        { id: 'achievement', name: 'Achievement drive', score: 31, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Modesty is valued over boasting, and long family meals matter more than climbing the ladder.' },
+        { id: 'uncertainty', name: 'Uncertainty avoidance', score: 99, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Among the highest scores in the world: a strong taste for stable jobs, contracts and paperwork, with a lot of bureaucracy.' },
+        { id: 'longTerm', name: 'Long-term orientation', score: 28, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: 'Tradition and the past carry weight, and household saving has long been low by European standards.' },
+        { id: 'indulgence', name: 'Indulgence', score: 33, low: 'Restrained', high: 'Enjoys life freely', example: 'A more restrained, somewhat fatalistic outlook, echoed in saudade and fado.' },
         {
           id: 'trust',
+          example: 'Fewer than one in five trust strangers, one of the lowest levels in Western Europe; trust is built face to face.',
           name: 'Trust in strangers',
           score: 17,
           low: 'Careful with strangers',
