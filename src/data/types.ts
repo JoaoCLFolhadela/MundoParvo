@@ -153,7 +153,14 @@ export interface Culture {
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
   gastronomy: {
     ranking?: { rank: number; of: number; edition: string; source: Source };
-    dishes: { name: string; detail: string }[];
+    dishes: {
+      name: string;
+      detail: string;
+      /** Bundled photo URL (Wikimedia Commons, freely licensed) */
+      image?: string;
+      /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
+      imageCredit?: string;
+    }[];
   };
   music: { name: string; detail: string }[];
   /** Short timeline of key events, oldest first */

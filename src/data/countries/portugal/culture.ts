@@ -1,5 +1,13 @@
 import type { Culture } from '../../types';
 import { heritage } from './heritage';
+// Dish photos: Wikimedia Commons, credited in each dish's tooltip
+import nata from './dishes/nata.jpg';
+import leitao from './dishes/leitao.jpg';
+import porcoAlentejana from './dishes/porco-alentejana.jpg';
+import frango from './dishes/frango.jpg';
+import ameijoas from './dishes/ameijoas.jpg';
+import queijo from './dishes/queijo.jpg';
+import bacalhau from './dishes/bacalhau.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -33,13 +41,13 @@ export const culture: Culture = {
         source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/best/cuisines' },
       },
       dishes: [
-        { name: 'Pastel de nata', detail: 'Pastel de Belém: custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries' },
-        { name: 'Leitão assado', detail: 'Roast suckling pig from Bairrada; No. 45 in TasteAtlas\'s 100 Best Dishes' },
-        { name: 'Carne de porco à Alentejana', detail: 'Pork and clams with fried potatoes; No. 56 in TasteAtlas\'s 100 Best Dishes' },
-        { name: 'Frango assado com piri piri', detail: 'Grilled chicken with chilli; No. 89 in TasteAtlas\'s 100 Best Dishes' },
-        { name: 'Amêijoas à Bulhão Pato', detail: 'Clams in garlic, olive oil and coriander; No. 91 in TasteAtlas\'s 100 Best Dishes' },
-        { name: 'Azeitão & Serra cheeses', detail: 'Queijo de Azeitão and Serra da Estrela: soft sheep\'s cheeses; No. 5 and No. 6 in TasteAtlas\'s 100 Best Cheeses' },
-        { name: 'Bacalhau', detail: 'Salted cod, said to have a recipe for every day of the year' },
+        { name: 'Pastel de nata', detail: 'Pastel de Belém: custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries', image: nata, imageCredit: 'Mon Œil, CC BY 2.0' },
+        { name: 'Leitão assado', detail: 'Roast suckling pig from Bairrada; No. 45 in TasteAtlas\'s 100 Best Dishes', image: leitao, imageCredit: 'Adriao, CC BY 3.0' },
+        { name: 'Carne de porco à Alentejana', detail: 'Pork and clams with fried potatoes; No. 56 in TasteAtlas\'s 100 Best Dishes', image: porcoAlentejana, imageCredit: 'Rui Ornelas, CC BY 2.0' },
+        { name: 'Frango assado com piri piri', detail: 'Grilled chicken with chilli; No. 89 in TasteAtlas\'s 100 Best Dishes', image: frango, imageCredit: 'F Delventhal, CC BY 2.0' },
+        { name: 'Amêijoas à Bulhão Pato', detail: 'Clams in garlic, olive oil and coriander; No. 91 in TasteAtlas\'s 100 Best Dishes', image: ameijoas, imageCredit: 'Mariana Aurelio, CC BY-SA 2.0' },
+        { name: 'Azeitão & Serra cheeses', detail: 'Queijo de Azeitão and Serra da Estrela: soft sheep\'s cheeses; No. 5 and No. 6 in TasteAtlas\'s 100 Best Cheeses', image: queijo, imageCredit: 'Adriao, CC BY-SA 4.0' },
+        { name: 'Bacalhau', detail: 'Salted cod, said to have a recipe for every day of the year', image: bacalhau, imageCredit: 'Karl Ragnar Gjertsen, CC BY-SA 3.0' },
       ],
     },
     music: [

@@ -450,9 +450,12 @@ function CultureView({ country }: { country: CountryProfile }) {
             </div>
           </div>
         )}
-        <ol className="roster">
+        <ol className="dishes">
             {c.gastronomy.dishes.map((d) => (
-              <Tip as="li" key={d.name} text={d.detail}><strong>{d.name}</strong></Tip>
+              <li key={d.name}>
+                {d.image && <img src={d.image} alt={d.name} loading="lazy" />}
+                <Tip text={d.imageCredit ? `${d.detail.replace(/\.$/, '')}. Photo: ${d.imageCredit}, Wikimedia Commons.` : d.detail}><strong>{d.name}</strong></Tip>
+              </li>
             ))}
         </ol>
       </Fold>
