@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -106,7 +106,13 @@ function GlanceCard({ hover, mode }: { hover: Hover; mode: MapMode['id'] }) {
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
-function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick }) {
+/**
+ * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
+ * any map mode. A category with extras is shown even before it has a map mode of its own.
+ */
+type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
+
+function MapModes({ mode, onMode, pick, extras = {} }: { mode: MapMode['id']; onMode: (m: MapMode['id']) => void; pick: BeltPick; extras?: CategoryExtras }) {
   const data = useIndicators();
   const money = useMoney();
   const scale = data && mode !== 'political' ? choropleth(data, mode) : null;
@@ -114,7 +120,7 @@ function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: Map
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
   const [open, setOpen] = useState<LayerCategoryId>(current.category);
-  const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
+  const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
   const layers = MAP_MODES.filter((m) => m.category === open);
   return (
     <div className="map-modes">
@@ -133,13 +139,16 @@ function MapModes({ mode, onMode, pick }: { mode: MapMode['id']; onMode: (m: Map
           </button>
         ))}
       </div>
-      <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
-        {layers.map((m) => (
-          <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
-            <LayerIcon id={modeIcon(m)} />{m.label}
-          </button>
-        ))}
-      </div>
+      {layers.length > 0 && (
+        <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
+          {layers.map((m) => (
+            <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
+              <LayerIcon id={modeIcon(m)} />{m.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {extras[open]}
       {scale && unit && (
         <div className="mode-legend">
           <span>{formatValue(scale.min, unit, true, money)}</span>

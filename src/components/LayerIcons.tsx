@@ -33,6 +33,24 @@ const ICONS = {
       <path d="M6.6 12.6c3.4.9 7.4.9 10.8 0" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" strokeLinecap="round" />
     </>
   ),
+  // A candle and its flame: belief and the bonds of society, no single creed
+  faith: (
+    <>
+      <path d="M12 2.4c1.9 2.3 2.6 3.9 2.6 5.2a2.6 2.6 0 0 1-5.2 0c0-1.3.7-2.9 2.6-5.2z" />
+      <path d="M11.4 10.6h1.2v1.4h-1.2z" />
+      <path d="M9.2 12.2h5.6v7.4H9.2z" />
+      <path d="M5.4 19.4h13.2c0 1.3-1.1 2.2-2.4 2.2H7.8c-1.3 0-2.4-.9-2.4-2.2z" />
+    </>
+  ),
+  // Two swords crossed
+  military: (
+    <>
+      <path d="M4.2 3l10.4 10.4-1.2 1.2L3 4.2V3zM19.8 3 9.4 13.4l1.2 1.2L21 4.2V3z" />
+      <path d="M8.6 14.8l1.2-1.2 1.6 1.6-1.2 1.2zM15.4 14.8l-1.2-1.2-1.6 1.6 1.2 1.2z" />
+      <path d="M7.4 14.4l2.2 2.2-1.6 1.6-2.2-2.2zM16.6 14.4l-2.2 2.2 1.6 1.6 2.2-2.2z" />
+      <path d="M5.8 18.4l-2 2M18.2 18.4l2 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
   // A thunderbolt
   energy: <path d="M14 2.2 4.6 13.6h6.2l-1.6 8.2 10.2-12.4h-6.4z" />,
   // A ringed planet with a star
