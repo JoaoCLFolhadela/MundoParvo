@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run check && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "data": "node scripts/fetch-indicators.mjs",
-    "cities": "node scripts/fetch-cities.mjs"
+    "cities": "node scripts/fetch-cities.mjs",
+    "check": "node scripts/check-ledgers.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",

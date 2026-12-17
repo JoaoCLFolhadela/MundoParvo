@@ -45,34 +45,31 @@ const KOPPEN: Source = {
   url: 'https://en.climate-data.org/europe/germany-232/',
 };
 
-const BWI_2022: Source = {
-  name: 'Thünen Institute, National Forest Inventory 2022 (Oct 2024)',
-  url: 'https://thuenen.de/media/ti/Newsroom/Presse/Pressemitteilungen/2024/2024-10-08_Bundeswaldinventur_2022/2024-10-08_PM_BWI.pdf',
-};
 
-const BMUV_NATURA: Source = {
-  name: 'Federal Environment Ministry: Natura 2000',
-  url: 'https://www.bundesumweltministerium.de/themen/naturschutz-artenvielfalt/naturschutz-biologische-vielfalt/gebietsschutz-und-vernetzung/natura-2000',
-};
 
-const UBA_PROTECTED: Source = {
-  name: 'Umweltbundesamt, indicator BD-R-3 (area protection)',
-  url: 'https://www.umweltbundesamt.de/node/109991',
-};
 
 const DESTATIS_POWER: Source = {
   name: 'Destatis / AGEB, gross electricity generation (Oct 2026)',
   url: 'https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Energie/Erzeugung/Tabellen/bruttostromerzeugung.html',
 };
 
-const ISE_2025: Source = {
-  name: 'Fraunhofer ISE, public electricity generation 2025',
-  url: 'https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2026/oeffentliche-stromerzeugung-2025-wind-und-solar-erstmals-als-doppelspitze.html',
-};
 
 const BERLIN_9120: Source = {
   name: 'DWD climate normals 1991–2020, Berlin-Tempelhof, via WetterKontor',
   url: 'https://www.wetterkontor.de/de/klima/klima2.asp?land=de&stat=10384',
+};
+
+const EUROSTAT_PROTECTED: Source = {
+  name: 'Eurostat, protected areas (env_bio4), 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
+};
+const WIKI_EEZ: Source = {
+  name: 'Wikipedia: Exclusive economic zone of Germany',
+  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone_of_Germany',
+};
+const THUENEN_BWI: Source = {
+  name: 'Thünen Institute, National Forest Inventory 2022, press release (Oct 2024)',
+  url: 'https://thuenen.de/media/ti/Newsroom/Presse/Pressemitteilungen/2024/2024-10-08_Bundeswaldinventur_2022/2024-10-08_PM_BWI.pdf',
 };
 
 export const geography: Geography = {
@@ -113,6 +110,13 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
+          label: 'Sea zone (EEZ)',
+          value: '32,982 km²',
+          confidence: 'estimate',
+          note: 'Beyond the 12-mile coastal sea: about 70% in the North Sea, 29% in the Baltic. Small, as both seas are shared with close neighbours.',
+          source: WIKI_EEZ,
+        },
+        {
           label: 'Highest point',
           value: '2,962 m',
           confidence: 'estimate',
@@ -133,14 +137,7 @@ export const geography: Geography = {
           label: 'Longest river',
           value: 'Rhine, 865 km',
           confidence: 'estimate',
-          note: 'Length within Germany; about 1,230 km in total, from the Swiss Alps to the North Sea.',
-          source: RIVERS,
-        },
-        {
-          label: 'Elbe / Danube',
-          value: '727 / 647 km',
-          confidence: 'estimate',
-          note: 'Lengths within Germany. The Danube rises in the Black Forest and runs over 2,800 km to the Black Sea.',
+          note: 'Length within Germany; about 1,230 km in total, from the Swiss Alps to the North Sea. Next come the Elbe (727 km in Germany) and the Danube (647 km), which rises in the Black Forest and runs over 2,800 km to the Black Sea.',
           source: RIVERS,
         },
       ],
@@ -190,11 +187,11 @@ export const geography: Geography = {
           source: RECORD_LOW,
         },
         {
-          label: '2021 floods',
-          value: '> 180 deaths',
+          label: 'Main hazard',
+          value: 'Floods',
           year: '2021',
           confidence: 'official',
-          note: 'Heavy rain on 14–15 July 2021, worst in the Ahr valley; Rhineland-Palatinate and North Rhine-Westphalia. Damage put at €8.5 bn by the insurers’ association GDV.',
+          note: 'The July 2021 floods killed more than 180 people, worst in the Ahr valley (Rhineland-Palatinate and North Rhine-Westphalia). Damage put at €8.5 bn by the insurers’ association GDV. Droughts and heat waves are growing too.',
           source: BPB_FLOOD,
         },
       ],
@@ -233,12 +230,12 @@ export const geography: Geography = {
           source: DESTATIS_LAND,
         },
         {
-          label: 'Forest as carbon',
-          value: 'Net source',
-          year: '2017–2022',
+          label: 'Commonest tree',
+          value: 'Pine',
+          year: '2022',
           confidence: 'official',
-          note: 'Storms, drought and bark beetles turned the forest from a carbon sink into a source. Spruce lost about 460,000 ha since 2012; pine is now the most common tree.',
-          source: BWI_2022,
+          note: '2.4 M ha. Pine overtook spruce (2.3 M ha), after storms, drought and bark beetles killed about 460,000 ha of spruce since 2012. The forest turned from a carbon sink into a source (2017–2022). Beech covers 16.6%, oak 11.5%.',
+          source: THUENEN_BWI,
         },
         {
           label: 'Agricultural land',
@@ -249,19 +246,12 @@ export const geography: Geography = {
           source: DESTATIS_LAND,
         },
         {
-          label: 'Natura 2000 (land)',
-          value: '15.5%',
+          label: 'Protected land',
+          value: '39.1%',
+          year: '2024',
           confidence: 'official',
-          note: 'Over 4,500 habitat sites and 742 bird areas, partly overlapping; about 45% of German seas are also covered.',
-          source: BMUV_NATURA,
-        },
-        {
-          label: 'Strictly protected',
-          value: '4.6%',
-          year: '2020',
-          confidence: 'official',
-          note: 'Nature reserves and national parks, 1.63 million ha; up from 3.2% in 2000.',
-          source: UBA_PROTECTED,
+          note: 'Share of land under Natura 2000 or national protection, counted once; much of it is loosely protected landscape. Natura 2000 alone covers 15.5% (BMUV); nature reserves and national parks 4.6% (UBA, 2020).',
+          source: EUROSTAT_PROTECTED,
         },
         {
           label: 'Renewable electricity',
@@ -272,19 +262,11 @@ export const geography: Geography = {
           source: DESTATIS_POWER,
         },
         {
-          label: 'Wind power',
-          value: '132 TWh',
+          label: 'Top power source',
+          value: 'Wind, 26.3%',
           year: '2025',
-          confidence: 'estimate',
-          note: 'Net public generation, the largest single source: about 106 TWh onshore, 26 TWh offshore. Solar (about 87 TWh) overtook lignite for the first time.',
-          source: ISE_2025,
-        },
-        {
-          label: 'Coal power',
-          value: '20.3%',
-          year: '2025',
-          confidence: 'computed',
-          note: 'Lignite 14.5% + hard coal 5.8% of gross generation. Natural gas added 17.1%.',
+          confidence: 'official',
+          note: 'Share of gross generation. Solar followed with 18.1%, then natural gas 17.1% and lignite 14.5%; coal in all 20.3%. Fraunhofer ISE counts 132 TWh of wind, 26 TWh offshore.',
           source: DESTATIS_POWER,
         },
       ],

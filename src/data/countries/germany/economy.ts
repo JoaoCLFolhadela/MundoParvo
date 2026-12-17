@@ -50,9 +50,10 @@ const FITCH_2026: Source = {
   url: 'https://www.deutsche-finanzagentur.de/fileadmin/user_upload/Finanzagentur/pdf/ratingberichte/20261113_Fitch_Ratings.pdf',
 };
 
-const MONOPOLKOMMISSION_2026: Source = {
-  name: 'Monopolkommission, Competition 2026',
-  url: 'https://www.monopolkommission.de/en/publications/main-reports/competition-2026-towards-a-competition-oriented-economic-policy',
+
+const EUROSTAT_SIZE_2023: Source = {
+  name: 'Eurostat, business economy by firm size, 2023',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
 export const economy: StatSection[] = [
@@ -174,13 +175,15 @@ export const economy: StatSection[] = [
       bars: [
         {
           title: 'Who makes the business economy',
-          year: '2024',
+          year: '2023',
           confidence: 'official',
-          source: MONOPOLKOMMISSION_2026,
-          note: 'Share of the value added of all firms made in Germany by the 100 largest (ranked by domestic value added). Down from about 19% in 1980.',
+          source: EUROSTAT_SIZE_2023,
+          note: 'Share of value added in the business economy by firm size (people employed). Micro firms have under 10.',
           segments: [
-            { label: '100 largest firms', value: 13.9, color: '#8c3b2e' },
-            { label: 'All other firms', value: 86.1, color: '#a8a27a' },
+            { label: 'Large (250+)', value: 54.0, color: '#8c3b2e' },
+            { label: 'Medium (50–249)', value: 15.3, color: '#c98b3a' },
+            { label: 'Small (10–49)', value: 16.3, color: '#a8a27a' },
+            { label: 'Micro', value: 14.4, color: '#6f7a5a' },
           ],
         },
       ],
@@ -194,12 +197,12 @@ export const economy: StatSection[] = [
           source: DESTATIS_GDP_2025,
         },
         {
-          label: '100 largest firms',
-          value: '13.9%',
-          year: '2024',
-          confidence: 'official',
-          note: 'About €309 bn of the €2,227 bn value added by all firms, in real terms. Value added, not sales.',
-          source: MONOPOLKOMMISSION_2026,
+          label: 'Large firms',
+          value: '54.0%',
+          year: '2023',
+          confidence: 'computed',
+          note: 'Share of business value added made by firms with 250 or more people: €1,542 bn of €2,856 bn. The 100 largest alone make 13.9% of all firms’ value added, down from about 19% in 1980 (Monopolkommission, 2024).',
+          source: EUROSTAT_SIZE_2023,
         },
       ],
     },

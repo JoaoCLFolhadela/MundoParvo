@@ -84,6 +84,7 @@ show it as an indicative ratio, marked as computed.
 | [UN World Population Prospects 2024](https://population.un.org/wpp/) | Population, age, fertility, projections to 2100 | CSV; Data Portal API | Token for the API | CC BY 3.0 IGO |
 | [World Bank WDI](https://data.worldbank.org) | `SP.POP.*` indicators | v2 API | No | CC BY 4.0 |
 | [Our World in Data chart API](https://owid-docs.readthedocs.io/projects/etl/api/chart-api/) | ~5,000 cleaned indicators | `ourworldindata.org/grapher/{slug}.csv` | No | CC BY 4.0 (some third-party series blocked) |
+| [Eurostat](https://ec.europa.eu/eurostat/databrowser/) | Same figure for every EU country: median age and age bands (`demo_pjanind`), residents by citizenship (`migr_pop1ctz`) and birthplace (`migr_pop3ctb`), value added by firm size (`sbs_sc_ovw`), protected land (`env_bio4`) | JSON API `ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}` | No | CC BY 4.0 |
 
 ### Culture and character
 

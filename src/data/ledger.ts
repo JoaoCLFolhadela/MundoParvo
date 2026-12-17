@@ -1,0 +1,151 @@
+import type { CountryProfile, StatSection } from './types';
+
+/**
+ * The ledger template: the rows every charted country must fill, in this order.
+ * Add a row here first, then fill it for every country; `npm run check` (run
+ * before every build) fails if any country is missing a row or has an extra one.
+ * Country-specific detail belongs in a row's `note`, not in a new row.
+ */
+interface SectionTemplate {
+  title: string;
+  stats: string[];
+  bars?: string[];
+  /** Exact number of list items (e.g. the five largest foreign groups) */
+  items?: number;
+  companies?: number;
+}
+
+export const LEDGER = {
+  economy: [
+    {
+      title: 'Treasury',
+      stats: [
+        'GDP (nominal)', 'GDP per person', 'Real GDP growth', 'Public debt', 'Budget balance',
+        'Unemployment', 'Inflation (CPI)', 'Exports', 'Credit rating (Fitch)', 'Currency',
+      ],
+    },
+    {
+      title: 'Great companies',
+      stats: ['Top 5 firms', 'Large firms'],
+      bars: ['Who makes the business economy'],
+      companies: 5,
+    },
+  ],
+  population: [
+    {
+      title: 'Census',
+      stats: ['Population', 'Foreign residents', 'Births minus deaths', 'Net migration', 'Median age', 'Aged 65 and over'],
+      bars: ['Age structure'],
+    },
+    {
+      title: 'Peoples',
+      stats: ['Born abroad', 'Largest foreign group'],
+      bars: ['Residents by citizenship'],
+      items: 5,
+    },
+    {
+      title: 'Standard of living',
+      stats: ['Human Development Index', 'Life expectancy at birth', 'Minimum wage', 'Avg. monthly pay', 'At risk of poverty'],
+    },
+  ],
+  geography: [
+    {
+      title: 'Territory',
+      stats: ['Total area', 'Neighbours', 'Land border', 'Coastline', 'Sea zone (EEZ)', 'Highest point', 'Lowest point', 'Longest river'],
+    },
+    {
+      title: 'Climate',
+      stats: ['Köppen type', 'Mean temperature', 'Rainfall', 'Record high', 'Record low', 'Main hazard'],
+    },
+    { title: 'Terrain', stats: ['Mean elevation'], items: 6 },
+    {
+      title: 'Land & resources',
+      stats: ['Forest cover', 'Commonest tree', 'Agricultural land', 'Protected land', 'Renewable electricity', 'Top power source'],
+      items: 6,
+    },
+  ],
+  customs: { title: 'Customs', stats: ['Languages', 'Religion', 'National day', 'UNESCO World Heritage sites'] },
+  laws: [
+    'Same-sex marriage', 'Abortion', "Women's rights", 'Gender self-identification', 'Assisted dying',
+    'Drug possession', 'Face coverings', 'Citizenship', 'Family reunification', 'Death penalty',
+  ],
+  temperament: ['powerDistance', 'individualism', 'achievement', 'uncertainty', 'longTerm', 'indulgence', 'trust'],
+  /** Minimum list lengths */
+  min: { landscapes: 6, heritageSites: 6, dishes: 6, music: 5, history: 12, traits: 5, ideas: 5, powerHolders: 4, parties: 4, facts: 30 },
+} satisfies {
+  economy: SectionTemplate[];
+  population: SectionTemplate[];
+  geography: SectionTemplate[];
+  customs: SectionTemplate;
+  laws: string[];
+  temperament: string[];
+  min: Record<string, number>;
+};
+
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+function checkSections(where: string, got: StatSection[], want: SectionTemplate[], out: string[]) {
+  const titles = got.map((s) => s.title);
+  if (!same(titles, want.map((s) => s.title))) out.push(`${where}: sections are [${titles.join(', ')}], expected [${want.map((s) => s.title).join(', ')}]`);
+  for (const t of want) {
+    const s = got.find((x) => x.title === t.title);
+    if (s) checkSection(`${where} › ${t.title}`, s, t, out);
+  }
+}
+
+function checkSection(where: string, s: StatSection, t: SectionTemplate, out: string[]) {
+  const labels = (s.stats ?? []).map((x) => x.label);
+  if (!same(labels, t.stats)) {
+    const missing = t.stats.filter((l) => !labels.includes(l));
+    const extra = labels.filter((l) => !t.stats.includes(l));
+    out.push(`${where}: rows differ${missing.length ? `; missing [${missing.join(', ')}]` : ''}${extra.length ? `; extra [${extra.join(', ')}]` : ''}${!missing.length && !extra.length ? '; order differs' : ''}`);
+  }
+  const bars = (s.bars ?? []).map((b) => b.title);
+  if (!same(bars, t.bars ?? [])) out.push(`${where}: bars are [${bars.join(', ')}], expected [${(t.bars ?? []).join(', ')}]`);
+  if ((s.items?.length ?? 0) !== (t.items ?? 0)) out.push(`${where}: ${s.items?.length ?? 0} list items, expected ${t.items ?? 0}`);
+  if ((s.companies?.length ?? 0) !== (t.companies ?? 0)) out.push(`${where}: ${s.companies?.length ?? 0} companies, expected ${t.companies ?? 0}`);
+  for (const x of s.stats ?? []) {
+    if (!x.value.trim()) out.push(`${where} › ${x.label}: empty value`);
+    if (x.confidence === 'estimate' && !x.source) out.push(`${where} › ${x.label}: an estimate needs a source`);
+  }
+}
+
+/** Every way `c` departs from the ledger template; empty when it matches. */
+export function checkLedger(c: CountryProfile): string[] {
+  const out: string[] = [];
+  const atLeast = (what: string, n: number, min: number) => n < min && out.push(`${what}: ${n}, need at least ${min}`);
+  const L = LEDGER;
+  checkSections('Economy', c.economy, L.economy, out);
+  checkSections('Population', c.population, L.population, out);
+  checkSections('Land', c.geography.sections, L.geography, out);
+  checkSection('Culture › Customs', c.culture.customs, L.customs, out);
+
+  const p = c.politics;
+  const laws = p.laws.map((l) => l.topic);
+  if (!same(laws, L.laws)) out.push(`Politics › laws are [${laws.join(', ')}], expected [${L.laws.join(', ')}]`);
+  if (!p.systemDefinition) out.push('Politics: no system definition');
+  for (const [k, l] of [['Head of state', p.headOfState], ['Head of government', p.headOfGovernment]] as const) {
+    if (!l.portrait || !l.bio || !l.wiki) out.push(`Politics › ${k}: needs portrait, bio and wiki link`);
+  }
+  atLeast('Politics › parties', p.parliament.parties.length, L.min.parties);
+  atLeast('Politics › who holds power', p.power?.holders.length ?? 0, L.min.powerHolders);
+  atLeast('Politics › ideas', p.ideas.length, L.min.ideas);
+
+  const cu = c.culture;
+  const dims = cu.behaviour.dimensions.map((d) => d.id);
+  if (!same(dims, L.temperament)) out.push(`Culture › temperament is [${dims.join(', ')}], expected [${L.temperament.join(', ')}]`);
+  for (const d of cu.behaviour.dimensions) if (!d.example) out.push(`Culture › temperament › ${d.name}: no example`);
+  if (!cu.heritage) out.push('Culture: no heritage sites');
+  else atLeast('Culture › heritage sites', cu.heritage.sites.length, L.min.heritageSites);
+  if (!cu.gastronomy.ranking) out.push('Culture › gastronomy: no ranking');
+  atLeast('Culture › dishes', cu.gastronomy.dishes.length, L.min.dishes);
+  for (const d of cu.gastronomy.dishes) if (!d.image) out.push(`Culture › dishes › ${d.name}: no photo`);
+  atLeast('Culture › music', cu.music.length, L.min.music);
+  atLeast('Culture › chronicle', cu.history.length, L.min.history);
+  atLeast('Culture › traits', cu.behaviour.traits.length, L.min.traits);
+
+  atLeast('Land › landscapes', c.geography.landscapes?.length ?? 0, L.min.landscapes);
+  if (!c.geography.climateNormals) out.push('Land: no climate chart');
+  atLeast('Fact of the day pool', c.facts.length, L.min.facts);
+  return out;
+}
