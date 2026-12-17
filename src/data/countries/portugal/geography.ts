@@ -45,24 +45,25 @@ const PORDATA_FOREST: Source = {
   url: 'https://www.pordata.pt/en/europe/forest+area+in+the+total+area+of+the+country+(percentage)-3626',
 };
 
-const IFN6: Source = {
-  name: '6th National Forest Inventory (ICNF), via Portuguese Government',
-  url: 'https://portugal.gov.pt/gc21/comunicacao/comunicados/6-inventario-florestal-nacional-esta-concluido',
-};
 
 const IFN6_DN: Source = {
   name: '6th National Forest Inventory, via Diário de Notícias / Lusa',
   url: 'https://www.dn.pt/lusa/interior/sobreiro-e-azinheira-ocupam-a-maior-area-de-floresta-em-portugal---inventario-11056705.html',
 };
 
-const GOV_PROTECTED: Source = {
-  name: 'Portuguese Government (Nov 2023)',
-  url: 'https://portugal.gov.pt/gc23/comunicacao/comunicados/portugal-continental-tem-348-da-superficie-terrestre-com-estatuto-de-protecao',
-};
 
 const APREN_2025: Source = {
   name: 'APREN, 2025 electricity review (Jan 2026)',
   url: 'https://www.apren.pt/wp-content/uploads/2026/01/PR-APREN-Analise-2025.pdf',
+};
+
+const EUROSTAT_PROTECTED: Source = {
+  name: 'Eurostat, protected areas (env_bio4), 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
+};
+const EMAPS_2025: Source = {
+  name: 'Electricity Maps, grid review 2025: Portugal',
+  url: 'https://www.electricitymaps.com/grid-in-review-2025/portugal',
 };
 
 export const geography: Geography = {
@@ -77,20 +78,14 @@ export const geography: Geography = {
           indicator: 'area',
           value: '92,226 km²',
           confidence: 'official',
-          note: '92,225.61 km²: mainland 89,102.14, Azores 2,321.96, Madeira 801.51.',
+          note: '92,225.61 km²: mainland 89,102.14, Azores 2,321.96, Madeira 801.51. The islands make 3.4% of the total.',
           source: INE_AREA,
         },
         {
-          label: 'Islands share',
-          value: '3.4%',
-          confidence: 'computed',
-          note: '(2,321.96 + 801.51) ÷ 92,225.61 = 3,123.47 km² of islands, about 3.4% of the total.',
-        },
-        {
-          label: 'Coastline',
-          value: '1,793 km',
-          confidence: 'estimate',
-          note: 'Measured lengths vary a lot with method; the EU Blue Economy Observatory gives about 2,500 km including the islands.',
+          label: 'Neighbours',
+          value: '1 country',
+          confidence: 'official',
+          note: 'Spain, on the east and north. Everywhere else is the Atlantic.',
           source: FACTBOOK,
         },
         {
@@ -101,7 +96,14 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Exclusive economic zone',
+          label: 'Coastline',
+          value: '1,793 km',
+          confidence: 'estimate',
+          note: 'Measured lengths vary a lot with method; the EU Blue Economy Observatory gives about 2,500 km including the islands.',
+          source: FACTBOOK,
+        },
+        {
+          label: 'Sea zone (EEZ)',
           value: '1.7 M km²',
           confidence: 'official',
           note: 'About 18 times the land area, one of the largest EEZs in Europe. A continental-shelf claim under UN review could take the sea area under Portuguese jurisdiction to about 4.1 million km².',
@@ -111,18 +113,15 @@ export const geography: Geography = {
           label: 'Highest point',
           value: '2,351 m',
           confidence: 'estimate',
-          note: 'Mount Pico (Ponta do Pico), a volcano on Pico island in the Azores.',
+          note: 'Mount Pico (Ponta do Pico), a volcano on Pico island in the Azores. On the mainland: Torre, 1,993 m, the summit plateau of the Serra da Estrela.',
           source: FACTBOOK,
         },
         {
-          label: 'Highest (mainland)',
-          value: '1,993 m',
+          label: 'Lowest point',
+          value: '0 m',
           confidence: 'estimate',
-          note: 'Torre, the summit plateau of the Serra da Estrela.',
-          source: {
-            name: 'Wikipedia: Torre (Serra da Estrela)',
-            url: 'https://en.wikipedia.com/wiki/Torre_(Serra_da_Estrela)',
-          },
+          note: 'The Atlantic Ocean.',
+          source: FACTBOOK,
         },
         {
           label: 'Longest river',
@@ -139,36 +138,27 @@ export const geography: Geography = {
         'Mediterranean with an Atlantic twist: wet, green north; hot, dry south; mild oceanic islands.',
       stats: [
         {
-          label: 'Köppen type (mainland)',
+          label: 'Köppen type',
           value: 'Csa / Csb',
           confidence: 'official',
-          note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast.',
+          note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast. The Azores are mostly temperate oceanic (Cfb), wet all year; Madeira is subtropical-Mediterranean.',
           source: IPMA_CLIMATE,
         },
         {
-          label: 'Köppen type (islands)',
-          value: 'Cfb / Csa–Csb',
-          confidence: 'estimate',
-          note: 'Azores mostly temperate oceanic, wet all year; Madeira subtropical-Mediterranean, Funchal averages 20.0 °C (IPMA 1991–2020).',
-        },
-        {
-          label: 'Mean temp. (mainland)',
+          label: 'Mean temperature',
           value: '16.5 °C',
           year: '2025',
           confidence: 'official',
-          note: '16.47 °C, +0.81 °C above the 1991–2020 normal; 5th warmest year since 1931.',
+          note: 'Mainland: 16.47 °C, +0.81 °C above the 1991–2020 normal; 5th warmest year since 1931. Yearly means run from 7 °C in the high interior north to 18 °C on the southern coast.',
           source: IPMA_2025,
         },
         {
-          label: 'Rain, Porto / Faro',
-          value: '1,147 / 455 mm',
-          year: '1991–2020',
+          label: 'Rainfall',
+          value: '1,065 mm',
+          year: '2025',
           confidence: 'official',
-          note: 'Annual normals for Porto (Pedras Rubras) and Faro. Minho is the wettest region, interior Baixo Alentejo the driest.',
-          source: {
-            name: 'IPMA climate normals 1991–2020',
-            url: 'https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/',
-          },
+          note: 'Mainland: 245 mm above the 1991–2020 normal of about 819 mm; 3rd wettest year since 1931. A normal year brings 1,147 mm to Porto and 455 mm to Faro.',
+          source: IPMA_2025,
         },
         {
           label: 'Record high',
@@ -186,11 +176,11 @@ export const geography: Geography = {
           source: IPMA_EXTREMES,
         },
         {
-          label: 'Burned area',
-          value: '270,000 ha',
+          label: 'Main hazard',
+          value: 'Wildfires',
           year: '2025',
           confidence: 'estimate',
-          note: 'Preliminary, to 30 November. 4th worst year this century; hot, dry summers make wildfires a recurring threat.',
+          note: 'About 270,000 ha burned in 2025 (preliminary, to 30 November), the 4th worst year this century. Hot, dry summers make fires a yearly threat.',
           source: {
             name: 'Diário de Notícias (Dec 2025)',
             url: 'https://www.dn.pt/sociedade/mesmo-com-menos-fogos-2025-foi-o-quarto-pior-ano-deste-sculo-em-rea-ardida',
@@ -209,14 +199,6 @@ export const geography: Geography = {
           confidence: 'estimate',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature range',
-          value: '7–18 °C',
-          year: '1961–1990',
-          confidence: 'official',
-          note: 'Annual mean from the high interior north and centre to the southern coast.',
-          source: IPMA_CLIMATE,
-        },
       ],
       items: [
         { name: 'Serra da Estrela', detail: 'Highest mainland range, glacial valleys, the only ski slopes in Portugal.' },
@@ -224,6 +206,7 @@ export const geography: Geography = {
         { name: 'Marão & Alvão', detail: 'Ranges that cut the humid coast off from dry Trás-os-Montes.' },
         { name: 'Serra de Monchique', detail: 'Wooded hills shielding the Algarve from the north.' },
         { name: 'Alentejo peneplain', detail: 'Low, wide plains of wheat, cork oak and olive groves.' },
+        { name: 'Douro valley', detail: 'Steep schist slopes terraced for the vines of port wine.' },
       ],
     },
     {
@@ -239,28 +222,12 @@ export const geography: Geography = {
           source: PORDATA_FOREST,
         },
         {
-          label: 'Montado (cork & holm oak)',
-          value: '1.06 million ha',
+          label: 'Commonest tree',
+          value: 'Eucalyptus',
           year: '2015',
           confidence: 'official',
-          note: 'Largest forest type. Reference year of the 6th National Forest Inventory (published 2019).',
-          source: IFN6,
-        },
-        {
-          label: 'Eucalyptus',
-          value: '844,000 ha',
-          year: '2015',
-          confidence: 'official',
-          note: 'About 26% of mainland forest; feeds the pulp and paper industry.',
+          note: '844,000 ha, about 26% of mainland forest; it feeds the pulp and paper industry. Cork and holm oak together (the montado) cover 1.06 M ha, maritime pine 714,000 ha. 6th National Forest Inventory, reference year 2015.',
           source: IFN6_DN,
-        },
-        {
-          label: 'Maritime pine',
-          value: '714,000 ha',
-          year: '2015',
-          confidence: 'official',
-          note: 'Down on the previous inventory (2010).',
-          source: IFN6,
         },
         {
           label: 'Agricultural land',
@@ -275,11 +242,11 @@ export const geography: Geography = {
         },
         {
           label: 'Protected land',
-          value: '22.5%',
-          year: '2023',
+          value: '22.6%',
+          year: '2024',
           confidence: 'official',
-          note: 'National protected areas plus Natura 2000. Adding Ramsar sites, biosphere reserves and geoparks: 34.8%.',
-          source: GOV_PROTECTED,
+          note: 'Share of land under Natura 2000 or national protection, counted once. Adding Ramsar sites, biosphere reserves and geoparks: 34.8% of the mainland (Portuguese Government, 2023).',
+          source: EUROSTAT_PROTECTED,
         },
         {
           label: 'Renewable electricity',
@@ -288,6 +255,14 @@ export const geography: Geography = {
           confidence: 'official',
           note: 'Share of mainland electricity generation (48.9 TWh). Renewables covered 68% of consumption.',
           source: APREN_2025,
+        },
+        {
+          label: 'Top power source',
+          value: 'Wind, 30.3%',
+          year: '2025',
+          confidence: 'estimate',
+          note: 'Share of electricity produced in Portugal. Hydro followed with 27.7%, gas 16.9% and solar 13.8%.',
+          source: EMAPS_2025,
         },
       ],
       items: [

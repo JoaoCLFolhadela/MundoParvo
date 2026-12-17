@@ -66,11 +66,23 @@ Every figure carries a `confidence` flag, shown as a coloured seal in the UI:
 
 …and, where possible, a `source` link and a `year`.
 
+### Every country fills the same ledger
+
+`src/data/ledger.ts` lists the rows every country must show, section by section and in order
+(e.g. Territory: Total area, Neighbours, Land border, Coastline, Sea zone (EEZ), Highest point,
+Lowest point, Longest river), plus the law topics, temperament axes and minimum list lengths.
+`npm run check` compares every country against it and runs before every build, so a country
+with a missing, extra or renamed row fails the build. Country-specific detail goes in a row's
+`note`, never in a new row. To add a row, add it to the template and fill it for every country.
+Where Eurostat has a figure for every EU country (median age, citizenship, born abroad, firm
+size, protected land) prefer it, so countries compare like for like.
+
 ### Adding a country
 
 1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
 2. Set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
 3. Import its `index.ts` in `src/data/index.ts`.
+4. Run `npm run check` until it reports that the country matches the ledger template.
 
 ## Ideas for next steps
 

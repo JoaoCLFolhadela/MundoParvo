@@ -8,21 +8,9 @@ const DESTATIS_POP_2025: Source = {
   name: 'Destatis press release (Jun 2026)',
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_203_124.html',
 };
-const DESTATIS_AGE_GROUPS_2025: Source = {
-  name: 'Destatis, population by age group 2025',
-  url: 'https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/Tabellen/liste-altersgruppen-basis-2022.html',
-};
 const DESTATIS_65_PLUS: Source = {
   name: 'Destatis, older people',
   url: 'https://destatis.de/DE/Themen/Querschnitt/Demografischer-Wandel/Aeltere-Menschen/bevoelkerung-ab-65-j.html',
-};
-const DESTATIS_AVG_AGE: Source = {
-  name: 'Destatis press release (Oct 2026)',
-  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_N067_12.html',
-};
-const DESTATIS_ORIGIN_2025: Source = {
-  name: 'Destatis microcensus, press release (Apr 2026)',
-  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26%5F128%5F125.html',
 };
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
@@ -45,6 +33,15 @@ const DESTATIS_POVERTY_2025: Source = {
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_039_63.html',
 };
 
+const EUROSTAT_CITIZENSHIP_2025: Source = {
+  name: 'Eurostat, residents by citizenship and birthplace, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
+};
+const EUROSTAT_AGE_2025: Source = {
+  name: 'Eurostat, population structure, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
+};
+
 export const population: StatSection[] = [
     {
       title: 'Census',
@@ -53,20 +50,20 @@ export const population: StatSection[] = [
         { label: 'Foreign residents', value: '12.4 M (14.9%)', year: '2025', confidence: 'official', note: '12,430,895 people without German citizenship on 31 Dec 2025.', source: DESTATIS_POP_TABLE_2025 },
         { label: 'Births minus deaths', value: '−352,000', year: '2025', confidence: 'official', note: 'Largest gap since the war. 654,241 births; about 1.01 M deaths.', source: DESTATIS_POP_2025 },
         { label: 'Net migration', value: '+235,000', year: '2025', confidence: 'official', note: 'Down from +430,000 in 2024; no longer enough to offset the gap.', source: DESTATIS_POP_2025 },
-        { label: 'Average age', value: '45.0 years', year: '2025', confidence: 'official', note: 'Up from 43.9 in 2011.', source: DESTATIS_AVG_AGE },
+        { label: 'Median age', value: '45.5 years', year: '2025', confidence: 'official', note: 'Half the people are older. Destatis puts the average age at 45.0 in 2025, up from 43.9 in 2011.', source: EUROSTAT_AGE_2025 },
         { label: 'Aged 65 and over', value: '23%', year: '2025', confidence: 'official', note: 'About 19.3 million people.', source: DESTATIS_65_PLUS },
       ],
       bars: [
         {
           title: 'Age structure',
           year: '2025',
-          confidence: 'computed',
-          source: DESTATIS_AGE_GROUPS_2025,
-          note: 'Destatis age bands: 20–59 = 24.2% (20–39) + 26.3% (40–59); 60+ = 23.9% (60–79) + 7.0% (80+).',
+          confidence: 'official',
+          source: EUROSTAT_AGE_2025,
+          note: 'On 1 January 2025. Destatis bands for 2025: under 20 18.6%, 20–59 50.5%, 60+ 30.9%.',
           segments: [
-            { label: 'Under 20', value: 18.6, color: '#7da64a' },
-            { label: '20–59', value: 50.5, color: '#c98b3a' },
-            { label: '60+', value: 30.9, color: '#8c3b2e' },
+            { label: 'Under 15', value: 13.9, color: '#7da64a' },
+            { label: '15–64', value: 63.4, color: '#c98b3a' },
+            { label: '65+', value: 22.7, color: '#8c3b2e' },
           ],
         },
       ],
@@ -74,32 +71,31 @@ export const population: StatSection[] = [
     {
       title: 'Peoples',
       intro:
-        "Germany does not record ethnicity. Destatis counts origin by 'immigration history' (Einwanderungsgeschichte): people who moved to Germany since 1950, or whose parents both did. It now leads over the older, broader 'migration background' (Migrationshintergrund); people with only one immigrant parent are shown apart.",
+        "Germany does not record ethnicity. Destatis counts origin by 'immigration history' (Einwanderungsgeschichte): people who moved to Germany since 1950, or whose parents both did. The bar and the born-abroad count use Eurostat's citizenship and country-of-birth figures, which every EU country reports the same way.",
       bars: [
         {
-          title: 'Residents by immigration history',
+          title: 'Residents by citizenship',
           year: '2025',
-          confidence: 'official',
-          source: DESTATIS_ORIGIN_2025,
-          note: 'Microcensus, people in private households (82.7 M). Shares as published; they add to 99.9% by rounding.',
+          confidence: 'computed',
+          source: EUROSTAT_CITIZENSHIP_2025,
+          note: 'Share of residents on 1 January 2025. Destatis microcensus by immigration history: none 68.6%, immigrated 19.8%, both parents immigrated 6.5%, one parent 5.0%.',
           segments: [
-            { label: 'No immigration history', value: 68.6, color: '#2f6b5a' },
-            { label: 'Immigrated', value: 19.8, color: '#d9b23d' },
-            { label: 'Both parents immigrated', value: 6.5, color: '#c98b3a' },
-            { label: 'One parent immigrated', value: 5.0, color: '#a8a27a' },
+            { label: 'German', value: 85.2, color: '#2f6b5a' },
+            { label: 'Other EU', value: 5.2, color: '#d9b23d' },
+            { label: 'Non-EU', value: 9.6, color: '#a8a27a' },
           ],
         },
       ],
       stats: [
-        { label: 'With immigration history', value: '21.8 M (26.3%)', year: '2025', confidence: 'official', note: '16.4 M immigrated themselves; 5.4 M are children of two immigrants. 16.0% in 2005.', source: DESTATIS_ORIGIN_2025 },
-        { label: 'Foreign nationals', value: '12.4 M', year: '2025', confidence: 'official', note: 'Only +39,000 in 2025, after +283,000 in 2024. Top-5 counts below are from the same release.', source: DESTATIS_POP_2025 },
+        { label: 'Born abroad', value: '17.2 M (20.5%)', year: '2025', confidence: 'official', note: '17,153,545 people born outside Germany on 1 January 2025. Counting children of two immigrants, 21.8 M (26.3%) have an immigration history (Destatis microcensus), up from 16.0% in 2005.', source: EUROSTAT_CITIZENSHIP_2025 },
+        { label: 'Largest foreign group', value: 'Turkish, 1.39 M', year: '2025', confidence: 'official', note: '1,385,000 Turkish citizens in 2025, about 11% of foreign nationals. Foreign nationals grew only +39,000 in 2025, after +283,000 in 2024. Top-5 counts below are from the same release.', source: DESTATIS_POP_2025 },
       ],
       items: [
-        { name: 'Turkey', detail: '1,385,000 residents (Destatis, end 2025)' },
-        { name: 'Ukraine', detail: '1,167,000 residents (Destatis, end 2025)' },
-        { name: 'Syria', detail: '856,000 residents (Destatis, end 2025)' },
-        { name: 'Romania', detail: '763,000 residents (Destatis, end 2025)' },
-        { name: 'Poland', detail: '700,000 residents (Destatis, end 2025)' },
+        { name: 'Turkey', detail: '1,385,000 residents (Destatis, 2025)' },
+        { name: 'Ukraine', detail: '1,167,000 residents (Destatis, 2025)' },
+        { name: 'Syria', detail: '856,000 residents (Destatis, 2025)' },
+        { name: 'Romania', detail: '763,000 residents (Destatis, 2025)' },
+        { name: 'Poland', detail: '700,000 residents (Destatis, 2025)' },
       ],
     },
     {

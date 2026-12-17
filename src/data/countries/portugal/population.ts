@@ -8,10 +8,6 @@ const INE_AGE_2025: Source = {
   name: 'INE via RTP (Jun 2026)',
   url: 'https://www.rtp.pt/noticias/pais/populacao-residente-em-portugal-atinge-114-milhoes-14-sao-estrangeiros_n1748664',
 };
-const AIMA_RMA_2025: Source = {
-  name: 'AIMA, Migration and Asylum Report 2025',
-  url: 'https://aima.gov.pt/docs/Relatorio_de_Migracoes_e_Asilo_2025.pdf',
-};
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
@@ -33,6 +29,15 @@ const INE_WAGE_Q3_2026: Source = {
   url: 'https://www.comparaja.pt/mercado-trabalho/noticias/salarios-reais-sobem-1-5-face-a-inflacao-em-2026',
 };
 
+const EUROSTAT_CITIZENSHIP_2025: Source = {
+  name: 'Eurostat, residents by citizenship and birthplace, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
+};
+const EUROSTAT_AGE_2025: Source = {
+  name: 'Eurostat, population structure, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
+};
+
 export const population: StatSection[] = [
     {
       title: 'Census',
@@ -41,7 +46,7 @@ export const population: StatSection[] = [
         { label: 'Foreign residents', value: '1.6 M (14%)', year: '2025', confidence: 'official', note: '1,597,539 people; 89.5% of them come from outside the EU.', source: INE_POP_2025 },
         { label: 'Births minus deaths', value: '−34,053', year: '2025', confidence: 'official', source: INE_POP_2025 },
         { label: 'Net migration', value: '+70,862', year: '2025', confidence: 'official', note: 'Migration is the only reason the population grows.', source: INE_POP_2025 },
-        { label: 'Ageing index', value: '188.8', year: '2025', confidence: 'official', note: 'People aged 65+ for every 100 under 15.', source: INE_POP_2025 },
+        { label: 'Median age', value: '45.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. Ageing index 188.8: 189 people aged 65+ for every 100 under 15 (INE, 2025).', source: EUROSTAT_AGE_2025 },
         { label: 'Aged 65 and over', value: '23.3%', year: '2025', confidence: 'computed', note: '100% − 12.4% (under 15) − 64.3% (15–64), both from INE.', source: INE_AGE_2025 },
       ],
       bars: [
@@ -64,20 +69,21 @@ export const population: StatSection[] = [
         "Portugal's census does not record ethnicity. Residents are counted by nationality, and naturalised citizens count as Portuguese. INE estimates and AIMA's residence-permit register give slightly different numbers.",
       bars: [
         {
-          title: 'Residents by nationality',
+          title: 'Residents by citizenship',
           year: '2025',
           confidence: 'computed',
-          source: INE_POP_2025,
+          source: EUROSTAT_CITIZENSHIP_2025,
+          note: 'Share of residents on 1 January 2025. Naturalised citizens count as Portuguese.',
           segments: [
-            { label: 'Portuguese', value: 86.0, color: '#2f6b5a' },
-            { label: 'Brazilian', value: 5.0, color: '#d9b23d' },
-            { label: 'Other foreign', value: 9.0, color: '#a8a27a' },
+            { label: 'Portuguese', value: 86.5, color: '#2f6b5a' },
+            { label: 'Other EU', value: 1.4, color: '#d9b23d' },
+            { label: 'Non-EU', value: 12.1, color: '#a8a27a' },
           ],
         },
       ],
       stats: [
-        { label: 'Brazilian residents', value: '574,195', year: '2025', confidence: 'official', note: 'Largest foreign community: 35.9% of all foreign residents (INE estimate).', source: INE_POP_2025 },
-        { label: 'AIMA register', value: '1,585,854', year: '2025', confidence: 'official', note: 'Foreigners registered by 31 Dec 2025. Includes pending cases and temporary protection. Brazilians: 493,622 (31.1%). Top-5 counts below are AIMA figures as reported by Lusa.', source: AIMA_RMA_2025 },
+        { label: 'Born abroad', value: '2.3 M (20.2%)', year: '2025', confidence: 'official', note: '2,296,974 people born outside Portugal on 1 January 2025, Portuguese citizens born abroad included.', source: EUROSTAT_CITIZENSHIP_2025 },
+        { label: 'Largest foreign group', value: 'Brazilian, 574,195', year: '2025', confidence: 'official', note: '35.9% of all foreign residents (INE estimate). AIMA registered 1,585,854 foreigners by 31 Dec 2025, 493,622 of them Brazilian; the top-5 counts below are AIMA figures as reported by Lusa.', source: INE_POP_2025 },
       ],
       items: [
         { name: 'Brazil', detail: '493,622 residents (AIMA register, 2025)' },

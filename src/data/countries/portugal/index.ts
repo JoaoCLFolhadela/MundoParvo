@@ -14,7 +14,7 @@ export const portugal: CountryProfile = {
   nativeName: 'República Portuguesa',
   capital: 'Lisbon',
   flag,
-  updated: '2026-12-16',
+  updated: '2026-12-17',
 
   economy,
   politics,
