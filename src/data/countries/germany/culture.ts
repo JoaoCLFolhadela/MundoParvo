@@ -1,5 +1,6 @@
 import type { Culture } from '../../types';
 import { heritage } from './heritage';
+import { dress } from './dress';
 // Dish photos: Wikimedia Commons, credited in each dish's tooltip
 import schwarzwaelder from './dishes/schwarzwaelder.jpg';
 import zwiebelrostbraten from './dishes/zwiebelrostbraten.jpg';
@@ -36,6 +37,7 @@ export const culture: Culture = {
       ],
     },
     heritage,
+    dress,
     gastronomy: {
       ranking: {
         rank: 23,

@@ -134,6 +134,20 @@ export interface Politics {
 export type TemperamentId =
   | 'powerDistance' | 'individualism' | 'achievement' | 'uncertainty' | 'longTerm' | 'indulgence' | 'trust';
 
+export interface Dress {
+  name: string;
+  /** Where it is worn, e.g. "Minho" */
+  region: string;
+  /** Bundled image URL */
+  image: string;
+  imageCredit: string;
+  /** Commons file page, for the licence */
+  imagePage: string;
+  /** Shown when the card is opened */
+  detail: string;
+  wiki?: string;
+}
+
 export interface HeritageSite {
   name: string;
   place: string;
@@ -153,6 +167,8 @@ export interface Culture {
   customs: StatSection;
   /** UNESCO World Heritage: the most visited sites, with pictures */
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
+  /** Traditional dress, by region: picture cards like heritage */
+  dress: Dress[];
   gastronomy: {
     /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
     ranking?: { rank: number; of: number; score: number; edition: string; source: Source };

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { Company, CountryProfile, Confidence, HeritageSite, Leader, ShareBar, Stat, StatSection } from '../data/types';
+import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -213,21 +213,33 @@ function CompanyCard({ company: c }: { company: Company }) {
   );
 }
 
-/** UNESCO World Heritage: picture cards; a click shows the story in place. */
-function HeritageCard({ site }: { site: HeritageSite }) {
+interface PictureCardProps {
+  name: string;
+  /** Small italic line under the name */
+  sub: string;
+  detail: string;
+  image: string;
+  imageCredit: string;
+  imagePage: string;
+  wiki?: string;
+  className: string;
+}
+
+/** Picture card (World Heritage, traditional dress); a click shows the story in place. */
+function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className }: PictureCardProps) {
   const [open, setOpen] = useState(false);
   return (
-    <figure className={`heritage${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
-      <img src={site.image} alt={site.name} loading="lazy" />
+    <figure className={`${className}${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
+      <img src={image} alt={name} loading="lazy" />
       <figcaption>
-        <strong>{site.name}</strong>
-        <span>{site.place} · {site.inscribed}</span>
+        <strong>{name}</strong>
+        <span>{sub}</span>
         {open && (
           <>
-            <p>{site.detail}</p>
+            <p>{detail}</p>
             <span className="heritage-credit">
-              Photo: <a href={site.imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{site.imageCredit}</a>
-              {site.wiki && <> · <a href={site.wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
+              Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a>
+              {wiki && <> · <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
             </span>
           </>
         )}
@@ -235,6 +247,12 @@ function HeritageCard({ site }: { site: HeritageSite }) {
     </figure>
   );
 }
+
+const HeritageCard = ({ site }: { site: HeritageSite }) => (
+  <PictureCard {...site} sub={`${site.place} · ${site.inscribed}`} className="heritage" />
+);
+
+const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={dress.region} className="heritage dress" />;
 
 function Section({ section }: { section: StatSection }) {
   return (
@@ -456,6 +474,12 @@ function CultureView({ country }: { country: CountryProfile }) {
               </li>
             ))}
         </ol>
+      </Fold>
+
+      <Fold title="Traditional dress" count={c.dress.length}>
+        <div className="heritage-grid dress-grid">
+          {c.dress.map((d) => <DressCard key={d.name} dress={d} />)}
+        </div>
       </Fold>
 
       <Fold title="Music" count={c.music.length}>
