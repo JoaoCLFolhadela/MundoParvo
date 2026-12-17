@@ -323,10 +323,33 @@ button { font: inherit; cursor: pointer; }
 .dimension-ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-soft); font-style: italic; }
 .stat-meta.flush { padding-left: 0; margin-top: 0.15rem; }
 
-.rank-tag {
-  font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
-  padding: 0 0.4rem; color: #fbf3dd; background: #6b2a1d; border: 1px solid var(--bronze); border-radius: 2px;
+/* World-rank laurel: coin with the rank, wreath by standing; "Nth of M" in a note on hover / tap */
+.laurel {
+  --c1: #b9b3aa; --c2: #6b655e; --c3: #2f2b27; --ct: #f4ede1;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: 2.35rem; height: 2.07rem; margin: -0.25rem 0 -0.2rem -0.45rem; cursor: help; outline: none;
 }
+.laurel.t-bronze { --c1: #ffd9b0; --c2: #b8743a; --c3: #5e3412; --ct: #fff6ea; }
+.laurel.t-silver { --c1: #ffffff; --c2: #c3c8ce; --c3: #666c73; --ct: #1f2327; }
+.laurel.t-gold, .laurel.t-first { --c1: #fff4c4; --c2: #e1b13e; --c3: #85600f; --ct: #33220a; }
+.laurel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.laurel .wreath path { stroke: rgba(30,20,10,0.55); stroke-width: 5; paint-order: stroke; }
+.laurel.t-gold .wreath path, .laurel.t-first .wreath path { stroke: #6e4c0c; }
+.laurel .coin { stroke: var(--wood); stroke-width: 16; }
+.laurel .coin-rim { fill: none; stroke: var(--c1); stroke-width: 7; opacity: 0.55; }
+.laurel .star { stroke: #5c3f08; stroke-width: 9; stroke-linejoin: round; }
+.laurel .star.podium-2 { stroke: #3d4248; }
+.laurel .star.podium-3 { stroke: #4a2810; }
+.laurel .coin-num { font-family: var(--display); font-weight: 700; fill: var(--ct); }
+.laurel-note {
+  display: none; position: absolute; z-index: 7; left: 0.3rem; bottom: calc(100% + 1px);
+  padding: 0.15rem 0.5rem; white-space: nowrap;
+  font-family: var(--display); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--bronze-light); background: var(--wood); border: 1px solid var(--bronze);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4); pointer-events: none; animation: fade 120ms ease-out;
+}
+.laurel.open .laurel-note, .laurel:focus-visible .laurel-note { display: block; }
+@media (hover: hover) { .laurel:hover .laurel-note { display: block; } }
 
 /* ---------- Trends window ---------- */
 .modal-backdrop {
@@ -602,7 +625,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .overview-facts dd { margin: 0; font-weight: 600; }
 .overview-hint { margin: 0.9rem 0 0; text-align: center; font-style: italic; color: var(--ink-soft); font-size: 0.92rem; }
 
-.stat-line > .rank-tag { flex: none; align-self: center; }
+.stat-line > .laurel { flex: none; align-self: center; }
 .trends-btn {
   display: flex; align-items: center; justify-content: center; gap: 0.4rem;
   margin: 0.6rem 0.9rem 0; padding: 0.35rem;

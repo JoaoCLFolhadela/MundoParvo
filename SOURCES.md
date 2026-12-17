@@ -131,3 +131,7 @@ use the `rest_v1` route and keep a fallback.
 - **Share-alike or non-commercial terms** apply to V-Dem, IPU, Hofstede, World Values
   Survey and Freedom House. Fine for a free app, but revisit before any monetisation.
 - **Link only, do not copy:** EIU, TasteAtlas full data, Spotify, OEC API, UNESCO feeds.
+
+## Artwork
+
+- Laurel leaves on the world-rank badge: ["Greek Roman Laurel wreath vector"](https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg) by Dalovar, Wikimedia Commons, CC0. Recoloured and cut into tiers in `src/components/RankLaurel.tsx`.
