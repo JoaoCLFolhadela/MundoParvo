@@ -469,6 +469,8 @@ interface BeltLabel {
   d: string;
   width: number;
   pts: [number, number][];
+  /** Drawn as a filled outline rather than a band */
+  filled: boolean;
 }
 
 /** Name position and angle (from the belt's two ends, never upside down) and its highlight band. */
@@ -488,55 +490,56 @@ function layoutBelts(projection: (p: [number, number]) => [number, number] | nul
     const [lon, lat] = r.line[0];
     const north = projection([lon, lat + 1]);
     const perKm = north ? Math.hypot(north[0] - a[0], north[1] - a[1]) / 111 : 0.03;
-    const d = smoothPath(xy);
-    return [{ r, x, y, angle, d, width: r.km * perKm, pts: xy }];
+    const outline = r.area?.map((p) => projection(p)).filter((p): p is [number, number] => Boolean(p));
+    const d = outline ? smoothPath(outline, true) : smoothPath(xy);
+    return [{ r, x, y, angle, d, width: r.km * perKm, pts: outline ?? xy, filled: Boolean(outline) }];
   });
 }
 
 /** A smooth curve through the points (Catmull-Rom as cubic Béziers), so a belt bends like a brush stroke. */
-function smoothPath(p: [number, number][]) {
+function smoothPath(p: [number, number][], closed = false) {
   const f = (v: number) => v.toFixed(2);
   if (p.length === 1) return `M${f(p[0][0])},${f(p[0][1])}l0.01,0`;
+  const n = p.length;
+  const at = (i: number) => (closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]);
   let d = `M${f(p[0][0])},${f(p[0][1])}`;
-  for (let i = 0; i < p.length - 1; i++) {
-    const p0 = p[i - 1] ?? p[i];
-    const p1 = p[i];
-    const p2 = p[i + 1];
-    const p3 = p[i + 2] ?? p2;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const p0 = at(i - 1);
+    const p1 = at(i);
+    const p2 = at(i + 1);
+    const p3 = at(i + 2);
     d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
   }
-  return d;
+  return closed ? `${d}Z` : d;
 }
 
 /**
- * The picked belt, washed on like watercolour: a few overlapping strokes of slightly different width
- * and offset, with edges roughened by a noise filter, as in hand-drawn atlas maps.
+ * The picked belt, washed on like watercolour: a translucent blue that tints the density beneath
+ * without hiding it (blend mode "color"), a darker rim where the paint pools, and edges roughened by
+ * a noise filter, as on hand-drawn atlas maps.
  */
 function BeltBand({ label, k }: { label?: BeltLabel; k: number }) {
   if (!label) return null;
-  // Its true width, but never thinner than 22 screen pixels so it still shows from orbit
-  const w = Math.max(label.width, 22 / k);
-  const [a, b] = [label.pts[0], label.pts[label.pts.length - 1]];
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  // Unit vector across the belt, for nudging the extra strokes sideways
-  const nx = -(b[1] - a[1]) / len;
-  const ny = (b[0] - a[0]) / len;
-  const strokes = [
-    { width: w, dx: 0, op: 0.34 },
-    { width: w * 0.78, dx: w * 0.09, op: 0.22 },
-    { width: w * 0.62, dx: -w * 0.1, op: 0.2 },
-  ];
+  const xs = label.pts.map((p) => p[0]);
+  const ys = label.pts.map((p) => p[1]);
+  // Brush size: the band's width, never under 22 screen pixels so it still shows from orbit;
+  // for an outline, a share of its size
+  const w = label.filled
+    ? Math.max(Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 0.25, 22 / k)
+    : Math.max(label.width, 22 / k);
+  const paint = label.filled
+    ? { className: 'wash filled', style: { strokeWidth: w * 0.16 } }
+    : { className: 'wash', style: { strokeWidth: w } };
   return (
     <g className="belt-band" pointerEvents="none">
       <filter id="brush" filterUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}>
-        <feTurbulence type="fractalNoise" baseFrequency={(0.45 / w).toFixed(4)} numOctaves={2} seed={7} result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale={w * 0.3} xChannelSelector="R" yChannelSelector="G" result="ragged" />
-        <feGaussianBlur in="ragged" stdDeviation={w * 0.05} />
+        <feTurbulence type="fractalNoise" baseFrequency={(0.7 / w).toFixed(4)} numOctaves={2} seed={7} result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale={w * 0.16} xChannelSelector="R" yChannelSelector="G" result="ragged" />
+        <feGaussianBlur in="ragged" stdDeviation={w * 0.03} />
       </filter>
-      <g filter="url(#brush)">
-        {strokes.map((st, i) => (
-          <path key={i} d={label.d} transform={`translate(${st.dx * nx} ${st.dx * ny})`} style={{ strokeWidth: st.width, strokeOpacity: st.op }} />
-        ))}
+      <g filter="url(#brush)" className="wash-layer">
+        <path d={label.d} {...paint} />
+        {!label.filled && <path d={label.d} className="wash core" style={{ strokeWidth: w * 0.55 }} />}
       </g>
     </g>
   );

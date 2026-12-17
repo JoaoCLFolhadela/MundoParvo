@@ -811,7 +811,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   fill: #1f3a4a; paint-order: stroke; stroke: rgba(244,236,218,0.9); stroke-width: 3px; stroke-linejoin: round;
 }
 .megaregion:hover text, .megaregion.active text { stroke: #f3d27a; stroke-width: 4px; }
-.belt-band path { fill: none; stroke: #2f5d9e; stroke-linecap: round; stroke-linejoin: round; }
+.belt-band path { stroke-linecap: round; stroke-linejoin: round; }
+/* Blue tint that keeps the density's light and dark showing through */
+.wash-layer { mix-blend-mode: color; }
+.wash { fill: none; stroke: #2a56a8; stroke-opacity: 0.8; }
+.wash.core { stroke-opacity: 0.35; }
+.wash.filled { fill: #2a56a8; fill-opacity: 0.72; stroke-opacity: 0.95; }
 .belt-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
 .belt-list .hint { font-style: italic; color: var(--parchment-dark); }
 .belt-list button, .region-close {

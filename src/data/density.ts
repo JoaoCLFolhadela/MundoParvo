@@ -25,6 +25,8 @@ export interface Megaregion {
   line: LonLat[];
   /** Width of the highlight band in km */
   km: number;
+  /** A hand-drawn outline instead of a band, for a belt too uneven for one width */
+  area?: LonLat[];
   /** Where to centre the name when the middle of the line would sit badly (e.g. a closed triangle) */
   labelAt?: LonLat;
   /** Lowest zoom at which the name shows, so the world view keeps only the famous ones */
@@ -35,10 +37,20 @@ export interface Megaregion {
 export const MEGAREGIONS: Megaregion[] = [
   {
     name: 'Blue Banana',
-    line: [[-2.6, 53.4], [0.3, 51.7], [4.8, 51.1], [7.6, 49.8], [8.6, 47.4], [9.1, 45.5]],
-    km: 240,
+    // Only places the name, across the middle of the outline below
+    line: [[0.2, 53.0], [10.2, 47.0]],
+    // Outline after Wikipedia's map and description: North West England and the Midlands, London,
+    // Lille, the Randstad and the Flemish Diamond, the Ruhr and Rhineland, Alsace-Moselle, southern
+    // Germany to Munich, Basel and Zürich, Vorarlberg and Tyrol, then Milan, Turin and Genoa
+    area: [
+      [-3.4, 54.1], [-1.3, 54.2], [0.4, 53.2], [2.6, 52.9], [4.6, 53.3], [6.9, 52.6], [8.8, 51.8], [10.4, 50.7],
+      [11.6, 49.6], [12.6, 48.3], [12.2, 47.1], [11.0, 46.2], [10.0, 45.2], [9.2, 44.2], [7.9, 44.1],
+      [7.2, 44.9], [6.8, 46.2], [6.6, 47.3], [6.3, 48.4], [5.6, 49.3], [4.4, 49.9], [2.8, 50.2], [1.2, 50.7],
+      [-0.6, 51.0], [-2.6, 51.3], [-3.5, 52.3],
+    ],
+    km: 420,
     minZoom: 1,
-    note: 'Europe’s spine of cities, from Manchester and London through the Low Countries and the Rhine to Milan. French geographers named it in 1989.',
+    note: 'Europe’s spine of cities, about 100 million people from Liverpool to Milan: the Midlands, London, the Low Countries, the Rhine, southern Germany and Switzerland. Roger Brunet described it in 1989.',
   },
   {
     name: 'Golden Banana',
