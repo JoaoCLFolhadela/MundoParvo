@@ -40,13 +40,14 @@ button { font: inherit; cursor: pointer; }
   color: var(--parchment);
   z-index: 2;
 }
-.title { display: flex; align-items: baseline; gap: 0.6rem; }
+.title { display: flex; align-items: center; gap: 0.9rem; }
 .title h1 {
   margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.55rem; letter-spacing: 0.12em;
   color: var(--bronze-light); text-shadow: 0 2px 0 #000, 0 0 12px rgba(243,210,122,0.25);
 }
-.emblem { color: var(--bronze); font-size: 1.3rem; }
-.tagline { font-family: var(--display); font-size: 0.75rem; letter-spacing: 0.25em; color: var(--parchment-dark); text-transform: uppercase; }
+.title h1 { display: flex; line-height: 0; }
+.wordmark { height: 2.35rem; width: auto; display: block; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.7)); }
+.tagline { position: relative; top: -0.2rem; font-family: var(--display); font-size: 0.75rem; letter-spacing: 0.25em; color: var(--parchment-dark); text-transform: uppercase; }
 .topbar-stats { display: flex; gap: 0.75rem; font-family: var(--display); font-size: 0.85rem; }
 .topbar-stats > span {
   padding: 0.25rem 0.8rem;
@@ -580,7 +581,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .mode-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
 .app.god .topbar { border-bottom-color: var(--bronze); box-shadow: inset 0 -1px 0 var(--bronze-light), 0 4px 22px rgba(243,210,122,0.25); }
-.app.god .emblem { color: var(--bronze-light); text-shadow: 0 0 10px rgba(243,210,122,0.8); }
+.app.god .wordmark { filter: drop-shadow(0 2px 0 rgba(0,0,0,0.7)) drop-shadow(0 0 8px rgba(243,210,122,0.6)); }
 .app.god .world-map { box-shadow: 0 0 40px rgba(243,210,122,0.12); }
 .panel.god .panel-inner { box-shadow: inset 0 0 40px rgba(110,75,30,0.45), 0 0 0 1px var(--bronze-light), 0 0 24px rgba(243,210,122,0.35); }
 
@@ -1028,7 +1029,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .topbar { gap: 0.5rem; padding: 0.4rem 0.6rem; border-bottom-width: 2px; }
   .title { align-items: center; gap: 0.4rem; min-width: 0; }
   .title h1 { font-size: clamp(0.9rem, 4.4vw, 1.1rem); letter-spacing: 0.08em; white-space: nowrap; }
-  .emblem { font-size: 0.95rem; line-height: 1; }
+  .wordmark { height: 1.55rem; }
   .topbar-stats { flex: none; align-items: center; gap: 0.3rem; }
   .topbar-stats > span, .purse, .mode-switch { height: 30px; display: flex; align-items: center; }
   .topbar-stats > span, .purse { padding: 0 0.55rem; font-size: 0.8rem; line-height: 1; white-space: nowrap; }
