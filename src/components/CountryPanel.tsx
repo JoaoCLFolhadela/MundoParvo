@@ -9,7 +9,8 @@ import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
-import { LocalMoney } from './LocalMoney';
+import { useMoney } from '../hooks/useCurrency';
+import { convertText } from '../data/money';
 import { RankLaurel } from './RankLaurel';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
@@ -57,6 +58,7 @@ function RankTag({ indicator }: { indicator: string }) {
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
 function StatRow({ stat }: { stat: Stat }) {
   const god = useGodMode();
+  const value = convertText(stat.value, useMoney());
   // Details start folded (open in God mode); the small arrow after the name toggles them
   const [open, setOpen] = useState(god);
   const hasMeta = Boolean(stat.year || stat.note || stat.source);
@@ -74,7 +76,7 @@ function StatRow({ stat }: { stat: Stat }) {
         {stat.label}
         {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
       </span>
-      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}<LocalMoney text={stat.value} block /></span>
+      <span className={`stat-value${value.length <= 18 ? ' short' : ''}`}>{value}</span>
       {stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
     </div>
@@ -184,6 +186,7 @@ function Intro({ text }: { text: string }) {
 /** A company card: logo, name and revenue only; sector, year, profit and caveats unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
   const god = useGodMode();
+  const money = useMoney();
   const [open, setOpen] = useState(god);
   return (
     <div className={`company${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
@@ -193,7 +196,7 @@ function CompanyCard({ company: c }: { company: Company }) {
         <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
       )}
       <strong className="company-name">{c.name}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></strong>
-      <b className="company-figure">{c.figure}<LocalMoney text={c.figure} block /></b>
+      <b className="company-figure">{convertText(c.figure, money)}</b>
       {open && (
           <div className="company-more">
             <span className="company-sector">{c.sector} · {c.figureLabel}</span>
@@ -557,7 +560,8 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const ind = data?.indicators[k];
   const series = ind?.series[iso3] ?? [];
   const last = series[series.length - 1];
-  const value = stat?.value ?? (last && ind ? formatValue(last[1], ind.unit) : '–');
+  const money = useMoney();
+  const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
   const change = ind && k !== 'area' ? changeText(series, ind.unit) : null;
   const density = k === 'area' && data ? latest(data.indicators.population?.series[iso3]) : undefined;
   return (
@@ -565,7 +569,6 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{brief(value)}</span>
-        {ind?.unit === 'eur' && <LocalMoney eur={stat ? undefined : last?.[1]} text={stat?.value} />}
         {ind && <RankTag indicator={k} />}
       </button>
       {open && ind && (
