@@ -1,6 +1,6 @@
 import type { Culture } from '../../types';
 import { heritage } from './heritage';
-// Dish photos: Wikimedia Commons, credited in each dish's tooltip (bacalhau.jpg is an original illustration)
+// Dish photos: Wikimedia Commons, credited in each dish's tooltip (bacalhau.jpg: supplied by the project owner, not from Commons)
 import nata from './dishes/nata.jpg';
 import bacalhau from './dishes/bacalhau.jpg';
 import ameijoas from './dishes/ameijoas.jpg';
