@@ -897,3 +897,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* Long values wrap on the right and never run over the stat name */
 .stat { grid-template-columns: 0.6rem auto minmax(0, 1fr); }
 .stat > .stat-value { justify-self: end; max-width: none; }
+
+/* God mode prints hover descriptions inline: give them the full width of their row */
+.stat > .tip-inline { grid-column: 1 / -1; }
+.dimension-head { flex-wrap: wrap; }
+.dimension-head > .tip-inline { flex-basis: 100%; font-weight: 400; }
+@media (max-width: 520px) {
+  .sources-head h3 { font-size: 0.88rem; letter-spacing: 0.06em; white-space: nowrap; }
+  .sources-back { white-space: nowrap; font-size: 0.62rem; }
+}
