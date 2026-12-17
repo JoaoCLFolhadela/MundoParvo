@@ -8,12 +8,12 @@ import type { LayerIconId } from '../components/LayerIcons';
  * Adding a layer is one line in MAP_MODES: give it a category and (optionally) its own icon.
  * A category with no layers yet is not shown.
  */
-export type LayerCategoryId = 'land' | 'people' | 'economy' | 'energy' | 'science' | 'culture';
+export type LayerCategoryId = 'land' | 'people' | 'faith' | 'economy' | 'energy' | 'military' | 'science' | 'culture';
 
 export interface LayerCategory {
   id: LayerCategoryId;
   label: string;
-  /** Tab name, when the full one is too long for the row (the full one shows on hover) */
+  /** Tab name under the icon, when the full one is too long (the full one shows on hover) */
   short?: string;
   icon: LayerIconId;
 }
@@ -21,8 +21,10 @@ export interface LayerCategory {
 export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'land', label: 'Land', icon: 'land' },
   { id: 'people', label: 'People', icon: 'people' },
+  { id: 'faith', label: 'Faith and society', short: 'Faith', icon: 'faith' },
   { id: 'economy', label: 'Economy', icon: 'economy' },
   { id: 'energy', label: 'Energy', icon: 'energy' },
+  { id: 'military', label: 'Military and power', short: 'Military', icon: 'military' },
   { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
   { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
 ];
