@@ -8,7 +8,7 @@ import { useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
-import { TEMPERAMENT_INFO, temperamentReading } from '../data/temperament';
+import { TEMPERAMENT_INFO } from '../data/temperament';
 import { LocalMoney } from './LocalMoney';
 import { RankLaurel } from './RankLaurel';
 
@@ -385,17 +385,13 @@ function PoliticsView({ country }: { country: CountryProfile }) {
 
 type Dim = CountryProfile['culture']['behaviour']['dimensions'][number];
 
-/** One Temperament axis; tapping the name unfolds what it measures, both ends and this country's reading. */
+/** One Temperament axis; hovering (or tapping) the name explains it in a line or two. */
 function Dimension({ d }: { d: Dim }) {
   const god = useGodMode();
-  const [open, setOpen] = useState(god);
-  const info = TEMPERAMENT_INFO[d.id];
+  const tip = [TEMPERAMENT_INFO[d.id], d.example].filter(Boolean).join(' ');
   return (
-    <div className={`dimension${open ? ' open' : ''}`}>
-      <button className="dimension-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <span>{d.name}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
-        <b>{d.score}</b>
-      </button>
+    <div className="dimension">
+      <Tip className="dimension-head" text={tip}><span>{d.name}</span><b>{d.score}</b></Tip>
       <div className="dimension-row">
         <TemperamentIcon id={d.id} end="low" />
         <div className="dimension-track">
@@ -405,23 +401,11 @@ function Dimension({ d }: { d: Dim }) {
         <TemperamentIcon id={d.id} end="high" />
       </div>
       <div className="dimension-ends"><span>{d.low}</span><span>{d.high}</span></div>
-      {open && (
-        <div className="dimension-detail">
-          <p className="dimension-what">{info.what}</p>
-          <dl>
-            <dt>Low · {d.low}</dt><dd>{info.low}</dd>
-            <dt>High · {d.high}</dt><dd>{info.high}</dd>
-          </dl>
-          <p className="dimension-here">
-            <strong>At {d.score}</strong>, it {temperamentReading(d.score, d.low, d.high)}.{d.example ? ` ${d.example}` : ''}
-          </p>
-          {(d.note || d.source || d.year) && (
-            <div className="stat-meta flush">
-              {d.year && <span className="year">{d.year}</span>}
-              {d.note && <span>{d.note}</span>}
-              <SourceLink source={d.source} />
-            </div>
-          )}
+      {god && (d.note || d.source) && (
+        <div className="stat-meta flush">
+          {d.year && <span className="year">{d.year}</span>}
+          {d.note && <span>{d.note}</span>}
+          <SourceLink source={d.source} />
         </div>
       )}
     </div>
@@ -437,7 +421,7 @@ function CultureView({ country }: { country: CountryProfile }) {
       <SectionFold section={c.customs} />
 
       <Fold title="Temperament" count={c.behaviour.dimensions.length}>
-        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles. Scores compare countries with each other: 50 is the middle, not the average person. Tap a trait to see what it means." />
+        <Intro text="How people tend to behave at work and in life, each on a 0–100 scale between two poles. Scores compare countries with each other: 50 is the middle, not the average person. Hover a trait to see what it means." />
         {c.behaviour.dimensions.map((d) => <Dimension key={d.id} d={d} />)}
         <SourceLink source={c.behaviour.source} />
         <div style={{ marginTop: '0.8rem' }}>

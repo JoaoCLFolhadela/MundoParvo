@@ -312,21 +312,7 @@ button { font: inherit; cursor: pointer; }
 .timeline p { margin: 0.05rem 0 0; line-height: 1.3; }
 
 .dimension { margin-bottom: 0.8rem; }
-.dimension-head {
-  display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none;
-  font: inherit; font-weight: 600; color: inherit; text-align: left; cursor: pointer;
-}
-.dimension-head:hover .stat-toggle { color: #6b2a1d; }
-.dimension-detail {
-  margin: 0.35rem 0 0; padding: 0.45rem 0.6rem; border-left: 3px solid var(--bronze);
-  background: rgba(201,162,74,0.10); font-size: 0.88rem; line-height: 1.35;
-}
-.dimension-detail p { margin: 0 0 0.35rem; }
-.dimension-what { font-style: italic; }
-.dimension-detail dl { margin: 0 0 0.35rem; }
-.dimension-detail dt { font-weight: 600; color: var(--bronze-dark); font-size: 0.8rem; }
-.dimension-detail dd { margin: 0 0 0.25rem; }
-.dimension-here { margin-bottom: 0 !important; }
+.dimension-head { display: flex; justify-content: space-between; font-weight: 600; }
 .dimension-head b { font-family: var(--display); }
 .dimension-row { display: flex; align-items: center; gap: 0.45rem; margin: 0.15rem 0; }
 .dimension-track { position: relative; flex: 1; height: 10px; background: rgba(90,70,50,0.18); border: 1px solid var(--wood); }
@@ -611,7 +597,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 /* Descriptions as hover (desktop) / tap (phone) hints */
 .tip { position: relative; cursor: help; outline: none; }
-.tip > strong, .tip .about, .tip.dimension-head > span { text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
+.tip > strong, .tip .about, .tip.dimension-head > span:not(.tip-pop) { text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
 .tip-pop {
   display: none; position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 5;
   padding: 0.45rem 0.65rem; font-size: 0.92rem; font-style: normal; font-weight: 400; line-height: 1.3; text-align: left; color: var(--ink);
