@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { formatValue, type Point, type Unit } from '../data/indicators';
+import { EURO, type Money } from '../data/money';
 
 export interface Line {
   name: string;
@@ -26,7 +27,13 @@ function niceTicks(min: number, max: number, count = 5) {
 }
 
 /** Line chart with a crosshair tooltip and direct end labels. */
-export function TrendChart({ lines, unit }: { lines: Line[]; unit: Unit }) {
+export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Line[]; unit: Unit; money?: Money }) {
+  // Money is charted in the picked currency, so the axis ticks land on round amounts in it
+  const lines = useMemo(
+    () => (unit === 'eur' && money.rate !== 1 ? euroLines.map((l) => ({ ...l, points: l.points.map(([y, v]) => [y, v * money.rate] as Point) })) : euroLines),
+    [euroLines, unit, money.rate],
+  );
+  const shown: Money = { code: money.code, rate: 1 };
   const [hoverYear, setHoverYear] = useState<number | null>(null);
 
   const geo = useMemo(() => {
@@ -80,7 +87,7 @@ export function TrendChart({ lines, unit }: { lines: Line[]; unit: Unit }) {
         {ticks.map((t) => (
           <g key={t}>
             <line x1={M.left} x2={W - M.right} y1={sy(t)} y2={sy(t)} className={t === 0 ? 'grid zero' : 'grid'} />
-            <text x={M.left - 8} y={sy(t) + 4} textAnchor="end" className="axis">{formatValue(t, unit, true)}</text>
+            <text x={M.left - 8} y={sy(t) + 4} textAnchor="end" className="axis">{formatValue(t, unit, true, shown)}</text>
           </g>
         ))}
         {yearTicks.map((y) => (
@@ -121,7 +128,7 @@ export function TrendChart({ lines, unit }: { lines: Line[]; unit: Unit }) {
         <div className="chart-tip" style={{ left: `${(hx / W) * 100}%` }}>
           <strong>{hoverYear}</strong>
           {hoverVals.map(({ l, v }) => (
-            <span key={l.name}><i style={{ background: l.color }} />{l.name}: <b>{formatValue(v!, unit)}</b></span>
+            <span key={l.name}><i style={{ background: l.color }} />{l.name}: <b>{formatValue(v!, unit, false, shown)}</b></span>
           ))}
         </div>
       )}

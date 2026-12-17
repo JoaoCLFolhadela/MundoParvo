@@ -2,7 +2,8 @@ import { latest, latestRank, type IndicatorData, type IndicatorKey } from './ind
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
-  id: 'political' | IndicatorKey;
+  /** 'density' is a picture layer rather than a colour per country (see density.ts) */
+  id: 'political' | 'density' | IndicatorKey;
   label: string;
   /** Short glyph for the mode button */
   glyph: string;
@@ -13,6 +14,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'gdpPerCapita', label: 'Wealth per person', glyph: '¤' },
   { id: 'gdpGrowth', label: 'Growth', glyph: '↗' },
   { id: 'population', label: 'Population', glyph: '☗' },
+  { id: 'density', label: 'Where people live', glyph: '⁂' },
   { id: 'lifeExpectancy', label: 'Life expectancy', glyph: '♥' },
   { id: 'hdi', label: 'Human development', glyph: '☀' },
   { id: 'happiness', label: 'Happiness', glyph: '☺' },

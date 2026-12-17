@@ -20,9 +20,15 @@ export const LEDGER = {
     {
       title: 'Treasury',
       stats: [
-        'GDP (nominal)', 'GDP per person', 'Real GDP growth', 'Public debt', 'Budget balance',
-        'Unemployment', 'Inflation (CPI)', 'Exports', 'Credit rating (Fitch)', 'Currency',
+        // World-ranked rows first, then the unranked ones (public finances flow into them)
+        'GDP (nominal)', 'GDP per person', 'Real GDP growth', 'Unemployment', 'Inflation (CPI)', 'Exports',
+        'Public debt', 'Budget balance', 'Credit rating (Fitch)', 'Currency',
       ],
+    },
+    {
+      title: 'Industry & trade',
+      stats: [],
+      bars: ['What it makes', 'What it exports'],
     },
     {
       title: 'Great companies',
@@ -34,12 +40,12 @@ export const LEDGER = {
   population: [
     {
       title: 'Census',
-      stats: ['Population', 'Foreign residents', 'Births minus deaths', 'Net migration', 'Median age', 'Aged 65 and over'],
+      stats: ['Population', 'Births minus deaths', 'Net migration', 'Median age', 'Aged 65 and over'],
       bars: ['Age structure'],
     },
     {
       title: 'Peoples',
-      stats: ['Born abroad', 'Largest foreign group'],
+      stats: ['Foreign residents', 'Born abroad', 'Largest foreign group'],
       bars: ['Residents by citizenship'],
       items: 5,
     },

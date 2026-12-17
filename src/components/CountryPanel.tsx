@@ -9,7 +9,8 @@ import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
-import { LocalMoney } from './LocalMoney';
+import { useMoney } from '../hooks/useCurrency';
+import { convertText } from '../data/money';
 import { RankLaurel } from './RankLaurel';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
@@ -57,6 +58,7 @@ function RankTag({ indicator }: { indicator: string }) {
 /** A ledger line. Its year, note, rank and source unfold in place on click (always shown in God mode). */
 function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number } }) {
   const god = useGodMode();
+  const value = convertText(stat.value, useMoney());
   // Details start folded (open in God mode); the small arrow after the name toggles them
   const [open, setOpen] = useState(god);
   const hasMeta = Boolean(stat.year || stat.note || stat.source);
@@ -74,7 +76,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
         {stat.label}
         {hasMeta && <span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>}
       </span>
-      <span className={`stat-value${stat.value.length <= 18 ? ' short' : ''}`}>{stat.value}<LocalMoney text={stat.value} block /></span>
+      <span className={`stat-value${value.length <= 18 ? ' short' : ''}`}>{value}</span>
       {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>
         : stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
       {shown && <StatMeta stat={stat} rank={false} />}
@@ -119,6 +121,8 @@ const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.leng
 function Bar({ bar }: { bar: ShareBar }) {
   const god = useGodMode();
   const [open, setOpen] = useState(god);
+  // One decimal for every segment when any has one, so "16.0%" never shows as "16%" beside "15.6%"
+  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className={`share${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
       <div className="share-title">
@@ -126,15 +130,80 @@ function Bar({ bar }: { bar: ShareBar }) {
       </div>
       <div className="share-bar">
         {bar.segments.map((s) => (
-          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value}%`} />
+          <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
         ))}
       </div>
       <div className="share-legend">
         {bar.segments.map((s) => (
           <span key={s.label}>
-            <i style={{ background: s.color }} /> {s.label} <b>{s.value}%</b>
+            <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
           </span>
         ))}
+      </div>
+      {open && (
+        <div className="stat-meta flush">
+          <Seal c={bar.confidence} />
+          {bar.year && <span className="year">{bar.year}</span>}
+          {bar.note && <span>{bar.note}</span>}
+          <SourceLink source={bar.source} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A slice path for a pie of radius 1 centred on 0,0, from fraction a to b of the turn (clockwise from 12 o'clock). */
+function slice(a: number, b: number) {
+  if (b - a >= 0.9999) return 'M0,-1A1,1 0 1 1 0,1A1,1 0 1 1 0,-1Z';
+  const pt = (f: number) => `${Math.sin(f * 2 * Math.PI).toFixed(4)},${(-Math.cos(f * 2 * Math.PI)).toFixed(4)}`;
+  return `M0,0L${pt(a)}A1,1 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b)}Z`;
+}
+
+/**
+ * A split shown as a pie. Only the title and the largest slice show at a glance; hovering (or tapping)
+ * a slice names it, and hovering the pie shows the whole legend. The title unfolds year, note and source.
+ */
+function Pie({ bar }: { bar: ShareBar }) {
+  const god = useGodMode();
+  const [open, setOpen] = useState(god);
+  const [active, setActive] = useState<number | null>(null);
+  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
+  const total = bar.segments.reduce((a, s) => a + s.value, 0);
+  const ends = bar.segments.map((_, i) => bar.segments.slice(0, i + 1).reduce((a, s) => a + s.value, 0) / total);
+  const arcs = ends.map((end, i) => slice(i ? ends[i - 1] : 0, end));
+  // At a glance, name the largest slice that is not a catch-all "other"
+  const named = (i: number) => !/other/i.test(bar.segments[i].label);
+  const top = bar.segments.reduce((m, s, i) => (named(i) && (!named(m) || s.value > bar.segments[m].value) ? i : m), 0);
+  const shown = bar.segments[active ?? top];
+  return (
+    <div className={`pie${open ? ' open' : ''}`}>
+      <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      <div className="pie-body" onPointerLeave={() => setActive(null)}>
+        <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={bar.segments.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
+          <circle r="1.05" className="pie-rim" />
+          {bar.segments.map((s, i) => (
+            <path
+              key={s.label}
+              d={arcs[i]}
+              fill={s.color}
+              className={active === i ? 'on' : ''}
+              onPointerEnter={() => setActive(i)}
+              onClick={() => setActive((x) => (x === i ? null : i))}
+            />
+          ))}
+        </svg>
+        <div className="pie-legend" role="tooltip">
+          {bar.segments.map((s, i) => (
+            <span key={s.label} className={active === i ? 'on' : ''}>
+              <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="pie-caption">
+        <i style={{ background: shown.color }} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
       </div>
       {open && (
         <div className="stat-meta flush">
@@ -185,6 +254,7 @@ function Intro({ text }: { text: string }) {
 /** A company card: logo, name and revenue only; sector, year, profit and caveats unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
   const god = useGodMode();
+  const money = useMoney();
   const [open, setOpen] = useState(god);
   return (
     <div className={`company${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
@@ -194,7 +264,7 @@ function CompanyCard({ company: c }: { company: Company }) {
         <div className="company-crest" style={{ background: c.color }} aria-hidden>{c.initials}</div>
       )}
       <strong className="company-name">{c.name}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></strong>
-      <b className="company-figure">{c.figure}<LocalMoney text={c.figure} block /></b>
+      <b className="company-figure">{convertText(c.figure, money)}</b>
       {open && (
           <div className="company-more">
             <span className="company-sector">{c.sector} · {c.figureLabel}</span>
@@ -244,8 +314,12 @@ function Section({ section }: { section: StatSection }) {
       )}
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
       {section.intro && <Intro text={section.intro} />}
-      {section.bars?.map((b) => <Bar key={b.title} bar={b} />)}
+      {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
+      {section.bars?.some((b) => b.pie) && (
+        <div className="pies">{section.bars.filter((b) => b.pie).map((b) => <Pie key={b.title} bar={b} />)}</div>
+      )}
+      {section.bars?.filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (
@@ -488,12 +562,13 @@ function CultureView({ country }: { country: CountryProfile }) {
 
 function GeographyView({ country }: { country: CountryProfile }) {
   const g = country.geography;
+  // Order: Territory, Climate (+ its chart), Terrain (+ the landscapes it shapes), Land & resources
   return (
     <>
-      {g.sections.map((s, i) => (
+      {g.sections.map((s) => (
         <div key={s.title}>
           <SectionFold section={s} />
-          {i === 1 && g.climateNormals && (
+          {s.title === 'Climate' && g.climateNormals && (
             <Fold title={`Climate of ${g.climateNormals.city}`}>
               <ClimateChart normals={g.climateNormals} />
               <div className="stat-meta flush">
@@ -502,15 +577,15 @@ function GeographyView({ country }: { country: CountryProfile }) {
               </div>
             </Fold>
           )}
+          {s.title === 'Terrain' && g.landscapes && (
+            <Fold title="Landscapes" count={g.landscapes.length}>
+                {g.landscapes.map((l) => (
+                  <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
+                ))}
+            </Fold>
+          )}
         </div>
       ))}
-      {g.landscapes && (
-        <Fold title="Landscapes" count={g.landscapes.length}>
-            {g.landscapes.map((l) => (
-              <Tip className="idea" key={l.name} text={l.detail}><strong>{l.name}</strong></Tip>
-            ))}
-        </Fold>
-      )}
     </>
   );
 }
@@ -563,7 +638,8 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const ind = data?.indicators[k];
   const series = ind?.series[iso3] ?? [];
   const last = series[series.length - 1];
-  const value = stat?.value ?? (last && ind ? formatValue(last[1], ind.unit) : '–');
+  const money = useMoney();
+  const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
   const change = ind && k !== 'area' ? changeText(series, ind.unit) : null;
   const density = k === 'area' && data ? latest(data.indicators.population?.series[iso3]) : undefined;
   return (
@@ -571,7 +647,6 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{brief(value)}</span>
-        {ind?.unit === 'eur' && <LocalMoney eur={stat ? undefined : last?.[1]} text={stat?.value} />}
         {ind && <RankTag indicator={k} />}
       </button>
       {open && ind && (

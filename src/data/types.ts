@@ -33,6 +33,8 @@ export interface ShareBar {
   segments: { label: string; value: number; color: string }[];
   /** How the split was worked out, shown when the bar is opened */
   note?: string;
+  /** Draw as a pie: the legend shows on hover (tap on phone) */
+  pie?: boolean;
 }
 
 export interface StatSection {
