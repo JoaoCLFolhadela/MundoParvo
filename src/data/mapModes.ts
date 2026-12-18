@@ -35,9 +35,10 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 export interface MapMode {
   /**
    * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
-   * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts).
+   * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts);
+   * 'zones' lays the world's time zone bands over the map (see timezones.ts).
    */
-  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | IndicatorKey | TriviaKey;
+  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -47,6 +48,7 @@ export interface MapMode {
 export const MAP_MODES: MapMode[] = [
   { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
   { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree' },
+  { id: 'zones', label: 'Time zones', category: 'land', icon: 'clock' },
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
   { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
@@ -84,7 +86,7 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
@@ -124,7 +126,11 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   if (!vals.length) return null;
   const sorted = vals.map((v) => v[1]).sort((a, b) => a - b);
   const n = RAMP.length;
-  const breaks = RAMP.map((_, i) => sorted[Math.max(0, Math.min(sorted.length - 1, Math.floor(((i + 1) * sorted.length) / n) - 1))]);
+  // Few distinct values with many ties (time zones: 176 countries have one): cut between distinct values,
+  // or the ties swallow most of the ramp and 2 looks the same as 1
+  const distinct = [...new Set(sorted)];
+  const cut = distinct.length <= 12 ? distinct : sorted;
+  const breaks = RAMP.map((_, i) => cut[Math.max(0, Math.min(cut.length - 1, Math.floor(((i + 1) * cut.length) / n) - 1))]);
   for (const [iso, v] of vals) {
     const step = breaks.findIndex((b) => v <= b);
     // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
