@@ -29,6 +29,17 @@ A God mode layer showing rainfall per country (average yearly precipitation, e.g
 "Average precipitation in depth, mm per year"). Not started yet. Possibly a finer picture layer
 (rainfall map) later, alongside the climate zones candidate.
 
+## World economic centre of gravity (God mode)
+A layer showing the world's economic centre of gravity as a line that moves across the globe
+through time, played as an animation (not started yet). The point is the GDP-weighted average
+location of all economic activity: for each year, weight each country (or region) by its GDP,
+average their positions in 3D on the globe, and project the result back onto the surface.
+Known versions: McKinsey Global Institute ("Urban world", 2012; AD 1 to 2025, drifting from
+Asia to the North Atlantic around 1950 and swinging back east) and Danny Quah (LSE, 2011).
+Open questions: data source for the past (Maddison Project for long history, World Bank GDP
+from 1960), whether to compute our own line or redraw a published one, play controls
+(could share the slider with "History as eras"), and whether to add a population centre line too.
+
 ## Military layers: nuclear detonations and fortresses (God mode)
 Two more Military tab layers (not started yet):
 - Nuclear detonations: every nuclear explosion, real (Hiroshima, Nagasaki) and tests, as pins
