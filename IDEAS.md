@@ -29,6 +29,18 @@ A God mode layer showing rainfall per country (average yearly precipitation, e.g
 "Average precipitation in depth, mm per year"). Not started yet. Possibly a finer picture layer
 (rainfall map) later, alongside the climate zones candidate.
 
+## Military layers: nuclear detonations and fortresses (God mode)
+Two more Military tab layers (not started yet):
+- Nuclear detonations: every nuclear explosion, real (Hiroshima, Nagasaki) and tests, as pins
+  at their sites, with country, year and yield on hover. Per-country count as the map colour.
+- Historical fortresses and castles: pins for famous forts and castles, with a short card
+  (built, by whom, still standing or ruin).
+
+## Palaces layer (Culture tab)
+Pins for famous royal and historical palaces in each country, with a short card on hover.
+Could share pins and cards with the fortresses layer (and reuse heritage site visitor counts
+where we have them).
+
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.
 
