@@ -15,7 +15,7 @@ import { RankLaurel } from './RankLaurel';
 import { SourcesView } from './SourcesView';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
-import { seasonFor, type Season, type SeasonKind } from '../data/season';
+import { clockFor } from '../data/clock';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
@@ -706,20 +706,24 @@ interface Props {
   onOpenTrends: () => void;
 }
 
-const SEASON_ICON: Record<SeasonKind, string> = {
-  winter: 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 3 3-3M9 20.5l3-3 3 3',
-  spring: 'M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 8-8 7zM12 16c0-3-2-5.5-6.5-5.5 0 4 2.5 6 6.5 5.5',
-  summer: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1',
-  autumn: 'M5 19C5 10 10 5 20 4c0 10-5 15-15 15zM5 19l9-9M3 21l2-2',
-  wet: 'M7 14a4 4 0 0 1 .4-8A5.5 5.5 0 0 1 17.6 8 3 3 0 0 1 17 14zM8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3',
-  dry: 'M12 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM2 17h20M5 21l2.5-4 1.5 2 3-2M15 21l1.5-4 3 2.5',
-  equatorial: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1M1 12h22',
-};
+const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
 
-/** The season the land is in today, shown under its name; a sentence on what it means on hover/tap. */
-function SeasonTag({ season }: { season: Season }) {
+/** Local time and UTC offset under the land's name, ticking each minute; capital, summer time and spread on hover/tap. */
+function ClockTag({ id, name, capital }: { id: string; name: string; capital?: string }) {
+  const [now, setNow] = useState(() => new Date());
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
+  // Tick on the minute
+  useEffect(() => {
+    let timer = 0;
+    const tick = () => {
+      const d = new Date();
+      setNow(d);
+      timer = window.setTimeout(tick, 60_000 - (d.getTime() % 60_000) + 50);
+    };
+    timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
+    return () => window.clearTimeout(timer);
+  }, []);
   // A tap anywhere else closes the card
   useEffect(() => {
     if (!open) return;
@@ -727,20 +731,26 @@ function SeasonTag({ season }: { season: Season }) {
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
   }, [open]);
+  const clock = clockFor(id, name, capital, now);
+  if (!clock) return null;
   return (
     <span
       ref={ref}
-      className={`season season-${season.kind}${open ? ' open' : ''}`}
+      className={`clock-tag${open ? ' open' : ''}`}
       tabIndex={0}
       role="button"
       aria-expanded={open}
+      aria-label={`Local time ${clock.time}, ${clock.offset}`}
+      // Not a grip for the phone sheet's drag
+      onPointerDown={(e) => e.stopPropagation()}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
     >
-      <svg viewBox="0 0 24 24" aria-hidden><path d={SEASON_ICON[season.kind]} /></svg>
-      {season.label}
-      <span className="season-pop" role="tooltip">{season.detail}</span>
+      <svg viewBox="0 0 24 24" aria-hidden><path d={CLOCK_ICON} /></svg>
+      <b>{clock.time}</b>
+      <span className="clock-offset">{clock.offset}</span>
+      <span className="clock-pop" role="tooltip">{clock.detail}</span>
     </span>
   );
 }
@@ -751,7 +761,6 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
   const [sources, setSources] = useState(false);
   const god = useGodMode();
   const fact = country ? factOfTheDay(country) : null;
-  const [season] = useState(() => seasonFor(id, country?.geography.climateNormals?.rainMm));
   // Remount the ledger when the mode changes, so folds open (God) or close (observer) together
   const modeKey = god ? 'god' : 'observer';
   const panelRef = useRef<HTMLElement>(null);
@@ -770,7 +779,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
             {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}
-            {season && <SeasonTag season={season} />}
+            <ClockTag id={id} name={country?.name ?? fallbackName} capital={country?.capital} />
           </div>
         </header>
         {country && (
