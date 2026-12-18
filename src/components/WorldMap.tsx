@@ -57,6 +57,21 @@ function viewBoxFit(rect: { width: number; height: number }, narrow: boolean) {
 }
 
 /**
+ * The part of the viewBox actually on screen, in map units. On phones the box is cropped (slice), so the
+ * zoom must know the real view: measured against the whole box, the world looks fully visible at zoom 1
+ * and sideways drags are clamped away until you zoom in.
+ */
+function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]] {
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
+  const cropped = svg.getAttribute('preserveAspectRatio')?.endsWith('slice') ?? false;
+  const { s, offX, offY } = viewBoxFit(rect, cropped);
+  const x0 = Math.max(0, -offX / s);
+  const y0 = Math.max(0, -offY / s);
+  return [[x0, y0], [WIDTH - x0, HEIGHT - y0]];
+}
+
+/**
  * Full-size density tiles needed for what is on screen, as "col-row" keys. None while the base picture
  * is already sharp enough for the screen, so the world view decodes one small picture only.
  */
@@ -454,6 +469,9 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       }
     };
     const behaviour = zoom<SVGSVGElement, unknown>()
+      .extent(function () {
+        return visibleExtent(this);
+      })
       .scaleExtent([1, 12])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
