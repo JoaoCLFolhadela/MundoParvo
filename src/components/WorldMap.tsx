@@ -40,6 +40,39 @@ const minZoom = (c: City) =>
 const LABEL_PAD_X = 10;
 const LABEL_PAD_Y = 3;
 
+type Box = { x0: number; y0: number; x1: number; y1: number };
+/** Where a city's name sits beside its dot. Capitals may also go above or below, so none is crowded out. */
+type LabelSide = 'right' | 'left' | 'above' | 'below';
+const CAPITAL_SIDES: LabelSide[] = ['right', 'left', 'above', 'below'];
+const CITY_SIDES: LabelSide[] = ['right', 'left'];
+
+/**
+ * A label's box in map units at zoom k. Roomy boxes carry the breathing room; snug ones are just the
+ * letters, used only when a capital would otherwise not fit at all.
+ */
+function labelBox({ c, x, y }: { c: City; x: number; y: number }, side: LabelSide, k: number, snug: boolean): Box {
+  const w = c.n.length * (c.c ? 7.2 : 5.6);
+  const px = snug ? 1 : LABEL_PAD_X;
+  const py = snug ? 0 : LABEL_PAD_Y;
+  const h = snug ? 5 : 7;
+  const [x0, y0, x1, y1] =
+    side === 'right' ? [-4, -h, 8 + w, h]
+    : side === 'left' ? [-8 - w, -h, 4, h]
+    : side === 'above' ? [-w / 2, -16, w / 2, -5]
+    : [-w / 2, 5, w / 2, 16];
+  return { x0: x + (x0 - px) / k, y0: y + (y0 - py) / k, x1: x + (x1 + px) / k, y1: y + (y1 + py) / k };
+}
+
+const overlaps = (b: Box, placed: Box[]) => placed.some((q) => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0);
+
+/** Where the text goes for each side (the dot sits at 0,0). */
+const LABEL_TEXT: Record<LabelSide, { x: number; y: number; anchor: 'start' | 'end' | 'middle' }> = {
+  right: { x: 5, y: 3.5, anchor: 'start' },
+  left: { x: -5, y: 3.5, anchor: 'end' },
+  above: { x: 0, y: -6, anchor: 'middle' },
+  below: { x: 0, y: 13.5, anchor: 'middle' },
+};
+
 /** Zoom snapped down to quarter-octave steps: city placement only recomputes when this changes. */
 const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 
@@ -575,9 +608,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     });
   }, [cities, projection]);
 
-  // Cities shown at this zoom step, most important first, skipping any whose label (plus breathing
-  // room) would touch one already placed. Boxes use the step, which is never above the live zoom, so
-  // labels only gain space between steps.
+  // Cities shown at this zoom step (placed in visibleCities below, capitals first). Boxes use the step,
+  // which is never above the live zoom, so labels only gain space between steps.
   // Belt names showing at this zoom
   const belts = useMemo(() => (density ? beltLabels.filter((l) => kStep >= l.r.minZoom) : []), [density, beltLabels, kStep]);
 
@@ -609,23 +641,49 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const visibleCities = useMemo(() => {
     const k = kStep;
     // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
-    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [
+    const fixed: Box[] = [
       ...belts.flatMap((l) => beltBoxes(l, k)),
       ...landmarkPins.map(({ l, x, y }) => ({ x0: x - 10 / k, y0: y - 10 / k, x1: x + (k >= PIN_NAMES_AT ? 14 + l.name.length * 6.4 : 10) / k, y1: y + 10 / k })),
     ];
-    const out: typeof projected = [];
-    for (const p of projected) {
-      if (k < p.min) continue;
-      const { c, x, y } = p;
-      const box = {
-        x0: x - (4 + LABEL_PAD_X) / k,
-        y0: y - (7 + LABEL_PAD_Y) / k,
-        x1: x + (8 + c.n.length * (c.c ? 7.2 : 5.6) + LABEL_PAD_X) / k,
-        y1: y + (7 + LABEL_PAD_Y) / k,
-      };
-      if (placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) continue;
-      placed.push(box);
-      out.push(p);
+    const roomy = [...fixed];
+    const snug = [...fixed];
+    const shown = projected.filter((p) => k >= p.min);
+    // Every capital's marker is reserved up front, so no name is ever printed over a capital (Vienna's
+    // name would otherwise sit on Bratislava's diamond); other cities' dots are added as they are placed
+    const dots = new Map<typeof projected[number], Box>();
+    const dot = ({ x, y }: { x: number; y: number }): Box => ({ x0: x - 4 / k, y0: y - 4 / k, x1: x + 4 / k, y1: y + 4 / k });
+    for (const p of shown) if (p.c.c) dots.set(p, dot(p));
+    const fits = (p: typeof projected[number], side: LabelSide, tight: boolean) => {
+      const b = labelBox(p, side, k, tight);
+      if (overlaps(b, tight ? snug : roomy)) return false;
+      for (const [q, d] of dots) if (q !== p && overlaps(b, [d])) return false;
+      return !overlaps(dot(p), tight ? snug : roomy);
+    };
+    const out: (typeof projected[number] & { side: LabelSide })[] = [];
+    const place = (p: typeof projected[number], side: LabelSide) => {
+      roomy.push(labelBox(p, side, k, false));
+      snug.push(labelBox(p, side, k, true));
+      dots.set(p, dot(p));
+      out.push({ ...p, side });
+    };
+    // Capitals first, so a big city never pushes a capital off the map. Each tries right, left, above, below.
+    const crowded: typeof projected = [];
+    for (const p of shown) {
+      if (!p.c.c) continue;
+      const side = CAPITAL_SIDES.find((s) => fits(p, s, false));
+      if (side) place(p, side); else crowded.push(p);
+    }
+    // A capital with no breathing room left (Bratislava beside Vienna, Pristina above Skopje) still gets
+    // its name in, as long as the bare text touches no other label or marker
+    for (const p of crowded) {
+      const side = CAPITAL_SIDES.find((s) => fits(p, s, true));
+      if (side) place(p, side);
+    }
+    // Then other cities, right or left of their dot, only where there is room to spare
+    for (const p of shown) {
+      if (p.c.c) continue;
+      const side = CITY_SIDES.find((s) => fits(p, s, false));
+      if (side) place(p, side);
     }
     return out;
   }, [projected, kStep, belts, landmarkPins]);
@@ -1065,13 +1123,13 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
   );
 }
 
-const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; y: number }[] }) {
+const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; y: number; side: LabelSide }[] }) {
   return (
     <g className="cities" pointerEvents="none">
-      {cities.map(({ c, x, y }) => (
+      {cities.map(({ c, x, y, side }) => (
         <g key={c.n + c.x} style={screenSized(x, y)} className={c.c ? 'city capital' : 'city'}>
           {c.c ? <rect x={-3} y={-3} width={6} height={6} transform="rotate(45)" /> : <circle r={2.2} />}
-          <text x={5} y={3.5}>{c.n}</text>
+          <text x={LABEL_TEXT[side].x} y={LABEL_TEXT[side].y} textAnchor={LABEL_TEXT[side].anchor}>{c.n}</text>
         </g>
       ))}
     </g>
