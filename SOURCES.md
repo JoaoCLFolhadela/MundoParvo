@@ -118,6 +118,8 @@ show it as an indicative ratio, marked as computed.
 | [English Wikipedia](https://en.wikipedia.org) | Positions, opening years and stories of God mode's landmarks: spaceports, military bases, telescopes and great experiments (`src/data/landmarks.ts`, hand-checked Dec 2026; each card links its article) | Wikipedia API | CC BY-SA 4.0 (facts restated in our own words) |
 | [Natural Earth](https://www.naturalearthdata.com) | Country borders at 1:10m, 50m, 110m | Shapefile, GeoJSON | Public domain |
 | [world-atlas](https://github.com/topojson/world-atlas) | TopoJSON from Natural Earth (used now) | npm | ISC |
+| [IANA tz database](https://www.iana.org/time-zones) | Each country's time zones, for the clock under its name (`npm run zones`) | zone.tab | Public domain |
+| [ISO-3166 codes](https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes) | Alpha-2 to numeric country codes, to match tz zones to the map | JSON | CC BY-SA 4.0 |
 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) | World borders by year (1492, 1880, 1938...) | GeoJSON on GitHub | GPL-3.0 |
 | [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) | State borders 1886–2019 | GeoJSON, shapefile | **(check)** |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org) | Time-aware borders | Vector tiles, API | CC0 (some features CC BY / BY-SA) |
