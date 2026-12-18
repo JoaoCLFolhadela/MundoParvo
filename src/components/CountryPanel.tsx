@@ -181,7 +181,9 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
       </div>
       {!showLegend && (
         <div className="pie-caption" aria-live="polite">
-          <Swatch s={shown} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
+          {/* The last word sticks to the value, so a wrapped line never leaves the number alone */}
+          <Swatch s={shown} /> {shown.label.replace(/\s*\S+$/, '')}{' '}
+          <span className="nowrap">{shown.label.match(/\S+$/)?.[0]} <b>{shown.value.toFixed(dp)}%</b></span>
         </div>
       )}
     </div>

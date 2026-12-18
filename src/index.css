@@ -1162,3 +1162,4 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .mode-legend .zone-key { display: inline-flex; align-items: center; gap: 3px; }
 .mode-legend .zone-key i { width: 12px; height: 10px; display: inline-block; opacity: 0.75; }
+.nowrap { white-space: nowrap; }
