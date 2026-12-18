@@ -263,6 +263,83 @@ const ICONS = {
       <circle cx="12" cy="12" r="2.1" />
     </>
   ),
+
+  // ── Parvo: silly stats ──────────────────────────────────────
+  // A fool's cap: three drooping points, a bell on each
+  parvo: (
+    <>
+      <path d="M4.6 17.4c.2-4.2 1.4-7.6 3.6-10.4-2.4.4-4.2 1.8-5.4 3.6.4-3.4 2.6-6 6-6.6 1.2 2 2.4 2.8 3.2 2.8s2-.8 3.2-2.8c3.4.6 5.6 3.2 6 6.6-1.2-1.8-3-3.2-5.4-3.6 2.2 2.8 3.4 6.2 3.6 10.4z" />
+      <path d="M4 17.4h16v2.8H4z" />
+      <path d="M4.6 18.8h14.8" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="0.9" strokeDasharray="1.4 1.4" />
+      <circle cx="2.9" cy="11.6" r="1.4" />
+      <circle cx="21.1" cy="11.6" r="1.4" />
+    </>
+  ),
+  // A lidded beer tankard with its handle
+  tankard: (
+    <>
+      <path d="M5 6.4h10.4v13.2a1.6 1.6 0 0 1-1.6 1.6H6.6A1.6 1.6 0 0 1 5 19.6z" />
+      <path d="M4.2 3.4h12v3H4.2z" />
+      <path d="M15.4 9h2.4a2 2 0 0 1 2 2v4.4a2 2 0 0 1-2 2h-2.4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 9.4v8.8M12.4 9.4v8.8" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" strokeLinecap="round" />
+    </>
+  ),
+  // A wine goblet, half full
+  goblet: (
+    <>
+      <path d="M6.6 2.8h10.8c.4 4.8-1.4 8.6-5.4 9.2-4-.6-5.8-4.4-5.4-9.2z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 6.8h10c-.4 2.8-2 4.6-5 5-3-.4-4.6-2.2-5-5z" />
+      <path d="M11.2 11.8h1.6v6.6h-1.6z" />
+      <path d="M7.4 19.6c1-.9 2.8-1.4 4.6-1.4s3.6.5 4.6 1.4v1.4H7.4z" />
+    </>
+  ),
+  // A round teapot: spout, handle and knob
+  teapot: (
+    <>
+      <path d="M4.4 13.2c0-3.6 3-6 7-6s7 2.4 7 6c0 3.4-2.4 6-7 6s-7-2.6-7-6z" />
+      <path d="M8.4 7.6c.6-1.4 1.6-2 3-2s2.4.6 3 2z" />
+      <circle cx="11.4" cy="4.4" r="1.1" />
+      <path d="M4.8 11.4 1.6 8.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M18 9.8c2.4-.6 4 .6 4 2.6s-1.6 3.4-4.2 3.6" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M5.8 20.4h11.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M6.6 12.6h9.6" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+    </>
+  ),
+  // A woolly sheep in profile
+  sheep: (
+    <>
+      <path d="M6.4 9.6c.6-1.8 2.2-2.6 3.8-2.2.8-1.2 2.4-1.6 3.8-1 1.2-.8 3-.6 4 .6 1.6.2 2.8 1.6 2.6 3.2 1 1.2.8 3-.4 3.8-.2 1.6-1.8 2.6-3.4 2.2-1 1-2.8 1.2-4 .4-1.4.8-3.2.4-4-.8-1.6 0-2.8-1.4-2.6-3-1-.8-1-2.4.2-3.2z" />
+      <path d="M2 9.4c0-1.6 1.2-2.8 2.6-2.8 1.6 0 2.8 1.4 2.6 3l-.4 2.4c-.2.8-1 1.4-1.8 1.2L3 12.6c-.6-.2-1-.8-1-1.4z" />
+      <path d="M9 15.6h1.4v5H9zM16.2 15.6h1.4v5h-1.4z" />
+      <circle cx="4.1" cy="9.3" r="0.6" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A burger: bun, patty, bun
+  burger: (
+    <>
+      <path d="M3.4 10.4C3.8 6.2 7.4 4 12 4s8.2 2.2 8.6 6.4z" />
+      <path d="M2.6 12.2h18.8v2.6H2.6z" />
+      <path d="M3.4 16.4h17.2v1.2a2.4 2.4 0 0 1-2.4 2.4H5.8a2.4 2.4 0 0 1-2.4-2.4z" />
+      <path d="M8 7.2h.01M12 6.2h.01M15.6 7.4h.01" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.3" strokeLinecap="round" />
+    </>
+  ),
+  // A clock face
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9.4" />
+      <path d="M12 6v6.4l4 2.4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 3.6v1.4M12 19v1.4M3.6 12H5M19 12h1.4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" />
+    </>
+  ),
+  // A little island with a palm
+  island: (
+    <>
+      <path d="M4.6 18.4c1.4-2.6 4.2-3.8 7.4-3.8s6 1.2 7.4 3.8z" />
+      <path d="M12.6 15c.2-3.4-.4-6.4-1.8-8.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M10.8 6.4C8.6 5 6 5.2 4.2 7c2.4-.4 4.4.2 6.6-.6zM10.8 6.4c1.4-2 4-2.8 6.4-2-2.2.4-4 1.4-6.4 2zM10.8 6.4c2.6-.4 5 .8 6.2 3-1.8-1.2-3.8-1.8-6.2-3zM10.8 6.4c-2 .6-3.4 2.4-3.6 4.6 1-2 2.2-3.4 3.6-4.6z" />
+      <path d="M2 20.6c1.6-1 3-1 4.6 0s3 1 4.6 0 3-1 4.6 0 3 1 4.6 0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;

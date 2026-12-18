@@ -2,11 +2,14 @@ import { latest, type Indicator, type IndicatorData, type Unit } from './indicat
 import raw from './trivia.json';
 
 /**
- * Curiosity layers for God mode: Nobel laureates, chocolate, Eurovision, the NFL and Olympic medals.
- * Snapshot in trivia.json (gathered by hand from the sources it names). Each has a "per capita"
- * twin, made here by dividing by the latest World Bank population.
+ * Curiosity layers for God mode: Nobel laureates, Eurovision and Olympic medals, plus the Parvo
+ * category's silly stats (Super Bowls, chocolate, beer, wine, tea, sheep, McDonald's, time zones, islands).
+ * Snapshot in trivia.json (gathered by hand from the sources it names). Most have a "per capita"
+ * twin, made here from the latest World Bank population.
  */
-export type TriviaKey = 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics';
+export type TriviaKey =
+  | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
+  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -20,11 +23,14 @@ interface Snapshot {
 interface TriviaDef {
   label: string;
   unit: Unit;
-  perCapitaLabel: string;
-  perCapitaUnit: Unit;
+  /** Left out when "per capita" means nothing (time zones), which hides the checkbox */
+  perCapitaLabel?: string;
+  perCapitaUnit?: Unit;
+  /** Per capita is per this many people: a million by default, 1 for "sheep per person" */
+  perPeople?: number;
   /** Countries missing from the list truly have none (no medals, no wins), rather than no data */
   absentIsNone: boolean;
-  /** The snapshot holds kg per person, so the total is that times the population */
+  /** The snapshot holds an amount per person (kg, litres), so the total is that times the population */
   storedPerPerson?: boolean;
 }
 
@@ -34,6 +40,13 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   eurovision: { label: 'Eurovision wins', unit: 'count', perCapitaLabel: 'Eurovision wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   nfl: { label: 'Super Bowl wins', unit: 'count', perCapitaLabel: 'Super Bowl wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   olympics: { label: 'Olympic medals', unit: 'count', perCapitaLabel: 'Olympic medals per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
+  beer: { label: 'Beer drunk per year', unit: 'litres', perCapitaLabel: 'Beer drunk per person, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  wine: { label: 'Wine drunk per year', unit: 'litres', perCapitaLabel: 'Wine drunk per person, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per person, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
+  sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per person', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
+  mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
+  timezones: { label: 'Time zones', unit: 'count', absentIsNone: false },
+  islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },
 };
 
 const SNAPSHOTS = raw as Record<TriviaKey, Snapshot>;
@@ -41,7 +54,8 @@ export const isTrivia = (k: string): k is TriviaKey => k in TRIVIA;
 export const triviaSnapshot = (k: TriviaKey) => SNAPSHOTS[k];
 
 /** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
-export const layerKey = (mode: string, perCapita: boolean) => (perCapita && isTrivia(mode) ? `${mode}/pc` : mode);
+export const hasPerCapita = (k: string) => isTrivia(k) && !!TRIVIA[k].perCapitaUnit;
+export const layerKey = (mode: string, perCapita: boolean) => (perCapita && hasPerCapita(mode) ? `${mode}/pc` : mode);
 
 const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 
@@ -49,7 +63,7 @@ const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 export function layerIndicator(data: IndicatorData, key: string): Indicator | undefined {
   if (data.indicators[key]) return data.indicators[key];
   const [mode, pc] = key.split('/');
-  if (!isTrivia(mode)) return undefined;
+  if (!isTrivia(mode) || (pc && !hasPerCapita(mode))) return undefined;
   let cache = built.get(data);
   if (!cache) built.set(data, (cache = new Map()));
   const hit = cache.get(key);
@@ -66,12 +80,13 @@ export function layerIndicator(data: IndicatorData, key: string): Indicator | un
   for (const iso of isos) {
     const v = snap.values[iso] ?? 0;
     const p = pop(iso);
-    if (def.storedPerPerson) put(iso, pc ? v : p && v * p / 1000);
-    else put(iso, pc ? (p ? (v / p) * 1e6 : undefined) : v);
+    // Kilos a head make tonnes in all; litres stay litres
+    if (def.storedPerPerson) put(iso, pc ? v : p && (v * p) / (def.unit === 'tonnes' ? 1000 : 1));
+    else put(iso, pc ? (p ? (v / p) * (def.perPeople ?? 1e6) : undefined) : v);
   }
   const ind: Indicator = {
-    label: pc ? def.perCapitaLabel : def.label,
-    unit: pc ? def.perCapitaUnit : def.unit,
+    label: pc ? def.perCapitaLabel! : def.label,
+    unit: pc ? def.perCapitaUnit! : def.unit,
     group: 'Curiosities',
     source: snap.source,
     series,
