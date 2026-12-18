@@ -1003,32 +1003,26 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .sources-back { white-space: nowrap; font-size: 0.62rem; }
 }
 
-/* Season of the year, under the country's name */
-.season {
-  position: relative; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.3rem;
-  padding: 0.05rem 0.55rem 0.05rem 0.4rem; cursor: help; outline: none;
-  font-family: var(--display); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase;
-  color: var(--season, var(--ink-soft)); background: rgba(246,236,210,0.7);
+/* Local time and UTC offset, under the country's name */
+.clock-tag {
+  position: relative; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.3rem;
+  padding: 0.05rem 0.6rem 0.05rem 0.4rem; cursor: help; outline: none;
+  font-family: var(--display); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.05em;
+  color: var(--bronze-dark); background: rgba(246,236,210,0.7);
   border: 1px solid currentColor; border-radius: 999px;
 }
-.season svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.season-winter { --season: #3f6c94; }
-.season-spring { --season: #4f7a3a; }
-.season-summer { --season: #9a6a12; }
-.season-autumn { --season: #9a4a22; }
-.season-wet { --season: #2f6b7a; }
-.season-dry { --season: #8a5a2a; }
-.season-equatorial { --season: #2f6b5a; }
-.season-pop {
+.clock-tag b { font-size: 0.86rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.clock-tag svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.clock-pop {
   display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 6; width: min(300px, 70vw);
-  padding: 0.45rem 0.65rem; font-family: var(--body); font-size: 0.92rem; font-weight: 400; letter-spacing: normal; text-transform: none;
+  padding: 0.45rem 0.65rem; font-family: var(--body); font-size: 0.92rem; font-weight: 400; letter-spacing: normal;
   line-height: 1.3; color: var(--ink);
   background: linear-gradient(180deg, #fbf3dd, #eadfc3);
   border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
   animation: fade 120ms ease-out;
 }
-.season.open > .season-pop, .season:focus-visible > .season-pop { display: block; }
-@media (hover: hover) { .season:hover > .season-pop { display: block; } }
+.clock-tag.open > .clock-pop, .clock-tag:focus-visible > .clock-pop { display: block; }
+@media (hover: hover) { .clock-tag:hover > .clock-pop { display: block; } }
 
 /* ---------- Phones: a one-line top bar, and the ledger as a sheet dragged by its diamond ---------- */
 .sheet-handle { display: none; }
