@@ -18,6 +18,12 @@ Picture layers (finer than one colour per country): "Where people live" is done
 (`src/data/density.ts`, `npm run density`). Candidates next: night lights, terrain and rivers,
 languages, religions, climate zones, historical empires.
 
+## Famous people layer (God mode)
+A God mode layer showing the most famous people from each country (not started yet).
+Open questions: which category tab it lives in (People or Culture), how "famous" is measured
+(e.g. Wikipedia page views or number of language editions, as in MIT's Pantheon dataset),
+and whether the map shows one name per country or pins at birthplaces with a short card on hover.
+
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.
 
