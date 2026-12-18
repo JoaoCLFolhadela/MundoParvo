@@ -825,6 +825,17 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .tile-change small { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--ink-soft); }
 .tile-src { width: 100%; font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
 .headlines .tiles { align-items: start; }
+/* Every closed card is the same size: the label and figure each keep to one line, shrinking on narrow phones */
+.headlines .tile-label, .headlines .tile-value { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .headlines .tile-label { font-size: 0.6rem; letter-spacing: 0.05em; }
+  .headlines .tile-value { font-size: clamp(0.85rem, 4.6vw, 1.05rem); }
+  .headlines .tile-value.long { font-size: clamp(0.78rem, 4vw, 0.98rem); }
+}
+@media (max-width: 350px) {
+  .headlines .tile-main { padding-inline: 0.4rem; }
+  .headlines .tile-label { font-size: 0.56rem; letter-spacing: 0; }
+}
 
 /* ---------- Money: one currency at a time, picked in the top-bar purse ---------- */
 .purse {
