@@ -24,6 +24,11 @@ Open questions: which category tab it lives in (People or Culture), how "famous"
 (e.g. Wikipedia page views or number of language editions, as in MIT's Pantheon dataset),
 and whether the map shows one name per country or pins at birthplaces with a short card on hover.
 
+## Rain layer (God mode)
+A God mode layer showing rainfall per country (average yearly precipitation, e.g. World Bank
+"Average precipitation in depth, mm per year"). Not started yet. Possibly a finer picture layer
+(rainfall map) later, alongside the climate zones candidate.
+
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.
 
