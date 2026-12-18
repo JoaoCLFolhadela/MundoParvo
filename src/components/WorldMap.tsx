@@ -13,7 +13,7 @@ import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
-import { isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
+import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
@@ -186,7 +186,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
   const energy = useEnergy();
   const layer = layerKey(mode, perCapita.on);
   const scale = data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null;
-  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
+  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit ?? TRIVIA[mode].unit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
@@ -232,18 +232,21 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
             </>
           )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
+          {unit === 'perPerson' && <span className="legend-unit">per person</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
       {snap && (
         <div className="mode-extra">
-          <label className="per-capita">
-            <input type="checkbox" checked={perCapita.on} onChange={(e) => perCapita.set(e.target.checked)} />
-            Per capita
-          </label>
+          {hasPerCapita(mode) && (
+            <label className="per-capita">
+              <input type="checkbox" checked={perCapita.on} onChange={(e) => perCapita.set(e.target.checked)} />
+              Per capita
+            </label>
+          )}
           <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
-            {snap.source.name} · {snap.year}{snap.confidence === 'estimate' ? ' · estimate' : ''}
+            {snap.source.name} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
           </a>
         </div>
       )}

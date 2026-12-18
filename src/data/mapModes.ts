@@ -8,7 +8,7 @@ import type { LayerIconId } from '../components/LayerIcons';
  * Adding a layer is one line in MAP_MODES: give it a category and (optionally) its own icon.
  * A category with no layers yet is not shown.
  */
-export type LayerCategoryId = 'land' | 'people' | 'faith' | 'economy' | 'energy' | 'military' | 'science' | 'culture';
+export type LayerCategoryId = 'land' | 'people' | 'faith' | 'economy' | 'energy' | 'military' | 'science' | 'culture' | 'parvo';
 
 export interface LayerCategory {
   id: LayerCategoryId;
@@ -27,6 +27,8 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'military', label: 'Military and power', short: 'Military', icon: 'military' },
   { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
   { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
+  // "Estatísticas parvas": true, sourced and gloriously pointless
+  { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'parvo' },
 ];
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
@@ -69,9 +71,16 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
-  { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'culture' },
-  { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'culture' },
 
+  { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'parvo' },
+  { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'parvo' },
+  { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo' },
+  { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo' },
+  { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo' },
+  { id: 'sheep', icon: 'sheep', label: 'Sheep', category: 'parvo' },
+  { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
+  { id: 'timezones', icon: 'clock', label: 'Time zones', category: 'parvo' },
+  { id: 'islands', icon: 'island', label: 'Islands', category: 'parvo' },
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */

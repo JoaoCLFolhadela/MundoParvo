@@ -1,7 +1,7 @@
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -126,6 +126,9 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
       return short ? n : `${n} per million`;
     }
     case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg a head`;
+    case 'litres': return `${big(v)} L`;
+    case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L a head`;
+    case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} a head`;
     default: return v.toFixed(2);
   }
 }
