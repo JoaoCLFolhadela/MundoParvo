@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ordinal } from '../data/indicators';
 import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
@@ -10,7 +10,8 @@ import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
  *   top 25%      silver coin, green wreath to the shoulders
  *   top half     bronze coin, short green sprigs
  *   lower half   iron coin, no wreath
- * "Nth of M" shows in a small note on hover, focus or tap.
+ * "Nth of M" shows in a small note on hover, focus or tap. `quiet` drops the note and the tap, for
+ * places that already spell the rank out beside it or sit inside a button (the Trends window).
  */
 type Tier = 'first' | 'gold' | 'silver' | 'bronze' | 'iron';
 
@@ -44,7 +45,7 @@ const STAR = (() => {
   return `M${pts.join('L')}Z`;
 })();
 
-export function RankLaurel({ rank, of }: { rank: number; of: number }) {
+export function RankLaurel({ rank, of, quiet }: { rank: number; of: number; quiet?: boolean }) {
   const [open, setOpen] = useState(false);
   const id = useId().replace(/:/g, '');
   const tier = tierOf(rank, of);
@@ -52,20 +53,23 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
   const golden = tier === 'gold' || tier === 'first';
   const label = `${ordinal(rank)} of ${of}`;
   const long = String(rank).length >= 3;
+  const cls = `laurel t-${tier}${rank <= 3 ? ' podium' : ''}${open ? ' open' : ''}${quiet ? ' quiet' : ''}`;
+  const props = quiet
+    ? { 'aria-hidden': true }
+    : {
+        tabIndex: 0,
+        role: 'note',
+        'aria-label': label,
+        onClick: (e: MouseEvent) => {
+          // A tap shows the note instead of folding the ledger line it sits in
+          e.stopPropagation();
+          setOpen((o) => !o);
+        },
+        onPointerLeave: (e: PointerEvent) => e.pointerType === 'mouse' && setOpen(false),
+        onBlur: () => setOpen(false),
+      };
   return (
-    <span
-      className={`laurel t-${tier}${rank <= 3 ? ' podium' : ''}${open ? ' open' : ''}`}
-      tabIndex={0}
-      role="note"
-      aria-label={label}
-      onClick={(e) => {
-        // A tap shows the note instead of folding the ledger line it sits in
-        e.stopPropagation();
-        setOpen((o) => !o);
-      }}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
-      onBlur={() => setOpen(false)}
-    >
+    <span className={cls} {...props}>
       <svg viewBox="-20 140 635 560" aria-hidden>
         <defs>
           <linearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="1">
@@ -118,7 +122,7 @@ export function RankLaurel({ rank, of }: { rank: number; of: number }) {
         {/* Podium star overlaps the top of the coin */}
         {rank <= 3 && <path className={`star podium-${rank}`} d={STAR} fill={`url(#${id}s)`} />}
       </svg>
-      <span className="laurel-note" role="tooltip">{label}</span>
+      {!quiet && <span className="laurel-note" role="tooltip">{label}</span>}
     </span>
   );
 }

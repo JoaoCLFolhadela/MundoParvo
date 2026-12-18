@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { RankLaurel } from './RankLaurel';
 import { formatValue, latest, latestRank, medianSeries, ordinal, rankIn, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
 import { TrendChart, type Line } from './TrendChart';
@@ -85,8 +86,15 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
               const it = data.indicators[k];
               const s = it.series[iso3];
               const l = latest(s);
+              const r = latestRank(data, k, iso3);
               return (
-                <button key={k} className={k === key ? 'active' : ''} onClick={() => setKey(k)}>
+                <button
+                  key={k}
+                  className={k === key ? 'active' : ''}
+                  onClick={() => setKey(k)}
+                  title={r ? `${ordinal(r.rank)} of ${r.of} in ${r.year}` : undefined}
+                >
+                  <span className="tl-rank">{r && <RankLaurel rank={r.rank} of={r.of} quiet />}</span>
                   <span className="tl-name">{it.label}</span>
                   <span className="tl-value">{l ? formatValue(l[1], it.unit, true, money) : '–'}</span>
                   <Sparkline points={s} color={COUNTRY_COLOR} />
@@ -104,8 +112,8 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
             {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} <span className="year">{last[0]}</span></div>}
           </div>
           {rank && (
-            <div className="rank-medal small">
-              <div className="medal"><small>No.</small>{rank.rank}</div>
+            <div className="rank-medal">
+              <RankLaurel rank={rank.rank} of={rank.of} quiet />
               <div>
                 <strong>{ordinal(rank.rank)} highest of {rank.of}</strong>
                 <span>in {rank.year}{rankThen ? ` · ${ordinal(rankThen.rank)} of ${rankThen.of} in ${rankThen.year}` : ''}</span>
