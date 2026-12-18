@@ -3,7 +3,8 @@
 // and writes a compact snapshot to src/data/generated/indicators.json.
 // Run with: npm run data   (needs internet access to api.worldbank.org and www.imf.org)
 // Behind an HTTPS proxy on Node >= 22.21, run: NODE_USE_ENV_PROXY=1 npm run data
-import { writeFile, mkdir } from 'node:fs/promises';
+// To add or refresh only some World Bank indicators in the existing snapshot: npm run data -- --only=rain,forest
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year; drops IMF forecasts
@@ -23,6 +24,8 @@ const WB = [
   { key: 'fertility', code: 'SP.DYN.TFRT.IN', label: 'Births per woman', unit: 'number', group: 'Population' },
   { key: 'area', code: 'AG.SRF.TOTL.K2', label: 'Surface area', unit: 'km2', group: 'Geography' },
   { key: 'forest', code: 'AG.LND.FRST.ZS', label: 'Forest cover', unit: 'pctLand', group: 'Geography' },
+  // A long-term average the World Bank repeats every year, not a yearly measurement
+  { key: 'rain', code: 'AG.LND.PRCP.MM', label: 'Rainfall', unit: 'mm', group: 'Geography', latestOnly: true },
 ];
 /** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
 const OWID = [
@@ -39,6 +42,11 @@ const FX_CODE = 'PA.NUS.FCRF';
 const DEM_PER_EUR = 1.95583;
 /** ISO 3166 → ISO 4217 table (country → currency code). */
 const CURRENCY_CSV = 'https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv';
+
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+
+/** Keep only each country's latest point (for long-term averages repeated every year). */
+const lastPoint = (series) => Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.slice(-1)]));
 
 const round = (v) => (v === null || v === undefined ? null : Number(Number(v).toPrecision(4)));
 
@@ -72,6 +80,24 @@ async function main() {
     }
     for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
     return series;
+  }
+
+  if (ONLY) {
+    const snapshot = JSON.parse(await readFile(OUT, 'utf8'));
+    for (const ind of WB.filter((i) => ONLY.includes(i.key))) {
+      if (ind.usd) throw new Error(`${ind.key} needs exchange rates: run the full script`);
+      let series = await worldBankRows(ind.code);
+      if (ind.latestOnly) series = lastPoint(series);
+      snapshot.indicators[ind.key] = {
+        label: ind.label, unit: ind.unit, group: ind.group,
+        source: { name: `World Bank (${ind.code})`, url: `https://data.worldbank.org/indicator/${ind.code}` },
+        series,
+      };
+      console.log(`${ind.key}: ${Object.keys(series).length} countries`);
+    }
+    await writeFile(OUT, JSON.stringify(snapshot));
+    console.log(`Updated ${OUT.pathname}`);
+    return;
   }
 
   // Exchange rates: euros per US$ for each year (euro area from 1999, Deutsche Mark before), and
@@ -122,7 +148,8 @@ async function main() {
   console.log(`fx: ${Object.keys(rates).length} currencies, euro per US$ ${FROM}–${fxYear}`);
 
   async function addWorldBank(ind) {
-    const series = await worldBankRows(ind.code);
+    let series = await worldBankRows(ind.code);
+    if (ind.latestOnly) series = lastPoint(series);
     indicators[ind.key] = {
       label: ind.label, unit: ind.unit, group: ind.group,
       source: ind.usd

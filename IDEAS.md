@@ -11,8 +11,8 @@ Open questions: where to get historical borders (e.g. open historical-boundaries
 and how far back to go.
 
 ## Map modes
-Done in God mode (`src/data/mapModes.ts`). Next: per-mode colour schemes (diverging for growth),
-and the ledger's own figures for charted countries.
+Done in God mode (`src/data/mapModes.ts`). Per-layer colour scales started (`ramp` on a map mode:
+green forest, blue rainfall). Next: diverging scale for growth, and the ledger's own figures for charted countries.
 
 Picture layers (finer than one colour per country): "Where people live" is done
 (`src/data/density.ts`, `npm run density`). Candidates next: night lights, terrain and rivers,
@@ -25,9 +25,8 @@ Open questions: which category tab it lives in (People or Culture), how "famous"
 and whether the map shows one name per country or pins at birthplaces with a short card on hover.
 
 ## Rain layer (God mode)
-A God mode layer showing rainfall per country (average yearly precipitation, e.g. World Bank
-"Average precipitation in depth, mm per year"). Not started yet. Possibly a finer picture layer
-(rainfall map) later, alongside the climate zones candidate.
+Done: Land › Rainfall (World Bank long-term average, mm a year). Next: a finer picture layer
+(rainfall map), alongside the climate zones candidate.
 
 ## World economic centre of gravity (God mode)
 A layer showing the world's economic centre of gravity as a line that moves across the globe
@@ -41,14 +40,15 @@ from 1960), whether to compute our own line or redraw a published one, play cont
 (could share the slider with "History as eras"), and whether to add a population centre line too.
 
 ## Military layers: nuclear detonations and fortresses (God mode)
-Two more Military tab layers (not started yet):
+Done as pins (Military › Nuclear blasts, Fortresses in `src/data/landmarks.ts`). Still to do: the per-country
+test count as a map colour, and every single test rather than the main sites. Original plan:
 - Nuclear detonations: every nuclear explosion, real (Hiroshima, Nagasaki) and tests, as pins
   at their sites, with country, year and yield on hover. Per-country count as the map colour.
 - Historical fortresses and castles: pins for famous forts and castles, with a short card
   (built, by whom, still standing or ruin).
 
 ## Palaces layer (Culture tab)
-Pins for famous royal and historical palaces in each country, with a short card on hover.
+Done as pins (Culture › Palaces). Original plan: pins for famous royal and historical palaces in each country, with a short card on hover.
 Could share pins and cards with the fortresses layer (and reuse heritage site visitor counts
 where we have them).
 

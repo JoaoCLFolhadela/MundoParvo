@@ -220,6 +220,13 @@ const ICONS = {
       <path d="M10.9 18.4h2.2v3.4h-2.2z" />
     </>
   ),
+  // A cloud letting fall three slanting drops
+  rain: (
+    <>
+      <path d="M6.6 13.6a3.6 3.6 0 0 1-.4-7.2A5.2 5.2 0 0 1 16 5.4a4.1 4.1 0 0 1 1.6 8.2z" />
+      <path d="M8 16.2l-1.4 3.4M12.4 16.2 11 19.6M16.8 16.2l-1.4 3.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </>
+  ),
   // Two chain links
   chain: (
     <g fill="none" stroke="currentColor" strokeWidth="2">
