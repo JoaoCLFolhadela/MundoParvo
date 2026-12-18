@@ -10,7 +10,7 @@ import { countries, loadCountry } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
 import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
 import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
@@ -272,11 +272,11 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
       {scale && unit && (
         <div className="mode-legend">
           {scale.min === scale.max ? (
-            <span className="no-data"><i style={{ background: RAMP[RAMP.length - 1] }} /> {formatValue(scale.max, unit, true, money)}</span>
+            <span className="no-data"><i style={{ background: rampOf(layer).at(-1) }} /> {formatValue(scale.max, unit, true, money)}</span>
           ) : (
             <>
               <span>{formatValue(scale.min, unit, true, money)}</span>
-              <div className="ramp">{RAMP.map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+              <div className="ramp">{rampOf(layer).map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
               <span>{formatValue(scale.max, unit, true, money)}</span>
             </>
           )}
@@ -628,7 +628,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, base: 3 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, detonation: 4, fortress: 5, base: 6 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
     for (const p of order) {
       if (!layersOn.has(p.l.kind) || (p.l.tier === 2 && k < 2)) continue;
@@ -1122,7 +1122,7 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
         <strong><LandmarkBadge kind={l.kind} size={18} />{l.name}</strong>
         {pinned && <button onClick={onClose} aria-label="Close">×</button>}
       </div>
-      <span className="landmark-meta">{kind?.one} · {l.where} · {/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`}</span>
+      <span className="landmark-meta">{kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
       <p>{l.note}</p>
       {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>

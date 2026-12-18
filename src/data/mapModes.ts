@@ -43,11 +43,14 @@ export interface MapMode {
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
   icon?: LayerIconId;
+  /** Its own colour scale, parchment to dark (oxblood RAMP if left out) */
+  ramp?: string[];
 }
 
 export const MAP_MODES: MapMode[] = [
   { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
-  { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree' },
+  { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree', ramp: ['#efe8c8', '#d9dcae', '#b9c78f', '#93ad70', '#6c9055', '#46703e', '#27502b'] },
+  { id: 'rain', label: 'Rainfall', category: 'land', icon: 'rain', ramp: ['#f2e8c9', '#d9dcc8', '#b6c9cb', '#8eaec2', '#6690b0', '#3f6e96', '#21486d'] },
   { id: 'zones', label: 'Time zones', category: 'land', icon: 'clock' },
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
@@ -108,6 +111,9 @@ export interface Choropleth {
   none?: boolean;
 }
 
+/** The colour scale of a layer key ("nobel/pc" uses the "nobel" layer's). */
+export const rampOf = (key: string) => MAP_MODES.find((m) => m.id === key.split('/')[0])?.ramp ?? RAMP;
+
 /** Quantile classes over every real country's latest value. Zeros on curiosity layers are "none", outside the scale. */
 export function choropleth(data: IndicatorData, key: string): Choropleth | null {
   const ind = layerIndicator(data, key);
@@ -125,16 +131,17 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   }
   if (!vals.length) return null;
   const sorted = vals.map((v) => v[1]).sort((a, b) => a - b);
-  const n = RAMP.length;
+  const ramp = rampOf(key);
+  const n = ramp.length;
   // Few distinct values with many ties (time zones: 176 countries have one): cut between distinct values,
   // or the ties swallow most of the ramp and 2 looks the same as 1
   const distinct = [...new Set(sorted)];
   const cut = distinct.length <= 12 ? distinct : sorted;
-  const breaks = RAMP.map((_, i) => cut[Math.max(0, Math.min(cut.length - 1, Math.floor(((i + 1) * cut.length) / n) - 1))]);
+  const breaks = ramp.map((_, i) => cut[Math.max(0, Math.min(cut.length - 1, Math.floor(((i + 1) * cut.length) / n) - 1))]);
   for (const [iso, v] of vals) {
     const step = breaks.findIndex((b) => v <= b);
     // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
-    colour[iso] = RAMP[sorted[0] === sorted[sorted.length - 1] || step < 0 ? n - 1 : step];
+    colour[iso] = ramp[sorted[0] === sorted[sorted.length - 1] || step < 0 ? n - 1 : step];
   }
   return { colour, breaks, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
 }

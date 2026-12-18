@@ -6,6 +6,9 @@ const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
   base: { field: '#7a2419', rim: '#e7a48f' },
   telescope: { field: '#4b2f6b', rim: '#c8b0ea' },
   experiment: { field: '#245a49', rim: '#9fd9be' },
+  detonation: { field: '#2e2a26', rim: '#f0a04b' },
+  fortress: { field: '#55524a', rim: '#d8cfb6' },
+  palace: { field: '#6e5418', rim: '#f1d58a' },
 };
 
 const GLYPH = '#f6ecd2';
@@ -49,6 +52,34 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
           <ellipse rx={6} ry={2.2} transform="rotate(60)" />
           <ellipse rx={6} ry={2.2} transform="rotate(-60)" />
           <circle r={1.3} fill={GLYPH} stroke="none" />
+        </g>
+      );
+    case 'detonation':
+      // A mushroom cloud over a flash on the ground
+      return (
+        <g>
+          <path d="M-5.6,-1.4 C-6.4,-4.6 -3.6,-6.8 -1.2,-5.8 C0,-7.2 2.8,-7 3.6,-5.2 C6,-5.2 6.8,-2.2 5.2,-1 C4.4,0 2.2,0.2 1.1,-0.4 L1.5,4.2 L-1.5,4.2 L-1.1,-0.4 C-2.4,0.2 -4.8,0 -5.6,-1.4Z" fill={GLYPH} />
+          <path d="M-5.2,5.9 C-3,3.9 3,3.9 5.2,5.9Z" fill="#f0a04b" />
+        </g>
+      );
+    case 'fortress':
+      // A crenellated tower with a gate
+      return (
+        <g>
+          <path d="M-5,6 L-5,-4.4 L-3.4,-4.4 L-3.4,-6.2 L-1.6,-6.2 L-1.6,-4.4 L1.6,-4.4 L1.6,-6.2 L3.4,-6.2 L3.4,-4.4 L5,-4.4 L5,6Z" fill={GLYPH} />
+          <path d="M-1.7,6 L-1.7,2.4 A1.7,1.7 0 0 1 1.7,2.4 L1.7,6Z" fill="#55524a" />
+          <rect x={-0.5} y={-2.4} width={1} height={2.2} fill="#55524a" />
+        </g>
+      );
+    case 'palace':
+      // A domed hall with a colonnade
+      return (
+        <g fill={GLYPH}>
+          <path d="M-3.2,-1.6 A3.2,3.2 0 0 1 3.2,-1.6Z" />
+          <rect x={-0.35} y={-6.6} width={0.7} height={1.9} />
+          <path d="M-6.2,-0.6 L6.2,-0.6 L6.2,0.6 L-6.2,0.6Z" />
+          <path d="M-5.4,1.2h1.2v3.6h-1.2zM-2.6,1.2h1.2v3.6h-1.2zM1.4,1.2h1.2v3.6h-1.2zM4.2,1.2h1.2v3.6h-1.2z" />
+          <path d="M-6.6,5.2 L6.6,5.2 L6.6,6.4 L-6.6,6.4Z" />
         </g>
       );
   }
