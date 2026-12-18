@@ -59,9 +59,14 @@ Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.y
 ## Data model
 
 Each country is a folder in `src/data/countries/` with one file per section
-(`economy.ts`, `politics.ts`, `population.ts`, `culture.ts`, `facts.ts`) assembled in its `index.ts`, typed by `src/data/types.ts`,
-and registered in `src/data/index.ts` under its ISO 3166-1 numeric code (Portugal = `620`),
-which is the id the map uses.
+(`economy.ts`, `politics.ts`, `population.ts`, `culture.ts`, `geography.ts`, `facts.ts`), typed by `src/data/types.ts`:
+
+- `meta.ts`: id (ISO 3166-1 numeric, Portugal = `620`, the id the map uses), names, capital, flag and facts.
+  It ships with the map, so keep it small.
+- `index.ts`: the ledger sections. Each country's ledger is its own small file that the browser
+  fetches only when the country is hovered or opened, so adding countries doesn't slow the first load.
+
+Any folder with both files is charted automatically (`src/data/index.ts` finds them); there is no list to edit.
 
 Every figure carries a `confidence` flag, shown as a coloured seal in the UI:
 
@@ -87,8 +92,8 @@ size, protected land) prefer it, so countries compare like for like.
 ### Adding a country
 
 1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
-2. Set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
-3. Import its `index.ts` in `src/data/index.ts`.
+2. Fill `meta.ts`; set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
+   A folder made the old way (everything in `index.ts`) is converted by `node scripts/split-meta.mjs`.
 4. Run `npm run check` until it reports that the country matches the ledger template.
 
 ## Ideas for next steps

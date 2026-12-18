@@ -244,7 +244,8 @@ export interface Geography {
   };
 }
 
-export interface CountryProfile {
+/** The small part of a country that loads with the map (countries/<name>/meta.ts). */
+export interface CountryMeta {
   /** ISO 3166-1 numeric code, as used by the world-atlas map ids */
   id: string;
   iso3: string;
@@ -255,11 +256,18 @@ export interface CountryProfile {
   flag: string;
   /** Date the profile was last reviewed (YYYY-MM-DD) */
   updated: string;
+  /** Pool for the "Fact of the Day"; one is picked per calendar day */
+  facts: string[];
+}
+
+/** The ledger sections (countries/<name>/index.ts), loaded only when the country is opened. */
+export interface CountryLedger {
   economy: StatSection[];
   politics: Politics;
   population: StatSection[];
   culture: Culture;
   geography: Geography;
-  /** Pool for the "Fact of the Day"; one is picked per calendar day */
-  facts: string[];
 }
+
+/** A whole country: its meta.ts and index.ts together. */
+export interface CountryProfile extends CountryMeta, CountryLedger {}
