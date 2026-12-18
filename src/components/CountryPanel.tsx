@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
@@ -122,33 +122,30 @@ function slice(a: number, b: number) {
 const Swatch = ({ s }: { s: ShareBar['segments'][number] }) =>
   s.icon ? <ReligionToken icon={s.icon} color={s.color} /> : <i style={{ background: s.color }} />;
 
+/** A pure catch-all slice ("Other"), which goes last whatever its size */
+const catchAll = (label: string) => /^others?$/i.test(label.trim());
+
 /**
- * A split shown as a pie. Two side by side show only the title and the largest slice at a glance; hovering
- * (or tapping) a slice names it, and hovering the pie shows the whole legend; tapping the title pins it.
+ * A split shown as a pie, slices largest first, clockwise from 12 o'clock.
+ * Two side by side show the title, the pie and one line under it: the largest slice, or the slice under the
+ * pointer (tap on phone). Tapping the title opens the full legend, in the same order as the slices.
  * A lone pie has room for its legend, so it stands beside the pie, always shown. Year, note and source are in the Sources view.
  */
 function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
-  const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
-  const total = bar.segments.reduce((a, s) => a + s.value, 0);
-  const ends = bar.segments.map((_, i) => bar.segments.slice(0, i + 1).reduce((a, s) => a + s.value, 0) / total);
-  const arcs = ends.map((end, i) => slice(i ? ends[i - 1] : 0, end));
-  // At a glance, name the largest slice that is not a catch-all "other"
-  const named = (i: number) => !/other/i.test(bar.segments[i].label);
-  const top = bar.segments.reduce((m, s, i) => (named(i) && (!named(m) || s.value > bar.segments[m].value) ? i : m), 0);
-  const shown = bar.segments[active ?? top];
-  const legend = (
-    <div className="pie-legend" role={side ? undefined : 'tooltip'}>
-      {bar.segments.map((s, i) => (
-        <span key={s.label} className={active === i ? 'on' : ''} onPointerEnter={side ? () => setActive(i) : undefined}>
-          <Swatch s={s} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
-        </span>
-      ))}
-    </div>
+  const segs = useMemo(
+    () => [...bar.segments].sort((a, b) => Number(catchAll(a.label)) - Number(catchAll(b.label)) || b.value - a.value),
+    [bar.segments],
   );
+  const dp = segs.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
+  const total = segs.reduce((a, s) => a + s.value, 0);
+  const ends = segs.map((_, i) => segs.slice(0, i + 1).reduce((a, s) => a + s.value, 0) / total);
+  const arcs = ends.map((end, i) => slice(i ? ends[i - 1] : 0, end));
+  const shown = segs[active ?? 0];
+  const showLegend = side || open;
   return (
-    <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}`}>
+    <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`}>
       {side ? (
         <div className="share-title"><Seal c={bar.confidence} /> {bar.title}</div>
       ) : (
@@ -156,27 +153,34 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
           <Seal c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
         </button>
       )}
-      <div className="pie-row" onPointerLeave={() => setActive(null)}>
+      <div className="pie-row" onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}>
         <div className="pie-body">
-          <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={bar.segments.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
+          <svg viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label={segs.map((s) => `${s.label} ${s.value.toFixed(dp)}%`).join(', ')}>
             <circle r="1.05" className="pie-rim" />
-            {bar.segments.map((s, i) => (
+            {segs.map((s, i) => (
               <path
                 key={s.label}
                 d={arcs[i]}
                 fill={s.color}
                 className={active === i ? 'on' : ''}
-                onPointerEnter={() => setActive(i)}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
                 onClick={() => setActive((x) => (x === i ? null : i))}
               />
             ))}
           </svg>
-          {!side && legend}
         </div>
-        {side && legend}
+        {showLegend && (
+          <div className="pie-legend">
+            {segs.map((s, i) => (
+              <span key={s.label} className={active === i ? 'on' : ''} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}>
+                <Swatch s={s} /> <span className="pie-label">{s.label}</span> <b>{s.value.toFixed(dp)}%</b>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      {!side && (
-        <div className="pie-caption">
+      {!showLegend && (
+        <div className="pie-caption" aria-live="polite">
           <Swatch s={shown} /> {shown.label} <b>{shown.value.toFixed(dp)}%</b>
         </div>
       )}
