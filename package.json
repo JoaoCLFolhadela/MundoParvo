@@ -16,7 +16,8 @@
     "energy": "node scripts/fetch-energy.mjs",
     "religion": "node scripts/fetch-religion.mjs",
     "timezones": "node scripts/fetch-timezones.mjs",
-    "zones": "node scripts/fetch-country-zones.mjs"
+    "zones": "node scripts/fetch-country-zones.mjs",
+    "eez": "node scripts/fetch-eez.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",

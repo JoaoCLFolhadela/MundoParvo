@@ -21,6 +21,7 @@ import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGI
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
 import { LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
+import { useSeaZones } from '../data/eez';
 import { LandmarkBadge, LandmarkMedallion } from './LandmarkIcons';
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
@@ -698,6 +699,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   );
 
   const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
+  const seaZones = useSeaZones(selectedId !== null);
+  const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
   const onSelectRef = useRef(onSelect);
@@ -748,6 +751,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
+            {/* The opened nation's sea zone, under the land so only the water part shows */}
+            {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}

@@ -120,6 +120,7 @@ show it as an indicative ratio, marked as computed.
 | [world-atlas](https://github.com/topojson/world-atlas) | TopoJSON from Natural Earth (used now) | npm | ISC |
 | [IANA tz database](https://www.iana.org/time-zones) | Each country's time zones, for the clock under its name (`npm run zones`) | zone.tab | Public domain |
 | [ISO-3166 codes](https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes) | Alpha-2 to numeric country codes, to match tz zones to the map | JSON | CC BY-SA 4.0 |
+| [Marine Regions EEZ v11](https://www.marineregions.org/downloads.php) (Flanders Marine Institute, 2019), via the [World Bank REZoning explorer](https://github.com/worldbank/WB-rezoning-explorer) copy | Each nation's sea zone (exclusive economic zone): map outline and area (`npm run eez`) | TopoJSON | CC BY 4.0 |
 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) | World borders by year (1492, 1880, 1938...) | GeoJSON on GitHub | GPL-3.0 |
 | [CShapes 2.0](https://icr.ethz.ch/data/cshapes/) | State borders 1886–2019 | GeoJSON, shapefile | **(check)** |
 | [OpenHistoricalMap](https://www.openhistoricalmap.org) | Time-aware borders | Vector tiles, API | CC0 (some features CC BY / BY-SA) |

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
-import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
@@ -16,6 +16,8 @@ import { SourcesView } from './SourcesView';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
+import { formatKm2, isLandlocked, seaZoneRank, useSeaZones } from '../data/eez';
+import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
@@ -707,12 +709,45 @@ interface Props {
 }
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
+const WAVES_ICON = 'M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2';
+const MOUNTAIN_ICON = 'M2 20l7-12 4 6 3-4 6 10zM7.5 10.5l1.5 1 1.5-1';
 
-/** Local time and UTC offset under the land's name, ticking each minute; capital, summer time and spread on hover/tap. */
-function ClockTag({ id, name, capital }: { id: string; name: string; capital?: string }) {
-  const [now, setNow] = useState(() => new Date());
+/** A small pill under the land's name: icon, value, a quiet word; one or two sentences on hover/tap. */
+function HeadTag({ icon, value, word, detail, label }: { icon: string; value: string; word?: string; detail: string; label: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
+  // A tap anywhere else closes the card
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+  return (
+    <span
+      ref={ref}
+      className={`head-tag${open ? ' open' : ''}`}
+      tabIndex={0}
+      role="button"
+      aria-expanded={open}
+      aria-label={label}
+      // Not a grip for the phone sheet's drag
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden><path d={icon} /></svg>
+      <b>{value}</b>
+      {word && <span className="head-tag-word">{word}</span>}
+      <span className="head-tag-pop" role="tooltip">{detail}</span>
+    </span>
+  );
+}
+
+/** Local time and UTC offset, ticking each minute; capital, summer time and spread on hover/tap. */
+function ClockTag({ id, name, capital }: { id: string; name: string; capital?: string }) {
+  const [now, setNow] = useState(() => new Date());
   // Tick on the minute
   useEffect(() => {
     let timer = 0;
@@ -724,34 +759,34 @@ function ClockTag({ id, name, capital }: { id: string; name: string; capital?: s
     timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
     return () => window.clearTimeout(timer);
   }, []);
-  // A tap anywhere else closes the card
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
-  }, [open]);
   const clock = clockFor(id, name, capital, now);
   if (!clock) return null;
+  return <HeadTag icon={CLOCK_ICON} value={clock.time} word={clock.offset} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
+}
+
+/** The land's sea zone (EEZ): its area, and on hover/tap what it is, how it compares with the land and its world rank. */
+function SeaTag({ iso3, name }: { iso3: string; name: string }) {
+  const zones = useSeaZones();
+  const data = useIndicators();
+  if (!iso3) return null;
+  if (isLandlocked(iso3)) {
+    return <HeadTag icon={MOUNTAIN_ICON} value="Landlocked" detail={`${name} has no coast, so no sea zone of its own.`} label="Landlocked: no sea zone" />;
+  }
+  const zone = zones?.[iso3];
+  if (!zone) return null;
+  const area = data ? latest(data.indicators.area?.series[iso3])?.[1] : undefined;
+  const times = area ? zone.km2 / area : 0;
+  const ratio = times >= 1.5 ? ` ${Math.round(times)} times the size of its land.` : times >= 0.95 ? ' About the size of its land.' : '';
+  const r = seaZoneRank(zones, iso3);
+  const rank = r ? ` ${ordinal(r.rank)} largest of ${r.of} nations.` : '';
   return (
-    <span
-      ref={ref}
-      className={`clock-tag${open ? ' open' : ''}`}
-      tabIndex={0}
-      role="button"
-      aria-expanded={open}
-      aria-label={`Local time ${clock.time}, ${clock.offset}`}
-      // Not a grip for the phone sheet's drag
-      onPointerDown={(e) => e.stopPropagation()}
-      onClick={() => setOpen((o) => !o)}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden><path d={CLOCK_ICON} /></svg>
-      <b>{clock.time}</b>
-      <span className="clock-offset">{clock.offset}</span>
-      <span className="clock-pop" role="tooltip">{clock.detail}</span>
-    </span>
+    <HeadTag
+      icon={WAVES_ICON}
+      value={formatKm2(zone.km2)}
+      word="sea zone"
+      label={`Sea zone ${formatKm2(zone.km2)}`}
+      detail={`Exclusive economic zone: the sea up to 200 nautical miles off its coasts, where ${name} alone may fish, drill and mine.${ratio}${rank}`}
+    />
   );
 }
 
@@ -779,7 +814,10 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
             {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}
-            <ClockTag id={id} name={country?.name ?? fallbackName} capital={country?.capital} />
+            <div className="head-tags">
+              <ClockTag id={id} name={country?.name ?? fallbackName} capital={country?.capital} />
+              <SeaTag iso3={country?.iso3 ?? NUMERIC_TO_ISO3[id] ?? ''} name={country?.name ?? fallbackName} />
+            </div>
           </div>
         </header>
         {country && (
