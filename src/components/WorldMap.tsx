@@ -5,9 +5,8 @@ import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
 import { feature, mesh } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import world from 'world-atlas/countries-50m.json';
-import { countries } from '../data';
+import { world } from '../data/worldShapes';
+import { countries, loadCountry } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
@@ -468,7 +467,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
   const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
-    const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
+    const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
     const p = geoPath(projection);
@@ -710,6 +709,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   };
   const onMove = useCallback((e: MouseEvent) => {
     const c = countryAt(e);
+    // Start fetching a charted ledger on hover, so a click opens it at once
+    if (c && c.id in countries) loadCountry(c.id);
     setHover(c ? { ...c, x: e.clientX, y: e.clientY } : null);
   }, []);
   const onLeave = useCallback(() => setHover(null), []);

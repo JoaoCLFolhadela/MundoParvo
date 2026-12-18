@@ -6,9 +6,13 @@ import { createServer } from 'vite';
 const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false } });
 let failed = false;
 try {
-  const { countries } = await server.ssrLoadModule('/src/data/index.ts');
+  const { loadAllCountries, unsplitFolders } = await server.ssrLoadModule('/src/data/index.ts');
   const { checkLedger } = await server.ssrLoadModule('/src/data/ledger.ts');
-  for (const c of Object.values(countries)) {
+  for (const f of unsplitFolders) {
+    failed = true;
+    console.error(`\n✗ countries/${f}: has index.ts but no meta.ts, so it is not charted. Run: node scripts/split-meta.mjs`);
+  }
+  for (const c of await loadAllCountries()) {
     const problems = checkLedger(c);
     if (problems.length) {
       failed = true;

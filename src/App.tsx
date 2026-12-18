@@ -6,6 +6,7 @@ import { AscensionPrompt } from './components/AscensionPrompt';
 import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
 import { countries } from './data';
+import { useCountry } from './hooks/useCountry';
 import { explorer, useExplorer } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
 
@@ -16,7 +17,8 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 export default function App() {
   const [selected, setSelected] = useState<{ id: string; name: string } | null>(null);
   const [trendsOpen, setTrendsOpen] = useState(false);
-  const profile = selected ? countries[selected.id] ?? null : null;
+  // Undefined for the moment a charted ledger is still being fetched
+  const profile = useCountry(selected?.id);
   const ex = useExplorer();
   const god = ex.mode === 'god';
 
@@ -79,7 +81,7 @@ export default function App() {
       </header>
       <main className="stage">
         <WorldMap selectedId={selected?.id ?? null} onSelect={select} god={god} />
-        {selected && (
+        {selected && profile !== undefined && (
           <CountryPanel
             key={selected.id}
             country={profile}

@@ -1,8 +1,7 @@
 import { geoArea, geoCentroid } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { FeatureCollection, Geometry, Polygon } from 'geojson';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import world from 'world-atlas/countries-50m.json';
+import { world } from './worldShapes';
 
 export type SeasonKind = 'winter' | 'spring' | 'summer' | 'autumn' | 'wet' | 'dry' | 'equatorial';
 
@@ -32,7 +31,7 @@ let latitudes: Map<string, number> | null = null;
 export function countryLatitude(id: string): number | null {
   if (!latitudes) {
     latitudes = new Map();
-    const topo = world as unknown as Topology<{ countries: GeometryCollection }>;
+    const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry>;
     // Some ids name two shapes (Australia and the Ashmore reefs), so keep the largest polygon per id
     const best = new Map<string, number>();
