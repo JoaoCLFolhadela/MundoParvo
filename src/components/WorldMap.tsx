@@ -13,6 +13,7 @@ import { factOfTheDay } from '../data/factOfTheDay';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
+import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
 import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
@@ -116,7 +117,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const pop = data && iso3 ? glance(data, 'population', iso3) : null;
   const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
   const energy = useEnergy();
-  const m = data && iso3 && !CUSTOM_MODES.has(mode) ? glance(data, layer, iso3) : null;
+  const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
@@ -270,6 +271,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
       {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
+      {mode === 'zones' && <ZonesLegend />}
     </div>
   );
 }
@@ -307,6 +309,17 @@ function FaithLegend() {
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         <span className="layer-source inline">Pew Research Center, 2020</span>
       </div>
+    </div>
+  );
+}
+
+function ZonesLegend() {
+  return (
+    <div className="mode-legend">
+      <span className="zone-key"><i style={{ background: 'var(--zone-even)' }} /><i style={{ background: 'var(--zone-odd)' }} /> one band per hour</span>
+      <span className="zone-key"><i style={{ background: 'var(--zone-odd-hour)' }} /> off the hour</span>
+      <span className="legend-unit">top: hours from UTC</span>
+      <a className="layer-source inline" href={ZONES_SOURCE.url} target="_blank" rel="noreferrer">{ZONES_SOURCE.name}</a>
     </div>
   );
 }
@@ -382,6 +395,11 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     if (faithsMode && !religion) loadReligion().then(setReligion);
   }, [faithsMode, religion]);
   const faithFill = useMemo(() => (religion ? faithColours(religion) : null), [religion]);
+  const zonesMode = mode === 'zones';
+  const [zones, setZones] = useState<TimeZone[] | null>(null);
+  useEffect(() => {
+    if (zonesMode && !zones) loadZones().then(setZones);
+  }, [zonesMode, zones]);
 
   // Landmark layers switched on (they sit over any map mode), remembered between visits
   const [layersOn, setLayersOn] = useState<Set<LandmarkKind>>(() => {
@@ -652,16 +670,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       if (density) return DENSITY_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
+      if (zonesMode) return DENSITY_LAND;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill],
+    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode],
   );
 
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={() => { setSite(null); setSpot(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -671,8 +690,9 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           <g ref={viewRef} className="map-view">
             <path d={outline} fill="url(#sea)" />
             <path d={graticule} className="graticule" />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
+            {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedIndex >= 0 && (
               <>
@@ -803,6 +823,21 @@ const DensityLayer = memo(function DensityLayer({ borders, tiles }: { borders: s
         return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
       })}
       <path d={borders} className="density-borders" />
+    </g>
+  );
+});
+
+/**
+ * Time zone bands laid over the map, tinted in turn like a wall map, with each whole hour's offset
+ * along the top. They ignore the pointer, so countries still answer hover and click underneath.
+ */
+const ZonesLayer = memo(function ZonesLayer({ zones }: { zones: TimeZone[] }) {
+  return (
+    <g pointerEvents="none" className="zones-layer">
+      {zones.map((z) => <path key={z.offset} d={z.d} fill={zoneTint(z.offset)} className="zone" />)}
+      {zones.map((z) => z.x !== undefined && z.y !== undefined && (
+        <text key={z.offset} x={z.x} y={z.y} className="zone-label">{z.label}</text>
+      ))}
     </g>
   );
 });

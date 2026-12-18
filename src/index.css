@@ -1143,3 +1143,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) {
   .faith-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 }
+
+/* Time zones map (Land): bands tinted in turn over plain land and sea, offsets along the top */
+:root { --zone-even: #c98f52; --zone-odd: #6f8f86; --zone-odd-hour: #b8565a; }
+.zones-layer .zone { mix-blend-mode: multiply; fill-opacity: 0.42; stroke: #2b1d12; stroke-opacity: 0.45; stroke-width: calc(0.45px / var(--k, 1)); }
+.zones-layer .zone-label {
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: calc(9px / var(--k, 1)); text-anchor: middle;
+  fill: #f6ecd2; stroke: #2b1d12; stroke-width: calc(2.4px / var(--k, 1)); paint-order: stroke; stroke-linejoin: round;
+}
+.mode-legend .zone-key { display: inline-flex; align-items: center; gap: 3px; }
+.mode-legend .zone-key i { width: 12px; height: 10px; display: inline-block; opacity: 0.75; }
