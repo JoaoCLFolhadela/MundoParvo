@@ -9,14 +9,6 @@ const EUROSTAT_AGE: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
-const UNDP_HDR_2026: Source = {
-  name: 'UNDP Human Development Report 2026',
-  url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const EUROSTAT_LIFE: Source = {
-  name: 'Eurostat, life expectancy (demo_mlexpec), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table',
-};
 const EUROSTAT_MINWAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), 2026-S2',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
@@ -42,7 +34,7 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      ...shared['Population'],
+      shared['Population'],
       { label: 'Births minus deaths', value: '+2,043', year: '2025', confidence: 'official', note: '6,439 births and 4,396 deaths. Fertility is only 1.25 children per woman (2024), so the natural surplus is thin.', source: EUROSTAT_POP },
       { label: 'Net migration', value: '+6,943', year: '2025', confidence: 'official', note: 'Net migration plus statistical adjustment. About 41,200 people arrived in 2025. Immigration drives almost all growth.', source: EUROSTAT_POP },
       { label: 'Median age', value: '39.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. One of the youngest in the EU, kept low by incoming workers.', source: EUROSTAT_AGE },
@@ -68,8 +60,8 @@ export const population: StatSection[] = [
     // Overall tier medallion (HDI × 100) leads the section
     livingTier: true,
     stats: [
-      ...shared['Human Development Index'],
-      ...shared['Life expectancy at birth'],
+      shared['Human Development Index'],
+      shared['Life expectancy at birth'],
       { label: 'Minimum wage', value: '€2,771 / mo', year: '2026', confidence: 'official', note: 'Gross, unskilled worker aged 18 or over, as of the second half of 2026 (indexed to prices). Skilled workers get 20% more. The highest in the EU.', source: EUROSTAT_MINWAGE },
       { label: 'Avg. monthly pay', value: '€7,134', year: '2025', confidence: 'computed', note: '€85,609 a year ÷ 12: average gross wages and salaries per full-time-equivalent employee (national accounts). Pulled up by finance; the median worker earns less.', source: EUROSTAT_PAY },
       { label: 'At risk of poverty', value: '14.8%', year: '2025', confidence: 'official', note: 'After social transfers, 60% of median income. It was 18.1% in 2024; the large fall may reflect a survey revision, so treat the trend with care.', source: EUROSTAT_POVERTY },

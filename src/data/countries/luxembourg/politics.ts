@@ -27,7 +27,7 @@ export const politics: Politics = {
     party: 'CSV (Christian Social People’s Party)',
     since: '17 November 2023',
     portrait: friedenPortrait,
-    portraitCredit: 'European Parliament, via Wikimedia Commons',
+    portraitCredit: 'European Parliament, via Wikimedia Commons (File:Luc Frieden EP 2025 (cropped).jpg)',
     bio: 'Lawyer and CSV politician (born 1963) who served as minister of justice, treasury and budget, and finance between 1998 and 2013. He later led the Luxembourg Chamber of Commerce and Eurochambres before returning to lead the CSV and win the 2023 election. He governs in coalition with the Democratic Party.',
     wiki: 'https://en.wikipedia.org/wiki/Luc_Frieden',
   },

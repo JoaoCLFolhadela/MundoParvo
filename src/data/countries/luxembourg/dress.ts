@@ -1,0 +1,26 @@
+import type { Dress } from '../../types';
+// Photos: Wikimedia Commons, credited on each card
+import countryDweller from './dress/country-dweller.jpg';
+import echternach from './dress/echternach-procession.jpg';
+
+const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
+
+// Luxembourg has no everyday national costume; these are the festive and ceremonial dress traditions that survive.
+export const dress: Dress[] = [
+  {
+    name: 'Country-dweller costume',
+    region: 'Countryside',
+    image: countryDweller,
+    imageCredit: 'Bdx, CC0',
+    imagePage: commons('Manneken_Pis,_GardeRobe,_Luxembourg,_Country-dweller.jpg'),
+    detail: 'The rural Sunday dress of the 19th century, with a dark waistcoat, wide-brimmed hat and neckerchief, as worn on the costume wardrobe of the Manneken Pis statue in Luxembourg. Today it appears only at folklore festivals and historical parades.',
+  },
+  {
+    name: 'Echternach procession dress',
+    region: 'Echternach',
+    image: echternach,
+    imageCredit: 'David Edgar, CC BY-SA 3.0',
+    imagePage: commons('EchternachDancingProcession.jpg'),
+    detail: 'Pilgrims, musicians and clergy in white and dark Sunday dress hop through the town every Whit Tuesday in honour of Saint Willibrord, a UNESCO-listed tradition that is the most visible survival of festive dress in the country.',
+  },
+];

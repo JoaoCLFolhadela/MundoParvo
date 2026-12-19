@@ -7,16 +7,6 @@ const EUROSTAT_GDP: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
 };
 
-const EUROSTAT_UNEMP: Source = {
-  name: 'Eurostat, unemployment rate by sex and age (une_rt_a)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table',
-};
-
-const EUROSTAT_HICP: Source = {
-  name: 'Eurostat, HICP annual data (prc_hicp_aind)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table',
-};
-
 const EUROSTAT_GOV: Source = {
   name: 'Eurostat, government deficit and debt (gov_10dd_edpt1)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
@@ -25,11 +15,6 @@ const EUROSTAT_GOV: Source = {
 const FITCH_2026: Source = {
   name: 'Luxembourg Government: DBRS and Fitch confirm AAA (24 Oct 2026)',
   url: 'https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/10-octobre/24-dbrs-fitch.html',
-};
-
-const EUROSTAT_POP: Source = {
-  name: 'Eurostat, population change (demo_gind), 1 Jan 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
 };
 
 const EUROSTAT_GVA_2025: Source = {
@@ -78,13 +63,13 @@ export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      ...shared['GDP (nominal)'],
-      ...shared['GDP per person'],
-      ...shared['Real GDP growth'],
-      ...shared['Unemployment'],
-      ...shared['Inflation (CPI)'],
-      ...shared['Exports'],
-      ...shared['Public debt'],
+      shared['GDP (nominal)'],
+      shared['GDP per person'],
+      shared['Real GDP growth'],
+      shared['Unemployment'],
+      shared['Inflation (CPI)'],
+      shared['Exports'],
+      shared['Public debt'],
       {
         label: 'Budget balance',
         value: '−1.8% deficit',

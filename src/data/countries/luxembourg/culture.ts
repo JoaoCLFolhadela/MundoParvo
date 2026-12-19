@@ -44,7 +44,7 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Bouneschlupp', detail: 'Green bean soup with potato, bacon and cream, a summer staple of the countryside', image: bouneschlupp, imageCredit: 'Wikimedia Commons' },
-      { course: 'main', name: 'Judd mat Gaardebounen', detail: 'Smoked collar of pork served with broad beans in a cream sauce, widely called the national dish', image: judd, imageCredit: 'Wikimedia Commons' },
+      { course: 'main', name: 'Judd mat Gaardebounen', detail: 'Smoked collar of pork served with broad beans in a cream sauce, widely called the national dish', image: judd, imageCredit: 'Jpatokal, CC BY-SA 3.0, via Wikimedia Commons' },
       { course: 'dessert', name: 'Quetschentaart', detail: 'Damson plum tart, baked in late summer and autumn when the Quetsch plums ripen', image: quetschentaart, imageCredit: 'Wikimedia Commons' },
     ],
   },

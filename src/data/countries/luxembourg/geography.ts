@@ -16,11 +16,6 @@ const WIKI_CITY: Source = {
   url: 'https://en.wikipedia.org/wiki/Luxembourg_City#Climate',
 };
 
-const WORLD_BANK_FOREST: Source = {
-  name: 'World Bank / FAO, forest area (% of land area)',
-  url: 'https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=LU',
-};
-
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
@@ -33,7 +28,7 @@ export const geography: Geography = {
       intro:
         'A landlocked grand duchy squeezed between Belgium, France and Germany: hilly Ardennes forest in the north, farmland and the capital in the south, vineyards on the Moselle in the east.',
       stats: [
-        ...shared['Total area'],
+        shared['Total area'],
         {
           label: 'Neighbours',
           value: '3 countries',
@@ -161,7 +156,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        ...shared['Forest cover'],
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Beech',
