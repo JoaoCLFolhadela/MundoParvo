@@ -2,11 +2,9 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
-import totalLogo from './logos/totalenergies.svg';
 import axaLogo from './logos/axa.svg';
-import edfLogo from './logos/edf.svg';
-import carrefourLogo from './logos/carrefour.svg';
-import lvmhLogo from './logos/lvmh.svg';
+import edfLogo from './logos/edf.png';
+import lvmhLogo from './logos/lvmh.png';
 
 const EUROSTAT_GDP_2025: Source = {
   name: 'Eurostat, GDP and main components (nama_10_gdp), 2025',
@@ -208,7 +206,7 @@ export const economy: StatSection[] = [
     title: 'Great companies',
     companies: [
       {
-        name: 'TotalEnergies', logo: totalLogo, initials: 'T', color: '#e30613', sector: 'Oil, gas & power',
+        name: 'TotalEnergies', initials: 'T', color: '#e30613', sector: 'Oil, gas & power',
         figure: '€161.4 bn', figureLabel: 'sales 2025', detail: 'Net income $13.1 bn (€11.6 bn)',
         note: 'Reported as $182.3 bn, converted at $1.13 per euro (2025 average). Equal to about 5.4% of GDP in size, mostly earned abroad.',
         confidence: 'computed', sourceName: 'TotalEnergies, full-year 2025 results',
@@ -229,7 +227,7 @@ export const economy: StatSection[] = [
         source: { name: 'EDF, 2025 annual results', url: 'https://www.edf.fr/en/2025-annual-results' },
       },
       {
-        name: 'Carrefour', logo: carrefourLogo, initials: 'C', color: '#004e9f', sector: 'Retail',
+        name: 'Carrefour', initials: 'C', color: '#004e9f', sector: 'Retail',
         figure: '€82.1 bn', figureLabel: 'net sales 2025', detail: 'Net income €319 m (2024: €723 m)',
         note: 'Hypermarkets and supermarkets in France, Spain, Brazil and elsewhere. About 2.7% of GDP in size.',
         confidence: 'official', sourceName: 'Carrefour full-year 2025 results',
