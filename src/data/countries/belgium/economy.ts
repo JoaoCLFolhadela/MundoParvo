@@ -52,7 +52,7 @@ export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      { ...shared['GDP (nominal)'], note: 'World Bank figure converted to euros. Belgium is a small, open economy with a very large trade volume through Antwerp and Zeebrugge.' },
+      { ...shared['GDP'], note: 'World Bank figure converted to euros. Belgium is a small, open economy with a very large trade volume through Antwerp and Zeebrugge.' },
       shared['GDP per person'],
       shared['GDP growth'],
       { ...shared['Unemployment'], note: 'International (ILO) measure. Regional gaps are wide: far lower in Flanders than in Brussels and Wallonia.' },

@@ -2,14 +2,14 @@
 // for any country in one pass, from src/data/generated/indicators.json (npm run data).
 // Usage: node scripts/scaffold-shared.mjs <ISO3>:<folder-slug> ...   e.g. FRA:france GBR:united-kingdom
 // Writes src/data/countries/<slug>/shared.ts: `shared` maps ledger row label -> Stat.
-// Country files then use `...shared['GDP (nominal)']` and only research the rows not listed there.
+// Country files then use `...shared['GDP']` and only research the rows not listed there.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('src/data/generated/indicators.json', 'utf8'));
 const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 const big = (n) => n >= 1e12 ? `€${(n / 1e12).toFixed(2)} trillion` : n >= 1e9 ? `€${fmtInt(n / 1e9)} bn` : `€${fmtInt(n / 1e6)} m`;
 const ROWS = [
-  ['GDP (nominal)', 'gdp', (v) => big(v)],
+  ['GDP', 'gdp', (v) => big(v)],
   ['GDP per person', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
   ['GDP growth', 'gdpGrowth', (v) => `${v.toFixed(1)}%`],
   ['Unemployment', 'unemployment', (v) => `${v.toFixed(1)}%`],

@@ -2,8 +2,8 @@
 import type { Stat } from '../../types';
 
 export const shared: Record<string, Stat> = {
-  "GDP (nominal)": {
-    "label": "GDP (nominal)",
+  "GDP": {
+    "label": "GDP",
     "indicator": "gdp",
     "value": "€2.27 trillion",
     "year": "2025",
