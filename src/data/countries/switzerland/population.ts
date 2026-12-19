@@ -56,7 +56,7 @@ export const population: StatSection[] = [
         source: EUROSTAT_AGE_2025,
       },
       {
-        label: 'Aged 65 and over', value: '19.5%', year: '2025', confidence: 'official',
+        label: '65+', value: '19.5%', year: '2025', confidence: 'official',
         note: 'For the first time there are more people aged 65 and over than under 20 (FSO, 2025).',
         source: EUROSTAT_AGE_2025,
       },
@@ -82,14 +82,14 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'], note: 'Very high; 3rd in the world (UNDP HDR 2026).' },
-      { ...shared['Life expectancy at birth'], note: 'Among the longest in the world.' },
+      { ...shared['Life expectancy'], note: 'Among the longest in the world.' },
       {
         label: 'Minimum wage', value: 'None nationwide', year: '2026', confidence: 'official',
         note: 'Voters rejected a national minimum of CHF 22 an hour in 2014 (76.3% against). Pay floors come from collective agreements and a few cantons (Geneva CHF 23 an hour from 2021, indexed since; also Neuchâtel, Jura, Ticino and Basel-Stadt).',
         source: FSO_WAGES,
       },
       {
-        label: 'Avg. monthly pay', value: '€6,756', year: '2022', confidence: 'computed',
+        label: 'Monthly pay', value: '€6,756', year: '2022', confidence: 'computed',
         note: 'Median gross monthly pay of CHF 6,788 (full-time equivalent), converted at CHF 1 = €0.995 (2022 average, Eurostat). Latest figure checked; newer surveys are higher. Median, not mean.',
         source: FSO_WAGES,
       },

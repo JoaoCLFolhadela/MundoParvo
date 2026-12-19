@@ -74,11 +74,11 @@ export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      { ...shared['GDP (nominal)'] },
+      { ...shared['GDP'] },
       { ...shared['GDP per capita'] },
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
-      { ...shared['Inflation (CPI)'] },
+      { ...shared['Inflation'] },
       { ...shared['Exports'] },
       {
         label: 'Public debt', indicator: 'debt',
@@ -97,7 +97,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GOV,
       },
       {
-        label: 'Credit rating (Fitch)',
+        label: 'Credit rating',
         value: 'AAA',
         year: '2026',
         confidence: 'official',

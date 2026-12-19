@@ -63,7 +63,7 @@ export const geography: Geography = {
         'An archipelago off north-west Europe: Great Britain and the north-east of Ireland, with 12,000 km of coast and a single land border, on the island of Ireland.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '243,610 km²',
           year: '2025',
@@ -93,7 +93,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '773,676 km²',
           confidence: 'estimate',
           note: 'The UK’s own waters in Europe, more than three times its land area. Counting the overseas territories and Crown dependencies, the UK’s EEZ is 6.8 million km², the fifth largest in the world.',
@@ -128,7 +128,7 @@ export const geography: Geography = {
         'Mild, wet and changeable: an oceanic climate warmed by the North Atlantic Current, wetter and cooler in the north and west, drier and warmer in the south-east. More than half the days are overcast.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Type',
           value: 'Cfb',
           confidence: 'estimate',
           note: 'Temperate oceanic: mild winters, cool summers, no dry season. The Scottish Highlands are cooler still.',

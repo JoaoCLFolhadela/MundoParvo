@@ -38,7 +38,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+2,043', year: '2025', confidence: 'official', note: '6,439 births and 4,396 deaths. Fertility is only 1.25 children per woman (2024), so the natural surplus is thin.', source: EUROSTAT_POP },
       { label: 'Net migration', value: '+6,943', year: '2025', confidence: 'official', note: 'Net migration plus statistical adjustment. About 41,200 people arrived in 2025. Immigration drives almost all growth.', source: EUROSTAT_POP },
       { label: 'Median age', value: '39.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. One of the youngest in the EU, kept low by incoming workers.', source: EUROSTAT_AGE },
-      { label: 'Aged 65 and over', value: '15.2%', year: '2025', confidence: 'official', source: EUROSTAT_AGE },
+      { label: '65+', value: '15.2%', year: '2025', confidence: 'official', source: EUROSTAT_AGE },
     ],
     bars: [
       {
@@ -61,9 +61,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       shared['Human Development Index'],
-      shared['Life expectancy at birth'],
+      shared['Life expectancy'],
       { label: 'Minimum wage', value: '€2,771 / mo', year: '2026', confidence: 'official', note: 'Gross, unskilled worker aged 18 or over, as of the second half of 2026 (indexed to prices). Skilled workers get 20% more. The highest in the EU.', source: EUROSTAT_MINWAGE },
-      { label: 'Avg. monthly pay', value: '€7,134', year: '2025', confidence: 'computed', note: '€85,609 a year ÷ 12: average gross wages and salaries per full-time-equivalent employee (national accounts). Pulled up by finance; the median worker earns less.', source: EUROSTAT_PAY },
+      { label: 'Monthly pay', value: '€7,134', year: '2025', confidence: 'computed', note: '€85,609 a year ÷ 12: average gross wages and salaries per full-time-equivalent employee (national accounts). Pulled up by finance; the median worker earns less.', source: EUROSTAT_PAY },
       { label: 'At risk of poverty', value: '14.8%', year: '2025', confidence: 'official', note: 'After social transfers, 60% of median income. It was 18.1% in 2024; the large fall may reflect a survey revision, so treat the trend with care.', source: EUROSTAT_POVERTY },
     ],
   },

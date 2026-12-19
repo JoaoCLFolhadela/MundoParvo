@@ -47,7 +47,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−6,000', year: '2025', confidence: 'official', note: 'About 645,000 births against 651,000 deaths: the first year with more deaths than births since 1945. The fertility rate fell to 1.56 children per woman.', source: INSEE_DEMO_2025 },
       { label: 'Net migration', value: '+176,000', year: '2025', confidence: 'official', note: 'Insee’s estimate; Eurostat’s method gives +233,000 for the same year.', source: INSEE_DEMO_2025 },
       { label: 'Median age', value: '42.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. Men 41.3, women 44.2.', source: EUROSTAT_AGE_2025 },
-      { label: 'Aged 65 and over', value: '21.9%', year: '2025', confidence: 'official', note: 'About 15 million people (share of 68.9 million on 1 January 2025).', source: EUROSTAT_AGE_2025 },
+      { label: '65+', value: '21.9%', year: '2025', confidence: 'official', note: 'About 15 million people (share of 68.9 million on 1 January 2025).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
@@ -70,9 +70,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
-      { ...shared['Life expectancy at birth'] },
+      { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€12.02 / hour', year: '2026', confidence: 'official', note: 'The SMIC, gross: €1,823 a month full-time (151.67 hours), raised on 1 January 2026.', source: EUROSTAT_MIN_WAGE_2026 },
-      { label: 'Avg. monthly pay', value: '€3,747', year: '2024', confidence: 'estimate', note: 'Gross, as quoted from Insee by a secondary source; about €2,696 net. Could not be checked against the Insee table.', source: WIKI_ECONOMY_FR },
+      { label: 'Monthly pay', value: '€3,747', year: '2024', confidence: 'estimate', note: 'Gross, as quoted from Insee by a secondary source; about €2,696 net. Could not be checked against the Insee table.', source: WIKI_ECONOMY_FR },
       { label: 'At risk of poverty', value: '16.3%', year: '2025', confidence: 'official', note: 'Share living below 60% of the median income of the country.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

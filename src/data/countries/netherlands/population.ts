@@ -53,7 +53,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−7,500', year: '2025', confidence: 'official', note: '165,900 births against 173,300 deaths: the second year in a row with more deaths than births.', source: CBS_GROWTH_2025 },
       { label: 'Net migration', value: '+94,600', year: '2025', confidence: 'official', note: '306,500 arrivals minus 211,900 departures, down from about +110,000 in 2024. Migration is the only source of growth; Syria, Ukraine and Türkiye led the net inflow.', source: CBS_GROWTH_2025 },
       { label: 'Median age', value: '42.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 42.2 for 2025.', source: EUROSTAT_AGE_2025 },
-      { label: 'Aged 65 and over', value: '20.8%', year: '2025', confidence: 'official', note: 'Under-15s are 15.0%; the rest, 64.2%, are of working age.', source: EUROSTAT_AGE_2025 },
+      { label: '65+', value: '20.8%', year: '2025', confidence: 'official', note: 'Under-15s are 15.0%; the rest, 64.2%, are of working age.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
@@ -76,9 +76,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.960', year: '2025', confidence: 'official', note: 'Very high; ninth in the world (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-      { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '82.1 years', year: '2025', confidence: 'computed', note: '(80.7 men + 83.5 women) ÷ 2; CBS gives the two sexes separately.', source: CBS_LIFE_2025 },
+      { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '82.1 years', year: '2025', confidence: 'computed', note: '(80.7 men + 83.5 women) ÷ 2; CBS gives the two sexes separately.', source: CBS_LIFE_2025 },
       { label: 'Minimum wage', value: '€14.99 / hour', year: '2026', confidence: 'official', note: 'Statutory minimum for adults 21 and over from 1 July 2026 (€14.71 from 1 January). About €2,598 a month for 40 hours a week (×40 h ×52 ÷ 12, computed from the hourly rate).', source: GOV_MIN_WAGE_2026 },
-      { label: 'Avg. monthly pay', value: '€3,407', year: '2025', confidence: 'official', note: 'Gross wage per job including paid overtime (€3,375 without), all jobs including part-time ones; 2024 was €3,249. Part-time work is common, so this is lower than a full-time wage.', source: CBS_PAY_2025 },
+      { label: 'Monthly pay', value: '€3,407', year: '2025', confidence: 'official', note: 'Gross wage per job including paid overtime (€3,375 without), all jobs including part-time ones; 2024 was €3,249. Part-time work is common, so this is lower than a full-time wage.', source: CBS_PAY_2025 },
       { label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official', note: 'Below 60% of median income; the line is €20,680 a year (about €1,723 a month) for one adult. 12.1% in 2024.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

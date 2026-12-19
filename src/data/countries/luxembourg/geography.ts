@@ -28,7 +28,7 @@ export const geography: Geography = {
       intro:
         'A landlocked grand duchy squeezed between Belgium, France and Germany: hilly Ardennes forest in the north, farmland and the capital in the south, vineyards on the Moselle in the east.',
       stats: [
-        shared['Total area'],
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '3 countries',
@@ -51,7 +51,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: 'None',
           confidence: 'official',
           note: 'No coast, so no maritime claim.',
@@ -86,7 +86,7 @@ export const geography: Geography = {
         'Temperate and changeable: mild winters, cool summers and rain all year. The north is wetter and colder, the Moselle valley warmer.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Type',
           value: 'Cfb',
           confidence: 'estimate',
           note: 'Oceanic: no dry season and warm, not hot, summers. The Atlantic reaches the north first, so the Ösling is cloudier and drizzlier than the Gutland.',

@@ -53,7 +53,7 @@ export const population: StatSection[] = [
         { label: 'Births minus deaths', value: '+4,900', year: '2025', confidence: 'official', note: 'Year to mid-2025: 652,400 births (the fewest in at least 43 years) minus 647,500 deaths. Provisional figures for the year to mid-2026 show deaths nearly equal to births again.', source: ONS_MIDYEAR_2025 },
         { label: 'Net migration', value: '+222,900', year: '2025', confidence: 'official', note: 'Year to mid-2025: 886,200 arrivals, 663,400 departures; down from +651,700 a year earlier. Provisional figures fall further: +171,000 in the year to December 2025 and +77,000 to June 2026.', source: ONS_MIDYEAR_2025 },
         { label: 'Median age', value: '40.9 years', year: '2025', confidence: 'official', note: 'Half the people are older. England 40.6, Wales 43.2, Scotland 43.1, Northern Ireland 40.6.', source: ONS_MIDYEAR_2025 },
-        { label: 'Aged 65 and over', value: '19.7%', year: '2025', confidence: 'estimate', note: 'World Bank figure based on UN estimates. ONS gives 19.1% for England and 22.2% for Wales (mid-2025); it publishes no UK-wide share in the release.', source: WB_AGE },
+        { label: '65+', value: '19.7%', year: '2025', confidence: 'estimate', note: 'World Bank figure based on UN estimates. ONS gives 19.1% for England and 22.2% for Wales (mid-2025); it publishes no UK-wide share in the release.', source: WB_AGE },
       ],
       bars: [
         {
@@ -76,9 +76,9 @@ export const population: StatSection[] = [
       livingTier: true,
       stats: [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.948', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.1 years', year: '2024', confidence: 'computed', note: '(79.1 men + 83.0 women) ÷ 2, period life expectancy 2022 to 2024; ONS gives no combined figure.', source: ONS_LIFE_TABLES },
+        { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '81.1 years', year: '2024', confidence: 'computed', note: '(79.1 men + 83.0 women) ÷ 2, period life expectancy 2022 to 2024; ONS gives no combined figure.', source: ONS_LIFE_TABLES },
         { label: 'Minimum wage', value: '€14.81 / hour', year: '2026', confidence: 'computed', note: '£12.71 an hour (National Living Wage, ages 21 and over, from 1 April 2026), converted at £0.858 per euro. Younger workers get lower rates.', source: GOV_NLW_2026 },
-        { label: 'Avg. monthly pay', value: '€3,791', year: '2025', confidence: 'computed', note: 'Median gross pay of full-time employees: £39,039 a year ÷ 12 = £3,253 a month, converted at £0.858 per euro. The median is lower than a true average.', source: ONS_ASHE_2025 },
+        { label: 'Monthly pay', value: '€3,791', year: '2025', confidence: 'computed', note: 'Median gross pay of full-time employees: £39,039 a year ÷ 12 = £3,253 a month, converted at £0.858 per euro. The median is lower than a true average.', source: ONS_ASHE_2025 },
         { label: 'At risk of poverty', value: '16%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income before housing costs, in the year to March 2025 (up from 15%). After housing costs it is 20%. Unlike the EU, the UK is not covered by EU-SILC.', source: DWP_HBAI_2025 },
       ],
     },

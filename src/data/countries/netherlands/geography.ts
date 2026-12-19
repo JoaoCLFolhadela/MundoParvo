@@ -53,7 +53,7 @@ export const geography: Geography = {
         'A low delta on the North Sea where the Rhine, Meuse and Scheldt meet: about a quarter of the land lies below sea level, and much of it was won from water as polders. Figures are for the European Netherlands; the Caribbean islands of Bonaire, Sint Eustatius and Saba belong to it too.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '41,543 km²',
           year: '2025',
@@ -83,7 +83,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '64,292 km²',
           confidence: 'estimate',
           note: 'The Dutch part of the North Sea beyond the 12-nautical-mile territorial sea, from the Sea Around Us list; larger than the country itself. Caribbean zones are not counted.',
@@ -118,7 +118,7 @@ export const geography: Geography = {
         'Temperate and oceanic: mild winters, cool summers, rain all year and plenty of wind. The North Sea keeps extremes in check, though the 2019 heat wave broke the national record.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Type',
           value: 'Cfb',
           confidence: 'estimate',
           note: 'Marine west-coast (oceanic) climate throughout.',

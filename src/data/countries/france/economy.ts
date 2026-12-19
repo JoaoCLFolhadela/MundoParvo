@@ -58,11 +58,11 @@ export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      { ...shared['GDP (nominal)'], note: 'Includes the overseas departments.' },
+      { ...shared['GDP'], note: 'Includes the overseas departments.' },
       { ...shared['GDP per capita'] },
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'], note: 'International (ILO) measure of people aged 15–74 in the labour force.' },
-      { ...shared['Inflation (CPI)'] },
+      { ...shared['Inflation'] },
       { ...shared['Exports'], note: 'Goods and services. Goods alone were €614.7 bn in 2025 (Customs), a trade deficit of €69.2 bn.' },
       { ...shared['Public debt'], note: 'Maastricht definition, about €3.46 trillion.' },
       {
@@ -74,7 +74,7 @@ export const economy: StatSection[] = [
         source: INSEE_APU_2025,
       },
       {
-        label: 'Credit rating (Fitch)',
+        label: 'Credit rating',
         value: 'A+',
         year: '2026',
         confidence: 'official',

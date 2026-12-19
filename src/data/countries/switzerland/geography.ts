@@ -43,7 +43,7 @@ export const geography: Geography = {
       intro:
         'A landlocked Alpine country at the heart of Europe: the Alps in the south, the Jura in the north-west and a crowded central plateau between them, with the sources of the Rhine, Rhône, Inn and Ticino.',
       stats: [
-        { ...shared['Total area'], note: 'Roughly a quarter of the land is unproductive (rock, glaciers) and little more than a third is farmland.' },
+        { ...shared['Area'], note: 'Roughly a quarter of the land is unproductive (rock, glaciers) and little more than a third is farmland.' },
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -66,7 +66,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: 'None',
           confidence: 'official',
           note: 'No sea, so no exclusive economic zone. Yet Switzerland owns a sizeable ocean-going merchant fleet under flags of convenience.',
@@ -101,7 +101,7 @@ export const geography: Geography = {
         'Temperate and strongly shaped by height: mild lowlands, snowy Alps, a sunny Mediterranean south side in Ticino, and a dry inner Valais.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Type',
           value: 'Cfb / ET',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) on the central plateau; tundra (ET) and ice cap (EF) in the high Alps; south of the Alps it turns humid subtropical (Cfa) around Lugano and Locarno.',

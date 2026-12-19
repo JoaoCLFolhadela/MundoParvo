@@ -68,7 +68,7 @@ export const geography: Geography = {
       intro:
         'The hexagon: Europe’s largest EU country, open to the Atlantic, the Channel and the Mediterranean, with a second France scattered overseas from the Caribbean to the Pacific.',
       stats: [
-        { ...shared['Total area'], note: 'With the overseas departments; metropolitan France alone is 551,500 km². Largest country of the EU.' },
+        { ...shared['Area'], note: 'With the overseas departments; metropolitan France alone is 551,500 km². Largest country of the EU.' },
         {
           label: 'Neighbours',
           value: '8 in Europe, 11 in all',
@@ -91,7 +91,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '10.2 million km²',
           confidence: 'estimate',
           note: 'The second largest in the world after the United States, about 97% of it around the overseas territories (Polynesia, New Caledonia, the Indian Ocean islands). Metropolitan waters are only about 3%.',
@@ -126,7 +126,7 @@ export const geography: Geography = {
         'Temperate and varied: oceanic in the west and north, continental in the east, alpine in the mountains and Mediterranean along the south coast.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Type',
           value: 'Cfb / Csa',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) over most of the country, e.g. Paris and Brittany; hot-summer Mediterranean (Csa) on the Riviera and in Languedoc; humid continental and highland types in the east and Alps.',
