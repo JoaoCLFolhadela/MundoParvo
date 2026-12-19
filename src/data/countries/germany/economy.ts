@@ -106,7 +106,7 @@ export const economy: StatSection[] = [
           source: DESTATIS_POP_2025,
         },
         {
-          label: 'Real GDP growth', indicator: 'gdpGrowth',
+          label: 'GDP growth', indicator: 'gdpGrowth',
           value: '+0.2%',
           year: '2025',
           confidence: 'official',

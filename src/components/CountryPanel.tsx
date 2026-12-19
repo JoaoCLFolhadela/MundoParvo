@@ -19,6 +19,7 @@ import { clockFor } from '../data/clock';
 import { formatKm2, isLandlocked, seaZoneRank, useSeaZones } from '../data/eez';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import { sourceTitle } from '../data/sourceTitle';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
@@ -298,7 +299,7 @@ function VisitorLine({ v }: { v?: Visitors }) {
 function VisitorDetail({ v }: { v: Visitors }) {
   return (
     <span className="heritage-visitors-detail">
-      {v.year} · <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{v.source.name}</a>
+      {v.year} · <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{sourceTitle(v.source.name)}</a>
     </span>
   );
 }

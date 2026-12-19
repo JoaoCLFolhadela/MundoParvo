@@ -9,7 +9,7 @@ const WIKI_GEO: Source = {
   url: 'https://en.wikipedia.org/wiki/Geography_of_Austria',
 };
 const WIKI_VIENNA: Source = {
-  name: 'GeoSphere Austria (ZAMG) normals 1991–2020, Vienna Hohe Warte, via Wikipedia: Vienna',
+  name: 'GeoSphere Austria, normals 1991–2020 (ZAMG), Vienna Hohe Warte, via Wikipedia: Vienna',
   url: 'https://en.wikipedia.org/wiki/Vienna',
 };
 const WIKI_CLIMATE_AT: Source = {
