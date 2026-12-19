@@ -69,7 +69,7 @@ export const LEDGER = {
     },
     {
       title: 'Climate',
-      stats: ['Climate', 'Mean temperature', 'Rainfall', 'Record high', 'Record low', 'Main hazard'],
+      stats: ['Climate type', 'Mean temperature', 'Rainfall', 'Record high', 'Record low', 'Main hazard'],
     },
     { title: 'Terrain', stats: ['Mean elevation'], items: 6 },
     {

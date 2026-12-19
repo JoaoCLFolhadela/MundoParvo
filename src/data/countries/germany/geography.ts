@@ -144,7 +144,7 @@ export const geography: Geography = {
         'Temperate and changeable: mild and oceanic in the north-west, more continental to the east and south, alpine in the far south.',
       stats: [
         {
-          label: 'Climate',
+          label: 'Climate type',
           value: 'Cfb / Dfb',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the west, e.g. Cologne and Frankfurt; humid continental (Dfb) in the east and south, e.g. Berlin and Munich.',
