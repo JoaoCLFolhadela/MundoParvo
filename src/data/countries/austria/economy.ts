@@ -60,7 +60,7 @@ export const economy: StatSection[] = [
     title: 'Treasury',
     stats: [
       {
-        label: 'GDP (nominal)', indicator: 'gdp',
+        label: 'GDP', indicator: 'gdp',
         value: '€518 bn',
         year: '2025',
         confidence: 'official',
@@ -92,7 +92,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_UNEMP,
       },
       {
-        label: 'Inflation (CPI)', indicator: 'inflation',
+        label: 'Inflation', indicator: 'inflation',
         value: '3.6%',
         year: '2025',
         confidence: 'official',
@@ -124,7 +124,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GOV,
       },
       {
-        label: 'Credit rating (Fitch)',
+        label: 'Credit rating',
         value: 'AA',
         year: '2025',
         confidence: 'official',

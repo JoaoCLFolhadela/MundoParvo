@@ -41,7 +41,7 @@ export const geography: Geography = {
       intro:
         'A small, flat, crowded country at the crossroads of Western Europe: a short North Sea coast, rich lowlands, and the wooded Ardennes in the south-east.',
       stats: [
-        { ...shared['Total area'], note: 'World Bank figure; the Factbook gives 30,528 km² (30,278 km² of land).' },
+        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 30,528 km² (30,278 km² of land).' },
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -64,7 +64,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '3,454 km²',
           confidence: 'estimate',
           note: 'Belgian part of the North Sea, with a 12-mile territorial sea and a shelf shared by median lines with neighbours. One of the smallest zones in the EU, yet crowded with wind farms and shipping lanes.',
@@ -99,8 +99,8 @@ export const geography: Geography = {
         'Maritime temperate: mild winters, cool summers, rain all year and plenty of cloud. Heat waves are getting stronger.',
       stats: [
         {
-          label: 'Köppen type',
-          value: 'Cfb',
+          label: 'Type',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Oceanic climate over most of the country; the High Fens and higher Ardennes are cooler and wetter.',
           source: WIKI_CLIMATE,

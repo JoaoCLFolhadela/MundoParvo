@@ -54,7 +54,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+18,800', year: '2026', confidence: 'official', note: '54,300 births and 35,400 deaths in the year to April 2026. The under-15s fell below one million for the first time since 2014.', source: CSO_PME_2026 },
       { label: 'Net migration', value: '+48,100', year: '2026', confidence: 'official', note: '110,600 arrived and 62,500 left; down from +59,700 a year earlier. Net migration, not births, drives growth.', source: CSO_PME_2026 },
       { label: 'Median age', value: '40.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Factbook estimate; among the youngest in the EU.', source: FACTBOOK },
-      { label: 'Aged 65 and over', value: '16.1%', year: '2026', confidence: 'official', note: '891,100 people, April 2026.', source: CSO_PME_2026 },
+      { label: '65+', value: '16.1%', year: '2026', confidence: 'official', note: '891,100 people, April 2026.', source: CSO_PME_2026 },
     ],
     bars: [
       {
@@ -77,9 +77,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.956', year: '2025', confidence: 'official', note: 'Very high (UNDP).', source: UNDP_HDI },
-      { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '83.0 years', year: '2024', confidence: 'official', note: 'Both sexes combined; the Factbook gives 80.3 for men and 83.9 for women (2024 estimate).', source: WB_LIFE },
+      { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '83.0 years', year: '2024', confidence: 'official', note: 'Both sexes combined; the Factbook gives 80.3 for men and 83.9 for women (2024 estimate).', source: WB_LIFE },
       { label: 'Minimum wage', value: '€14.15 / hour', year: '2026', confidence: 'official', note: 'About €2,391 a month for a 39-hour week (×39 h ×52 ÷ 12). A 2027 rate of €14.94 has been reported.', source: IBEC_MIN_WAGE },
-      { label: 'Avg. monthly pay', value: '€4,385', year: '2025', confidence: 'computed', note: 'Gross average for all employees in Q4 2025: €1,011.88 a week × 52 ÷ 12. Hourly earnings were €31.22.', source: CSO_EARNINGS },
+      { label: 'Monthly pay', value: '€4,385', year: '2025', confidence: 'computed', note: 'Gross average for all employees in Q4 2025: €1,011.88 a week × 52 ÷ 12. Hourly earnings were €31.22.', source: CSO_EARNINGS },
       { label: 'At risk of poverty', value: '12.6%', year: '2025', confidence: 'official', note: 'Up from 11.7%. The line is €19,060 a year (€1,588 a month) for one adult, 60% of median income.', source: CSO_SILC_2025 },
     ],
   },

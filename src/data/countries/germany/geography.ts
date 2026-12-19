@@ -76,7 +76,7 @@ export const geography: Geography = {
         'The heart of Central Europe: from the North Sea and Baltic dunes to the Alps, with more neighbours than any other EU country.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '357,683 km²',
           year: '2025',
@@ -106,7 +106,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '32,982 km²',
           confidence: 'estimate',
           note: 'Beyond the 12-mile coastal sea: about 70% in the North Sea, 29% in the Baltic. Small, as both seas are shared with close neighbours.',
@@ -144,8 +144,8 @@ export const geography: Geography = {
         'Temperate and changeable: mild and oceanic in the north-west, more continental to the east and south, alpine in the far south.',
       stats: [
         {
-          label: 'Köppen type',
-          value: 'Cfb / Dfb',
+          label: 'Type',
+          value: 'Oceanic, continental',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the west, e.g. Cologne and Frankfurt; humid continental (Dfb) in the east and south, e.g. Berlin and Munich.',
           source: KOPPEN,

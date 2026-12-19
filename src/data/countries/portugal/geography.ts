@@ -66,7 +66,7 @@ export const geography: Geography = {
         'A strip of the Iberian Atlantic coast plus two mid-ocean archipelagos, the Azores and Madeira. Small on land, huge at sea.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '92,226 km²',
           confidence: 'official',
@@ -95,7 +95,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '1.7 M km²',
           confidence: 'official',
           note: 'About 18 times the land area, one of the largest EEZs in Europe. A continental-shelf claim under UN review could take the sea area under Portuguese jurisdiction to about 4.1 million km².',
@@ -130,8 +130,8 @@ export const geography: Geography = {
         'Mediterranean with an Atlantic twist: wet, green north; hot, dry south; mild oceanic islands.',
       stats: [
         {
-          label: 'Köppen type',
-          value: 'Csa / Csb',
+          label: 'Type',
+          value: 'Mediterranean',
           confidence: 'official',
           note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast. The Azores are mostly temperate oceanic (Cfb), wet all year; Madeira is subtropical-Mediterranean.',
           source: IPMA_CLIMATE,

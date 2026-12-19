@@ -80,7 +80,7 @@ export const economy: StatSection[] = [
       title: 'Treasury',
       stats: [
         {
-          label: 'GDP (nominal)', indicator: 'gdp',
+          label: 'GDP', indicator: 'gdp',
           value: '€306.7 bn',
           year: '2025',
           confidence: 'official',
@@ -111,7 +111,7 @@ export const economy: StatSection[] = [
           source: INE_JOBS_2025,
         },
         {
-          label: 'Inflation (CPI)', indicator: 'inflation',
+          label: 'Inflation', indicator: 'inflation',
           value: '2.3%',
           year: '2025',
           confidence: 'official',
@@ -143,7 +143,7 @@ export const economy: StatSection[] = [
           source: GOV_ACCOUNTS_2025,
         },
         {
-          label: 'Credit rating (Fitch)',
+          label: 'Credit rating',
           value: 'A+',
           year: '2026',
           confidence: 'official',
