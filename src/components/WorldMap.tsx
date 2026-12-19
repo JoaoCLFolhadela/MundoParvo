@@ -628,11 +628,19 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, detonation: 4, fortress: 5, base: 6 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
+    // Once names show, a pin claims its name's room too, so two names never print over each other
+    const named = k >= PIN_NAMES_AT;
+    const box = (p: (typeof projectedLandmarks)[number]) => ({
+      x0: p.x - gap / 2, x1: p.x + (named ? 14 + p.l.name.length * 6.4 : 9.5) / k, y0: p.y - gap / 2, y1: p.y + gap / 2,
+    });
+    const taken: ReturnType<typeof box>[] = [];
     for (const p of order) {
       if (!layersOn.has(p.l.kind) || (p.l.tier === 2 && k < 2)) continue;
-      if (out.some((q) => Math.abs(q.x - p.x) < gap && Math.abs(q.y - p.y) < gap)) continue;
+      const b = box(p);
+      if (taken.some((t) => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)) continue;
+      taken.push(b);
       out.push(p);
     }
     return out;
@@ -1088,7 +1096,7 @@ function LandmarkPins({ pins, named, active, onHover, onLeave, onPick }: {
     <g className="landmarks">
       {pins.map(({ l, x, y }) => (
         <g
-          key={l.name}
+          key={`${l.kind}:${l.name}:${l.at}`}
           style={screenSized(x, y)}
           className={`landmark${l === active ? ' active' : ''}`}
           role="button"
