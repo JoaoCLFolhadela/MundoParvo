@@ -2,10 +2,10 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
-import glencoreLogo from './logos/glencore.svg';
-import nestleLogo from './logos/nestle.svg';
-import rocheLogo from './logos/roche.svg';
-import novartisLogo from './logos/novartis.svg';
+import glencoreLogo from './logos/glencore.png';
+import nestleLogo from './logos/nestle.png';
+import rocheLogo from './logos/roche.png';
+import novartisLogo from './logos/novartis.png';
 
 const EUROSTAT_NA: Source = {
   name: 'Eurostat, national accounts (nama_10_gdp), 2025',
