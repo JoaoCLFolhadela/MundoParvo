@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { Sparkline } from './TrendsWindow';
@@ -75,7 +75,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
 function Fold({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
-    <section className={`ledger-section fold${open ? ' open' : ''}`}>
+    <section className={`ledger-section fold${open ? ' open' : ''}`} data-anchor={title}>
       <h3>
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           {title}
@@ -791,6 +791,55 @@ function SeaTag({ iso3, name }: { iso3: string; name: string }) {
   );
 }
 
+/** Where the reader is in the ledger: the section at the top of the view and how far into it. */
+type Place = { view: string; title: string | null; index: number; offset: number; top: number };
+
+/**
+ * Keeps the reader's place when another country is picked, so two lands can be compared section by
+ * section: the same tab stays open and the same section scrolls to the top of the ledger. Sections are
+ * matched by title, then by position (a parliament or climate city is named differently in each land).
+ * Returns the ledger's scroll handler, which notes the place as the reader moves.
+ */
+function useLedgerPlace(ref: RefObject<HTMLDivElement | null>, id: string, view: string) {
+  const place = useRef<Place | null>(null);
+  const sections = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLElement>('.ledger-section[data-anchor]'));
+  // A section's distance from the top of the ledger's scrolled content
+  const depth = (el: HTMLElement, s: HTMLElement) => s.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+
+  // A new country: scroll its ledger to the place noted in the last one, if it was the same view
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const p = place.current;
+    if (!el || !p || p.view !== view) return;
+    const list = sections(el);
+    const match = (p.title !== null && list.find((s) => s.dataset.anchor === p.title)) || (p.index >= 0 ? list[p.index] : undefined);
+    el.scrollTop = match ? depth(el, match) + p.offset : p.top;
+  }, [id]);
+
+  // Another tab (or the sources) starts at its top
+  useEffect(() => {
+    if (place.current && place.current.view !== view) place.current = null;
+  }, [view]);
+
+  return () => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.scrollTop;
+    const list = sections(el);
+    // The last section whose top has reached the top of the view
+    let index = -1;
+    list.forEach((s, i) => { if (depth(el, s) <= top + 1) index = i; });
+    const at = list[index];
+    place.current = {
+      view,
+      top,
+      index,
+      title: at?.dataset.anchor ?? null,
+      offset: at ? top - depth(el, at) : 0,
+    };
+  };
+}
+
 export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends }: Props) {
   // No tab selected = the overview. Clicking the open tab again goes back to it.
   const [tab, setTab] = useState<Tab | null>(null);
@@ -801,6 +850,8 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
   const modeKey = god ? 'god' : 'observer';
   const panelRef = useRef<HTMLElement>(null);
   const drag = useSheetDrag(panelRef);
+  const ledgerRef = useRef<HTMLDivElement>(null);
+  const place = useLedgerPlace(ledgerRef, id, sources ? 'sources' : tab ?? 'overview');
 
   return (
     <aside ref={panelRef} className={`panel${god ? ' god' : ''}`} aria-label={`${country?.name ?? fallbackName} ledger`}>
@@ -850,7 +901,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
               ))}
             </nav>
             <CountryCode.Provider value={country.iso3}>
-              <div className="ledger" key={(sources ? 'sources' : tab ?? 'overview') + modeKey}>
+              <div className="ledger" ref={ledgerRef} onScroll={place} key={(sources ? 'sources' : tab ?? 'overview') + modeKey + id}>
                 {sources && <SourcesView country={country} tab={tab} onClose={() => setSources(false)} />}
                 {!sources && tab === null && <OverviewView country={country} />}
                 {!sources && tab === 'economy' && (
