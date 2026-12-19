@@ -1,6 +1,7 @@
 import type { CountryProfile, Confidence, Source, StatSection } from '../data/types';
 import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
+import { sourceTitle } from '../data/sourceTitle';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
 export type SourceTab = 'economy' | 'politics' | 'population' | 'geography' | 'culture' | null;
@@ -90,8 +91,8 @@ function merge(entries: Entry[]): Entry[] {
 }
 
 function SourceName({ source }: { source: Source }) {
-  if (!source.url) return <span className="src-name">{source.name}</span>;
-  return <a className="src-name" href={source.url} target="_blank" rel="noreferrer">{source.name}</a>;
+  if (!source.url) return <span className="src-name">{sourceTitle(source.name)}</span>;
+  return <a className="src-name" href={source.url} target="_blank" rel="noreferrer">{sourceTitle(source.name)}</a>;
 }
 
 /** The ledger's bibliography: opened from the panel's footer, so the ledger itself stays clean. */
@@ -101,7 +102,10 @@ export function SourcesView({ country, tab, onClose }: { country: CountryProfile
   // World ranks, trends and the overview come from the yearly snapshot; one line per distinct source
   const group = tab ? groupsFor(country).find((g) => g.id === tab) : undefined;
   const world = !tab && data
-    ? [...new Map(Object.values(data.indicators).map((i) => [i.source.url, i.source])).values(), data.fx.source]
+    ? [
+        ...new Map(Object.values(data.indicators).map((i) => [i.source.url, { label: i.label, source: i.source }])).values(),
+        { label: 'Exchange rates', source: data.fx.source },
+      ]
     : [];
   return (
     <div className="sources-view">
@@ -131,7 +135,12 @@ export function SourcesView({ country, tab, onClose }: { country: CountryProfile
       {world.length > 0 && (
         <section className="sources-group">
           <ul>
-            {world.map((s) => <li key={s.url}><SourceName source={s} /></li>)}
+            {world.map((w) => (
+              <li key={w.source.url}>
+                <div className="src-line"><strong>{w.label}</strong></div>
+                <SourceName source={w.source} />
+              </li>
+            ))}
           </ul>
         </section>
       )}

@@ -76,7 +76,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GDP_PC,
       },
       {
-        label: 'Real GDP growth', indicator: 'gdpGrowth',
+        label: 'GDP growth', indicator: 'gdpGrowth',
         value: '+0.7%',
         year: '2025',
         confidence: 'official',

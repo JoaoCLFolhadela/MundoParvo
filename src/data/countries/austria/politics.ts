@@ -120,7 +120,7 @@ export const politics: Politics = {
     { name: 'Constitutional Court: assisted suicide ruling (Dec 2020)', url: 'https://www.vfgh.gv.at/medien/Verbot_der_Beihilfe_zum_Suizid_verfassungswidrig.en.php' },
     { name: 'Austrian Federal Ministry of Health: Sterbeverfügungsgesetz', url: 'https://www.sozialministerium.gv.at/Themen/Gesundheit/Menschen-und-Gesundheit/Sterbeverfuegung.html' },
     { name: 'oesterreich.gv.at: Anti-Face-Covering Act', url: 'https://www.oesterreich.gv.at/' },
-    { name: 'Austrian citizenship, Ministry of the Interior', url: 'https://www.bmi.gv.at/' },
+    { name: 'Austrian Ministry of the Interior: citizenship', url: 'https://www.bmi.gv.at/' },
     { name: 'Wikipedia: 2024 Austrian legislative election', url: 'https://en.wikipedia.org/wiki/2024_Austrian_legislative_election' },
     { name: 'Rio Times: Austria politics explained, who holds power (2026)', url: 'https://www.riotimesonline.com/austria-politics-explained-who-holds-power-2026/' },
   ],

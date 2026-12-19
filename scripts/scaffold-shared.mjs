@@ -11,7 +11,7 @@ const big = (n) => n >= 1e12 ? `€${(n / 1e12).toFixed(2)} trillion` : n >= 1e9
 const ROWS = [
   ['GDP (nominal)', 'gdp', (v) => big(v)],
   ['GDP per capita', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
-  ['Real GDP growth', 'gdpGrowth', (v) => `${v.toFixed(1)}%`],
+  ['GDP growth', 'gdpGrowth', (v) => `${v.toFixed(1)}%`],
   ['Unemployment', 'unemployment', (v) => `${v.toFixed(1)}%`],
   ['Inflation (CPI)', 'inflation', (v) => `${v.toFixed(1)}%`],
   ['Exports', 'exports', (v) => `${v.toFixed(0)}% of GDP`],

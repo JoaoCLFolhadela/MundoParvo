@@ -85,7 +85,7 @@ export const economy: StatSection[] = [
         source: CSO_POP_2025,
       },
       {
-        label: 'Real GDP growth', indicator: 'gdpGrowth',
+        label: 'GDP growth', indicator: 'gdpGrowth',
         value: '+8.0%',
         year: '2025',
         confidence: 'official',

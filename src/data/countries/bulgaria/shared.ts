@@ -24,8 +24,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
     }
   },
-  "Real GDP growth": {
-    "label": "Real GDP growth",
+  "GDP growth": {
+    "label": "GDP growth",
     "indicator": "gdpGrowth",
     "value": "3.0%",
     "year": "2025",
