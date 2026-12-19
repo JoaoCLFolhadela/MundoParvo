@@ -26,24 +26,24 @@ interface TriviaDef {
   /** Left out when "per capita" means nothing (time zones), which hides the checkbox */
   perCapitaLabel?: string;
   perCapitaUnit?: Unit;
-  /** Per capita is per this many people: a million by default, 1 for "sheep per person" */
+  /** Per capita is per this many people: a million by default, 1 for "sheep per capita" */
   perPeople?: number;
   /** Countries missing from the list truly have none (no medals, no wins), rather than no data */
   absentIsNone: boolean;
-  /** The snapshot holds an amount per person (kg, litres), so the total is that times the population */
+  /** The snapshot holds an amount per capita (kg, litres), so the total is that times the population */
   storedPerPerson?: boolean;
 }
 
 export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   nobel: { label: 'Nobel laureates', unit: 'count', perCapitaLabel: 'Nobel laureates per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
-  chocolate: { label: 'Chocolate eaten per year', unit: 'tonnes', perCapitaLabel: 'Chocolate eaten per person, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
+  chocolate: { label: 'Chocolate eaten per year', unit: 'tonnes', perCapitaLabel: 'Chocolate eaten per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   eurovision: { label: 'Eurovision wins', unit: 'count', perCapitaLabel: 'Eurovision wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   nfl: { label: 'Super Bowl wins', unit: 'count', perCapitaLabel: 'Super Bowl wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   olympics: { label: 'Olympic medals', unit: 'count', perCapitaLabel: 'Olympic medals per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
-  beer: { label: 'Beer drunk per year', unit: 'litres', perCapitaLabel: 'Beer drunk per person, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
-  wine: { label: 'Wine drunk per year', unit: 'litres', perCapitaLabel: 'Wine drunk per person, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
-  tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per person, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
-  sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per person', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
+  beer: { label: 'Beer drunk per year', unit: 'litres', perCapitaLabel: 'Beer drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  wine: { label: 'Wine drunk per year', unit: 'litres', perCapitaLabel: 'Wine drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
+  sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
   timezones: { label: 'Time zones', unit: 'count', absentIsNone: false },
   islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },

@@ -91,7 +91,7 @@ show it as an indicative ratio, marked as computed.
 
 | Source | What | Access | Key? | Licence |
 |---|---|---|---|---|
-| [Our World in Data energy dataset](https://github.com/owid/energy-data) | Electricity produced, per person, by source (Ember, Energy Institute), and energy use per person, 1985 on. Used for the Energy layers and the ledger's Energy rows (`npm run energy`). The repo is archived (last update Apr 2026); the new release on catalog.ourworldindata.org was not reachable from the build sandbox | CSV on raw.githubusercontent.com | No | CC BY 4.0 |
+| [Our World in Data energy dataset](https://github.com/owid/energy-data) | Electricity produced, per capita, by source (Ember, Energy Institute), and energy use per capita, 1985 on. Used for the Energy layers and the ledger's Energy rows (`npm run energy`). The repo is archived (last update Apr 2026); the new release on catalog.ourworldindata.org was not reachable from the build sandbox | CSV on raw.githubusercontent.com | No | CC BY 4.0 |
 | [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) | Every power reactor with coordinates, status and capacity, from IAEA PRIS. Last updated March 2024, so reactors connected since then still show as being built | JSON on raw.githubusercontent.com | No | ODbL 1.0 (database), DbCL (contents) |
 | [IAEA PRIS](https://pris.iaea.org/) | The official reactor register: use it to check or refresh the reactor layer (427 working, 75 being built in Aug 2026 per Wikipedia) | Web pages (blocked from the build sandbox) | No | IAEA terms |
 

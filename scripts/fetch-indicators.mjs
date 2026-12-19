@@ -14,7 +14,7 @@ const OUT = new URL('../src/data/generated/indicators.json', import.meta.url);
 const WB = [
   // Money is shown in euros: these come in US$ and are converted year by year below (see toEuros)
   { key: 'gdp', code: 'NY.GDP.MKTP.CD', label: 'GDP', unit: 'eur', group: 'Economy', usd: true },
-  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per person', unit: 'eur', group: 'Economy', usd: true },
+  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per capita', unit: 'eur', group: 'Economy', usd: true },
   { key: 'gdpGrowth', code: 'NY.GDP.MKTP.KD.ZG', label: 'GDP growth', unit: 'pct', group: 'Economy' },
   { key: 'inflation', code: 'FP.CPI.TOTL.ZG', label: 'Inflation', unit: 'pct', group: 'Economy' },
   { key: 'unemployment', code: 'SL.UEM.TOTL.ZS', label: 'Unemployment', unit: 'pct', group: 'Economy' },

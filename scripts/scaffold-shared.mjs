@@ -10,7 +10,7 @@ const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 const big = (n) => n >= 1e12 ? `€${(n / 1e12).toFixed(2)} trillion` : n >= 1e9 ? `€${fmtInt(n / 1e9)} bn` : `€${fmtInt(n / 1e6)} m`;
 const ROWS = [
   ['GDP (nominal)', 'gdp', (v) => big(v)],
-  ['GDP per person', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
+  ['GDP per capita', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
   ['GDP growth', 'gdpGrowth', (v) => `${v.toFixed(1)}%`],
   ['Unemployment', 'unemployment', (v) => `${v.toFixed(1)}%`],
   ['Inflation (CPI)', 'inflation', (v) => `${v.toFixed(1)}%`],
