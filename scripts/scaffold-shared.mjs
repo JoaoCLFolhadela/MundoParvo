@@ -10,16 +10,16 @@ const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 const big = (n) => n >= 1e12 ? `€${(n / 1e12).toFixed(2)} trillion` : n >= 1e9 ? `€${fmtInt(n / 1e9)} bn` : `€${fmtInt(n / 1e6)} m`;
 const ROWS = [
   ['GDP', 'gdp', (v) => big(v)],
-  ['GDP per person', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
+  ['GDP per capita', 'gdpPerCapita', (v) => `€${fmtInt(v)}`],
   ['GDP growth', 'gdpGrowth', (v) => `${v.toFixed(1)}%`],
   ['Unemployment', 'unemployment', (v) => `${v.toFixed(1)}%`],
-  ['Inflation (CPI)', 'inflation', (v) => `${v.toFixed(1)}%`],
+  ['Inflation', 'inflation', (v) => `${v.toFixed(1)}%`],
   ['Exports', 'exports', (v) => `${v.toFixed(0)}% of GDP`],
   ['Public debt', 'debt', (v) => `${v.toFixed(0)}% of GDP`],
   ['Population', 'population', (v) => v >= 1e6 ? `${(v / 1e6).toFixed(2)} million` : fmtInt(v)],
-  ['Life expectancy at birth', 'lifeExpectancy', (v) => `${v.toFixed(1)} years`],
+  ['Life expectancy', 'lifeExpectancy', (v) => `${v.toFixed(1)} years`],
   ['Human Development Index', 'hdi', (v) => v.toFixed(3)],
-  ['Total area', 'area', (v) => `${fmtInt(v)} km²`],
+  ['Area', 'area', (v) => `${fmtInt(v)} km²`],
   ['Forest cover', 'forest', (v) => `${v.toFixed(0)}% of land`],
 ];
 for (const arg of process.argv.slice(2)) {

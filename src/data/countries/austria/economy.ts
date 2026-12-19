@@ -68,7 +68,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GDP,
       },
       {
-        label: 'GDP per person', indicator: 'gdpPerCapita',
+        label: 'GDP per capita', indicator: 'gdpPerCapita',
         value: '€56,300',
         year: '2025',
         confidence: 'official',
@@ -92,7 +92,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_UNEMP,
       },
       {
-        label: 'Inflation (CPI)', indicator: 'inflation',
+        label: 'Inflation', indicator: 'inflation',
         value: '3.6%',
         year: '2025',
         confidence: 'official',
@@ -124,7 +124,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GOV,
       },
       {
-        label: 'Credit rating (Fitch)',
+        label: 'Credit rating',
         value: 'AA',
         year: '2025',
         confidence: 'official',
@@ -183,7 +183,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Power per person', indicator: 'powerPerPerson',
+        label: 'Power per capita', indicator: 'powerPerPerson',
         value: '8,603 kWh',
         year: '2024',
         confidence: 'computed',
@@ -199,7 +199,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Energy use per person', indicator: 'energyPerPerson',
+        label: 'Energy use per capita', indicator: 'energyPerPerson',
         value: '45,208 kWh',
         year: '2024',
         confidence: 'computed',

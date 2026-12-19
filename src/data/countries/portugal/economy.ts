@@ -88,7 +88,7 @@ export const economy: StatSection[] = [
           source: INE_ANNUAL_2025,
         },
         {
-          label: 'GDP per person', indicator: 'gdpPerCapita',
+          label: 'GDP per capita', indicator: 'gdpPerCapita',
           value: '€26,850',
           year: '2025',
           confidence: 'computed',
@@ -111,7 +111,7 @@ export const economy: StatSection[] = [
           source: INE_JOBS_2025,
         },
         {
-          label: 'Inflation (CPI)', indicator: 'inflation',
+          label: 'Inflation', indicator: 'inflation',
           value: '2.3%',
           year: '2025',
           confidence: 'official',
@@ -143,7 +143,7 @@ export const economy: StatSection[] = [
           source: GOV_ACCOUNTS_2025,
         },
         {
-          label: 'Credit rating (Fitch)',
+          label: 'Credit rating',
           value: 'A+',
           year: '2026',
           confidence: 'official',
@@ -203,7 +203,7 @@ export const economy: StatSection[] = [
           source: OWID_ENERGY,
         },
         {
-          label: 'Power per person', indicator: 'powerPerPerson',
+          label: 'Power per capita', indicator: 'powerPerPerson',
           value: '4,534 kWh',
           year: '2024',
           confidence: 'computed',
@@ -219,7 +219,7 @@ export const economy: StatSection[] = [
           source: OWID_ENERGY,
         },
         {
-          label: 'Energy use per person', indicator: 'energyPerPerson',
+          label: 'Energy use per capita', indicator: 'energyPerPerson',
           value: '25,499 kWh',
           year: '2023',
           confidence: 'computed',

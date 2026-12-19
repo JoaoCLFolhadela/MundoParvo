@@ -53,7 +53,7 @@ export const geography: Geography = {
         'An island on the Atlantic edge of Europe: the Republic covers five-sixths of it, with a ring of coastal hills around a flat, boggy, lake-dotted middle.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '70,280 km²',
           year: '2024',
@@ -83,7 +83,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: '410,310 km²',
           confidence: 'estimate',
           note: 'Exclusive economic zone, about six times the land area. Ireland’s wider maritime area, with its continental-shelf claims, is far larger; figure not re-checked against an official source.',
@@ -118,7 +118,7 @@ export const geography: Geography = {
         'Temperate and maritime: mild, damp and changeable, warmed by the North Atlantic Current. Few extremes, but much cloud, wind and rain, heaviest in the west.',
       stats: [
         {
-          label: 'Köppen type',
+          label: 'Climate',
           value: 'Cfb',
           confidence: 'estimate',
           note: 'Oceanic: cool summers, mild winters, rain all year. Mean daily temperatures run 4–7 °C in January and 14–16 °C in July.',

@@ -46,7 +46,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−11,800', year: '2025', confidence: 'official', note: 'Provisional: 76,067 births and 87,902 deaths, so deaths exceeded births (−11,835). Natural decrease since 2022.', source: EUROSTAT_DEMO },
       { label: 'Net migration', value: '+30,600', year: '2025', confidence: 'official', note: 'Provisional net inflow of 30,578 (including statistical adjustments); it is what keeps the population growing.', source: EUROSTAT_DEMO },
       { label: 'Median age', value: '43.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. On 1 January 2025.', source: EUROSTAT_AGE_2025 },
-      { label: 'Aged 65 and over', value: '20.2%', year: '2025', confidence: 'official', note: 'On 1 January 2025, about 1.86 million people.', source: EUROSTAT_AGE_2025 },
+      { label: '65+', value: '20.2%', year: '2025', confidence: 'official', note: 'On 1 January 2025, about 1.86 million people.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
@@ -68,9 +68,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.926', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026, as published by Our World in Data).', source: OWID_HDI },
-      { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '82.1 years', year: '2024', confidence: 'official', note: 'Both sexes combined (Eurostat).', source: EUROSTAT_LIFE },
+      { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '82.1 years', year: '2024', confidence: 'official', note: 'Both sexes combined (Eurostat).', source: EUROSTAT_LIFE },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Austria has no statutory minimum wage. Collective agreements between unions and employers, covering nearly all employees, set the floor sector by sector.', source: { name: 'Eurostat, minimum wage statistics', url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics' } },
-      { label: 'Avg. monthly pay', value: '€3,603', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Structure of Earnings Survey, run every four years; firms with 10 or more staff). Pay has risen since.', source: { name: 'Eurostat, earnings (earn_ses_monthly)', url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table' } },
+      { label: 'Monthly pay', value: '€3,603', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Structure of Earnings Survey, run every four years; firms with 10 or more staff). Pay has risen since.', source: { name: 'Eurostat, earnings (earn_ses_monthly)', url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table' } },
       { label: 'At risk of poverty', value: '15.9%', year: '2025', confidence: 'official', note: 'Below 60% of median income after transfers, about 1.44 million people (EU-SILC).', source: EUROSTAT_POVERTY },
     ],
   },

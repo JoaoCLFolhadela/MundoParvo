@@ -14,7 +14,7 @@ const OUT = new URL('../src/data/generated/indicators.json', import.meta.url);
 const WB = [
   // Money is shown in euros: these come in US$ and are converted year by year below (see toEuros)
   { key: 'gdp', code: 'NY.GDP.MKTP.CD', label: 'GDP', unit: 'eur', group: 'Economy', usd: true },
-  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per person', unit: 'eur', group: 'Economy', usd: true },
+  { key: 'gdpPerCapita', code: 'NY.GDP.PCAP.CD', label: 'GDP per capita', unit: 'eur', group: 'Economy', usd: true },
   { key: 'gdpGrowth', code: 'NY.GDP.MKTP.KD.ZG', label: 'GDP growth', unit: 'pct', group: 'Economy' },
   { key: 'inflation', code: 'FP.CPI.TOTL.ZG', label: 'Inflation', unit: 'pct', group: 'Economy' },
   { key: 'unemployment', code: 'SL.UEM.TOTL.ZS', label: 'Unemployment', unit: 'pct', group: 'Economy' },
@@ -31,7 +31,7 @@ const WB = [
 const OWID = [
   { key: 'hdi', slug: 'human-development-index', column: 'hdi__sex_total', label: 'Human Development Index', unit: 'index', group: 'Population',
     source: { name: 'UNDP Human Development Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/human-development-index' } },
-  { key: 'happiness', slug: 'happiness-cantril-ladder', column: 'cantril_ladder_score', label: 'Happiness (0–10)', unit: 'score', group: 'Population',
+  { key: 'happiness', slug: 'happiness-cantril-ladder', column: 'cantril_ladder_score', label: 'Happiness', unit: 'score', group: 'Population',
     source: { name: 'World Happiness Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' } },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
@@ -187,7 +187,7 @@ async function main() {
     }
     for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
     indicators[ind.key] = {
-      label: `${ind.label} (Europe)`, unit: ind.unit, group: ind.group,
+      label: `${ind.label}`, unit: ind.unit, group: ind.group,
       source: { name: 'Eurostat (gov_10dd_edpt1)', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table' },
       series,
     };

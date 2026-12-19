@@ -13,8 +13,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
     }
   },
-  "GDP per person": {
-    "label": "GDP per person",
+  "GDP per capita": {
+    "label": "GDP per capita",
     "indicator": "gdpPerCapita",
     "value": "€55,870",
     "year": "2025",
@@ -46,8 +46,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
     }
   },
-  "Inflation (CPI)": {
-    "label": "Inflation (CPI)",
+  "Inflation": {
+    "label": "Inflation",
     "indicator": "inflation",
     "value": "0.7%",
     "year": "2025",
@@ -90,8 +90,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
     }
   },
-  "Life expectancy at birth": {
-    "label": "Life expectancy at birth",
+  "Life expectancy": {
+    "label": "Life expectancy",
     "indicator": "lifeExpectancy",
     "value": "84.1 years",
     "year": "2024",
@@ -112,8 +112,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://ourworldindata.org/grapher/human-development-index"
     }
   },
-  "Total area": {
-    "label": "Total area",
+  "Area": {
+    "label": "Area",
     "indicator": "area",
     "value": "528,900 km²",
     "year": "2024",

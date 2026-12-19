@@ -844,7 +844,7 @@
   },
   "year": 2024,
   "confidence": "official",
-  "note": "Sheep head count from OWID's 'Live farmed animals' chart (Sheep column of the grapher CSV). Each country's latest available year is used; the top-level year is the most common latest year. Aggregates (OWID_ codes) and rows without a 3-letter code dropped. Values are head counts as published. \"Per capita\" here means sheep per person.",
+  "note": "Sheep head count from OWID's 'Live farmed animals' chart (Sheep column of the grapher CSV). Each country's latest available year is used; the top-level year is the most common latest year. Aggregates (OWID_ codes) and rows without a 3-letter code dropped. Values are head counts as published. \"Per capita\" here means sheep per capita.",
   "values": {
    "AFG": 12450000,
    "AGO": 1140494,
@@ -1103,7 +1103,7 @@
   },
   "year": 2022,
   "confidence": "computed",
-  "note": "Source chart reports recorded wine consumption per person in litres of PURE ALCOHOL, not litres of wine. Converted to litres of wine using the chart's own rule of thumb (a litre of wine holds about 0.12 litres of pure alcohol), i.e. litres of wine = pure alcohol / 0.12, rounded to 1 decimal. Each country's latest year used; OWID aggregates dropped. The Wikipedia wine-per-capita list does not exist (404).",
+  "note": "Source chart reports recorded wine consumption per capita in litres of PURE ALCOHOL, not litres of wine. Converted to litres of wine using the chart's own rule of thumb (a litre of wine holds about 0.12 litres of pure alcohol), i.e. litres of wine = pure alcohol / 0.12, rounded to 1 decimal. Each country's latest year used; OWID aggregates dropped. The Wikipedia wine-per-capita list does not exist (404).",
   "values": {
    "AFG": 0.0,
    "AGO": 1.6,
