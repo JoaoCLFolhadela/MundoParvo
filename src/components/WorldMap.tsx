@@ -18,7 +18,7 @@ import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite }
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
-import { LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
+import { holySiteLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
 import { LandmarkBadge, LandmarkMedallion } from './LandmarkIcons';
@@ -629,7 +629,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
     // Once names show, a pin claims its name's room too, so two names never print over each other
     const named = k >= PIN_NAMES_AT;
@@ -1111,7 +1111,7 @@ function LandmarkPins({ pins, named, active, onHover, onLeave, onPick }: {
           }}
         >
           <circle r={13} className="landmark-hit" />
-          <g transform="scale(0.82)"><LandmarkMedallion kind={l.kind} /></g>
+          <g transform="scale(0.82)"><LandmarkMedallion kind={l.kind} faith={l.faith} /></g>
           {named && <text x={12} y={3.5} className="landmark-name">{l.name}</text>}
         </g>
       ))}
@@ -1128,10 +1128,10 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
   return (
     <div className={`map-tooltip belt-card landmark-card${above ? ' above' : ''}`} style={{ left, width, top: above ? y - 16 : y + 16 }} role="dialog" aria-label={l.name}>
       <div className="belt-card-head">
-        <strong><LandmarkBadge kind={l.kind} size={18} />{l.name}</strong>
+        <strong><LandmarkBadge kind={l.kind} faith={l.faith} size={18} />{l.name}</strong>
         {pinned && <button onClick={onClose} aria-label="Close">×</button>}
       </div>
-      <span className="landmark-meta">{kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
+      <span className="landmark-meta">{l.faith ? holySiteLabel(l) : kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
       <p>{l.note}</p>
       {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>

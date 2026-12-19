@@ -1,7 +1,7 @@
 import type { ReligionIconId } from '../data/types';
 
 /** Symbols drawn in a 24×24 box centred on 12,12, in the token's ink colour. Original drawings. */
-const SYMBOLS: Record<ReligionIconId, React.ReactNode> = {
+export const SYMBOLS: Record<ReligionIconId, React.ReactNode> = {
   // Latin cross
   catholic: <path d="M10.6 4h2.8v4.4H18v2.8h-4.6V20h-2.8v-8.8H6V8.4h4.6z" />,
   // Open book (scripture)
