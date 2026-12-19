@@ -118,8 +118,8 @@ export const geography: Geography = {
         'Temperate and maritime: mild, damp and changeable, warmed by the North Atlantic Current. Few extremes, but much cloud, wind and rain, heaviest in the west.',
       stats: [
         {
-          label: 'Climate type',
-          value: 'Cfb',
+          label: 'Type',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Oceanic: cool summers, mild winters, rain all year. Mean daily temperatures run 4–7 °C in January and 14–16 °C in July.',
           source: WIKI_CLIMATE,

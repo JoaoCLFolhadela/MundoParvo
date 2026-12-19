@@ -99,8 +99,8 @@ export const geography: Geography = {
         'Maritime temperate: mild winters, cool summers, rain all year and plenty of cloud. Heat waves are getting stronger.',
       stats: [
         {
-          label: 'Climate type',
-          value: 'Cfb',
+          label: 'Type',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Oceanic climate over most of the country; the High Fens and higher Ardennes are cooler and wetter.',
           source: WIKI_CLIMATE,

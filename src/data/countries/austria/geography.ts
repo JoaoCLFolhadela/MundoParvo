@@ -98,8 +98,8 @@ export const geography: Geography = {
         'Temperate and strongly shaped by height: Atlantic rain from the north-west, dry continental air in the east, and Mediterranean influence in the south.',
       stats: [
         {
-          label: 'Climate type',
-          value: 'Cfb / Dfb / Dfc',
+          label: 'Type',
+          value: 'Continental, alpine',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the north-west and south, humid continental (Dfb) in the east, e.g. Vienna, and subarctic and alpine types (Dfc, ET) above about 1,500 m.',
           source: WIKI_CLIMATE_AT,

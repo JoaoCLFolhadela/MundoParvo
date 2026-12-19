@@ -130,8 +130,8 @@ export const geography: Geography = {
         'Mediterranean with an Atlantic twist: wet, green north; hot, dry south; mild oceanic islands.',
       stats: [
         {
-          label: 'Climate type',
-          value: 'Csa / Csb',
+          label: 'Type',
+          value: 'Mediterranean',
           confidence: 'official',
           note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast. The Azores are mostly temperate oceanic (Cfb), wet all year; Madeira is subtropical-Mediterranean.',
           source: IPMA_CLIMATE,
