@@ -39,9 +39,9 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Bitterballen', detail: 'Crisp deep-fried balls of beef ragout, served in dozens with mustard at bars and receptions; the classic borrel snack', image: bitterballen, imageCredit: 'BITTERBALLEN_CREDIT' },
-      { course: 'main', name: 'Boerenkool stamppot', detail: 'Mashed potatoes with kale, a winter dish eaten with smoked rookworst sausage and a well of gravy; Dutch one-pot comfort food', image: stamppot, imageCredit: 'STAMPPOT_CREDIT' },
-      { course: 'dessert', name: 'Stroopwafel', detail: 'Two thin waffle wafers sandwiching caramel syrup, from Gouda, best warmed on a cup of tea; a TasteAtlas "must try" at 4.2', image: stroopwafel, imageCredit: 'STROOPWAFEL_CREDIT' },
+      { course: 'starter', name: 'Bitterballen', detail: 'Crisp deep-fried balls of beef ragout, served in dozens with mustard at bars and receptions; the classic borrel snack', image: bitterballen, imageCredit: 'Takeaway, CC BY-SA 3.0, via Wikimedia Commons' },
+      { course: 'main', name: 'Boerenkool stamppot', detail: 'Mashed potatoes with kale, a winter dish eaten with smoked rookworst sausage and a well of gravy; Dutch one-pot comfort food', image: stamppot, imageCredit: 'M.Minderhoud, CC BY-SA 3.0, via Wikimedia Commons' },
+      { course: 'dessert', name: 'Stroopwafel', detail: 'Two thin waffle wafers sandwiching caramel syrup, from Gouda, best warmed on a cup of tea; a TasteAtlas "must try" at 4.2', image: stroopwafel, imageCredit: 'Takeaway, CC BY-SA 3.0, via Wikimedia Commons' },
     ],
   },
   music: [
