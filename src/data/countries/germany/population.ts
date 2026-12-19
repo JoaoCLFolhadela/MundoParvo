@@ -55,7 +55,7 @@ export const population: StatSection[] = [
         { label: 'Births minus deaths', value: '−352,000', year: '2025', confidence: 'official', note: 'Largest gap since the war. 654,241 births; about 1.01 M deaths.', source: DESTATIS_POP_2025 },
         { label: 'Net migration', value: '+235,000', year: '2025', confidence: 'official', note: 'Down from +430,000 in 2024; no longer enough to offset the gap.', source: DESTATIS_POP_2025 },
         { label: 'Median age', value: '45.5 years', year: '2025', confidence: 'official', note: 'Half the people are older. Destatis puts the average age at 45.0 in 2025, up from 43.9 in 2011.', source: EUROSTAT_AGE_2025 },
-        { label: 'Aged 65 and over', value: '23%', year: '2025', confidence: 'official', note: 'About 19.3 million people.', source: DESTATIS_65_PLUS },
+        { label: '65+', value: '23%', year: '2025', confidence: 'official', note: 'About 19.3 million people.', source: DESTATIS_65_PLUS },
       ],
       bars: [
         {
@@ -78,9 +78,9 @@ export const population: StatSection[] = [
       livingTier: true,
       stats: [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy at birth', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
+        { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
         { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Avg. monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
+        { label: 'Monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
         { label: 'At risk of poverty', value: '16.1%', year: '2025', confidence: 'official', note: 'About 13.3 M people; line is €1,446/month for one person. Up from 15.5%.', source: DESTATIS_POVERTY_2025 },
       ],
     },

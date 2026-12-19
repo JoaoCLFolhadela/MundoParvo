@@ -52,11 +52,11 @@ export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      { ...shared['GDP (nominal)'], note: 'World Bank figure converted to euros. Belgium is a small, open economy with a very large trade volume through Antwerp and Zeebrugge.' },
+      { ...shared['GDP'], note: 'World Bank figure converted to euros. Belgium is a small, open economy with a very large trade volume through Antwerp and Zeebrugge.' },
       shared['GDP per capita'],
       shared['GDP growth'],
       { ...shared['Unemployment'], note: 'International (ILO) measure. Regional gaps are wide: far lower in Flanders than in Brussels and Wallonia.' },
-      shared['Inflation (CPI)'],
+      shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Includes re-exports: much of what Belgium ships abroad passes through its ports and was made elsewhere.' },
       { ...shared['Public debt'], note: 'Among the highest in the euro area. Fitch calls it very high and rising.' },
       {
@@ -68,7 +68,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_DEFICIT_2025,
       },
       {
-        label: 'Credit rating (Fitch)',
+        label: 'Credit rating',
         value: 'A+',
         year: '2026',
         confidence: 'official',

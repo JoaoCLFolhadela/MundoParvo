@@ -615,7 +615,7 @@ function changeText(points: Point[], unit: Unit) {
 const OVERVIEW: { key: IndicatorKey; label: string }[] = [
   { key: 'population', label: 'Population' },
   { key: 'gdpPerCapita', label: 'GDP per capita' },
-  { key: 'area', label: 'Total area' },
+  { key: 'area', label: 'Area' },
   { key: 'lifeExpectancy', label: 'Life expectancy' },
   { key: 'hdi', label: 'Human development' },
   { key: 'happiness', label: 'Happiness' },

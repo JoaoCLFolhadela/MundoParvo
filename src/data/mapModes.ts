@@ -64,7 +64,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
-  { id: 'debt', label: 'Public debt (EU)', category: 'economy', icon: 'chain' },
+  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
 

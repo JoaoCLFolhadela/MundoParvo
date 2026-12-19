@@ -2,8 +2,8 @@
 import type { Stat } from '../../types';
 
 export const shared: Record<string, Stat> = {
-  "GDP (nominal)": {
-    "label": "GDP (nominal)",
+  "GDP": {
+    "label": "GDP",
     "indicator": "gdp",
     "value": "€27 bn",
     "year": "2025",
@@ -46,8 +46,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
     }
   },
-  "Inflation (CPI)": {
-    "label": "Inflation (CPI)",
+  "Inflation": {
+    "label": "Inflation",
     "indicator": "inflation",
     "value": "2.1%",
     "year": "2025",
@@ -79,8 +79,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
     }
   },
-  "Life expectancy at birth": {
-    "label": "Life expectancy at birth",
+  "Life expectancy": {
+    "label": "Life expectancy",
     "indicator": "lifeExpectancy",
     "value": "79.8 years",
     "year": "2024",
@@ -101,8 +101,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://ourworldindata.org/grapher/human-development-index"
     }
   },
-  "Total area": {
-    "label": "Total area",
+  "Area": {
+    "label": "Area",
     "indicator": "area",
     "value": "28,750 km²",
     "year": "2024",

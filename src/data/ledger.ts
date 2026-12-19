@@ -21,8 +21,8 @@ export const LEDGER = {
       title: 'Treasury',
       stats: [
         // World-ranked rows first, then the unranked ones (public finances flow into them)
-        'GDP (nominal)', 'GDP per capita', 'GDP growth', 'Unemployment', 'Inflation (CPI)', 'Exports',
-        'Public debt', 'Budget balance', 'Credit rating (Fitch)', 'Currency',
+        'GDP', 'GDP per capita', 'GDP growth', 'Unemployment', 'Inflation', 'Exports',
+        'Public debt', 'Budget balance', 'Credit rating', 'Currency',
       ],
     },
     {
@@ -48,12 +48,12 @@ export const LEDGER = {
   population: [
     {
       title: 'Census',
-      stats: ['Population', 'Births minus deaths', 'Net migration', 'Median age', 'Aged 65 and over'],
+      stats: ['Population', 'Births minus deaths', 'Net migration', 'Median age', '65+'],
       bars: ['Age structure'],
     },
     {
       title: 'Standard of living',
-      stats: ['Human Development Index', 'Life expectancy at birth', 'Minimum wage', 'Avg. monthly pay', 'At risk of poverty'],
+      stats: ['Human Development Index', 'Life expectancy', 'Minimum wage', 'Monthly pay', 'At risk of poverty'],
     },
     {
       title: 'Peoples',
@@ -65,11 +65,11 @@ export const LEDGER = {
   geography: [
     {
       title: 'Territory',
-      stats: ['Total area', 'Neighbours', 'Land border', 'Coastline', 'Sea zone (EEZ)', 'Highest point', 'Lowest point', 'Longest river'],
+      stats: ['Area', 'Neighbours', 'Land border', 'Coastline', 'Sea zone', 'Highest point', 'Lowest point', 'Longest river'],
     },
     {
       title: 'Climate',
-      stats: ['Köppen type', 'Mean temperature', 'Rainfall', 'Record high', 'Record low', 'Main hazard'],
+      stats: ['Type', 'Mean temperature', 'Rainfall', 'Record high', 'Record low', 'Main hazard'],
     },
     { title: 'Terrain', stats: ['Mean elevation'], items: 6 },
     {

@@ -47,7 +47,7 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−3,889', year: '2025', confidence: 'official', note: '109,095 births and 112,984 deaths: the first natural decrease in decades. Population growth comes from migration.', source: EUROSTAT_DEMO_2025 },
       { label: 'Net migration', value: '+75,702', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). Total population rose by 71,813.', source: EUROSTAT_DEMO_2025 },
       { label: 'Median age', value: '42.1 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 43.1, men 41.0.', source: EUROSTAT_AGE_2025 },
-      { label: 'Aged 65 and over', value: '20.2%', year: '2025', confidence: 'official', note: 'About 2.4 million people (20.2% of 11.88 million).', source: EUROSTAT_AGE_2025 },
+      { label: '65+', value: '20.2%', year: '2025', confidence: 'official', note: 'About 2.4 million people (20.2% of 11.88 million).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
@@ -69,9 +69,9 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'] },
-      { ...shared['Life expectancy at birth'] },
+      { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€2,112 / month', year: '2026', confidence: 'official', note: 'Gross national minimum income for a full-time adult worker, set by collective agreement (about €12.8 an hour on a 38-hour week)..', source: EUROSTAT_MIN_WAGE },
-      { label: 'Avg. monthly pay', value: '€4,140', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). A private Jobat survey puts 2026 pay at €4,471, but it is not an official count.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€4,140', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). A private Jobat survey puts 2026 pay at €4,471, but it is not an official count.', source: EUROSTAT_PAY_2022 },
       { label: 'At risk of poverty', value: '10.9%', year: '2025', confidence: 'official', note: 'About 1.27 million people below 60% of median income. Counting social exclusion and material deprivation too, 16.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

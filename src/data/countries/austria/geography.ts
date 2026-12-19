@@ -33,7 +33,7 @@ export const geography: Geography = {
         'A landlocked Alpine republic: two-thirds mountains in the west and south, opening to the Danube lowlands and the Pannonian plain in the east.',
       stats: [
         {
-          label: 'Total area',
+          label: 'Area',
           indicator: 'area',
           value: '83,871 km²',
           year: '2026',
@@ -63,7 +63,7 @@ export const geography: Geography = {
           source: FACTBOOK,
         },
         {
-          label: 'Sea zone (EEZ)',
+          label: 'Sea zone',
           value: 'None',
           confidence: 'official',
           note: 'No sea claims, as the country is landlocked.',
@@ -98,8 +98,8 @@ export const geography: Geography = {
         'Temperate and strongly shaped by height: Atlantic rain from the north-west, dry continental air in the east, and Mediterranean influence in the south.',
       stats: [
         {
-          label: 'Köppen type',
-          value: 'Cfb / Dfb / Dfc',
+          label: 'Type',
+          value: 'Continental, alpine',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the north-west and south, humid continental (Dfb) in the east, e.g. Vienna, and subarctic and alpine types (Dfc, ET) above about 1,500 m.',
           source: WIKI_CLIMATE_AT,
