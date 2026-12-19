@@ -59,8 +59,8 @@ export const economy: StatSection[] = [
     title: 'Treasury',
     stats: [
       { ...shared['GDP (nominal)'], note: 'Includes the overseas departments.' },
-      { ...shared['GDP per person'] },
-      { ...shared['Real GDP growth'] },
+      { ...shared['GDP per capita'] },
+      { ...shared['GDP growth'] },
       { ...shared['Unemployment'], note: 'International (ILO) measure of people aged 15–74 in the labour force.' },
       { ...shared['Inflation (CPI)'] },
       { ...shared['Exports'], note: 'Goods and services. Goods alone were €614.7 bn in 2025 (Customs), a trade deficit of €69.2 bn.' },
@@ -134,7 +134,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Power per person', indicator: 'powerPerPerson',
+        label: 'Power per capita', indicator: 'powerPerPerson',
         value: '8,442 kWh',
         year: '2024',
         confidence: 'computed',
@@ -150,7 +150,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Energy use per person', indicator: 'energyPerPerson',
+        label: 'Energy use per capita', indicator: 'energyPerPerson',
         value: '37,866 kWh',
         year: '2024',
         confidence: 'computed',

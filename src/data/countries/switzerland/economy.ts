@@ -75,8 +75,8 @@ export const economy: StatSection[] = [
     title: 'Treasury',
     stats: [
       { ...shared['GDP (nominal)'] },
-      { ...shared['GDP per person'] },
-      { ...shared['Real GDP growth'] },
+      { ...shared['GDP per capita'] },
+      { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
       { ...shared['Inflation (CPI)'] },
       { ...shared['Exports'] },
@@ -159,7 +159,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Power per person', indicator: 'powerPerPerson',
+        label: 'Power per capita', indicator: 'powerPerPerson',
         value: '8,784 kWh',
         year: '2024',
         confidence: 'computed',
@@ -175,7 +175,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Energy use per person', indicator: 'energyPerPerson',
+        label: 'Energy use per capita', indicator: 'energyPerPerson',
         value: '38,026 kWh',
         year: '2024',
         confidence: 'computed',

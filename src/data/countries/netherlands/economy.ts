@@ -83,7 +83,7 @@ export const economy: StatSection[] = [
         source: EUROSTAT_GDP,
       },
       {
-        label: 'GDP per person', indicator: 'gdpPerCapita',
+        label: 'GDP per capita', indicator: 'gdpPerCapita',
         value: '€64,570',
         year: '2025',
         confidence: 'computed',
@@ -91,7 +91,7 @@ export const economy: StatSection[] = [
         source: CBS_POP_2026,
       },
       {
-        label: 'Real GDP growth', indicator: 'gdpGrowth',
+        label: 'GDP growth', indicator: 'gdpGrowth',
         value: '+1.6%',
         year: '2025',
         confidence: 'official',
@@ -199,7 +199,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Power per person', indicator: 'powerPerPerson',
+        label: 'Power per capita', indicator: 'powerPerPerson',
         value: '6,711 kWh',
         year: '2024',
         confidence: 'computed',
@@ -215,7 +215,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Energy use per person', indicator: 'energyPerPerson',
+        label: 'Energy use per capita', indicator: 'energyPerPerson',
         value: '51,950 kWh',
         year: '2023',
         confidence: 'computed',
