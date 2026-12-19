@@ -21,7 +21,7 @@ export const LEDGER = {
       title: 'Treasury',
       stats: [
         // World-ranked rows first, then the unranked ones (public finances flow into them)
-        'GDP (nominal)', 'GDP per person', 'Real GDP growth', 'Unemployment', 'Inflation (CPI)', 'Exports',
+        'GDP (nominal)', 'GDP per capita', 'Real GDP growth', 'Unemployment', 'Inflation (CPI)', 'Exports',
         'Public debt', 'Budget balance', 'Credit rating (Fitch)', 'Currency',
       ],
     },
@@ -33,7 +33,7 @@ export const LEDGER = {
     {
       title: 'Energy',
       stats: [
-        'Power produced', 'Power per person', 'Renewable electricity', 'Energy use per person',
+        'Power produced', 'Power per capita', 'Renewable electricity', 'Energy use per capita',
         'Top power source', 'Nuclear reactors', 'Power imports',
       ],
       bars: ['Where power comes from'],

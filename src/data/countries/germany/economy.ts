@@ -98,7 +98,7 @@ export const economy: StatSection[] = [
           source: DESTATIS_GDP_2025,
         },
         {
-          label: 'GDP per person', indicator: 'gdpPerCapita',
+          label: 'GDP per capita', indicator: 'gdpPerCapita',
           value: '€54,250',
           year: '2025',
           confidence: 'computed',
@@ -214,7 +214,7 @@ export const economy: StatSection[] = [
           source: OWID_ENERGY,
         },
         {
-          label: 'Power per person', indicator: 'powerPerPerson',
+          label: 'Power per capita', indicator: 'powerPerPerson',
           value: '5,866 kWh',
           year: '2024',
           confidence: 'computed',
@@ -230,7 +230,7 @@ export const economy: StatSection[] = [
           source: OWID_ENERGY,
         },
         {
-          label: 'Energy use per person', indicator: 'energyPerPerson',
+          label: 'Energy use per capita', indicator: 'energyPerPerson',
           value: '37,598 kWh',
           year: '2023',
           confidence: 'computed',

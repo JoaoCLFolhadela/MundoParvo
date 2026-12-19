@@ -177,7 +177,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       )}
       {perPerson && (
         <div className="glance-mode">
-          <span>Per person</span>
+          <span>Per capita</span>
           <b>{formatValue(perPerson.value, perPerson.unit)}</b>
           {perPerson.rank && <small>{ordinal(perPerson.rank.rank)} of {perPerson.rank.of}</small>}
         </div>
@@ -201,7 +201,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
+          {gdp && <><dt>Wealth per capita</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
         </dl>
       )}
       {fact && <p className="glance-fact">{fact}</p>}
@@ -281,7 +281,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
             </>
           )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
-          {unit === 'perPerson' && <span className="legend-unit">per person</span>}
+          {unit === 'perPerson' && <span className="legend-unit">per capita</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>

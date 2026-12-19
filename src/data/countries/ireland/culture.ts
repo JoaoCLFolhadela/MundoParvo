@@ -92,7 +92,7 @@ export const culture: Culture = {
       },
     ],
     traits: [
-      { title: 'Craic and the pub', text: 'The pub is the social centre: conversation, music and humour matter as much as the drink. The Factbook puts alcohol use at 10.9 litres of pure alcohol per person a year (2019).' },
+      { title: 'Craic and the pub', text: 'The pub is the social centre: conversation, music and humour matter as much as the drink. The Factbook puts alcohol use at 10.9 litres of pure alcohol per capita a year (2019).' },
       { title: 'Hospitality and the cup of tea', text: 'Visitors are offered tea at once and refusing can seem rude. A chat ("the banter") comes before business.' },
       { title: 'Understatement and slagging', text: 'Praise is played down and friends tease each other. Self-mockery is a sign of warmth, boasting is not.' },
       { title: 'Emigration and the diaspora', text: 'Millions have left since the Famine; some 70 million people worldwide claim Irish ancestry, and the state keeps close ties with them.' },

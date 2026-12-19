@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Energy for every country, for the God mode Energy layers and the ledger's Energy rows.
 // Writes src/data/generated/energy.json:
-//  - yearly series (power produced, per person, renewable share, energy use per person) from
+//  - yearly series (power produced, per capita, renewable share, energy use per capita) from
 //    Our World in Data's energy dataset (CC BY 4.0; electricity from Ember and the Energy Institute),
 //  - each country's latest electricity mix, by source,
 //  - nuclear power sites (operating and under construction) from GeoNuclearData (ODbL; from IAEA PRIS).
@@ -20,9 +20,9 @@ const OWID_SOURCE = {
 };
 const SERIES = [
   { key: 'power', column: 'electricity_generation', label: 'Power produced', unit: 'twh' },
-  { key: 'powerPerPerson', column: 'per_capita_electricity', label: 'Power per person', unit: 'kwh' },
+  { key: 'powerPerPerson', column: 'per_capita_electricity', label: 'Power per capita', unit: 'kwh' },
   { key: 'renewableShare', column: 'renewables_share_elec', label: 'Renewable electricity', unit: 'pct' },
-  { key: 'energyPerPerson', column: 'energy_per_capita', label: 'Energy use per person', unit: 'kwh' },
+  { key: 'energyPerPerson', column: 'energy_per_capita', label: 'Energy use per capita', unit: 'kwh' },
 ];
 /** Electricity mix, as shares of generation. "other" = other renewables minus bioenergy (mostly geothermal). */
 const MIX = {

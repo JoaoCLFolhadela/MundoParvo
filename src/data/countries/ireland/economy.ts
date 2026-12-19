@@ -77,11 +77,11 @@ export const economy: StatSection[] = [
         source: CSO_ANA_2025,
       },
       {
-        label: 'GDP per person', indicator: 'gdpPerCapita',
+        label: 'GDP per capita', indicator: 'gdpPerCapita',
         value: '€110,360',
         year: '2025',
         confidence: 'computed',
-        note: '€602.4 billion ÷ 5,458,600 people (April 2025). Overstated for the same reason as GDP; GNI* per person is €61,200 (€334.0 bn ÷ 5.46 M).',
+        note: '€602.4 billion ÷ 5,458,600 people (April 2025). Overstated for the same reason as GDP; GNI* per capita is €61,200 (€334.0 bn ÷ 5.46 M).',
         source: CSO_POP_2025,
       },
       {
@@ -187,7 +187,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Power per person', indicator: 'powerPerPerson',
+        label: 'Power per capita', indicator: 'powerPerPerson',
         value: '5,914 kWh',
         year: '2024',
         confidence: 'computed',
@@ -203,7 +203,7 @@ export const economy: StatSection[] = [
         source: OWID_ENERGY,
       },
       {
-        label: 'Energy use per person', indicator: 'energyPerPerson',
+        label: 'Energy use per capita', indicator: 'energyPerPerson',
         value: '34,730 kWh',
         year: '2023',
         confidence: 'computed',
