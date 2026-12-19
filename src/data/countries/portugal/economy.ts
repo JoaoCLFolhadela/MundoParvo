@@ -95,7 +95,7 @@ export const economy: StatSection[] = [
           note: '€306,738 million ÷ 11,424,031 people (end of 2025).',
         },
         {
-          label: 'Real GDP growth', indicator: 'gdpGrowth',
+          label: 'GDP growth', indicator: 'gdpGrowth',
           value: '+1.9%',
           year: '2025',
           confidence: 'official',
