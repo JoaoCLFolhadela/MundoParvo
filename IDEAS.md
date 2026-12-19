@@ -48,7 +48,7 @@ test count as a map colour, and every single test rather than the main sites. Or
   (built, by whom, still standing or ruin).
 
 ## Palaces layer (Culture tab)
-Done as pins (Culture › Palaces). Original plan: pins for famous royal and historical palaces in each country, with a short card on hover.
+Done as pins (Culture › Palaces), with a fortress and a palace for nearly every European and Asian country. Original plan: pins for famous royal and historical palaces in each country, with a short card on hover.
 Could share pins and cards with the fortresses layer (and reuse heritage site visitor counts
 where we have them).
 

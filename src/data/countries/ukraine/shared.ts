@@ -13,8 +13,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
     }
   },
-  "GDP per person": {
-    "label": "GDP per person",
+  "GDP per capita": {
+    "label": "GDP per capita",
     "indicator": "gdpPerCapita",
     "value": "€5,191",
     "year": "2025",
@@ -24,8 +24,8 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
     }
   },
-  "Real GDP growth": {
-    "label": "Real GDP growth",
+  "GDP growth": {
+    "label": "GDP growth",
     "indicator": "gdpGrowth",
     "value": "1.8%",
     "year": "2025",

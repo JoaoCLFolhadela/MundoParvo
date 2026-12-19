@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { RankLaurel } from './RankLaurel';
-import { formatValue, latest, latestRank, medianSeries, ordinal, rankIn, valueAt, type IndicatorData, type Point } from '../data/indicators';
+import { formatValue, latest, latestRank, medianSeries, ordinal, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
 import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
+import { sourceTitle } from '../data/sourceTitle';
 
 const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
@@ -72,8 +73,6 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
 
   if (!ind) return null;
   const last = latest(ind.series[iso3]);
-  const rank = latestRank(data, key, iso3);
-  const rankThen = last && from < last[0] ? rankIn(data, key, iso3, from) : undefined;
   const groups = [...new Set(keys.map((k) => data.indicators[k].group))];
 
   return (
@@ -111,15 +110,6 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
             <h3>{ind.label}</h3>
             {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} <span className="year">{last[0]}</span></div>}
           </div>
-          {rank && (
-            <div className="rank-medal">
-              <RankLaurel rank={rank.rank} of={rank.of} quiet />
-              <div>
-                <strong>{ordinal(rank.rank)} highest of {rank.of}</strong>
-                <span>in {rank.year}{rankThen ? ` · ${ordinal(rankThen.rank)} of ${rankThen.of} in ${rankThen.year}` : ''}</span>
-              </div>
-            </div>
-          )}
         </div>
         <div className="chart-controls">
           <span className="legend-key"><i style={{ background: COUNTRY_COLOR }} />{name}</span>
@@ -166,8 +156,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
           <TrendChart lines={lines} unit={ind.unit} money={money} />
         )}
         <p className="trend-source">
-          Source: <a className="source" href={ind.source.url} target="_blank" rel="noreferrer">{ind.source.name}</a>
-          {' '}· snapshot {data.generatedAt}. Latest official national figures can be newer; see the ledger.
+          Source: <a className="source" href={ind.source.url} target="_blank" rel="noreferrer">{sourceTitle(ind.source.name)}</a>
         </p>
       </section>
     </div>

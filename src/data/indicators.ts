@@ -125,10 +125,10 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
       const n = v < 0.01 ? v.toPrecision(1) : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(short ? 1 : 2) : v.toFixed(0);
       return short ? n : `${n} per million`;
     }
-    case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg a head`;
+    case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg per capita`;
     case 'litres': return `${big(v)} L`;
-    case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L a head`;
-    case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} a head`;
+    case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per capita`;
+    case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} per capita`;
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);
   }

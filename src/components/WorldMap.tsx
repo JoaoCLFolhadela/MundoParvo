@@ -24,6 +24,7 @@ import { useSeaZones } from '../data/eez';
 import { LandmarkBadge, LandmarkMedallion } from './LandmarkIcons';
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
+import { sourceTitle } from '../data/sourceTitle';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
 
@@ -177,7 +178,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       )}
       {perPerson && (
         <div className="glance-mode">
-          <span>Per person</span>
+          <span>Per capita</span>
           <b>{formatValue(perPerson.value, perPerson.unit)}</b>
           {perPerson.rank && <small>{ordinal(perPerson.rank.rank)} of {perPerson.rank.of}</small>}
         </div>
@@ -201,7 +202,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>Wealth per person</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
+          {gdp && <><dt>Wealth per capita</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
         </dl>
       )}
       {fact && <p className="glance-fact">{fact}</p>}
@@ -281,7 +282,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
             </>
           )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
-          {unit === 'perPerson' && <span className="legend-unit">per person</span>}
+          {unit === 'perPerson' && <span className="legend-unit">per capita</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
@@ -295,12 +296,12 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
             </label>
           )}
           <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
-            {snap.source.name} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
+            {sourceTitle(snap.source.name)} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
           </a>
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
-      {mode === 'power' && energy && <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{energy.mix.source.name}</a>}
+      {mode === 'power' && energy && <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{sourceTitle(energy.mix.source.name)}</a>}
       {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
@@ -340,7 +341,7 @@ function FaithLegend() {
           ))}
         </div>
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
-        <span className="layer-source inline">Pew Research Center, 2020</span>
+        <span className="layer-source inline">Pew Research Center</span>
       </div>
     </div>
   );
@@ -352,7 +353,7 @@ function ZonesLegend() {
       <span className="zone-key"><i style={{ background: 'var(--zone-even)' }} /><i style={{ background: 'var(--zone-odd)' }} /> one band per hour</span>
       <span className="zone-key"><i style={{ background: 'var(--zone-odd-hour)' }} /> off the hour</span>
       <span className="legend-unit">top: hours from UTC</span>
-      <a className="layer-source inline" href={ZONES_SOURCE.url} target="_blank" rel="noreferrer">{ZONES_SOURCE.name}</a>
+      <a className="layer-source inline" href={ZONES_SOURCE.url} target="_blank" rel="noreferrer">{sourceTitle(ZONES_SOURCE.name)}</a>
     </div>
   );
 }
@@ -380,7 +381,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
         ))}
         {region && <button className="region-close" onClick={() => onPick(null)} aria-label="Clear the highlight">×</button>}
       </p>
-      <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{DENSITY_SOURCE.name}, CC BY 4.0</a>
+      <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{sourceTitle(DENSITY_SOURCE.name)}</a>
     </div>
   );
 }
@@ -628,11 +629,19 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, detonation: 4, fortress: 5, base: 6 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
+    // Once names show, a pin claims its name's room too, so two names never print over each other
+    const named = k >= PIN_NAMES_AT;
+    const box = (p: (typeof projectedLandmarks)[number]) => ({
+      x0: p.x - gap / 2, x1: p.x + (named ? 14 + p.l.name.length * 6.4 : 9.5) / k, y0: p.y - gap / 2, y1: p.y + gap / 2,
+    });
+    const taken: ReturnType<typeof box>[] = [];
     for (const p of order) {
       if (!layersOn.has(p.l.kind) || (p.l.tier === 2 && k < 2)) continue;
-      if (out.some((q) => Math.abs(q.x - p.x) < gap && Math.abs(q.y - p.y) < gap)) continue;
+      const b = box(p);
+      if (taken.some((t) => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)) continue;
+      taken.push(b);
       out.push(p);
     }
     return out;
@@ -1088,7 +1097,7 @@ function LandmarkPins({ pins, named, active, onHover, onLeave, onPick }: {
     <g className="landmarks">
       {pins.map(({ l, x, y }) => (
         <g
-          key={l.name}
+          key={`${l.kind}:${l.name}:${l.at}`}
           style={screenSized(x, y)}
           className={`landmark${l === active ? ' active' : ''}`}
           role="button"
@@ -1239,7 +1248,7 @@ function MixLegend({ energy }: { energy: EnergyData }) {
         ))}
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
       </div>
-      <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{energy.mix.source.name}</a>
+      <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{sourceTitle(energy.mix.source.name)}</a>
     </>
   );
 }
@@ -1261,7 +1270,7 @@ function ReactorLegend({ energy }: { energy: EnergyData }) {
         {NUCLEAR_STEPS.map((s) => <span key={s.label} className="swatch"><i style={{ background: s.colour }} />{s.label}</span>)}
       </div>
       <a className="layer-source" href={energy.nuclear.source.url} target="_blank" rel="noreferrer">
-        Reactors as of {month(energy.nuclear.asOf)}: {energy.nuclear.source.name}
+        Reactors as of {month(energy.nuclear.asOf)}: {sourceTitle(energy.nuclear.source.name)}
       </a>
     </>
   );

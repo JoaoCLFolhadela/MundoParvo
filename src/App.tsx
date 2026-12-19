@@ -7,6 +7,7 @@ import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
 import { countries } from './data';
 import { useCountry } from './hooks/useCountry';
+import type { CountryProfile } from './data/types';
 import { explorer, useExplorer } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
 
@@ -19,6 +20,13 @@ export default function App() {
   const [trendsOpen, setTrendsOpen] = useState(false);
   // Undefined for the moment a charted ledger is still being fetched
   const profile = useCountry(selected?.id);
+  // The ledger on show: while the next country's ledger is fetched the last one stays up, so the panel
+  // is never torn down between two countries and keeps its tab, scroll and height for comparing
+  const [shown, setShown] = useState<{ id: string; name: string; profile: CountryProfile | null } | null>(null);
+  useEffect(() => {
+    if (!selected) setShown(null);
+    else if (profile !== undefined) setShown({ ...selected, profile });
+  }, [selected, profile]);
   const ex = useExplorer();
   const god = ex.mode === 'god';
 
@@ -81,12 +89,11 @@ export default function App() {
       </header>
       <main className="stage">
         <WorldMap selectedId={selected?.id ?? null} onSelect={select} god={god} />
-        {selected && profile !== undefined && (
+        {selected && shown && (
           <CountryPanel
-            key={selected.id}
-            country={profile}
-            id={selected.id}
-            fallbackName={selected.name}
+            country={shown.profile}
+            id={shown.id}
+            fallbackName={shown.name}
             onClose={() => setSelected(null)}
             onOpenTrends={openTrends}
           />
