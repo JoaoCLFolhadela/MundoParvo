@@ -13,7 +13,7 @@ import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
 import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
-import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
+import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
@@ -157,6 +157,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
   const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
+  const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
   const left = Math.min(hover.x + 14, window.innerWidth - 270);
   const top = hover.y + 200 > window.innerHeight ? hover.y - 14 : hover.y + 14;
@@ -174,6 +175,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           <span>{m.label}</span>
           <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
+          {names && <i className="glance-names">{listNames(names)}</i>}
         </div>
       )}
       {perPerson && (
@@ -209,6 +211,12 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {profile && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
+}
+
+/** A few names for the hover card, the rest counted: "Patrick, Columba and Brigid of Kildare". */
+function listNames(names: string[], most = 4) {
+  if (names.length <= most) return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  return `${names.slice(0, most - 1).join(', ')} and ${names.length - most + 1} more`;
 }
 
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */

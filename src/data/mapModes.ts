@@ -67,6 +67,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
+  { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
@@ -86,6 +87,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
   { id: 'timezones', icon: 'clock', label: 'Time zones', category: 'parvo' },
   { id: 'islands', icon: 'island', label: 'Islands', category: 'parvo' },
+  { id: 'holidays', icon: 'calendar', label: 'Holidays', category: 'parvo' },
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
