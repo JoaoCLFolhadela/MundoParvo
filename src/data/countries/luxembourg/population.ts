@@ -38,7 +38,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+2,043', year: '2025', confidence: 'official', note: '6,439 births and 4,396 deaths. Fertility is only 1.25 children per woman (2024), so the natural surplus is thin.', source: EUROSTAT_POP },
       { label: 'Net migration', value: '+6,943', year: '2025', confidence: 'official', note: 'Net migration plus statistical adjustment. About 41,200 people arrived in 2025. Immigration drives almost all growth.', source: EUROSTAT_POP },
       { label: 'Median age', value: '39.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. One of the youngest in the EU, kept low by incoming workers.', source: EUROSTAT_AGE },
-      { label: '65+', value: '15.2%', year: '2025', confidence: 'official', source: EUROSTAT_AGE },
     ],
     bars: [
       {
