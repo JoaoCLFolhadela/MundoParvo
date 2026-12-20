@@ -23,6 +23,7 @@ try {
       }
       const name = o.name ?? o.label ?? o.title ?? path;
       if (listName && !o.image) gap.missingImages.push(`${listName}: ${name}`);
+      if (o.rank !== undefined && o.hidden) gap.todo.push('TasteAtlas rank hidden (unverified): ' + o.rank + ' of ' + o.of);
       if (o.imageCredit && /^(Wikimedia Commons|unknown)/i.test(o.imageCredit.trim())) gap.weakCredit.push(`${name} (${o.imageCredit})`);
       if (o.initials !== undefined && !o.logo) gap.missingLogos.push(name);
       if ((o.headOfState || o.headOfGovernment)) {

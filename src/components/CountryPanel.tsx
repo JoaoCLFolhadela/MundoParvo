@@ -495,7 +495,7 @@ const COURSE = { starter: 'Starter', main: 'Main', dessert: 'Dessert' } as const
 
 function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
-  const r = c.gastronomy.ranking;
+  const r = c.gastronomy.ranking?.hidden ? undefined : c.gastronomy.ranking;
   return (
     <>
 
