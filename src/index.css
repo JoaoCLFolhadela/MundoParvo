@@ -516,6 +516,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .map-tooltip .glance-mode span { font-style: normal; color: var(--ink-soft); flex-basis: 100%; font-size: 0.78rem; }
 .glance-mode b { font-family: var(--display); font-size: 1.05rem; }
 .glance-mode small { color: var(--ink-soft); }
+.map-tooltip .glance-names { flex-basis: 100%; font-size: 0.8rem; line-height: 1.25; color: var(--ink); }
 
 .headlines { margin-top: 0.8rem; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
