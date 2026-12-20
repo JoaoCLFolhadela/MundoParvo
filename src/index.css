@@ -1134,7 +1134,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .landmark-card .landmark-meta { font-size: 0.78rem; }
 .landmark-wiki { align-self: flex-end; font-family: var(--display); font-size: 0.68rem; letter-spacing: 0.08em; color: #6b2a1d; }
 @media (max-width: 700px) {
-  .landmark-toggles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  /* Faith holds four pin switches: wrap to a second row rather than hide some off the edge */
+  .landmark-toggles { gap: 4px; }
   .landmark-toggles button { flex: none; white-space: nowrap; }
   .faith-legend { font-size: 0.74rem; gap: 0.1rem 0.5rem; }
 }
@@ -1161,6 +1162,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
    so a top-3 card is no taller than the rest */
 .tile-main .laurel, .tile-main .laurel.podium { margin-top: 0.1rem; }
 
+/* Society maps (same-sex marriage, death penalty): one swatch per group */
+.society-legend { flex-wrap: wrap; row-gap: 0.25rem; }
+.society-legend .no-data { margin-left: 0; margin-right: 0.5rem; font-style: normal; }
+.society-legend .no-data:last-of-type { font-style: italic; }
+.society-legend .no-data i { border: 1px solid rgba(43, 29, 18, 0.35); }
+.glance-mode .society-value { display: flex; align-items: center; gap: 0.35rem; }
+.glance-mode .society-value i { width: 10px; height: 10px; display: inline-block; border: 1px solid rgba(43, 29, 18, 0.35); }
 /* Pilgrim roads (Faith): dashed faith-ink lines over a pale casing, one width on screen at any zoom */
 .pilgrim-road { cursor: pointer; }
 .pilgrim-road path { fill: none; stroke-linejoin: round; stroke-linecap: round; }

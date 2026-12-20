@@ -7,7 +7,7 @@
 import type { LayerCategoryId } from './mapModes';
 import type { ReligionIconId } from './types';
 
-export type LandmarkKind = 'spaceport' | 'base' | 'telescope' | 'experiment' | 'detonation' | 'fortress' | 'palace' | 'holy';
+export type LandmarkKind = 'spaceport' | 'base' | 'telescope' | 'experiment' | 'detonation' | 'fortress' | 'palace' | 'holy' | 'ancient' | 'seat';
 
 export interface LandmarkLayer {
   kind: LandmarkKind;
@@ -27,6 +27,8 @@ export const LANDMARK_LAYERS: LandmarkLayer[] = [
   { kind: 'fortress', label: 'Fortresses', one: 'Fortress', category: 'military' },
   { kind: 'palace', label: 'Palaces', one: 'Palace', category: 'culture' },
   { kind: 'holy', label: 'Holy sites', one: 'Holy site', category: 'faith' },
+  { kind: 'ancient', label: 'Ancient faiths', one: 'Ancient holy place', category: 'faith' },
+  { kind: 'seat', label: 'Seats of faith', one: 'Seat of faith', category: 'faith' },
 ];
 
 export interface Landmark {
@@ -47,7 +49,8 @@ export interface Landmark {
   wiki: string;
   /** Holy sites: the faith whose symbol the pin bears */
   faith?: Exclude<ReligionIconId, 'none'>;
-  /** Holy sites: who holds it holy, when the symbol alone does not say (the wheel stands for many faiths) */
+  /** Holy sites: who holds it holy, when the symbol alone does not say (the wheel stands for many faiths).
+   *  Ancient faiths: the people who built it. Seats of faith: the faith led from there. */
   creed?: string;
 }
 
@@ -449,11 +452,50 @@ export const LANDMARKS: Landmark[] = [
   { kind: 'holy', faith: 'other', name: 'Mount Tai', creed: 'Taoist', at: [117.1015, 36.2558], where: 'Shandong, China', since: 'Ancient', dates: 'Sacred for 3,000 years', tier: 2, wiki: 'Mount Tai', note: 'The first of China’s five sacred mountains. Emperors climbed it to report to heaven, and walkers still climb its 6,600 steps for the sunrise.' },
   { kind: 'holy', faith: 'other', name: 'Osun Sacred Grove', creed: 'Yoruba', at: [4.5527, 7.7558], where: 'Osun, Nigeria', since: 'Ancient', dates: 'Sacred for centuries', tier: 2, wiki: 'Osun-Osogbo', note: 'A forest by the Osun river holding shrines to the Yoruba river goddess. Each August a festival procession carries offerings to her.' },
   { kind: 'holy', faith: 'other', name: 'Uluru', creed: 'Anangu', at: [131.0369, -25.3444], where: 'Northern Territory, Australia', since: 'Ancient', dates: 'Sacred for tens of thousands of years', tier: 2, wiki: 'Uluru', note: 'A sandstone monolith sacred to the Anangu people. At their request, climbing it has been banned since 2019.' },
+  // ── Ancient holy places: the temples of faiths no one keeps any more ──
+  { kind: 'ancient', creed: 'Stone Age', name: 'Göbekli Tepe', at: [38.9224, 37.2233], where: 'Şanlıurfa, Turkey', since: '9500 BC', dates: 'About 9500 BC', tier: 1, wiki: 'Göbekli Tepe', note: 'Rings of carved stone pillars raised by hunter-gatherers, some 6,000 years before Stonehenge. The oldest known temple on Earth.' },
+  { kind: 'ancient', creed: 'Neolithic Britain', name: 'Stonehenge', at: [-1.8262, 51.1789], where: 'Wiltshire, England', since: '3000 BC', dates: 'About 3000–2000 BC', tier: 1, wiki: 'Stonehenge', note: 'A ring of standing stones aligned with the midsummer sunrise. Some of its stones were dragged from Wales, over 200 km away.' },
+  { kind: 'ancient', creed: 'Neolithic Ireland', name: 'Newgrange', at: [-6.4755, 53.6947], where: 'Meath, Ireland', since: '3200 BC', dates: 'About 3200 BC', tier: 2, wiki: 'Newgrange', note: 'A great mound older than the pyramids. At the winter solstice the rising sun shines down its passage and lights the chamber for 17 minutes.' },
+  { kind: 'ancient', creed: 'Neolithic Malta', name: 'Ġgantija', at: [14.2690, 36.0472], where: 'Gozo, Malta', since: '3600 BC', dates: 'About 3600 BC', tier: 2, wiki: 'Ġgantija', note: 'Among the oldest free-standing buildings in the world. Islanders later said only giants could have lifted its stones, hence the name.' },
+  { kind: 'ancient', creed: 'Neolithic Brittany', name: 'Carnac stones', at: [-3.0833, 47.5917], where: 'Brittany, France', since: '4500 BC', dates: 'About 4500–3300 BC', tier: 2, wiki: 'Carnac stones', note: 'Over 3,000 standing stones in long rows across the fields. Local legend says they are a Roman legion turned to stone.' },
+  { kind: 'ancient', creed: 'Ancient Egyptian', name: 'Karnak', at: [32.6573, 25.7188], where: 'Luxor, Egypt', since: '2000 BC', dates: 'Built over 2,000 years', tier: 1, wiki: 'Karnak', note: 'Temple city of the god Amun, added to by some 30 pharaohs. Its hall of 134 giant columns is still one of the largest rooms of stone ever built.' },
+  { kind: 'ancient', creed: 'Ancient Egyptian', name: 'Philae', at: [32.8842, 24.0253], where: 'Aswan, Egypt', since: '380 BC', dates: 'From about 380 BC', tier: 2, wiki: 'Philae', note: 'Temple of Isis, the last place where the old Egyptian gods were worshipped. Moved stone by stone to a higher island when the Aswan dams flooded it.' },
+  { kind: 'ancient', creed: 'Sumerian', name: 'Ziggurat of Ur', at: [46.1031, 30.9628], where: 'Dhi Qar, Iraq', since: '2100 BC', dates: 'About 2100 BC', tier: 2, wiki: 'Great Ziggurat of Ur', note: 'A stepped mud-brick temple mountain for the moon god Nanna, in the city the Bible names as Abraham’s birthplace.' },
+  { kind: 'ancient', creed: 'Ancient Greek', name: 'Delphi', at: [22.5011, 38.4824], where: 'Phocis, Greece', since: '800s BC', dates: 'Oracle from the 8th century BC', tier: 1, wiki: 'Delphi', note: 'Home of the oracle of Apollo, whose priestess answered kings and cities in riddles. The Greeks thought it the navel of the world.' },
+  { kind: 'ancient', creed: 'Ancient Greek', name: 'Parthenon', at: [23.7265, 37.9715], where: 'Athens, Greece', since: '438 BC', dates: 'Built 447–438 BC', tier: 2, wiki: 'Parthenon', note: 'Temple of Athena on the Acropolis. It later served as a church, a mosque and a gunpowder store, which blew up in 1687.' },
+  { kind: 'ancient', creed: 'Ancient Greek', name: 'Olympia', at: [21.6300, 37.6383], where: 'Elis, Greece', since: '700s BC', dates: 'Games from 776 BC', tier: 2, wiki: 'Olympia, Greece', note: 'Sanctuary of Zeus, where the Olympic Games were held in his honour. Its gold and ivory statue of Zeus was a wonder of the world.' },
+  { kind: 'ancient', creed: 'Ancient Greek', name: 'Temple of Artemis', at: [27.3639, 37.9497], where: 'Selçuk, Turkey', since: '550 BC', dates: 'Rebuilt about 550 BC', tier: 2, wiki: 'Temple of Artemis', note: 'One of the seven wonders of the world, burnt in 356 BC by a man who wanted to be famous. A single column stands today.' },
+  { kind: 'ancient', creed: 'Roman', name: 'Pantheon', at: [12.4768, 41.8986], where: 'Rome, Italy', since: '126', dates: 'Built about 126', tier: 2, wiki: 'Pantheon, Rome', note: 'Temple to all the Roman gods, still roofed by the largest unreinforced concrete dome in the world. It has been a church since 609.' },
+  { kind: 'ancient', creed: 'Roman', name: 'Baalbek', at: [36.2039, 34.0069], where: 'Beqaa, Lebanon', since: '100s', dates: '1st–3rd century', tier: 2, wiki: 'Baalbek', note: 'Temples to Jupiter and Bacchus on stone blocks of up to 800 tonnes, among the largest ever quarried.' },
+  { kind: 'ancient', creed: 'Norse', name: 'Gamla Uppsala', at: [17.6297, 59.8975], where: 'Uppsala, Sweden', since: '500s', dates: 'Mounds from the 6th century', tier: 2, wiki: 'Gamla Uppsala', note: 'Royal burial mounds and the site of the great pagan temple of Thor, Odin and Freyr, said to have been gilded all over.' },
+  { kind: 'ancient', creed: 'Teotihuacan', name: 'Teotihuacan', at: [-98.8438, 19.6925], where: 'State of Mexico, Mexico', since: '100s', dates: 'Built 1st–3rd century', tier: 1, wiki: 'Teotihuacan', note: 'City of the Pyramids of the Sun and Moon. The Aztecs found it already in ruins and named it the place where gods were born.' },
+  { kind: 'ancient', creed: 'Maya', name: 'Chichén Itzá', at: [-88.5686, 20.6829], where: 'Yucatán, Mexico', since: '600s', dates: 'About 600–1200', tier: 2, wiki: 'Chichen Itza', note: 'At each equinox the sun casts a shadow serpent down its pyramid’s stairs. Offerings, and people, were thrown into its sacred well.' },
+  { kind: 'ancient', creed: 'Maya', name: 'Tikal', at: [-89.6236, 17.2220], where: 'Petén, Guatemala', since: '300s BC', dates: 'From the 4th century BC', tier: 2, wiki: 'Tikal', note: 'Maya temple pyramids rising above the rainforest canopy, in one of the greatest cities of the Classic Maya.' },
+  { kind: 'ancient', creed: 'Mississippian', name: 'Cahokia', at: [-90.0618, 38.6604], where: 'Illinois, United States', since: '1050', dates: 'About 1050–1350', tier: 2, wiki: 'Cahokia', note: 'A city of earthen mounds by the Mississippi, as big as London in its day. Monks Mound is the largest earthwork in the Americas.' },
+  { kind: 'ancient', creed: 'Inca', name: 'Coricancha', at: [-71.9750, -13.5197], where: 'Cusco, Peru', since: '1400s', dates: '15th century', tier: 2, wiki: 'Coricancha', note: 'The Inca temple of the Sun, its walls once covered in gold. The Spanish stripped it and built a church on top, on its perfect stone walls.' },
+  { kind: 'ancient', creed: 'Tiwanaku', name: 'Tiwanaku', at: [-68.6739, -16.5547], where: 'La Paz, Bolivia', since: '500s', dates: 'About 500–1000', tier: 2, wiki: 'Tiwanaku', note: 'Temple city near Lake Titicaca, nearly 4,000 m up, with its Gate of the Sun cut from a single block.' },
+  { kind: 'ancient', creed: 'Nazca', name: 'Nazca Lines', at: [-75.1300, -14.7390], where: 'Ica, Peru', since: '500 BC', dates: '500 BC–500 AD', tier: 2, wiki: 'Nazca Lines', note: 'Giant figures of a monkey, a hummingbird and a spider scratched into the desert, best seen from the air. Probably made for rituals asking for water.' },
+  { kind: 'ancient', creed: 'Rapa Nui', name: 'Rapa Nui moai', at: [-109.2770, -27.1258], where: 'Easter Island, Chile', since: '1250', dates: 'About 1250–1500', tier: 2, wiki: 'Moai', note: 'Nearly a thousand stone figures of deified ancestors, carved on one of the most remote inhabited islands on Earth.' },
+  // ── Seats of faith: where each religion is led from ──
+  { kind: 'seat', creed: 'Catholic', name: 'Holy See', at: [12.4561, 41.9038], where: 'Vatican City', since: '1377', dates: 'Popes here since 1377', tier: 1, wiki: 'Holy See', note: 'The pope leads 1.4 billion Catholics from the smallest country in the world, 0.44 km², with its own Swiss Guard.' },
+  { kind: 'seat', creed: 'Anglican', name: 'Lambeth Palace', at: [-0.1185, 51.4953], where: 'London, England', since: '1200s', dates: 'Since the 13th century', tier: 2, wiki: 'Lambeth Palace', note: 'London home of the Archbishop of Canterbury, first among the bishops of the Anglican Communion worldwide.' },
+  { kind: 'seat', creed: 'Orthodox', name: 'Phanar', at: [28.9514, 41.0292], where: 'Istanbul, Turkey', since: '1601', dates: 'Since 1601', tier: 1, wiki: 'Ecumenical Patriarchate of Constantinople', note: 'The Ecumenical Patriarch, first among Orthodox bishops, still sits in the city that was Constantinople, at the Church of St George.' },
+  { kind: 'seat', creed: 'Russian Orthodox', name: 'Danilov Monastery', at: [37.6296, 55.7115], where: 'Moscow, Russia', since: '1983', dates: 'Patriarch’s seat since 1983', tier: 2, wiki: 'Danilov Monastery', note: 'Moscow’s oldest monastery, closed by the Soviets and handed back in 1983. The Russian patriarch, head of the largest Orthodox church, works here.' },
+  { kind: 'seat', creed: 'Coptic', name: 'St Mark’s Cathedral', at: [31.2758, 30.0722], where: 'Cairo, Egypt', since: '1968', dates: 'Since 1968', tier: 2, wiki: "Saint Mark's Coptic Orthodox Cathedral, Cairo", note: 'Seat of the Coptic pope, who leads Egypt’s Christians, a church that traces itself back to Mark the Evangelist.' },
+  { kind: 'seat', creed: 'Sunni', name: 'Al-Azhar', at: [31.2625, 30.0458], where: 'Cairo, Egypt', since: '972', dates: 'Finished 972', tier: 1, wiki: 'Al-Azhar Mosque', note: 'Mosque and university, one of the oldest in the world, and the most respected voice of Sunni learning. Its Grand Imam is heard across the Muslim world.' },
+  { kind: 'seat', creed: 'Shia', name: 'Qom', at: [50.8786, 34.6417], where: 'Qom, Iran', since: '1922', dates: 'Seminary since 1922', tier: 2, wiki: 'Qom Seminary', note: 'The great Shia seminary city, where tens of thousands study to become clerics. Iran’s revolution of 1979 was preached from here.' },
+  { kind: 'seat', creed: 'Ismaili', name: 'Ismaili Imamat', at: [-9.1508, 38.7336], where: 'Lisbon, Portugal', since: '2018', dates: 'Since 2018', tier: 2, wiki: 'Palácio Henrique de Mendonça', note: 'The Aga Khan, imam of the world’s Ismaili Muslims, made Lisbon the seat of his imamate in 2018, in the Palácio Henrique de Mendonça.' },
+  { kind: 'seat', creed: 'Tibetan Buddhist', name: 'Dharamshala', at: [76.3234, 32.2396], where: 'Himachal Pradesh, India', since: '1960', dates: 'Since 1960', tier: 1, wiki: 'McLeod Ganj', note: 'The Dalai Lama fled Tibet in 1959 and has led Tibetan Buddhism, and the Tibetan government in exile, from this hill town ever since.' },
+  { kind: 'seat', creed: 'Latter-day Saint', name: 'Temple Square', at: [-111.8919, 40.7704], where: 'Salt Lake City, United States', since: '1847', dates: 'Since 1847', tier: 2, wiki: 'Temple Square', note: 'Mormon pioneers crossed the plains to found Salt Lake City. Their church, with over 17 million members, is still run from here.' },
 ];
 
 const CREED: Record<NonNullable<Landmark['faith']>, string> = {
   catholic: 'Catholic', protestant: 'Protestant', christian: 'Orthodox', muslim: 'Muslim', hindu: 'Hindu', buddhist: 'Buddhist', jewish: 'Jewish', other: 'Holy',
 };
 
-/** "Muslim holy site", "Sikh holy site": the first words of a holy site's card */
-export const holySiteLabel = (l: Landmark) => `${l.creed ?? CREED[l.faith!]} holy site`;
+/** The first words of a faith pin's card: "Muslim holy site", "Ancient Greek holy place", "Anglican seat of faith" */
+export function faithPinLabel(l: Landmark) {
+  if (l.kind === 'ancient') return `${l.creed} holy place`;
+  if (l.kind === 'seat') return `${l.creed} seat of faith`;
+  return `${l.creed ?? CREED[l.faith!]} holy site`;
+}

@@ -10,7 +10,7 @@ import raw from './trivia.json';
  */
 export type TriviaKey =
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
-  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints';
+  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -49,6 +49,7 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
   timezones: { label: 'Time zones', unit: 'count', absentIsNone: false },
+  religiosity: { label: 'Say religion is important in their life', unit: 'pct', absentIsNone: false },
   islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },
   holidays: { label: 'Public holidays a year', unit: 'count', absentIsNone: false },
   saints: { label: 'Patron saints', unit: 'count', absentIsNone: false },
