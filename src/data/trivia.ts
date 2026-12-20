@@ -3,13 +3,14 @@ import raw from './trivia.json';
 
 /**
  * Curiosity layers for God mode: Nobel laureates, Eurovision and Olympic medals, plus the Parvo
- * category's silly stats (Super Bowls, chocolate, beer, wine, tea, sheep, McDonald's, time zones, islands).
+ * category's silly stats (Super Bowls, chocolate, beer, wine, tea, sheep, McDonald's, time zones, islands,
+ * public holidays), and the Faith tab's patron saints.
  * Snapshot in trivia.json (gathered by hand from the sources it names). Most have a "per capita"
  * twin, made here from the latest World Bank population.
  */
 export type TriviaKey =
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
-  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands';
+  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -18,6 +19,8 @@ interface Snapshot {
   confidence: Confidence;
   note: string;
   values: Record<string, number>;
+  /** What each country's count is made of, named on the hover card (patron saints) */
+  names?: Record<string, string[]>;
 }
 
 interface TriviaDef {
@@ -46,12 +49,17 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
   timezones: { label: 'Time zones', unit: 'count', absentIsNone: false },
+  religiosity: { label: 'Say religion is important in their life', unit: 'pct', absentIsNone: false },
   islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },
+  holidays: { label: 'Public holidays a year', unit: 'count', absentIsNone: false },
+  saints: { label: 'Patron saints', unit: 'count', absentIsNone: false },
 };
 
 const SNAPSHOTS = raw as Record<TriviaKey, Snapshot>;
 export const isTrivia = (k: string): k is TriviaKey => k in TRIVIA;
 export const triviaSnapshot = (k: TriviaKey) => SNAPSHOTS[k];
+/** The names behind a country's count on a layer that keeps them (patron saints), if any. */
+export const triviaNames = (k: string, iso: string) => (isTrivia(k) ? SNAPSHOTS[k].names?.[iso] : undefined);
 
 /** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
 export const hasPerCapita = (k: string) => isTrivia(k) && !!TRIVIA[k].perCapitaUnit;

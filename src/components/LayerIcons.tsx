@@ -42,6 +42,16 @@ const ICONS = {
       <path d="M5.4 19.4h13.2c0 1.3-1.1 2.2-2.4 2.2H7.8c-1.3 0-2.4-.9-2.4-2.2z" />
     </>
   ),
+  // A loop of prayer beads with a tassel, kept by many faiths
+  beads: (
+    <>
+      <circle cx="12" cy="3.6" r="1.5" /><circle cx="16.6" cy="5" r="1.5" /><circle cx="19.2" cy="9" r="1.5" />
+      <circle cx="18.6" cy="13.6" r="1.5" /><circle cx="7.4" cy="5" r="1.5" /><circle cx="4.8" cy="9" r="1.5" />
+      <circle cx="5.4" cy="13.6" r="1.5" /><circle cx="15.2" cy="16.6" r="1.5" /><circle cx="8.8" cy="16.6" r="1.5" />
+      <circle cx="12" cy="18" r="1.9" />
+      <path d="M11.3 19.6h1.4l1.1 3.4h-3.6z" />
+    </>
+  ),
   // Two swords crossed
   military: (
     <>
@@ -367,6 +377,26 @@ const ICONS = {
       </g>
       <path d="M12.2 10.2l7.2 7.2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
       <rect x="2.8" y="19" width="10" height="2.2" rx="0.4" />
+    </>
+  ),
+  // A saint's head and shoulders under a rayed halo
+  halo: (
+    <>
+      <circle cx="12" cy="8.6" r="5.4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M12 1.2v1.4M5.4 3.4l1 1M18.6 3.4l-1 1M3 8.6h1.4M19.6 8.6H21" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="12" cy="9.4" r="3" />
+      <path d="M5.4 21.6c.4-4.4 3-7 6.6-7s6.2 2.6 6.6 7z" />
+      <path d="M12 15.8v5.2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+    </>
+  ),
+  // A calendar leaf on its rings, one day marked
+  calendar: (
+    <>
+      <path d="M3.6 5.4h16.8v15.2a1.2 1.2 0 0 1-1.2 1.2H4.8a1.2 1.2 0 0 1-1.2-1.2z" />
+      <path d="M7.6 2.6v4.6M16.4 2.6v4.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M3.6 9.4h16.8" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" />
+      <path d="M7 12.6h.01M10.4 12.6h.01M13.8 12.6h.01M17.2 12.6h.01M7 15.6h.01M10.4 15.6h.01M17.2 15.6h.01M7 18.6h.01M10.4 18.6h.01M13.8 18.6h.01" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="m13.8 14.2.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
 } satisfies Record<string, React.ReactNode>;

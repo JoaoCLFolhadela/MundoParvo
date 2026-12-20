@@ -1293,5 +1293,896 @@
    "ZMB": 0.2,
    "ZWE": 0.2
   }
+ },
+ "holidays": {
+  "source": {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_public_holidays"
+  },
+  "year": 2025,
+  "confidence": "official",
+  "note": "Nationwide public holidays a year, from the table's minimum column (holidays every region gets). Ranges come from regional or workplace extras: the minimum is used (e.g. Germany 10 of 10 to 13, UK 8 as in England and Wales, USA 6 of 6 to 11 federal). Non-sovereign places (Hong Kong, Macau, Cayman Islands) and Kosovo left out. Countries the table lacks show no data.",
+  "values": {
+   "ALB": 13,
+   "ARG": 16,
+   "AUS": 9,
+   "AUT": 13,
+   "BEL": 10,
+   "BGD": 22,
+   "BGR": 12,
+   "BLR": 9,
+   "BRA": 9,
+   "BRB": 11,
+   "BTN": 19,
+   "CAN": 10,
+   "CHE": 9,
+   "CHL": 16,
+   "CHN": 13,
+   "COL": 19,
+   "CYP": 14,
+   "CZE": 13,
+   "DEU": 10,
+   "DNK": 10,
+   "DOM": 12,
+   "ECU": 11,
+   "EGY": 12,
+   "ESP": 12,
+   "EST": 12,
+   "FIN": 13,
+   "FJI": 11,
+   "FRA": 11,
+   "GBR": 8,
+   "GHA": 13,
+   "GRC": 12,
+   "HRV": 14,
+   "HUN": 11,
+   "IDN": 17,
+   "IND": 17,
+   "IRL": 10,
+   "IRN": 26,
+   "ISL": 16,
+   "ISR": 11,
+   "ITA": 12,
+   "JPN": 16,
+   "KAZ": 16,
+   "KEN": 13,
+   "KHM": 21,
+   "KOR": 17,
+   "LBN": 19,
+   "LCA": 12,
+   "LIE": 20,
+   "LKA": 25,
+   "LTU": 15,
+   "LUX": 11,
+   "LVA": 13,
+   "MAR": 16,
+   "MDV": 19,
+   "MEX": 7,
+   "MLT": 14,
+   "MMR": 25,
+   "MNG": 16,
+   "MYS": 11,
+   "NGA": 12,
+   "NLD": 7,
+   "NOR": 12,
+   "NPL": 35,
+   "NZL": 12,
+   "PAK": 15,
+   "PER": 14,
+   "PHL": 18,
+   "POL": 14,
+   "PRT": 13,
+   "ROU": 15,
+   "RUS": 14,
+   "RWA": 14,
+   "SGP": 11,
+   "SRB": 9,
+   "SVK": 14,
+   "SVN": 14,
+   "SWE": 12,
+   "THA": 16,
+   "TLS": 18,
+   "TTO": 14,
+   "TUN": 12,
+   "TUR": 14,
+   "TWN": 16,
+   "TZA": 16,
+   "UKR": 11,
+   "URY": 12,
+   "USA": 6,
+   "VEN": 14,
+   "VNM": 6,
+   "ZAF": 12
+  }
+ },
+ "saints": {
+  "source": {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Patron_saints_of_places#Countries"
+  },
+  "year": 2026,
+  "confidence": "official",
+  "note": "Patrons of the whole country, as the Countries table lists them (entries such as Cyril and Methodius count once; titles of the Virgin Mary count once). Patrons of one island or region (e.g. Gozo in Malta) and dependencies (Faroe Islands, Greenland, Guam, Hong Kong, Macau, New Caledonia) left out. The page is an incomplete list, so a country it lacks shows no data, not none.",
+  "values": {
+   "AGO": 1,
+   "ALB": 1,
+   "AND": 1,
+   "ARG": 4,
+   "ARM": 4,
+   "AUS": 3,
+   "AUT": 8,
+   "AZE": 4,
+   "BEL": 1,
+   "BGD": 1,
+   "BGR": 2,
+   "BHR": 1,
+   "BIH": 1,
+   "BLR": 2,
+   "BLZ": 1,
+   "BOL": 1,
+   "BRA": 4,
+   "BRB": 1,
+   "BRN": 1,
+   "CAN": 6,
+   "CHE": 2,
+   "CHL": 3,
+   "CHN": 4,
+   "CMR": 1,
+   "COD": 2,
+   "COL": 4,
+   "CRI": 1,
+   "CUB": 1,
+   "CYP": 3,
+   "CZE": 9,
+   "DEU": 10,
+   "DNK": 2,
+   "DOM": 2,
+   "ECU": 4,
+   "EGY": 2,
+   "ESP": 3,
+   "ETH": 2,
+   "FIN": 1,
+   "FJI": 1,
+   "FRA": 11,
+   "GEO": 2,
+   "GNQ": 2,
+   "GRC": 5,
+   "GTM": 3,
+   "HND": 1,
+   "HRV": 3,
+   "HTI": 1,
+   "HUN": 8,
+   "IDN": 4,
+   "IND": 3,
+   "IRL": 3,
+   "IRN": 2,
+   "ISL": 2,
+   "ITA": 3,
+   "JAM": 2,
+   "JOR": 1,
+   "JPN": 4,
+   "KEN": 2,
+   "KHM": 1,
+   "KOR": 5,
+   "KWT": 1,
+   "LBN": 3,
+   "LKA": 6,
+   "LSO": 1,
+   "LTU": 2,
+   "LUX": 2,
+   "LVA": 1,
+   "MCO": 1,
+   "MDA": 1,
+   "MDG": 1,
+   "MEX": 3,
+   "MKD": 2,
+   "MLT": 4,
+   "MOZ": 1,
+   "MUS": 1,
+   "MYS": 2,
+   "NGA": 1,
+   "NIC": 2,
+   "NLD": 2,
+   "NOR": 2,
+   "NZL": 5,
+   "PAK": 2,
+   "PAN": 1,
+   "PER": 3,
+   "PHL": 6,
+   "PNG": 4,
+   "POL": 15,
+   "PRT": 4,
+   "PRY": 2,
+   "PSE": 2,
+   "ROU": 6,
+   "RUS": 11,
+   "RWA": 3,
+   "SDN": 1,
+   "SGP": 3,
+   "SLB": 1,
+   "SLV": 2,
+   "SMR": 3,
+   "SRB": 2,
+   "SSD": 1,
+   "SVK": 2,
+   "SVN": 2,
+   "SWE": 3,
+   "SYR": 1,
+   "THA": 2,
+   "TLS": 1,
+   "TUN": 1,
+   "TUR": 2,
+   "TWN": 3,
+   "TZA": 2,
+   "UGA": 2,
+   "UKR": 4,
+   "URY": 3,
+   "USA": 5,
+   "VEN": 1,
+   "VNM": 2,
+   "ZAF": 2
+  },
+  "names": {
+   "AGO": [
+    "The Immaculate Heart of Mary"
+   ],
+   "ALB": [
+    "Our Lady of Good Counsel"
+   ],
+   "AND": [
+    "Our Lady of Meritxell"
+   ],
+   "ARG": [
+    "Our Lady of Luján",
+    "Francis Solanus",
+    "Laura Vicuña",
+    "Martin of Tours"
+   ],
+   "ARM": [
+    "Gregory the Illuminator",
+    "Bartholomew the Apostle",
+    "Jude the Apostle",
+    "Mesrop Mashtots"
+   ],
+   "AUS": [
+    "Our Lady Help of Christians",
+    "Paisios of Mount Athos",
+    "Mary of the Cross MacKillop"
+   ],
+   "AUT": [
+    "Joseph",
+    "Colman of Stockerau",
+    "Florian",
+    "Leopold the Good",
+    "Maurice",
+    "Severinus of Noricum",
+    "Vergilius of Salzburg",
+    "The Virgin Mary"
+   ],
+   "AZE": [
+    "Bartholomew the Apostle",
+    "Elisæus of Albania",
+    "The Virgin Mary, Protector of Caucasus",
+    "John of Baku"
+   ],
+   "BEL": [
+    "Joseph"
+   ],
+   "BGD": [
+    "Francis Xavier"
+   ],
+   "BGR": [
+    "Cyril and Methodius",
+    "John of Rila"
+   ],
+   "BHR": [
+    "Our Lady of Arabia"
+   ],
+   "BIH": [
+    "Elijah"
+   ],
+   "BLR": [
+    "Cyril of Turov",
+    "Euphrosyne of Polotsk"
+   ],
+   "BLZ": [
+    "George"
+   ],
+   "BOL": [
+    "The Virgin Mary"
+   ],
+   "BRA": [
+    "Raphael the Archangel",
+    "Our Lady of Aparecida",
+    "Peter of Alcantara",
+    "Joseph of Anchieta"
+   ],
+   "BRB": [
+    "Andrew"
+   ],
+   "BRN": [
+    "Francis Xavier"
+   ],
+   "CAN": [
+    "Jean de Brébeuf",
+    "Joseph",
+    "Anne",
+    "George",
+    "the Canadian Martyrs",
+    "Patrick"
+   ],
+   "CHE": [
+    "Gall",
+    "Nicholas of Flue"
+   ],
+   "CHL": [
+    "Our Lady of Mount Carmel",
+    "James the Greater",
+    "Teresa of Los Andes"
+   ],
+   "CHN": [
+    "Our Lady of Sheshan",
+    "Joseph",
+    "Francis Xavier",
+    "Chinese Martyrs"
+   ],
+   "CMR": [
+    "The Virgin Mary"
+   ],
+   "COD": [
+    "Our Lady of the Immaculate Conception",
+    "Joseph"
+   ],
+   "COL": [
+    "Our Lady of the Rosary of Chiquinquirá",
+    "Louis Bertrand",
+    "Peter Claver",
+    "Laura of Saint Catherine of Siena"
+   ],
+   "CRI": [
+    "Our Lady of the Angels"
+   ],
+   "CUB": [
+    "Our Lady of Charity"
+   ],
+   "CYP": [
+    "Barnabas",
+    "Lazarus",
+    "Marina the Martyr"
+   ],
+   "CZE": [
+    "Adalbert of Prague",
+    "Agnes of Bohemia",
+    "John of Nepomuk",
+    "Ludmila",
+    "Cyril and Methodius",
+    "Procopius",
+    "Sigismund",
+    "Wenceslaus",
+    "Vitus"
+   ],
+   "DEU": [
+    "Adalbert of Magdeburg",
+    "Ansgar",
+    "Boniface",
+    "Bruno of Cologne",
+    "Peter Canisius",
+    "Kilian of Würzburg",
+    "The Archangel Michael",
+    "Suitbert of Kaiserswerdt",
+    "George",
+    "Maurice"
+   ],
+   "DNK": [
+    "Ansgar",
+    "Canute IV"
+   ],
+   "DOM": [
+    "The Virgin Mary",
+    "Dominic"
+   ],
+   "ECU": [
+    "The Sacred Heart of Jesus",
+    "The Immaculate Heart of Mary",
+    "Mary Anne de Paredes",
+    "Our Lady of El Cisne"
+   ],
+   "EGY": [
+    "Mark the Evangelist",
+    "Maurice"
+   ],
+   "ESP": [
+    "Our Lady of the Immaculate Conception",
+    "James the Greater",
+    "Teresa of Ávila"
+   ],
+   "ETH": [
+    "Frumentius",
+    "George"
+   ],
+   "FIN": [
+    "Henry of Uppsala"
+   ],
+   "FJI": [
+    "Peter"
+   ],
+   "FRA": [
+    "Our Lady of the Assumption",
+    "The Archangel Michael",
+    "Denis of Paris",
+    "Martin of Tours",
+    "Louis IX",
+    "Joan of Arc",
+    "Remi",
+    "Thérèse de Lisieux",
+    "Petronilla",
+    "Radegund",
+    "Maurice"
+   ],
+   "GEO": [
+    "George",
+    "Nino"
+   ],
+   "GNQ": [
+    "Our Lady of the Immaculate Conception",
+    "The Divine Saviour"
+   ],
+   "GRC": [
+    "The Panagia",
+    "George",
+    "Andrew",
+    "Nicholas of Myra",
+    "Paul the Apostle"
+   ],
+   "GTM": [
+    "Our Lady of Rosary",
+    "James the Greater",
+    "Peter of Saint Joseph de Betancur"
+   ],
+   "HND": [
+    "Our Lady of Suyapa"
+   ],
+   "HRV": [
+    "Joseph",
+    "Jerome",
+    "Cyril and Methodius"
+   ],
+   "HTI": [
+    "Our Lady of Perpetual Succor"
+   ],
+   "HUN": [
+    "The Virgin Mary",
+    "Adalbert of Prague",
+    "Astricus",
+    "Emeric of Hungary",
+    "Cyril",
+    "Gerard Sagredo",
+    "Stephen of Hungary",
+    "Elizabeth of Hungary"
+   ],
+   "IDN": [
+    "The Virgin Mary",
+    "Joseph",
+    "Thomas",
+    "Francis Xavier"
+   ],
+   "IND": [
+    "The Virgin Mary",
+    "Thomas the Apostle",
+    "Francis Xavier"
+   ],
+   "IRL": [
+    "Patrick",
+    "Columba",
+    "Brigid of Kildare"
+   ],
+   "IRN": [
+    "Maruthas",
+    "Joseph"
+   ],
+   "ISL": [
+    "Ansgar",
+    "Thorlac Thorhallsson"
+   ],
+   "ITA": [
+    "Catherine of Siena",
+    "Francis of Assisi",
+    "Maurice"
+   ],
+   "JAM": [
+    "Our Lady of the Assumption",
+    "George"
+   ],
+   "JOR": [
+    "John the Baptist"
+   ],
+   "JPN": [
+    "Peter Baptist",
+    "Joseph",
+    "Francis Xavier",
+    "Our Lady of Akita"
+   ],
+   "KEN": [
+    "The Virgin Mary",
+    "George"
+   ],
+   "KHM": [
+    "Joseph"
+   ],
+   "KOR": [
+    "Our Lady of the Immaculate Conception",
+    "Joseph",
+    "Andrew Kim Taegon",
+    "Paul Chong Hasang",
+    "Korean Martyrs"
+   ],
+   "KWT": [
+    "Our Lady of Arabia"
+   ],
+   "LBN": [
+    "Our Lady of Lebanon",
+    "Maron Barbara",
+    "Charbel Makhlouf"
+   ],
+   "LKA": [
+    "Francis Xavier",
+    "Lawrence",
+    "Joseph Vaz",
+    "Thomas the Apostle",
+    "The Virgin Mary",
+    "George"
+   ],
+   "LSO": [
+    "The Immaculate Heart of Mary"
+   ],
+   "LTU": [
+    "Casimir",
+    "George"
+   ],
+   "LUX": [
+    "Cunigunde of Luxemburg",
+    "Willibrord"
+   ],
+   "LVA": [
+    "George"
+   ],
+   "MCO": [
+    "Devota"
+   ],
+   "MDA": [
+    "George"
+   ],
+   "MDG": [
+    "Vincent de Paul"
+   ],
+   "MEX": [
+    "Our Lady of Guadalupe",
+    "Philip of Jesus",
+    "Joseph"
+   ],
+   "MKD": [
+    "Clement of Ohrid",
+    "Cyril and Methodius"
+   ],
+   "MLT": [
+    "The Virgin Mary",
+    "Paul the Apostle",
+    "Agatha of Sicily",
+    "Publius"
+   ],
+   "MOZ": [
+    "Immaculate Conception"
+   ],
+   "MUS": [
+    "Louis IX of France"
+   ],
+   "MYS": [
+    "Francis Xavier",
+    "George"
+   ],
+   "NGA": [
+    "Patrick"
+   ],
+   "NIC": [
+    "James the Greater",
+    "Our Lady of the Immaculate Conception"
+   ],
+   "NLD": [
+    "Plechelm",
+    "Willibrord"
+   ],
+   "NOR": [
+    "Olaf II",
+    "Magnus of Orkney"
+   ],
+   "NZL": [
+    "Our Lady of the Assumption",
+    "Joseph Peter Chanel",
+    "George",
+    "Andrew",
+    "Patrick"
+   ],
+   "PAK": [
+    "Francis Xavier",
+    "George"
+   ],
+   "PAN": [
+    "Our Lady of the Antigua"
+   ],
+   "PER": [
+    "Rose of Lima",
+    "Turibius of Mogroveio",
+    "Joseph"
+   ],
+   "PHL": [
+    "The Virgin Mary",
+    "Lorenzo Ruiz",
+    "Pedro Calungsod",
+    "Pudentiana",
+    "Rose of Lima",
+    "Santo Niño de Cebú"
+   ],
+   "PNG": [
+    "The Archangel Michael",
+    "Andrew",
+    "George",
+    "Joseph"
+   ],
+   "POL": [
+    "The Virgin Mary",
+    "Adalbert of Prague",
+    "Stanislaus of Cracow",
+    "Stanislaus Kostka",
+    "Andrew Bobola",
+    "Jadwiga of Poland",
+    "Casimir",
+    "Hyacinth",
+    "Kinga of Poland",
+    "John of Kanty",
+    "Florian",
+    "Wenceslaus",
+    "John of Dukla",
+    "Hedwig of Silesia",
+    "John Paul II"
+   ],
+   "PRT": [
+    "Our Lady of the Immaculate Conception",
+    "Anthony of Padua",
+    "The Guardian Angel of Portugal",
+    "George"
+   ],
+   "PRY": [
+    "Our Lady of Caacupé",
+    "Martin of Tours"
+   ],
+   "PSE": [
+    "The Virgin Mary",
+    "George"
+   ],
+   "ROU": [
+    "The Virgin Mary",
+    "Andrew",
+    "Stephen the Great",
+    "George",
+    "Parascheva",
+    "John the New of Suceava"
+   ],
+   "RUS": [
+    "Our Lady Derzhavnaya",
+    "Alexander Nevsky",
+    "Andrew",
+    "Basil the Great",
+    "Casimir",
+    "George",
+    "Joseph",
+    "Vladimir I of Kiev",
+    "Boris and Gleb",
+    "Sergius of Radonezh",
+    "Thérèse of Lisieux"
+   ],
+   "RWA": [
+    "Christ the King",
+    "Andrew",
+    "Joseph"
+   ],
+   "SDN": [
+    "Josephine Bakhita"
+   ],
+   "SGP": [
+    "Francis Xavier",
+    "Joseph",
+    "Anna Wang"
+   ],
+   "SLB": [
+    "The Archangel Michael"
+   ],
+   "SLV": [
+    "Our Lady of Peace",
+    "The Transfigured Jesus"
+   ],
+   "SMR": [
+    "Marinus",
+    "Nicholas of Myra",
+    "Agatha"
+   ],
+   "SRB": [
+    "Sava",
+    "Cyril and Methodius"
+   ],
+   "SSD": [
+    "Josephine Bakhita"
+   ],
+   "SVK": [
+    "Our Lady of Sorrows",
+    "Cyril and Methodius"
+   ],
+   "SVN": [
+    "Joseph",
+    "Cyril and Methodius"
+   ],
+   "SWE": [
+    "Bridget of Sweden",
+    "Eric IX",
+    "Sigfrid of Sweden"
+   ],
+   "SYR": [
+    "Barbara"
+   ],
+   "THA": [
+    "Our Lady of the Assumption",
+    "Joseph"
+   ],
+   "TLS": [
+    "Our Lady of Immaculate"
+   ],
+   "TUN": [
+    "Cyprian of Carthage"
+   ],
+   "TUR": [
+    "John the Apostle",
+    "George"
+   ],
+   "TWN": [
+    "Our Lady of the Immaculate Conception",
+    "Joseph",
+    "Anna Wang"
+   ],
+   "TZA": [
+    "Our Lady of the Immaculate Conception",
+    "George"
+   ],
+   "UGA": [
+    "Uganda Martyrs",
+    "Our Lady of Africa"
+   ],
+   "UKR": [
+    "Andrew",
+    "George",
+    "Vladimir I of Kiev",
+    "Protecting Veil of the Theotokos"
+   ],
+   "URY": [
+    "Our Lady of the Thirty-Three",
+    "James the Less",
+    "Philip the Apostle"
+   ],
+   "USA": [
+    "Mary of the Immaculate Conception",
+    "The Archangel Michael",
+    "George",
+    "Andrew",
+    "Patrick"
+   ],
+   "VEN": [
+    "Our Lady of Coromoto"
+   ],
+   "VNM": [
+    "Joseph",
+    "Vietnamese Martyrs"
+   ],
+   "ZAF": [
+    "George",
+    "Martin of Tours"
+   ]
+  }
+ },
+ "religiosity": {
+  "source": {
+   "name": "Integrated Values Surveys",
+   "url": "https://ourworldindata.org/grapher/how-important-religion-is-in-your-life"
+  },
+  "year": 2022,
+  "confidence": "official",
+  "note": "Share of adults who call religion very or rather important in their life, World and European Values Surveys, wave of 2017–2022. Countries not surveyed in that wave are left as no data.",
+  "values": {
+   "IDN": 99.9,
+   "MDV": 99.4,
+   "BGD": 99.0,
+   "JOR": 99.0,
+   "TUN": 98.8,
+   "MAR": 98.6,
+   "NGA": 98.6,
+   "ZWE": 98.5,
+   "MMR": 98.3,
+   "PHL": 97.4,
+   "IRQ": 96.6,
+   "PAK": 96.6,
+   "KEN": 95.3,
+   "GEO": 94.7,
+   "IRN": 92.5,
+   "LBN": 92.2,
+   "MYS": 91.0,
+   "TJK": 90.8,
+   "NIC": 88.9,
+   "TUR": 88.4,
+   "PRI": 86.3,
+   "MNE": 85.9,
+   "UZB": 85.8,
+   "IND": 85.7,
+   "ARM": 85.2,
+   "KGZ": 85.1,
+   "BRA": 84.5,
+   "BOL": 84.0,
+   "THA": 83.0,
+   "ECU": 82.4,
+   "MKD": 82.2,
+   "GRC": 81.6,
+   "BIH": 81.0,
+   "GTM": 80.9,
+   "COL": 80.7,
+   "ROU": 80.3,
+   "CYP": 79.7,
+   "PER": 78.7,
+   "POL": 78.1,
+   "VEN": 76.2,
+   "MEX": 74.6,
+   "ALB": 73.1,
+   "SRB": 67.0,
+   "ITA": 65.3,
+   "SGP": 65.1,
+   "KAZ": 64.2,
+   "HRV": 63.0,
+   "PRT": 61.8,
+   "USA": 60.7,
+   "ARG": 59.5,
+   "AZE": 59.0,
+   "BGR": 58.6,
+   "UKR": 55.2,
+   "CHL": 55.0,
+   "BLR": 53.9,
+   "SVK": 51.4,
+   "TWN": 51.3,
+   "RUS": 49.6,
+   "HUN": 45.2,
+   "LTU": 45.2,
+   "AUT": 43.0,
+   "VNM": 41.1,
+   "ISL": 40.9,
+   "ESP": 38.1,
+   "DEU": 37.6,
+   "FRA": 37.1,
+   "SVN": 36.4,
+   "KOR": 35.9,
+   "LVA": 35.3,
+   "MNG": 35.3,
+   "CAN": 35.2,
+   "NOR": 34.5,
+   "URY": 33.8,
+   "GBR": 32.9,
+   "MAC": 32.1,
+   "FIN": 31.8,
+   "CHE": 31.7,
+   "AND": 30.7,
+   "HKG": 30.6,
+   "AUS": 28.8,
+   "SWE": 28.0,
+   "NZL": 27.5,
+   "NLD": 26.9,
+   "EST": 22.9,
+   "CZE": 21.0,
+   "DNK": 19.3,
+   "JPN": 14.5,
+   "CHN": 13.0
+  }
  }
 }

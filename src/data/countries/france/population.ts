@@ -47,7 +47,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−6,000', year: '2025', confidence: 'official', note: 'About 645,000 births against 651,000 deaths: the first year with more deaths than births since 1945. The fertility rate fell to 1.56 children per woman.', source: INSEE_DEMO_2025 },
       { label: 'Net migration', value: '+176,000', year: '2025', confidence: 'official', note: 'Insee’s estimate; Eurostat’s method gives +233,000 for the same year.', source: INSEE_DEMO_2025 },
       { label: 'Median age', value: '42.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. Men 41.3, women 44.2.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '21.9%', year: '2025', confidence: 'official', note: 'About 15 million people (share of 68.9 million on 1 January 2025).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {

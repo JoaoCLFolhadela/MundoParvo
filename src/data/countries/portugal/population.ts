@@ -51,7 +51,6 @@ export const population: StatSection[] = [
         { label: 'Births minus deaths', value: '−34,053', year: '2025', confidence: 'official', source: INE_POP_2025 },
         { label: 'Net migration', value: '+70,862', year: '2025', confidence: 'official', note: 'Migration is the only reason the population grows.', source: INE_POP_2025 },
         { label: 'Median age', value: '45.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. Ageing index 188.8: 189 people aged 65+ for every 100 under 15 (INE, 2025).', source: EUROSTAT_AGE_2025 },
-        { label: '65+', value: '23.3%', year: '2025', confidence: 'computed', note: '100% − 12.4% (under 15) − 64.3% (15–64), both from INE.', source: INE_AGE_2025 },
       ],
       bars: [
         {

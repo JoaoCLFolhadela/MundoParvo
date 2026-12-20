@@ -516,6 +516,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .map-tooltip .glance-mode span { font-style: normal; color: var(--ink-soft); flex-basis: 100%; font-size: 0.78rem; }
 .glance-mode b { font-family: var(--display); font-size: 1.05rem; }
 .glance-mode small { color: var(--ink-soft); }
+.map-tooltip .glance-names { flex-basis: 100%; font-size: 0.8rem; line-height: 1.25; color: var(--ink); }
 
 .headlines { margin-top: 0.8rem; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1133,7 +1134,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .landmark-card .landmark-meta { font-size: 0.78rem; }
 .landmark-wiki { align-self: flex-end; font-family: var(--display); font-size: 0.68rem; letter-spacing: 0.08em; color: #6b2a1d; }
 @media (max-width: 700px) {
-  .landmark-toggles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  /* Faith holds four pin switches: wrap to a second row rather than hide some off the edge */
+  .landmark-toggles { gap: 4px; }
   .landmark-toggles button { flex: none; white-space: nowrap; }
   .faith-legend { font-size: 0.74rem; gap: 0.1rem 0.5rem; }
 }
@@ -1167,3 +1169,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .society-legend .no-data i { border: 1px solid rgba(43, 29, 18, 0.35); }
 .glance-mode .society-value { display: flex; align-items: center; gap: 0.35rem; }
 .glance-mode .society-value i { width: 10px; height: 10px; display: inline-block; border: 1px solid rgba(43, 29, 18, 0.35); }
+/* Pilgrim roads (Faith): dashed faith-ink lines over a pale casing, one width on screen at any zoom */
+.pilgrim-road { cursor: pointer; }
+.pilgrim-road path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pilgrim-road .road-casing { stroke: #f4ecda; stroke-opacity: 0.7; stroke-width: calc(4.2px / var(--k, 1)); }
+.pilgrim-road .road-ink { stroke-width: calc(2.2px / var(--k, 1)); stroke-dasharray: calc(7px / var(--k, 1)) calc(4px / var(--k, 1)); stroke-linecap: butt; }
+.pilgrim-road.circuit .road-casing { stroke-opacity: 0.45; stroke-width: calc(3.4px / var(--k, 1)); }
+.pilgrim-road.circuit .road-ink { stroke-width: calc(2.6px / var(--k, 1)); stroke-dasharray: 0 calc(6px / var(--k, 1)); stroke-linecap: round; }
+.pilgrim-road .road-stop { stroke: #f4ecda; stroke-width: 1.2px; }
+.pilgrim-road .road-hit { stroke: transparent; stroke-width: calc(14px / var(--k, 1)); }
+.pilgrim-road:hover .road-casing, .pilgrim-road.active .road-casing { stroke: #f3d27a; stroke-opacity: 0.95; }

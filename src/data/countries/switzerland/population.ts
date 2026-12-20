@@ -55,11 +55,6 @@ export const population: StatSection[] = [
         note: 'Half the people are older.',
         source: EUROSTAT_AGE_2025,
       },
-      {
-        label: '65+', value: '19.5%', year: '2025', confidence: 'official',
-        note: 'For the first time there are more people aged 65 and over than under 20 (FSO, 2025).',
-        source: EUROSTAT_AGE_2025,
-      },
     ],
     bars: [
       {
@@ -67,7 +62,7 @@ export const population: StatSection[] = [
         year: '2025',
         confidence: 'computed',
         source: EUROSTAT_AGE_2025,
-        note: '15–64 is 100% − 14.8% (under 15) − 19.5% (65+).',
+        note: '15–64 is 100% − 14.8% (under 15) − 19.5% (65+). For the first time there are more people aged 65 and over than under 20 (FSO, 2025).',
         segments: [
           { label: 'Under 15', value: 14.8, color: '#7da64a' },
           { label: '15–64', value: 65.7, color: '#c98b3a' },

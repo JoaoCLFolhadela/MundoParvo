@@ -1,4 +1,7 @@
-import type { LandmarkKind } from '../data/landmarks';
+import type { Landmark, LandmarkKind } from '../data/landmarks';
+import type { ReligionIconId } from '../data/types';
+import { FAITHS } from '../data/religion';
+import { SYMBOLS } from './ReligionIcons';
 
 /** Medallion colours per landmark kind: rim, field. Original art, drawn in a 20×20 box centred on 0,0. */
 const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
@@ -9,6 +12,9 @@ const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
   detonation: { field: '#2e2a26', rim: '#f0a04b' },
   fortress: { field: '#55524a', rim: '#d8cfb6' },
   palace: { field: '#6e5418', rim: '#f1d58a' },
+  holy: { field: '#5a3a2a', rim: '#ecc996' },
+  ancient: { field: '#7a6a52', rim: '#e6dcc4' },
+  seat: { field: '#5b2346', rim: '#e9b8d4' },
 };
 
 const GLYPH = '#f6ecd2';
@@ -71,6 +77,36 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
           <rect x={-0.5} y={-2.4} width={1} height={2.2} fill="#55524a" />
         </g>
       );
+    case 'holy':
+      // An oil lamp with its flame: the badge for holy sites as a whole (each pin bears its faith's symbol)
+      return (
+        <g>
+          <path d="M0,-6.6 C2.2,-4 2.1,-1.6 0,-0.4 C-2.1,-1.6 -2.2,-4 0,-6.6Z" fill="#f3b64a" />
+          <path d="M0,-4.2 C0.9,-3 0.8,-1.9 0,-1.4 C-0.8,-1.9 -0.9,-3 0,-4.2Z" fill={GLYPH} />
+          <path d="M-5.8,1.2 L4.2,1.2 L6.4,-0.2 L5.6,1.8 C4.6,4 2.6,4.8 0,4.8 C-3,4.8 -5.2,3.6 -5.8,1.2Z" fill={GLYPH} />
+          <path d="M-2.6,5.2 L2.6,5.2 L3.4,6.6 L-3.4,6.6Z" fill={GLYPH} />
+        </g>
+      );
+    case 'ancient':
+      // A trilithon: two standing stones and a lintel, with a fallen stone beside
+      return (
+        <g fill={GLYPH}>
+          <path d="M-5.4,-3.4 L-2.2,-3.6 L-2,6 L-5.6,6Z" />
+          <path d="M2.2,-3.6 L5.4,-3.4 L5.6,6 L2,6Z" />
+          <path d="M-6.4,-6.4 L6.4,-6.2 L6.2,-4.2 L-6.2,-4.4Z" />
+        </g>
+      );
+    case 'seat':
+      // A bishop's throne (cathedra): high back with a finial, arms and a step
+      return (
+        <g fill={GLYPH}>
+          <path d="M-3.6,-4.6 L-3.6,2 L3.6,2 L3.6,-4.6 C3.6,-6 1.8,-6.4 0,-6.4 C-1.8,-6.4 -3.6,-6 -3.6,-4.6Z" />
+          <path d="M-0.5,-3.8h1v3h-1zM-1.5,-2.8h3v1h-3z" fill="#5b2346" />
+          <path d="M-5.6,-0.6 L-3.6,-0.6 L-3.6,4.6 L-5.6,4.6Z M3.6,-0.6 L5.6,-0.6 L5.6,4.6 L3.6,4.6Z" />
+          <path d="M-3.6,2.8 L3.6,2.8 L3.6,4.6 L-3.6,4.6Z" />
+          <path d="M-6.4,5.2 L6.4,5.2 L6.4,6.6 L-6.4,6.6Z" />
+        </g>
+      );
     case 'palace':
       // A domed hall with a colonnade
       return (
@@ -85,24 +121,49 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
   }
 }
 
-/** The map pin: a round medallion with a rim, as on a campaign map. */
-export function LandmarkMedallion({ kind }: { kind: LandmarkKind }) {
-  const ink = LANDMARK_INK[kind];
+/** A holy site's medallion takes its faith's ink from the Religion map, so the two read together */
+const FAITH_OF_ICON: Record<string, string> = { catholic: 'christian', protestant: 'christian', christian: 'christian' };
+export function faithInk(icon: ReligionIconId) {
+  const f = FAITHS.find((x) => x.id === (FAITH_OF_ICON[icon] ?? icon))!;
+  return { field: f.shades[2], rim: f.shades[0] };
+}
+
+/** The map pin: a round medallion with a rim, as on a campaign map. A holy site bears its faith's symbol. */
+export function LandmarkMedallion({ kind, faith }: { kind: LandmarkKind; faith?: Landmark['faith'] }) {
+  const ink = faith ? faithInk(faith) : LANDMARK_INK[kind];
   return (
     <g>
       <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
       <circle className="pin-rim" r={9.5} fill={ink.field} stroke={ink.rim} strokeWidth={1.3} />
       <circle r={7.6} fill="none" stroke={ink.rim} strokeWidth={0.5} strokeOpacity={0.7} />
-      <g transform="scale(0.92)"><LandmarkGlyph kind={kind} /></g>
+      {faith ? (
+        <g transform="scale(0.6) translate(-12,-12)" fill={GLYPH} color={GLYPH}>{SYMBOLS[faith]}</g>
+      ) : (
+        <g transform="scale(0.92)"><LandmarkGlyph kind={kind} /></g>
+      )}
     </g>
   );
 }
 
 /** A small medallion for buttons and cards. */
-export function LandmarkBadge({ kind, size = 16 }: { kind: LandmarkKind; size?: number }) {
+export function LandmarkBadge({ kind, faith, size = 16 }: { kind: LandmarkKind; faith?: Landmark['faith']; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
-      <LandmarkMedallion kind={kind} />
+      <LandmarkMedallion kind={kind} faith={faith} />
+    </svg>
+  );
+}
+
+/** The badge for pilgrim roads: a winding road of footsteps leading up to a small shrine. */
+export function RouteBadge({ size = 16 }: { size?: number }) {
+  const ink = LANDMARK_INK.holy;
+  return (
+    <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
+      <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
+      <circle className="pin-rim" r={9.5} fill={ink.field} stroke={ink.rim} strokeWidth={1.3} />
+      <circle r={7.6} fill="none" stroke={ink.rim} strokeWidth={0.5} strokeOpacity={0.7} />
+      <path d="M-5.2,5.6 C-1,4.6 -5.4,1 -1.4,-0.4 C1.8,-1.6 0.4,-3.4 3,-4" fill="none" stroke={GLYPH} strokeWidth={1.3} strokeDasharray="1.6 1.3" strokeLinecap="round" />
+      <path d="M2.2,-4.2 L4.4,-6.6 L6.6,-4.2 L6.6,-2.4 L2.2,-2.4Z" fill="#f3b64a" />
     </svg>
   );
 }

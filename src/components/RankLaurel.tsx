@@ -4,8 +4,9 @@ import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
  * World-rank laurel: a metal coin with the rank, wrapped in a wreath that grows the higher a country stands.
- *   1st/2nd/3rd  a large gold / silver / bronze star overlapping the top of the coin (plus their tier below)
+ *   1st/2nd/3rd  a large gold / silver / bronze star overlapping the top of the coin
  *   1st          golden wreath
+ *   2nd/3rd      full golden wreath, gold coin
  *   top 10%      full golden wreath
  *   top 25%      silver coin, green wreath to the shoulders
  *   top half     bronze coin, short green sprigs
@@ -17,6 +18,8 @@ type Tier = 'first' | 'gold' | 'silver' | 'bronze' | 'iron';
 
 function tierOf(rank: number, of: number): Tier {
   if (rank === 1) return 'first';
+  // A podium place is always gold-tier, however few countries are ranked (3rd of 27 is only top 11%)
+  if (rank <= 3) return 'gold';
   const p = rank / of;
   return p <= 0.1 ? 'gold' : p <= 0.25 ? 'silver' : p <= 0.5 ? 'bronze' : 'iron';
 }

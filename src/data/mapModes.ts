@@ -70,6 +70,8 @@ export const MAP_MODES: MapMode[] = [
   { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'samesex', label: 'Same-sex marriage', category: 'faith', icon: 'rings' },
   { id: 'deathPenalty', label: 'Death penalty', category: 'faith', icon: 'gavel' },
+  { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
+  { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
@@ -89,6 +91,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
   { id: 'timezones', icon: 'clock', label: 'Time zones', category: 'parvo' },
   { id: 'islands', icon: 'island', label: 'Islands', category: 'parvo' },
+  { id: 'holidays', icon: 'calendar', label: 'Holidays', category: 'parvo' },
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
