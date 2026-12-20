@@ -101,7 +101,7 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
 
 /** A holy site's medallion takes its faith's ink from the Religion map, so the two read together */
 const FAITH_OF_ICON: Record<string, string> = { catholic: 'christian', protestant: 'christian', christian: 'christian' };
-function faithInk(icon: ReligionIconId) {
+export function faithInk(icon: ReligionIconId) {
   const f = FAITHS.find((x) => x.id === (FAITH_OF_ICON[icon] ?? icon))!;
   return { field: f.shades[2], rim: f.shades[0] };
 }
@@ -128,6 +128,20 @@ export function LandmarkBadge({ kind, faith, size = 16 }: { kind: LandmarkKind; 
   return (
     <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
       <LandmarkMedallion kind={kind} faith={faith} />
+    </svg>
+  );
+}
+
+/** The badge for pilgrim roads: a winding road of footsteps leading up to a small shrine. */
+export function RouteBadge({ size = 16 }: { size?: number }) {
+  const ink = LANDMARK_INK.holy;
+  return (
+    <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
+      <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
+      <circle className="pin-rim" r={9.5} fill={ink.field} stroke={ink.rim} strokeWidth={1.3} />
+      <circle r={7.6} fill="none" stroke={ink.rim} strokeWidth={0.5} strokeOpacity={0.7} />
+      <path d="M-5.2,5.6 C-1,4.6 -5.4,1 -1.4,-0.4 C1.8,-1.6 0.4,-3.4 3,-4" fill="none" stroke={GLYPH} strokeWidth={1.3} strokeDasharray="1.6 1.3" strokeLinecap="round" />
+      <path d="M2.2,-4.2 L4.4,-6.6 L6.6,-4.2 L6.6,-2.4 L2.2,-2.4Z" fill="#f3b64a" />
     </svg>
   );
 }
