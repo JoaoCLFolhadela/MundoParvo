@@ -51,7 +51,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+1,729', year: '2025', confidence: 'official', note: '4,387 births and 2,658 deaths. The fertility rate was 1.56 children per woman (1.78 for women with Icelandic citizenship), a record low and below the 2.1 needed to keep the population steady.', source: STATICE_BIRTHS_2025 },
       { label: 'Net migration', value: '+3,167', year: '2025', confidence: 'official', note: '18,674 arrivals and 15,507 departures. Foreign citizens added 3,512, while Icelandic citizens had a net loss of 345, mostly to Denmark. Net migration peaked at 8,660 in 2022.', source: STATICE_MIGRATION_2025 },
       { label: 'Median age', value: '37.2 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 37.9, men 36.7. One of the youngest populations in Europe. The CIA Factbook gives 38.2 for 2025.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '15.9%', year: '2025', confidence: 'official', note: 'About 62,000 people (15.9% of 389,444). The share is rising slowly; in the EU it is about 22%.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
