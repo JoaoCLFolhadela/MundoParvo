@@ -31,6 +31,13 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    ranking: {
+      rank: 70,
+      of: 100,
+      score: 3.95,
+      edition: '2026/27',
+      source: { name: 'TasteAtlas, 100 Best Cuisines in the World (estimate: rank read from a summarised page, edition label inferred)', url: 'https://www.tasteatlas.com/sweden' },
+    },
     dishes: [
       { course: 'starter', name: 'Toast Skagen', detail: 'Toasted bread piled with prawns in a mayonnaise-and-dill dressing, topped with whitefish roe (löjrom) and a lemon wedge; invented in 1959 by the restaurateur Tore Wretman and named after the Danish port of Skagen', image: toastSkagen, imageCredit: 'Liamking17, CC BY-SA 4.0' },
       { course: 'main', name: 'Köttbullar', detail: 'Swedish meatballs of beef and pork in cream sauce, served with boiled potatoes, lingonberry jam and pickled cucumber; the national home-cooking classic, known worldwide through IKEA', image: kottbullar, imageCredit: 'Anna M Johansson (SLU), CC BY-SA 3.0' },
