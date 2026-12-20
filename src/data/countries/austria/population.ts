@@ -46,7 +46,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−11,800', year: '2025', confidence: 'official', note: 'Provisional: 76,067 births and 87,902 deaths, so deaths exceeded births (−11,835). Natural decrease since 2022.', source: EUROSTAT_DEMO },
       { label: 'Net migration', value: '+30,600', year: '2025', confidence: 'official', note: 'Provisional net inflow of 30,578 (including statistical adjustments); it is what keeps the population growing.', source: EUROSTAT_DEMO },
       { label: 'Median age', value: '43.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. On 1 January 2025.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '20.2%', year: '2025', confidence: 'official', note: 'On 1 January 2025, about 1.86 million people.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {

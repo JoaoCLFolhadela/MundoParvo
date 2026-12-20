@@ -54,7 +54,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+18,800', year: '2026', confidence: 'official', note: '54,300 births and 35,400 deaths in the year to April 2026. The under-15s fell below one million for the first time since 2014.', source: CSO_PME_2026 },
       { label: 'Net migration', value: '+48,100', year: '2026', confidence: 'official', note: '110,600 arrived and 62,500 left; down from +59,700 a year earlier. Net migration, not births, drives growth.', source: CSO_PME_2026 },
       { label: 'Median age', value: '40.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Factbook estimate; among the youngest in the EU.', source: FACTBOOK },
-      { label: '65+', value: '16.1%', year: '2026', confidence: 'official', note: '891,100 people, April 2026.', source: CSO_PME_2026 },
     ],
     bars: [
       {
