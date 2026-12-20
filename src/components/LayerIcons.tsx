@@ -42,6 +42,16 @@ const ICONS = {
       <path d="M5.4 19.4h13.2c0 1.3-1.1 2.2-2.4 2.2H7.8c-1.3 0-2.4-.9-2.4-2.2z" />
     </>
   ),
+  // A loop of prayer beads with a tassel, kept by many faiths
+  beads: (
+    <>
+      <circle cx="12" cy="3.6" r="1.5" /><circle cx="16.6" cy="5" r="1.5" /><circle cx="19.2" cy="9" r="1.5" />
+      <circle cx="18.6" cy="13.6" r="1.5" /><circle cx="7.4" cy="5" r="1.5" /><circle cx="4.8" cy="9" r="1.5" />
+      <circle cx="5.4" cy="13.6" r="1.5" /><circle cx="15.2" cy="16.6" r="1.5" /><circle cx="8.8" cy="16.6" r="1.5" />
+      <circle cx="12" cy="18" r="1.9" />
+      <path d="M11.3 19.6h1.4l1.1 3.4h-3.6z" />
+    </>
+  ),
   // Two swords crossed
   military: (
     <>
