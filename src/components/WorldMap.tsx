@@ -107,6 +107,18 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
   return [[x0, y0], [WIDTH - x0, HEIGHT - y0]];
 }
 
+/** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
+const MAX_ZOOM = 512;
+
+/**
+ * Farthest zoom: 1 where the whole world already fits (wide screens), lower on a cropped phone view so
+ * one can pull back until the whole world is on screen.
+ */
+function minZoomFor(svg: SVGSVGElement) {
+  const [[x0, y0], [x1, y1]] = visibleExtent(svg);
+  return Math.min(1, (x1 - x0) / WIDTH, (y1 - y0) / HEIGHT);
+}
+
 /**
  * Full-size density tiles needed for what is on screen, as "col-row" keys. None while the base picture
  * is already sharp enough for the screen, so the world view decodes one small picture only.
@@ -561,7 +573,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       .extent(function () {
         return visibleExtent(this);
       })
-      .scaleExtent([1, 12])
+      .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
@@ -582,6 +594,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     select(svgRef.current).call(behaviour);
     return () => cancelAnimationFrame(frame);
   }, [refreshTiles]);
+
+  // The farthest zoom depends on the screen's shape: refit it when the screen turns or resizes, and
+  // pull the camera in if it now sits farther out than allowed.
+  useEffect(() => {
+    const svg = svgRef.current;
+    const behaviour = zoomRef.current;
+    if (!svg || !behaviour) return;
+    const min = minZoomFor(svg);
+    behaviour.scaleExtent([min, MAX_ZOOM]);
+    if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
+  }, [narrow, fitScale]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
