@@ -13,6 +13,8 @@ const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
   fortress: { field: '#55524a', rim: '#d8cfb6' },
   palace: { field: '#6e5418', rim: '#f1d58a' },
   holy: { field: '#5a3a2a', rim: '#ecc996' },
+  ancient: { field: '#7a6a52', rim: '#e6dcc4' },
+  seat: { field: '#5b2346', rim: '#e9b8d4' },
 };
 
 const GLYPH = '#f6ecd2';
@@ -83,6 +85,26 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
           <path d="M0,-4.2 C0.9,-3 0.8,-1.9 0,-1.4 C-0.8,-1.9 -0.9,-3 0,-4.2Z" fill={GLYPH} />
           <path d="M-5.8,1.2 L4.2,1.2 L6.4,-0.2 L5.6,1.8 C4.6,4 2.6,4.8 0,4.8 C-3,4.8 -5.2,3.6 -5.8,1.2Z" fill={GLYPH} />
           <path d="M-2.6,5.2 L2.6,5.2 L3.4,6.6 L-3.4,6.6Z" fill={GLYPH} />
+        </g>
+      );
+    case 'ancient':
+      // A trilithon: two standing stones and a lintel, with a fallen stone beside
+      return (
+        <g fill={GLYPH}>
+          <path d="M-5.4,-3.4 L-2.2,-3.6 L-2,6 L-5.6,6Z" />
+          <path d="M2.2,-3.6 L5.4,-3.4 L5.6,6 L2,6Z" />
+          <path d="M-6.4,-6.4 L6.4,-6.2 L6.2,-4.2 L-6.2,-4.4Z" />
+        </g>
+      );
+    case 'seat':
+      // A bishop's throne (cathedra): high back with a finial, arms and a step
+      return (
+        <g fill={GLYPH}>
+          <path d="M-3.6,-4.6 L-3.6,2 L3.6,2 L3.6,-4.6 C3.6,-6 1.8,-6.4 0,-6.4 C-1.8,-6.4 -3.6,-6 -3.6,-4.6Z" />
+          <path d="M-0.5,-3.8h1v3h-1zM-1.5,-2.8h3v1h-3z" fill="#5b2346" />
+          <path d="M-5.6,-0.6 L-3.6,-0.6 L-3.6,4.6 L-5.6,4.6Z M3.6,-0.6 L5.6,-0.6 L5.6,4.6 L3.6,4.6Z" />
+          <path d="M-3.6,2.8 L3.6,2.8 L3.6,4.6 L-3.6,4.6Z" />
+          <path d="M-6.4,5.2 L6.4,5.2 L6.4,6.6 L-6.4,6.6Z" />
         </g>
       );
     case 'palace':

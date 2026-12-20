@@ -67,6 +67,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
+  { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
