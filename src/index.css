@@ -1160,3 +1160,14 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* Overview cards: every wreath sits the same distance under the figure, the podium star rising into that gap,
    so a top-3 card is no taller than the rest */
 .tile-main .laurel, .tile-main .laurel.podium { margin-top: 0.1rem; }
+
+/* Pilgrim roads (Faith): dashed faith-ink lines over a pale casing, one width on screen at any zoom */
+.pilgrim-road { cursor: pointer; }
+.pilgrim-road path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pilgrim-road .road-casing { stroke: #f4ecda; stroke-opacity: 0.7; stroke-width: calc(4.2px / var(--k, 1)); }
+.pilgrim-road .road-ink { stroke-width: calc(2.2px / var(--k, 1)); stroke-dasharray: calc(7px / var(--k, 1)) calc(4px / var(--k, 1)); stroke-linecap: butt; }
+.pilgrim-road.circuit .road-casing { stroke-opacity: 0.45; stroke-width: calc(3.4px / var(--k, 1)); }
+.pilgrim-road.circuit .road-ink { stroke-width: calc(2.6px / var(--k, 1)); stroke-dasharray: 0 calc(6px / var(--k, 1)); stroke-linecap: round; }
+.pilgrim-road .road-stop { stroke: #f4ecda; stroke-width: 1.2px; }
+.pilgrim-road .road-hit { stroke: transparent; stroke-width: calc(14px / var(--k, 1)); }
+.pilgrim-road:hover .road-casing, .pilgrim-road.active .road-casing { stroke: #f3d27a; stroke-opacity: 0.95; }
