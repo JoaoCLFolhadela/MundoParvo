@@ -39,7 +39,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+10,361', year: '2025', confidence: 'official', note: '55,401 births and 45,040 deaths. Norway still has a natural increase, but fertility is low (1.45 children a woman in 2024, World Bank).', source: SSB_POP },
       { label: 'Net migration', value: '+22,324', year: '2025', confidence: 'official', note: '55,243 people arrived and 32,919 left. Population rose by 33,060 in 2025, two thirds of it from migration.', source: SSB_POP },
       { label: 'Median age', value: '41 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Men 40.1, women 41.5. Estimate from the CIA Factbook; Statistics Norway’s own figure was not retrieved.', source: FACTBOOK },
-      { label: '65+', value: '19.1%', year: '2025', confidence: 'official', note: 'About 1.07 million people (19.1% of 5.61 million).', source: WB_AGE },
     ],
     bars: [
       {

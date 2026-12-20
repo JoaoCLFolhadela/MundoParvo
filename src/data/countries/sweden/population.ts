@@ -44,7 +44,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+5,279', year: '2025', confidence: 'official', note: 'Natural increase, down from +7,183 in 2024. Fertility has fallen sharply, so the gap is closing.', source: EUROSTAT_DEMO_2025 },
       { label: 'Net migration', value: '+12,540', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat), down from +28,820 in 2024. Total population rose by about 17,800 (1.7 per 1,000).', source: EUROSTAT_DEMO_2025 },
       { label: 'Median age', value: '41.2 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '20.8%', year: '2025', confidence: 'official', note: 'About 2.2 million people (20.8% of 10.59 million).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {

@@ -54,11 +54,6 @@ export const population: StatSection[] = [
         note: 'Half the people are older. Finland is among the oldest populations in the EU.',
         source: EUROSTAT_AGE_2025,
       },
-      {
-        label: '65+', value: '23.6%', year: '2025', confidence: 'official',
-        note: 'Nearly one in four residents is 65 or older.',
-        source: EUROSTAT_AGE_2025,
-      },
     ],
     bars: [
       {

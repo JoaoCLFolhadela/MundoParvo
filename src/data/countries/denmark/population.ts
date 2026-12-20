@@ -48,7 +48,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '+1,258', year: '2025', confidence: 'official', note: '59,443 births and 58,185 deaths, a hair above zero: births were below deaths in 2022 for the first time since 1988. Fertility is about 1.5 children per woman.', source: EUROSTAT_DEMO_2025 },
       { label: 'Net migration', value: '+31,611', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). Total population rose by 32,869.', source: EUROSTAT_DEMO_2025 },
       { label: 'Median age', value: '42.2 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 43.4, men 40.9.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '20.9%', year: '2025', confidence: 'official', note: 'About 1.25 million people (20.9% of 5.99 million).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
