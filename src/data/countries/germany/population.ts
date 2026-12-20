@@ -8,10 +8,6 @@ const DESTATIS_POP_2025: Source = {
   name: 'Destatis press release (Jun 2026)',
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_203_124.html',
 };
-const DESTATIS_65_PLUS: Source = {
-  name: 'Destatis, older people',
-  url: 'https://destatis.de/DE/Themen/Querschnitt/Demografischer-Wandel/Aeltere-Menschen/bevoelkerung-ab-65-j.html',
-};
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
@@ -55,7 +51,6 @@ export const population: StatSection[] = [
         { label: 'Births minus deaths', value: '−352,000', year: '2025', confidence: 'official', note: 'Largest gap since the war. 654,241 births; about 1.01 M deaths.', source: DESTATIS_POP_2025 },
         { label: 'Net migration', value: '+235,000', year: '2025', confidence: 'official', note: 'Down from +430,000 in 2024; no longer enough to offset the gap.', source: DESTATIS_POP_2025 },
         { label: 'Median age', value: '45.5 years', year: '2025', confidence: 'official', note: 'Half the people are older. Destatis puts the average age at 45.0 in 2025, up from 43.9 in 2011.', source: EUROSTAT_AGE_2025 },
-        { label: '65+', value: '23%', year: '2025', confidence: 'official', note: 'About 19.3 million people.', source: DESTATIS_65_PLUS },
       ],
       bars: [
         {

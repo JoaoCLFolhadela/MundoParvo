@@ -48,7 +48,7 @@ export const LEDGER = {
   population: [
     {
       title: 'Census',
-      stats: ['Population', 'Births minus deaths', 'Net migration', 'Median age', '65+'],
+      stats: ['Population', 'Births minus deaths', 'Net migration', 'Median age'],
       bars: ['Age structure'],
     },
     {

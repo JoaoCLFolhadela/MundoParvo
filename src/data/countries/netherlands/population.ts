@@ -53,7 +53,6 @@ export const population: StatSection[] = [
       { label: 'Births minus deaths', value: '−7,500', year: '2025', confidence: 'official', note: '165,900 births against 173,300 deaths: the second year in a row with more deaths than births.', source: CBS_GROWTH_2025 },
       { label: 'Net migration', value: '+94,600', year: '2025', confidence: 'official', note: '306,500 arrivals minus 211,900 departures, down from about +110,000 in 2024. Migration is the only source of growth; Syria, Ukraine and Türkiye led the net inflow.', source: CBS_GROWTH_2025 },
       { label: 'Median age', value: '42.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 42.2 for 2025.', source: EUROSTAT_AGE_2025 },
-      { label: '65+', value: '20.8%', year: '2025', confidence: 'official', note: 'Under-15s are 15.0%; the rest, 64.2%, are of working age.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {

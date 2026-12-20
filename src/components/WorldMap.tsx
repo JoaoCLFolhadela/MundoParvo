@@ -13,15 +13,16 @@ import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
 import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
-import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaSnapshot } from '../data/trivia';
+import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
-import { LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
+import { holySiteLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
-import { LandmarkBadge, LandmarkMedallion } from './LandmarkIcons';
+import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge } from './LandmarkIcons';
+import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimages';
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
@@ -157,6 +158,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
   const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
   const fact = profile ? factOfTheDay(profile) : null;
+  const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
   const left = Math.min(hover.x + 14, window.innerWidth - 270);
   const top = hover.y + 200 > window.innerHeight ? hover.y - 14 : hover.y + 14;
@@ -174,6 +176,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           <span>{m.label}</span>
           <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
+          {names && <i className="glance-names">{listNames(names)}</i>}
         </div>
       )}
       {perPerson && (
@@ -209,6 +212,12 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {profile && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
+}
+
+/** A few names for the hover card, the rest counted: "Patrick, Columba and Brigid of Kildare". */
+function listNames(names: string[], most = 4) {
+  if (names.length <= most) return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  return `${names.slice(0, most - 1).join(', ')} and ${names.length - most + 1} more`;
 }
 
 /** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
@@ -311,15 +320,26 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
 }
 
 /** Pin switches for one category's landmarks (they sit over any map mode). */
-function LandmarkToggles({ category, on, onToggle }: { category: LayerCategoryId; on: Set<LandmarkKind>; onToggle: (k: LandmarkKind) => void }) {
+function LandmarkToggles({ category, on, onToggle, roads }: {
+  category: LayerCategoryId;
+  on: Set<LandmarkKind>;
+  onToggle: (k: LandmarkKind) => void;
+  /** Faith only: the pilgrim roads switch, beside the holy site pins */
+  roads?: { on: boolean; toggle: () => void };
+}) {
   return (
-    <div className="landmark-toggles" role="group" aria-label="Pins on the map">
-      <span className="hint">Pins:</span>
+    <div className="landmark-toggles" role="group" aria-label="On the map">
+      <span className="hint">{roads ? 'Show:' : 'Pins:'}</span>
       {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
         <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
           <LandmarkBadge kind={l.kind} />{l.label}
         </button>
       ))}
+      {roads && (
+        <button aria-pressed={roads.on} className={roads.on ? 'active' : ''} onClick={roads.toggle}>
+          <RouteBadge />Pilgrim roads
+        </button>
+      )}
     </div>
   );
 }
@@ -452,13 +472,30 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       return next;
     });
   }, []);
+  // Pilgrim roads (Faith): lines over any map mode, remembered between visits
+  const [roadsOn, setRoadsOn] = useState(() => localStorage.getItem('mundoparvo.roads.v1') === '1');
+  const toggleRoads = useCallback(() => {
+    setRoadsOn((on) => {
+      localStorage.setItem('mundoparvo.roads.v1', on ? '0' : '1');
+      return !on;
+    });
+  }, []);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
-      [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [c, <LandmarkToggles key={c} category={c} on={layersOn} onToggle={toggleLayer} />]),
+      [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [
+        c,
+        <LandmarkToggles key={c} category={c} on={layersOn} onToggle={toggleLayer} roads={c === 'faith' ? { on: roadsOn, toggle: toggleRoads } : undefined} />,
+      ]),
     ),
-    [layersOn, toggleLayer],
+    [layersOn, toggleLayer, roadsOn, toggleRoads],
   );
-  const litCategories = useMemo(() => new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category)), [layersOn]);
+  const litCategories = useMemo(() => {
+    const lit = new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category));
+    if (roadsOn) lit.add('faith');
+    return lit;
+  }, [layersOn, roadsOn]);
+  /** The pilgrim road whose card is showing: on hover (desktop) or pinned by a click or tap */
+  const [road, setRoad] = useState<{ p: Pilgrimage; x: number; y: number; pinned: boolean } | null>(null);
   /** The landmark whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [spot, setSpot] = useState<{ l: Landmark; x: number; y: number; pinned: boolean } | null>(null);
 
@@ -622,6 +659,19 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     [projection],
   );
 
+  // Pilgrim roads as smooth hand-drawn curves through their stops, projected once
+  const projectedRoads = useMemo(
+    () => PILGRIMAGES.map((p) => {
+      const pts = p.path.flatMap((at) => { const pt = projection(at); return pt ? [pt as [number, number]] : []; });
+      return { p, d: smoothPath(pts, Boolean(p.loop)), stops: pts };
+    }),
+    [projection],
+  );
+  const roads = useMemo(
+    () => (god && roadsOn ? projectedRoads.filter((r) => r.p.tier === 1 || kStep >= 2) : []),
+    [god, roadsOn, projectedRoads, kStep],
+  );
+
   // Landmarks shown at this zoom: famous ones first, the rest once there is room; none overlap
   const landmarkPins = useMemo(() => {
     if (!god || !layersOn.size) return [];
@@ -629,7 +679,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
     // Once names show, a pin claims its name's room too, so two names never print over each other
     const named = k >= PIN_NAMES_AT;
@@ -750,7 +800,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
-      <div className="map-box" onClick={() => { setSite(null); setSpot(null); }}>
+      <div className="map-box" onClick={() => { setSite(null); setSpot(null); setRoad(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
@@ -775,6 +825,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
               </>
             )}
             <Cities cities={visibleCities} />
+            {roads.length > 0 && (
+              <PilgrimRoads
+                roads={roads}
+                active={road?.p ?? null}
+                onHover={(p, x, y) => { if (!narrow && !road?.pinned && !spot?.pinned) setRoad({ p, x, y, pinned: false }); }}
+                onLeave={() => setRoad((r) => (r?.pinned ? r : null))}
+                onPick={(p, x, y) => { setSpot(null); setRoad({ p, x, y, pinned: true }); }}
+              />
+            )}
             {sites.length > 0 && (
               <NuclearSites
                 sites={sites}
@@ -804,7 +863,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
                 active={spot?.l ?? null}
                 onHover={(l, x, y) => { if (!narrow && !spot?.pinned) setSpot({ l, x, y, pinned: false }); }}
                 onLeave={() => setSpot((s) => (s?.pinned ? s : null))}
-                onPick={(l, x, y) => setSpot({ l, x, y, pinned: true })}
+                onPick={(l, x, y) => { setRoad(null); setSpot({ l, x, y, pinned: true }); }}
               />
             )}
             <path d={outline} className="sphere-edge" />
@@ -812,9 +871,10 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && !site && !spot && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
+      {hover && !narrow && !beltCard && !site && !spot && !road && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
       {site && mode === 'reactors' && <SiteCard {...site} onClose={() => setSite(null)} />}
       {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
+      {road && !spot && god && roadsOn && <RoadCard {...road} onClose={() => setRoad(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
         <MapModes mode={mode} onMode={setMode} perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
@@ -1111,11 +1171,75 @@ function LandmarkPins({ pins, named, active, onHover, onLeave, onPick }: {
           }}
         >
           <circle r={13} className="landmark-hit" />
-          <g transform="scale(0.82)"><LandmarkMedallion kind={l.kind} /></g>
+          <g transform="scale(0.82)"><LandmarkMedallion kind={l.kind} faith={l.faith} /></g>
           {named && <text x={12} y={3.5} className="landmark-name">{l.name}</text>}
         </g>
       ))}
     </g>
+  );
+}
+
+/**
+ * Pilgrim roads: a dashed line in the faith's ink over a pale casing, kept one width on screen. A circuit
+ * of places visited in turn (Kumbh Mela) is dotted, with a mark at each place. Hover or tap to read about one.
+ */
+function PilgrimRoads({ roads, active, onHover, onLeave, onPick }: {
+  roads: { p: Pilgrimage; d: string; stops: [number, number][] }[];
+  active: Pilgrimage | null;
+  onHover: (p: Pilgrimage, x: number, y: number) => void;
+  onLeave: () => void;
+  onPick: (p: Pilgrimage, x: number, y: number) => void;
+}) {
+  return (
+    <g className="pilgrim-roads">
+      {roads.map(({ p, d, stops }) => {
+        const ink = roadInk(p.faith);
+        return (
+          <g
+            key={p.name}
+            className={`pilgrim-road${p.circuit ? ' circuit' : ''}${p === active ? ' active' : ''}`}
+            role="button"
+            aria-label={p.name}
+            onMouseEnter={(e) => onHover(p, e.clientX, e.clientY)}
+            onMouseLeave={onLeave}
+            onClick={(e) => { e.stopPropagation(); onPick(p, e.clientX, e.clientY); }}
+          >
+            <path d={d} className="road-casing" />
+            <path d={d} className="road-ink" stroke={ink} />
+            {(p.circuit ? stops : stops.slice(0, 1)).map(([x, y]) => (
+              <circle key={`${x},${y}`} style={screenSized(x, y)} r={p.circuit ? 3 : 2.6} className="road-stop" fill={ink} />
+            ))}
+            <path d={d} className="road-hit" />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** A road's line: its faith's deepest ink, darkened a third toward sepia so it still shows over that faith's own colour on the Religion map. */
+function roadInk(faith: Pilgrimage['faith']) {
+  const hex = faithInk(faith).field;
+  const mix = (i: number, to: number) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.66 + to * 0.34).toString(16).padStart(2, '0');
+  return `#${mix(1, 0x2b)}${mix(3, 0x1d)}${mix(5, 0x12)}`;
+}
+
+/** A pilgrim road's story card, beside the pointer. */
+function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  const width = Math.min(290, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
+  const above = y + 220 > window.innerHeight - 120;
+  return (
+    <div className={`map-tooltip belt-card landmark-card${above ? ' above' : ''}`} style={{ left, width, top: above ? y - 16 : y + 16 }} role="dialog" aria-label={p.name}>
+      <div className="belt-card-head">
+        <strong><LandmarkBadge kind="holy" faith={p.faith} size={18} />{p.name}</strong>
+        {pinned && <button onClick={onClose} aria-label="Close">×</button>}
+      </div>
+      <span className="landmark-meta">{pilgrimageLabel(p)} · {p.where}</span>
+      <span className="landmark-meta">{p.length}{p.dates ? ` · ${p.dates}` : ''}</span>
+      <p>{p.note}</p>
+      {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
+    </div>
   );
 }
 
@@ -1128,10 +1252,10 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
   return (
     <div className={`map-tooltip belt-card landmark-card${above ? ' above' : ''}`} style={{ left, width, top: above ? y - 16 : y + 16 }} role="dialog" aria-label={l.name}>
       <div className="belt-card-head">
-        <strong><LandmarkBadge kind={l.kind} size={18} />{l.name}</strong>
+        <strong><LandmarkBadge kind={l.kind} faith={l.faith} size={18} />{l.name}</strong>
         {pinned && <button onClick={onClose} aria-label="Close">×</button>}
       </div>
-      <span className="landmark-meta">{kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
+      <span className="landmark-meta">{l.faith ? holySiteLabel(l) : kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
       <p>{l.note}</p>
       {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>
