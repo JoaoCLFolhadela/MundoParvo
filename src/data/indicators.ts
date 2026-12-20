@@ -55,7 +55,10 @@ export function loadIndicators(): Promise<IndicatorData | null> {
 export const latest = (s?: Point[]) => (s && s.length ? s[s.length - 1] : undefined);
 export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => p[0] === year)?.[1];
 
-/** Rank of a country among real countries (aggregates excluded) for one year, highest value = 1. */
+/** Indicators where less is better: the lowest value ranks 1st (least debt, fewest out of work). */
+export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment']);
+
+/** Rank of a country among real countries (aggregates excluded) for one year: highest value = 1, or lowest for LOWER_IS_BETTER. */
 export function rankIn(data: IndicatorData, key: string, iso3: string, year: number) {
   const ind = data.indicators[key];
   if (!ind) return undefined;
@@ -68,7 +71,8 @@ export function rankIn(data: IndicatorData, key: string, iso3: string, year: num
   const own = vals.find((x) => x.iso === iso3);
   if (!own) return undefined;
   // Ties share a rank (two countries on 0.892 are both 43rd)
-  return { rank: 1 + vals.filter((x) => x.v > own.v).length, of: vals.length, year };
+  const low = LOWER_IS_BETTER.has(key);
+  return { rank: 1 + vals.filter((x) => (low ? x.v < own.v : x.v > own.v)).length, of: vals.length, year };
 }
 
 /** Latest-year rank for a country. */
