@@ -1,5 +1,6 @@
 import { latest, type IndicatorData, type IndicatorKey } from './indicators';
 import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
+import type { SocietyKey } from './society';
 
 import type { LayerIconId } from '../components/LayerIcons';
 
@@ -36,9 +37,9 @@ export interface MapMode {
   /**
    * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
    * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts);
-   * 'zones' lays the world's time zone bands over the map (see timezones.ts).
+   * 'zones' lays the world's time zone bands over the map (see timezones.ts); society maps paint one group per country (society.ts).
    */
-  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey;
+  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey | SocietyKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -67,6 +68,8 @@ export const MAP_MODES: MapMode[] = [
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
+  { id: 'samesex', label: 'Same-sex marriage', category: 'faith', icon: 'rings' },
+  { id: 'deathPenalty', label: 'Death penalty', category: 'faith', icon: 'gavel' },
   { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
@@ -92,7 +95,7 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;

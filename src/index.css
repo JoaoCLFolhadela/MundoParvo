@@ -1162,6 +1162,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
    so a top-3 card is no taller than the rest */
 .tile-main .laurel, .tile-main .laurel.podium { margin-top: 0.1rem; }
 
+/* Society maps (same-sex marriage, death penalty): one swatch per group */
+.society-legend { flex-wrap: wrap; row-gap: 0.25rem; }
+.society-legend .no-data { margin-left: 0; margin-right: 0.5rem; font-style: normal; }
+.society-legend .no-data:last-of-type { font-style: italic; }
+.society-legend .no-data i { border: 1px solid rgba(43, 29, 18, 0.35); }
+.glance-mode .society-value { display: flex; align-items: center; gap: 0.35rem; }
+.glance-mode .society-value i { width: 10px; height: 10px; display: inline-block; border: 1px solid rgba(43, 29, 18, 0.35); }
 /* Pilgrim roads (Faith): dashed faith-ink lines over a pale casing, one width on screen at any zoom */
 .pilgrim-road { cursor: pointer; }
 .pilgrim-road path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
