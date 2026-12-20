@@ -347,6 +347,28 @@ const ICONS = {
       <path d="M2 20.6c1.6-1 3-1 4.6 0s3 1 4.6 0 3-1 4.6 0 3 1 4.6 0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
     </>
   ),
+  // Two wedding rings, linked, with a small stone on one
+  rings: (
+    <>
+      <g fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="8.8" cy="14" r="5" />
+        <circle cx="15.2" cy="14" r="5" />
+      </g>
+      <path d="M7.4 7.6 8.8 5.4l1.4 2.2-1.4 1.2z" />
+    </>
+  ),
+  // A judge's gavel over its block
+  gavel: (
+    <>
+      <g transform="rotate(-45 10 8)">
+        <rect x="5.4" y="5.2" width="9.2" height="5.6" rx="0.8" />
+        <rect x="4" y="4.2" width="1.9" height="7.6" rx="0.5" />
+        <rect x="14.1" y="4.2" width="1.9" height="7.6" rx="0.5" />
+      </g>
+      <path d="M12.2 10.2l7.2 7.2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="2.8" y="19" width="10" height="2.2" rx="0.4" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;
