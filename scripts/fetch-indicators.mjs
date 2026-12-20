@@ -3,7 +3,7 @@
 // and writes a compact snapshot to src/data/generated/indicators.json.
 // Run with: npm run data   (needs internet access to api.worldbank.org and www.imf.org)
 // Behind an HTTPS proxy on Node >= 22.21, run: NODE_USE_ENV_PROXY=1 npm run data
-// To add or refresh only some World Bank indicators in the existing snapshot: npm run data -- --only=rain,forest
+// To add or refresh only some World Bank / IMF indicators in the existing snapshot: npm run data -- --only=rain,forest,debt
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 
 const FROM = 1960;
@@ -84,6 +84,10 @@ async function main() {
 
   if (ONLY) {
     const snapshot = JSON.parse(await readFile(OUT, 'utf8'));
+    for (const ind of IMF.filter((i) => ONLY.includes(i.key))) {
+      await addImfDebt(ind);
+      snapshot.indicators[ind.key] = indicators[ind.key];
+    }
     for (const ind of WB.filter((i) => ONLY.includes(i.key))) {
       if (ind.usd) throw new Error(`${ind.key} needs exchange rates: run the full script`);
       let series = await worldBankRows(ind.code);
@@ -194,14 +198,20 @@ async function main() {
     console.log(`${ind.key}: ${Object.keys(series).length} countries (Eurostat)`);
   }
 
-  for (const ind of IMF) {
+  // IMF public debt: the datamapper API, else the IMF's SDMX API (blocked hosts differ by network), else Eurostat
+  async function addImfDebt(ind) {
     let data;
     try {
       data = await getJson(`https://www.imf.org/external/datamapper/api/v1/${ind.code}`);
     } catch (e) {
-      console.warn(`IMF unavailable (${e.message}); using Eurostat (European countries only) instead.`);
-      await addEurostatDebt(ind);
-      continue;
+      console.warn(`IMF datamapper unavailable (${e.message}); trying the IMF SDMX API.`);
+      try {
+        await addImfSdmx(ind);
+      } catch (e2) {
+        console.warn(`IMF SDMX unavailable (${e2.message}); using Eurostat (European countries only) instead.`);
+        await addEurostatDebt(ind);
+      }
+      return;
     }
     const byCountry = data.values?.[ind.code] ?? {};
     const series = {};
@@ -221,6 +231,46 @@ async function main() {
     };
     console.log(`${ind.key}: ${Object.keys(series).length} countries`);
   }
+
+  // Same WEO series from api.imf.org (SDMX 3.0 JSON). It has no EU aggregate, so Eurostat's EU-27 line is added.
+  async function addImfSdmx(ind) {
+    const js = await fetch(`https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/WEO/%2B/*.${ind.code}.A?attributes=dsd&measures=all`, {
+      headers: { 'user-agent': 'mundoparvo-data-script', accept: 'application/vnd.sdmx.data+json' },
+    }).then((r) => {
+      if (!r.ok) throw new Error(`${r.status} api.imf.org`);
+      return r.json();
+    });
+    const st = js.data.structures[0];
+    const geos = st.dimensions.series.find((d) => d.id === 'COUNTRY').values.map((v) => v.id);
+    const geoPos = st.dimensions.series.findIndex((d) => d.id === 'COUNTRY');
+    const years = st.dimensions.observation[0].values.map((v) => Number(v.value));
+    const series = {};
+    for (const [key, s] of Object.entries(js.data.dataSets[0].series)) {
+      const iso3 = geos[Number(key.split(':')[geoPos])];
+      if (!(iso3 in countries)) continue;
+      const pts = Object.entries(s.observations ?? {})
+        .map(([i, [v]]) => [years[Number(i)], round(v)])
+        .filter(([y, v]) => y >= FROM && y <= TO && v !== null && !Number.isNaN(v))
+        .sort((a, b) => a[0] - b[0]);
+      if (pts.length) series[iso3] = pts;
+    }
+    if (Object.keys(series).length < 100) throw new Error(`only ${Object.keys(series).length} countries`);
+    try {
+      await addEurostatDebt(ind);
+      const eu = indicators[ind.key]?.series.EUU;
+      if (eu) series.EUU = eu;
+    } catch (e) {
+      console.warn(`No EU line for ${ind.key} (${e.message}).`);
+    }
+    indicators[ind.key] = {
+      label: ind.label, unit: ind.unit, group: ind.group,
+      source: { name: `IMF World Economic Outlook (${ind.code})`, url: `https://www.imf.org/external/datamapper/${ind.code}` },
+      series,
+    };
+    console.log(`${ind.key}: ${Object.keys(series).length} countries (IMF SDMX)`);
+  }
+
+  for (const ind of IMF) await addImfDebt(ind);
 
   for (const ind of OWID) {
     const res = await fetch(`https://ourworldindata.org/grapher/${ind.slug}.csv?v=1&csvType=full&useColumnShortNames=true`, {
