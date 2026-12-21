@@ -1392,7 +1392,7 @@ function WarZones({ zones, land, k, active, onHover, onLeave, onPick }: {
   );
 }
 
-/** A flame medallion on each war, so even Gaza or Haiti can be found and hovered from the world view. */
+/** A rifle medallion on each war, so even Gaza or Haiti can be found and hovered from the world view. */
 function WarMarkers({ zones, active, onHover, onLeave, onPick }: {
   zones: { c: Conflict; x: number; y: number }[];
   active: Conflict | null;

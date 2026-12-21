@@ -189,7 +189,7 @@ export function RouteBadge({ size = 16 }: { size?: number }) {
   );
 }
 
-/** Wars of today: a crimson medallion with a flame, the badge for war zones on buttons, cards and the map. */
+/** Wars of today: a crimson medallion with an assault rifle, the badge for war zones on buttons, cards and the map. */
 export const WAR_INK = { field: '#6e1a12', rim: '#f2a36b' };
 export function WarMedallion() {
   return (
@@ -197,8 +197,17 @@ export function WarMedallion() {
       <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
       <circle className="pin-rim" r={9.5} fill={WAR_INK.field} stroke={WAR_INK.rim} strokeWidth={1.3} />
       <circle r={7.6} fill="none" stroke={WAR_INK.rim} strokeWidth={0.5} strokeOpacity={0.7} />
-      <path d="M0.4,-7 C3.6,-3.6 5.6,-1 5,2.4 C4.5,5.2 2.4,6.6 0,6.6 C-2.6,6.6 -4.8,5 -5,2.2 C-5.2,-0.4 -3.6,-2 -2.6,-4 C-2.2,-2.2 -1.4,-1.2 -0.6,-0.8 C-1,-3.4 -0.6,-5.4 0.4,-7Z" fill="#f3b64a" />
-      <path d="M0.2,-1.6 C2,0.2 2.8,1.8 2.4,3.6 C2.1,5 1.2,5.6 0,5.6 C-1.3,5.6 -2.3,4.8 -2.4,3.4 C-2.5,2 -1.6,1.2 -1,0 C-0.6,0.8 -0.2,1.2 0.3,1.3 C0,0.3 -0.1,-0.6 0.2,-1.6Z" fill={GLYPH} />
+      {/* An assault rifle, muzzle raised: wooden stock and handguard, curved magazine */}
+      <g transform="rotate(-24) translate(0,-0.6)">
+        <path d="M-7.4,-0.5 L-3.7,-1.3 L-3.7,0.5 L-6.9,2.1 L-7.5,1.6Z" fill="#c98a4a" />
+        <rect x={-3.8} y={-1.5} width={5.6} height={1.9} rx={0.3} fill={GLYPH} />
+        <rect x={1.7} y={-1.05} width={2.4} height={1.3} rx={0.3} fill="#c98a4a" />
+        <rect x={1.7} y={-1.65} width={3.2} height={0.55} fill={GLYPH} />
+        <rect x={4.0} y={-0.95} width={3.6} height={0.55} fill={GLYPH} />
+        <rect x={6.6} y={-1.85} width={0.45} height={0.95} fill={GLYPH} />
+        <path d="M-0.5,0.4 L0.9,0.4 Q1.3,2.3 2.5,3.5 L1.1,4.2 Q-0.2,2.6 -0.5,0.4Z" fill={GLYPH} />
+        <path d="M-2.9,0.4 L-1.9,0.4 L-2.3,2.7 L-3.4,2.7Z" fill={GLYPH} />
+      </g>
     </g>
   );
 }
