@@ -164,8 +164,10 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const money = useMoney();
   const profile = countries[hover.id];
   const iso3 = NUMERIC_TO_ISO3[hover.id];
-  const pop = data && iso3 ? glance(data, 'population', iso3) : null;
-  const gdp = data && iso3 ? glance(data, 'gdpPerCapita', iso3) : null;
+  // Who the land is (flag, name, capital, people), plus one line for the map on show:
+  // GDP per capita on the plain map, the layer's own value in God mode
+  const pop = data && iso3 && mode !== 'population' ? glance(data, 'population', iso3) : null;
+  const gdp = data && iso3 && mode === 'political' ? glance(data, 'gdpPerCapita', iso3) : null;
   const energy = useEnergy();
   const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
@@ -225,7 +227,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           ))}
         </div>
       )}
-      {pop && area && area.value > 0 && (
+      {area && area.value > 0 && pop && (
         <div className="glance-mode">
           <span>People per km², country average</span>
           <b>{Math.round(pop.value / area.value).toLocaleString('en-GB')}</b>
