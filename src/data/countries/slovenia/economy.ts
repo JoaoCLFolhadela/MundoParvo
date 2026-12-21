@@ -1,7 +1,6 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
-//LOGO_IMPORTS
 
 const EUROSTAT_NA: Source = {
   name: 'Eurostat, national accounts (nama_10_gdp), 2025',
@@ -209,13 +208,13 @@ export const economy: StatSection[] = [
     title: 'Great companies',
     companies: [
       {
-        name: 'Petrol', //LOGO:petrol initials: 'PE', color: '#d6232a', sector: 'Fuel & energy retail',
+        name: 'Petrol', initials: 'PE', color: '#d6232a', sector: 'Fuel & energy retail',
         figure: '€6.1 bn', figureLabel: 'revenue 2025', detail: 'Ljubljana; fuel stations in Slovenia and the Balkans',
         note: 'Group revenue of €6.14 bn, about 9% of GDP in size.',
         confidence: 'computed', sourceName: 'Petrol d.d. annual revenue, via StockAnalysis',
       },
       {
-        name: 'HSE', //LOGO:hse initials: 'HSE', color: '#00629b', sector: 'Electricity trading & generation',
+        name: 'HSE', initials: 'HSE', color: '#00629b', sector: 'Electricity trading & generation',
         figure: '€5.2 bn', figureLabel: 'revenue 2023', detail: 'Ljubljana; state-owned; hydro and lignite plants',
         note: 'Revenue of €5.17 bn in 2023 (latest figure that could be checked), about 7% of GDP in size. Wholly state-owned; it runs the Drava hydro plants and the Šoštanj lignite plant.',
         confidence: 'computed', sourceName: 'GZS/Dnevnik Top 300 Slovenian companies 2024 (2023 results)',
@@ -227,7 +226,7 @@ export const economy: StatSection[] = [
         confidence: 'computed', sourceName: 'GZS/Dnevnik Top 300 Slovenian companies 2024 (2023 results)',
       },
       {
-        name: 'Krka', //LOGO:krka initials: 'KR', color: '#0072bc', sector: 'Pharmaceuticals',
+        name: 'Krka', initials: 'KR', color: '#0072bc', sector: 'Pharmaceuticals',
         figure: '€2.0 bn', figureLabel: 'revenue 2025', detail: 'Novo Mesto; net profit €403.7 m',
         note: 'Group revenue of €2,041.0 m (unaudited), about 3% of GDP in size. Founded in 1954; generic drugs sold in over 70 countries, much of it to Russia and eastern Europe.',
         confidence: 'computed', sourceName: 'Krka, 2025 unaudited financial statements',

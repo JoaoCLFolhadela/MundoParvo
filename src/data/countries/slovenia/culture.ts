@@ -29,7 +29,7 @@ export const culture: Culture = {
         value: '5',
         year: '2024',
         confidence: 'official',
-        note: 'Four cultural, one natural, and three are shared with other countries (the pile dwellings, the Idrija mercury site and the beech forests). The Ljubljana works of Plečnik were added in 2021.',
+        note: 'Three cultural (the pile dwellings, Idrija and Plečnik) and two natural (Škocjan Caves and the beech forests); three are shared with other countries (pile dwellings, Idrija, beech forests). The Ljubljana works of Plečnik were added in 2021.',
         source: { name: 'Wikipedia: List of World Heritage Sites in Slovenia', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Slovenia' },
       },
     ],
@@ -38,16 +38,17 @@ export const culture: Culture = {
   dress,
   gastronomy: {
     ranking: {
+      hidden: true,
       rank: 68,
       of: 100,
       score: 3.96,
       edition: '2026/27',
-      source: { name: 'TasteAtlas, 100 Best Cuisines in the World (2026/27, rank read from the TasteAtlas Slovenia search page)', url: 'https://www.tasteatlas.com/best/search/slovenia' },
+      source: { name: 'TasteAtlas, 100 Best Cuisines in the World (2026/27, rank not confirmed in the TasteAtlas world ranking)', url: 'https://www.tasteatlas.com/best/search/slovenia' },
     },
     dishes: [
-      { course: 'starter', name: 'Kraški pršut', detail: 'Karst air-dried ham, salted and dried by the cold bora wind in the Karst plateau for over a year, then sliced paper-thin and eaten with bread and Teran wine. It has EU protected status', image: prsut, imageCredit: 'PRSUT_CREDIT' },
-      { course: 'main', name: 'Idrijski žlikrofi', detail: 'Little dumplings from Idrija filled with potato, onion and bacon, served with goulash or mutton sauce or with chives and cracklings. Made since the 19th century and protected by the EU since 2010', image: zlikrofi, imageCredit: 'ZLIKROFI_CREDIT' },
-      { course: 'dessert', name: 'Prekmurska gibanica', detail: 'A layered pastry from the north-east with poppy seeds, walnuts, apples and cottage cheese between thin sheets of dough, topped with soured cream. Often called the national cake, with protected status in the EU', image: gibanica, imageCredit: 'GIBANICA_CREDIT' },
+      { course: 'starter', name: 'Kraški pršut', detail: 'Karst air-dried ham, salted and dried by the cold bora wind in the Karst plateau for over a year, then sliced paper-thin and eaten with bread and Teran wine. It has EU protected status', image: prsut, imageCredit: 'Kraskras, CC BY-SA 4.0' },
+      { course: 'main', name: 'Idrijski žlikrofi', detail: 'Little dumplings from Idrija filled with potato, onion and bacon, served with goulash or mutton sauce or with chives and cracklings. Made since the 19th century and protected by the EU since 2010', image: zlikrofi, imageCredit: 'Superchilum, CC BY-SA 4.0' },
+      { course: 'dessert', name: 'Prekmurska gibanica', detail: 'A layered pastry from the north-east with poppy seeds, walnuts, apples and cottage cheese between thin sheets of dough, topped with soured cream. Often called the national cake, with protected status in the EU', image: gibanica, imageCredit: 'Superchilum, CC BY-SA 4.0' },
     ],
   },
   music: [
