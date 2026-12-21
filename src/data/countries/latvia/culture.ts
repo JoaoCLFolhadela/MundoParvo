@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Rye bread, grey peas with bacon, smoked fish and dairy, with summer Jāņi cheese and caraway in almost everything.',
     ranking: {
       hidden: true,
       rank: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Pīrāgi (spekrauši)', detail: 'Crescent-shaped yeast buns filled with smoked bacon and onion, baked until golden. A holiday and party staple, served warm with beer or tea, and rated among TasteAtlas’s top Latvian dishes.', image: piragi, imageCredit: 'Sara McCleary, CC BY-SA 4.0' },
       { course: 'main', name: 'Pelēkie zirņi ar speķi', detail: 'Grey peas simmered until soft and served with fried bacon and onion, often with kefir. A national dish and a traditional Christmas Eve meal.', image: greyPeas, imageCredit: 'JIP, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Rupjmaizes kārtojums', detail: 'Layered dessert of crumbled dark rye bread, whipped cream and berry jam, often lingonberry or cranberry. A sweet version of the bread that is Latvia’s everyday staple.', image: rupjmaizes, imageCredit: 'Krists Luhaers, CC BY 2.0' },
+    ],
+    drinks: [
+      { name: 'Riga Black Balsam', kind: 'Liqueur', detail: 'Black herbal bitters in a clay bottle, made in Riga since 1752' },
+      { name: 'Kvass', kind: 'Soft drink', detail: 'Fermented rye bread drink, sold in summer' },
+      { name: 'Kefir', kind: 'Soft drink', detail: 'Sour fermented milk, drunk daily' },
     ],
   },
   music: [

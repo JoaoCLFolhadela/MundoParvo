@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'A grill culture: ćevapčići, pljeskavica and roast pork, with kajmak cream, ajvar, stuffed cabbage and burek.',
     ranking: {
       rank: 15,
       of: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Gibanica', detail: 'Layered pie of thin filo pastry, white cheese and eggs, baked until golden and eaten warm as a savoury starter or breakfast', image: gibanica, imageCredit: 'Arousing Appetites, CC BY-SA 3.0' },
       { course: 'main', name: 'Ćevapi', detail: 'Small skinless minced-meat sausages grilled over charcoal, served with chopped onion, flatbread (lepinja) and kajmak cream; shared across the Balkans, with a strong Serbian version', image: cevapi, imageCredit: 'Nenad Stojkovic, CC BY 2.0' },
       { course: 'dessert', name: 'Tulumba', detail: 'Fried choux-pastry fingers soaked in sugar syrup, a sweet of Ottoman origin sold warm in every bakery', image: tulumba, imageCredit: 'Risteristevski, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Šljivovica', kind: 'Spirit', detail: 'Plum brandy; its making in Serbia is UNESCO heritage since 2022' },
+      { name: 'Bermet', kind: 'Wine', detail: 'Spiced dessert wine from Fruška Gora' },
+      { name: 'Serbian coffee', kind: 'Hot drink', detail: 'Boiled coffee in a small pot, at the centre of social life' },
     ],
   },
   music: [

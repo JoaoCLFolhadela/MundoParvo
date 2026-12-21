@@ -31,6 +31,7 @@ export const culture: Culture = {
     heritage,
     dress,
     gastronomy: {
+      about: 'Bread, sausage and potato at heart, with strong regional kitchens from Bavarian roasts to Swabian noodles and North Sea fish.',
       ranking: {
         rank: 23,
         of: 100,
@@ -42,6 +43,11 @@ export const culture: Culture = {
         { course: 'starter', name: 'Weißwurst & Brezel', detail: 'Munich\'s white veal sausage with sweet mustard and a pretzel, eaten before noon', image: weisswurst, imageCredit: 'Rainer Zenz, CC BY-SA 3.0' },
         { course: 'main', name: 'Zwiebelrostbraten', detail: 'Swabian roast beef with fried onions and gravy, served with Spätzle or fried potatoes; a TasteAtlas "must try" dish for German cuisine', image: zwiebelrostbraten, imageCredit: '4028mdk09, CC BY-SA 3.0' },
         { course: 'dessert', name: 'Schwarzwälder Kirschtorte', detail: 'Black Forest gâteau: chocolate sponge, cherries, cream and kirsch; No. 42 in TasteAtlas\'s 100 Best Cakes', image: schwarzwaelder, imageCredit: 'Mikelo, CC BY-SA 2.0' },
+      ],
+      drinks: [
+        { name: 'Weißbier', kind: 'Beer', detail: 'Bavarian wheat beer, cloudy and fruity, poured into tall glasses' },
+        { name: 'Riesling', kind: 'Wine', detail: 'White wine of the Rhine and Mosel valleys, from dry to lusciously sweet' },
+        { name: 'Apfelschorle', kind: 'Soft drink', detail: 'Apple juice mixed with sparkling water, the everyday German drink' },
       ],
     },
     music: [

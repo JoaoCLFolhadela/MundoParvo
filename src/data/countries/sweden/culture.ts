@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Meatballs with lingonberries, pickled herring, crispbread and the smörgåsbord buffet, plus the daily fika coffee break.',
     ranking: {
       hidden: true,
       rank: 70,
@@ -43,6 +44,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Toast Skagen', detail: 'Toasted bread piled with prawns in a mayonnaise-and-dill dressing, topped with whitefish roe (löjrom) and a lemon wedge; invented in 1959 by the restaurateur Tore Wretman and named after the Danish port of Skagen', image: toastSkagen, imageCredit: 'Liamking17, CC BY-SA 4.0' },
       { course: 'main', name: 'Köttbullar', detail: 'Swedish meatballs of beef and pork in cream sauce, served with boiled potatoes, lingonberry jam and pickled cucumber; the national home-cooking classic, known worldwide through IKEA', image: kottbullar, imageCredit: 'Anna M Johansson (SLU), CC BY-SA 3.0' },
       { course: 'dessert', name: 'Prinsesstårta', detail: 'Princess cake: layers of sponge, raspberry jam and custard under a dome of whipped cream and green marzipan with a pink rose; named after the daughters of Prince Carl in the 1920s', image: princessCake, imageCredit: 'MarcellusW, CC0' },
+    ],
+    drinks: [
+      { name: 'Julmust', kind: 'Soft drink', detail: 'Christmas soda that outsells cola every December' },
+      { name: 'Punsch', kind: 'Liqueur', detail: 'Sweet arrack liqueur, served warm with Thursday pea soup' },
+      { name: 'Snaps', kind: 'Spirit', detail: 'Flavoured brännvin, drunk in short shots after a drinking song' },
     ],
   },
   music: [

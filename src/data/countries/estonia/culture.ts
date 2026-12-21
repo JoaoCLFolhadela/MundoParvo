@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Black rye bread on every table, with pork, smoked fish, sprats, porridges and berries and mushrooms from the forest.',
     ranking: {
       hidden: true,
       rank: 85,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Kiluvõileib', detail: 'Open sandwich of dark rye bread with a spiced sprat or Baltic herring fillet, egg and dill, eaten at parties and at the Tallinn Old Town café. A taste of the sea in every bite', image: kiluvoileib, imageCredit: 'Ave Maria Mõistlik, CC BY-SA 3.0' },
       { course: 'main', name: 'Mulgipuder', detail: 'Mulgi porridge of mashed potato and barley groats, topped with crisp bacon or pork fat; a farmhouse dish from the Mulgimaa region, served with sour milk or sauerkraut', image: mulgipuder, imageCredit: 'M0d3M, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kama', detail: 'A fine flour of roasted barley, rye, oat and pea, stirred into buttermilk, kefir or yoghurt, often with berries or whipped cream; a simple old farm dessert and breakfast', image: kama, imageCredit: 'Mmh, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Vana Tallinn', kind: 'Liqueur', detail: 'Dark rum liqueur with vanilla and citrus, made since 1960' },
+      { name: 'Kali', kind: 'Soft drink', detail: 'Estonian kvass from fermented rye bread' },
+      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped in April and drunk fresh as a spring tonic' },
     ],
   },
   music: [

@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Forest and lake food: rye bread, salmon and vendace, reindeer, berry porridges and Karelian pies with egg butter.',
     ranking: {
       hidden: true,
       rank: 63,
@@ -43,6 +44,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Karjalanpiirakka', detail: 'Karelian pasties: thin rye crusts crimped around rice porridge, eaten warm with egg butter (munavoi). A speciality of Karelia, now protected as a traditional speciality of the EU', image: karjalanpiirakka, imageCredit: 'Jarno Elonen, public domain' },
       { course: 'main', name: 'Lohikeitto', detail: 'Creamy salmon soup with potatoes, leeks and dill, a staple of Finnish winters and market halls. Salmon, rye bread and root vegetables are everyday Nordic fare', image: lohikeitto, imageCredit: 'aiko99ann, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Runebergintorttu', detail: 'A small almond and rum cake topped with raspberry jam and sugar ring, eaten on 5 February in honour of the national poet Johan Ludvig Runeberg, whose wife is said to have invented it', image: runeberg, imageCredit: 'Ville Koistinen, modified by Majestic, CC BY 2.5' },
+    ],
+    drinks: [
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Finns drink the most coffee in the world, light-roasted and often' },
+      { name: 'Lonkero', kind: 'Long drink', detail: 'Gin and grapefruit soda, created for the 1952 Helsinki Olympics' },
+      { name: 'Salmiakki Koskenkorva', kind: 'Spirit', detail: 'Black salty liquorice vodka, a Finnish acquired taste' },
     ],
   },
   music: [

@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Hearty and seasonal: pierogi, żurek sour rye soup, bigos stew, sausages and pickles, with plenty of soups.',
     ranking: {
       rank: 24,
       of: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Żurek', detail: 'Sour rye soup fermented from rye flour, simmered with white sausage, smoked bacon, marjoram and garlic; often served in a hollowed bread loaf, and traditional on Easter Sunday', image: zurek, imageCredit: 'Maksym Kozlenko, CC BY-SA 4.0' },
       { course: 'main', name: 'Pierogi', detail: 'Half-moon dumplings of thin dough with a filling of potato and curd cheese (ruskie), cabbage and mushroom, or meat, boiled and served with fried onion, butter or sour cream; a fixture of Christmas Eve', image: pierogi, imageCredit: 'Aw58, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Sernik', detail: 'Polish cheesecake made with twaróg curd cheese, baked rather than set, often with raisins, orange peel or a crumbly shortcrust base; the Kraków version adds a lattice top', image: sernik, imageCredit: 'Jacek Halicki, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Żubrówka', kind: 'Spirit', detail: 'Vodka flavoured with bison grass, each bottle with one blade inside' },
+      { name: 'Krupnik', kind: 'Liqueur', detail: 'Honey and spice liqueur, drunk warm in winter' },
+      { name: 'Kompot', kind: 'Soft drink', detail: 'Home-boiled fruit drink served with Sunday lunch' },
     ],
   },
   music: [

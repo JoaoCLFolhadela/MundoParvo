@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Two kitchens: grilled fish, olive oil and truffles on the Adriatic coast; paprika sausages, freshwater fish and strudel inland.',
     ranking: {
       rank: 14,
       of: 100,
@@ -44,6 +45,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Zagorski štrukli', detail: 'Pastry sheets rolled around fresh cottage cheese, sour cream and egg, then boiled or baked until golden; a staple of Zagorje farmhouse kitchens and on Zagreb menus', image: strukli, imageCredit: 'Bonč, CC BY-SA 3.0' },
       { course: 'main', name: 'Pašticada', detail: 'Dalmatian pot roast: beef marinated in vinegar and wine, then stewed for hours with prunes, nutmeg and prošek, served with homemade gnocchi; the dish of Sunday and feast days on the coast', image: pasticada, imageCredit: 'Imbehind, CC BY 4.0' },
       { course: 'dessert', name: 'Samoborska kremšnita', detail: 'Samobor cream cake: a square of thick vanilla custard and whipped cream between two sheets of crisp puff pastry, a speciality of the town west of Zagreb', image: kremsnita, imageCredit: 'M3zzz00, CC0' },
+    ],
+    drinks: [
+      { name: 'Maraschino', kind: 'Liqueur', detail: 'Sour cherry liqueur from Zadar, made there since the 1500s' },
+      { name: 'Plavac Mali', kind: 'Wine', detail: 'Big Dalmatian red grown on steep sea slopes of Pelješac' },
+      { name: 'Pelinkovac', kind: 'Liqueur', detail: 'Bitter wormwood liqueur taken as a digestif' },
     ],
   },
   music: [

@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Simple, filling food: stamppot mash, pea soup, raw herring, cheese, and sweets such as stroopwafels and hagelslag.',
     ranking: {
       rank: 38,
       of: 100,
@@ -42,6 +43,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Bitterballen', detail: 'Crisp deep-fried balls of beef ragout, served in dozens with mustard at bars and receptions; the classic borrel snack', image: bitterballen, imageCredit: 'Takeaway, CC BY-SA 3.0, via Wikimedia Commons' },
       { course: 'main', name: 'Boerenkool stamppot', detail: 'Mashed potatoes with kale, a winter dish eaten with smoked rookworst sausage and a well of gravy; Dutch one-pot comfort food', image: stamppot, imageCredit: 'M.Minderhoud, CC BY-SA 3.0, via Wikimedia Commons' },
       { course: 'dessert', name: 'Stroopwafel', detail: 'Two thin waffle wafers sandwiching caramel syrup, from Gouda, best warmed on a cup of tea; a TasteAtlas "must try" at 4.2', image: stroopwafel, imageCredit: 'Takeaway, CC BY-SA 3.0, via Wikimedia Commons' },
+    ],
+    drinks: [
+      { name: 'Jenever', kind: 'Spirit', detail: 'Juniper spirit, drunk from a brim-full tulip glass' },
+      { name: 'Advocaat', kind: 'Liqueur', detail: 'Thick egg and brandy liqueur, often eaten with a spoon' },
+      { name: 'Heineken', kind: 'Beer', detail: 'Amsterdam lager sold in nearly every country' },
     ],
   },
   music: [

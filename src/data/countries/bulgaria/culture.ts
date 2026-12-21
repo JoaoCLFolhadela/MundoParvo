@@ -36,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Built on yoghurt and white brine cheese: shopska salad, grilled kebapche, stuffed peppers and slow clay-pot stews.',
     ranking: {
       rank: 40,
       of: 100,
@@ -48,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Shopska salad', detail: 'Chopped tomatoes, cucumbers, onion and roasted peppers under a snow of grated sirene white cheese, dressed with sunflower oil and vinegar; the national salad, said to have been created in the 1950s and named for the Shopi', image: shopska, imageCredit: 'Popo le Chien, CC0' },
       { course: 'main', name: 'Gyuvech', detail: 'Meat and vegetables baked slowly in a clay pot: lamb or pork with peppers, tomatoes, aubergine, beans and herbs, finished with an egg or cheese; a Balkan stew with Ottoman roots', image: gyuvech, imageCredit: 'Seraphim System, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Mekitsa', detail: 'Fried dough puffs eaten warm with jam, honey, white cheese or powdered sugar; a village breakfast that doubles as a sweet', image: mekitsa, imageCredit: 'Biso (Biser Todorov), CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Rakia', kind: 'Spirit', detail: 'Grape or plum brandy, drunk slowly with salad at the start of a meal' },
+      { name: 'Ayran', kind: 'Soft drink', detail: 'Cold salted yoghurt drink, the partner of banitsa at breakfast' },
+      { name: 'Mavrud', kind: 'Wine', detail: 'Dark, tannic red from an old grape of the Thracian plain' },
     ],
   },
   music: [

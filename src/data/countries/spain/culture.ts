@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Olive oil, jamón and fish, regional rice dishes and stews, and a habit of sharing small plates of tapas late at night.',
     ranking: {
       rank: 5,
       of: 100,
@@ -44,6 +45,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Gazpacho', detail: 'Cold Andalusian soup of ripe tomatoes, cucumber, pepper, garlic, olive oil and sherry vinegar, served in summer, sometimes with diced vegetables on top', image: gazpacho, imageCredit: 'Haydn Blackey, CC BY-SA 2.0' },
       { course: 'main', name: 'Paella valenciana', detail: 'Saffron rice cooked in a wide pan over a wood fire with chicken, rabbit, green beans and white beans; the socarrat, a toasted crust, is prized. Born in the Albufera rice fields near Valencia', image: paella, imageCredit: 'Jan Harenburg, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Crema catalana', detail: 'Egg-yolk custard flavoured with cinnamon and lemon zest, topped with sugar burnt with a hot iron; the dish of Catalonia’s Sant Josep day, 19 March', image: cremaCatalana, imageCredit: 'Popo le Chien, CC0' },
+    ],
+    drinks: [
+      { name: 'Rioja', kind: 'Wine', detail: 'Oak-aged Tempranillo reds from northern Spain' },
+      { name: 'Sherry', kind: 'Wine', detail: 'Fortified wine of Jerez, from bone-dry fino to sweet' },
+      { name: 'Horchata', kind: 'Soft drink', detail: 'Cold tiger nut milk from Valencia' },
     ],
   },
   music: [

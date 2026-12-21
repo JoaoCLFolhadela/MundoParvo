@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Cheese and potatoes: fondue, raclette and rösti, with veal in cream sauce, and the world\'s best-known chocolate.',
     ranking: {
       rank: 61,
       of: 100,
@@ -42,6 +43,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Bündnerfleisch', detail: 'Air-dried beef from Graubünden, cured in salt and spices for weeks in the dry mountain air and sliced paper-thin', image: buendnerfleisch, imageCredit: 'A. Savin, Free Art Licence' },
       { course: 'main', name: 'Fondue', detail: 'Melted Gruyère and Vacherin (or other alpine cheese) with white wine and kirsch, eaten from a shared pot with bread. A national dish, promoted by the cheese union in the 1930s', image: fondue, imageCredit: 'Juliano Mendes, CC BY 2.0' },
       { course: 'dessert', name: 'Basler Läckerli', detail: 'Spiced honey and almond biscuits from Basel, glazed in sugar, made since the 14th century', image: laeckerli, imageCredit: 'Manuel Schneider, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Rivella', kind: 'Soft drink', detail: 'Soda made from milk whey since 1952' },
+      { name: 'Kirsch', kind: 'Spirit', detail: 'Cherry eau-de-vie from Zug, also poured into fondue' },
+      { name: 'Chasselas', kind: 'Wine', detail: 'Light white from the terraced vineyards of Lavaux' },
     ],
   },
   music: [

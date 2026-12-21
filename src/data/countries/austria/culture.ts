@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Habsburg crossroads cooking: schnitzel from Vienna, goulash from Hungary, dumplings from Bohemia, and a café culture built around cake.',
     ranking: {
       hidden: true,
       rank: 24,
@@ -43,6 +44,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Frittatensuppe', detail: 'Beef broth with strips of pancake (Frittaten) and chives; a Viennese classic at Sunday lunch', image: frittatensuppe, imageCredit: 'RobertK, CC BY-SA 2.5' },
       { course: 'main', name: 'Wiener Schnitzel', detail: 'Veal cutlet pounded thin, breaded and fried in lard or butter, served with potato salad and lemon; Austria\'s national dish and a TasteAtlas top Austrian dish', image: schnitzel, imageCredit: 'Kobako, CC BY-SA 2.5' },
       { course: 'dessert', name: 'Kaiserschmarrn', detail: 'The "emperor\'s pancake": a fluffy shredded pancake with raisins, dusted with sugar and served with plum compote or apple sauce', image: kaiserschmarrn, imageCredit: 'Takeaway, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Grüner Veltliner', kind: 'Wine', detail: 'Peppery dry white, Austria\'s own grape and its most planted' },
+      { name: 'Wiener Melange', kind: 'Hot drink', detail: 'Espresso with steamed milk and foam, served on a silver tray with water in Viennese cafés' },
+      { name: 'Almdudler', kind: 'Soft drink', detail: 'Herbal lemonade made since 1957, mixed with white wine as a spritzer' },
     ],
   },
   music: [

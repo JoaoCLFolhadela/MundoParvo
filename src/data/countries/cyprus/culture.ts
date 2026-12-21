@@ -39,6 +39,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'A Greek and Turkish table of meze: halloumi, grilled souvla, village salads and dips, shared slowly over many small plates.',
     ranking: {
       rank: 38,
       of: 100,
@@ -51,6 +52,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Halloumi', detail: 'Squeaky brined sheep-and-goat cheese, grilled or fried until golden and eaten with watermelon, lountza (smoked pork loin) or in a meze spread; protected by EU origin status since 2021', image: halloumi, imageCredit: 'J.P.Lon (derivative work Zlerman), public domain' },
       { course: 'main', name: 'Kleftiko', detail: 'Lamb or goat slow-baked for hours with potatoes, lemon, oregano and garlic in a sealed clay oven; said to be named after the “klephts”, hill bandits who cooked meat buried underground', image: kleftiko, imageCredit: 'Lord Mountbatten, CC BY-SA 3.0' },
       { course: 'dessert', name: 'Loukoumades', detail: 'Little fried dough balls soaked in honey or carob syrup and dusted with cinnamon, sold at festivals and church fairs', image: loukoumades, imageCredit: 'avlxyz (Flickr), CC BY-SA 2.0' },
+    ],
+    drinks: [
+      { name: 'Commandaria', kind: 'Wine', detail: 'Sweet dessert wine from sun-dried grapes, called the oldest named wine still made' },
+      { name: 'Zivania', kind: 'Spirit', detail: 'Strong pomace spirit, also rubbed on aches as a home remedy' },
+      { name: 'Brandy sour', kind: 'Cocktail', detail: 'Cyprus brandy, lemon and bitters, said to be invented for a young King Farouk' },
     ],
   },
   music: [

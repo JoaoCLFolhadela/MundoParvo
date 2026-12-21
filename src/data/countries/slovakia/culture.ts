@@ -43,6 +43,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Mountain and farm food: bryndzové halušky dumplings with sheep cheese, cabbage soup, game and sweet poppy-seed pastries.',
     ranking: {
       rank: 55,
       of: 100,
@@ -55,6 +56,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Kapustnica', detail: 'Sauerkraut soup simmered with smoked sausage, dried mushrooms and plums, and finished with paprika and sour cream; the soup of Christmas Eve and New Year, and the usual cure for a hangover', image: kapustnica, imageCredit: 'Foxburg, public domain' },
       { course: 'main', name: 'Bryndzové halušky', detail: 'The national dish: small potato dumplings tossed in soft sheep cheese (bryndza) and topped with crisp bacon, served in mountain huts and restaurants alike', image: halusky, imageCredit: 'Gregory finster, CC0' },
       { course: 'dessert', name: 'Bratislavské rožky', detail: 'Bratislava crescent rolls: a yeast pastry coiled around a sweet walnut or poppy-seed filling, a speciality of the capital with Habsburg-era roots', image: rozky, imageCredit: 'Bratislavská župa, CC BY 2.0' },
+    ],
+    drinks: [
+      { name: 'Borovička', kind: 'Spirit', detail: 'Juniper spirit, Slovakia\'s gin-like national drink' },
+      { name: 'Žinčica', kind: 'Soft drink', detail: 'Sour whey left from sheep cheese making' },
+      { name: 'Slovak Tokaj', kind: 'Wine', detail: 'Sweet wine from Slovakia\'s share of the Tokaj region' },
     ],
   },
   music: [
