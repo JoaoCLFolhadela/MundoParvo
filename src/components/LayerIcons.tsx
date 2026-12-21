@@ -367,6 +367,16 @@ const ICONS = {
       <path d="M7.4 7.6 8.8 5.4l1.4 2.2-1.4 1.2z" />
     </>
   ),
+  // A dove in flight with an olive sprig
+  dove: (
+    <>
+      <path d="M3 13.2c2.2-.2 4-1 5.4-2.6L11 7.4c.8-1 2-1.6 3.2-1.4 1 .2 1.6.8 1.9 1.6l2.6.4-2.4 1.2c-.2 3.6-2.6 6.6-6.4 7.6l-3.8 1L4.6 19l.6-3.2L3 13.2z" />
+      <path d="M9.4 10.2 5.6 4.2c2.6.2 5.2 1.6 6.6 3.6z" opacity="0.7" />
+      <circle cx="15.4" cy="7.4" r="0.55" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M18.6 9c1 .8 1.6 1.8 1.8 3" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M20.2 10.6c.8-.4 1.4-.2 1.8.2-.6.4-1.2.4-1.8-.2zM20.4 12.4c.4-.7 1-.9 1.6-.7-.4.6-.9.8-1.6.7z" />
+    </>
+  ),
   // A judge's gavel over its block
   gavel: (
     <>
