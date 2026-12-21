@@ -18,7 +18,7 @@ import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite }
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
-import { holySiteLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
+import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge } from './LandmarkIcons';
@@ -26,6 +26,7 @@ import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimag
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
+import { isSociety, SOCIETY, societyOf, societySnapshot, type SocietyKey } from '../data/society';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
 
@@ -107,6 +108,18 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
   return [[x0, y0], [WIDTH - x0, HEIGHT - y0]];
 }
 
+/** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
+const MAX_ZOOM = 512;
+
+/**
+ * Farthest zoom: 1 where the whole world already fits (wide screens), lower on a cropped phone view so
+ * one can pull back until the whole world is on screen.
+ */
+function minZoomFor(svg: SVGSVGElement) {
+  const [[x0, y0], [x1, y1]] = visibleExtent(svg);
+  return Math.min(1, (x1 - x0) / WIDTH, (y1 - y0) / HEIGHT);
+}
+
 /**
  * Full-size density tiles needed for what is on screen, as "col-row" keys. None while the base picture
  * is already sharp enough for the screen, so the world view decodes one small picture only.
@@ -186,6 +199,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           {perPerson.rank && <small>{ordinal(perPerson.rank.rank)} of {perPerson.rank.of}</small>}
         </div>
       )}
+      {isSociety(mode) && <SocietyGlance k={mode} iso3={iso3} />}
       {mix && <MixGlance mix={mix} />}
       {nuclear && <NuclearGlance {...nuclear} />}
       {mode === 'religion' && faith && (
@@ -315,6 +329,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
+      {isSociety(mode) && <SocietyLegend k={mode} />}
     </div>
   );
 }
@@ -363,6 +378,30 @@ function FaithLegend() {
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         <span className="layer-source inline">Pew Research Center</span>
       </div>
+    </div>
+  );
+}
+
+/** Hover card line for a society map: the country's group, and its caveat if it has one. */
+function SocietyGlance({ k, iso3 }: { k: SocietyKey; iso3?: string }) {
+  const c = societyOf(k, iso3);
+  return (
+    <div className="glance-mode">
+      <span>{SOCIETY[k].label}</span>
+      <b className="society-value">{c ? <><i style={{ background: c.colour }} />{c.label}</> : 'No data'}</b>
+      {c?.note && <small>{c.note}</small>}
+    </div>
+  );
+}
+
+/** Legend for a society map: one swatch per group, kindest first. */
+function SocietyLegend({ k }: { k: SocietyKey }) {
+  const snap = societySnapshot(k);
+  return (
+    <div className="mode-legend society-legend">
+      {SOCIETY[k].classes.map((c) => <span key={c.id} className="no-data"><i style={{ background: c.colour }} /> {c.label}</span>)}
+      <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+      <a className="layer-source inline" href={snap.source.url} target="_blank" rel="noreferrer">{sourceTitle(snap.source.name)} · {snap.asOf.slice(0, 4)}</a>
     </div>
   );
 }
@@ -450,6 +489,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   }, [faithsMode, religion]);
   const faithFill = useMemo(() => (religion ? faithColours(religion) : null), [religion]);
   const zonesMode = mode === 'zones';
+  const societyMode = isSociety(mode);
   const [zones, setZones] = useState<TimeZone[] | null>(null);
   useEffect(() => {
     if (zonesMode && !zones) loadZones().then(setZones);
@@ -561,7 +601,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       .extent(function () {
         return visibleExtent(this);
       })
-      .scaleExtent([1, 12])
+      .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
@@ -582,6 +622,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     select(svgRef.current).call(behaviour);
     return () => cancelAnimationFrame(frame);
   }, [refreshTiles]);
+
+  // The farthest zoom depends on the screen's shape: refit it when the screen turns or resizes, and
+  // pull the camera in if it now sits farther out than allowed.
+  useEffect(() => {
+    const svg = svgRef.current;
+    const behaviour = zoomRef.current;
+    if (!svg || !behaviour) return;
+    const min = minZoomFor(svg);
+    behaviour.scaleExtent([min, MAX_ZOOM]);
+    if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
+  }, [narrow, fitScale]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
@@ -679,7 +730,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, palace: 3, fortress: 3, detonation: 4, base: 5 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, seat: 2, ancient: 3, palace: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
     // Once names show, a pin claims its name's room too, so two names never print over each other
     const named = k >= PIN_NAMES_AT;
@@ -792,16 +843,17 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
       if (zonesMode) return DENSITY_LAND;
+      if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode],
+    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
   );
 
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={() => { setSite(null); setSpot(null); setRoad(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -813,7 +865,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
@@ -1255,7 +1307,7 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
         <strong><LandmarkBadge kind={l.kind} faith={l.faith} size={18} />{l.name}</strong>
         {pinned && <button onClick={onClose} aria-label="Close">×</button>}
       </div>
-      <span className="landmark-meta">{l.faith ? holySiteLabel(l) : kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
+      <span className="landmark-meta">{kind?.category === 'faith' ? faithPinLabel(l) : kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
       <p>{l.note}</p>
       {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>

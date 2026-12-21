@@ -2,6 +2,7 @@ import type { CountryProfile, Confidence, Source, StatSection } from '../data/ty
 import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
+import { societySections } from '../data/society';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
 export type SourceTab = 'economy' | 'politics' | 'population' | 'geography' | 'culture' | null;
@@ -64,7 +65,7 @@ function groupsFor(c: CountryProfile): Group[] {
     ...sectionEntries(cu.customs),
     { label: 'Temperament', source: cu.behaviour.source },
     ...cu.behaviour.dimensions.filter((d) => d.source || d.note).map((d) => ({ label: d.name, year: d.year, note: d.note, source: d.source })),
-    ...(cu.gastronomy.ranking ? [{ label: 'Gastronomy ranking', year: cu.gastronomy.ranking.edition, source: cu.gastronomy.ranking.source }] : []),
+    ...(cu.gastronomy.ranking && !cu.gastronomy.ranking.hidden ? [{ label: 'Gastronomy ranking', year: cu.gastronomy.ranking.edition, source: cu.gastronomy.ranking.source }] : []),
     ...(cu.heritage ? [{ label: 'World Heritage', note: cu.heritage.note, source: cu.heritage.source }] : []),
     ...(cu.heritage?.sites ?? []).flatMap((h) =>
       h.visitors ? [{ label: `${h.name}: visitors`, year: h.visitors.year, note: [h.visitors.covers && `Counts the ${h.visitors.covers} only.`, h.visitors.note].filter(Boolean).join(' ') || undefined, confidence: h.visitors.confidence, source: h.visitors.source }] : [],
@@ -73,7 +74,7 @@ function groupsFor(c: CountryProfile): Group[] {
   return [
     { id: 'economy' as const, title: 'Economy', entries: c.economy.flatMap(sectionEntries) },
     { id: 'politics' as const, title: 'Politics', entries: politics },
-    { id: 'population' as const, title: 'Population', entries: c.population.flatMap(sectionEntries) },
+    { id: 'population' as const, title: 'Society', entries: societySections(c).flatMap(sectionEntries) },
     { id: 'geography' as const, title: 'Land', entries: land },
     { id: 'culture' as const, title: 'Culture', entries: culture },
   ].map((gr) => ({ ...gr, entries: merge(gr.entries.filter((e) => e.source || e.note)) }));

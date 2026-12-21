@@ -34,6 +34,7 @@ export const culture: Culture = {
   dress,
   gastronomy: {
     ranking: {
+      hidden: true,
       rank: 85,
       of: 100,
       score: 3.9,

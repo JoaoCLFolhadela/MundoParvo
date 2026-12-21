@@ -42,6 +42,16 @@ const ICONS = {
       <path d="M5.4 19.4h13.2c0 1.3-1.1 2.2-2.4 2.2H7.8c-1.3 0-2.4-.9-2.4-2.2z" />
     </>
   ),
+  // A loop of prayer beads with a tassel, kept by many faiths
+  beads: (
+    <>
+      <circle cx="12" cy="3.6" r="1.5" /><circle cx="16.6" cy="5" r="1.5" /><circle cx="19.2" cy="9" r="1.5" />
+      <circle cx="18.6" cy="13.6" r="1.5" /><circle cx="7.4" cy="5" r="1.5" /><circle cx="4.8" cy="9" r="1.5" />
+      <circle cx="5.4" cy="13.6" r="1.5" /><circle cx="15.2" cy="16.6" r="1.5" /><circle cx="8.8" cy="16.6" r="1.5" />
+      <circle cx="12" cy="18" r="1.9" />
+      <path d="M11.3 19.6h1.4l1.1 3.4h-3.6z" />
+    </>
+  ),
   // Two swords crossed
   military: (
     <>
@@ -345,6 +355,28 @@ const ICONS = {
       <path d="M12.6 15c.2-3.4-.4-6.4-1.8-8.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M10.8 6.4C8.6 5 6 5.2 4.2 7c2.4-.4 4.4.2 6.6-.6zM10.8 6.4c1.4-2 4-2.8 6.4-2-2.2.4-4 1.4-6.4 2zM10.8 6.4c2.6-.4 5 .8 6.2 3-1.8-1.2-3.8-1.8-6.2-3zM10.8 6.4c-2 .6-3.4 2.4-3.6 4.6 1-2 2.2-3.4 3.6-4.6z" />
       <path d="M2 20.6c1.6-1 3-1 4.6 0s3 1 4.6 0 3-1 4.6 0 3 1 4.6 0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </>
+  ),
+  // Two wedding rings, linked, with a small stone on one
+  rings: (
+    <>
+      <g fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="8.8" cy="14" r="5" />
+        <circle cx="15.2" cy="14" r="5" />
+      </g>
+      <path d="M7.4 7.6 8.8 5.4l1.4 2.2-1.4 1.2z" />
+    </>
+  ),
+  // A judge's gavel over its block
+  gavel: (
+    <>
+      <g transform="rotate(-45 10 8)">
+        <rect x="5.4" y="5.2" width="9.2" height="5.6" rx="0.8" />
+        <rect x="4" y="4.2" width="1.9" height="7.6" rx="0.5" />
+        <rect x="14.1" y="4.2" width="1.9" height="7.6" rx="0.5" />
+      </g>
+      <path d="M12.2 10.2l7.2 7.2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="2.8" y="19" width="10" height="2.2" rx="0.4" />
     </>
   ),
   // A saint's head and shoulders under a rayed halo
