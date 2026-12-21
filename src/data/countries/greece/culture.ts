@@ -38,12 +38,13 @@ export const culture: Culture = {
       of: 100,
       score: 4.6,
       edition: '2026/27',
+      hidden: true,
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Horiatiki', detail: 'The village salad: ripe tomatoes, cucumber, onion, olives and a slab of feta, dressed with olive oil and oregano, with no lettuce; the staple of every taverna table', image: horiatiki, imageCredit: 'CREDIT_HORIATIKI' },
-      { course: 'main', name: 'Moussaka', detail: 'Layers of fried aubergine and spiced minced lamb or beef under a thick béchamel, baked until golden; the Greek form was fixed by the chef Nikolaos Tselementes in the 1920s', image: moussaka, imageCredit: 'CREDIT_MOUSSAKA' },
-      { course: 'dessert', name: 'Loukoumades', detail: 'Small fried dough balls, crisp outside and soft within, soaked in honey and scattered with cinnamon and walnuts; said to descend from the honey fritters given to winners in ancient Olympic contests', image: loukoumades, imageCredit: 'CREDIT_LOUKOUMADES' },
+      { course: 'starter', name: 'Horiatiki', detail: 'The village salad: ripe tomatoes, cucumber, onion, olives and a slab of feta, dressed with olive oil and oregano, with no lettuce; the staple of every taverna table', image: horiatiki, imageCredit: 'pastitio (Flickr), CC BY 2.0, Wikimedia Commons: Greek_salad.jpg' },
+      { course: 'main', name: 'Moussaka', detail: 'Layers of fried aubergine and spiced minced lamb or beef under a thick béchamel, baked until golden; the Greek form was fixed by the chef Nikolaos Tselementes in the 1920s', image: moussaka, imageCredit: 'Cifo Buscemi, CC BY 3.0, Wikimedia Commons: Moussaka.jpg' },
+      { course: 'dessert', name: 'Loukoumades', detail: 'Small fried dough balls, crisp outside and soft within, soaked in honey and scattered with cinnamon and walnuts; said to descend from the honey fritters given to winners in ancient Olympic contests', image: loukoumades, imageCredit: 'avlxyz (Flickr), CC BY-SA 2.0, Wikimedia Commons: Loukoumades.jpg' },
     ],
   },
   music: [
