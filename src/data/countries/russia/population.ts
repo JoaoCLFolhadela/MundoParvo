@@ -41,10 +41,6 @@ const PEW_RELIGION: Source = {
   name: 'Pew Research Center, Religious Composition by Country 2010–2020 (2025)',
   url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/',
 };
-const TASS_POP: Source = {
-  name: 'TASS: Russian population 146,028,325 on 1 Jan 2025 (Rosstat preliminary)',
-  url: 'https://tass.com/society/1907243',
-};
 
 export const population: StatSection[] = [
   {
