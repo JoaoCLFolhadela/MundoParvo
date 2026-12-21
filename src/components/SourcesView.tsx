@@ -65,7 +65,7 @@ function groupsFor(c: CountryProfile): Group[] {
     ...sectionEntries(cu.customs),
     { label: 'Temperament', source: cu.behaviour.source },
     ...cu.behaviour.dimensions.filter((d) => d.source || d.note).map((d) => ({ label: d.name, year: d.year, note: d.note, source: d.source })),
-    ...(cu.gastronomy.ranking ? [{ label: 'Gastronomy ranking', year: cu.gastronomy.ranking.edition, source: cu.gastronomy.ranking.source }] : []),
+    ...(cu.gastronomy.ranking && !cu.gastronomy.ranking.hidden ? [{ label: 'Gastronomy ranking', year: cu.gastronomy.ranking.edition, source: cu.gastronomy.ranking.source }] : []),
     ...(cu.heritage ? [{ label: 'World Heritage', note: cu.heritage.note, source: cu.heritage.source }] : []),
     ...(cu.heritage?.sites ?? []).flatMap((h) =>
       h.visitors ? [{ label: `${h.name}: visitors`, year: h.visitors.year, note: [h.visitors.covers && `Counts the ${h.visitors.covers} only.`, h.visitors.note].filter(Boolean).join(' ') || undefined, confidence: h.visitors.confidence, source: h.visitors.source }] : [],

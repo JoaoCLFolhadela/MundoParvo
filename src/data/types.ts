@@ -192,7 +192,7 @@ export interface Culture {
   dress: Dress[];
   gastronomy: {
     /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
-    ranking?: { rank: number; of: number; score: number; edition: string; source: Source };
+    ranking?: { rank: number; of: number; score: number; edition: string; source: Source; /** Set while the rank or score is a guess or unchecked: it stays in the data but is not shown */ hidden?: boolean };
     /** Exactly three, in menu order: a starter, a main dish and a dessert */
     dishes: {
       course: 'starter' | 'main' | 'dessert';
