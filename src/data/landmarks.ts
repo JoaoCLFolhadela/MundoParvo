@@ -6,8 +6,9 @@
 
 import type { LayerCategoryId } from './mapModes';
 import type { ReligionIconId } from './types';
+import { BATTLES, type BattleLedger } from './battles';
 
-export type LandmarkKind = 'spaceport' | 'base' | 'telescope' | 'experiment' | 'detonation' | 'fortress' | 'palace' | 'holy' | 'ancient' | 'seat';
+export type LandmarkKind = 'spaceport' | 'base' | 'telescope' | 'experiment' | 'detonation' | 'fortress' | 'palace' | 'holy' | 'ancient' | 'seat' | 'battle';
 
 export interface LandmarkLayer {
   kind: LandmarkKind;
@@ -25,6 +26,7 @@ export const LANDMARK_LAYERS: LandmarkLayer[] = [
   { kind: 'experiment', label: 'Great experiments', one: 'Experiment', category: 'science' },
   { kind: 'detonation', label: 'Nuclear blasts', one: 'Nuclear blast site', category: 'military' },
   { kind: 'fortress', label: 'Fortresses', one: 'Fortress', category: 'military' },
+  { kind: 'battle', label: 'Great battles', one: 'Battle', category: 'military' },
   { kind: 'palace', label: 'Palaces', one: 'Palace', category: 'culture' },
   { kind: 'holy', label: 'Holy sites', one: 'Holy site', category: 'faith' },
   { kind: 'ancient', label: 'Ancient faiths', one: 'Ancient holy place', category: 'faith' },
@@ -52,9 +54,11 @@ export interface Landmark {
   /** Holy sites: who holds it holy, when the symbol alone does not say (the wheel stands for many faiths).
    *  Ancient faiths: the people who built it. Seats of faith: the faith led from there. */
   creed?: string;
+  /** Great battles: the two sides, as a Wikipedia battle box gives them (see battles.ts) */
+  battle?: BattleLedger;
 }
 
-export const LANDMARKS: Landmark[] = [
+const PLACES: Landmark[] = [
   // ── Spaceports ──
   { kind: 'spaceport', name: 'Cape Canaveral & Kennedy', at: [-80.6, 28.5], where: 'Florida, United States', since: '1950', tier: 1, wiki: 'Kennedy Space Center', note: 'Where Apollo left for the Moon. Today the busiest launch coast on Earth, shared by NASA, SpaceX and the Space Force.' },
   { kind: 'spaceport', name: 'Vandenberg', at: [-120.57, 34.74], where: 'California, United States', since: '1958', tier: 2, wiki: 'Vandenberg Space Force Base', note: 'Launches south over the Pacific into polar orbits, where spy and weather satellites circle.' },
@@ -499,3 +503,5 @@ export function faithPinLabel(l: Landmark) {
   if (l.kind === 'seat') return `${l.creed} seat of faith`;
   return `${l.creed ?? CREED[l.faith!]} holy site`;
 }
+
+export const LANDMARKS: Landmark[] = [...PLACES, ...BATTLES];

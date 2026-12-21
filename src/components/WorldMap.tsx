@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -21,7 +21,8 @@ import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, 
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
-import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge } from './LandmarkIcons';
+import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
+import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
 import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimages';
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
@@ -335,26 +336,28 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
 }
 
 /** Pin switches for one category's landmarks (they sit over any map mode). */
-function LandmarkToggles({ category, on, onToggle, roads }: {
+function LandmarkToggles({ category, on, onToggle, extra }: {
   category: LayerCategoryId;
   on: Set<LandmarkKind>;
   onToggle: (k: LandmarkKind) => void;
-  /** Faith only: the pilgrim roads switch, beside the holy site pins */
-  roads?: { on: boolean; toggle: () => void };
+  /** A switch for lines or areas beside the pins (Faith: pilgrim roads; Military: wars of today), listed first */
+  extra?: { label: string; badge: ReactNode; on: boolean; toggle: () => void; first?: boolean };
 }) {
+  const button = extra && (
+    <button key="extra" aria-pressed={extra.on} className={extra.on ? 'active' : ''} onClick={extra.toggle}>
+      {extra.badge}{extra.label}
+    </button>
+  );
   return (
     <div className="landmark-toggles" role="group" aria-label="On the map">
-      <span className="hint">{roads ? 'Show:' : 'Pins:'}</span>
+      <span className="hint">{extra ? 'Show:' : 'Pins:'}</span>
+      {extra?.first && button}
       {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
         <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
           <LandmarkBadge kind={l.kind} />{l.label}
         </button>
       ))}
-      {roads && (
-        <button aria-pressed={roads.on} className={roads.on ? 'active' : ''} onClick={roads.toggle}>
-          <RouteBadge />Pilgrim roads
-        </button>
-      )}
+      {!extra?.first && button}
     </div>
   );
 }
@@ -520,20 +523,41 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       return !on;
     });
   }, []);
+  // Wars of today (Military): hatched areas over any map mode, remembered between visits
+  const [warsOn, setWarsOn] = useState(() => localStorage.getItem('mundoparvo.wars.v1') === '1');
+  const toggleWars = useCallback(() => {
+    setWarsOn((on) => {
+      localStorage.setItem('mundoparvo.wars.v1', on ? '0' : '1');
+      return !on;
+    });
+  }, []);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
       [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [
         c,
-        <LandmarkToggles key={c} category={c} on={layersOn} onToggle={toggleLayer} roads={c === 'faith' ? { on: roadsOn, toggle: toggleRoads } : undefined} />,
+        <LandmarkToggles
+          key={c}
+          category={c}
+          on={layersOn}
+          onToggle={toggleLayer}
+          extra={
+            c === 'faith' ? { label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads }
+            : c === 'military' ? { label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars, first: true }
+            : undefined
+          }
+        />,
       ]),
     ),
-    [layersOn, toggleLayer, roadsOn, toggleRoads],
+    [layersOn, toggleLayer, roadsOn, toggleRoads, warsOn, toggleWars],
   );
   const litCategories = useMemo(() => {
     const lit = new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category));
     if (roadsOn) lit.add('faith');
+    if (warsOn) lit.add('military');
     return lit;
-  }, [layersOn, roadsOn]);
+  }, [layersOn, roadsOn, warsOn]);
+  /** The war whose card is showing: on hover (desktop) or pinned by a click or tap */
+  const [war, setWar] = useState<{ c: Conflict; x: number; y: number; pinned: boolean } | null>(null);
   /** The pilgrim road whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [road, setRoad] = useState<{ p: Pilgrimage; x: number; y: number; pinned: boolean } | null>(null);
   /** The landmark whose card is showing: on hover (desktop) or pinned by a click or tap */
@@ -608,6 +632,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         if (e.sourceEvent) {
           setBeltCard(null);
           setSpot(null);
+          setWar(null);
         }
       })
       .on('zoom', (e) => {
@@ -723,6 +748,29 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     [god, roadsOn, projectedRoads, kStep],
   );
 
+  // War zones as soft-edged outlines, projected once; the marker sits on the area's middle (or its own spot)
+  const projectedWars = useMemo(
+    () => CONFLICTS.map((c) => {
+      const rings = c.areas.map((a) => a.flatMap((at) => { const pt = projection(at); return pt ? [pt as [number, number]] : []; }));
+      const first = rings[0];
+      const mid = c.at ? projection(c.at) as [number, number] : [first.reduce((t, p) => t + p[0], 0) / first.length, first.reduce((t, p) => t + p[1], 0) / first.length] as [number, number];
+      return { c, d: rings.map((r) => smoothPath(r, true)).join(''), x: mid[0], y: mid[1] };
+    }),
+    [projection],
+  );
+  const landPath = useMemo(() => paths.join(''), [paths]);
+  const wars = useMemo(() => (god && warsOn ? projectedWars : []), [god, warsOn, projectedWars]);
+  // Markers: the great wars always; a smaller war's marker only where it has room at this zoom (its area still shows)
+  const warMarks = useMemo(() => {
+    const gap = 17 / kStep;
+    const placed: typeof wars = [];
+    for (const w of [...wars].sort((a, b) => a.c.tier - b.c.tier)) {
+      if (w.c.tier === 2 && placed.some((p) => Math.abs(p.x - w.x) < gap && Math.abs(p.y - w.y) < gap)) continue;
+      placed.push(w);
+    }
+    return placed;
+  }, [wars, kStep]);
+
   // Landmarks shown at this zoom: famous ones first, the rest once there is room; none overlap
   const landmarkPins = useMemo(() => {
     if (!god || !layersOn.size) return [];
@@ -730,14 +778,15 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     const gap = 19 / k;
     const out: typeof projectedLandmarks = [];
     // Where pins crowd, the great experiments and telescopes win over bases (Europe would be all bases)
-    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, seat: 2, ancient: 3, palace: 3, fortress: 3, detonation: 4, base: 5 };
+    const rank = { experiment: 0, telescope: 1, spaceport: 2, holy: 2, seat: 2, ancient: 3, palace: 3, battle: 3, fortress: 3, detonation: 4, base: 5 };
     const order = [...projectedLandmarks].sort((a, b) => a.l.tier - b.l.tier || rank[a.l.kind] - rank[b.l.kind]);
     // Once names show, a pin claims its name's room too, so two names never print over each other
     const named = k >= PIN_NAMES_AT;
     const box = (p: (typeof projectedLandmarks)[number]) => ({
       x0: p.x - gap / 2, x1: p.x + (named ? 14 + p.l.name.length * 6.4 : 9.5) / k, y0: p.y - gap / 2, y1: p.y + gap / 2,
     });
-    const taken: ReturnType<typeof box>[] = [];
+    // War markers keep their spot: pins give way to them
+    const taken: ReturnType<typeof box>[] = warMarks.map((w) => ({ x0: w.x - gap / 2, x1: w.x + gap / 2, y0: w.y - gap / 2, y1: w.y + gap / 2 }));
     for (const p of order) {
       if (!layersOn.has(p.l.kind) || (p.l.tier === 2 && k < 2)) continue;
       const b = box(p);
@@ -746,7 +795,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       out.push(p);
     }
     return out;
-  }, [god, layersOn, projectedLandmarks, kStep]);
+  }, [god, layersOn, projectedLandmarks, kStep, warMarks]);
 
   const visibleCities = useMemo(() => {
     const k = kStep;
@@ -831,6 +880,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     setBeltCard(null);
     setSite(null);
     setSpot(null);
+    setWar(null);
     const c = countryAt(e);
     if (c) onSelectRef.current(c.id, c.name);
   }, []);
@@ -852,7 +902,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
-      <div className="map-box" onClick={() => { setSite(null); setSpot(null); setRoad(null); }}>
+      <div className="map-box" onClick={() => { setSite(null); setSpot(null); setRoad(null); setWar(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
@@ -876,14 +926,35 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
                 <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
               </>
             )}
+            {wars.length > 0 && (
+              <WarZones
+                zones={wars}
+                land={landPath}
+                k={kStep}
+                active={war?.c ?? null}
+                onHover={(c, x, y) => { if (!narrow && !war?.pinned && !spot?.pinned) setWar({ c, x, y, pinned: false }); }}
+                onLeave={() => setWar((w) => (w?.pinned ? w : null))}
+                onPick={(c, x, y) => {
+                  // A click on a war area still opens the nation under it on desktop (hover already shows the war);
+                  // on a phone, with no hover, a tap shows the war's card
+                  if (!narrow) {
+                    const under = document.elementsFromPoint(x, y).find((el) => (el as SVGElement).dataset?.id) as SVGElement | undefined;
+                    if (under?.dataset.id) { setWar(null); onSelectRef.current(under.dataset.id, under.dataset.name ?? ''); }
+                    return;
+                  }
+                  setSpot(null); setRoad(null); setWar({ c, x, y, pinned: true });
+                }}
+              />
+            )}
             <Cities cities={visibleCities} />
+            {wars.length > 0 && <WarMarkers zones={warMarks} active={war?.c ?? null} onHover={(c, x, y) => { if (!narrow && !war?.pinned && !spot?.pinned) setWar({ c, x, y, pinned: false }); }} onLeave={() => setWar((w) => (w?.pinned ? w : null))} onPick={(c, x, y) => { setSpot(null); setRoad(null); setWar({ c, x, y, pinned: true }); }} />}
             {roads.length > 0 && (
               <PilgrimRoads
                 roads={roads}
                 active={road?.p ?? null}
                 onHover={(p, x, y) => { if (!narrow && !road?.pinned && !spot?.pinned) setRoad({ p, x, y, pinned: false }); }}
                 onLeave={() => setRoad((r) => (r?.pinned ? r : null))}
-                onPick={(p, x, y) => { setSpot(null); setRoad({ p, x, y, pinned: true }); }}
+                onPick={(p, x, y) => { setSpot(null); setWar(null); setRoad({ p, x, y, pinned: true }); }}
               />
             )}
             {sites.length > 0 && (
@@ -915,7 +986,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
                 active={spot?.l ?? null}
                 onHover={(l, x, y) => { if (!narrow && !spot?.pinned) setSpot({ l, x, y, pinned: false }); }}
                 onLeave={() => setSpot((s) => (s?.pinned ? s : null))}
-                onPick={(l, x, y) => { setRoad(null); setSpot({ l, x, y, pinned: true }); }}
+                onPick={(l, x, y) => { setRoad(null); setWar(null); setSpot({ l, x, y, pinned: true }); }}
               />
             )}
             <path d={outline} className="sphere-edge" />
@@ -923,10 +994,11 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && !site && !spot && !road && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
+      {hover && !narrow && !beltCard && !site && !spot && !road && !war && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
       {site && mode === 'reactors' && <SiteCard {...site} onClose={() => setSite(null)} />}
       {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
       {road && !spot && god && roadsOn && <RoadCard {...road} onClose={() => setRoad(null)} />}
+      {war && !spot && !road && god && warsOn && <WarCard {...war} onClose={() => setWar(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
         <MapModes mode={mode} onMode={setMode} perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
@@ -1276,6 +1348,149 @@ function roadInk(faith: Pilgrimage['faith']) {
   return `#${mix(1, 0x2b)}${mix(3, 0x1d)}${mix(5, 0x12)}`;
 }
 
+/**
+ * Wars of today: each area washed in crimson and hatched like a war zone on a campaign map, with a dashed
+ * edge kept one width on screen. The hatching is redrawn per zoom step so it stays fine. Hover or tap to read.
+ */
+function WarZones({ zones, land, k, active, onHover, onLeave, onPick }: {
+  zones: { c: Conflict; d: string; x: number; y: number }[];
+  /** All land as one path: war areas are clipped to it, so the sea stays clear */
+  land: string;
+  k: number;
+  active: Conflict | null;
+  onHover: (c: Conflict, x: number, y: number) => void;
+  onLeave: () => void;
+  onPick: (c: Conflict, x: number, y: number) => void;
+}) {
+  const s = 5 / k;
+  return (
+    <g className="war-zones">
+      <defs>
+        <pattern id="war-hatch" patternUnits="userSpaceOnUse" width={s} height={s} patternTransform="rotate(-35)">
+          <line x1={0} y1={0} x2={0} y2={s} stroke="#7d1a10" strokeWidth={1.3 / k} />
+        </pattern>
+        <clipPath id="war-land"><path d={land} /></clipPath>
+      </defs>
+      <g clipPath="url(#war-land)">
+      {zones.map(({ c, d }) => (
+        <g
+          key={c.name}
+          className={`war-zone tier-${c.tier}${c === active ? ' active' : ''}`}
+          role="button"
+          aria-label={c.name}
+          onMouseEnter={(e) => onHover(c, e.clientX, e.clientY)}
+          onMouseLeave={onLeave}
+          onClick={(e) => { e.stopPropagation(); onPick(c, e.clientX, e.clientY); }}
+        >
+          <path d={d} className="war-wash" />
+          <path d={d} className="war-hatch" fill="url(#war-hatch)" />
+          <path d={d} className="war-edge" />
+        </g>
+      ))}
+      </g>
+    </g>
+  );
+}
+
+/** A flame medallion on each war, so even Gaza or Haiti can be found and hovered from the world view. */
+function WarMarkers({ zones, active, onHover, onLeave, onPick }: {
+  zones: { c: Conflict; x: number; y: number }[];
+  active: Conflict | null;
+  onHover: (c: Conflict, x: number, y: number) => void;
+  onLeave: () => void;
+  onPick: (c: Conflict, x: number, y: number) => void;
+}) {
+  return (
+    <g className="landmarks war-markers">
+      {zones.map(({ c, x, y }) => (
+        <g
+          key={c.name}
+          style={screenSized(x, y)}
+          className={`landmark war-marker${c === active ? ' active' : ''}`}
+          role="button"
+          aria-label={c.name}
+          onMouseEnter={(e) => onHover(c, e.clientX, e.clientY)}
+          onMouseLeave={onLeave}
+          onClick={(e) => {
+            e.stopPropagation();
+            const r = (e.currentTarget as SVGGElement).getBoundingClientRect();
+            onPick(c, r.left + r.width / 2, r.top + r.height / 2);
+          }}
+        >
+          <circle r={13} className="landmark-hit" />
+          <g transform={`scale(${c.tier === 1 ? 0.8 : 0.66})`}><WarMedallion /></g>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Place a card beside the pointer, flipped above it near the bottom of the screen. */
+function cardSpot(x: number, y: number, w: number, tall: number) {
+  const width = Math.min(w, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
+  const above = y + tall > window.innerHeight - 120;
+  return { width, left, above, top: above ? y - 16 : y + 16 };
+}
+
+const wikiLink = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+
+/** A war's ledger: who fights whom, since when, and what it has cost so far. */
+function WarCard({ c, x, y, pinned, onClose }: { c: Conflict; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  const { width, left, above, top } = cardSpot(x, y, 320, 300);
+  return (
+    <div className={`map-tooltip belt-card landmark-card ledger-card${above ? ' above' : ''}`} style={{ left, width, top }} role="dialog" aria-label={c.name}>
+      <div className="belt-card-head">
+        <strong><WarBadge size={18} />{c.name}</strong>
+        {pinned && <button onClick={onClose} aria-label="Close">×</button>}
+      </div>
+      <span className="landmark-meta">Since {sinceLabel(c)} · {runningFor(c)}{c.roots ? ` · ${c.roots}` : ''}</span>
+      {c.status && <span className="ledger-status">{c.status}</span>}
+      <div className="ledger-sides">
+        <span>{c.sides[0].join(', ')}</span>
+        <em>against</em>
+        <span>{c.sides[1].join(', ')}</span>
+      </div>
+      <dl className="ledger-toll">
+        {c.toll.map(([k, v]) => (
+          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+      <p>{c.note}</p>
+      <span className="ledger-foot">{c.where} · Source: Wikipedia, Dec 2026</span>
+      {pinned && <a className="landmark-wiki" href={wikiLink(c.wiki)} target="_blank" rel="noreferrer">Wikipedia ›</a>}
+    </div>
+  );
+}
+
+/** A great battle's ledger, laid out like a Wikipedia battle box: the two sides in columns. */
+function BattleLedgerTable({ b }: { b: NonNullable<Landmark['battle']> }) {
+  const rows: [string, (s: (typeof b.sides)[number]) => string][] = [
+    ['Commanders', (s) => s.leaders],
+    ['Strength', (s) => s.strength],
+    ['Losses', (s) => s.losses],
+  ];
+  return (
+    <table className="battle-box">
+      <thead>
+        <tr>
+          {b.sides.map((s, i) => (
+            <th key={i} className={b.won === i ? 'won' : ''}>{s.who}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, get]) => (
+          <Fragment key={label}>
+            <tr className="battle-box-label"><td colSpan={2}>{label}</td></tr>
+            <tr>{b.sides.map((s, i) => <td key={i}>{get(s)}</td>)}</tr>
+          </Fragment>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** A pilgrim road's story card, beside the pointer. */
 function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: number; pinned: boolean; onClose: () => void }) {
   const width = Math.min(290, window.innerWidth - 24);
@@ -1298,6 +1513,7 @@ function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: n
 /** A landmark's story card, beside its pin. */
 function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y: number; pinned: boolean; onClose: () => void }) {
   const kind = LANDMARK_LAYERS.find((k) => k.kind === l.kind);
+  if (l.battle) return <BattleCard l={l} b={l.battle} x={x} y={y} pinned={pinned} onClose={onClose} />;
   const width = Math.min(290, window.innerWidth - 24);
   const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
   const above = y + 220 > window.innerHeight - 120;
@@ -1310,6 +1526,25 @@ function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y:
       <span className="landmark-meta">{kind?.category === 'faith' ? faithPinLabel(l) : kind?.one} · {l.where} · {l.dates ?? (/planned/.test(l.since) ? l.since.replace(' planned', ', planned') : `since ${l.since}`)}</span>
       <p>{l.note}</p>
       {pinned && <a className="landmark-wiki" href={`https://en.wikipedia.org/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Wikipedia ›</a>}
+    </div>
+  );
+}
+
+/** A great battle's card: when and where, what war, who won, then the two-column battle box. */
+function BattleCard({ l, b, x, y, pinned, onClose }: { l: Landmark; b: NonNullable<Landmark['battle']>; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  const { width, left, above, top } = cardSpot(x, y, 340, 340);
+  return (
+    <div className={`map-tooltip belt-card landmark-card ledger-card${above ? ' above' : ''}`} style={{ left, width, top }} role="dialog" aria-label={l.name}>
+      <div className="belt-card-head">
+        <strong><LandmarkBadge kind="battle" size={18} />{l.name}</strong>
+        {pinned && <button onClick={onClose} aria-label="Close">×</button>}
+      </div>
+      <span className="landmark-meta">{l.dates} · {l.where}</span>
+      <span className="landmark-meta">Part of the {b.war}</span>
+      <span className="ledger-status battle-result">{b.result}</span>
+      <BattleLedgerTable b={b} />
+      <p>{l.note}</p>
+      {pinned && <a className="landmark-wiki" href={wikiLink(l.wiki)} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>
   );
 }
