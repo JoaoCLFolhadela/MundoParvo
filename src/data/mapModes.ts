@@ -70,6 +70,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'samesex', label: 'Same-sex marriage', category: 'faith', icon: 'rings' },
   { id: 'deathPenalty', label: 'Death penalty', category: 'faith', icon: 'gavel' },
+  { id: 'religiousFreedom', label: 'Religious freedom', category: 'faith', icon: 'dove' },
   { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
@@ -95,7 +96,7 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty', 'religiousFreedom']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;

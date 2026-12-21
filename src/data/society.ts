@@ -7,7 +7,7 @@ import type { CountryProfile, Stat, StatSection } from './types';
  * Snapshot in society.json, gathered from the Wikipedia pages it names.
  * Adding one: a snapshot in society.json and an entry in SOCIETY, then a MAP_MODES line.
  */
-export type SocietyKey = 'samesex' | 'deathPenalty';
+export type SocietyKey = 'samesex' | 'deathPenalty' | 'religiousFreedom';
 
 export interface SocietyClass {
   id: string;
@@ -41,6 +41,16 @@ export const SOCIETY: Record<SocietyKey, SocietyDef> = {
       { id: 'wartime', label: 'Only in wartime', colour: '#a3b57e' },
       { id: 'unused', label: 'Unused 10+ years', colour: '#e3c99a' },
       { id: 'used', label: 'In use', colour: '#6e2216' },
+    ],
+  },
+  // Pew's Government Restrictions Index, in Pew's own four bands
+  religiousFreedom: {
+    label: 'Religious freedom',
+    classes: [
+      { id: 'few', label: 'Few limits', colour: '#5d7e45' },
+      { id: 'some', label: 'Some limits', colour: '#a3b57e' },
+      { id: 'many', label: 'Many limits', colour: '#c48957' },
+      { id: 'severe', label: 'Severe limits', colour: '#6e2216' },
     ],
   },
 };
