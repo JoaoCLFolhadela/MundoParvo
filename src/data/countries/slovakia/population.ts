@@ -21,10 +21,6 @@ const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
 };
-const EUROSTAT_AROPE_2025: Source = {
-  name: 'Eurostat, people at risk of poverty or social exclusion (ilc_peps01n), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
