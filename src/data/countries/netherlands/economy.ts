@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import aholdLogo from './logos/ahold-delhaize.svg';
@@ -15,11 +16,6 @@ const EUROSTAT_GDP: Source = {
 const EUROSTAT_UNEMP: Source = {
   name: 'Eurostat, unemployment by sex and age (une_rt_a), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table',
-};
-
-const EUROSTAT_HICP: Source = {
-  name: 'Eurostat, harmonised consumer prices, annual average (prc_hicp_aind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table',
 };
 
 const EUROSTAT_GOV: Source = {
@@ -106,14 +102,7 @@ export const economy: StatSection[] = [
         note: 'International (ILO) measure for ages 15–74, up from 3.7% in 2024.',
         source: EUROSTAT_UNEMP,
       },
-      {
-        label: 'Inflation', indicator: 'inflation',
-        value: '3.0%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Yearly average of the harmonised consumer price index (HICP); 2024 was 3.2%.',
-        source: EUROSTAT_HICP,
-      },
+      { ...shared['Inflation'], note: 'World Bank figure, from the national price index. The harmonised EU index (HICP) gives 3.0%.' },
       {
         label: 'Exports', indicator: 'exports',
         value: '81.6% of GDP',

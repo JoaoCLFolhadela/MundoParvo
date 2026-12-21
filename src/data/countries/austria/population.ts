@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const EUROSTAT_DEMO: Source = {
   name: 'Eurostat, population change (demo_gind), 2025',
@@ -11,10 +12,6 @@ const STAT_AT_POP_2026: Source = {
 const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_LIFE: Source = {
-  name: 'Eurostat, life expectancy by age and sex (demo_mlexpec), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpec/default/table',
 };
 const OWID_HDI: Source = {
   name: 'Our World in Data, Human Development Index (UNDP)',
@@ -67,7 +64,7 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.926', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026, as published by Our World in Data).', source: OWID_HDI },
-      { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '82.1 years', year: '2024', confidence: 'official', note: 'Both sexes combined (Eurostat).', source: EUROSTAT_LIFE },
+      { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. Eurostat gives 82.1 years.' },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Austria has no statutory minimum wage. Collective agreements between unions and employers, covering nearly all employees, set the floor sector by sector.', source: { name: 'Eurostat, minimum wage statistics', url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics' } },
       { label: 'Monthly pay', value: '€3,603', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Structure of Earnings Survey, run every four years; firms with 10 or more staff). Pay has risen since.', source: { name: 'Eurostat, earnings (earn_ses_monthly)', url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table' } },
       { label: 'At risk of poverty', value: '15.9%', year: '2025', confidence: 'official', note: 'Below 60% of median income after transfers, about 1.44 million people (EU-SILC).', source: EUROSTAT_POVERTY },

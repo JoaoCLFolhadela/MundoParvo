@@ -68,6 +68,17 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS"
     }
   },
+  "Public debt": {
+    "label": "Public debt",
+    "indicator": "debt",
+    "value": "31% of GDP",
+    "year": "2025",
+    "confidence": "official",
+    "source": {
+      "name": "IMF World Economic Outlook (GGXWDG_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP"
+    }
+  },
   "Population": {
     "label": "Population",
     "indicator": "population",

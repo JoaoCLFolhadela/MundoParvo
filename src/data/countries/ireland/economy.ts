@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons (public domain or simple text logos), shown to identify each firm
 import accentureLogo from './logos/accenture.svg';
@@ -35,11 +36,6 @@ const WB_UNEMPLOYMENT: Source = {
 const WB_CPI: Source = {
   name: 'World Bank (FP.CPI.TOTL.ZG)',
   url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IE',
-};
-
-const WB_EXPORTS: Source = {
-  name: 'World Bank (NE.EXP.GNFS.ZS)',
-  url: 'https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=IE',
 };
 
 const FITCH_2026: Source = {
@@ -108,22 +104,8 @@ export const economy: StatSection[] = [
         note: 'Yearly average of consumer prices. It rose through the year: the CSO’s CPI was 1.9% in January and 3.2% in November.',
         source: WB_CPI,
       },
-      {
-        label: 'Exports', indicator: 'exports',
-        value: '140.1% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'Goods and services, so more than GDP itself. Goods alone were €228 bn in January–October 2025, of which 55% were medical and pharmaceutical products.',
-        source: WB_EXPORTS,
-      },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '32.9% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: '€209.9 billion gross general government debt. Against GNI* the ratio is 62.8% (computed: 209.9 ÷ 334.0), the figure many Irish analysts prefer.',
-        source: CSO_GFS_2025,
-      },
+      { ...shared['Exports'], note: 'Goods and services, so more than GDP itself. Goods alone were €228 bn in January–October 2025, of which 55% were medical and pharmaceutical products.' },
+      { ...shared['Public debt'], note: 'IMF figure, the same as Eurostat’s: €209.9 billion of gross debt. The CSO first published 32.9% in April 2026, before GDP was revised down. Against GNI* the ratio is 62.8% (209.9 ÷ 334.0), the figure many Irish analysts prefer.' },
       {
         label: 'Budget balance',
         value: '+1.8% surplus',

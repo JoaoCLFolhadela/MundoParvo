@@ -50,15 +50,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure. Labour is tight and a large share of workers are foreign-born.' },
       { ...shared['Inflation'], note: 'Well above the euro-area rate. Iceland has its own currency and a hot housing market, so the central bank held policy rates high.' },
       { ...shared['Exports'], note: 'Goods and services. Tourism is the largest export earner, ahead of aluminium and fish.' },
-      {
-        label: 'Public debt',
-        indicator: 'debt',
-        value: '84.2% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'Gross general government debt of ISK 4,174 bn at the end of 2025 (preliminary; Statistics Iceland revises it in September). Moody’s notes that consolidation is rebuilding buffers more slowly than before.',
-        source: STATICE_FINANCE_2025,
-      },
+      { ...shared['Public debt'], note: 'IMF figure, counted the same way for every country. Statistics Iceland counts more: 84.2% of GDP, or ISK 4,174 bn of gross general government debt at the end of 2025 (preliminary).' },
       {
         label: 'Budget balance',
         value: '−2.8% deficit',

@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const CSO_PME_2026: Source = {
   name: 'CSO, Population and Migration Estimates April 2026',
@@ -50,7 +51,7 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { label: 'Population', indicator: 'population', value: '5,525,600', year: '2026', confidence: 'official', note: 'April 2026 estimate, up 66,900 (+1.2%) in a year. The 2022 census counted 5,149,139.', source: CSO_PME_2026 },
+      { ...shared['Population'], note: 'World Bank figure for mid-2025. The CSO estimate for April 2026 is 5,525,600, up 66,900 (+1.2%) in a year. The 2022 census counted 5,149,139.' },
       { label: 'Births minus deaths', value: '+18,800', year: '2026', confidence: 'official', note: '54,300 births and 35,400 deaths in the year to April 2026. The under-15s fell below one million for the first time since 2014.', source: CSO_PME_2026 },
       { label: 'Net migration', value: '+48,100', year: '2026', confidence: 'official', note: '110,600 arrived and 62,500 left; down from +59,700 a year earlier. Net migration, not births, drives growth.', source: CSO_PME_2026 },
       { label: 'Median age', value: '40.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Factbook estimate; among the youngest in the EU.', source: FACTBOOK },

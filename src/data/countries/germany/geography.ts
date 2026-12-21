@@ -1,4 +1,5 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const DESTATIS_LAND: Source = {
   name: 'Destatis, land use (31 Dec 2025)',
@@ -216,15 +217,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '29.9%',
-          year: '2025',
-          confidence: 'official',
-          note: '107,052 km² of land-register area. The National Forest Inventory 2022, which counts differently, finds 11.5 million ha, about a third of the country.',
-          source: DESTATIS_LAND,
-        },
+        { ...shared['Forest cover'], note: 'World Bank figure, close to the National Forest Inventory 2022 (11.5 million ha, about a third of the country). The land register counts less: 107,052 km², or 29.9%.' },
         {
           label: 'Commonest tree',
           value: 'Pine',

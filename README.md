@@ -86,6 +86,9 @@ Lowest point, Longest river), plus the law topics, temperament axes and minimum 
 `npm run check` compares every country against it and runs before every build, so a country
 with a missing, extra or renamed row fails the build. Country-specific detail goes in a row's
 `note`, never in a new row. To add a row, add it to the template and fill it for every country.
+The check also compares every ranked number with the world series its rank comes from: if the shown
+number would earn a different rank, the build fails. Show the world figure (`npm run scaffold` writes it)
+and put a differing national figure in the `note`.
 Where Eurostat has a figure for every EU country (median age, citizenship, born abroad, firm
 size, protected land) prefer it, so countries compare like for like.
 

@@ -64,7 +64,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure of people aged 15–74 in the labour force.' },
       { ...shared['Inflation'] },
       { ...shared['Exports'], note: 'Goods and services. Goods alone were €614.7 bn in 2025 (Customs), a trade deficit of €69.2 bn.' },
-      { ...shared['Public debt'], note: 'Maastricht definition, about €3.46 trillion.' },
+      { ...shared['Public debt'], note: 'General government gross debt, IMF figure: about €3.46 trillion.' },
       {
         label: 'Budget balance',
         value: '−5.1% deficit',
@@ -151,10 +151,10 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '37,866 kWh',
-        year: '2024',
+        value: '36,220 kWh',
+        year: '2023',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 37,866 kWh.',
         source: OWID_ENERGY,
       },
       {

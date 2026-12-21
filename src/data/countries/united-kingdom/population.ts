@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const ONS_MIDYEAR_2025: Source = {
   name: 'ONS, population estimates for the UK, mid-2025 (Oct 2026)',
@@ -15,10 +16,6 @@ const WB_AGE: Source = {
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const ONS_LIFE_TABLES: Source = {
-  name: 'ONS, National life tables, UK: 2022 to 2024',
-  url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2022to2024',
 };
 const GOV_NLW_2026: Source = {
   name: 'GOV.UK, National Living Wage increases to £12.71 per hour',
@@ -75,7 +72,7 @@ export const population: StatSection[] = [
       livingTier: true,
       stats: [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.948', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '81.1 years', year: '2024', confidence: 'computed', note: '(79.1 men + 83.0 women) ÷ 2, period life expectancy 2022 to 2024; ONS gives no combined figure.', source: ONS_LIFE_TABLES },
+        { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. ONS life tables for 2022 to 2024: men 79.1, women 83.0.' },
         { label: 'Minimum wage', value: '€14.81 / hour', year: '2026', confidence: 'computed', note: '£12.71 an hour (National Living Wage, ages 21 and over, from 1 April 2026), converted at £0.858 per euro. Younger workers get lower rates.', source: GOV_NLW_2026 },
         { label: 'Monthly pay', value: '€3,791', year: '2025', confidence: 'computed', note: 'Median gross pay of full-time employees: £39,039 a year ÷ 12 = £3,253 a month, converted at £0.858 per euro. The median is lower than a true average.', source: ONS_ASHE_2025 },
         { label: 'At risk of poverty', value: '16%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income before housing costs, in the year to March 2025 (up from 15%). After housing costs it is 20%. Unlike the EU, the UK is not covered by EU-SILC.', source: DWP_HBAI_2025 },

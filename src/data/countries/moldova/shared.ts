@@ -16,7 +16,7 @@ export const shared: Record<string, Stat> = {
   "GDP per capita": {
     "label": "GDP per capita",
     "indicator": "gdpPerCapita",
-    "value": "€7,630",
+    "value": "€7,577",
     "year": "2025",
     "confidence": "official",
     "source": {

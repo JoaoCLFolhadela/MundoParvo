@@ -61,7 +61,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure. Still the highest rate in the EU, though far below its 26% peak of 2013. Youth unemployment is roughly double.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Tourism is counted as a service export and brings in tens of billions of euros a year.' },
-      { ...shared['Public debt'], note: 'General government debt, Eurostat definition.' },
+      { ...shared['Public debt'], note: 'General government gross debt, IMF figure.' },
       {
         label: 'Budget balance',
         value: '−2.4% deficit',

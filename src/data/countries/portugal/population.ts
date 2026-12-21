@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const INE_POP_2025: Source = {
   name: 'INE via ECO News (Jun 2026)',
@@ -11,10 +12,6 @@ const INE_AGE_2025: Source = {
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const INE_LIFE_2025: Source = {
-  name: 'INE via RTP (Oct 2026)',
-  url: 'https://www.rtp.pt/noticias/pais/esperanca-de-vida-a-nascenca-aumenta-mais-de-tres-meses-no-trienio-2023-2025_n1775612',
 };
 const GOV_MIN_WAGE_2026: Source = {
   name: 'Government of Portugal',
@@ -72,7 +69,7 @@ export const population: StatSection[] = [
       livingTier: true,
       stats: [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.892', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '81.85 years', year: '2023–25', confidence: 'official', note: 'Men 79.22, women 84.26.', source: INE_LIFE_2025 },
+        { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. INE counts three years together, 2023 to 2025, and gives 81.85: men 79.22, women 84.26.' },
         { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
         { label: 'Monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
         { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },

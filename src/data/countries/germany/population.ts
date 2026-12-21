@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const DESTATIS_POP_TABLE_2025: Source = {
   name: 'Destatis, population by nationality and sex 2025',
@@ -11,10 +12,6 @@ const DESTATIS_POP_2025: Source = {
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const DESTATIS_LIFE_2025: Source = {
-  name: 'Destatis press release (Jul 2026)',
-  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_236_12621.html',
 };
 const GOV_MIN_WAGE_2026: Source = {
   name: 'Federal Government of Germany',
@@ -73,7 +70,7 @@ export const population: StatSection[] = [
       livingTier: true,
       stats: [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '81.4 years', year: '2025', confidence: 'computed', note: '(79.1 men + 83.6 women) ÷ 2; Destatis gives no combined figure. Both are record highs.', source: DESTATIS_LIFE_2025 },
+        { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. Destatis for 2025: men 79.1, women 83.6, both record highs.' },
         { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
         { label: 'Monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
         { label: 'At risk of poverty', value: '16.1%', year: '2025', confidence: 'official', note: 'About 13.3 M people; line is €1,446/month for one person. Up from 15.5%.', source: DESTATIS_POVERTY_2025 },

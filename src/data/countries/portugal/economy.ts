@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons / Wikipedia, shown to identify each firm
 import galpLogo from './logos/galp.svg';
@@ -7,11 +8,6 @@ import edpLogo from './logos/edp.png';
 const INE_GDP_2025: Source = {
   name: 'INE via RTP (Feb 2026)',
   url: 'https://www.rtp.pt/noticias/economia/ine-confirma-que-economia-portuguesa-cresceu-19-em-2025_n1721966',
-};
-
-const INE_ANNUAL_2025: Source = {
-  name: 'INE annual national accounts, via GEE (Mar 2026)',
-  url: 'https://www.gee.gov.pt/pt/docs/publicacoes/estatisticas-de-conjuntura/contas-nacionais-trimestrais-economicas/2026-11/10527-etc-contas-nacionais-trimestrais-economicas-dados-anuais-2016-a-2025/file',
 };
 
 const INE_JOBS_2025: Source = {
@@ -79,21 +75,8 @@ export const economy: StatSection[] = [
     {
       title: 'Treasury',
       stats: [
-        {
-          label: 'GDP', indicator: 'gdp',
-          value: '€306.7 bn',
-          year: '2025',
-          confidence: 'official',
-          note: '€306,738 million at current prices, up 5.9% on 2024.',
-          source: INE_ANNUAL_2025,
-        },
-        {
-          label: 'GDP per capita', indicator: 'gdpPerCapita',
-          value: '€26,850',
-          year: '2025',
-          confidence: 'computed',
-          note: '€306,738 million ÷ 11,424,031 people (end of 2025).',
-        },
+        { ...shared['GDP'], note: 'Current prices, up 6.0% on 2024 (€291.2 bn). INE’s first estimate was €306.7 billion.' },
+        { ...shared['GDP per capita'], note: 'GDP divided by residents in mid-2025 (11.41 million).' },
         {
           label: 'GDP growth', indicator: 'gdpGrowth',
           value: '+1.9%',
@@ -118,14 +101,7 @@ export const economy: StatSection[] = [
           note: 'Yearly average of the national CPI, down from 2.4% in 2024. The EU-harmonised index (HICP) averaged about 2.2% (bank estimate, not checked against Eurostat).',
           source: INE_CPI_2025,
         },
-        {
-          label: 'Exports', indicator: 'exports',
-          value: '43.6% of GDP',
-          year: '2025',
-          confidence: 'computed',
-          note: 'Goods and services exports of €133.9 bn ÷ GDP of €306.7 bn (INE annual accounts).',
-          source: INE_ANNUAL_2025,
-        },
+        { ...shared['Exports'], note: 'Goods and services.' },
         {
           label: 'Public debt', indicator: 'debt',
           value: '89.7% of GDP',
@@ -329,7 +305,7 @@ export const economy: StatSection[] = [
           value: '28% of GDP',
           year: '2025',
           confidence: 'computed',
-          note: '(€36.0 + 19.5 + 15.6 + 11.4 + 3.7 bn) = €86.2 bn in worldwide sales ÷ GDP of €306.7 bn. Much is earned abroad. The top 5,000 firms together sell more than GDP (105%, Iberinform 2024); stock-market (PSI) firms sell 29% of GDP (ECO).',
+          note: '(€36.0 + 19.5 + 15.6 + 11.4 + 3.7 bn) = €86.2 bn in worldwide sales ÷ GDP of €308.5 bn. Much is earned abroad. The top 5,000 firms together sell more than GDP (105%, Iberinform 2024); stock-market (PSI) firms sell 29% of GDP (ECO).',
           source: INE_GDP_2025,
         },
         {

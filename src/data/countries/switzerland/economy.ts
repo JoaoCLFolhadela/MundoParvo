@@ -15,11 +15,6 @@ const EUROSTAT_NA: Source = {
 
 
 
-const FDF_DEBT: Source = {
-  name: 'Federal Department of Finance, federal debt',
-  url: 'https://www.efd.admin.ch/en/federal-debt',
-};
-
 const EUROSTAT_GOV: Source = {
   name: 'Eurostat, general government main aggregates (gov_10a_main), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table',
@@ -80,14 +75,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
       { ...shared['Exports'] },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '40.7% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government gross debt (IMF definition, CHF 353.2 bn, expected figure). The Confederation alone has net debt of 16.1% of GDP, and a constitutional "debt brake" caps spending.',
-        source: FDF_DEBT,
-      },
+      { ...shared['Public debt'], note: 'IMF figure for general government gross debt. The Swiss finance department expected 40.7% (CHF 353.2 bn). The Confederation alone has net debt of 16.1% of GDP, and a constitutional "debt brake" caps spending.' },
       {
         label: 'Budget balance',
         value: '+0.2% surplus',
@@ -176,10 +164,10 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '38,026 kWh',
-        year: '2024',
+        value: '35,770 kWh',
+        year: '2023',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 38,026 kWh.',
         source: OWID_ENERGY,
       },
       {

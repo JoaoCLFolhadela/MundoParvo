@@ -256,10 +256,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '22% of GDP',
+        value: '21% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€1.81 + 0.63 + 0.51 + 0.43 + 0.33 bn) = €3.70 bn in sales ÷ GDP of €17 bn. Johnson Matthey\'s figure includes pass-through metals, so the share overstates its real weight.',
+        note: '(€1.81 + 0.63 + 0.51 + 0.43 + 0.33 bn) = €3.70 bn in sales ÷ GDP of €18 bn. Johnson Matthey\'s figure includes pass-through metals, so the share overstates its real weight.',
         source: { name: 'Biznis Mreza, Top 500 by revenue 2025; GDP from World Bank', url: BIZ },
       },
       {
