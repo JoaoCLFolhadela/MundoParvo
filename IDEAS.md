@@ -18,6 +18,12 @@ Picture layers (finer than one colour per country): "Where people live" is done
 (`src/data/density.ts`, `npm run density`). Candidates next: night lights, terrain and rivers,
 languages, religions, climate zones, historical empires.
 
+## Wealth per adult (Economy tab + map mode)
+GDP per capita is what a country makes in a year. Wealth is what people own (homes, savings,
+shares, minus debts). Add "Wealth per adult" (mean and median) as its own stat and map mode.
+Source candidates: UBS Global Wealth Report (yearly, about 56 markets with full detail) or the
+World Inequality Database (wid.world, net personal wealth per adult, most countries).
+
 ## Famous people layer (God mode)
 A God mode layer showing the most famous people from each country (not started yet).
 Open questions: which category tab it lives in (People or Culture), how "famous" is measured

@@ -61,7 +61,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
   { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
 
-  { id: 'gdpPerCapita', label: 'Wealth per capita', category: 'economy', icon: 'coins' },
+  { id: 'gdpPerCapita', label: 'GDP per capita', category: 'economy', icon: 'coins' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },

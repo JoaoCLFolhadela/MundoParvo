@@ -305,19 +305,14 @@ button { font: inherit; cursor: pointer; }
 .src-name { font-size: 0.85rem; font-style: italic; color: #6b2a1d; text-decoration: none; border-bottom: 1px dotted; align-self: flex-start; }
 a.src-name:hover { color: #a33b25; }
 
-/* Fact of the day: a small unrolled scroll under the header */
+/* Fact of the day: folded behind a small button beside the trends button; opens as a little scroll */
 .fact {
-  position: relative; margin: 0.95rem 0.9rem 0; padding: 0.45rem 0.8rem 0.5rem;
+  margin: 0.5rem 0.9rem 0; padding: 0.4rem 0.8rem 0.45rem;
   background: linear-gradient(180deg, #f6ecd2, #e6d6ae);
   border: 1px solid var(--bronze-dark);
   box-shadow: inset 0 0 12px rgba(110,75,30,0.25), 0 2px 4px rgba(0,0,0,0.15);
 }
-.fact-label {
-  position: absolute; top: -0.6rem; left: 0.7rem; padding: 0 0.45rem;
-  font-family: var(--display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: #fbf3dd; background: #6b2a1d; border: 1px solid var(--bronze);
-}
-.fact p { margin: 0.2rem 0 0; font-style: italic; line-height: 1.3; }
+.fact p { margin: 0; font-style: italic; line-height: 1.3; }
 
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 0.3rem; border-left: 2px solid var(--bronze-dark); }
@@ -510,7 +505,6 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .glance-stats { display: grid; grid-template-columns: 1fr auto; gap: 0.05rem 0.6rem; margin: 0; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); }
 .glance-stats dt { color: var(--ink-soft); }
 .glance-stats dd { margin: 0; font-weight: 600; text-align: right; }
-.map-tooltip .glance-fact { margin: 0; font-style: italic; line-height: 1.25; font-size: 0.82rem; color: var(--ink-soft); }
 .map-tooltip .glance-cta { font-family: var(--display); font-style: normal; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b2a1d; }
 .glance-mode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.25rem 0.4rem; background: rgba(122,90,34,0.14); border: 1px solid rgba(122,90,34,0.4); }
 .map-tooltip .glance-mode span { font-style: normal; color: var(--ink-soft); flex-basis: 100%; font-size: 0.78rem; }
@@ -679,14 +673,25 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .overview-hint { margin: 0.9rem 0 0; text-align: center; font-style: italic; color: var(--ink-soft); font-size: 0.92rem; }
 
 .stat-line > .laurel { flex: none; align-self: center; }
+.head-actions { display: flex; gap: 0.4rem; margin: 0.6rem 0.9rem 0; }
 .trends-btn {
-  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-  margin: 0.6rem 0.9rem 0; padding: 0.35rem;
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.35rem;
   font-family: var(--display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze));
   border: 1px solid var(--bronze-dark); box-shadow: inset 0 1px 0 #fff6, 0 2px 4px rgba(0,0,0,0.25);
 }
 .trends-btn:hover { filter: brightness(1.08); }
+.fact-btn {
+  flex: none; display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem;
+  font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fbf3dd; background: #6b2a1d; border: 1px solid var(--bronze-dark);
+  box-shadow: inset 0 1px 0 #fff3, 0 2px 4px rgba(0,0,0,0.25);
+}
+@media (max-width: 560px) { .fact-btn .fact-long, .trends-btn .trends-open { display: none; } }
+.fact-btn:hover { filter: brightness(1.15); }
+.fact-btn.open { background: #4e1d13; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4); }
+.fact-btn svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .trends-btn svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Rank under the stat's name */
