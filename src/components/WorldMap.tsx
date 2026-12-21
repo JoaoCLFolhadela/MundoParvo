@@ -8,7 +8,9 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
-import { factOfTheDay } from '../data/factOfTheDay';
+import { ledgerStat } from '../data/ledgerStats';
+import { convertText } from '../data/money';
+import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
@@ -170,7 +172,20 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
   const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
-  const fact = profile ? factOfTheDay(profile) : null;
+  // Charted lands: show the ledger's own figures, so the card always matches the panel
+  const [ledger, setLedger] = useState<{ id: string; c: CountryProfile | null } | null>(null);
+  useEffect(() => {
+    if (!profile) return;
+    let live = true;
+    loadCountry(hover.id).then((c) => live && setLedger({ id: hover.id, c }));
+    return () => { live = false; };
+  }, [hover.id, profile]);
+  const book = profile && ledger?.id === hover.id ? ledger.c : null;
+  const ready = !profile || ledger?.id === hover.id;
+  const text = (key: string, value: number, unit: Parameters<typeof formatValue>[1]) => {
+    const s = book && ledgerStat(book, key);
+    return s ? convertText(s.value, money) : formatValue(value, unit, false, money);
+  };
   const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
   const left = Math.min(hover.x + 14, window.innerWidth - 270);
@@ -187,7 +202,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {m && (
         <div className="glance-mode">
           <span>{m.label}</span>
-          <b>{m.value === 0 && isTrivia(mode) ? 'None' : formatValue(m.value, m.unit, false, money)}</b>
+          <b>{m.value === 0 && isTrivia(mode) ? 'None' : text(layer, m.value, m.unit)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
           {names && <i className="glance-names">{listNames(names)}</i>}
         </div>
@@ -216,13 +231,12 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           <b>{Math.round(pop.value / area.value).toLocaleString('en-GB')}</b>
         </div>
       )}
-      {(pop || gdp) && (
+      {ready && (pop || gdp) && (
         <dl className="glance-stats">
-          {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>GDP per capita</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
+          {pop && <><dt>People</dt><dd>{text('population', pop.value, 'count')}</dd></>}
+          {gdp && <><dt>GDP per capita</dt><dd>{text('gdpPerCapita', gdp.value, 'eur')}</dd></>}
         </dl>
       )}
-      {fact && <p className="glance-fact">{fact}</p>}
       {profile && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
