@@ -11,6 +11,7 @@ import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
 import { useMoney } from '../hooks/useCurrency';
 import { convertText } from '../data/money';
+import { ledgerStats } from '../data/ledgerStats';
 import { RankLaurel } from './RankLaurel';
 import { SourcesView } from './SourcesView';
 import { ReligionToken } from './ReligionIcons';
@@ -667,7 +668,7 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
 function OverviewView({ country }: { country: CountryProfile }) {
   const [open, setOpen] = useState<IndicatorKey | null>(null);
-  const all = [...country.economy, ...country.population, ...country.geography.sections, country.culture.customs].flatMap((s) => s.stats ?? []);
+  const all = ledgerStats(country);
   const byLabel = (l: string) => all.find((s) => s.label === l);
   const p = country.politics;
   const facts: [string, string][] = [

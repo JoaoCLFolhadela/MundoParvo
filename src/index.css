@@ -505,7 +505,6 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .glance-stats { display: grid; grid-template-columns: 1fr auto; gap: 0.05rem 0.6rem; margin: 0; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); }
 .glance-stats dt { color: var(--ink-soft); }
 .glance-stats dd { margin: 0; font-weight: 600; text-align: right; }
-.map-tooltip .glance-fact { margin: 0; font-style: italic; line-height: 1.25; font-size: 0.82rem; color: var(--ink-soft); }
 .map-tooltip .glance-cta { font-family: var(--display); font-style: normal; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b2a1d; }
 .glance-mode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.25rem 0.4rem; background: rgba(122,90,34,0.14); border: 1px solid rgba(122,90,34,0.4); }
 .map-tooltip .glance-mode span { font-style: normal; color: var(--ink-soft); flex-basis: 100%; font-size: 0.78rem; }
