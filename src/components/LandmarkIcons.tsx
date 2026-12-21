@@ -15,6 +15,7 @@ const LANDMARK_INK: Record<LandmarkKind, { field: string; rim: string }> = {
   holy: { field: '#5a3a2a', rim: '#ecc996' },
   ancient: { field: '#7a6a52', rim: '#e6dcc4' },
   seat: { field: '#5b2346', rim: '#e9b8d4' },
+  battle: { field: '#38404c', rim: '#e2c98a' },
 };
 
 const GLYPH = '#f6ecd2';
@@ -107,6 +108,14 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
           <path d="M-6.4,5.2 L6.4,5.2 L6.4,6.6 L-6.4,6.6Z" />
         </g>
       );
+    case 'battle':
+      // Two crossed swords, hilts down
+      return (
+        <g fill={GLYPH}>
+          <g transform="rotate(40)"><Sword /></g>
+          <g transform="rotate(-40)"><Sword /></g>
+        </g>
+      );
     case 'palace':
       // A domed hall with a colonnade
       return (
@@ -119,6 +128,18 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
         </g>
       );
   }
+}
+
+/** One sword, point up, centred on its blade, for the battle glyph */
+function Sword() {
+  return (
+    <>
+      <path d="M0,-7 L0.85,-5.8 L0.85,2.4 L-0.85,2.4 L-0.85,-5.8Z" />
+      <rect x={-2.7} y={2.4} width={5.4} height={1.1} rx={0.45} />
+      <rect x={-0.55} y={3.5} width={1.1} height={2.3} />
+      <circle cy={6.4} r={0.95} />
+    </>
+  );
 }
 
 /** A holy site's medallion takes its faith's ink from the Religion map, so the two read together */
@@ -164,6 +185,36 @@ export function RouteBadge({ size = 16 }: { size?: number }) {
       <circle r={7.6} fill="none" stroke={ink.rim} strokeWidth={0.5} strokeOpacity={0.7} />
       <path d="M-5.2,5.6 C-1,4.6 -5.4,1 -1.4,-0.4 C1.8,-1.6 0.4,-3.4 3,-4" fill="none" stroke={GLYPH} strokeWidth={1.3} strokeDasharray="1.6 1.3" strokeLinecap="round" />
       <path d="M2.2,-4.2 L4.4,-6.6 L6.6,-4.2 L6.6,-2.4 L2.2,-2.4Z" fill="#f3b64a" />
+    </svg>
+  );
+}
+
+/** Wars of today: a crimson medallion with an assault rifle, the badge for war zones on buttons, cards and the map. */
+export const WAR_INK = { field: '#6e1a12', rim: '#f2a36b' };
+export function WarMedallion() {
+  return (
+    <g>
+      <circle cy={1.2} r={10} fill="#000" fillOpacity={0.35} />
+      <circle className="pin-rim" r={9.5} fill={WAR_INK.field} stroke={WAR_INK.rim} strokeWidth={1.3} />
+      <circle r={7.6} fill="none" stroke={WAR_INK.rim} strokeWidth={0.5} strokeOpacity={0.7} />
+      {/* An assault rifle, muzzle raised: wooden stock and handguard, curved magazine */}
+      <g transform="rotate(-24) translate(0,-0.6)">
+        <path d="M-7.4,-0.5 L-3.7,-1.3 L-3.7,0.5 L-6.9,2.1 L-7.5,1.6Z" fill="#c98a4a" />
+        <rect x={-3.8} y={-1.5} width={5.6} height={1.9} rx={0.3} fill={GLYPH} />
+        <rect x={1.7} y={-1.05} width={2.4} height={1.3} rx={0.3} fill="#c98a4a" />
+        <rect x={1.7} y={-1.65} width={3.2} height={0.55} fill={GLYPH} />
+        <rect x={4.0} y={-0.95} width={3.6} height={0.55} fill={GLYPH} />
+        <rect x={6.6} y={-1.85} width={0.45} height={0.95} fill={GLYPH} />
+        <path d="M-0.5,0.4 L0.9,0.4 Q1.3,2.3 2.5,3.5 L1.1,4.2 Q-0.2,2.6 -0.5,0.4Z" fill={GLYPH} />
+        <path d="M-2.9,0.4 L-1.9,0.4 L-2.3,2.7 L-3.4,2.7Z" fill={GLYPH} />
+      </g>
+    </g>
+  );
+}
+export function WarBadge({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="-11 -11 22 22" aria-hidden className="landmark-badge">
+      <WarMedallion />
     </svg>
   );
 }
