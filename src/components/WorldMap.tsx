@@ -219,7 +219,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
       {(pop || gdp) && (
         <dl className="glance-stats">
           {pop && <><dt>People</dt><dd>{formatValue(pop.value, 'count')}</dd></>}
-          {gdp && <><dt>Wealth per capita</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
+          {gdp && <><dt>GDP per capita</dt><dd>{formatValue(gdp.value, 'eur', false, money)}</dd></>}
         </dl>
       )}
       {fact && <p className="glance-fact">{fact}</p>}
