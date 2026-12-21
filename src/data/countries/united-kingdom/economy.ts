@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import hsbcLogo from './logos/hsbc.svg';
@@ -8,24 +9,9 @@ const ONS_GDP_2025: Source = {
   url: 'https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ybha/ukea',
 };
 
-const ONS_BLUE_BOOK_2026: Source = {
-  name: 'ONS, UK National Accounts: The Blue Book 2026',
-  url: 'https://www.ons.gov.uk/economy/grossdomesticproductgdp/compendium/unitedkingdomnationalaccountsthebluebook/2026/nationalaccountsataglance',
-};
-
 const ONS_POP_2025: Source = {
   name: 'ONS, population estimates for the UK, mid-2025 (Oct 2026)',
   url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025',
-};
-
-const ONS_UNEMPLOYMENT_2025: Source = {
-  name: 'ONS, unemployment rate aged 16+ (MGSX), annual',
-  url: 'https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms',
-};
-
-const ONS_CPI_2025: Source = {
-  name: 'ONS, CPI annual rate (D7G7), annual',
-  url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23',
 };
 
 const WIKI_ECONOMY: Source = {
@@ -86,46 +72,11 @@ export const economy: StatSection[] = [
           note: '€3,548 billion ÷ 69.48 million people (mid-2025).',
           source: ONS_POP_2025,
         },
-        {
-          label: 'GDP growth', indicator: 'gdpGrowth',
-          value: '+1.2%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Real GDP per head grew 0.9%. Blue Book 2026 revised the earlier estimates.',
-          source: ONS_BLUE_BOOK_2026,
-        },
-        {
-          label: 'Unemployment', indicator: 'unemployment',
-          value: '4.9%',
-          year: '2025',
-          confidence: 'official',
-          note: 'ILO measure, ages 16 and over, up from 4.3% in 2024. It ended the year higher: 5.2% in October to December 2025.',
-          source: ONS_UNEMPLOYMENT_2025,
-        },
-        {
-          label: 'Inflation', indicator: 'inflation',
-          value: '3.4%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Annual CPI rate for 2025, up from 2.5% in 2024; the December 2025 rate was also 3.4%.',
-          source: ONS_CPI_2025,
-        },
-        {
-          label: 'Exports', indicator: 'exports',
-          value: '30.6% of GDP',
-          year: '2025',
-          confidence: 'computed',
-          note: 'Goods and services: £931.7 billion ÷ GDP of £3,044.6 billion. Services are a large part of it; financial services alone sold £105.1 bn abroad.',
-          source: WIKI_ECONOMY,
-        },
-        {
-          label: 'Public debt', indicator: 'debt',
-          value: '93.8% of GDP',
-          year: '2026',
-          confidence: 'official',
-          note: 'Public sector net debt at the end of March 2026: £2,910.8 billion (provisional, excluding public sector banks).',
-          source: ONS_PSF_MARCH_2026,
-        },
+        { ...shared['GDP growth'], note: 'World Bank figure. The ONS Blue Book 2026 revised growth to 1.2%, and to 0.9% per head.' },
+        { ...shared['Unemployment'], note: 'World Bank (ILO) figure. The ONS rate for ages 16 and over was 4.9%, up from 4.3% in 2024, and ended the year at 5.2% (October to December 2025).' },
+        { ...shared['Inflation'], note: 'World Bank figure. The ONS consumer price index (CPI) rose 3.4% in 2025, up from 2.5% in 2024.' },
+        { ...shared['Exports'], note: 'Goods and services. Services are a large part of it; financial services alone sold £105.1 bn abroad.' },
+        { ...shared['Public debt'], note: 'IMF figure for gross debt, counted the same way for every country. The UK usually quotes net debt, which is lower: 93.8% of GDP, or £2,910.8 billion, at the end of March 2026 (provisional, excluding public sector banks).' },
         {
           label: 'Budget balance',
           value: '−4.3% deficit',

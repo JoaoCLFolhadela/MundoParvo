@@ -156,10 +156,10 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '59,048 kWh',
-        year: '2024',
+        value: '56,680 kWh',
+        year: '2023',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. Among the highest in Europe: cheap fuel sold to drivers from neighbouring countries and a big steel industry count here.',
+        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 59,048 kWh. Among the highest in Europe: cheap fuel sold to drivers from neighbouring countries and a big steel industry count here.',
         source: OWID_ENERGY,
       },
       {

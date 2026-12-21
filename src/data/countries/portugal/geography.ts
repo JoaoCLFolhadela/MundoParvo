@@ -1,4 +1,5 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const INE_AREA: Source = {
   name: 'INE, Portugal in Figures 2017',
@@ -38,11 +39,6 @@ const IPMA_2025: Source = {
 const IPMA_LISBON_9120: Source = {
   name: 'IPMA climate normals 1991–2020, Lisboa (Gago Coutinho)',
   url: 'https://www.ipma.pt/bin/file.data/climate-normal/cn_91-20_LISBOA_GAGO_COUTINHO.pdf',
-};
-
-const PORDATA_FOREST: Source = {
-  name: 'Eurostat via PORDATA',
-  url: 'https://www.pordata.pt/en/europe/forest+area+in+the+total+area+of+the+country+(percentage)-3626',
 };
 
 
@@ -204,15 +200,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '36.3%',
-          year: '2023',
-          confidence: 'official',
-          note: 'Share of total area. Forest is the main land use on the mainland.',
-          source: PORDATA_FOREST,
-        },
+        { ...shared['Forest cover'], note: 'World Bank figure, share of land. Eurostat gave 36.3% of total area for 2023. Forest is the main land use on the mainland.' },
         {
           label: 'Commonest tree',
           value: 'Eucalyptus',

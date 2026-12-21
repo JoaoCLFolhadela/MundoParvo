@@ -62,7 +62,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'Among the highest in the EU in 2025; the labour-force-survey rate is used here.' },
       { ...shared['Inflation'] },
       { ...shared['Exports'] },
-      { ...shared['Public debt'], note: 'General government gross debt, Maastricht definition. Rising since 2020 as the state runs deficits, and above the EU limit of 60%.' },
+      { ...shared['Public debt'], note: 'General government gross debt, IMF figure. Rising since 2020 as the state runs deficits, and above the EU limit of 60%.' },
       {
         label: 'Budget balance',
         value: '−3.8% deficit',

@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import volkswagenLogo from './logos/volkswagen.svg';
@@ -21,24 +22,9 @@ const DESTATIS_DEFICIT_2025: Source = {
   url: 'https://www.destatis.de/EN/Press/2026/02/PE26_060_813.html',
 };
 
-const BUNDESBANK_DEBT_2025: Source = {
-  name: 'Deutsche Bundesbank (Mar 2026)',
-  url: 'https://www.bundesbank.de/en/press/press-releases/deutsche-staatsschulden-992720',
-};
-
-const DESTATIS_JOBS_2025: Source = {
-  name: 'Destatis (Jan 2026)',
-  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_001_13321.html',
-};
-
 const DESTATIS_CPI_2025: Source = {
   name: 'Destatis (Jan 2026)',
   url: 'https://www.destatis.de/EN/Press/2026/01/PE26_019_611.html',
-};
-
-const DESTATIS_TRADE_2025: Source = {
-  name: 'Destatis, foreign-trade ratios (May 2026)',
-  url: 'https://www.destatis.de/DE/Themen/Wirtschaft/Globalisierungsindikatoren/Tabellen/01_02_03_AH.html',
 };
 
 const DESTATIS_POP_2025: Source = {
@@ -113,14 +99,7 @@ export const economy: StatSection[] = [
           note: 'First growth after two weak years; 2024 was revised to zero growth.',
           source: DESTATIS_GROWTH_2025,
         },
-        {
-          label: 'Unemployment', indicator: 'unemployment',
-          value: '3.5%',
-          year: '2025',
-          confidence: 'official',
-          note: 'International (ILO) measure, up from 3.1%: about 1.7 million people. The national register counts more: 6.3% (2.95 million, Federal Employment Agency).',
-          source: DESTATIS_JOBS_2025,
-        },
+        { ...shared['Unemployment'], note: 'World Bank (ILO) figure. Destatis gives 3.5%, about 1.7 million people, up from 3.1%. The national register counts more: 6.3% (2.95 million, Federal Employment Agency).' },
         {
           label: 'Inflation', indicator: 'inflation',
           value: '2.2%',
@@ -129,22 +108,8 @@ export const economy: StatSection[] = [
           note: 'Yearly average of the national consumer price index.',
           source: DESTATIS_CPI_2025,
         },
-        {
-          label: 'Exports', indicator: 'exports',
-          value: '35.0% of GDP',
-          year: '2025',
-          confidence: 'official',
-          note: 'Goods only (foreign-trade statistics), down from 41.1% in 2022. Services would add more.',
-          source: DESTATIS_TRADE_2025,
-        },
-        {
-          label: 'Public debt', indicator: 'debt',
-          value: '63.5% of GDP',
-          year: '2025',
-          confidence: 'official',
-          note: '€2.84 trillion, up €144 bn in a year (62.2% in 2024).',
-          source: BUNDESBANK_DEBT_2025,
-        },
+        { ...shared['Exports'], note: 'Goods and services. Goods alone are 35.0% of GDP (Destatis), down from 41.1% in 2022.' },
+        { ...shared['Public debt'], note: 'General government gross debt, IMF figure. Eurostat gives 62.8% (October 2026).' },
         {
           label: 'Budget balance',
           value: '−2.7% deficit',

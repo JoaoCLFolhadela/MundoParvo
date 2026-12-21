@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
 const EUROSTAT_GDP: Source = {
@@ -8,14 +9,6 @@ const EUROSTAT_GDP: Source = {
 const EUROSTAT_GDP_PC: Source = {
   name: 'Eurostat, GDP per capita (nama_10_pc), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table',
-};
-const EUROSTAT_UNEMP: Source = {
-  name: 'Eurostat, unemployment rate by sex and age (une_rt_a), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table',
-};
-const EUROSTAT_HICP: Source = {
-  name: 'Eurostat, HICP annual average rate of change (prc_hicp_aind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table',
 };
 const EUROSTAT_GOV: Source = {
   name: 'Eurostat, government deficit and debt (gov_10dd_edpt1), 2025',
@@ -83,22 +76,8 @@ export const economy: StatSection[] = [
         note: 'Volume change on 2024, after two years of contraction in 2023 and 2024.',
         source: EUROSTAT_GDP,
       },
-      {
-        label: 'Unemployment', indicator: 'unemployment',
-        value: '5.7%',
-        year: '2025',
-        confidence: 'official',
-        note: 'International (ILO) measure, ages 15–74. The national register of the Public Employment Service (AMS) counts jobless people differently and gives a higher rate.',
-        source: EUROSTAT_UNEMP,
-      },
-      {
-        label: 'Inflation', indicator: 'inflation',
-        value: '3.6%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Yearly average of the harmonised index (HICP); well above the euro-area average, driven by services and food.',
-        source: EUROSTAT_HICP,
-      },
+      { ...shared['Unemployment'], note: 'World Bank (ILO) figure. Eurostat gives 5.7% for ages 15 to 74. The national register of the Public Employment Service (AMS) counts jobless people differently and gives a higher rate.' },
+      { ...shared['Inflation'], note: 'World Bank figure, from the national price index. The harmonised EU index (HICP) gives 3.6%, well above the euro-area average, driven by services and food.' },
       {
         label: 'Exports', indicator: 'exports',
         value: '54.9% of GDP',
@@ -200,10 +179,10 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '45,208 kWh',
-        year: '2024',
+        value: '43,150 kWh',
+        year: '2023',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 45,208 kWh.',
         source: OWID_ENERGY,
       },
       {

@@ -1,3 +1,5 @@
+import { latest, rankIn, type IndicatorData } from './indicators';
+import { ledgerStats } from './ledgerStats';
 import type { CountryProfile, StatSection } from './types';
 
 /**
@@ -167,5 +169,40 @@ export function checkLedger(c: CountryProfile): string[] {
   atLeast('Land › landscapes', c.geography.landscapes?.length ?? 0, L.min.landscapes);
   if (!c.geography.climateNormals) out.push('Land: no climate chart');
   atLeast('Fact of the day pool', c.facts.length, L.min.facts);
+  return out;
+}
+
+/** The number a value shows ("€1.69 trillion" → 1.69e12), and half the step it is rounded to. */
+export function shownNumber(value: string): { n: number; half: number } | null {
+  const m = value.replace(/−/g, '-').replace(/(\d),(?=\d{3})/g, '$1').match(/-?(\d+)(?:\.(\d+))?/);
+  if (!m) return null;
+  const unit = /trillion|tn\b/.test(value) ? 1e12 : /billion|bn\b/.test(value) ? 1e9 : /million/.test(value) ? 1e6 : 1;
+  const step = m[2] ? 10 ** -m[2].length : 10 ** (m[1].match(/0+$/)?.[0].length ?? 0);
+  return { n: Number(m[0]) * unit, half: (step * unit) / 2 };
+}
+
+/**
+ * Ranked rows whose number does not belong to the rank beside it. The rank comes from the world series,
+ * so the shown number must be that series' figure, or a national one close enough to hold the same rank.
+ */
+export function checkRanks(c: CountryProfile, data: IndicatorData): string[] {
+  const out: string[] = [];
+  for (const s of ledgerStats(c)) {
+    const series = s.indicator && data.indicators[s.indicator]?.series[c.iso3];
+    const last = series && latest(series);
+    if (!s.indicator || !last) continue;
+    const [year, world] = last;
+    const shown = shownNumber(s.value);
+    if (!shown) {
+      out.push(`${s.label}: no number in "${s.value}" to rank`);
+      continue;
+    }
+    // The series figure itself, rounded for the ledger (series keep 4 significant digits)
+    if (Math.abs(shown.n - world) <= shown.half * 1.001 + Math.abs(world) * 0.0005) continue;
+    const swapped = { ...data.indicators[s.indicator], series: { ...data.indicators[s.indicator].series, [c.iso3]: [[year, shown.n] as [number, number]] } };
+    const rank = rankIn(data, s.indicator, c.iso3, year)?.rank;
+    const own = rankIn({ ...data, indicators: { [s.indicator]: swapped } }, s.indicator, c.iso3, year)?.rank;
+    if (rank !== own) out.push(`${s.label}: shows ${s.value} (would be ${own}) but is ranked ${rank} on ${world} (${year})`);
+  }
   return out;
 }

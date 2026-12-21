@@ -64,3 +64,18 @@ Two ledgers side by side, with the trends chart showing both lines.
 ## More behaviour measures
 Add to "Temperament": trust in other people (World Values Survey), hours worked (OECD),
 volunteering or giving (World Giving Index).
+
+## Search for a country
+A small search box in the top bar: type a name, pick it, and the map flies there and opens the ledger.
+Helps most with tiny countries (Malta, Luxembourg) that are hard to hit on a phone, and gives keyboard
+users a way in, since the map itself can't be reached with the Tab key.
+
+## Share a country
+Give each country its own link (e.g. `#/portugal`, perhaps with the open tab), so it can be sent to someone,
+bookmarked, and stepped through with the browser's back button.
+
+## Camera for countries that cross the map's edge
+Clicking the USA, Russia, New Zealand or Fiji flies to the wrong place: part of the country lies across the
+180° line, so its bounding box spans the whole map (`path.bounds` in the fly-to effect of `WorldMap.tsx`).
+Fix: frame the largest piece of land instead of the whole outline. France also zooms far out, because of French
+Guiana, the Caribbean islands and Réunion; that one is known and can stay as it is.

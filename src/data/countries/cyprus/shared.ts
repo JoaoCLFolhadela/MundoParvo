@@ -5,7 +5,7 @@ export const shared: Record<string, Stat> = {
   "GDP": {
     "label": "GDP",
     "indicator": "gdp",
-    "value": "€36 bn",
+    "value": "€38 bn",
     "year": "2025",
     "confidence": "official",
     "source": {
@@ -16,7 +16,7 @@ export const shared: Record<string, Stat> = {
   "GDP per capita": {
     "label": "GDP per capita",
     "indicator": "gdpPerCapita",
-    "value": "€36,970",
+    "value": "€38,830",
     "year": "2025",
     "confidence": "official",
     "source": {
@@ -60,7 +60,7 @@ export const shared: Record<string, Stat> = {
   "Exports": {
     "label": "Exports",
     "indicator": "exports",
-    "value": "98% of GDP",
+    "value": "99% of GDP",
     "year": "2025",
     "confidence": "official",
     "source": {
@@ -71,12 +71,12 @@ export const shared: Record<string, Stat> = {
   "Public debt": {
     "label": "Public debt",
     "indicator": "debt",
-    "value": "52% of GDP",
+    "value": "55% of GDP",
     "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "Eurostat (gov_10dd_edpt1)",
-      "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table"
+      "name": "IMF World Economic Outlook (GGXWDG_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP"
     }
   },
   "Population": {

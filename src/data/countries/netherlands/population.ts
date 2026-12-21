@@ -1,4 +1,5 @@
 import type { StatSection, Source } from '../../types';
+import { shared } from './shared';
 
 const CBS_NATIONALITY_2026: Source = {
   name: 'Statistics Netherlands (CBS), population by sex, age and nationality, 1 January 2026',
@@ -15,10 +16,6 @@ const EUROSTAT_AGE_2025: Source = {
 const UNDP_HDR_2026: Source = {
   name: 'UNDP Human Development Report 2026',
   url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const CBS_LIFE_2025: Source = {
-  name: 'Statistics Netherlands (CBS), 173 thousand deaths in 2025',
-  url: 'https://www.cbs.nl/en-gb/news/2026/11/173-thousand-deaths-in-2025',
 };
 const GOV_MIN_WAGE_2026: Source = {
   name: 'Government of the Netherlands, minimum wage amounts',
@@ -75,7 +72,7 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.960', year: '2025', confidence: 'official', note: 'Very high; ninth in the world (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-      { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '82.1 years', year: '2025', confidence: 'computed', note: '(80.7 men + 83.5 women) ÷ 2; CBS gives the two sexes separately.', source: CBS_LIFE_2025 },
+      { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. CBS for 2025: men 80.7, women 83.5.' },
       { label: 'Minimum wage', value: '€14.99 / hour', year: '2026', confidence: 'official', note: 'Statutory minimum for adults 21 and over from 1 July 2026 (€14.71 from 1 January). About €2,598 a month for 40 hours a week (×40 h ×52 ÷ 12, computed from the hourly rate).', source: GOV_MIN_WAGE_2026 },
       { label: 'Monthly pay', value: '€3,407', year: '2025', confidence: 'official', note: 'Gross wage per job including paid overtime (€3,375 without), all jobs including part-time ones; 2024 was €3,249. Part-time work is common, so this is lower than a full-time wage.', source: CBS_PAY_2025 },
       { label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official', note: 'Below 60% of median income; the line is €20,680 a year (about €1,723 a month) for one adult. 12.1% in 2024.', source: EUROSTAT_POVERTY_2025 },

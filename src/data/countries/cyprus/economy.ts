@@ -109,34 +109,34 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Power produced', indicator: 'power',
-        value: '5.2 TWh',
+        value: '5.79 TWh',
         year: '2024',
-        confidence: 'estimate',
-        note: 'Electricity generated on the government-controlled grid, which is an island with no cable to any other country. Rounded from OWID/Ember without re-opening the series.',
+        confidence: 'official',
+        note: 'Electricity generated on the island grid, which has no cable to any other country.',
         source: OWID_ENERGY,
       },
       {
         label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,300 kWh',
+        value: '4,263 kWh',
         year: '2024',
-        confidence: 'estimate',
-        note: 'Electricity generated divided by the 983,000 residents of the government-controlled area. Air conditioning and tourists lift use.',
+        confidence: 'computed',
+        note: 'Electricity generated divided by residents, as Our World in Data counts them. Air conditioning and tourists lift use.',
         source: OWID_ENERGY,
       },
       {
         label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '33%',
+        value: '24.0%',
         year: '2024',
-        confidence: 'estimate',
+        confidence: 'official',
         note: 'Share of electricity from solar, wind and biomass. Rooftop solar and net metering have grown fast; cuts of output at midday are common.',
         source: OWID_ENERGY,
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '26,000 kWh',
+        value: '23,880 kWh',
         year: '2023',
-        confidence: 'estimate',
-        note: 'All primary energy, mainly imported oil for power, ships, aircraft and cars, divided by residents. Rounded; unverified.',
+        confidence: 'computed',
+        note: 'All primary energy, mainly imported oil for power, ships, aircraft and cars, divided by residents.',
         source: OWID_ENERGY,
       },
       {
@@ -235,10 +235,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '23% of GDP',
+        value: '22% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€3.4 + 1.5 + 1.24 + 1.12 + 1.04 bn) = €8.3 bn in sales ÷ GDP of €36 bn. Distributors and traders earn almost all of it abroad, and the bank and utility figures are not comparable with sales.',
+        note: '(€3.4 + 1.5 + 1.24 + 1.12 + 1.04 bn) = €8.3 bn in sales ÷ GDP of €38 bn. Distributors and traders earn almost all of it abroad, and the bank and utility figures are not comparable with sales.',
         source: CM_BILLION,
       },
       {
