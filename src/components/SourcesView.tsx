@@ -4,6 +4,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
 import { societySections } from '../data/society';
+import { SourceDot } from './SourceDot';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
 export type SourceTab = 'economy' | 'politics' | 'population' | 'geography' | 'culture' | null;
@@ -122,7 +123,7 @@ export function SourcesView({ country, tab, onClose }: { country: CountryProfile
             {group.entries.map((e, i) => (
               <li key={`${e.label}-${i}`}>
                 <div className="src-line">
-                  {e.confidence && <span className={`seal seal-${e.confidence}`} aria-hidden />}
+                  {e.confidence && <SourceDot c={e.confidence} label={e.label} />}
                   <strong>{e.label}</strong>
                   {e.year && <span className="year">{e.year}</span>}
                 </div>
