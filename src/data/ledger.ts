@@ -115,13 +115,17 @@ function checkSections(where: string, got: StatSection[], want: SectionTemplate[
 /**
  * The only words a climate "Type" may use, so countries can be compared. A country lists one to
  * three, the one covering most of it first. The hover note carries the detail and Köppen codes.
- * Grouped from Köppen: Mediterranean = dry summers (Csa/Csb); Oceanic = mild, rain all year
- * (Cfb/Cfc); Continental = inland, cold winters and warm or hot summers (Dfa/Dfb and inland Cfa/Cfb);
- * Subtropical = mild winters, hot humid summers (Cfa); Subarctic (Dfc); Tundra (ET);
- * Mountain = high ground that is clearly colder than its surroundings; Semi-arid (BS).
+ * The list covers every Köppen group, so it also serves countries outside Europe:
+ * Tropical rainforest (Af); Tropical monsoon (Am); Tropical savanna (Aw/As); Desert (BW);
+ * Semi-arid (BS); Mediterranean (Cs); Subtropical = mild winters, hot humid summers (Cfa/Cwa);
+ * Oceanic = mild, no extremes, incl. tropical highlands (Cfb/Cfc/Cwb/Cwc); Continental = inland,
+ * cold winters and warm or hot summers (Da/Db, and inland Cfa/Cfb with frosty winters);
+ * Subarctic (Dc/Dd); Tundra (ET); Ice cap (EF); Mountain = high ground clearly colder than its
+ * surroundings.
  */
 export const CLIMATE_TYPES = [
-  'Mediterranean', 'Oceanic', 'Continental', 'Subtropical', 'Subarctic', 'Tundra', 'Mountain', 'Semi-arid',
+  'Tropical rainforest', 'Tropical monsoon', 'Tropical savanna', 'Desert', 'Semi-arid',
+  'Mediterranean', 'Subtropical', 'Oceanic', 'Continental', 'Subarctic', 'Tundra', 'Ice cap', 'Mountain',
 ];
 
 function checkClimate(sections: StatSection[], out: string[]) {
