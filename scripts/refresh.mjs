@@ -227,7 +227,10 @@ if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMM
 console.log(`\n${report}`);
 
 if (args.has('--dry-run')) {
-  for (const f of changed) before.get(f) === undefined ? rmSync(f) : writeFileSync(f, before.get(f));
+  for (const f of changed) {
+    if (before.has(f) && before.get(f) !== null) writeFileSync(f, before.get(f));
+    else rmSync(f);
+  }
   console.log('Dry run: every file put back.');
 }
 process.exitCode = check.status !== 0 ? 1 : failed.length ? 2 : 0;
