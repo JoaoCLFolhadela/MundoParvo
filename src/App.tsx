@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { WorldMap } from './components/WorldMap';
 import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
@@ -47,6 +47,7 @@ export default function App() {
     setSelected({ id, name });
     explorer.recordCountry(id);
   };
+  const closeLedger = useCallback(() => setSelected(null), []);
   const openTrends = () => {
     setTrendsOpen(true);
     explorer.recordTrends();
@@ -88,7 +89,7 @@ export default function App() {
         </div>
       </header>
       <main className="stage">
-        <WorldMap selectedId={selected?.id ?? null} onSelect={select} god={god} />
+        <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} />
         {selected && shown && (
           <CountryPanel
             country={shown.profile}

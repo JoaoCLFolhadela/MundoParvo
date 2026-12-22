@@ -1232,3 +1232,92 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) {
   .ledger-toll div { grid-template-columns: 5.6rem 1fr; }
 }
+
+/* ---------- Two layers at once ---------- */
+.mode-buttons button.side0, .mode-buttons button.side1 { color: #fff6e4; }
+.mode-buttons button.side0 { background: #3f6c94; }
+.mode-buttons button.side1 { background: #a4432f; }
+.mode-buttons button.side0 .layer-icon, .mode-buttons button.side1 .layer-icon,
+.mode-buttons button.side0:hover, .mode-buttons button.side1:hover { color: #fff6e4; }
+.mode-buttons button.side0 .layer-icon { --icon-cut: #3f6c94; }
+.mode-buttons button.side1 .layer-icon { --icon-cut: #a4432f; }
+.mode-buttons button:disabled { opacity: 0.35; cursor: default; }
+.mode-buttons button.side0:disabled, .mode-buttons button.side1:disabled { opacity: 0.8; }
+.mode-buttons button:disabled:not(.side0, .side1):hover, .mode-buttons button:disabled:not(.side0, .side1):hover .layer-icon { color: var(--parchment-dark); }
+.compare-start, .compare-open {
+  align-self: flex-start; padding: 0.22rem 0.55rem; font-family: var(--display); font-size: 0.68rem; font-weight: 600;
+  color: var(--bronze-light); background: transparent; border: 1px dashed var(--bronze-dark);
+}
+.compare-open { margin-left: auto; font-style: normal; }
+.compare-bar { display: flex; gap: 3px; }
+.compare-bar button {
+  display: flex; align-items: center; gap: 0.35rem; min-width: 0; padding: 0.25rem 0.55rem;
+  font-family: var(--display); font-size: 0.68rem; font-weight: 600; text-align: left;
+  color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
+}
+.compare-bar button.picking { border-color: var(--bronze-light); box-shadow: inset 0 0 0 1px var(--bronze-light); color: var(--bronze-light); }
+.compare-bar i { width: 10px; height: 10px; flex: none; }
+.compare-bar .side0 i { background: #4f82aa; }
+.compare-bar .side1 i { background: #c05540; }
+.compare-bar .stop { margin-left: auto; font-size: 0.95rem; line-height: 1; }
+.compare-key { display: flex; flex-direction: column; gap: 0.25rem; color: var(--parchment-dark); font-size: 0.74rem; }
+.pair-square { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 390px; }
+.pair-square span { padding: 0.2rem 0.5rem; font-size: 0.82rem; font-weight: 600; line-height: 1.2; color: #fff8ea; }
+.pair-square .q00 { color: var(--ink); }
+.pair-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; font-style: italic; }
+.pair-none { display: flex; align-items: center; gap: 0.3rem; }
+.pair-none i { width: 9px; height: 9px; }
+.glance-says { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
+.glance-says i { width: 11px; height: 11px; flex: none; border: 1px solid var(--wood); }
+
+.compare-graph {
+  position: absolute; left: 28px; top: 26px; z-index: 1; width: 300px; padding: 0.5rem 0.6rem 0.55rem;
+  display: flex; flex-direction: column; gap: 0.25rem;
+  background: var(--parchment); color: var(--ink); border: 1px solid var(--bronze-dark);
+  box-shadow: 0 0 0 2px var(--wood), 0 8px 20px rgba(0,0,0,0.55); font-size: 0.82rem;
+}
+.compare-head { display: flex; align-items: baseline; gap: 0.5rem; }
+.compare-head strong { font-family: var(--display); font-size: 0.95rem; white-space: nowrap; }
+.compare-says { color: var(--ink-soft); font-style: italic; margin-bottom: 0.2rem !important; }
+.compare-head button { margin-left: auto; padding: 0 0.2rem; font-size: 1.1rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
+.compare-graph svg { display: block; width: 100%; height: auto; border: 1px solid rgba(90,70,50,0.45); background: rgba(255,250,235,0.55); touch-action: manipulation; }
+.compare-graph circle { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 0.6; }
+.compare-graph circle.lit { stroke-opacity: 1; stroke-width: 1.8; }
+.compare-graph line { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 3; pointer-events: none; }
+.compare-axis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.35rem; line-height: 1.2; }
+.compare-axis i { width: 9px; height: 9px; flex: none; align-self: center; }
+.compare-axis.x i { background: #4f82aa; }
+.compare-axis.y i { background: #c05540; }
+.compare-axis span { font-weight: 600; }
+.compare-axis small { margin-left: auto; color: var(--ink-soft); }
+.compare-graph p { margin: 0; }
+.compare-read { min-height: 1.3em; color: var(--ink-soft); }
+.compare-read b { color: var(--ink); }
+.compare-warn { font-family: var(--display); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b2a1d; }
+.compare-note { font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
+
+@media (max-width: 700px) {
+  .compare-graph { left: 8px; right: 8px; top: 8px; width: auto; max-width: 340px; margin: 0 auto; }
+  .compare-bar button { font-size: 0.62rem; }
+  .pair-square span { font-size: 0.78rem; }
+}
+.compare-read i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; }
+
+.view-switch { display: none; }
+.map-tooltip.glance.pinned { pointer-events: auto; }
+.glance-close { position: absolute; top: 2px; right: 4px; padding: 0 0.25rem; font-size: 1.15rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
+.map-tooltip.glance.pinned .glance-head { padding-right: 1.2rem; }
+@media (max-width: 700px) {
+  .view-switch { display: flex; gap: 2px; }
+  .view-switch button {
+    flex: 1; padding: 0.3rem; font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
+  }
+  .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+  .compare-open { display: none; }
+}
+/* Short laptop screens: a smaller graph, so it stays clear of the layer box under it */
+@media (min-width: 701px) and (max-height: 820px) {
+  .compare-graph { width: 250px; }
+  .compare-note { display: none; }
+}
