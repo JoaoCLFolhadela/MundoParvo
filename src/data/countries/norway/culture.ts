@@ -5,6 +5,8 @@ import { dress } from './dress';
 import gravlaks from './dishes/gravlaks.jpg';
 import farikal from './dishes/farikal.jpg';
 import multekrem from './dishes/multekrem.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkCoffee from './drinks/coffee.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Norway', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json' };
 
@@ -49,7 +51,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Linie aquavit', kind: 'Spirit', detail: 'Aquavit aged on ships that cross the equator and back' },
-      { name: 'Coffee', kind: 'Hot drink', detail: 'Norwegians are among the biggest coffee drinkers in the world' },
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Norwegians are among the biggest coffee drinkers in the world', image: drinkCoffee, imageCredit: 'Bex Walton, CC BY 2.0' },
       { name: 'Solo', kind: 'Soft drink', detail: 'Orange soda made since 1934' },
     ],
   },

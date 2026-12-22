@@ -5,6 +5,9 @@ import { dress } from './dress';
 import bitterballen from './dishes/bitterballen.jpg';
 import stamppot from './dishes/stamppot.jpg';
 import stroopwafel from './dishes/stroopwafel.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkJenever from './drinks/jenever.jpg';
+import drinkAdvocaat from './drinks/advocaat.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -45,8 +48,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Stroopwafel', detail: 'Two thin waffle wafers sandwiching caramel syrup, from Gouda, best warmed on a cup of tea; a TasteAtlas "must try" at 4.2', image: stroopwafel, imageCredit: 'Takeaway, CC BY-SA 3.0, via Wikimedia Commons' },
     ],
     drinks: [
-      { name: 'Jenever', kind: 'Spirit', detail: 'Juniper spirit, drunk from a brim-full tulip glass' },
-      { name: 'Advocaat', kind: 'Liqueur', detail: 'Thick egg and brandy liqueur, often eaten with a spoon' },
+      { name: 'Jenever', kind: 'Spirit', detail: 'Juniper spirit, drunk from a brim-full tulip glass', image: drinkJenever, imageCredit: 'Unknown author, CC BY-SA 3.0' },
+      { name: 'Advocaat', kind: 'Liqueur', detail: 'Thick egg and brandy liqueur, often eaten with a spoon', image: drinkAdvocaat, imageCredit: 'Sebastian Koppehel, CC BY 4.0' },
       { name: 'Heineken', kind: 'Beer', detail: 'Amsterdam lager sold in nearly every country' },
     ],
   },

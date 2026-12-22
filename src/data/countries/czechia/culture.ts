@@ -5,6 +5,9 @@ import { dress } from './dress';
 import cesnecka from './dishes/cesnecka.jpg';
 import svickova from './dishes/svickova.jpg';
 import frgal from './dishes/frgal.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkBecherovka from './drinks/becherovka.jpg';
+import drinkKofola from './drinks/kofola.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Czechia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ez.json' };
 
@@ -49,8 +52,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Pilsner Urquell', kind: 'Beer', detail: 'The first pale lager, brewed in Plzeň since 1842' },
-      { name: 'Becherovka', kind: 'Liqueur', detail: 'Herbal bitters from Karlovy Vary, its recipe known to two people' },
-      { name: 'Kofola', kind: 'Soft drink', detail: 'Herbal cola created in 1960 when Western cola was out of reach' },
+      { name: 'Becherovka', kind: 'Liqueur', detail: 'Herbal bitters from Karlovy Vary, its recipe known to two people', image: drinkBecherovka, imageCredit: 'BrokenSphere, CC BY-SA 3.0' },
+      { name: 'Kofola', kind: 'Soft drink', detail: 'Herbal cola created in 1960 when Western cola was out of reach', image: drinkKofola, imageCredit: 'Martin Strachoň, CC BY-SA 3.0' },
     ],
   },
   music: [

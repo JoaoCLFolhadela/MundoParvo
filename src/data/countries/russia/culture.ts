@@ -5,6 +5,9 @@ import { dress } from './dress';
 import borscht from './dishes/borscht.jpg';
 import pelmeni from './dishes/pelmeni.jpg';
 import medovik from './dishes/medovik.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkTea from './drinks/tea.jpg';
+import drinkMors from './drinks/mors.jpg';
 
 const UNESCO = { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ru' };
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Russia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json' };
@@ -50,8 +53,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Vodka', kind: 'Spirit', detail: 'Drunk neat and cold, always with a toast and food' },
-      { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon' },
-      { name: 'Mors', kind: 'Soft drink', detail: 'Berry drink of lingonberry or cranberry' },
+      { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon', image: drinkTea, imageCredit: 'Boris Kustodiev, Public domain' },
+      { name: 'Mors', kind: 'Soft drink', detail: 'Berry drink of lingonberry or cranberry', image: drinkMors, imageCredit: 'Schekinov Alexey Victorovich, CC BY-SA 3.0' },
     ],
   },
   music: [

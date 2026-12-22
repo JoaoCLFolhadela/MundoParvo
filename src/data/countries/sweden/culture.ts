@@ -5,6 +5,9 @@ import { dress } from './dress';
 import toastSkagen from './dishes/toast-skagen.jpg';
 import kottbullar from './dishes/kottbullar.jpg';
 import princessCake from './dishes/princess-cake.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkJulmust from './drinks/julmust.jpg';
+import drinkSnaps from './drinks/snaps.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -46,9 +49,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Prinsesstårta', detail: 'Princess cake: layers of sponge, raspberry jam and custard under a dome of whipped cream and green marzipan with a pink rose; named after the daughters of Prince Carl in the 1920s', image: princessCake, imageCredit: 'MarcellusW, CC0' },
     ],
     drinks: [
-      { name: 'Julmust', kind: 'Soft drink', detail: 'Christmas soda that outsells cola every December' },
+      { name: 'Julmust', kind: 'Soft drink', detail: 'Christmas soda that outsells cola every December', image: drinkJulmust, imageCredit: 'Tage Olsin, CC BY-SA 2.5' },
       { name: 'Punsch', kind: 'Liqueur', detail: 'Sweet arrack liqueur, served warm with Thursday pea soup' },
-      { name: 'Snaps', kind: 'Spirit', detail: 'Flavoured brännvin, drunk in short shots after a drinking song' },
+      { name: 'Snaps', kind: 'Spirit', detail: 'Flavoured brännvin, drunk in short shots after a drinking song', image: drinkSnaps, imageCredit: 'User:JIP, CC BY-SA 4.0' },
     ],
   },
   music: [

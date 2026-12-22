@@ -6,6 +6,7 @@ import bouneschlupp from './dishes/bouneschlupp.jpg';
 import judd from './dishes/judd.jpg';
 import quetschentaart from './dishes/quetschentaart.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
+import drinkCremant from './drinks/cremant.jpg';
 import drinkBofferding from './drinks/bofferding.jpg';
 
 export const culture: Culture = {
@@ -52,7 +53,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Quetschentaart', detail: 'Damson plum tart, baked in late summer and autumn when the Quetsch plums ripen', image: quetschentaart, imageCredit: 'Wikimedia Commons' },
     ],
     drinks: [
-      { name: 'Crémant de Luxembourg', kind: 'Wine', detail: 'Sparkling wine of the Moselle, made like Champagne' },
+      { name: 'Crémant de Luxembourg', kind: 'Wine', detail: 'Sparkling wine of the Moselle, made like Champagne', image: drinkCremant, imageCredit: 'bgvjpe, CC BY 2.0' },
       { name: 'Mirabelle', kind: 'Spirit', detail: 'Eau-de-vie distilled from small yellow plums' },
       { name: 'Bofferding', kind: 'Beer', detail: 'The country\'s best-selling lager, brewed since 1842', image: drinkBofferding, imageCredit: 'Bdx, CC BY-SA 4.0' },
     ],
