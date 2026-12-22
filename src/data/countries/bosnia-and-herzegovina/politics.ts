@@ -69,8 +69,8 @@ export const politics: Politics = {
     source: PARLIAMENT,
     parties: [
       { short: 'SDA', spectrum: 1, name: 'Party of Democratic Action', seats: 9, color: '#2f6b5a', ideology: 'Bosniak conservative, Islamic-democratic' },
-      { short: 'SNSD', spectrum: 1.5, name: 'Alliance of Independent Social Democrats', seats: 6, color: '#b03a3a', ideology: 'Serb nationalist, conservative' , inGovernment: false },
-      { short: 'SDP', spectrum: -2, name: 'Social Democratic Party', seats: 5, color: '#d6334a', ideology: 'Social democratic, civic, centre-left' },
+      { short: 'SNSD', spectrum: 1.5, name: 'Alliance of Independent Social Democrats', seats: 6, color: '#b03a3a', ideology: 'Serb nationalist, conservative' , inGovernment: true },
+      { short: 'SDP', spectrum: -2, name: 'Social Democratic Party', seats: 5, color: '#d6334a', ideology: 'Social democratic, civic, centre-left', inGovernment: true },
       { short: 'HDZ', spectrum: 1.5, name: 'Croatian Democratic Union of Bosnia and Herzegovina', seats: 4, color: '#2e4a86', ideology: 'Croat nationalist, Christian-democratic', inGovernment: true },
       { short: 'Others', spectrum: 0, name: 'Other parties (about a dozen lists)', seats: 18, color: '#9a7f6a', ideology: 'Mixed: civic, liberal, Serb and Bosniak regional lists' },
     ],

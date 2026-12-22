@@ -17,11 +17,6 @@ const DESTATIS_GROWTH_2025: Source = {
   url: 'https://www.destatis.de/EN/Press/2026/01/PE26_017_811.html',
 };
 
-const DESTATIS_DEFICIT_2025: Source = {
-  name: 'Destatis (Feb 2026)',
-  url: 'https://www.destatis.de/EN/Press/2026/02/PE26_060_813.html',
-};
-
 const DESTATIS_CPI_2025: Source = {
   name: 'Destatis (Jan 2026)',
   url: 'https://www.destatis.de/EN/Press/2026/01/PE26_019_611.html',
@@ -38,8 +33,8 @@ const FITCH_2026: Source = {
 };
 
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, business economy by firm size, 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, business economy by firm size, 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -112,11 +107,11 @@ export const economy: StatSection[] = [
         { ...shared['Public debt'], note: 'General government gross debt, IMF figure. Eurostat gives 62.8% (October 2026).' },
         {
           label: 'Budget balance',
-          value: '−2.7% deficit',
+          value: '−2.9% deficit',
           year: '2025',
           confidence: 'official',
-          note: 'A deficit of €119.1 bn, the same ratio as in 2024.',
-          source: DESTATIS_DEFICIT_2025,
+          note: 'A deficit of €132.1 bn, up from 2.7% (€119.1 bn) in 2024 (Eurostat; the first Destatis estimate for 2025 was 2.7%).',
+          source: { name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table' },
         },
         {
           label: 'Credit rating',
@@ -287,15 +282,15 @@ export const economy: StatSection[] = [
       bars: [
         {
           title: 'Who makes the business economy',
-          year: '2023',
+          year: '2024',
           confidence: 'official',
-          source: EUROSTAT_SIZE_2023,
+          source: EUROSTAT_SIZE_2024,
           note: 'Share of value added in the business economy by firm size (people employed). Micro firms have under 10.',
           segments: [
-            { label: 'Large (250+)', value: 54.0, color: '#8c3b2e' },
-            { label: 'Medium (50–249)', value: 15.3, color: '#c98b3a' },
-            { label: 'Small (10–49)', value: 16.3, color: '#a8a27a' },
-            { label: 'Micro', value: 14.4, color: '#6f7a5a' },
+            { label: 'Large (250+)', value: 53.8, color: '#8c3b2e' },
+            { label: 'Medium (50–249)', value: 15.2, color: '#c98b3a' },
+            { label: 'Small (10–49)', value: 16.4, color: '#a8a27a' },
+            { label: 'Micro', value: 14.7, color: '#6f7a5a' },
           ],
         },
       ],
@@ -310,11 +305,11 @@ export const economy: StatSection[] = [
         },
         {
           label: 'Large firms',
-          value: '54.0%',
-          year: '2023',
+          value: '53.8%',
+          year: '2024',
           confidence: 'computed',
-          note: 'Share of business value added made by firms with 250 or more people: €1,542 bn of €2,856 bn. The 100 largest alone make 13.9% of all firms’ value added, down from about 19% in 1980 (Monopolkommission, 2024).',
-          source: EUROSTAT_SIZE_2023,
+          note: 'Share of business value added made by firms with 250 or more people: €1,556 bn of €2,894 bn. The 100 largest alone make 13.9% of all firms’ value added, down from about 19% in 1980 (Monopolkommission, 2024).',
+          source: EUROSTAT_SIZE_2024,
         },
       ],
     },

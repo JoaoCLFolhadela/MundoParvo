@@ -138,7 +138,7 @@ export const geography: Geography = {
           value: 'Earthquakes',
           year: '1977',
           confidence: 'official',
-          note: 'The Vrancea zone under the south-east Carpathians produces deep quakes. The one of 4 March 1977 (magnitude 7.4) killed about 1,570 people, most of them in Bucharest. Floods are the commonest disaster, as along the Tisza and Siret, and droughts and heat waves are growing risks in the south.',
+          note: 'The Vrancea zone under the south-east Carpathians produces deep quakes. The one of 4 March 1977 (magnitude 7.5) killed about 1,578 people in Romania, most of them in Bucharest. Floods are the commonest disaster, as along the Tisza and Siret, and droughts and heat waves are growing risks in the south.',
           source: WIKI_QUAKE,
         },
       ],

@@ -9,14 +9,6 @@ const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
-const EUROSTAT_MIN_WAGE_2026: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), 2026 first half',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const WIKI_ECONOMY_FR: Source = {
-  name: 'Wikipedia: Economy of France (citing Insee)',
-  url: 'https://en.wikipedia.org/wiki/Economy_of_France',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,8 +62,8 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€12.02 / hour', year: '2026', confidence: 'official', note: 'The SMIC, gross: €1,823 a month full-time (151.67 hours), raised on 1 January 2026.', source: EUROSTAT_MIN_WAGE_2026 },
-      { label: 'Monthly pay', value: '€3,747', year: '2024', confidence: 'estimate', note: 'Gross, as quoted from Insee by a secondary source; about €2,696 net. Could not be checked against the Insee table.', source: WIKI_ECONOMY_FR },
+      { label: 'Minimum wage', value: '€12.31 / hour', year: '2026', confidence: 'official', note: 'The SMIC, gross: €1,867 a month full-time (151.67 hours), raised on 1 June 2026.', source: { name: 'French government: SMIC raised on 1 June 2026', url: 'https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026' } },
+      { label: 'Monthly pay', value: '€3,693', year: '2025', confidence: 'official', note: 'Mean gross pay in the private sector, per full-time job; €2,797 net.', source: { name: 'Insee, private-sector salaries in 2025', url: 'https://www.insee.fr/fr/statistiques/9087193' } },
       { label: 'At risk of poverty', value: '16.3%', year: '2025', confidence: 'official', note: 'Share living below 60% of the median income of the country.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

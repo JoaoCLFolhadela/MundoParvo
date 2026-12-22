@@ -12,7 +12,7 @@ import chambord from './heritage/chambord.jpg';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
 export const heritage: NonNullable<Culture['heritage']> = {
-  total: 55,
+  total: 56,
   note: 'A selection of the best-known sites. Yearly visitor counts are left out where no firm figure was checked.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/fr' },
   sites: [

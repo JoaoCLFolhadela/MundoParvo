@@ -10,8 +10,8 @@ import kvarken from './heritage/kvarken.jpg';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file.replace(/ /g, '_')}`;
 
 export const heritage: NonNullable<Culture['heritage']> = {
-  total: 7,
-  note: 'In order of inscription. Six are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). The Struve Geodetic Arc, a chain of survey points across ten countries, is the seventh and has no photo here. No yearly visitor counts are published for these sites as a whole.',
+  total: 8,
+  note: 'In order of inscription. Seven are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). Two have no photo here: the Struve Geodetic Arc, a chain of survey points across ten countries, and the Aalto Works, added in 2026. No yearly visitor counts are published for these sites as a whole.',
   source: { name: 'UNESCO World Heritage Centre: Finland', url: 'https://whc.unesco.org/en/statesparties/fi' },
   sites: [
     {

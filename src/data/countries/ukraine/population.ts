@@ -21,6 +21,10 @@ const UNN_PAY: Source = {
   name: 'UNN, citing the State Statistics Service: average salary in Ukraine, April 2026',
   url: 'https://unn.ua/en/news/average-salary-in-ukraine-how-incomes-changed-in-2026',
 };
+const SLOVOIDILO_PAY: Source = {
+  name: 'Slovo i Dilo, citing the State Statistics Service: average salary, October 2026',
+  url: 'https://ru.slovoidilo.ua/2026/11/30/novost/obshhestvo/gosstat-nazval-srednyuyu-zarplatu-shtatnogo-rabotnika-oktyabr',
+};
 const WB_POVERTY: Source = {
   name: 'World Bank, Listening to Ukraine survey (spring 2026 update), as reported by UA.NEWS',
   url: 'https://ua.news/en/ukraine/riven-bidnosti-v-ukrayini-zris-do-41-6-svitovii-bank',
@@ -101,11 +105,11 @@ export const population: StatSection[] = [
       },
       {
         label: 'Monthly pay',
-        value: '€648',
+        value: '€711',
         year: '2026',
         confidence: 'official',
-        note: 'Average nominal salary of a full-time employee, ₴30,515 in April 2026 (State Statistics Service), at ₴47.1 per euro. Excludes occupied territories and the military.',
-        source: UNN_PAY,
+        note: 'Average nominal salary of a full-time employee, ₴33,502 in October 2026 (State Statistics Service), at ₴47.1 per euro. Excludes occupied territories and the military.',
+        source: SLOVOIDILO_PAY,
       },
       {
         label: 'At risk of poverty',

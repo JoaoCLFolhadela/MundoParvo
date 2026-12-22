@@ -19,14 +19,11 @@ const CSO_GFS_2025: Source = {
 };
 
 const CSO_POP_2025: Source = {
-  name: 'CSO, Population and Migration Estimates April 2025',
+  name: 'CSO, Ireland 2025: The Year in Numbers',
   url: 'https://www.cso.ie/en/releasesandpublications/ep/p-yin/ireland2025theyearinnumbers/2025highlights/',
 };
 
-const CSO_BII_2021: Source = {
-  name: 'CSO, Business in Ireland 2021 detailed results: SMEs',
-  url: 'https://www.cso.ie/en/releasesandpublications/ep/p-biidr/businessinireland2021detailedresults/smallandmediumenterprises/',
-};
+const EUROSTAT_SIZE_2024: Source = { name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table' };
 
 const WB_UNEMPLOYMENT: Source = {
   name: 'World Bank (SL.UEM.TOTL.ZS), from ILO and CSO',
@@ -38,14 +35,11 @@ const WB_CPI: Source = {
   url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IE',
 };
 
+const EUROSTAT_GVA_2025: Source = { name: 'Eurostat, value added by industry (nama_10_a10) and GDP, 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table' };
+
 const FITCH_2026: Source = {
   name: 'AJ Bell, Fitch affirms Ireland at AA, stable outlook (2026)',
   url: 'https://www.ajbell.co.uk/news/articles/fitch-affirms-ireland-sovereign-debt-rating-aa-stable-outlook',
-};
-
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook, Ireland (final edition, Jan 2026)',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ei.json',
 };
 
 const OWID_ENERGY: Source = {
@@ -132,15 +126,15 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
-        confidence: 'estimate',
-        source: FACTBOOK,
-        note: 'Share of GDP by sector of origin (Factbook). Taxes on products are the remainder, 6.3 (computed). The CSO says multinational-dominated sectors make 50.4% of all value added in 2025. Industry includes construction.',
+        year: '2025',
+        confidence: 'computed',
+        source: EUROSTAT_GVA_2025,
+        note: 'Share of GDP of €602 bn by sector. Taxes on products (net of subsidies) are the remainder. Manufacturing alone is €177 bn. Industry includes construction.',
         segments: [
-          { label: 'Farming & fishing', value: 1.1, color: SECTOR_COLORS.farming },
-          { label: 'Industry & construction', value: 30.8, color: SECTOR_COLORS.industry },
-          { label: 'Services', value: 61.8, color: SECTOR_COLORS.services },
-          { label: 'Taxes on products', value: 6.3, color: SECTOR_COLORS.taxes },
+          { label: 'Farming & fishing', value: 1.2, color: SECTOR_COLORS.farming },
+          { label: 'Industry & construction', value: 33.2, color: SECTOR_COLORS.industry },
+          { label: 'Services', value: 60.8, color: SECTOR_COLORS.services },
+          { label: 'Taxes on products', value: 4.8, color: SECTOR_COLORS.taxes },
         ],
       },
       {
@@ -210,11 +204,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: '11% of use',
-        year: '2023',
+        value: '14% of use',
+        year: '2024',
         confidence: 'computed',
-        note: 'Net imports (3.89 TWh imported − 0.44 TWh exported = 3.45 TWh) of 32.3 TWh consumed. Comes mainly through the interconnectors to Great Britain; a link to France (Celtic Interconnector) is under construction.',
-        source: FACTBOOK,
+        note: 'Net imports: 5.06 TWh of 36.14 TWh used, up from 9% in 2023. Comes mainly through the interconnectors to Great Britain; a link to France (Celtic Interconnector) is under construction.',
+        source: OWID_ENERGY,
       },
     ],
     bars: [
@@ -277,15 +271,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2021',
-        confidence: 'official',
-        source: CSO_BII_2021,
-        note: 'Share of gross value added (€330.1 bn) by firm size (people employed). Large firms dominate because of the multinationals; in 2022 their share was 59.4% (CSO, Business in Ireland 2022). Micro firms have under 10 people.',
+        year: '2024',
+        confidence: 'computed',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €493 bn in total. Large firms dominate because of the multinationals. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 65.2, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 11.1, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 7.5, color: '#a8a27a' },
-          { label: 'Micro', value: 16.2, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 62.1, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 11.8, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 8.3, color: '#a8a27a' },
+          { label: 'Micro', value: 17.7, color: '#6f7a5a' },
         ],
       },
     ],
@@ -300,11 +294,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '65.2%',
-        year: '2021',
-        confidence: 'official',
-        note: 'Share of gross value added made by firms with 250 or more people: €215 bn of €330.1 bn (computed from the CSO share). It was 59.4% in 2022.',
-        source: CSO_BII_2021,
+        value: '62.1%',
+        year: '2024',
+        confidence: 'computed',
+        note: 'Share of business value added made by firms with 250 or more people: €306 bn of €493 bn.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

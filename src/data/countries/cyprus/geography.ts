@@ -10,8 +10,8 @@ const WIKI_GEO: Source = {
   url: 'https://en.wikipedia.org/wiki/Geography_of_Cyprus',
 };
 const WIKI_CLIMATE: Source = {
-  name: 'Wikipedia: Climate of Cyprus (Nicosia, 1991–2020 normals, Cyprus Department of Meteorology)',
-  url: 'https://en.wikipedia.org/wiki/Climate_of_Cyprus',
+  name: 'Wikipedia: Nicosia (climate table, Athalassa 1991–2020 normals)',
+  url: 'https://en.wikipedia.org/wiki/Nicosia',
 };
 const CY_MET: Source = {
   name: 'Cyprus Department of Meteorology: climate of Cyprus',
@@ -95,18 +95,18 @@ export const geography: Geography = {
         },
         {
           label: 'Mean temperature',
-          value: '19.6 °C',
+          value: '20.1 °C',
           year: '1991–2020',
           confidence: 'estimate',
-          note: 'Annual mean at Nicosia, the reference station: about 10 °C in January and 29 °C in July and August. Rounded.',
+          note: 'Annual mean at Athalassa, Nicosia: about 11 °C in January and 30 °C in July and August.',
           source: WIKI_CLIMATE,
         },
         {
           label: 'Rainfall',
-          value: '320 mm',
+          value: '344 mm',
           year: '1991–2020',
           confidence: 'estimate',
-          note: 'Yearly average at Nicosia, nearly all from November to March; Troodos gets about 1,000 mm. Rounded; the island has had repeated drought and runs desalination plants.',
+          note: 'Yearly average at Athalassa, Nicosia, mostly from November to March. The island has had repeated drought and runs desalination plants.',
           source: WIKI_CLIMATE,
         },
         {
@@ -168,18 +168,18 @@ export const geography: Geography = {
         },
         {
           label: 'Agricultural land',
-          value: '10.9%',
-          year: '2022',
+          value: '14%',
+          year: '2023',
           confidence: 'estimate',
-          note: 'Factbook-style figure for the whole island: arable land about 9%, permanent crops about 4% and pasture under 1%, as best recalled; check before reuse.',
-          source: FACTBOOK,
+          note: 'Arable land 10.6%, permanent crops 3.1%, permanent pasture 0.2% (CIA Factbook).',
+          source: { name: 'CIA World Factbook (final edition, Jan 2026): Cyprus, land use', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/cy.json' },
         },
         {
           label: 'Protected land',
-          value: '30%',
+          value: '37.5%',
           year: '2024',
-          confidence: 'estimate',
-          note: 'Natura 2000 covers about 30% of the Republic’s land area, one of the larger shares in the EU. Rounded and not re-checked.',
+          confidence: 'official',
+          note: '3,473 km² of land under Natura 2000 or national protection, counted once (Eurostat).',
           source: { name: 'Eurostat, protected areas (env_bio4)', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
         },
       ],
@@ -206,9 +206,9 @@ export const geography: Geography = {
   climateNormals: {
     city: 'Nicosia',
     period: '1991–2020',
-    source: WIKI_CLIMATE,
-    highC: [16.0, 16.7, 19.5, 24.5, 29.6, 34.6, 37.7, 37.5, 34.1, 29.1, 22.8, 17.8],
-    lowC: [5.5, 5.6, 7.4, 10.8, 15.0, 19.2, 22.3, 22.3, 18.9, 15.1, 10.5, 7.0],
-    rainMm: [58, 45, 38, 24, 22, 8, 1, 2, 9, 28, 39, 60],
+    source: { name: 'Eurostat, protected areas (env_bio4), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
+    highC: [15.8, 16.6, 20.0, 24.7, 29.8, 34.4, 37.5, 37.4, 34.0, 29.2, 22.7, 17.7],
+    lowC: [5.7, 5.8, 7.6, 10.8, 15.3, 19.8, 22.6, 22.5, 19.4, 15.9, 10.8, 7.3],
+    rainMm: [54.7, 42.0, 33.2, 23.5, 20.3, 12.1, 3.4, 1.9, 6.1, 21.6, 41.5, 83.8],
   },
 };

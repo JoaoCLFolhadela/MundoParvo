@@ -10,7 +10,7 @@ const WIKI_CLIMATE: Source = {
   url: 'https://en.wikipedia.org/wiki/Climate_of_Croatia',
 };
 const WIKI_ZAGREB: Source = {
-  name: 'Wikipedia: Zagreb (Maksimir station, 1971–2000 normals, Croatian Meteorological and Hydrological Service)',
+  name: 'Wikipedia: Zagreb (Maksimir station, 1991–2020 normals, Croatian Meteorological and Hydrological Service)',
   url: 'https://en.wikipedia.org/wiki/Zagreb',
 };
 const WIKI_SAVA: Source = {
@@ -103,16 +103,16 @@ export const geography: Geography = {
         },
         {
           label: 'Mean temperature',
-          value: '10.7 °C',
-          year: '1971–2000',
+          value: '11.9 °C',
+          year: '1991–2020',
           confidence: 'estimate',
-          note: 'Daily mean at Zagreb-Maksimir, the capital’s station (1971–2000 normals; newer normals were not found). The Adriatic coast is several degrees warmer.',
+          note: 'Daily mean at Zagreb-Maksimir, the capital’s station (1991–2020 normals). The Adriatic coast is several degrees warmer.',
           source: WIKI_ZAGREB,
         },
         {
           label: 'Rainfall',
-          value: '840 mm',
-          year: '1971–2000',
+          value: '874 mm',
+          year: '1991–2020',
           confidence: 'estimate',
           note: 'Yearly average at Zagreb-Maksimir. Across the country the average ranges from 600 mm on outer islands to over 3,500 mm in the Gorski Kotar mountains.',
           source: WIKI_ZAGREB,
@@ -215,10 +215,10 @@ export const geography: Geography = {
   ],
   climateNormals: {
     city: 'Zagreb (Maksimir)',
-    period: '1971–2000',
+    period: '1991–2020',
     source: WIKI_ZAGREB,
-    highC: [3.7, 6.8, 11.9, 16.3, 21.5, 24.5, 26.7, 26.3, 22.1, 15.8, 8.9, 4.6],
-    lowC: [-3.0, -1.8, 1.6, 5.2, 9.8, 13.0, 14.7, 14.4, 10.8, 6.2, 1.4, -1.7],
-    rainMm: [43.2, 38.9, 52.6, 59.3, 72.6, 95.3, 77.4, 92.3, 85.8, 82.9, 80.1, 59.6],
+    highC: [5.0, 7.8, 13.0, 18.0, 22.4, 26.2, 28.1, 28.1, 22.6, 17.0, 10.7, 5.3],
+    lowC: [-2.0, -1.2, 2.5, 6.6, 11.0, 14.7, 16.2, 16.0, 11.8, 7.5, 3.4, -1.1],
+    rainMm: [45.7, 45.0, 48.0, 60.6, 76.5, 90.8, 80.4, 85.6, 103.8, 88.5, 87.4, 61.8],
   },
 };

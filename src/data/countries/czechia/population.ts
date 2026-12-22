@@ -70,7 +70,7 @@ export const population: StatSection[] = [
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€924 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker, CZK 22,400 a month in 2026, converted by Eurostat at the going rate. Set by government decree.', source: EUROSTAT_MIN_WAGE },
       { label: 'Monthly pay', value: '€1,600', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of employees (Eurostat structure of earnings survey; the 2022 edition is the latest). National statistics show higher figures for 2025, but they use a different definition.', source: EUROSTAT_PAY_2022 },
-      { label: 'At risk of poverty', value: '8.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income, one of the lowest rates in the EU. Counting social exclusion and material deprivation too, 11.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { label: 'At risk of poverty', value: '9.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income, one of the lowest rates in the EU. Counting social exclusion and material deprivation too, 11.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '0.98 M (9.0%)', year: '2025', confidence: 'official', note: '982,440 people without Czech citizenship on 1 January 2025 (10,909,500 minus 9,926,844). Naturalised Czechs are not counted. Over half are Ukrainians, many with temporary protection.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Foreign residents', value: '0.98 M (9.0%)', year: '2025', confidence: 'official', note: '982,656 people without Czech citizenship on 1 January 2025 (10,909,500 minus 9,926,844). Naturalised Czechs are not counted. Over half are Ukrainians, many with temporary protection.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '1.10 M (10.0%)', year: '2025', confidence: 'official', note: '1,095,599 people were born outside Czechia, 314,459 of them in other EU countries (mostly Slovakia). Many hold Czech citizenship.', source: EUROSTAT_BIRTH_2025 },
       { label: 'Largest foreign group', value: 'Ukrainians, 553,501', year: '2025', confidence: 'official', note: 'Ukrainian citizens, 5.1% of residents, far ahead of Slovaks. Most arrived since the Russian invasion of 2022; Ukrainians were already the largest group before.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],

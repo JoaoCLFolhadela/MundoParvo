@@ -37,6 +37,10 @@ const DARYO: Source = {
   name: 'Daryo/TASS: Uzbek citizens lead foreign workers entering Russia (Oct 2026)',
   url: 'https://daryo.uz/2026/10/27/uzbek-citizens-lead-foreign-workers-entering-russia-tass-reports/',
 };
+const WB_AGE: Source = {
+  name: 'World Bank, population by age group (SP.POP.0014.TO.ZS, SP.POP.65UP.TO.ZS), 2025',
+  url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS',
+};
 const PEW_RELIGION: Source = {
   name: 'Pew Research Center, Religious Composition by Country 2010–2020 (2025)',
   url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/',
@@ -56,12 +60,12 @@ export const population: StatSection[] = [
         title: 'Age structure',
         year: '2025',
         confidence: 'estimate',
-        source: UN_WPP,
-        note: 'Rounded shares: under 15 about 17.6%, 65+ about 17.4%, and 15–64 the remainder. Rosstat and UN figures differ a little and neither was re-checked against the 2026 release.',
+        source: WB_AGE,
+        note: 'Under 15 17.0%, 65+ 17.8%, and 15–64 the remainder (World Bank estimate for 2025). Rosstat figures differ a little and were not checked.',
         segments: [
-          { label: 'Under 15', value: 17.6, color: '#7da64a' },
-          { label: '15–64', value: 65.0, color: '#c98b3a' },
-          { label: '65+', value: 17.4, color: '#8c3b2e' },
+          { label: 'Under 15', value: 17.0, color: '#7da64a' },
+          { label: '15–64', value: 65.2, color: '#c98b3a' },
+          { label: '65+', value: 17.8, color: '#8c3b2e' },
         ],
       },
     ],

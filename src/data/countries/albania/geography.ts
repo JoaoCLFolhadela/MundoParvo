@@ -1,6 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
+const EUROSTAT_PROTECTED: Source = {
+  name: 'Eurostat (env_bio4), terrestrial protected areas',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json',
@@ -20,10 +24,6 @@ const WIKI_DRIN: Source = {
 const WIKI_TREES: Source = {
   name: 'Wikipedia: Forestry in Albania',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Albania',
-};
-const WDPA: Source = {
-  name: 'Protected Planet (UNEP-WCMC), Albania',
-  url: 'https://www.protectedplanet.net/country/ALB',
 };
 
 export const geography: Geography = {
@@ -180,10 +180,11 @@ export const geography: Geography = {
         },
         {
           label: 'Protected land',
-          value: 'Not checked',
-          confidence: 'estimate',
-          note: 'The share of land in protected areas was not read from the source; Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.',
-          source: WDPA,
+          value: '23.1%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Share of land in protected areas. Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.',
+          source: EUROSTAT_PROTECTED,
         },
       ],
       items: [

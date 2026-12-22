@@ -82,7 +82,7 @@ export const geography: Geography = {
         },
         {
           label: 'Longest river',
-          value: 'Gudenå, 176 km',
+          value: 'Gudenå, 149 km',
           confidence: 'estimate',
           note: 'Flows from the Tinnet Krat hills to the Randers Fjord. It is a gentle lowland stream, and no Danish river is navigable for large ships. Lakes such as Mossø and Furesø are on its course.',
           source: WIKI_GEO,

@@ -12,8 +12,8 @@ const RATINGS: Source = {
   url: 'https://www.kase.gov.lv/en/news/sp-global-affirmed-latvias-credit-rating-stable-0',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -231,15 +231,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in industry, construction and market services by firm size (people employed): €21.9 bn in total. Micro firms have under 10 people; small 10–49 (worked out as the remainder).',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in industry, construction and market services by firm size (people employed): €22.3 bn in total. Micro firms have under 10 people; small 10–49 (worked out as the remainder).',
         segments: [
-          { label: 'Large (250+)', value: 32.7, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 24.2, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 21.1, color: '#a8a27a' },
-          { label: 'Micro', value: 21.9, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 31.5, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 25.6, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 23.1, color: '#a8a27a' },
+          { label: 'Micro', value: 19.8, color: '#6f7a5a' },
         ],
       },
     ],
@@ -254,11 +254,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '32.7%',
-        year: '2023',
+        value: '31.5%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €7.15 bn of €21.86 bn. Well below Germany (54%): Latvia has many small firms.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €7.0 bn of €22.3 bn. Well below Germany (54%): Latvia has many small firms.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

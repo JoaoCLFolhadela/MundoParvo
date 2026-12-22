@@ -48,7 +48,7 @@ export const population: StatSection[] = [
       stats: [
         { label: 'Population', indicator: 'population', value: '69,483,900', year: '2025', confidence: 'official', note: 'Mid-2025: England 58.83 M, Scotland 5.55 M, Wales 3.18 M, Northern Ireland 1.93 M. Up 227,700 (+0.33%), the slowest growth since mid-2020. A provisional mid-2026 figure is 69.56 M.', source: ONS_MIDYEAR_2025 },
         { label: 'Births minus deaths', value: '+4,900', year: '2025', confidence: 'official', note: 'Year to mid-2025: 652,400 births (the fewest in at least 43 years) minus 647,500 deaths. Provisional figures for the year to mid-2026 show deaths nearly equal to births again.', source: ONS_MIDYEAR_2025 },
-        { label: 'Net migration', value: '+222,900', year: '2025', confidence: 'official', note: 'Year to mid-2025: 886,200 arrivals, 663,400 departures; down from +651,700 a year earlier. Provisional figures fall further: +171,000 in the year to December 2025 and +77,000 to June 2026.', source: ONS_MIDYEAR_2025 },
+        { label: 'Net migration', value: '+171,000', year: '2025', confidence: 'official', note: 'Calendar year 2025, provisional, down from +331,000 in 2024. The newest figure is +77,000 for the year to June 2026.', source: ONS_LTIM_2025 },
         { label: 'Median age', value: '40.9 years', year: '2025', confidence: 'official', note: 'Half the people are older. England 40.6, Wales 43.2, Scotland 43.1, Northern Ireland 40.6.', source: ONS_MIDYEAR_2025 },
       ],
       bars: [

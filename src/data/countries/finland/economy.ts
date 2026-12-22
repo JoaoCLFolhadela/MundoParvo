@@ -39,11 +39,6 @@ const FACTBOOK_NUCLEAR: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fi.json',
 };
 
-const WIKI_ELEC: Source = {
-  name: 'Wikipedia: Electricity sector in Finland (2024 figures)',
-  url: 'https://en.wikipedia.org/wiki/Electricity_sector_in_Finland',
-};
-
 const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
@@ -180,11 +175,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: 'Net importer, 3.6% of use',
+        value: '3.7% of use',
         year: '2024',
-        confidence: 'estimate',
-        note: 'Net imports of 3 TWh against 83 TWh consumed, rounded in the source, so the share is approximate. Finland imports from Sweden, Estonia and (until 2022) Russia, and exports in windy hours.',
-        source: WIKI_ELEC,
+        confidence: 'computed',
+        note: 'Net imports: 3.2 TWh of 85.7 TWh used. Finland buys from Sweden and Estonia (Russian supply ended in 2022) and exports in windy hours.',
+        source: OWID_ENERGY,
       },
     ],
     bars: [

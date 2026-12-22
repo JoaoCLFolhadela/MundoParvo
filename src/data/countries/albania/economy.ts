@@ -2,6 +2,22 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
+const EUROSTAT_SIZE: Source = {
+  name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+};
+const EUROSTAT_POWER: Source = {
+  name: 'Eurostat (nrg_cb_e), electricity imports, exports and production',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
+};
+const MOODYS_SEP: Source = {
+  name: 'Moody\'s Ratings, Albania outlook changed to positive (18 September 2026)',
+  url: 'https://shqiptarja.com/uploads/ckeditor/6aae8aa8a60c3Rating_Action-Moodys-Ratings-changes-18Sep2026-PR_527736_watermark%20(1).pdf',
+};
+const IMF_BALANCE: Source = {
+  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
+  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
+};
 const FX_NOTE = 'Converted at the 2025 average of 98.086 lek per euro (ECB reference rates, via the project FX table), so 1 lek = €0.0102.';
 
 const INSTAT_GDP: Source = {
@@ -12,17 +28,9 @@ const INSTAT_TRADE: Source = {
   name: 'INSTAT, Foreign trade in goods 2025',
   url: 'https://www.instat.gov.al/media/ojph5m2i/tregtia-e-jashtme-2025-anglisht.pdf',
 };
-const INSTAT_REGISTER: Source = {
-  name: 'INSTAT, Business registers 2024',
-  url: 'https://www.instat.gov.al/media/15414/regjistrat-e-biznesit-2024.pdf',
-};
 const IMF_DEBT: Source = {
   name: 'IMF World Economic Outlook (GGXWDG_NGDP)',
   url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
-const MOODYS: Source = {
-  name: 'Albanian Daily News, Moody\'s affirms Ba3 (14 March 2026)',
-  url: 'https://albaniandailynews.com/news/moody-s-reaffirms-albania-s-ba3-rating-forecasts-3-5-economic-growth-for-2026',
 };
 const BOA: Source = {
   name: 'ECB euro reference rates, 2025 average (lek)',
@@ -73,17 +81,17 @@ export const economy: StatSection[] = [
         label: 'Budget balance',
         value: '−1.8% deficit',
         year: '2025',
-        confidence: 'estimate',
-        note: 'Estimate for 2025 as reported by Moody\'s (March 2026): up from 0.7% in 2024 and below the government\'s 2.4% target. Final outturn not checked.',
-        source: MOODYS,
+        confidence: 'official',
+        note: 'General government net borrowing (IMF series), up from 0.7% in 2024.',
+        source: IMF_BALANCE,
       },
       {
         label: 'Credit rating',
         value: 'Ba3 (Moody\'s)',
         year: '2026',
         confidence: 'official',
-        note: 'Moody\'s affirmed Ba3 with a stable outlook in March 2026. That is three notches below investment grade. S&P rates Albania BB (upgraded, stable outlook; date not checked).',
-        source: MOODYS,
+        note: 'Moody\'s changed the outlook to positive and affirmed Ba3 on 18 September 2026. That is three notches below investment grade. S&P rates Albania BB (date not checked).',
+        source: MOODYS_SEP,
       },
       {
         label: 'Currency',
@@ -185,11 +193,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: 'Imports 25.7% of use',
-        year: '2023',
+        value: '4% of use',
+        year: '2024',
         confidence: 'computed',
-        note: 'Imports of 1.92 TWh against 7.49 TWh consumed; exports were 2.20 TWh, so trade is roughly balanced over the year. Dry years force heavy imports, wet years allow exports.',
-        source: FACTBOOK_ENERGY,
+        note: 'Net imports of 0.33 TWh: 2.67 TWh imported and 2.33 TWh exported against 8.6 TWh used. Dry years force heavy imports (about 10% of use in 2025), wet years allow exports.',
+        source: EUROSTAT_POWER,
       },
     ],
     bars: [
@@ -248,13 +256,14 @@ export const economy: StatSection[] = [
       {
         title: 'Who makes the business economy',
         year: '2024',
-        confidence: 'computed',
-        source: INSTAT_REGISTER,
-        note: 'Share of people employed in active enterprises (farmers excluded), by firm size. Firms with 50 or more staff employ 49.6% and those with 1–4 staff 22.6%; the 5–49 band is the remainder (27.8%). Employment, not value added: no size split of value added was found.',
+        confidence: 'official',
+        source: EUROSTAT_SIZE,
+        note: 'Share of value added in the business economy by firm size (people employed): €10.0 bn in all. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (50+)', value: 49.6, color: '#8c3b2e' },
-          { label: 'Small & medium (5–49)', value: 27.8, color: '#c98b3a' },
-          { label: 'Micro (1–4)', value: 22.6, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 21.9, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 24.0, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 25.7, color: '#a8a27a' },
+          { label: 'Micro', value: 28.4, color: '#6f7a5a' },
         ],
       },
     ],
@@ -269,11 +278,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '49.6% of jobs',
+        value: '21.9%',
         year: '2024',
         confidence: 'official',
-        note: 'Share of employed persons working in enterprises with 50 or more staff (2,020 of 132,172 enterprises). Albania\'s source uses 50+, not the EU\'s 250+, and counts jobs, not value added.',
-        source: INSTAT_REGISTER,
+        note: 'Share of business value added made by firms with 250 or more people (Eurostat). INSTAT counts jobs instead: firms with 50 or more staff employed 49.6% in 2024.',
+        source: EUROSTAT_SIZE,
       },
     ],
   },

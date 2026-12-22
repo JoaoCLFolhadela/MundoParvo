@@ -2,23 +2,19 @@ import type { StatSection, Source } from '../../types';
 import { POWER_SOURCES } from '../../energy';
 import { shared } from './shared';
 
-const STATICE_FINANCE_2025: Source = {
-  name: 'Statistics Iceland, general government finances 2025, preliminary figures (12 March 2026)',
-  url: 'https://statice.is/publications/news-archive/public-finance/general-government-finances-2025-preliminary-figures/',
-};
 
 const MOODYS_2026: Source = {
   name: 'Government of Iceland: Moody’s affirms Iceland’s A1 ratings, stable outlook (25 September 2026)',
   url: 'https://www.stjornarradid.is/raduneyti/utanrikisraduneytid/utanrikisradherra/stok-raeda-utanrikirradherra/2026-09-25-moodys-ratings-affirms-icelands-a1-ratings-maintains-stable-outlook/',
 };
 
-const EUROSTAT_GVA_2024: Source = {
-  name: 'Eurostat, value added by industry (nama_10_a10), 2024',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -53,11 +49,11 @@ export const economy: StatSection[] = [
       { ...shared['Public debt'], note: 'IMF figure, counted the same way for every country. Statistics Iceland counts more: 84.2% of GDP, or ISK 4,174 bn of gross general government debt at the end of 2025 (preliminary).' },
       {
         label: 'Budget balance',
-        value: '−2.8% deficit',
+        value: '−2.6% deficit',
         year: '2025',
         confidence: 'official',
-        note: 'A general government deficit of ISK 137.0 bn (about €944 m at ISK 145.14 per euro, the 2025 average), preliminary.',
-        source: STATICE_FINANCE_2025,
+        note: 'A general government deficit of ISK 130.8 bn (about €904 m), after 4.1% of GDP in 2024.',
+        source: { name: 'Eurostat, government revenue, expenditure and balance (gov_10a_main), 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table' },
       },
       {
         label: 'Credit rating',
@@ -77,17 +73,17 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
+        year: '2025',
         confidence: 'computed',
-        source: EUROSTAT_GVA_2024,
-        note: '€27.4 bn of value added. Manufacturing makes 9.8% (fish processing, aluminium, food); mining, energy and water supply fill the rest of industry. Other: finance 5.5%, property 12.1%, information 5.0%, professional and administrative services 8.7%, arts and other services 3.1%. Farming includes fishing.',
+        source: EUROSTAT_GVA_2025,
+        note: '€30.7 bn of value added. Manufacturing makes 9.6% (fish processing, aluminium, food); mining, energy and water supply fill the rest of industry. Other: finance 5.6%, property 12.8%, information 5.3%, professional and administrative services 8.4%, arts and other services 3.2%. Farming includes fishing.',
         segments: [
-          { label: 'Farming & fishing', value: 4.0, color: SECTOR_COLORS.farming },
-          { label: 'Industry & energy', value: 14.3, color: SECTOR_COLORS.industry },
-          { label: 'Construction', value: 8.3, color: SECTOR_COLORS.construction },
-          { label: 'Trade, transport & tourism', value: 18.2, color: SECTOR_COLORS.trade },
-          { label: 'State, schools & health', value: 20.7, color: SECTOR_COLORS.state },
-          { label: 'Finance, property & other', value: 34.5, color: SECTOR_COLORS.other },
+          { label: 'Farming & fishing', value: 4.1, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 13.9, color: SECTOR_COLORS.industry },
+          { label: 'Construction', value: 8.1, color: SECTOR_COLORS.construction },
+          { label: 'Trade, transport & tourism', value: 17.9, color: SECTOR_COLORS.trade },
+          { label: 'State, schools & health', value: 20.9, color: SECTOR_COLORS.state },
+          { label: 'Finance, property & other', value: 35.1, color: SECTOR_COLORS.other },
         ],
       },
       {
@@ -161,7 +157,7 @@ export const economy: StatSection[] = [
         label: 'Power imports',
         value: 'None',
         year: '2024',
-        confidence: 'estimate',
+        confidence: 'computed',
         note: 'Iceland’s grid is an island with no cable to another country, so it neither imports nor exports electricity. The 2022 proposal for a cable to Britain (Icelink) is not built.',
         source: OWID_ENERGY,
       },
@@ -222,15 +218,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €15.7 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €16.4 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 28.5, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 20.5, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 24.2, color: '#a8a27a' },
-          { label: 'Micro', value: 26.8, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 27.7, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 20.6, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 23.7, color: '#a8a27a' },
+          { label: 'Micro', value: 28.0, color: '#6f7a5a' },
         ],
       },
     ],
@@ -245,11 +241,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '28.5%',
-        year: '2023',
+        value: '27.7%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €4.5 bn of €15.7 bn (73 firms). Much lower than in Belgium (44%) or Germany (54%): Iceland’s economy is made of small firms.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €4.6 bn of €16.4 bn. Much lower than in Belgium (44%) or Germany (54%): Iceland’s economy is made of small firms.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

@@ -44,8 +44,8 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 5,419,451 on 1 January 2025 and 5,409,407 on 1 January 2026: the population is shrinking.' },
-      { label: 'Births minus deaths', value: '−11,501', year: '2025', confidence: 'official', note: '42,019 births and 53,520 deaths: a natural decrease for several years. ', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+1,457', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): 106,836 people left or were removed from the register and 95,539 arrived on one count, so the effect is small. Total population fell by 10,044.', source: EUROSTAT_DEMO_2025 },
+      { label: 'Births minus deaths', value: '−11,501', year: '2025', confidence: 'official', note: '42,019 births and 53,520 deaths: a natural decrease for several years.', source: EUROSTAT_DEMO_2025 },
+      { label: 'Net migration', value: '+1,457', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat), so the effect is small. Total population fell by 10,044.', source: EUROSTAT_DEMO_2025 },
       { label: 'Median age', value: '43.0 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 43.1 in 2025 (women 44.4, men 41.3).', source: EUROSTAT_AGE_2025 },
     ],
     bars: [

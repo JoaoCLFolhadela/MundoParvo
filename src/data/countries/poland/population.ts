@@ -10,7 +10,7 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
+  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const EUROSTAT_PAY_2022: Source = {
@@ -18,7 +18,7 @@ const EUROSTAT_PAY_2022: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
 };
 const EUROSTAT_POVERTY: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2024; at risk of poverty or social exclusion (ilc_peps01n), 2025',
+  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025; at risk of poverty or social exclusion (ilc_peps01n), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
 };
 const EUROSTAT_CITIZENSHIP_2025: Source = {
@@ -30,7 +30,7 @@ const EUROSTAT_BIRTH_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const EUROSTAT_TPS: Source = {
-  name: 'Eurostat, beneficiaries of temporary protection (migr_asytpsm), May 2026',
+  name: 'Eurostat, beneficiaries of temporary protection (migr_asytpsm), November 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_asytpsm/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
@@ -72,9 +72,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€1,139 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker (PLN 4,806 a month), set by the government each year; one of the largest rises in the EU since 2015.', source: EUROSTAT_MIN_WAGE },
+      { label: 'Minimum wage', value: '€1,119 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker (PLN 4,806 a month, second half of 2026), set by the government each year; one of the largest rises in the EU since 2015.', source: EUROSTAT_MIN_WAGE },
       { label: 'Monthly pay', value: '€1,414', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Wages have risen sharply since: Statistics Poland reports the average in the enterprise sector well above PLN 8,000 in 2025, but that is a different measure.', source: EUROSTAT_PAY_2022 },
-      { label: 'At risk of poverty', value: '13.8%', year: '2024', confidence: 'official', note: 'People below 60% of median income after transfers, in 2024 (Eurostat has no 2025 figure yet). Counting social exclusion and material deprivation too, 15.0% were at risk in 2025 (AROPE).', source: EUROSTAT_POVERTY },
+      { label: 'At risk of poverty', value: '13.2%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers (Eurostat). 13.8% in 2024. Counting social exclusion and material deprivation too, 15.0% were at risk in 2025 (AROPE).', source: EUROSTAT_POVERTY },
     ],
   },
   {
@@ -111,16 +111,16 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '425,104 (1.2%)', year: '2025', confidence: 'official', note: 'People without Polish citizenship on 1 January 2025 (36,497,495 minus 36,069,586). Under-counts: a further 965,225 Ukrainians held temporary protection in May 2026 and 1,168,501 residence permits were valid at the end of 2024.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Foreign residents', value: '425,104 (1.2%)', year: '2025', confidence: 'official', note: 'People without Polish citizenship on 1 January 2025 (36,497,495 minus 36,069,586). Under-counts: a further 835,590 Ukrainians held temporary protection in November 2026 and 1,055,532 residence permits were valid at the end of 2025.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '940,259 (2.6%)', year: '2025', confidence: 'official', note: 'People born outside Poland: 239,532 in another EU country, 700,727 elsewhere. Many are returning Poles or Ukrainians.', source: EUROSTAT_BIRTH_2025 },
-      { label: 'Largest foreign group', value: 'Ukrainians, 965,225', year: '2026', confidence: 'official', note: 'Ukrainians under EU temporary protection in May 2026 (Eurostat), the biggest group by far. A further 638,617 Ukrainians held valid residence permits at the end of 2024 (some overlap is not removed here). Belarusians are second.', source: EUROSTAT_TPS },
+      { label: 'Largest foreign group', value: 'Ukrainians, 835,590', year: '2026', confidence: 'official', note: 'Ukrainians under EU temporary protection in November 2026 (Eurostat), the biggest group by far. A further 595,231 Ukrainians held valid residence permits at the end of 2025 (some overlap is not removed here). Belarusians are second.', source: EUROSTAT_TPS },
     ],
     items: [
-      { name: 'Ukraine', detail: '638,617 valid permits (Eurostat, end 2024), plus 965,225 under temporary protection (May 2026)' },
-      { name: 'Belarus', detail: '251,362 valid permits (Eurostat, end 2024)' },
-      { name: 'Georgia', detail: '33,461 valid permits (Eurostat, end 2024)' },
-      { name: 'India', detail: '28,154 valid permits (Eurostat, end 2024)' },
-      { name: 'Russia', detail: '22,383 valid permits (Eurostat, end 2024)' },
+      { name: 'Ukraine', detail: '595,231 valid permits (Eurostat, end 2025), plus 835,590 under temporary protection (November 2026)' },
+      { name: 'Belarus', detail: '223,551 valid permits (Eurostat, end 2025)' },
+      { name: 'Georgia', detail: '23,232 valid permits (Eurostat, end 2025)' },
+      { name: 'India', detail: '22,578 valid permits (Eurostat, end 2025)' },
+      { name: 'Russia', detail: '20,046 valid permits (Eurostat, end 2025)' },
     ],
   },
 ];

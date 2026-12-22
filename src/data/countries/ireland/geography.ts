@@ -36,10 +36,6 @@ const DUBLIN_9120: Source = {
   name: 'Met Éireann 1991–2020 normals, Merrion Square, Dublin, via Wikipedia: Dublin',
   url: 'https://en.wikipedia.org/wiki/Dublin',
 };
-const NPWS: Source = {
-  name: 'NPWS, Natura 2000 network in Ireland',
-  url: 'https://www.npws.ie/protected-sites',
-};
 
 export const geography: Geography = {
   sections: [
@@ -213,11 +209,11 @@ export const geography: Geography = {
         },
         {
           label: 'Protected land',
-          value: '13.7%',
+          value: '14.0%',
           year: '2024',
-          confidence: 'estimate',
-          note: 'Land under Natura 2000 (special areas of conservation and special protection areas), counted once; share quoted from memory of NPWS data and not re-checked. Ireland has six national parks.',
-          source: NPWS,
+          confidence: 'official',
+          note: 'Protected land, counted once; share as reported by Eurostat. Ireland has six national parks.',
+          source: { name: 'Eurostat, protected areas (env_bio4), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
         },
       ],
       items: [

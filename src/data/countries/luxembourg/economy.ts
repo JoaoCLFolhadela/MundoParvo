@@ -50,10 +50,10 @@ const WIKI_ENERGY: Source = {
 const WIKI_AM: Source = { name: 'Wikipedia, ArcelorMittal (company filings)', url: 'https://en.wikipedia.org/wiki/ArcelorMittal' };
 const WIKI_RTL: Source = { name: 'Wikipedia, RTL Group (company filings)', url: 'https://en.wikipedia.org/wiki/RTL_Group' };
 const WIKI_APERAM: Source = { name: 'Wikipedia, Aperam (company filings)', url: 'https://en.wikipedia.org/wiki/Aperam' };
-const WIKI_SES: Source = { name: 'Wikipedia, SES (company) (2024 annual report)', url: 'https://en.wikipedia.org/wiki/SES_(company)' };
-const CHRONICLE_CARGOLUX: Source = {
-  name: 'Chronicle.lu: Cargolux reports profit of EUR428m in 2025',
-  url: 'https://chronicle.lu/category/transport-logistics/60930-cargolux-reports-profit-of-eur428m-in-2025',
+const SES_2025: Source = { name: 'SES, full year 2025 results', url: 'https://www.ses.com/news/press-release/full-year-2025-results' };
+const CARGOLUX_2025: Source = {
+  name: 'Luxembourg logistics portal: Cargolux 2025 results',
+  url: 'https://logistics.public.lu/en/actualites/2026/cargolux-results-2026.html',
 };
 
 /** Power source inks, the same as the map's Energy layers */
@@ -229,15 +229,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'SES', initials: 'SES', color: '#7a2a4a', sector: 'Satellites',
-        figure: '€2.0 bn', figureLabel: 'revenue 2024', detail: 'Operates one of the world’s biggest satellite fleets; Betzdorf',
-        note: '2.2% of GDP in size. 2024 is the latest annual report read; the 2025 results (published March 2026) were not checked.',
-        confidence: 'estimate', source: WIKI_SES,
+        figure: '€2.6 bn', figureLabel: 'revenue 2025', detail: 'Operates one of the world’s biggest satellite fleets; Betzdorf',
+        note: '2.9% of GDP in size. Reported revenue, with Intelsat counted from 17 July 2025; €3.5 bn if counted for the full year.',
+        confidence: 'official', source: SES_2025,
       },
       {
         name: 'Cargolux', initials: 'CL', color: '#2f5d3a', sector: 'Air freight',
-        figure: '€428 m', figureLabel: 'net profit 2025', detail: 'Europe’s largest all-cargo airline, based at Findel airport',
-        note: 'Shown by profit because its 2025 revenue was not found. Other reports give US$465 m; the euro figure is Chronicle.lu’s. About 0.5% of GDP.',
-        confidence: 'estimate', source: CHRONICLE_CARGOLUX,
+        figure: '€3.0 bn', figureLabel: 'revenue 2025', detail: 'Europe’s largest all-cargo airline, based at Findel airport',
+        note: 'Revenue of US$3,406 m converted at 1.13 US dollars per euro; profit after tax was US$465 m. 3.3% of GDP in size.',
+        confidence: 'estimate', source: CARGOLUX_2025,
       },
     ],
     shareTitle: 'Their share of the economy',
@@ -261,10 +261,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '76% of GDP',
+        value: '79% of GDP',
         year: '2025',
         confidence: 'estimate',
-        note: 'Four firms only: ArcelorMittal €54.3 bn + RTL €6.0 bn + Aperam €6.1 bn + SES €2.0 bn (2024) = €68.4 bn in worldwide sales ÷ GDP of €90 bn. Cargolux is left out because only its profit was found. Almost all of it is earned abroad.',
+        note: '(€54.3 + 6.0 + 6.1 + 2.6 + 3.0 bn) = €72.0 bn in worldwide sales in 2025 ÷ GDP of €91.3 bn. Almost all of it is earned abroad.',
         source: EUROSTAT_GDP,
       },
       {

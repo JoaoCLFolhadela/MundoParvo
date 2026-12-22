@@ -13,7 +13,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 18,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme. Ten more sites are on Poland’s tentative list.',
+  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme. Six more sites are on Poland’s tentative list.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/pl' },
   sites: [
     { name: 'Historic Centre of Kraków', place: 'Kraków', inscribed: '1978', image: krakow, imageCredit: 'Monika Towiańska, CC BY-SA 4.0', imagePage: commons('Wawel_(4).jpg'), detail: 'The medieval capital, with the Wawel royal castle and cathedral on its hill, Europe’s largest medieval market square, the Cloth Hall and the Jagiellonian University founded in 1364. It was among the first twelve sites ever inscribed.', wiki: 'https://en.wikipedia.org/wiki/Wawel_Castle' },

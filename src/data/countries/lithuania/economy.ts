@@ -12,8 +12,8 @@ const FITCH_2026: Source = {
   url: 'https://www.lrt.lt/en/news-in-english/19/3094211/fitch-affirms-lithuania-s-aplus-rating-with-stable-outlook',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -169,7 +169,7 @@ export const economy: StatSection[] = [
         value: '42% of use',
         year: '2024',
         confidence: 'computed',
-        note: 'Net imports: 5.4 TWh of 12.8 TWh used, down from 57% in 2023. Lithuania left the Russian-run BRELL grid and joined the continental European grid in February 2025.',
+        note: 'Net imports: 5.4 TWh of 12.8 TWh used, down from 57% in 2023; 28% in 2025. Lithuania left the Russian-run BRELL grid and joined the continental European grid in February 2025.',
         source: OWID_ENERGY,
       },
     ],
@@ -203,15 +203,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'Orlen Lietuva', initials: 'OL', color: '#d71920', sector: 'Oil refining',
-        figure: '€5.9 bn', figureLabel: 'turnover 2024', detail: 'Mažeikiai refinery, the only one in the Baltic states; owned by Poland’s Orlen',
-        note: 'Turnover fell in 2025 according to the Centre of Registers; the 2025 figure was not found.',
-        confidence: 'estimate', sourceName: 'Coface Baltic top 50 (2024), via Via Baltica',
+        figure: '€5.4 bn', figureLabel: 'turnover 2025', detail: 'Mažeikiai refinery, the only one in the Baltic states; owned by Poland’s Orlen',
+        note: 'Turnover of the Lithuanian company, down from €5.9 bn in 2024.',
+        confidence: 'estimate', sourceName: 'Scoris, largest companies in Lithuania (2025 filings)',
       },
       {
         name: 'Ignitis Group', initials: 'IG', color: '#00a651', sector: 'Energy',
-        figure: '€2.3 bn', figureLabel: 'turnover 2024', detail: 'State-owned power and gas utility; wind, solar and the Kruonis pumped-storage plant',
-        note: 'Adjusted EBITDA was €546.1 m in 2025 (company results). The 2025 turnover was not found, so the 2024 ranking figure is shown.',
-        confidence: 'estimate', sourceName: 'Coface Baltic top 50 (2024), via Via Baltica',
+        figure: '€2.5 bn', figureLabel: 'revenue 2025', detail: 'State-owned power and gas utility; wind, solar and the Kruonis pumped-storage plant',
+        note: 'Group revenue, up from €2.3 bn in 2024. Adjusted EBITDA was €546.1 m.',
+        confidence: 'estimate', sourceName: 'StockAnalysis, Ignitis Group financials (FY 2025)',
       },
       {
         name: 'Euroapotheca', initials: 'EA', color: '#2f8f6b', sector: 'Pharmacy',
@@ -232,15 +232,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €41.9 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €43.4 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 37.9, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 25.0, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 19.8, color: '#a8a27a' },
-          { label: 'Micro', value: 17.3, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 38.1, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 24.6, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 19.4, color: '#a8a27a' },
+          { label: 'Micro', value: 17.8, color: '#6f7a5a' },
         ],
       },
     ],
@@ -248,18 +248,18 @@ export const economy: StatSection[] = [
       {
         label: 'Top 5 firms',
         value: '23% of GDP',
-        year: '2024',
+        year: '2025',
         confidence: 'estimate',
-        note: '(€8.0 + 5.9 + 2.3 + 1.7 + 1.7 bn) = €19.5 bn in 2024 turnover ÷ 2025 GDP of €84 bn (years differ). Much of it is earned abroad, and a refinery and wholesalers have low margins, so the share overstates their weight.',
+        note: '(€8.0 + 5.4 + 2.5 + 1.7 + 1.7 bn) = €19.3 bn in turnover (2025 for Orlen and Ignitis, 2024 for the rest) ÷ 2025 GDP of €85 bn. Much of it is earned abroad, and a refinery and wholesalers have low margins, so the share overstates their weight.',
         source: COFACE_2024,
       },
       {
         label: 'Large firms',
-        value: '37.9%',
-        year: '2023',
+        value: '38.1%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €15.9 bn of €41.9 bn. Medium firms make a quarter of it.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €16.6 bn of €43.4 bn. Medium firms make a quarter of it.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

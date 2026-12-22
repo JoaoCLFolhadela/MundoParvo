@@ -1,6 +1,14 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
+const FENA_MIN_WAGE: Source = {
+  name: 'FENA: Federation of BiH sets the 2026 minimum wage at KM 1,027',
+  url: 'https://fena.ba/article/1659228/fbih-government-minimum-wage-in-the-federation-of-bih-set-at-km-1-027-for-2026',
+};
+const EUROSTAT_DEMO: Source = {
+  name: 'Eurostat (demo_gind), births and deaths, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
+};
 const WB_DEMO: Source = {
   name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN, SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS)',
   url: 'https://data.worldbank.org/country/bosnia-and-herzegovina',
@@ -25,10 +33,6 @@ const RAS_WAGE: Source = {
   name: 'Agency for Statistics of Bosnia and Herzegovina via raditi.eu, average net salary August 2026',
   url: 'https://raditi.eu/en/vijesti/average-net-salary-in-bosnia-and-herzegovina-around-870-croatias-average-higher-by-673',
 };
-const WAGEINDICATOR: Source = {
-  name: 'WageIndicator, minimum wage updated in Republika Srpska from 1 January 2026',
-  url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-republika-srpska-bosnia-and-herzegovina-from-01-january-2026-january-01-2026/',
-};
 const CENSUS: Source = {
   name: 'Agency for Statistics of Bosnia and Herzegovina, 2013 census (via CIA World Factbook)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json',
@@ -46,9 +50,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Population'], note: 'Estimate; the 2013 census counted 3.53 million. A 2025 study by the Academy of Sciences and Arts of Bosnia and Herzegovina put the 2023 population at 2.90 million, so the true count is disputed.' },
       {
-        label: 'Births minus deaths', value: '−18,200', year: '2024', confidence: 'computed',
-        note: 'Birth rate 7.72 and death rate 13.52 per 1,000 people (World Bank), applied to 3.14 million residents. Fertility is about 1.2 children per woman, one of the lowest in the world.',
-        source: WB_DEMO,
+        label: 'Births minus deaths', value: '−11,045', year: '2025', confidence: 'official',
+        note: '26,108 births and 37,153 deaths. Fertility is about 1.2 children per woman, one of the lowest in the world.',
+        source: EUROSTAT_DEMO,
       },
       {
         label: 'Net migration', value: '−6,994', year: '2025', confidence: 'estimate',
@@ -84,9 +88,9 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'], note: 'High, but below most EU members.' },
       { ...shared['Life expectancy'], note: 'Women 81.6 and men 75.5 years (Factbook, 2024).' },
       {
-        label: 'Minimum wage', value: '€511 net a month', year: '2026', confidence: 'estimate',
-        note: 'Republika Srpska raised its net minimum to KM 1,000 on 1 January 2026 (KM 1 = €0.511). The Federation and Brčko set their own, so there is no state-wide minimum; the Federation figure was not checked.',
-        source: WAGEINDICATOR,
+        label: 'Minimum wage', value: '€525 net a month', year: '2026', confidence: 'official',
+        note: 'The Federation of BiH minimum of KM 1,027 net for 2026. Republika Srpska set KM 1,000 (€511) and Brčko sets its own, so there is no state-wide minimum.',
+        source: FENA_MIN_WAGE,
       },
       {
         label: 'Monthly pay', value: '€870', year: '2026', confidence: 'official',

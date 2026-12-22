@@ -1,6 +1,10 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
+const BE_MIN_WAGE: Source = {
+  name: 'FPS Employment (Belgium): guaranteed average minimum monthly income from 1 July 2026',
+  url: 'https://employment.belgium.be/en/themes/international/posting/working-conditions-be-respected-case-posting-belgium/remuneration',
+};
 const EUROSTAT_DEMO_2025: Source = {
   name: 'Eurostat, population change (demo_gind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
@@ -8,10 +12,6 @@ const EUROSTAT_DEMO_2025: Source = {
 const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const EUROSTAT_PAY_2022: Source = {
   name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
@@ -69,7 +69,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€2,112 / month', year: '2026', confidence: 'official', note: 'Gross national minimum income for a full-time adult worker, set by collective agreement (about €12.8 an hour on a 38-hour week)..', source: EUROSTAT_MIN_WAGE },
+      { label: 'Minimum wage', value: '€2,234 / month', year: '2026', confidence: 'official', note: 'Gross national minimum income for a full-time adult worker from 1 July 2026 (€2,233.61), set by collective agreement.', source: BE_MIN_WAGE },
       { label: 'Monthly pay', value: '€4,140', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). A private Jobat survey puts 2026 pay at €4,471, but it is not an official count.', source: EUROSTAT_PAY_2022 },
       { label: 'At risk of poverty', value: '10.9%', year: '2025', confidence: 'official', note: 'About 1.27 million people below 60% of median income. Counting social exclusion and material deprivation too, 16.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
@@ -109,7 +109,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '1.69 M (14.2%)', year: '2025', confidence: 'official', note: '1,690,103 people without Belgian citizenship on 1 January 2025 (11,883,495 minus 10,193,392). Naturalised Belgians are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Foreign residents', value: '1.67 M (14.0%)', year: '2025', confidence: 'official', note: '1,668,807 citizens of other countries and stateless people on 1 January 2025. Naturalised Belgians and 21,296 of unknown nationality are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '2.40 M (20.2%)', year: '2025', confidence: 'official', note: '2,399,622 people were born outside Belgium: 959,986 in another EU country, 1,439,636 elsewhere. Many hold Belgian citizenship.', source: EUROSTAT_BIRTH_2025 },
       { label: 'Largest foreign group', value: 'French, 182,417', year: '2025', confidence: 'official', note: 'French citizens, 1.5% of residents, ahead of Dutch and Italians. Moroccans (81,646) rank sixth among foreign citizens but are the largest group by birth outside the EU (248,950 born in Morocco).', source: EUROSTAT_CITIZENSHIP_2025 },
     ],

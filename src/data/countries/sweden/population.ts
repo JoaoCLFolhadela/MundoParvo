@@ -104,7 +104,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '832,000 (7.9%)', year: '2025', confidence: 'official', note: '831,813 people without Swedish citizenship on 1 January 2025 (10,587,710 minus 9,755,897). Naturalised Swedes are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Foreign residents', value: '823,000 (7.8%)', year: '2025', confidence: 'official', note: '822,876 foreign citizens and stateless people on 1 January 2025. Another 8,937 residents have no known citizenship and are not counted. Naturalised Swedes are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '2.20 M (20.8%)', year: '2025', confidence: 'official', note: '2,199,046 people were born outside Sweden: 552,988 in another EU country, the rest elsewhere. Most hold Swedish citizenship.', source: EUROSTAT_BIRTH_2025 },
       { label: 'Largest foreign group', value: 'Poles, 54,617', year: '2025', confidence: 'official', note: 'Polish citizens, 0.5% of residents, ahead of Afghans, Syrians, Indians and Finns. By birth, Syria, Iraq and Finland are the largest countries of origin.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],

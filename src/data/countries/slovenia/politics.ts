@@ -80,6 +80,7 @@ export const politics: Politics = {
       { short: 'Demokrati', spectrum: 1, name: 'Democrats of Anže Logar', seats: 6, color: '#e8a21e', ideology: 'Centre-right, liberal-conservative', inGovernment: true },
       { short: 'Levica', spectrum: -3, name: 'The Left – Vesna', seats: 5, color: '#8e1f2f', ideology: 'Democratic socialist, green left' },
       { short: 'Resni.ca', spectrum: 2.2, name: 'Resni.ca (Truth)', seats: 5, color: '#555555', ideology: 'Anti-establishment populist, vaccine-sceptic' },
+      { short: 'Minorities', spectrum: 0, name: 'Italian and Hungarian minorities', seats: 2, color: '#9a7f6a', ideology: 'One reserved seat each' },
     ],
   },
   ideas: [

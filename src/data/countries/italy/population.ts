@@ -98,7 +98,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '5.56 M (9.4%)', year: '2026', confidence: 'official', note: '5.56 million people without Italian citizenship on 1 January 2026, up 188,000 in a year. Around 200,000 people a year acquire citizenship, so many more residents are foreign-born.', source: ISTAT_DEMO },
-      { label: 'Born abroad', value: '10.6%', year: '2024', confidence: 'estimate', note: 'Share of residents born outside Italy, about 6.3 million, according to Eurostat\u2019s 2024 country-of-birth table as we read it. Not re-checked against the 2026 release, so treat it as approximate.', source: { name: 'Eurostat, population by country of birth (migr_pop3ctb)', url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table' } },
+      { label: 'Born abroad', value: '6.93 M (11.8%)', year: '2025', confidence: 'official', note: '6,928,045 residents born outside Italy on 1 January 2025: 1.59 million in another EU country and 5.34 million elsewhere. Many hold Italian citizenship.', source: { name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table' } },
       { label: 'Largest foreign group', value: 'Romanians, 1.05 M', year: '2025', confidence: 'official', note: 'Romanian citizens, about one in five foreign residents. Albanians (415,000) and Moroccans (412,000) follow; Chinese (311,000) and Ukrainians (287,000) complete the top five.', source: ISTAT_FOREIGN },
     ],
     items: [

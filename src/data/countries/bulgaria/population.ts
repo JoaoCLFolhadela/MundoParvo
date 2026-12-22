@@ -88,7 +88,7 @@ export const population: StatSection[] = [
           { label: 'Bulgarian', value: 97.6, color: '#2f6b5a' },
           { label: 'Other EU', value: 0.5, color: '#d9b23d' },
           { label: 'Non-EU', value: 1.8, color: '#a8a27a' },
-          { label: 'Stateless & unknown', value: 0.0, color: '#c9b99a' },
+          { label: 'Stateless & unknown', value: 0.1, color: '#c9b99a' },
         ],
       },
       {

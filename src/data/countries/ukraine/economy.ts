@@ -242,7 +242,7 @@ export const economy: StatSection[] = [
       {
         name: 'Ukrenergo', initials: 'UE', color: '#2e8b57', sector: 'Power grid',
         figure: '€2.3 bn', figureLabel: 'revenue 2025', detail: 'State transmission system operator',
-        note: 'Revenue of ₴107.7 bn (US$2.4 bn). Silpo-Food (Fozzy Group, ₴106.1 bn) and Kernel-Trade (₴105.9 bn) rank just behind. Ukrenergo’s network is a constant target of Russian strikes.',
+        note: 'Revenue of ₴107.7 bn (US$2.4 bn). The same ranking puts DL Solution (₴114.1 bn) above Ukrenergo; it is not shown here. Silpo-Food (₴106.1 bn) and Kernel-Trade (₴105.9 bn) rank just behind. Ukrenergo’s network is a constant target of Russian strikes.',
         confidence: 'computed', source: YOUCONTROL, sourceName: 'YouControl via Kyiv Post, 2025 statutory accounts',
       },
     ],

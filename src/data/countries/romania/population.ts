@@ -10,7 +10,7 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
+  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const EUROSTAT_PAY_2022: Source = {
@@ -69,7 +69,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€795 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker: 4,050 lei at the Eurostat rate. Among the lowest in the EU.', source: EUROSTAT_MIN_WAGE },
+      { label: 'Minimum wage', value: '€825 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker from 1 July 2026, converted to euros by Eurostat (€795 in the first half). Among the lowest in the EU.', source: EUROSTAT_MIN_WAGE },
       { label: 'Monthly pay', value: '€1,236', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings in industry, construction and services (Eurostat structure of earnings survey; 2022 is the latest edition). The median is lower, at €932.', source: EUROSTAT_PAY_2022 },
       { label: 'At risk of poverty', value: '18.4%', year: '2025', confidence: 'official', note: 'About 3.5 million people below 60% of median income. Counting social exclusion and material deprivation too, 27.4% are at risk (AROPE), among the highest shares in the EU.', source: EUROSTAT_POVERTY_2025 },
     ],
@@ -107,7 +107,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '369,000 (1.9%)', year: '2025', confidence: 'official', note: '368,904 people without Romanian citizenship on 1 January 2025 (19,043,151 minus 18,674,247). Few: Romania is mostly a country of emigration, with several million citizens abroad.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Foreign residents', value: '369,000 (1.9%)', year: '2025', confidence: 'official', note: '368,670 foreign or stateless residents on 1 January 2025 (Eurostat). Few: Romania is mostly a country of emigration, with several million citizens abroad.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '1.17 M (6.2%)', year: '2025', confidence: 'official', note: '1,171,823 people were born outside Romania: 321,821 in another EU country, 850,002 elsewhere. Many are ethnic Romanians from Moldova or Ukraine, or returning emigrants, and hold Romanian citizenship.', source: EUROSTAT_BIRTH_2025 },
       { label: 'Largest foreign group', value: 'Ukrainians, 133,208', year: '2025', confidence: 'official', note: 'Ukrainian citizens, 0.7% of residents, most arrived after the 2022 invasion, many under temporary protection. Nepalis (30,874) and Sri Lankans (19,686) follow, working in hotels, construction and delivery.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],

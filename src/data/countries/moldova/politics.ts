@@ -90,7 +90,7 @@ export const politics: Politics = {
     },
     {
       title: 'Russian influence and the Gagauz question',
-      text: 'The government accuses Russia of funding parties, vote buying and disinformation before the 2024 and 2025 votes. Gagauzia’s governor Evghenia Guțul was convicted in 2025 over illegal party financing, which deepened the split between Chișinău and the autonomous region.',
+      text: 'The government accuses Russia of funding parties, vote buying and disinformation before the 2024 and 2025 votes. Gagauzia’s then governor Evghenia Guțul was convicted in 2025 over illegal party financing, which deepened the split between Chișinău and the autonomous region. Alexandr Stoianoglo took office as governor in December 2026.',
     },
     {
       title: 'Emigration and ageing',

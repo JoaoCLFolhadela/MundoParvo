@@ -22,9 +22,9 @@ export const culture: Culture = {
       { label: 'National day', value: '25 March', note: 'Independence Day, marking the start of the 1821 revolution against Ottoman rule; it falls on the Feast of the Annunciation. 28 October (Ochi Day) marks the refusal of Mussolini’s ultimatum in 1940.', confidence: 'official', source: FACTBOOK },
       {
         label: 'UNESCO World Heritage sites',
-        value: '20',
+        value: '21',
         year: '2026',
-        note: '18 cultural and 2 mixed (Mount Athos and Meteora). The newest, the Minoan Palatial Centres of Crete (including Knossos), was added in 2025; Zagori followed in 2023.',
+        note: '18 cultural and 3 mixed (Mount Athos, Meteora and Mount Olympus). The newest, the wider area of Mount Olympus, was added in 2026.',
         confidence: 'official',
         source: { name: 'Wikipedia: List of World Heritage Sites in Greece (UNESCO World Heritage Centre data)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Greece' },
       },

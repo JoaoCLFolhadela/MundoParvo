@@ -11,13 +11,9 @@ const EUROSTAT_DEFICIT_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
 };
 
-const RATINGS: Source = {
-  name: 'Ministry of Finance of Poland: sovereign credit ratings (S&P, Fitch, Moody’s)',
-  url: 'https://www.gov.pl/web/finance/ratings',
-};
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -70,11 +66,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Credit rating',
-        value: 'A- / A2',
+        value: 'A- / A3',
         year: '2026',
         confidence: 'estimate',
-        note: 'A- from S&P and Fitch, A2 from Moody’s, all upper-medium grade. Outlooks were turned negative in 2025; the December 2026 status of each agency was not rechecked, hence the estimate.',
-        source: RATINGS,
+        note: 'A- from S&P and Fitch, both with a negative outlook; Moody’s cut its grade from A2 to A3 in September 2026 (stable).',
+        source: { name: 'Notes from Poland: Moody’s cuts Poland’s rating (19 Sep 2026)', url: 'https://notesfrompoland.com/2026/09/19/moodys-cuts-polands-credit-rating-to-lowest-level-since-2002/' },
       },
       { label: 'Currency', value: 'Złoty (PLN)', note: 'Poland is in the EU but has kept its own currency and has not set a date for the euro. 1 euro is about 4.24 złoty (2025 average), the rate used for every euro figure in this ledger.', confidence: 'official' },
     ],
@@ -202,9 +198,9 @@ export const economy: StatSection[] = [
     companies: [
       {
         name: 'Orlen', logo: orlenLogo, initials: 'O', color: '#d71920', sector: 'Oil, fuel & power',
-        figure: '€66.0 bn', figureLabel: 'revenue 2025', detail: 'Refineries, petrol stations, petrochemicals and gas; absorbed Lotos and PGNiG; state-controlled',
-        note: 'Reported revenue was $74.61 bn (Forbes Global 2000), converted at $1.13 per euro. Operating income $10.5 bn. The largest company in Central and Eastern Europe.',
-        confidence: 'computed', sourceName: 'Forbes Global 2000 (2025), via Wikipedia',
+        figure: '€63.0 bn', figureLabel: 'revenue 2025', detail: 'Refineries, petrol stations, petrochemicals and gas; absorbed Lotos and PGNiG; state-controlled',
+        note: 'Revenue PLN 267.3 bn, converted at 4.24 złoty per euro; net profit PLN 11.2 bn. The largest company in Central and Eastern Europe.',
+        confidence: 'computed', sourceName: 'ORLEN Group 2025 results (Feb 2026)',
       },
       {
         name: 'PZU', initials: 'PZU', color: '#0a3a78', sector: 'Insurance',
@@ -220,13 +216,13 @@ export const economy: StatSection[] = [
       },
       {
         name: 'KGHM Polska Miedź', logo: kghmLogo, initials: 'KGHM', color: '#c8102e', sector: 'Copper & silver mining',
-        figure: '€7.7 bn', figureLabel: 'revenue 2025', detail: 'One of the world’s largest copper and silver producers, in Lower Silesia; state-controlled',
-        note: 'Revenue $8.72 bn converted at $1.13 per euro; net income $720.6 m. Poland is among the world’s top silver producers thanks to KGHM.',
-        confidence: 'computed', sourceName: 'Forbes Global 2000 (2025), via Wikipedia',
+        figure: '€8.6 bn', figureLabel: 'revenue 2025', detail: 'One of the world’s largest copper and silver producers, in Lower Silesia; state-controlled',
+        note: 'Revenue PLN 36.4 bn, converted at 4.24 złoty per euro; net profit PLN 3.7 bn. Poland is among the world’s top silver producers thanks to KGHM.',
+        confidence: 'computed', sourceName: 'KGHM 2025 results',
       },
       {
         name: 'Dino Polska', initials: 'D', color: '#e4002b', sector: 'Food retail',
-        figure: '€6.5 bn', figureLabel: 'revenue 2025', detail: 'Small supermarkets in towns and villages, with over 2,500 stores; private',
+        figure: '€6.5 bn', figureLabel: 'revenue 2025', detail: 'Small supermarkets in towns and villages, with over 3,000 stores; private',
         note: 'Revenue $7.36 bn converted at $1.13 per euro; net income $378 m (Forbes figures). The company’s own results are higher in złoty, so treat the euro figure as a floor.',
         confidence: 'computed', sourceName: 'Forbes Global 2000 (2025), via Wikipedia',
       },
@@ -237,34 +233,34 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €437 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €481 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 51.0, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 15.1, color: '#c98b3a' },
+          { label: 'Large (250+)', value: 49.8, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 15.2, color: '#c98b3a' },
           { label: 'Small (10–49)', value: 13.9, color: '#a8a27a' },
-          { label: 'Micro', value: 20.0, color: '#6f7a5a' },
+          { label: 'Micro', value: 21.1, color: '#6f7a5a' },
         ],
       },
     ],
     stats: [
       {
         label: 'Top 5 firms',
-        value: '10.7% of GDP',
+        value: '10.4% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€66.0 + 17.6 + 7.7 + 6.5 bn) = €97.8 bn in worldwide revenue of Orlen, PZU, KGHM and Dino ÷ GDP of €916 bn. PKO Bank Polski reports profit, not sales, so it is left out of the sum.',
+        note: '(€63.0 + 17.6 + 8.6 + 6.5 bn) = €95.7 bn in worldwide revenue of Orlen, PZU, KGHM and Dino ÷ GDP of €921 bn. The PZU and Dino figures are from the Forbes 2025 list. PKO Bank Polski reports profit, not sales, so it is left out of the sum.',
         source: FORBES_2025,
       },
       {
         label: 'Large firms',
-        value: '51.0%',
-        year: '2023',
+        value: '49.8%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €222.9 bn of €437.2 bn.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €239.5 bn of €481.4 bn.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

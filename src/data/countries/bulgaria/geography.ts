@@ -173,7 +173,7 @@ export const geography: Geography = {
           value: '44.3%',
           year: '2024',
           confidence: 'official',
-          note: '49,136 km² under Natura 2000 or national protection, counted once, including some marine area.',
+          note: '49,136 km² under Natura 2000 or national protection, counted once.',
           source: EUROSTAT_PROTECTED,
         },
       ],

@@ -5,10 +5,6 @@ const CSO_PME_2026: Source = {
   name: 'CSO, Population and Migration Estimates April 2026',
   url: 'https://www-cloud.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/keyfindings/',
 };
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook, Ireland (final edition, Jan 2026)',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ei.json',
-};
 const UNDP_HDI: Source = {
   name: 'UNDP Human Development Report, via Our World in Data',
   url: 'https://ourworldindata.org/grapher/human-development-index',
@@ -16,6 +12,18 @@ const UNDP_HDI: Source = {
 const WB_LIFE: Source = {
   name: 'World Bank (SP.DYN.LE00.IN)',
   url: 'https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=IE',
+};
+const EUROSTAT_AGE_2025: Source = {
+  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
+};
+const EUROSTAT_CITIZENSHIP_2025: Source = {
+  name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
+};
+const EUROSTAT_BIRTH_2025: Source = {
+  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const IBEC_MIN_WAGE: Source = {
   name: 'Ibec, National Minimum Wage 2026',
@@ -28,14 +36,6 @@ const CSO_EARNINGS: Source = {
 const CSO_SILC_2025: Source = {
   name: 'CSO, Survey on Income and Living Conditions 2025',
   url: 'https://www.cso.ie/en/releasesandpublications/ep/p-silc/surveyonincomeandlivingconditionssilc2025/keyfindings',
-};
-const CSO_CENSUS_2022: Source = {
-  name: 'CSO, Census 2022 Summary Results: Migration and Diversity',
-  url: 'https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/migrationanddiversity/',
-};
-const CSO_CITIZENSHIP_2022: Source = {
-  name: 'CSO, Census 2022 Profile 5: citizenship',
-  url: 'https://www.cso.ie/en/releasesandpublications/ep/p-cpp5/censusofpopulation2022profile5-diversitymigrationethnicityirishtravellersreligion/citizenship/',
 };
 const WIKI_RELIGION: Source = {
   name: 'CSO Census 2022 religion results, as summarised on Wikipedia: Republic of Ireland',
@@ -54,7 +54,7 @@ export const population: StatSection[] = [
       { ...shared['Population'], note: 'World Bank figure for mid-2025. The CSO estimate for April 2026 is 5,525,600, up 66,900 (+1.2%) in a year. The 2022 census counted 5,149,139.' },
       { label: 'Births minus deaths', value: '+18,800', year: '2026', confidence: 'official', note: '54,300 births and 35,400 deaths in the year to April 2026. The under-15s fell below one million for the first time since 2014.', source: CSO_PME_2026 },
       { label: 'Net migration', value: '+48,100', year: '2026', confidence: 'official', note: '110,600 arrived and 62,500 left; down from +59,700 a year earlier. Net migration, not births, drives growth.', source: CSO_PME_2026 },
-      { label: 'Median age', value: '40.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Factbook estimate; among the youngest in the EU.', source: FACTBOOK },
+      { label: 'Median age', value: '39.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. Among the youngest in the EU.', source: EUROSTAT_AGE_2025 },
     ],
     bars: [
       {
@@ -86,19 +86,19 @@ export const population: StatSection[] = [
   {
     title: 'Peoples',
     intro:
-      'Ireland’s census asks about citizenship, birthplace and ethnic or cultural background. The bar and counts use the April 2022 census, the latest full count; the 2027 census will update them. Irish Travellers are recognised as an ethnic minority since 2017.',
+      'Ireland’s census asks about citizenship, birthplace and ethnic or cultural background. The religion bar uses the April 2022 census, the latest full count. Citizenship and birthplace use Eurostat figures for 1 January 2025. Irish Travellers are recognised as an ethnic minority since 2017.',
     bars: [
       {
         title: 'Residents by citizenship',
-        year: '2022',
+        year: '2025',
         confidence: 'computed',
-        source: CSO_CITIZENSHIP_2022,
-        note: 'Share of the 5,149,139 people counted in April 2022. Non-Irish citizens: 631,785 (12.3%), of whom other EU 312,909 and UK 83,347; the rest (235,529) from the rest of the world. Irish citizens include dual citizens.',
+        source: EUROSTAT_CITIZENSHIP_2025,
+        note: 'Share of residents on 1 January 2025: 4,565,956 Irish, 366,693 other EU, 91,315 UK and 416,314 others (including stateless). Irish citizens include dual citizens.',
         segments: [
-          { label: 'Irish', value: 87.7, color: '#2f6b5a' },
-          { label: 'Other EU', value: 6.1, color: '#d9b23d' },
-          { label: 'UK', value: 1.6, color: '#4f6b7a' },
-          { label: 'Rest of world', value: 4.6, color: '#a8a27a' },
+          { label: 'Irish', value: 83.9, color: '#2f6b5a' },
+          { label: 'Other EU', value: 6.7, color: '#d9b23d' },
+          { label: 'UK', value: 1.7, color: '#4f6b7a' },
+          { label: 'Rest of world', value: 7.7, color: '#a8a27a' },
         ],
       },
       {
@@ -119,16 +119,16 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '631,785 (12.3%)', year: '2022', confidence: 'official', note: 'Non-Irish citizens counted in the April 2022 census, up from 11% in 2016. Another 18,566 Ukrainians were present on census night but not counted as usual residents.', source: CSO_CITIZENSHIP_2022 },
-      { label: 'Born abroad', value: '1,017,437 (20%)', year: '2022', confidence: 'official', note: 'People usually resident who were born outside Ireland, including returning Irish and those born in Northern Ireland and Britain.', source: CSO_CENSUS_2022 },
-      { label: 'Largest foreign group', value: 'Polish, 15% of foreigners', year: '2022', confidence: 'official', note: 'About 95,000 people by that share (15% of 631,785); the CSO gives the share, not an exact count. The UK follows with 83,347.', source: CSO_CENSUS_2022 },
+      { label: 'Foreign residents', value: '874,322 (16.1%)', year: '2025', confidence: 'official', note: 'People without Irish citizenship, including stateless people, on 1 January 2025. The April 2022 census counted 631,785 (12.3%).', source: EUROSTAT_CITIZENSHIP_2025 },
+      { label: 'Born abroad', value: '1,267,144 (23.3%)', year: '2025', confidence: 'official', note: 'People born outside Ireland on 1 January 2025, including returning Irish and those born in Northern Ireland and Britain.', source: EUROSTAT_BIRTH_2025 },
+      { label: 'Largest foreign group', value: 'Poles, 103,748', year: '2025', confidence: 'official', note: 'Polish citizens, ahead of British (91,315) and Ukrainian (86,521) citizens.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [
-      { name: 'Poland', detail: '15% of non-Irish citizens (Census 2022)' },
-      { name: 'United Kingdom', detail: '83,347 citizens, 13% (Census 2022)' },
-      { name: 'India', detail: '7% of non-Irish citizens (Census 2022)' },
-      { name: 'Romania', detail: '7% of non-Irish citizens (Census 2022)' },
-      { name: 'Lithuania', detail: '5% of non-Irish citizens (Census 2022)' },
+      { name: 'Poland', detail: '103,748 residents (Eurostat, 2025)' },
+      { name: 'United Kingdom', detail: '91,315 residents (Eurostat, 2025)' },
+      { name: 'Ukraine', detail: '86,521 residents (Eurostat, 2025)' },
+      { name: 'India', detail: '70,011 residents (Eurostat, 2025)' },
+      { name: 'Romania', detail: '47,979 residents (Eurostat, 2025)' },
     ],
   },
 ];

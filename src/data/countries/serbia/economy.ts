@@ -19,8 +19,8 @@ const RATINGS: Source = {
   url: 'https://javnidug.gov.rs/en/rating',
 };
 
-const EUROSTAT_GVA_2024: Source = {
-  name: 'Eurostat, value added by industry (nama_10_a10), 2024',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
 };
 
@@ -34,9 +34,9 @@ const EUROSTAT_SIZE_2024: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
-const APR_2024: Source = {
-  name: 'Serbian Business Registers Agency (APR), 100 biggest companies in 2024',
-  url: 'https://www.apr.gov.rs/upload/documents/Osvrt_na_STO_NAJ..._privrednih_dru_tava_u_2024._godini.docx',
+const APR_2025: Source = {
+  name: 'Tanjug: Serbian Business Registers Agency (APR), biggest companies of 2025',
+  url: 'https://www.tanjug.rs/ekonomija/srbija/289946/apr-eps-privredno-drustvo-sa-najvecim-poslovnim-prihodima-u-srbiji-u-2025/vest',
 };
 
 const SECTOR_COLORS = {
@@ -96,17 +96,17 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
+        year: '2025',
         confidence: 'computed',
-        source: EUROSTAT_GVA_2024,
-        note: '\u20ac70.9 bn of value added. Manufacturing alone makes 14.9%. Other: information and communication 9.9%, property 8.2%, professional and administrative services 9.2%, finance 6.1%, arts and other services 3.1%.',
+        source: EUROSTAT_GVA_2025,
+        note: '\u20ac76.7 bn of value added. Manufacturing alone makes 14.4%. Other: information and communication 10.4%, property 8.2%, professional and administrative services 9.4%, finance 5.5%, arts and other services 3.2%.',
         segments: [
-          { label: 'Farming & fishing', value: 3.7, color: SECTOR_COLORS.farming },
-          { label: 'Industry & energy', value: 21.1, color: SECTOR_COLORS.industry },
-          { label: 'Construction', value: 6.1, color: SECTOR_COLORS.construction },
+          { label: 'Farming & fishing', value: 4.2, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 20.5, color: SECTOR_COLORS.industry },
+          { label: 'Construction', value: 5.5, color: SECTOR_COLORS.construction },
           { label: 'Trade, transport & tourism', value: 18.2, color: SECTOR_COLORS.trade },
-          { label: 'State, schools & health', value: 14.3, color: SECTOR_COLORS.state },
-          { label: 'Finance, property & other', value: 36.6, color: SECTOR_COLORS.other },
+          { label: 'State, schools & health', value: 14.9, color: SECTOR_COLORS.state },
+          { label: 'Finance, property & other', value: 36.7, color: SECTOR_COLORS.other },
         ],
       },
       {
@@ -213,33 +213,33 @@ export const economy: StatSection[] = [
     companies: [
       {
         name: 'Elektroprivreda Srbije (EPS)', initials: 'EPS', color: '#e30613', sector: 'State electricity',
-        figure: '\u20ac3.8 bn', figureLabel: 'operating revenue 2024', detail: 'State-owned power producer and distributor; lignite mines and hydro',
-        note: 'RSD 444.7 bn converted at 117.5 dinars per euro (2025 average rate). Largest firm in Serbia by revenue and profit in 2024.',
-        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2024',
+        figure: '\u20ac3.9 bn', figureLabel: 'operating revenue 2025', detail: 'State-owned power producer and distributor; lignite mines and hydro',
+        note: 'RSD 460.5 bn converted at 117.5 dinars per euro (2025 average rate). Largest firm in Serbia by revenue in 2025; net profit RSD 38.7 bn.',
+        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2025',
       },
       {
         name: 'NIS (Naftna industrija Srbije)', initials: 'NIS', color: '#00a3e0', sector: 'Oil & gas',
-        figure: '\u20ac3.3 bn', figureLabel: 'operating revenue 2024', detail: 'Pan\u010devo refinery and filling stations; majority owned by Russia\u2019s Gazprom Neft',
-        note: 'RSD 386.9 bn at 117.5 per euro. US sanctions on the Russian owners hit NIS from 2025; its revenue since is not in the 2024 figure.',
-        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2024',
+        figure: '\u20ac2.3 bn', figureLabel: 'operating revenue 2025', detail: 'Pan\u010devo refinery and filling stations; majority Russian-owned',
+        note: 'RSD 266.2 bn at 117.5 per euro; a net loss of RSD 12.2 bn. US sanctions hit it in 2025. Hungary\u2019s MOL has agreed to buy the Russian stake, pending US approval.',
+        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2025',
       },
       {
         name: 'Zijin Copper (Bor)', logo: zijinLogo, initials: 'ZC', color: '#c8102e', sector: 'Copper smelting',
-        figure: '\u20ac1.7 bn', figureLabel: 'operating revenue 2024', detail: 'Former RTB Bor copper works, owned by China\u2019s Zijin Mining since 2018',
-        note: 'RSD 205.2 bn at 117.5 per euro. Serbia\u2019s copper is one of its leading exports.',
-        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2024',
-      },
-      {
-        name: 'Srbijagas', initials: 'SG', color: '#1f5fa8', sector: 'Natural gas',
-        figure: '\u20ac1.5 bn', figureLabel: 'operating revenue 2024', detail: 'State gas importer and wholesaler, Novi Sad',
-        note: 'RSD 182.0 bn at 117.5 per euro. Buys most of its gas from Russia under a deal renewed year by year.',
-        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2024',
+        figure: '\u20ac1.9 bn', figureLabel: 'operating revenue 2025', detail: 'Former RTB Bor copper works, owned by China\u2019s Zijin Mining since 2018',
+        note: 'RSD 227.3 bn at 117.5 per euro. Serbia\u2019s copper is one of its leading exports.',
+        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2025',
       },
       {
         name: 'Zijin Mining (Bor)', logo: zijinLogo, initials: 'ZM', color: '#c8102e', sector: 'Copper & gold mining',
-        figure: '\u20ac1.5 bn', figureLabel: 'operating revenue 2024', detail: 'Bor and Majdanpek mines; most profitable company of 2024 (RSD 83.7 bn net profit)',
-        note: 'RSD 180.9 bn at 117.5 per euro. Same Chinese parent as Zijin Copper, so the two cards are one group in practice.',
-        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2024',
+        figure: '\u20ac1.8 bn', figureLabel: 'operating revenue 2025', detail: 'Bor and Majdanpek mines; net profit RSD 133.2 bn in 2025',
+        note: 'RSD 213.8 bn at 117.5 per euro. Same Chinese parent as Zijin Copper, so the two cards are one group in practice.',
+        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2025',
+      },
+      {
+        name: 'Telekom Srbija', initials: 'TS', color: '#d6232a', sector: 'Telecoms',
+        figure: '\u20ac1.7 bn', figureLabel: 'operating revenue 2025', detail: 'State-owned phone, internet and TV operator',
+        note: 'RSD 195.4 bn at 117.5 per euro. This is the parent company alone; group revenue was about \u20ac2.3 bn.',
+        confidence: 'computed', sourceName: 'APR, 100 biggest companies 2025',
       },
     ],
     shareTitle: 'Their share of the economy',
@@ -263,11 +263,11 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '14% of GDP',
-        year: '2024',
+        value: '13% of GDP',
+        year: '2025',
         confidence: 'computed',
-        note: '(\u20ac3.8 + 3.3 + 1.7 + 1.5 + 1.5 bn) = \u20ac11.9 bn in operating revenue \u00f7 GDP of \u20ac83.2 bn. Two cards are the same Chinese group, and revenues are not value added.',
-        source: APR_2024,
+        note: '(\u20ac3.9 + 2.3 + 1.9 + 1.8 + 1.7 bn) = \u20ac11.6 bn in operating revenue \u00f7 GDP of \u20ac90.1 bn. Two cards are the same Chinese group, and revenues are not value added.',
+        source: APR_2025,
       },
       {
         label: 'Large firms',

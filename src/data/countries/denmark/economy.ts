@@ -205,7 +205,7 @@ export const economy: StatSection[] = [
       },
       {
         name: 'DSV', initials: 'DSV', color: '#002664', sector: 'Freight forwarding',
-        figure: '€33.1 bn', figureLabel: 'revenue 2025', detail: 'Air, sea and road freight; absorbed DB Schenker in 2025',
+        figure: '€33.2 bn', figureLabel: 'revenue 2025', detail: 'Air, sea and road freight; absorbed DB Schenker in 2025',
         note: 'Revenue DKK 247.3 bn converted at 7.46 DKK per euro. EBIT before special items DKK 19.6 bn. Includes part-year DB Schenker, bought in 2025.',
         confidence: 'computed', sourceName: 'DSV, 2025 annual report (4 Feb 2026)',
       },
@@ -246,7 +246,7 @@ export const economy: StatSection[] = [
         value: '37% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€47.8 + 41.4 + 33.1 + 18.8 + 11.9 bn) = €153.0 bn in worldwide sales ÷ GDP of €409 bn. Nearly all is earned abroad, so the share says little about the home economy.',
+        note: '(€47.8 + 41.4 + 33.2 + 18.8 + 11.9 bn) = €153.1 bn in worldwide sales ÷ GDP of €409 bn. Nearly all is earned abroad, so the share says little about the home economy.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {

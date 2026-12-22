@@ -148,7 +148,7 @@ export const geography: Geography = {
           value: '46.0 °C',
           year: '2019',
           confidence: 'official',
-          note: 'Vérargues (Hérault), 28 June 2019, in the south of France; the national record. Summer 2026 was the hottest on record but did not break it, to the best of the sources checked.',
+          note: 'Vérargues (Hérault), 28 June 2019, in the south of France; the national record. Summer 2026 was the hottest on record but did not break it (peak 44.3 °C at Pissos).',
           source: METEO_RECORD,
         },
         {

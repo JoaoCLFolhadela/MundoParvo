@@ -4,7 +4,7 @@ export const facts: string[] = [
   'Luxembourg has the highest GDP per person in the European Union.',
   'It also has the highest legal minimum wage in the EU, €2,771 a month in the second half of 2026.',
   'About 47% of residents are foreign nationals, the highest share in the EU; Portuguese citizens are the largest group.',
-  'Around 205,000 cross-border commuters from France, Belgium and Germany work in Luxembourg every day.',
+  'About 226,000 cross-border employees, mostly from France, Belgium and Germany, worked in Luxembourg in 2023.',
   'On 1 March 2020 Luxembourg became the first country in the world to make all public transport free.',
   'The Schengen Agreement on open borders was signed in 1985 on a boat on the Moselle, at the Luxembourg village of Schengen.',
   'The capital’s name comes from Lucilinburhuc, "little castle", the fort acquired by Count Siegfried in 963.',

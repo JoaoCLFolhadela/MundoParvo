@@ -119,10 +119,11 @@ export const geography: Geography = {
         },
         {
           label: 'Record low',
-          value: '−39.7 °C',
+          value: '−38.0 °C',
+          year: '1918',
           confidence: 'estimate',
-          note: 'The figure on Wikipedia; some sources list −38.0 °C at Grímsstaðir and Möðrudalur on 21 January 1918. Place and date of the colder value were not verified.',
-          source: WIKI_CLIMATE,
+          note: 'Grímsstaðir and Möðrudalur in the north-east, 21 January 1918. Another Wikipedia page gives −39.7 °C without a place or date.',
+          source: { name: 'Wikipedia: Grímsstaðir', url: 'https://en.wikipedia.org/wiki/Gr%C3%ADmssta%C3%B0ir' },
         },
         {
           label: 'Main hazard',

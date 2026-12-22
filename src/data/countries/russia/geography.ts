@@ -3,7 +3,7 @@ import { shared } from './shared';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Russia',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/rs.json',
+  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json',
 };
 const WIKI_GEO: Source = {
   name: 'Wikipedia: Geography of Russia',
@@ -51,7 +51,7 @@ export const geography: Geography = {
         },
         {
           label: 'Land border',
-          value: '22,408 km',
+          value: '22,407 km',
           confidence: 'estimate',
           note: 'Factbook total. Longest are Kazakhstan (7,644 km), China (4,179 km), Mongolia (3,452 km) and Ukraine (1,944 km, measured to Ukraine’s recognised borders). The second-longest land border in the world.',
           source: FACTBOOK,
@@ -182,8 +182,8 @@ export const geography: Geography = {
         },
         {
           label: 'Agricultural land',
-          value: '13.1%',
-          year: '2022',
+          value: '13.2%',
+          year: '2023',
           confidence: 'estimate',
           note: 'Mainly in the black-earth belt of the south and the Volga region. Russia is nevertheless among the top wheat exporters.',
           source: FACTBOOK,
