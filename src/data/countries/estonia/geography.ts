@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Estonia (Tallinn 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Estonia',
 };
-const EEZ: Source = {
-  name: 'Marine Regions / VLIZ Maritime Boundaries: exclusive economic zone of Estonia',
-  url: 'https://www.marineregions.org/',
-};
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
@@ -57,10 +53,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '36,304 km²',
-          confidence: 'estimate',
+          value: '36,300 km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone in the Baltic, shared by median lines with Finland, Sweden, Latvia and Russia. The territorial sea is 12 nautical miles.',
-          source: EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

@@ -61,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '105,989 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone of Denmark proper, larger than the land itself. With Greenland and the Faroes the Kingdom’s zone is 2.2 million km², the 15th largest in the world.',
-          source: WIKI_GEO,
+          value: '2.62M km²',
+          confidence: 'computed',
+          note: 'The whole Kingdom: Greenland and the Faroes make up most of it. Denmark’s own waters are about 106,000 km².',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -82,7 +82,7 @@ export const geography: Geography = {
         },
         {
           label: 'Longest river',
-          value: 'Gudenå, 176 km',
+          value: 'Gudenå, 149 km',
           confidence: 'estimate',
           note: 'Flows from the Tinnet Krat hills to the Randers Fjord. It is a gentle lowland stream, and no Danish river is navigable for large ships. Lakes such as Mossø and Furesø are on its course.',
           source: WIKI_GEO,

@@ -5,6 +5,10 @@ import { shared } from './shared';
 import kbcLogo from './logos/kbc.svg';
 import colruytLogo from './logos/colruyt.svg';
 
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+};
 const EUROSTAT_DEFICIT_2025: Source = {
   name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
@@ -15,10 +19,6 @@ const FITCH_2026: Source = {
   url: 'https://www.brusselstimes.com/2416720/fitch-maintains-belgiums-a-rating-but-warns-of-political-uncertainty',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
-};
 
 const EUROSTAT_GVA_2025: Source = {
   name: 'Eurostat, value added by industry (nama_10_a10), 2025',
@@ -145,11 +145,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '55,540 kWh',
-        year: '2023',
+        value: '53,430 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel, and the large oil and chemical sector), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -236,15 +236,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €375 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €382 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
           { label: 'Large (250+)', value: 44.1, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 16.2, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 14.6, color: '#a8a27a' },
-          { label: 'Micro', value: 25.1, color: '#6f7a5a' },
+          { label: 'Medium (50–249)', value: 16.8, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 14.8, color: '#a8a27a' },
+          { label: 'Micro', value: 24.3, color: '#6f7a5a' },
         ],
       },
     ],
@@ -260,10 +260,10 @@ export const economy: StatSection[] = [
       {
         label: 'Large firms',
         value: '44.1%',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €165 bn of €375 bn. Lower than in Germany (54%): Belgium has many micro firms.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €169 bn of €382 bn. Belgium has many micro firms.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

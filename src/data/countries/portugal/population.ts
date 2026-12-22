@@ -72,7 +72,7 @@ export const population: StatSection[] = [
         { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. INE counts three years together, 2023 to 2025, and gives 81.85: men 79.22, women 84.26.' },
         { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
         { label: 'Monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
-        { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
+        { label: 'At risk of poverty', value: '16.6%', year: '2026', confidence: 'official', note: '2026 survey, on 2025 incomes. After social transfers; line is €778/month. Up from 15.4% in the 2025 survey.', source: INE_POVERTY_2026 },
       ],
     },
     {

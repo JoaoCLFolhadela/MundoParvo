@@ -4,7 +4,7 @@ export const facts: string[] = [
   'Norway voted no to joining the European Community in 1972 and again the EU in 1994, yet it belongs to the single market through the EEA.',
   'Norway’s constitution was adopted at Eidsvoll in 1814, and 17 May, Constitution Day, is the national day, celebrated with children’s parades and national dress.',
   'In 1905 Norway ended its union with Sweden: a referendum that August backed dissolving the union, and Prince Carl of Denmark became King Haakon VII that November.',
-  'Norway’s head of state, Harald V, has been king since 1991; he competed in sailing at three Olympic Games.',
+  'Haakon VIII became king of Norway on 28 August 2026, after the death of his father Harald V, who had reigned since 1991.',
   'Nearly 89% of Norway’s electricity comes from hydropower, and over 98% from renewable sources.',
   'Norway has no nuclear power plants; its electricity is generated almost entirely by hydro and wind.',
   'Norway has the highest share of electric cars in new sales in the world, above 80% since 2022, helped by tax breaks.',

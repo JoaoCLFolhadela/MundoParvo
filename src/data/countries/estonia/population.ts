@@ -10,7 +10,7 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
+  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const EUROSTAT_PAY_2022: Source = {
@@ -69,7 +69,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€886 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker, unchanged from the second half of 2025.', source: EUROSTAT_MIN_WAGE },
+      { label: 'Minimum wage', value: '€946 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker, raised from €886 on 1 April 2026.', source: EUROSTAT_MIN_WAGE },
       { label: 'Monthly pay', value: '€1,824', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Wages have risen strongly since 2022.', source: EUROSTAT_PAY_2022 },
       { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'About 263,000 people (Eurostat) live below 60% of median income. Among the highest rates in the EU, especially for older people living alone.', source: EUROSTAT_POVERTY_2025 },
     ],

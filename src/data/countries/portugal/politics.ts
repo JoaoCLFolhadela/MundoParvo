@@ -4,8 +4,8 @@ import seguroPortrait from './portraits/seguro.jpg';
 import montenegroPortrait from './portraits/montenegro.jpg';
 
 const PARLIAMENT: Source = {
-  name: 'Assembleia da República',
-  url: 'https://www.parlamento.pt/',
+  name: 'Wikipedia: Assembly of the Republic (seats as of December 2026)',
+  url: 'https://en.wikipedia.org/wiki/Assembly_of_the_Republic_(Portugal)',
 };
 
 export const politics: Politics = {
@@ -64,7 +64,7 @@ export const politics: Politics = {
       source: PARLIAMENT,
       parties: [
         { short: 'AD', spectrum: 1.5, name: 'Democratic Alliance (PSD/CDS)', seats: 91, color: '#d98a3d', ideology: 'Centre-right, liberal-conservative', inGovernment: true },
-        { short: 'CH', spectrum: 3, name: 'Chega', seats: 60, color: '#2f3a6b', ideology: 'Right-wing populist, nationalist' },
+        { short: 'CH', spectrum: 3, name: 'Chega', seats: 59, color: '#2f3a6b', ideology: 'Right-wing populist, nationalist' },
         { short: 'PS', spectrum: -1, name: 'Socialist Party', seats: 58, color: '#c2557a', ideology: 'Centre-left, social democratic' },
         { short: 'IL', spectrum: 1.8, name: 'Liberal Initiative', seats: 9, color: '#3f8fb5', ideology: 'Classical liberal' },
         { short: 'L', spectrum: -1.5, name: 'Livre', seats: 6, color: '#7da64a', ideology: 'Green left, pro-European' },
@@ -72,6 +72,7 @@ export const politics: Politics = {
         { short: 'BE', spectrum: -2.5, name: 'Left Bloc', seats: 1, color: '#6e1f33', ideology: 'Democratic socialist' },
         { short: 'PAN', spectrum: -0.8, name: 'People–Animals–Nature', seats: 1, color: '#2f8a7a', ideology: 'Animal rights, environmentalist' },
         { short: 'JPP', spectrum: 0, name: 'Together for the People', seats: 1, color: '#5f7fa8', ideology: 'Regionalist (Madeira)' },
+        { short: 'Ind.', spectrum: 2.8, name: 'Independent (Bruno Nunes, left Chega in December 2026)', seats: 1, color: '#8a8a7a', ideology: 'Non-attached MP' },
       ],
     },
     ideas: [

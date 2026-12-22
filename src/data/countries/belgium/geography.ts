@@ -65,10 +65,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '3,454 km²',
-          confidence: 'estimate',
+          value: '3,481 km²',
+          confidence: 'computed',
           note: 'Belgian part of the North Sea, with a 12-mile territorial sea and a shelf shared by median lines with neighbours. One of the smallest zones in the EU, yet crowded with wind farms and shipping lanes.',
-          source: WIKI_GEO,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

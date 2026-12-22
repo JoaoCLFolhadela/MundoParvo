@@ -46,11 +46,6 @@ const OENERGETICE_EXPORTS: Source = {
   url: 'https://oenergetice.cz/en/electricity-market/czech-electricity-exports-rose-last-year-after-years-of-decline',
 };
 
-const WNA_CZ: Source = {
-  name: 'World Nuclear Association: Nuclear power in the Czech Republic',
-  url: 'https://world-nuclear.org/information-library/country-profiles/countries-a-f/czech-republic.aspx',
-};
-
 /** Power source inks, the same as the map's Energy layers */
 const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
@@ -80,7 +75,7 @@ export const economy: StatSection[] = [
         value: 'AA-',
         year: '2026',
         confidence: 'official',
-        note: 'Fitch and S&P rate Czechia AA-, Moody’s Aa3 (the same grade), and Scope AA-, per the central bank’s table of November 2026. Outlooks were not checked; S&P had signalled a possible upgrade in 2026 and Fitch has warned about the budget.',
+        note: 'Fitch and S&P rate Czechia AA-, Moody’s Aa3 (the same grade), and Scope AA-, per the central bank’s table of November 2026. S&P moved its outlook to positive in September 2026; Fitch has warned about the budget.',
         source: CNB_RATINGS,
       },
       { label: 'Currency', value: 'Czech koruna (CZK, Kč)', note: 'Czechia is in the EU but not the euro area, and the government has no date to join. About 24.7 CZK buy one euro (2025 average); the figures on this page are converted at that rate.', confidence: 'official' },
@@ -153,11 +148,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '38,040 kWh',
-        year: '2023',
+        value: '38,120 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel and industry), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -171,9 +166,9 @@ export const economy: StatSection[] = [
         label: 'Nuclear reactors',
         value: '6 running',
         year: '2026',
-        confidence: 'official',
-        note: 'Four at Dukovany (1,680 MW) and two at Temelín (2,056 MW). The state has chosen KHNP of South Korea to build new units at Dukovany; construction is planned from 2029.',
-        source: WNA_CZ,
+        confidence: 'estimate',
+        note: 'Four at Dukovany (about 2,040 MW) and two at Temelín (about 2,170 MW). The state has chosen KHNP of South Korea to build new units at Dukovany; construction is planned from 2029.',
+        source: { name: 'Wikipedia: Dukovany and Temelín nuclear power stations (gross capacity)', url: 'https://en.wikipedia.org/wiki/Dukovany_Nuclear_Power_Station' },
       },
       {
         label: 'Power imports',

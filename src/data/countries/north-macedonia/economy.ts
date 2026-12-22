@@ -17,8 +17,8 @@ const EUROSTAT_SIZE_2024: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
-const EUROSTAT_GVA_2024: Source = {
-  name: 'Eurostat, value added by industry (nama_10_a10), 2024',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
 };
 
@@ -27,10 +27,6 @@ const OEC: Source = {
   url: 'https://oec.world/en/profile/country/mkd',
 };
 
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mk.json',
-};
 
 const OWID_ENERGY: Source = {
   name: 'Our World in Data energy dataset (Ember, Energy Institute)',
@@ -90,17 +86,17 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
+        year: '2025',
         confidence: 'computed',
-        source: EUROSTAT_GVA_2024,
-        note: '€14.6 bn of value added. Manufacturing makes 16.6%. Other: information 5.8%, finance 3.4%, property 11.3%, professional and admin 5.1%, arts and other services 3.6%.',
+        source: EUROSTAT_GVA_2025,
+        note: '€15.6 bn of value added. Manufacturing makes 16.6%. Other: information 5.9%, finance 3.3%, property 10.9%, professional and admin 5.0%, arts and other services 3.7%.',
         segments: [
-          { label: 'Farming & fishing', value: 6.6, color: SECTOR_COLORS.farming },
-          { label: 'Industry & energy', value: 20.4, color: SECTOR_COLORS.industry },
-          { label: 'Construction', value: 7.8, color: SECTOR_COLORS.construction },
-          { label: 'Trade, transport & tourism', value: 22.7, color: SECTOR_COLORS.trade },
-          { label: 'State, schools & health', value: 13.4, color: SECTOR_COLORS.state },
-          { label: 'Finance, property & other', value: 29.1, color: SECTOR_COLORS.other },
+          { label: 'Farming & fishing', value: 6.3, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 20.2, color: SECTOR_COLORS.industry },
+          { label: 'Construction', value: 8.0, color: SECTOR_COLORS.construction },
+          { label: 'Trade, transport & tourism', value: 22.8, color: SECTOR_COLORS.trade },
+          { label: 'State, schools & health', value: 13.9, color: SECTOR_COLORS.state },
+          { label: 'Finance, property & other', value: 28.8, color: SECTOR_COLORS.other },
         ],
       },
       {
@@ -150,11 +146,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '17,750 kWh',
-        year: '2023',
+        value: '14,670 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel) divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -174,11 +170,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: '3% of use',
-        year: '2023',
+        value: '10% of use',
+        year: '2024',
         confidence: 'computed',
-        note: 'Net imports: 0.15 TWh (7.23 TWh in, 7.08 TWh out) against 5.90 TWh consumed. Gross flows are large because the grid is a transit corridor in the Balkans.',
-        source: FACTBOOK,
+        note: 'Net imports of 0.71 TWh against 7.02 TWh used. In 2025 they rose to 1.53 TWh of 8.35 TWh.',
+        source: OWID_ENERGY,
       },
     ],
     bars: [

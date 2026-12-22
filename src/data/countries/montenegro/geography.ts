@@ -14,10 +14,6 @@ const WIKI_ZABLJAK: Source = {
   name: 'Wikipedia: Žabljak (climate, 1991–2020 normals; extremes since 1958)',
   url: 'https://en.wikipedia.org/wiki/%C5%BDabljak',
 };
-const MARINE: Source = {
-  name: 'Marine Regions / Wikipedia: Exclusive economic zone',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone',
-};
 const WB_PROTECTED: Source = {
   name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas',
   url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
@@ -34,7 +30,7 @@ export const geography: Geography = {
         { label: 'Neighbours', value: '5 countries', confidence: 'official', note: 'Albania (186 km), Bosnia and Herzegovina (242 km), Croatia (19 km), Kosovo (76 km) and Serbia (157 km). Croatia is in the EU; Montenegro hopes to join by 2028.', source: FACTBOOK },
         { label: 'Land border', value: '680 km', confidence: 'official', note: 'Factbook total for the five neighbours.', source: FACTBOOK },
         { label: 'Coastline', value: '293.5 km', confidence: 'official', note: 'A heavily indented Adriatic coast from the Bay of Kotor in the north-west to the Albanian border at Ulcinj, with a long beach at Velika Plaža.', source: FACTBOOK },
-        { label: 'Sea zone', value: '6,378 km²', confidence: 'estimate', note: 'Marine Regions economic zone in the southern Adriatic, measured to median lines with Croatia, Italy and Albania.', source: MARINE },
+        { label: 'Sea zone', value: '6,378 km²', confidence: 'computed', note: 'Marine Regions economic zone in the southern Adriatic, measured to median lines with Croatia, Italy and Albania.', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
         { label: 'Highest point', value: '2,534 m', confidence: 'official', note: 'Zla Kolata (Kolata) on the Albanian border in the Prokletije. The highest summit wholly inside Montenegro is Bobotov Kuk in Durmitor, 2,523 m.', source: FACTBOOK },
         { label: 'Lowest point', value: '0 m', confidence: 'official', note: 'The Adriatic Sea.', source: FACTBOOK },
         { label: 'Longest river', value: 'Tara, 144 km', confidence: 'estimate', note: 'Source of the Tara Canyon, 1,300 m deep in places, the deepest in Europe. It joins the Piva to form the Drina on the Bosnian border. The Lim, Zeta, Morača and Ibar are other rivers; Lake Skadar (400 km², shared with Albania) is the largest lake in the Balkans. Length is from Wikipedia and was not cross-checked.', source: WIKI_GEO },

@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Budapest (station 12840, 1991–2020 normals, HungaroMet)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Budapest',
 };
-const WIKI_HU_CLIMATE: Source = {
-  name: 'Wikipedia: Geography of Hungary (national extremes from the Hungarian Meteorological Service)',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Hungary',
-};
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
@@ -115,19 +111,19 @@ export const geography: Geography = {
         },
         {
           label: 'Record high',
-          value: '41.9 °C',
-          year: '2007',
+          value: '42.0 °C',
+          year: '2026',
           confidence: 'estimate',
-          note: 'Kiskunhalas, 20 July 2007. Recalled from the Hungarian Meteorological Service record and not rechecked against a primary page here.',
-          source: WIKI_HU_CLIMATE,
+          note: 'Szécsény, 30 June 2026, beating the 41.9 °C measured at Kiskunhalas in July 2007.',
+          source: { name: 'Intellinews: Hungary endures hottest day on record (2026)', url: 'https://www.intellinews.com/hungary-endures-hottest-day-on-record-451954/' },
         },
         {
           label: 'Record low',
           value: '−35.0 °C',
           year: '1940',
           confidence: 'estimate',
-          note: 'Miskolc-Görömböly, 16 February 1940. Recalled from the Hungarian Meteorological Service record and not rechecked here.',
-          source: WIKI_HU_CLIMATE,
+          note: 'Miskolc-Görömböly, 16 February 1940. As listed by Wikipedia from the Hungarian Meteorological Service.',
+          source: { name: 'Wikipedia: List of weather records (Hungary)', url: 'https://en.wikipedia.org/wiki/List_of_weather_records' },
         },
         {
           label: 'Main hazard',

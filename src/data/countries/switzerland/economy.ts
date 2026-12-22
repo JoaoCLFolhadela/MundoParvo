@@ -164,11 +164,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '35,770 kWh',
-        year: '2023',
+        value: '29,960 kWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 38,026 kWh.',
-        source: OWID_ENERGY,
+        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -233,15 +233,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'Roche', logo: rocheLogo, initials: 'RO', color: '#0b41cd', sector: 'Pharmaceuticals',
-        figure: '€65.5 bn', figureLabel: 'revenue 2024', detail: 'Basel; world leader in cancer drugs and diagnostics',
-        note: 'Revenue of CHF 62.39 bn in 2024 (latest figure that could be checked), about 7% of GDP in size. CHF 1 = €1.050 (2024 average).',
-        confidence: 'computed', sourceName: 'Roche annual report 2024, via Wikipedia',
+        figure: '€65.6 bn', figureLabel: 'sales 2025', detail: 'Basel; world leader in cancer drugs and diagnostics',
+        note: 'Group sales of CHF 61.5 bn in 2025, about 7% of GDP in size; net profit CHF 13.8 bn. CHF 1 = €1.067 (2025 average).',
+        confidence: 'computed', sourceName: 'Roche full-year results 2025 (29 Jan 2026)',
       },
       {
         name: 'Novartis', logo: novartisLogo, initials: 'NV', color: '#0460a9', sector: 'Pharmaceuticals',
-        figure: '€46.5 bn', figureLabel: 'sales 2024', detail: 'Basel; net profit US$11.9 bn',
-        note: 'Sales of US$50.32 bn in 2024 (latest figure that could be checked), about 5% of GDP in size. US$1 = €0.924 (2024 average).',
-        confidence: 'computed', sourceName: 'Novartis annual report 2024, via Wikipedia',
+        figure: '€48.3 bn', figureLabel: 'sales 2025', detail: 'Basel; net profit US$14.0 bn',
+        note: 'Net sales of US$54.53 bn in 2025, up 8%, about 5% of GDP in size. US$1 = €0.885 (2025 average).',
+        confidence: 'computed', sourceName: 'Novartis full-year results 2025',
       },
       {
         name: 'UBS', initials: 'UBS', color: '#a01824', sector: 'Banking',
@@ -252,7 +252,7 @@ export const economy: StatSection[] = [
     ],
     shareTitle: 'Their share of the economy',
     intro:
-      'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP. Years differ: the latest checked figure is used for each firm.',
+      'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP.',
     bars: [
       {
         title: 'Who makes the business economy',
@@ -274,7 +274,7 @@ export const economy: StatSection[] = [
         value: '50% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€219.0 + 95.5 + 65.5 + 46.5 + 43.9 bn) = €470.4 bn in worldwide sales ÷ GDP of €940.8 bn. Almost all is earned abroad; Roche and Novartis use 2024 figures.',
+        note: '(€219.0 + 95.5 + 65.6 + 48.3 + 43.9 bn) = €472.3 bn in worldwide sales ÷ GDP of €940.8 bn. Almost all is earned abroad.',
         source: EUROSTAT_NA,
       },
       {

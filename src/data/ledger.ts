@@ -1,4 +1,5 @@
 import { latest, rankIn, type IndicatorData } from './indicators';
+import { formatKm2, isLandlocked, type SeaZones } from './eez';
 import { ledgerStats } from './ledgerStats';
 import type { CountryProfile, StatSection } from './types';
 
@@ -233,4 +234,11 @@ export function checkRanks(c: CountryProfile, data: IndicatorData): string[] {
     if (rank !== own) out.push(`${s.label}: shows ${s.value} (would be ${own}) but is ranked ${rank} on ${world} (${year})`);
   }
   return out;
+}
+
+/** The Sea zone row and the pill under the country's name must give the same figure (from eez.json). */
+export function checkSeaZone(c: CountryProfile, zones: SeaZones): string[] {
+  const row = c.geography.sections.flatMap((s) => s.stats ?? []).find((x) => x.label === 'Sea zone');
+  const want = isLandlocked(c.iso3) ? 'None' : zones[c.iso3] && formatKm2(zones[c.iso3].km2);
+  return row && want && !row.value.startsWith(want) ? [`Sea zone: shows ${row.value}, the pill shows ${want}`] : [];
 }

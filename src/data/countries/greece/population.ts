@@ -10,7 +10,7 @@ const EUROSTAT_AGE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
+  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const EUROSTAT_PAY_2022: Source = {
@@ -70,8 +70,8 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€1,027 / month', year: '2026', confidence: 'official', note: 'Eurostat figure for the first half of 2026: the statutory minimum of €880 a month, paid 14 times a year, spread over 12 months..', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,499', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time-equivalent employees (Eurostat structure of earnings survey; the 2022 edition is the latest). The median is €1,221.', source: EUROSTAT_PAY_2022 },
+      { label: 'Minimum wage', value: '€1,073 / month', year: '2026', confidence: 'official', note: 'Since 1 April 2026 the statutory minimum is €920 a month, paid 14 times a year; spread over 12 months that is €1,073.', source: EUROSTAT_MIN_WAGE },
+      { label: 'Monthly pay', value: '€1,584', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). The median is €1,274.', source: EUROSTAT_PAY_2022 },
       { label: 'At risk of poverty', value: '19.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income. Counting social exclusion and material deprivation too, 27.5% are at risk (AROPE), among the highest in the EU.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

@@ -19,7 +19,7 @@ export const facts: string[] = [
   'The Russian Federation has 89 federal subjects in its official count, among them republics with their own official languages; the count includes Crimea, which most countries regard as Ukrainian.',
   'Russia shares land borders with 14 countries, as many as China, the most of any country.',
   'Russians celebrate New Year with a decorated fir tree, Olivier salad and a toast at midnight to the Kremlin chimes.',
-  'Russia has about 37 operating nuclear reactors and the world’s only floating nuclear power plant, Akademik Lomonosov.',
+  'Russia has 34 operating nuclear reactors and the world’s only floating nuclear power plant, Akademik Lomonosov.',
   'The Trans-Siberian crosses the Ural Mountains, the traditional boundary between Europe and Asia, and 8 time zones on the way to Vladivostok.',
   'The State Duma has 450 deputies, elected for five years, and the most recent election was held on 18–20 September 2026.',
   'Russian is the most widely spoken native language in Europe and one of the six official languages of the United Nations.',

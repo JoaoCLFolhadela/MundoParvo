@@ -1,16 +1,12 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
-const STATFI_2025: Source = {
-  name: 'Statistics Finland, preliminary population statistics 2025, December',
-  url: 'https://stat.fi/en/publication/cmetoz3xilibu07uefnhma1vn',
-};
 const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
-const EUROSTAT_POVERTY_2024: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (tessi010), 2024',
+const EUROSTAT_POVERTY_2025: Source = {
+  name: 'Eurostat, at-risk-of-poverty rate (tessi010), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/tessi010/default/table',
 };
 const WIKI_IMMIGRATION: Source = {
@@ -20,10 +16,6 @@ const WIKI_IMMIGRATION: Source = {
 const WIKI_DEMOGRAPHICS: Source = {
   name: 'Wikipedia: Demographics of Finland (Statistics Finland, 2025)',
   url: 'https://en.wikipedia.org/wiki/Demographics_of_Finland',
-};
-const STATFI_WAGES: Source = {
-  name: 'Statistics Finland, structure of earnings (not re-checked this session)',
-  url: 'https://stat.fi/en/statistics/pra',
 };
 const OWN_WAGE_LAW: Source = {
   name: 'Ministry of Economic Affairs and Employment: minimum pay (no statutory minimum wage)',
@@ -38,16 +30,16 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'Statistics Finland counted 5,656,900 people at the end of 2025 (preliminary).' },
+      { ...shared['Population'], note: 'Statistics Finland counted 5,652,881 people at the end of 2025.' },
       {
-        label: 'Births minus deaths', value: '−13,195', year: '2025', confidence: 'official',
-        note: 'Deaths exceeded births by 13,195 in 2025 (preliminary). The total fertility rate was 1.30, among the lowest in Europe.',
-        source: STATFI_2025,
+        label: 'Births minus deaths', value: '−13,377', year: '2025', confidence: 'official',
+        note: '45,832 births and 59,209 deaths in 2025. The total fertility rate was 1.30, among the lowest in Europe.',
+        source: { name: 'Statistics Finland, Finland in Figures 2026', url: 'https://toolbox.finland.fi/wp-content/uploads/sites/2/2026/08/finland-in-figures-2026.pdf' },
       },
       {
-        label: 'Net migration', value: '+34,852', year: '2025', confidence: 'official',
-        note: 'Immigration of 50,060 minus emigration of about 15,200; the third-highest immigration since 1990, but 13,905 fewer than in 2024. Migration alone keeps the population growing.',
-        source: STATFI_2025,
+        label: 'Net migration', value: '+31,233', year: '2025', confidence: 'official',
+        note: '51,121 people moved in and 19,888 moved out in 2025. Migration alone keeps the population growing.',
+        source: { name: 'Statistics Finland, Finland in Figures 2026', url: 'https://toolbox.finland.fi/wp-content/uploads/sites/2/2026/08/finland-in-figures-2026.pdf' },
       },
       {
         label: 'Median age', value: '43.5 years', year: '2025', confidence: 'official',
@@ -83,14 +75,14 @@ export const population: StatSection[] = [
         source: OWN_WAGE_LAW,
       },
       {
-        label: 'Monthly pay', value: '€3,900', year: '2024', confidence: 'estimate',
-        note: 'Median gross monthly earnings of full-time employees, in round figures. The exact latest value could not be checked this session, so treat it as indicative; the mean is higher, near €4,200.',
-        source: STATFI_WAGES,
+        label: 'Monthly pay', value: '€3,739', year: '2025', confidence: 'official',
+        note: 'Median gross monthly earnings of full-time wage and salary earners. The mean is higher, €4,201.',
+        source: { name: 'Statistics Finland, median earnings 2025', url: 'https://stat.fi/en/publication/cmfze9wqm434w07ul7yg8y08r' },
       },
       {
-        label: 'At risk of poverty', value: '12.6%', year: '2024', confidence: 'official',
+        label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official',
         note: 'After social transfers, below 60% of median income (EU definition).',
-        source: EUROSTAT_POVERTY_2024,
+        source: EUROSTAT_POVERTY_2025,
       },
     ],
   },
@@ -104,7 +96,7 @@ export const population: StatSection[] = [
         year: '2025',
         confidence: 'computed',
         source: WIKI_IMMIGRATION,
-        note: 'Share of the 5,656,900 residents. 432,654 (7.7%) hold only a foreign citizenship; Finnish citizens (92.3%) include 197,944 who also hold another one. Groups are by sole foreign citizenship: Ukraine 49,369, Estonia 48,894, Russia 33,848.',
+        note: 'Share of the 5,652,881 residents. 432,654 (7.7%) hold only a foreign citizenship; Finnish citizens (92.3%) include 197,944 who also hold another one. Groups are by sole foreign citizenship: Ukraine 49,369, Estonia 48,894, Russia 33,848.',
         segments: [
           { label: 'Finnish', value: 92.3, color: '#2f6b5a' },
           { label: 'Ukrainian', value: 0.9, color: '#d9b23d' },

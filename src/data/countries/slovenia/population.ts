@@ -139,7 +139,7 @@ export const population: StatSection[] = [
       },
       {
         label: 'Largest foreign group', value: 'Bosnian, 97,752', year: '2025', confidence: 'official',
-        note: 'Citizens of Bosnia and Herzegovina, 46% of all foreign residents. India and Nepal are not shown in the Eurostat series for Slovenia, so their numbers could not be compared.',
+        note: 'Citizens of Bosnia and Herzegovina, 45% of all foreign residents.',
         source: EUROSTAT_CITIZENSHIP_2025,
       },
     ],

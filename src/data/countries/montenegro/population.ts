@@ -1,9 +1,13 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026): Montenegro',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mj.json',
+const EUROSTAT_DEMO: Source = {
+  name: 'Eurostat, population change (demo_gind), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
+};
+const EUROSTAT_AGE: Source = {
+  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const MONSTAT_SILC_2025: Source = {
   name: 'MONSTAT, Survey on Income and Living Conditions EU-SILC 2025 (preliminary)',
@@ -14,8 +18,8 @@ const MONSTAT_EARNINGS: Source = {
   url: 'https://monstat.org/uploads/files/zarade/2026/7/RAD_EN_Jul_2026.pdf',
 };
 const MIN_WAGE: Source = {
-  name: 'Trading Economics (Eurostat data): Montenegro minimum wage',
-  url: 'https://tradingeconomics.com/montenegro/minimum-wages',
+  name: 'Eurostat, minimum wages (earn_mw_cur), 2026-S2',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const RESIDENCE: Source = {
   name: 'MINA news: Interior Minister Šaranović, 97,995 foreigners with granted residence (June 2026)',
@@ -35,21 +39,21 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'], note: 'World Bank mid-year figure. The 2023 census counted 623,633 people.' },
-      { label: 'Births minus deaths', value: '+0.5 per 1,000', year: '2025', confidence: 'estimate', note: 'Birth rate 10.77 and death rate 10.29 per 1,000 (Factbook estimates): births and deaths are almost level, about 300 more births than deaths a year.', source: FACTBOOK },
-      { label: 'Net migration', value: '−5.0 per 1,000', year: '2025', confidence: 'estimate', note: 'Factbook estimate: more people leave (mainly young Montenegrins for work abroad) than arrive. Foreigners with residence permits have grown fast, so official counts may differ.', source: FACTBOOK },
-      { label: 'Median age', value: '41.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Men 39.5, women 42.5.', source: FACTBOOK },
+      { label: 'Births minus deaths', value: '+512', year: '2025', confidence: 'official', note: '6,925 births and 6,413 deaths: births and deaths are almost level, down from +648 in 2024.', source: EUROSTAT_DEMO },
+      { label: 'Net migration', value: '−937', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): slightly more people leave than arrive. Foreigners with residence permits have grown fast, so other counts may differ.', source: EUROSTAT_DEMO },
+      { label: 'Median age', value: '40.4 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE },
     ],
     bars: [
       {
         title: 'Age structure',
-        year: '2024',
-        confidence: 'estimate',
-        source: FACTBOOK,
-        note: 'Factbook estimate: under 15 is 17.7%, 15–64 is 64.4%, 65 and over is 17.9%. The 2023 census gave 18.0%, 65.1% and 16.8%.',
+        year: '2025',
+        confidence: 'computed',
+        source: EUROSTAT_AGE,
+        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (18.0%) and 65+ (17.2%).',
         segments: [
-          { label: 'Under 15', value: 17.7, color: '#7da64a' },
-          { label: '15–64', value: 64.4, color: '#c98b3a' },
-          { label: '65+', value: 17.9, color: '#8c3b2e' },
+          { label: 'Under 15', value: 18.0, color: '#7da64a' },
+          { label: '15–64', value: 64.8, color: '#c98b3a' },
+          { label: '65+', value: 17.2, color: '#8c3b2e' },
         ],
       },
     ],
@@ -60,7 +64,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€670 / month', year: '2026', confidence: 'official', note: 'Eurostat figure reported for Montenegro, unchanged since mid-2025. Whether Eurostat counts this as gross or net was not checked; the government raised the net minimum in 2025.', source: MIN_WAGE },
+      { label: 'Minimum wage', value: '€670 / month', year: '2026', confidence: 'official', note: 'Gross monthly minimum as published by Eurostat, the same in both halves of 2026.', source: MIN_WAGE },
       { label: 'Monthly pay', value: '€1,238', year: '2026', confidence: 'official', note: 'Average gross monthly earnings, July 2026; net pay (after tax and contributions) was €1,037, up 2.3% on a year earlier.', source: MONSTAT_EARNINGS },
       { label: 'At risk of poverty', value: '20.9%', year: '2025', confidence: 'official', note: 'Preliminary EU-SILC figure, up 0.9 points on 2024; the line is €4,868 a year for one person. Counting material deprivation and low work intensity too, 28.3% are at risk (AROPE).', source: MONSTAT_SILC_2025 },
     ],
@@ -90,20 +94,20 @@ export const population: StatSection[] = [
         confidence: 'official',
         pie: true,
         source: WIKI_DEMO,
-        note: '2023 census as given on Wikipedia: Orthodox 71.1%, Muslim 19.9%, Catholic 3.2%, other Christian 0.6%, no religion 2.7%, other 0.3% and 2.2% not stated (shown together). Most Orthodox Montenegrins belong to the Serbian Orthodox Church; a rival Montenegrin Orthodox Church is unrecognised.',
+        note: '2023 census as given on Wikipedia: Orthodox 71.1%, Muslim 20.0%, Catholic 3.3%, other Christian 0.6%, no religion 2.7% (atheist or agnostic); other and not stated are shown together. Most Orthodox Montenegrins belong to the Serbian Orthodox Church; a rival Montenegrin Orthodox Church is unrecognised.',
         segments: [
           { label: 'Orthodox', value: 71.1, color: RELIGION_COLORS.orthodox, icon: 'christian' },
-          { label: 'Muslim', value: 19.9, color: RELIGION_COLORS.muslim, icon: 'muslim' },
-          { label: 'Catholic', value: 3.2, color: RELIGION_COLORS.catholic, icon: 'catholic' },
+          { label: 'Muslim', value: 20.0, color: RELIGION_COLORS.muslim, icon: 'muslim' },
+          { label: 'Catholic', value: 3.3, color: RELIGION_COLORS.catholic, icon: 'catholic' },
           { label: 'Other Christian', value: 0.6, color: RELIGION_COLORS.christian, icon: 'christian' },
           { label: 'No religion', value: 2.7, color: RELIGION_COLORS.none, icon: 'none' },
-          { label: 'Other & not stated', value: 2.5, color: RELIGION_COLORS.other, icon: 'other' },
+          { label: 'Other & not stated', value: 2.3, color: RELIGION_COLORS.other, icon: 'other' },
         ],
       },
     ],
     stats: [
       { label: 'Foreign residents', value: '98,000 (15.7%)', year: '2026', confidence: 'estimate', note: '97,995 foreigners held temporary (26,539, plus 41,782 with a work permit) or permanent (29,664) residence in June 2026, against the 2023 census total of 623,633. Many are Russians and Ukrainians who arrived after 2022, and company directors.', source: RESIDENCE },
-      { label: 'Born abroad', value: '14.4%', year: '2024', confidence: 'estimate', note: 'Immigrant share of the population as quoted by Wikipedia (Demographics of Montenegro); the primary source was not checked. It includes many born in the former Yugoslavia.', source: WIKI_DEMO },
+      { label: 'Born abroad', value: '14.4%', year: '2024', confidence: 'estimate', note: 'Immigrant share from the UN migrant stock, as quoted by Wikipedia (Demographics of Montenegro). It includes many born in the former Yugoslavia.', source: WIKI_DEMO },
       { label: 'Largest foreign group', value: 'Serbs, 23,980', year: '2026', confidence: 'official', note: 'Serbian citizens with residence, ahead of Russians (20,793) and Turks (13,506). Citizens of the neighbouring states of the former Yugoslavia need no visa.', source: RESIDENCE },
     ],
     items: [

@@ -6,11 +6,6 @@ const FACTBOOK: Source = {
   url: 'https://www.cia.gov/the-world-factbook/countries/france/#geography',
 };
 
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: List of exclusive economic zones',
-  url: 'https://en.wikipedia.org/wiki/List_of_exclusive_economic_zones',
-};
-
 const WIKI_RIVERS: Source = {
   name: 'Wikipedia: List of rivers of France',
   url: 'https://en.wikipedia.org/wiki/List_of_rivers_of_France',
@@ -92,10 +87,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '10.2 million km²',
-          confidence: 'estimate',
-          note: 'The second largest in the world after the United States, about 97% of it around the overseas territories (Polynesia, New Caledonia, the Indian Ocean islands). Metropolitan waters are only about 3%.',
-          source: WIKI_EEZ,
+          value: '9.56M km²',
+          confidence: 'computed',
+          note: 'About 97% of it is around the overseas territories (Polynesia, New Caledonia, the Indian Ocean islands). The second largest in the world.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -153,7 +148,7 @@ export const geography: Geography = {
           value: '46.0 °C',
           year: '2019',
           confidence: 'official',
-          note: 'Vérargues (Hérault), 28 June 2019, in the south of France; the national record. Summer 2026 was the hottest on record but did not break it, to the best of the sources checked.',
+          note: 'Vérargues (Hérault), 28 June 2019, in the south of France; the national record. Summer 2026 was the hottest on record but did not break it (peak 44.3 °C at Pissos).',
           source: METEO_RECORD,
         },
         {

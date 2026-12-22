@@ -79,7 +79,7 @@ export const politics: Politics = {
   ideas: [
     {
       title: 'VMRO-DPMNE returns',
-      text: 'In May 2024 the national-conservative party won both the presidency and 58 of 120 elected seats, ending seven years of SDSM-led rule. It governs with the Albanian VLEN alliance and ZNAM, with 78 seats in all.',
+      text: 'In May 2024 the national-conservative party won both the presidency and 58 of 120 elected seats, ending seven years of SDSM-led rule. It formed a government with the Albanian VLEN alliance and ZNAM, who together won 78 seats.',
     },
     {
       title: 'The EU talks and Bulgaria',

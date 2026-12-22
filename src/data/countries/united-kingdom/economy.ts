@@ -93,7 +93,7 @@ export const economy: StatSection[] = [
           note: 'Fourth-highest grade, affirmed in August 2026. Fitch cites a large, diversified economy and sterling’s reserve-currency status, and does not expect fiscal rules to change under the new prime minister.',
           source: FITCH_2026,
         },
-        { label: 'Currency', value: 'Pound sterling (£)', note: 'The UK kept the pound and never joined the euro; Bank of England rate 3.75% in August 2026.', confidence: 'official' },
+        { label: 'Currency', value: 'Pound sterling (£)', note: 'The UK kept the pound and never joined the euro; Bank of England rate held at 4% on 17 December 2026.', confidence: 'official' },
       ],
     },
     {
@@ -163,11 +163,11 @@ export const economy: StatSection[] = [
         },
         {
           label: 'Energy use per capita', indicator: 'energyPerPerson',
-          value: '28,090 kWh',
-          year: '2023',
+          value: '25,610 kWh',
+          year: '2024',
           confidence: 'computed',
           note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-          source: OWID_ENERGY,
+          source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
         },
         {
           label: 'Top power source',
@@ -238,8 +238,8 @@ export const economy: StatSection[] = [
         },
         {
           name: 'HSBC', logo: hsbcLogo, initials: 'H', color: '#db0011', sector: 'Banking',
-          figure: '€57.0 bn', figureLabel: 'revenue 2025', detail: 'Net income €20.5 bn; most business is in Asia',
-          note: 'US$64.4 bn revenue and US$23.1 bn net income, converted at US$1.13 per euro. London-headquartered, but earns most of its profit in Hong Kong and Asia.',
+          figure: '€60.4 bn', figureLabel: 'revenue 2025', detail: 'Net income €20.5 bn; most business is in Asia',
+          note: 'US$68.3 bn revenue and US$23.1 bn net income, converted at US$1.13 per euro. London-headquartered, but earns most of its profit in Hong Kong and Asia.',
           confidence: 'official', sourceName: 'HSBC annual results 2025',
         },
         {
@@ -272,7 +272,7 @@ export const economy: StatSection[] = [
           value: '17% of GDP',
           year: '2025',
           confidence: 'computed',
-          note: '(€236.2 + 167.6 + 84.9 + 57.0 + 52.0 bn) = €598 bn in worldwide sales ÷ GDP of €3,548 bn. Much is earned abroad.',
+          note: '(€236.2 + 167.6 + 84.9 + 60.4 + 52.0 bn) = €601 bn in worldwide sales ÷ GDP of €3,548 bn. Much is earned abroad.',
           source: ONS_GDP_2025,
         },
         {

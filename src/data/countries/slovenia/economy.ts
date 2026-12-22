@@ -2,11 +2,6 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
-const EUROSTAT_NA: Source = {
-  name: 'Eurostat, national accounts (nama_10_gdp), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
-};
-
 const EUROSTAT_GOV: Source = {
   name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
@@ -15,6 +10,11 @@ const EUROSTAT_GOV: Source = {
 const MINFIN_RATINGS: Source = {
   name: 'Slovenian Ministry of Finance, Treasury newsletter October 2026 (credit ratings)',
   url: 'https://www.gov.si/assets/ministrstva/MF/Zakladnistvo/Dolg-RS/Newsletters-slo/Newsletter-RS-October-2026-1.pdf',
+};
+
+const GZS_GROUPS_2025: Source = {
+  name: 'GZS Analytics: 100 largest groups by 2025 net sales (Ajpes reports), via pressnews.si',
+  url: 'https://pressnews.si/novice/2026-12-08-najvecje-skupine-2025-rekordni-rezultati-v-farmaciji-pritisk-na-jeklarstvo-in-dobavitelje-avtomobilske-industrije',
 };
 
 const EUROSTAT_GVA_2025: Source = {
@@ -60,7 +60,7 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
       { ...shared['Exports'] },
-      { ...shared['Public debt'], note: 'General government gross debt. Down from 82% of GDP in 2020.' },
+      { ...shared['Public debt'], note: 'General government gross debt. Down from 80% of GDP in 2020.' },
       {
         label: 'Budget balance',
         value: '−2.5% deficit',
@@ -74,7 +74,7 @@ export const economy: StatSection[] = [
         value: 'AA',
         year: '2026',
         confidence: 'official',
-        note: 'S&P, stable outlook, affirmed 25 September 2026. Fitch gives A+ (stable, reaffirmed 11 September 2026) and Moody’s A2.',
+        note: 'S&P, stable outlook, affirmed 11 December 2026. Fitch gives A+ (stable, reaffirmed 11 September 2026) and Moody’s A2.',
         source: MINFIN_RATINGS,
       },
       {
@@ -153,11 +153,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '34,820 kWh',
-        year: '2023',
+        value: '33,480 kWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2024 was not yet published.',
-        source: OWID_ENERGY,
+        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -215,15 +215,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'HSE', initials: 'HSE', color: '#00629b', sector: 'Electricity trading & generation',
-        figure: '€5.2 bn', figureLabel: 'revenue 2023', detail: 'Ljubljana; state-owned; hydro and lignite plants',
-        note: 'Revenue of €5.17 bn in 2023 (latest figure that could be checked), about 7% of GDP in size. Wholly state-owned; it runs the Drava hydro plants and the Šoštanj lignite plant.',
-        confidence: 'computed', sourceName: 'GZS/Dnevnik Top 300 Slovenian companies 2024 (2023 results)',
+        figure: '€3.1 bn', figureLabel: 'revenue 2025', detail: 'Ljubljana; state-owned; hydro and lignite plants',
+        note: 'Group net sales of €3.13 bn in 2025, about 4% of GDP in size. Wholly state-owned; it runs the Drava hydro plants and the Šoštanj lignite plant.',
+        confidence: 'computed', sourceName: 'GZS Analytics, largest groups 2025',
       },
       {
         name: 'GEN-I', initials: 'GI', color: '#0a8a5a', sector: 'Energy trading',
-        figure: '€2.9 bn', figureLabel: 'revenue 2023', detail: 'Krško; trades power and gas across Europe',
-        note: 'Revenue of €2.86 bn in 2023 (latest figure that could be checked), about 4% of GDP in size. Owned by the state-owned energy group GEN Energija.',
-        confidence: 'computed', sourceName: 'GZS/Dnevnik Top 300 Slovenian companies 2024 (2023 results)',
+        figure: '€2.5 bn', figureLabel: 'revenue 2025', detail: 'Krško; trades power and gas across Europe',
+        note: 'Group net sales of €2.47 bn in 2025, about 3% of GDP in size. Owned by the state-owned energy group GEN Energija.',
+        confidence: 'computed', sourceName: 'GZS Analytics, largest groups 2025',
       },
       {
         name: 'Krka', initials: 'KR', color: '#0072bc', sector: 'Pharmaceuticals',
@@ -233,14 +233,14 @@ export const economy: StatSection[] = [
       },
       {
         name: 'Lek', initials: 'LEK', color: '#1a3d7c', sector: 'Pharmaceuticals',
-        figure: '€1.6 bn', figureLabel: 'revenue 2023', detail: 'Ljubljana; Sandoz (Novartis spin-off) generics',
-        note: 'Revenue of €1.65 bn in 2023 (latest figure that could be checked), about 2% of GDP in size. The Slovenian arm of Sandoz, which was split from Novartis in 2023.',
-        confidence: 'computed', sourceName: 'GZS/Dnevnik Top 300 Slovenian companies 2024 (2023 results)',
+        figure: '€1.9 bn', figureLabel: 'revenue 2025', detail: 'Ljubljana; Sandoz (Novartis spin-off) generics',
+        note: 'Group net sales of €1.92 bn in 2025, about 3% of GDP in size. The Slovenian arm of Sandoz, which was split from Novartis in 2023.',
+        confidence: 'computed', sourceName: 'GZS Analytics, largest groups 2025',
       },
     ],
     shareTitle: 'Their share of the economy',
     intro:
-      'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP. Years differ: the latest checked figure is used for each firm. Gorenje (home appliances, owned by China’s Hisense) and Revoz (Renault) are also very large but are not shown.',
+      'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP. The figures are 2025 group sales. Gorenje (home appliances, owned by China’s Hisense) and Revoz (Renault) are also very large but are not in the ranking of groups used here.',
     bars: [
       {
         title: 'Who makes the business economy',
@@ -259,11 +259,11 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '25% of GDP',
+        value: '22% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€6.14 + 5.17 + 2.86 + 2.04 + 1.65 bn) = €17.86 bn in sales ÷ GDP of €71.17 bn. Years differ: Petrol and Krka are 2025, the others 2023. Part of the sales is made abroad.',
-        source: EUROSTAT_NA,
+        note: '(€6.14 + 3.13 + 2.47 + 2.04 + 1.92 bn) = €15.70 bn in 2025 sales ÷ GDP of €71.17 bn. Part of the sales is made abroad.',
+        source: GZS_GROUPS_2025,
       },
       {
         label: 'Large firms',

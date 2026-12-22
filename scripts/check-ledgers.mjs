@@ -8,9 +8,10 @@ const server = await createServer({ appType: 'custom', logLevel: 'error', server
 let failed = false;
 try {
   const { loadAllCountries, unsplitFolders } = await server.ssrLoadModule('/src/data/index.ts');
-  const { checkLedger, checkRanks } = await server.ssrLoadModule('/src/data/ledger.ts');
+  const { checkLedger, checkRanks, checkSeaZone } = await server.ssrLoadModule('/src/data/ledger.ts');
   const { loadIndicators } = await server.ssrLoadModule('/src/data/indicators.ts');
   const world = await loadIndicators();
+  const zones = (await server.ssrLoadModule('/src/data/generated/eez.json')).default;
   if (!world) throw new Error('No world data: run npm run data');
   for (const f of unsplitFolders) {
     failed = true;
@@ -23,10 +24,10 @@ try {
       console.error(`\n✗ ${c.name}: ${problems.length} gap(s) against the ledger template`);
       for (const p of problems) console.error(`  - ${p}`);
     }
-    const ranks = checkRanks(c, world);
+    const ranks = [...checkRanks(c, world), ...checkSeaZone(c, zones)];
     if (ranks.length) {
       failed = true;
-      console.error(`\n✗ ${c.name}: ${ranks.length} number(s) that do not match their world rank`);
+      console.error(`\n✗ ${c.name}: ${ranks.length} number(s) that do not match their world rank or the map`);
       for (const p of ranks) console.error(`  - ${p}`);
     }
     if (!problems.length && !ranks.length) console.log(`✓ ${c.name} matches the ledger template and its ranks`);

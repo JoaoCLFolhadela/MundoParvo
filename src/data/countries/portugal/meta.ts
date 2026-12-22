@@ -10,6 +10,6 @@ export const meta: CountryMeta = {
   nativeName: 'República Portuguesa',
   capital: 'Lisbon',
   flag,
-  updated: '2026-12-17',
+  updated: '2026-12-22',
   facts,
 };

@@ -3,7 +3,7 @@ export const facts: string[] = [
   'No place in mainland Greece is more than about 130 km from the sea.',
   'Athens has been inhabited for over 3,000 years, and its Acropolis, topped by the Parthenon, was inscribed on the World Heritage List in 1987.',
   'The first modern Olympic Games were held in Athens in 1896, in the restored Panathenaic Stadium.',
-  'Greece has 20 UNESCO World Heritage sites, including Delphi, Meteora, Olympia and the Minoan palaces of Crete (added in 2025).',
+  'Greece has 21 UNESCO World Heritage sites, including Delphi, Meteora, Olympia and, newest, Mount Olympus (added in 2026).',
   'Mount Athos, a self-governing monastic peninsula of 20 Orthodox monasteries, has barred women since the Middle Ages.',
   'Meteora’s monasteries stand on sandstone pillars up to about 400 m high; the first were built in the 14th century.',
   'Democracy, in the sense of rule by the citizens’ assembly, was introduced in Athens by Cleisthenes in 508 BC.',

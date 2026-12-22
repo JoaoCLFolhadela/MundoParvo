@@ -7,7 +7,7 @@ import pelmeni from './dishes/pelmeni.jpg';
 import medovik from './dishes/medovik.jpg';
 
 const UNESCO = { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ru' };
-const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Russia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/rs.json' };
+const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Russia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json' };
 
 export const culture: Culture = {
   customs: {

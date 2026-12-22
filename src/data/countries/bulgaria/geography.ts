@@ -17,11 +17,6 @@ const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
 };
-const EEZ: Source = {
-  name: 'Mundo Parvo EEZ layer (Marine Regions maritime boundaries)',
-  url: 'https://www.marineregions.org/',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -53,10 +48,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '34,686 km²',
-          confidence: 'estimate',
+          value: '34,700 km²',
+          confidence: 'computed',
           note: 'Bulgarian exclusive economic zone in the Black Sea (200 nm claimed, cut by median lines with Romania, Turkey and others).',
-          source: EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -178,7 +173,7 @@ export const geography: Geography = {
           value: '44.3%',
           year: '2024',
           confidence: 'official',
-          note: '49,136 km² under Natura 2000 or national protection, counted once, including some marine area.',
+          note: '49,136 km² under Natura 2000 or national protection, counted once.',
           source: EUROSTAT_PROTECTED,
         },
       ],

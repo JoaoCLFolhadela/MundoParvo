@@ -81,7 +81,7 @@ export const politics: Politics = {
     },
     {
       title: 'Election shock, May 2026',
-      text: 'DISY (27.2%) and AKEL (23.8%) stayed first and second, but ELAM rose to 11% and 8 seats, and two newcomers, ALMA and Fidias Panayiotou’s Direct Democracy, took 4 seats each. DIPA and EDEK fell below the 3.6% threshold and lost their seats.',
+      text: 'DISY (27.2%) and AKEL (23.9%) stayed first and second, but ELAM rose to 11% and 8 seats, and two newcomers, ALMA and Fidias Panayiotou’s Direct Democracy, took 4 seats each. DIPA and EDEK fell below the 3.6% threshold and lost their seats.',
     },
     {
       title: 'Boom and cost of living',

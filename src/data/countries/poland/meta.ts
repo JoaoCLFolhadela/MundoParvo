@@ -10,6 +10,6 @@ export const meta: CountryMeta = {
   nativeName: 'Polska',
   capital: 'Warsaw',
   flag,
-  updated: '2026-12-21',
+  updated: '2026-12-22',
   facts,
 };

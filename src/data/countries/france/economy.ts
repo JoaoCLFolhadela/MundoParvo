@@ -16,11 +16,6 @@ const INSEE_APU_2025: Source = {
   url: 'https://www.insee.fr/en/statistiques/9008766',
 };
 
-const FITCH_2026: Source = {
-  name: 'Fitch review of France, 28 Aug 2026, via Webmanagercenter',
-  url: 'https://www.webmanagercenter.com/2026/08/29/572035/france-le-maintien-de-la-note-fitch-ne-regle-rien-au-probleme-de-croissance/',
-};
-
 const DOUANE_PRODUCTS_2025: Source = {
   name: 'Douane, Chiffres du commerce extérieur, exports by product 2025',
   url: 'https://www.douane.gouv.fr/sites/default/files/2026-11/09/chiffre_3T2026.pdf',
@@ -31,8 +26,8 @@ const EUROSTAT_GVA_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -78,8 +73,8 @@ export const economy: StatSection[] = [
         value: 'A+',
         year: '2026',
         confidence: 'official',
-        note: 'Cut from AA− in September 2025; affirmed at A+ with a stable outlook in March and again on 28 August 2026.',
-        source: FITCH_2026,
+        note: 'Cut from AA− in September 2025. Fitch kept A+ but turned the outlook negative on 30 October 2026; S&P (A+) and Moody’s (Aa3) are also negative.',
+        source: { name: 'Agence France Trésor: France’s credit ratings', url: 'https://www.aft.gouv.fr/en/frances-credit-ratings' },
       },
       { label: 'Currency', value: 'Euro (€)', note: 'Since 1999 (cash from 2002); the French franc before. Overseas territories in the Pacific use the CFP franc.', confidence: 'official' },
     ],
@@ -97,11 +92,11 @@ export const economy: StatSection[] = [
         note: '€2,665 bn of value added. Other: property 14.1%, business services 14.6%, information 5.5%, finance 3.6%, arts and other services 3.1%.',
         segments: [
           { label: 'Farming & fishing', value: 1.6, color: SECTOR_COLORS.farming },
-          { label: 'Industry & energy', value: 13.4, color: SECTOR_COLORS.industry },
+          { label: 'Industry & energy', value: 13.5, color: SECTOR_COLORS.industry },
           { label: 'Construction', value: 5.6, color: SECTOR_COLORS.construction },
           { label: 'Trade, transport & tourism', value: 16.7, color: SECTOR_COLORS.trade },
           { label: 'State, schools & health', value: 21.8, color: SECTOR_COLORS.state },
-          { label: 'Finance, property & other', value: 40.9, color: SECTOR_COLORS.other },
+          { label: 'Finance, property & other', value: 40.8, color: SECTOR_COLORS.other },
         ],
       },
       {
@@ -151,11 +146,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '36,220 kWh',
-        year: '2023',
+        value: '37,580 kWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. 2023 is the last year most countries have, so it is the one ranked; 2024 here was 37,866 kWh.',
-        source: OWID_ENERGY,
+        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -247,15 +242,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €850.8 bn of €1,520.3 bn for large firms. Micro firms have under 10.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €874.5 bn of €1,564.7 bn for large firms. Micro firms have under 10.',
         segments: [
-          { label: 'Large (250+)', value: 56.0, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 11.8, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 12.4, color: '#a8a27a' },
-          { label: 'Micro', value: 19.8, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 55.9, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 12.1, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 12.6, color: '#a8a27a' },
+          { label: 'Micro', value: 19.5, color: '#6f7a5a' },
         ],
       },
     ],
@@ -270,11 +265,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '56.0%',
-        year: '2023',
+        value: '55.9%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €850.8 bn of €1,520.3 bn (business economy excluding finance and public sector).',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €874.5 bn of €1,564.7 bn (business economy excluding finance and public sector).',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

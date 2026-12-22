@@ -12,8 +12,8 @@ const TREASURY_RATINGS: Source = {
   url: 'https://treasury.gov.mt/wp-content/uploads/2026/05/Malta-Credit-Ratings.pdf',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -69,7 +69,7 @@ export const economy: StatSection[] = [
         value: 'A+ (Fitch)',
         year: '2026',
         confidence: 'official',
-        note: 'Fitch affirmed A+ with a stable outlook in August 2026. Others, all stable: Moody’s A2 (Nov 2025), S&P A- (Dec 2025), Morningstar DBRS A (high) (Apr 2026), Scope A+ (May 2026).',
+        note: 'Fitch affirmed A+ with a stable outlook in August 2026. Others, all stable: Moody’s A2 (Nov 2026), S&P A- (Dec 2026), Morningstar DBRS A (high) (Apr 2026), Scope A+ (May 2026).',
         source: TREASURY_RATINGS,
       },
       { label: 'Currency', value: 'Euro (€)', note: 'Since 1 January 2008; the Maltese lira before, at 0.4293 lira per euro.', confidence: 'official' },
@@ -142,11 +142,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '71,110 kWh',
-        year: '2023',
+        value: '67,320 kWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'All primary energy, divided by residents. Inflated by international shipping and aviation fuel sold on the island (bunkering), not burned at home.',
-        source: OWID_ENERGY,
+        note: 'All primary energy, divided by residents.',
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -230,15 +230,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added at factor cost in the business economy by firm size (people employed): €15.1 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added at factor cost in the business economy by firm size (people employed): €16.7 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 36.4, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 19.5, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 20.6, color: '#a8a27a' },
-          { label: 'Micro', value: 23.5, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 33.5, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 21.5, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 20.0, color: '#a8a27a' },
+          { label: 'Micro', value: 25.0, color: '#6f7a5a' },
         ],
       },
     ],
@@ -253,11 +253,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '36.4%',
-        year: '2023',
+        value: '33.5%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by the 118 firms with 250 or more people: €5.5 bn of €15.1 bn. Lower than in Germany: Malta has 53,000 micro firms.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by the 117 firms with 250 or more people: €5.6 bn of €16.7 bn. Lower than in Germany: Malta has 56,000 micro firms.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },
