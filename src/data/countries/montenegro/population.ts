@@ -66,6 +66,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Montenegro is a country of many identities: in the 2023 census 41.1% called themselves Montenegrin, 32.9% Serb, 9.5% Bosniak, 5.0% Albanian, 1.6% Muslim, 0.9% Roma and 0.8% Croat. Ethnicity, language and religion do not line up neatly. The bars and counts below use residence permits (foreigners) and the census (religion).',

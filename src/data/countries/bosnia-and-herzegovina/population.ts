@@ -97,6 +97,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Bosnia and Herzegovina has three "constituent peoples" in its constitution: Bosniaks, Serbs and Croats, plus "Others" (Jews, Roma and everyone else). The 2013 census counted Bosniaks 50.1%, Serbs 30.8%, Croats 15.4% and others 2.7%. Ethnic and religious identity are closely linked, and the census results were contested by Republika Srpska. Foreigners are few.',

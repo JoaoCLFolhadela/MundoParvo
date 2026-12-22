@@ -62,6 +62,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'The 2024 census counted 76.7% Moldovans, 8.0% Romanians, 5.1% Ukrainians, 4.0% Gagauz, 3.4% Russians and 1.6% Bulgarians; whether to call oneself Moldovan or Romanian is itself a political choice. Foreign citizens are few. The bar and counts follow citizenship and birth abroad; the census covers the right bank, while the Transnistrian region (about 0.4 million people, with large Russian, Ukrainian and Moldovan communities) counts its own.',

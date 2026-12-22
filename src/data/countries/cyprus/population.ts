@@ -80,6 +80,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Cyprus’s old split is between Greek Cypriots (about four fifths in the south) and Turkish Cypriots, most of whom now live in the north. Since 2004 the government-controlled area has changed: roughly a quarter of residents are foreign nationals, including Greeks, Britons, Romanians, Bulgarians, Russians, Filipinos and South Asians. The census does not record ethnicity in the same way as nationality, and the group figures below mix residence permits and the 2021 census.',

@@ -19,13 +19,13 @@ const loadExtra = () =>
 
 /** The list, grouped and ordered like the ledger's tabs. Keys with no data are skipped. */
 export const TREND_GROUPS: { title: string; keys: string[] }[] = [
-  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance'] },
-  { title: 'Energy', keys: ['power', 'powerPerPerson', 'renewableShare', 'energyPerPerson', 'powerImports'] },
+  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance', 'military', 'education', 'health'] },
+  { title: 'Energy', keys: ['power', 'powerPerPerson', 'renewableShare', 'energyPerPerson', 'powerImports', 'co2'] },
   {
     title: 'Population',
     keys: [
       'population', 'naturalChange', 'netMigration', 'medianAge', 'over65', 'fertility', 'bornAbroad',
-      'hdi', 'lifeExpectancy', 'happiness', 'minimumWage', 'poverty', 'calories',
+      'hdi', 'lifeExpectancy', 'happiness', 'minimumWage', 'poverty', 'calories', 'gap', 'murder', 'housePrices', 'cleanGovernment',
     ],
   },
   { title: 'Land', keys: ['area', 'seaZone', 'temperature', 'rain', 'forest', 'farmland', 'protected'] },

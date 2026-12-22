@@ -63,6 +63,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Luxembourg has no ethnic census. Residents are counted by citizenship, and just over half were born abroad. Almost half the country’s residents are foreign nationals, the highest share in the EU.',

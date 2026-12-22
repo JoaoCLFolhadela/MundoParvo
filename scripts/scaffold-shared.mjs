@@ -21,16 +21,32 @@ const ROWS = [
   ['Human Development Index', 'hdi', (v) => v.toFixed(3)],
   ['Area', 'area', (v) => `${fmtInt(v)} km²`],
   ['Forest cover', 'forest', (v) => `${v.toFixed(0)}% of land`],
+  // Rows that every country carries even where the source has no figure (NEEDED below)
+  ['Military spending', 'military', (v) => `${v.toFixed(1)}% of GDP`],
+  ['Education spending', 'education', (v) => `${v.toFixed(1)}% of GDP`],
+  ['Health spending', 'health', (v) => `${v.toFixed(1)}% of GDP`, 'Public and private together.'],
+  ['CO2 per capita', 'co2', (v) => `${v.toFixed(1)} tonnes`, 'From coal, oil, gas and industry, in one year. Goods made abroad are not counted.'],
+  ['Murder rate', 'murder', (v) => `${v.toFixed(1)} per 100,000`, 'People killed on purpose in a year, for every 100,000.'],
+  ['Rich–poor gap', 'gap', (v) => `${v.toFixed(1)} times`, 'The richest fifth of people get this many times more than the poorest fifth.'],
+  ['House price rise', 'housePrices', (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}% since 2015`, 'How much dearer a home has become. Rises in other prices are not taken out.'],
+  ['Clean government', 'cleanGovernment', (v) => `${v.toFixed(0)} out of 100`, 'How free of corruption the public sector is seen to be. 100 is the cleanest.'],
 ];
+const NEEDED = new Set(['military', 'education', 'health', 'co2', 'murder', 'gap', 'housePrices', 'cleanGovernment']);
+/** A figure older than this says little about the country today. */
+const OLDEST = 2015;
 for (const arg of process.argv.slice(2)) {
   const [iso, slug] = arg.split(':');
   const out = {};
-  for (const [label, key, fmt] of ROWS) {
+  for (const [label, key, fmt, note] of ROWS) {
     const ind = data.indicators[key];
     const s = ind?.series[iso];
+    if (NEEDED.has(key) && !(s?.at(-1)?.[0] >= OLDEST)) {
+      out[label] = { label, value: 'No comparable figure', confidence: 'official' };
+      continue;
+    }
     if (!s?.length) continue;
     const [year, v] = s[s.length - 1];
-    out[label] = { label, indicator: key, value: fmt(v), year: String(year), confidence: 'official',
+    out[label] = { label, indicator: key, value: fmt(v), year: String(year), confidence: 'official', ...(note && { note }),
       source: { name: ind.source.name, url: ind.source.url } };
   }
   mkdirSync(`src/data/countries/${slug}`, { recursive: true });

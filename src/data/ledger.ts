@@ -29,6 +29,10 @@ export const LEDGER = {
       ],
     },
     {
+      title: 'Spending',
+      stats: ['Military spending', 'Education spending', 'Health spending'],
+    },
+    {
       title: 'Industry & trade',
       stats: [],
       bars: ['What it makes', 'What it exports'],
@@ -36,7 +40,7 @@ export const LEDGER = {
     {
       title: 'Energy',
       stats: [
-        'Power produced', 'Power per capita', 'Renewable electricity', 'Energy use per capita',
+        'Power produced', 'Power per capita', 'Renewable electricity', 'Energy use per capita', 'CO2 per capita',
         'Top power source', 'Nuclear reactors', 'Power imports',
       ],
       bars: ['Where power comes from'],
@@ -57,6 +61,10 @@ export const LEDGER = {
     {
       title: 'Standard of living',
       stats: ['Human Development Index', 'Life expectancy', 'Minimum wage', 'Monthly pay', 'At risk of poverty'],
+    },
+    {
+      title: 'Safety & fairness',
+      stats: ['Murder rate', 'Rich–poor gap', 'House price rise', 'Clean government'],
     },
     {
       title: 'Peoples',

@@ -160,3 +160,18 @@ use the `rest_v1` route and keep a fallback.
 ## Artwork
 
 - Laurel leaves on the world-rank badge: ["Greek Roman Laurel wreath vector"](https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg) by Dalovar, Wikimedia Commons, CC0. Recoloured and cut into tiers in `src/components/RankLaurel.tsx`.
+
+## Ledger rows fetched by `npm run data` (safety, fairness, spending)
+
+| Row | Source | Gaps in Europe |
+|---|---|---|
+| Military spending | World Bank `MS.MIL.XPND.GD.ZS` (from SIPRI) | none |
+| Education spending | World Bank `SE.XPD.TOTL.GD.ZS` (from UNESCO) | Montenegro, North Macedonia |
+| Health spending | World Bank `SH.XPD.CHEX.GD.ZS` (from WHO) | none |
+| CO2 per capita | Global Carbon Project via Our World in Data | none |
+| Murder rate | World Bank `VC.IHR.PSRC.P5` (from UNODC) | none |
+| Rich–poor gap | World Bank income shares, richest fifth ÷ poorest fifth | none |
+| House price rise | Eurostat house price index, `prc_hpi_a` and `tipsho20` | 11 countries outside the EU, Iceland and Norway |
+| Clean government | Transparency International via Our World in Data | none |
+
+No free source gives house prices per square metre across Europe.

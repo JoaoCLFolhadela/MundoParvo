@@ -97,6 +97,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Albania is among the most homogeneous countries in Europe: the 2023 census found 91.0% Albanian, with 2.8% another ethnicity and the rest not stating one. The foreign-resident count is small but growing fast.',

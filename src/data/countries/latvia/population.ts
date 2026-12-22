@@ -71,6 +71,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Latvia counts citizens, and has a special group: about 166,000 "recognised non-citizens", mostly Russian speakers who settled in Soviet times and did not get citizenship in 1991. They can live and work in Latvia, but cannot vote. By ethnicity (2021), Latvians are 62.7%, Russians 24.5%, Belarusians 3.1%, Ukrainians 2.2% and Poles 2%.',

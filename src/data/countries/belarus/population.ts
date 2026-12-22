@@ -58,6 +58,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'The 2019 census asked about ethnic background and language, not citizenship, so the shares below are ethnic groups, mostly Belarusian citizens. Russians are the largest minority.',

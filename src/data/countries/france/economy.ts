@@ -80,6 +80,14 @@ export const economy: StatSection[] = [
     ],
   },
   {
+    title: 'Spending',
+    stats: [
+      shared['Military spending'],
+      shared['Education spending'],
+      shared['Health spending'],
+    ],
+  },
+  {
     title: 'Industry & trade',
     stats: [],
     bars: [
@@ -152,6 +160,7 @@ export const economy: StatSection[] = [
         note: 'All primary energy (power, heating, transport fuel), divided by residents.',
         source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
+      shared['CO2 per capita'],
       {
         label: 'Top power source',
         value: 'Nuclear, 67.7%',

@@ -55,7 +55,8 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   // Grid: seal | name (rank beneath it) | value
   return (
     <div className="stat">
-      <SourceDot c={stat.confidence} label={stat.label} />
+      {/* A row with no figure has no source to grade */}
+      {stat.value === 'No comparable figure' ? <span aria-hidden /> : <SourceDot c={stat.confidence} label={stat.label} />}
       <span className="stat-label">{stat.label}</span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
       {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>

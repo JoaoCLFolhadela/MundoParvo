@@ -68,6 +68,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Sweden does not record ethnicity. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way. Sweden has five official national minorities: Sámi, Swedish Finns, Tornedalers, Roma and Jews.',

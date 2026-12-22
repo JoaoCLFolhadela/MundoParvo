@@ -139,6 +139,14 @@ export const economy: StatSection[] = [
     ],
   },
   {
+    title: 'Spending',
+    stats: [
+      shared['Military spending'],
+      shared['Education spending'],
+      shared['Health spending'],
+    ],
+  },
+  {
     title: 'Industry & trade',
     stats: [],
     bars: [
@@ -211,6 +219,7 @@ export const economy: StatSection[] = [
         note: 'All primary energy (power, heating, transport fuel, and the oil and gas that feed the Rotterdam chemical and refining cluster), divided by residents.',
         source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
+      shared['CO2 per capita'],
       {
         label: 'Top power source',
         value: 'Gas, 36.2%',

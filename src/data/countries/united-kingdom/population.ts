@@ -75,6 +75,15 @@ export const population: StatSection[] = [
       ],
     },
     {
+      title: 'Safety & fairness',
+      stats: [
+        shared['Murder rate'],
+        shared['Rich–poor gap'],
+        shared['House price rise'],
+        shared['Clean government'],
+      ],
+    },
+    {
       title: 'Peoples',
       intro:
         "The UK has no single annual count of citizenship: ONS dropped its nationality survey tables in 2022. The bar uses country of birth (ONS, mid-2024, provisional), which is the closest regular measure, and the born-abroad count comes from the same release. The census records ethnic group too: in 2021 White British was 76% of the population of England and Wales, Asian 8.6% and Black 3.7%.",

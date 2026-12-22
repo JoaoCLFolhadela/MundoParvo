@@ -74,6 +74,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Poland is one of the most homogeneous countries in Europe: after the Second World War border changes and the Holocaust, about 98% of residents hold Polish citizenship and Polish is the mother tongue of nearly everyone. Minorities are small: Silesians, Germans (Opole region), Ukrainians, Belarusians, Kashubians and Roma. Since 2022 several hundred thousand Ukrainians have arrived, and Poland now has the EU’s largest Ukrainian community, but Eurostat’s residence counts are much lower than Polish administrative data.',

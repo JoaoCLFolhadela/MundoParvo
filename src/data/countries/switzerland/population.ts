@@ -92,6 +92,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Switzerland has no ethnic census. Residents are counted by citizenship and birthplace, and naturalised citizens count as Swiss. Four national languages, not four peoples: German, French, Italian and Romansh regions.',

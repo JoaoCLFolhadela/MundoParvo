@@ -70,6 +70,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Bulgaria’s census records ethnic self-identification: 84.6% Bulgarian, 8.4% Turkish and 4.4% Roma in 2021, with many people leaving the question blank (Roma are likely undercounted). The bar and counts below use citizenship and country of birth (Eurostat), which every EU country reports the same way.',

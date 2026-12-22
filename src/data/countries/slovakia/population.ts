@@ -71,6 +71,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Slovakia is a nation-state with large minorities: Hungarians in the south (7.8% by nationality in 2021), Roma (officially 1.2%, though experts say 7–11% in reality) and smaller Czech, Ruthenian, Ukrainian and other groups. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way, so they miss minorities who hold Slovak citizenship.',

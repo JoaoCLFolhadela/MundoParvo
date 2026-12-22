@@ -72,6 +72,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Denmark does not record ethnicity. Statistics Denmark counts “immigrants and descendants” by country of origin, and Eurostat counts citizenship and country of birth; the bar and counts below use Eurostat, the list uses origin. Besides Danes the Kingdom includes the Faroese and Greenlandic Inuit, and there is a small, historic German-speaking minority in South Jutland.',

@@ -68,6 +68,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'France does not collect data on ethnicity or religion: the republic recognises citizens, not communities. The bar and the born-abroad count use Eurostat’s citizenship and birthplace figures; the group counts are Insee’s.',

@@ -71,6 +71,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       "Austria does not record ethnicity. Statistics Austria counts citizenship and country of birth. Six recognised autochthonous groups have minority rights: Croats, Slovenes, Hungarians, Czechs, Slovaks and Roma. The bar and the born-abroad count use Eurostat's citizenship and birthplace data, which every EU country reports the same way.",

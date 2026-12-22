@@ -133,5 +133,86 @@ export const shared: Record<string, Stat> = {
       "name": "World Bank (AG.LND.FRST.ZS)",
       "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS"
     }
+  },
+  "Military spending": {
+    "label": "Military spending",
+    "indicator": "military",
+    "value": "1.9% of GDP",
+    "year": "2025",
+    "confidence": "official",
+    "source": {
+      "name": "World Bank (MS.MIL.XPND.GD.ZS)",
+      "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS"
+    }
+  },
+  "Education spending": {
+    "label": "Education spending",
+    "value": "No comparable figure",
+    "confidence": "official"
+  },
+  "Health spending": {
+    "label": "Health spending",
+    "indicator": "health",
+    "value": "9.7% of GDP",
+    "year": "2023",
+    "confidence": "official",
+    "note": "Public and private together.",
+    "source": {
+      "name": "World Bank (SH.XPD.CHEX.GD.ZS)",
+      "url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS"
+    }
+  },
+  "CO2 per capita": {
+    "label": "CO2 per capita",
+    "indicator": "co2",
+    "value": "4.1 tonnes",
+    "year": "2025",
+    "confidence": "official",
+    "note": "From coal, oil, gas and industry, in one year. Goods made abroad are not counted.",
+    "source": {
+      "name": "Global Carbon Project (fossil fuels and industry), via Our World in Data",
+      "url": "https://ourworldindata.org/grapher/co-emissions-per-capita"
+    }
+  },
+  "Murder rate": {
+    "label": "Murder rate",
+    "indicator": "murder",
+    "value": "0.8 per 100,000",
+    "year": "2023",
+    "confidence": "official",
+    "note": "People killed on purpose in a year, for every 100,000.",
+    "source": {
+      "name": "World Bank (VC.IHR.PSRC.P5)",
+      "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+    }
+  },
+  "Rich–poor gap": {
+    "label": "Rich–poor gap",
+    "indicator": "gap",
+    "value": "6.5 times",
+    "year": "2021",
+    "confidence": "official",
+    "note": "The richest fifth of people get this many times more than the poorest fifth.",
+    "source": {
+      "name": "World Bank (SI.DST.05TH.20 ÷ SI.DST.FRST.20)",
+      "url": "https://data.worldbank.org/indicator/SI.DST.05TH.20"
+    }
+  },
+  "House price rise": {
+    "label": "House price rise",
+    "value": "No comparable figure",
+    "confidence": "official"
+  },
+  "Clean government": {
+    "label": "Clean government",
+    "indicator": "cleanGovernment",
+    "value": "46 out of 100",
+    "year": "2024",
+    "confidence": "official",
+    "note": "How free of corruption the public sector is seen to be. 100 is the cleanest.",
+    "source": {
+      "name": "Transparency International Corruption Perceptions Index, via Our World in Data",
+      "url": "https://ourworldindata.org/grapher/corruption-perceptions-index"
+    }
   }
 };

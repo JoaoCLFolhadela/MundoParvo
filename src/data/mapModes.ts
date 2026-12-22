@@ -1,4 +1,4 @@
-import { latest, type IndicatorData, type IndicatorKey } from './indicators';
+import { latest, LOWER_IS_BETTER, type IndicatorData, type IndicatorKey } from './indicators';
 import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
 import type { SocietyKey } from './society';
 
@@ -60,12 +60,17 @@ export const MAP_MODES: MapMode[] = [
   { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
   { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
   { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
+  { id: 'health', label: 'Health spending', category: 'people', icon: 'mortar' },
+  { id: 'education', label: 'Education spending', category: 'people', icon: 'book' },
+  { id: 'murder', label: 'Murder rate', category: 'people', icon: 'dagger' },
 
   { id: 'gdpPerCapita', label: 'GDP per capita', category: 'economy', icon: 'coins' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
+  { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'purses' },
+  { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'samesex', label: 'Same-sex marriage', category: 'faith', icon: 'rings' },
@@ -77,6 +82,10 @@ export const MAP_MODES: MapMode[] = [
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
   { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
+  { id: 'co2', label: 'CO2 per capita', category: 'energy', icon: 'chimney' },
+
+  { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },
+  { id: 'cleanGovernment', label: 'Clean government', category: 'military', icon: 'seal', ramp: ['#efe8d2', '#d6dcc2', '#b3c6ab', '#8bab93', '#648e7b', '#427062', '#25503f'] },
 
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 
@@ -166,8 +175,10 @@ export function glance(data: IndicatorData, key: string, iso3: string) {
     const q = latest(s);
     if (!q || q[0] !== p[0] || (trivia && q[1] === 0)) continue;
     of++;
-    if (q[1] > p[1]) higher++;
+    // Same order as the ledger's rank: for debt or murders, the lowest is 1st
+    if (LOWER_IS_BETTER.has(key) ? q[1] < p[1] : q[1] > p[1]) higher++;
   }
-  const rank = p[1] === 0 && trivia ? undefined : { rank: higher + 1, of };
+  // A series held only for Europe has no world rank
+  const rank = ind.europeOnly || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
   return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank };
 }

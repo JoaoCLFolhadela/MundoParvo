@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Serbia\u2019s 2022 census counted ethnicity too: Serbs 80.6%, Hungarians 2.8% (mostly Vojvodina), Bosniaks 2.3% (Sand\u017eak), Roma 2.0% (probably undercounted), then Albanians, Slovaks, Croats and many small groups. The bars and lists below use citizenship and recent immigration. Kosovo, whose independence Serbia does not recognise, is not counted in these figures.',

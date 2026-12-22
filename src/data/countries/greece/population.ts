@@ -72,6 +72,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Greece is among the most homogeneous countries in Europe: the census does not record ethnicity or mother tongue. The bar and counts use citizenship and country of birth (Eurostat). Albanians, who came after 1990, are by far the largest immigrant group; the officially recognised minority is the Muslim minority of Thrace (Turkish, Pomak and Roma).',

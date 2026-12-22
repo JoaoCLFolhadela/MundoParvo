@@ -409,6 +409,64 @@ const ICONS = {
       <path d="m13.8 14.2.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
+  // ── Public spending, safety and fairness ────────────────────
+  // A mortar and pestle
+  mortar: (
+    <>
+      <path d="M4 11h16c0 4.4-2.4 7.2-5 8.2V21H9v-1.8c-2.6-1-5-3.8-5-8.2z" />
+      <path d="M13.2 10 18.6 3.2l2 1.6-4.2 5.2z" />
+    </>
+  ),
+  // An open book
+  book: (
+    <>
+      <path d="M2.8 5.2c3.4-1.4 6.4-.9 8.6.9v14c-2.2-1.6-5.2-2-8.6-.8zM21.2 5.2c-3.4-1.4-6.4-.9-8.6.9v14c2.2-1.6 5.2-2 8.6-.8z" />
+      <path d="M5.4 8.6c1.4-.3 2.8-.1 4 .5M5.4 11.8c1.4-.3 2.8-.1 4 .5M14.6 9.1c1.2-.6 2.6-.8 4-.5M14.6 12.3c1.2-.6 2.6-.8 4-.5" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" strokeLinecap="round" />
+    </>
+  ),
+  // A dagger, point down
+  dagger: (
+    <>
+      <circle cx="12" cy="3.6" r="1.8" />
+      <path d="M11 5h2v4h-2zM6.6 8.6h10.8v2.2H6.6zM9.6 10.8h4.8L13.4 18 12 22l-1.4-4z" />
+    </>
+  ),
+  // A great purse beside a tiny one
+  purses: (
+    <>
+      <path d="M6.4 4.2h4.4L9.6 7H7.6zM7.6 8c-3.2 1.200-5 4.6-5 7.800 0 3 2.2 4.800 6 4.800s6-1.800 6-4.800c0-3.200-1.800-6.6-5-7.800z" />
+      <path d="M17.2 14h2.6l-.6 1.6h-1.4zM17.8 16.2c-1.6.7-2.4 1.900-2.4 3 0 1 1.1 1.600 3.100 1.600s3.100-.6 3.100-1.600c0-1.100-.8-2.300-2.4-3z" />
+    </>
+  ),
+  // A house with its door
+  house: (
+    <>
+      <path d="M2.6 11.4 12 3.2l9.4 8.2-1.4 1.6-1-.9V21H5v-8.9l-1 .9z" />
+      <path d="M10 21v-5.600a2 2 0 0 1 4 0V21z" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A workshop chimney and its smoke
+  chimney: (
+    <>
+      <path d="M3 21v-7l5 2.600V14l5 2.600V8h4l1 13z" />
+      <circle cx="15.200" cy="5" r="2" /><circle cx="18.400" cy="3.800" r="2.300" /><circle cx="20.800" cy="6" r="1.600" />
+    </>
+  ),
+  // Two swords with a coin between their points
+  swords: (
+    <>
+      <path d="m3 3 3.400.6 9 9-2.800 2.800-9-9zM21 3l-3.400.6-9 9 2.800 2.800 9-9z" />
+      <path d="m5.200 13 5.800 5.800-1.600 1.600-1.700-1.700-2.500 2.500-1.800-1.800 2.500-2.500-2.300-2.300zM18.800 13 13 18.800l1.600 1.600 1.700-1.700 2.500 2.500 1.800-1.800-2.500-2.500 2.300-2.300z" />
+    </>
+  ),
+  // A wax seal with its two ribbons
+  seal: (
+    <>
+      <path d="m7.400 13.800-2.6 7.400 3.200-.8 2 2.400 2-6.400zM16.600 13.800l2.600 7.400-3.200-.8-2 2.400-2-6.400z" />
+      <circle cx="12" cy="9.400" r="7.200" />
+      <path d="m8.800 9.400 2.200 2.300 4.200-4.400" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.800" strokeLinecap="round" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;

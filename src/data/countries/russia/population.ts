@@ -78,6 +78,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Russia counts ethnicity in its census: in 2021, 71.7% of people who stated one called themselves Russian, followed by Tatars (3.2%), Chechens, Bashkirs, Chuvash and Avars, with 190 groups in all. The bar below uses citizenship so it can be compared with other countries. The 2021 census included Crimea and was run partly under war-time conditions, so some groups question it.',
