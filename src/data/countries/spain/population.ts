@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'Among the longest in the world, with the Mediterranean diet and a strong public health system often credited.' },
       { label: 'Minimum wage', value: '€1,425 / month', year: '2026', confidence: 'official', note: 'Eurostat converts the statutory minimum (SMI) of €1,221 paid in 14 instalments into 12 months. Gross, full-time adult.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€2,371', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees in industry, construction and market services (Eurostat structure of earnings survey; the 2022 edition is the latest).', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€2,927', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €35,125 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 25.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

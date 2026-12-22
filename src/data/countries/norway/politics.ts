@@ -1,6 +1,6 @@
 import type { Politics, Source } from '../../types';
 // Portraits from Wikimedia Commons
-import haraldPortrait from './portraits/harald.jpg';
+import haakonPortrait from './portraits/haakon.jpg';
 import storePortrait from './portraits/store.jpg';
 
 const PARLIAMENT: Source = {
@@ -14,12 +14,12 @@ export const politics: Politics = {
     'A hereditary king is head of state with mostly ceremonial powers; the Prime Minister and the cabinet (the Council of State) answer to the unicameral Storting, whose 169 members are elected by proportional vote every four years. Parliament cannot be dissolved early, and governments are often minorities that rely on support from other parties. Norway is in the European Economic Area and Schengen but not in the EU, which voters rejected in 1972 and 1994.',
   headOfState: {
     title: 'King of Norway',
-    name: 'Harald V',
-    since: '17 January 1991',
-    portrait: haraldPortrait,
-    portraitCredit: 'Harry Johansen / Sámediggi Sametinget, CC BY 2.0, via Wikimedia Commons',
-    bio: 'Born in 1937 at Skaugum, he became king when his father Olav V died in 1991. He is the first Norwegian-born king since the 14th century. Before the throne he won Olympic sailing medals and competed in the Olympics three times. In 1968 he married Sonja Haraldsen, a commoner, after nine years of waiting for his father’s consent. Their son Crown Prince Haakon is heir apparent.',
-    wiki: 'https://en.wikipedia.org/wiki/Harald_V_of_Norway',
+    name: 'Haakon VIII',
+    since: '28 August 2026',
+    portrait: haakonPortrait,
+    portraitCredit: 'Sámediggi Sametinget, CC BY 4.0, via Wikimedia Commons (resized)',
+    bio: 'Born in Oslo in 1973, he became king when his father Harald V died on 28 August 2026, and swore the oath to the Constitution in the Storting on 1 September. A trained naval officer with degrees from Berkeley and the London School of Economics, he married Mette-Marit Tjessem Høiby in 2001. Their daughter Crown Princess Ingrid Alexandra is heir apparent.',
+    wiki: 'https://en.wikipedia.org/wiki/Haakon_VIII',
   },
   headOfGovernment: {
     title: 'Prime Minister',
@@ -103,7 +103,7 @@ export const politics: Politics = {
   ],
   laws: [
     { topic: 'Same-sex marriage', status: 'legal', since: '2009', summary: 'The Marriage Act of 2009 made marriage gender-neutral, replacing registered partnerships (since 1993). Same-sex couples can adopt and the Church of Norway has allowed weddings since 2017.', confidence: 'official' },
-    { topic: 'Abortion', status: 'legal', since: '1978', summary: 'On request in the early weeks since 1978; the limit was raised from 12 to 18 weeks by a change passed in 2024. After that a hospital committee decides. Not verified against the statute text, hence the estimate.', confidence: 'estimate' },
+    { topic: 'Abortion', status: 'legal', since: '1978', summary: 'On request in the early weeks since 1978; the limit was raised from 12 to 18 weeks by a change passed in 2024, in force since 1 June 2025. After that a hospital committee decides. Not verified against the statute text, hence the estimate.', confidence: 'estimate' },
     { topic: "Women's rights", status: 'legal', since: '1913', summary: 'Women won full voting rights in 1913. Norway was among the first countries to enact quotas, with at least 40% of each sex on company boards since 2003, and has a strong record on parental leave.', confidence: 'official' },
     { topic: 'Gender self-identification', status: 'legal', since: '2016', summary: 'Since 2016 anyone over 16 can change their legal gender by declaration to the tax authority, without medical diagnosis or surgery; children from 6 with parental consent.', confidence: 'official' },
     { topic: 'Assisted dying', status: 'banned', since: '1902', summary: 'Euthanasia and assisted suicide are illegal under the Penal Code. Passive measures such as stopping treatment at a patient’s request are allowed.', confidence: 'estimate' },

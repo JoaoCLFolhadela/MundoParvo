@@ -53,10 +53,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '751,345 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone, a 200-nautical-mile belt that is more than seven times the land area. It holds the fishing grounds on which the economy long depended.',
-          source: WIKI_GEO,
+          value: '758,400 km²',
+          confidence: 'computed',
+          note: 'A 200-mile belt more than seven times the land area, holding the fishing grounds on which the economy long depended.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -119,10 +119,11 @@ export const geography: Geography = {
         },
         {
           label: 'Record low',
-          value: '−39.7 °C',
+          value: '−38.0 °C',
+          year: '1918',
           confidence: 'estimate',
-          note: 'The figure on Wikipedia; some sources list −38.0 °C at Grímsstaðir and Möðrudalur on 21 January 1918. Place and date of the colder value were not verified.',
-          source: WIKI_CLIMATE,
+          note: 'Grímsstaðir and Möðrudalur in the north-east, 21 January 1918. Another Wikipedia page gives −39.7 °C without a place or date.',
+          source: { name: 'Wikipedia: Grímsstaðir', url: 'https://en.wikipedia.org/wiki/Gr%C3%ADmssta%C3%B0ir' },
         },
         {
           label: 'Main hazard',

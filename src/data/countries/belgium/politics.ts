@@ -76,7 +76,7 @@ export const politics: Politics = {
       { short: 'Engagés', spectrum: 0.4, name: 'Les Engagés', seats: 14, color: '#00a29a', ideology: 'Centrist, Christian-democratic heritage', inGovernment: true },
       { short: 'Vooruit', spectrum: -1.2, name: 'Vooruit', seats: 13, color: '#e3553f', ideology: 'Social democratic (Flemish)', inGovernment: true },
       { short: 'CD&V', spectrum: 0.7, name: 'Christian Democratic and Flemish', seats: 11, color: '#f08a24', ideology: 'Christian-democratic, centre', inGovernment: true },
-      { short: 'Open Vld', spectrum: 1.1, name: 'Open Flemish Liberals and Democrats', seats: 7, color: '#2f7fc1', ideology: 'Liberal (Flemish)' },
+      { short: 'Anders', spectrum: 1.1, name: 'Anders (formerly Open Vld)', seats: 7, color: '#2f7fc1', ideology: 'Liberal (Flemish)' },
       { short: 'Groen', spectrum: -1.9, name: 'Groen', seats: 6, color: '#6aa84f', ideology: 'Green (Flemish)' },
       { short: 'Ecolo', spectrum: -1.7, name: 'Ecolo', seats: 3, color: '#3f8f46', ideology: 'Green (French-speaking)' },
       { short: 'DéFI', spectrum: -0.3, name: 'Democratic Federalist Independent', seats: 1, color: '#d6197c', ideology: 'Centrist, Brussels francophone' },
@@ -85,11 +85,11 @@ export const politics: Politics = {
   ideas: [
     {
       title: 'The Arizona government falls',
-      text: 'On 12 December 2026 De Wever’s five-party coalition (N-VA, MR, Les Engagés, Vooruit, CD&V; 82 of 150 seats) resigned after months of deadlock over the 2027 budget, and King Philippe accepted. The outgoing cabinet stays on for day-to-day affairs.',
+      text: 'On 12 December 2026 De Wever’s five-party coalition (N-VA, MR, Les Engagés, Vooruit, CD&V; 82 of 150 seats won in 2024) resigned after months of deadlock over the 2027 budget, and King Philippe accepted. The outgoing cabinet stays on for day-to-day affairs.',
     },
     {
       title: 'Caretaker, relaunch or election?',
-      text: 'MR, Les Engagés and CD&V want a second De Wever cabinet; PS, Vlaams Belang and others want elections. N-VA said it would not back dissolving the Chamber at the 15 December sitting, which would have started a 40-day countdown to a vote. Until then Belgium runs on provisional monthly budgets.',
+      text: 'On 17 December De Wever told the Chamber that he saw no workable new coalition and that voters should decide. He opened talks on revising the constitution, which would dissolve parliament and bring a vote within 40 days. No election date is set. Until then Belgium runs on provisional budgets.',
     },
     {
       title: 'Deficit and rating',

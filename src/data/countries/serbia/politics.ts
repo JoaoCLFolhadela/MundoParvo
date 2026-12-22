@@ -70,10 +70,11 @@ export const politics: Politics = {
     parties: [
       { short: 'SL', spectrum: -0.6, name: 'Student List \u2013 Students Are Winning', seats: 140, color: '#2a6f97', ideology: 'Anti-corruption civic movement, broad coalition' },
       { short: 'SNS-US', spectrum: 1.6, name: 'Aleksandar Vučić \u2013 United Serbia (Serbian Progressive Party list)', seats: 103, color: '#c8102e', ideology: 'Right-wing populist, nationalist', inGovernment: true },
-      { short: 'SVM', spectrum: 1.0, name: 'Alliance of Vojvodina Hungarians', seats: 3, color: '#2f6b5a', ideology: 'Hungarian minority, centre-right' },
+      { short: 'SVM', spectrum: 1.0, name: 'Alliance of Vojvodina Hungarians', seats: 2, color: '#2f6b5a', ideology: 'Hungarian minority, centre-right' },
       { short: 'Albanian bloc', spectrum: 0, name: 'Albanian minority list', seats: 2, color: '#a8a27a', ideology: 'Albanian minority parties of the Preševo valley' },
       { short: 'Ljajić list', spectrum: 0, name: 'Rasim Ljajić \u2013 Ljudski list', seats: 1, color: '#d9b23d', ideology: 'Bosniak minority and social-democratic, Sandžak' },
       { short: 'SDA Sandžak', spectrum: 0.3, name: 'Party of Democratic Action of Sandžak', seats: 1, color: '#4f6b7a', ideology: 'Bosniak minority, Sandžak' },
+      { short: 'SPP', spectrum: 0, name: 'Justice and Reconciliation Party', seats: 1, color: '#9a7f6a', ideology: 'Bosniak minority, Sandžak' },
     ],
   },
   ideas: [
@@ -83,7 +84,7 @@ export const politics: Politics = {
     },
     {
       title: 'Acting president, vote on 27 December',
-      text: 'Speaker Čupić has acted as president since 19 November. The presidential election is on 27 December; the SNS says it will boycott it, and the students back the chemist Radomir Šaičić. Three candidates were confirmed.',
+      text: 'Speaker Čupić has acted as president since 19 November. The presidential election is on 27 December; the SNS says it will boycott it, and the students back the chemist Radomir Saičić. Three candidates were confirmed.',
     },
     {
       title: 'Building a government',

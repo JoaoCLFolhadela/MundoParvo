@@ -12,9 +12,9 @@ export const culture: Culture = {
       {
         label: 'Languages',
         value: 'Albanian',
-        note: 'Albanian is the only official language (Tosk-based standard; Gheg in the north). Minority tongues: Greek 0.5%, plus Macedonian, Romani, Vlach (Aromanian), Turkish and others. Share by 2011 census: Albanian 98.8%.',
-        confidence: 'estimate',
-        source: { name: 'CIA World Factbook (final edition, Jan 2026)', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json' },
+        note: 'Albanian is the only official language (Tosk-based standard; Gheg in the north). Minority tongues include Greek, Macedonian, Romani, Vlach (Aromanian), Turkish and others. In the 2023 census 91.1% gave Albanian as their mother tongue; 5.6% have no data.',
+        confidence: 'official',
+        source: { name: 'INSTAT, Census of Population and Housing 2023, main results', url: 'https://www.instat.gov.al/media/14303/cens-2023.pdf' },
       },
       { label: 'National day', value: '28 November, Independence Day', note: 'Marks the 1912 declaration of independence in Vlorë by Ismail Qemali. Liberation Day (29 November) follows, a second holiday for the end of German occupation in 1944.', confidence: 'official' },
       {

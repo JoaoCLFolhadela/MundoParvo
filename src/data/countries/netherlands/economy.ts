@@ -33,8 +33,8 @@ const FITCH_2026: Source = {
   url: 'https://media.vanlanschotkempen.com/vanlanschot4698-pocxmcloudb3eb9-prod6714-35ec/media/files/documents/corporate/investor-relations-nl/credit-ratings/fitch/fitch-rating-report-1-may-2026.pdf',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -205,11 +205,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '51,950 kWh',
-        year: '2023',
+        value: '48,020 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel, and the oil and gas that feed the Rotterdam chemical and refining cluster), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -297,15 +297,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed). Micro firms have under 10. Eurostat’s size classes sum to €697.1 bn, a little above its published total, so shares are of the sum.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €745.5 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 44.6, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 18.4, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 14.0, color: '#a8a27a' },
-          { label: 'Micro', value: 23.0, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 45.7, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 18.3, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 13.3, color: '#a8a27a' },
+          { label: 'Micro', value: 22.7, color: '#6f7a5a' },
         ],
       },
     ],
@@ -320,11 +320,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '44.6%',
-        year: '2023',
+        value: '45.7%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €310.6 bn of €697.1 bn.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by the 2,800 firms with 250 or more people: €340.8 bn of €745.5 bn.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

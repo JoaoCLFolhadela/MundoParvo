@@ -17,10 +17,6 @@ const WIKI_BUCHAREST: Source = {
   name: 'Wikipedia: Bucharest (climate data, Băneasa, 1991–2020)',
   url: 'https://en.wikipedia.org/wiki/Bucharest',
 };
-const WIKI_EEZ: Source = {
-  name: 'Marine Regions / Wikipedia: Exclusive economic zone (Romania)',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone',
-};
 const WIKI_QUAKE: Source = {
   name: 'Wikipedia: 1977 Vrancea earthquake',
   url: 'https://en.wikipedia.org/wiki/1977_Vrancea_earthquake',
@@ -65,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '29,547 km²',
-          confidence: 'estimate',
+          value: '29,500 km²',
+          confidence: 'computed',
           note: 'Marine Regions’ economic zone in the Black Sea, with a 12-mile territorial sea. The 2009 International Court of Justice ruling settled the border with Ukraine around Snake Island, and the shelf holds the Neptun Deep gas field.',
-          source: WIKI_EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -142,7 +138,7 @@ export const geography: Geography = {
           value: 'Earthquakes',
           year: '1977',
           confidence: 'official',
-          note: 'The Vrancea zone under the south-east Carpathians produces deep quakes. The one of 4 March 1977 (magnitude 7.4) killed about 1,570 people, most of them in Bucharest. Floods are the commonest disaster, as along the Tisza and Siret, and droughts and heat waves are growing risks in the south.',
+          note: 'The Vrancea zone under the south-east Carpathians produces deep quakes. The one of 4 March 1977 (magnitude 7.5) killed about 1,578 people in Romania, most of them in Bucharest. Floods are the commonest disaster, as along the Tisza and Siret, and droughts and heat waves are growing risks in the south.',
           source: WIKI_QUAKE,
         },
       ],

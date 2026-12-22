@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate (ilc_li02) and AROPE (ilc_peps01n), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -69,7 +65,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€620 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker (Eurostat, first half of 2026), the first set in euros after the currency switch.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€949', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Pay has risen fast since, so today’s figure is higher.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€1,350', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €16,201 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '21.2%', year: '2025', confidence: 'official', note: 'People below 60% of median income, among the highest in the EU. Counting material deprivation and low work intensity too, 29.0% are at risk of poverty or social exclusion (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },
@@ -88,7 +84,7 @@ export const population: StatSection[] = [
           { label: 'Bulgarian', value: 97.6, color: '#2f6b5a' },
           { label: 'Other EU', value: 0.5, color: '#d9b23d' },
           { label: 'Non-EU', value: 1.8, color: '#a8a27a' },
-          { label: 'Stateless & unknown', value: 0.0, color: '#c9b99a' },
+          { label: 'Stateless & unknown', value: 0.1, color: '#c9b99a' },
         ],
       },
       {

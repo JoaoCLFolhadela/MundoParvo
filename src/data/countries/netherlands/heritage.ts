@@ -36,13 +36,13 @@ export const heritage: NonNullable<Culture['heritage']> = {
       wiki: 'https://en.wikipedia.org/wiki/Kinderdijk',
     },
     {
-      name: 'Defence Line of Amsterdam',
+      name: 'Dutch Water Defence Lines',
       place: 'Around Amsterdam',
       inscribed: '1996',
       image: defenceLine,
       imageCredit: 'Hanno Lans, CC BY 2.0',
       imagePage: commons('Fort_bij_Spijkerboor_(19067314614).jpg'),
-      detail: 'A ring of 45 forts, 135 km long, built 1880-1920 around the capital. Its defence was to flood the land in front of the forts.',
+      detail: 'Listed in 1996 as the Defence Line of Amsterdam, a ring of 45 forts, 135 km long, that could flood the land around the capital. Extended and renamed in 2021.',
       wiki: 'https://en.wikipedia.org/wiki/Defence_Line_of_Amsterdam',
     },
     {

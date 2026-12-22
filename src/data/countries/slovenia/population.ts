@@ -25,11 +25,6 @@ const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/si.json',
 };
-const SURS_WAGES: Source = {
-  name: 'Statistical Office of Slovenia (SURS) annual earnings 2025, via Finorum',
-  url: 'https://finorum.com/average-salary-in-slovenia/',
-};
-
 const RELIGION_COLORS = {
   catholic: '#7a2e3a', christian: '#a8a27a', muslim: '#2f6b5a', other: '#c98b3a', none: '#c9b99a',
 };
@@ -81,11 +76,7 @@ export const population: StatSection[] = [
         note: 'Gross monthly national minimum, from January 2026, up from €1,278 in 2025. Full-time worker.',
         source: EUROSTAT_MW,
       },
-      {
-        label: 'Monthly pay', value: '€2,536', year: '2025', confidence: 'estimate',
-        note: 'Average (not median) gross monthly earnings of employees of legal persons, about €1,602 net. The figure comes from a secondary summary of the statistical office release, and no median was found, so it is flagged as an estimate.',
-        source: SURS_WAGES,
-      },
+      { label: 'Monthly pay', value: '€3,132', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €37,586 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       {
         label: 'At risk of poverty', value: '14.3%', year: '2025', confidence: 'official',
         note: 'After social transfers, below 60% of median income (EU definition). Provisional; it was 13.2% in 2024.',
@@ -139,7 +130,7 @@ export const population: StatSection[] = [
       },
       {
         label: 'Largest foreign group', value: 'Bosnian, 97,752', year: '2025', confidence: 'official',
-        note: 'Citizens of Bosnia and Herzegovina, 46% of all foreign residents. India and Nepal are not shown in the Eurostat series for Slovenia, so their numbers could not be compared.',
+        note: 'Citizens of Bosnia and Herzegovina, 45% of all foreign residents.',
         source: EUROSTAT_CITIZENSHIP_2025,
       },
     ],

@@ -9,9 +9,9 @@ const WIKI_DEMO: Source = {
   name: 'Wikipedia: Demographics of Moldova (National Bureau of Statistics data)',
   url: 'https://en.wikipedia.org/wiki/Demographics_of_Moldova',
 };
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026): Moldova',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/md.json',
+const EUROSTAT_AGE: Source = {
+  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
 const CENSUS_2024: Source = {
   name: 'National Bureau of Statistics (Moldova): 2024 Population and Housing Census, final results (via MoldPres)',
@@ -20,10 +20,6 @@ const CENSUS_2024: Source = {
 const MIN_WAGE: Source = {
   name: 'MoldPres: Government approves minimum wage of 6,300 lei from 1 January 2026',
   url: 'https://www.moldpres.md/eng/economy/approved-by-government-minimum-wage-to-increase-to-6-300-lei-as-of-1-january',
-};
-const NBS_PAY: Source = {
-  name: 'National Bureau of Statistics (Moldova): average gross monthly earnings, Q4 2025',
-  url: 'https://statistica.gov.md/en/print/the-average-gross-monthly-earnings-and-average-number-of-employees-index-in-the---9436_62338.html',
 };
 const NBS_POVERTY: Source = {
   name: 'Logos Press, reporting National Bureau of Statistics: absolute poverty rate 2025',
@@ -37,19 +33,19 @@ export const population: StatSection[] = [
       { ...shared['Population'], note: 'World Bank mid-year figure. The 2024 census counted 2.40 million usual residents; the statistics office put the resident population at 2,365,600 on 1 January 2026, down 22,900 in a year. Both exclude the Transnistrian region, which holds about 0.4 million more people in its own count.' },
       { label: 'Births minus deaths', value: '−9,966', year: '2025', confidence: 'official', note: '22,108 births, the fewest on record, and 32,074 deaths on the right bank. Transnistria recorded 1,837 births and 5,850 deaths in 2025 by its own count.', source: NBS_POP_2026 },
       { label: 'Net migration', value: '−12,900', year: '2025', confidence: 'computed', note: 'Population change of about −22,900 minus the natural decrease of 9,966: more people leave than arrive, mostly working-age people going to Romania, Italy, Russia and Germany. A residual, not a survey count.', source: NBS_POP_2026 },
-      { label: 'Median age', value: '40.4 years', year: '2025', confidence: 'estimate', note: 'Factbook estimate. The census shows a fast-ageing country, and many young adults live abroad.', source: FACTBOOK },
+      { label: 'Median age', value: '41.3 years', year: '2025', confidence: 'official', note: 'Half the people are older. A fast-ageing country, with many young adults living abroad. Excludes the Transnistrian region.', source: EUROSTAT_AGE },
     ],
     bars: [
       {
         title: 'Age structure',
-        year: '2024',
-        confidence: 'estimate',
-        source: FACTBOOK,
-        note: 'Factbook estimate for 2024: 14.8% aged 0–14, 70.2% aged 15–64, 15.0% aged 65 and over.',
+        year: '2025',
+        confidence: 'computed',
+        source: EUROSTAT_AGE,
+        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (19.3%) and 65+ (18.2%). Excludes the Transnistrian region.',
         segments: [
-          { label: 'Under 15', value: 14.8, color: '#7da64a' },
-          { label: '15–64', value: 70.2, color: '#c98b3a' },
-          { label: '65+', value: 15.0, color: '#8c3b2e' },
+          { label: 'Under 15', value: 19.3, color: '#7da64a' },
+          { label: '15–64', value: 62.5, color: '#c98b3a' },
+          { label: '65+', value: 18.2, color: '#8c3b2e' },
         ],
       },
     ],
@@ -61,7 +57,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'World Bank figure. The statistics office gives 72.8 years for 2025 on the right bank: 68.4 for men and 77.2 for women, a nine-year gap.' },
       { label: 'Minimum wage', value: '€313 / month', year: '2026', confidence: 'official', note: '6,300 lei a month for a full schedule of 169 hours, up 15% from 5,500 lei in 2025 (set by the Government on 17 December 2025). Converted at 20.12 lei per euro.', source: MIN_WAGE },
-      { label: 'Monthly pay', value: '€813', year: '2025', confidence: 'official', note: 'Average gross monthly earnings of 16,355 lei in the fourth quarter of 2025, up 8.9% on a year earlier; converted at 20.12 lei per euro. It is a late-year quarter, so the full-year average is lower. Excludes the Transnistrian region.', source: NBS_PAY },
+      { label: 'Monthly pay', value: '€794', year: '2025', confidence: 'computed', note: 'Average gross monthly earnings for 2025, 15,594.5 lei, up 11.5% on 2024, converted at 19.64 lei per euro (2025 average, World Bank). Excludes the Transnistrian region.', source: { name: 'National Bureau of Statistics of Moldova, earnings and labour costs in 2025', url: 'https://statistica.gov.md/ro/castigurile-salariale-costul-fortei-de-munca-si-numarul-salariatilor-9436_62601.html' } },
       { label: 'At risk of poverty', value: '31.1%', year: '2025', confidence: 'official', note: 'This is the national absolute poverty rate (consumption below 3,764 lei per person a month), not the EU’s relative measure, which Moldova does not publish in final form. A new method lowered the figure by about 3 points, so earlier years are not comparable; 15.1% fall below the extreme-poverty line.', source: NBS_POVERTY },
     ],
   },
@@ -98,9 +94,9 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: '24,437 (1.0%)', year: '2024', confidence: 'estimate', note: 'Foreign citizens living in Moldova, as listed by Wikipedia from statistics-office data; the original table was not read. Refugees from Ukraine, who passed 100,000 in 2022, are mostly temporary and not all counted here.', source: WIKI_DEMO },
-      { label: 'Born abroad', value: '6.2%', year: '2024', confidence: 'estimate', note: 'Share of residents born outside Moldova, per Wikipedia; many were born in other Soviet republics (Ukraine, Russia) before 1991 and hold Moldovan citizenship.', source: WIKI_DEMO },
-      { label: 'Largest foreign group', value: 'Ukraine, 6,749', year: '2024', confidence: 'estimate', note: 'Foreign citizens by nationality in 2024 (Wikipedia, from statistics-office data): Ukraine, Russia, Turkey, India, Romania.', source: WIKI_DEMO },
+      { label: 'Foreign residents', value: '24,437 (1.0%)', year: '2024', confidence: 'estimate', note: 'Foreign citizens registered by the Office for Migration and Asylum, including Transnistria, as listed by Wikipedia; the original table was not read. Refugees from Ukraine, who passed 100,000 in 2022, are mostly temporary and not all counted here.', source: WIKI_DEMO },
+      { label: 'Born abroad', value: '6.2%', year: '2024', confidence: 'estimate', note: 'Share of residents born outside Moldova (UN migrant stock, via Wikipedia); many were born in other Soviet republics (Ukraine, Russia) before 1991 and hold Moldovan citizenship.', source: WIKI_DEMO },
+      { label: 'Largest foreign group', value: 'Ukraine, 6,749', year: '2024', confidence: 'estimate', note: 'Foreign citizens by nationality in 2024 (Office for Migration and Asylum, via Wikipedia): Ukraine, Russia, Turkey, India, Romania.', source: WIKI_DEMO },
     ],
     items: [
       { name: 'Ukraine', detail: '6,749 foreign citizens (2024)' },

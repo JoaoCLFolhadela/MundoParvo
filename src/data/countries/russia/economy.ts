@@ -47,9 +47,9 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-const GEONUCLEAR: Source = {
-  name: 'GeoNuclearData / IAEA PRIS reactor list (via Our World in Data energy snapshot)',
-  url: 'https://github.com/cristianst85/GeoNuclearData',
+const REACTORS: Source = {
+  name: 'Wikipedia: List of commercial nuclear reactors (Russia)',
+  url: 'https://en.wikipedia.org/wiki/List_of_commercial_nuclear_reactors',
 };
 
 /** Power source inks, the same as the map's Energy layers */
@@ -154,11 +154,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '60,240 kWh',
-        year: '2023',
+        value: '60,190 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel, and the huge oil and gas sector), divided by residents. Long, cold winters push the figure up.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -170,18 +170,18 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Nuclear reactors',
-        value: '37 running',
+        value: '34 running',
         year: '2026',
-        confidence: 'official',
-        note: 'At 11 sites, run by Rosatom, plus four under construction (Kursk II-1 and II-2, Baltic-1, and the BREST-OD-300 fast reactor at Seversk). The floating plant Akademik Lomonosov is included. The Zaporizhzhia plant in Ukraine, occupied since March 2022, is not counted as Russian.',
-        source: GEONUCLEAR,
+        confidence: 'computed',
+        note: 'Run by Rosatom. Includes the two reactors of the floating plant Akademik Lomonosov and Kursk II-1, commercial since May 2026. More are under construction, including at Kursk II and the BREST-OD-300 fast reactor at Seversk. The Zaporizhzhia plant in Ukraine, occupied since March 2022, is not counted as Russian.',
+        source: REACTORS,
       },
       {
         label: 'Power imports',
         value: 'Net exporter',
         year: '2024',
-        confidence: 'estimate',
-        note: 'Russia generates more than it uses and sells small volumes to neighbours such as Kazakhstan, Georgia, Finland (halted in 2022) and China; imports are a negligible share of use. No precise 2024 net flow was checked, hence the estimate.',
+        confidence: 'computed',
+        note: 'Net exports of 16.4 TWh in 2024, about 1% of output, to neighbours such as Kazakhstan, Georgia and China. Sales to Finland stopped in 2022.',
         source: OWID_ENERGY,
       },
     ],
@@ -222,16 +222,16 @@ export const economy: StatSection[] = [
         confidence: 'computed', sourceName: 'Rosneft IFRS results 2025 (company press release)',
       },
       {
+        name: 'X5 Group', initials: 'X5', color: '#3c8d2f', sector: 'Food retail',
+        figure: '€49.1 bn', figureLabel: 'revenue 2025', detail: 'Russia’s largest food retailer, owner of the Pyaterochka and Perekrestok chains',
+        note: 'Revenue of ₽4.64 trn, up 18.8%, well ahead of its nearest rival Magnit (about ₽3.1 trn). ' + FX_NOTE,
+        confidence: 'computed', sourceName: 'X5 2025 results, via Kommersant and TAdviser',
+      },
+      {
         name: 'Lukoil', initials: 'L', color: '#e30613', sector: 'Oil',
         figure: '€40.2 bn', figureLabel: 'revenue 2025', detail: 'Private oil major; net loss of ₽1.06 trn from writing off foreign assets',
         note: 'Revenue ₽3.8 trn, down 15%. US sanctions forced the sale of its overseas business, Lukoil International, valued at ₽1.7 trn. ' + FX_NOTE,
         confidence: 'computed', sourceName: 'Lukoil 2025 results, via The Moscow Times (Mar 2026)',
-      },
-      {
-        name: 'Magnit', initials: 'M', color: '#e30613', sector: 'Food retail',
-        figure: '€32.8 bn', figureLabel: 'revenue 2025', detail: 'Largest supermarket chain by stores; reported a first net loss in over 20 years',
-        note: 'Revenue of about ₽3.1 trn, up 11%; the loss of ₽22.5 bn was reported for the main operating entity, Tander. Revenue is rounded in the press source, so the euro figure is approximate. ' + FX_NOTE,
-        confidence: 'computed', sourceName: 'Magnit 2025 results, via The Moscow Times (Apr 2026)',
       },
       {
         name: 'Sberbank', initials: 'SB', color: '#21a038', sector: 'Banking',
@@ -259,10 +259,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '12% of GDP',
+        value: '13% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€103.4 + 87.1 + 40.2 + 32.8 + 18.0 bn) = €281.5 bn ÷ GDP of €2,266 bn. The fifth figure is Sberbank’s profit, not sales, and some earnings are made abroad.',
+        note: '(€103.4 + 87.1 + 49.1 + 40.2 + 18.0 bn) = €297.8 bn ÷ GDP of €2,266 bn. The fifth figure is Sberbank’s profit, not sales, and some earnings are made abroad.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {

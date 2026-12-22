@@ -21,11 +21,6 @@ const INE_POVERTY_2026: Source = {
   name: 'INE survey on income and living conditions, via RTP (Dec 2026)',
   url: 'https://www.rtp.pt/noticias/pais/quase-dois-milhoes-de-pessoas-em-risco-de-pobreza-em-portugal_n1784517',
 };
-const INE_WAGE_Q3_2026: Source = {
-  name: 'INE via ComparaJá (Nov 2026)',
-  url: 'https://www.comparaja.pt/mercado-trabalho/noticias/salarios-reais-sobem-1-5-face-a-inflacao-em-2026',
-};
-
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace, 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
@@ -71,8 +66,8 @@ export const population: StatSection[] = [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.892', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026). Previous report (HDR 2025): 0.890, rank 40.', source: UNDP_HDR_2026 },
         { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. INE counts three years together, 2023 to 2025, and gives 81.85: men 79.22, women 84.26.' },
         { label: 'Minimum wage', value: '€920 / mo', year: '2026', confidence: 'official', note: 'Paid 14 times a year: about €1,073 a month spread over 12 months.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Monthly pay', value: '€1,696', year: '2026', confidence: 'official', note: 'Q3 2026, gross, per worker, total pay incl. bonuses; +4.9% on a year before.', source: INE_WAGE_Q3_2026 },
-        { label: 'At risk of poverty', value: '16.6%', year: '2025', confidence: 'official', note: 'After social transfers; line is €778/month. Up from 15.4% a year before.', source: INE_POVERTY_2026 },
+        { label: 'Monthly pay', value: '€2,184', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €26,202 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
+        { label: 'At risk of poverty', value: '16.6%', year: '2026', confidence: 'official', note: '2026 survey, on 2025 incomes. After social transfers; line is €778/month. Up from 15.4% in the 2025 survey.', source: INE_POVERTY_2026 },
       ],
     },
     {

@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Latvia (Riga, 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Latvia',
 };
-const MARINE_REGIONS: Source = {
-  name: 'Marine Regions, Exclusive Economic Zones v11 (CC BY 4.0)',
-  url: 'https://www.marineregions.org/',
-};
 const LSM_RECORD: Source = {
   name: 'LSM (Latvian public media): Latvia on an all-time high (4 Aug 2014)',
   url: 'https://eng.lsm.lv/article/weather/weather/latvia-on-an-all-time-high.a93560/',
@@ -66,9 +62,9 @@ export const geography: Geography = {
         {
           label: 'Sea zone',
           value: '28,200 km²',
-          confidence: 'official',
+          confidence: 'computed',
           note: 'Exclusive Economic Zone in the Baltic Sea and Gulf of Riga, shared by agreed lines with Estonia, Lithuania, Sweden and Russia.',
-          source: MARINE_REGIONS,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

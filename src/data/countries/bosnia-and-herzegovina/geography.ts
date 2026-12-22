@@ -17,11 +17,6 @@ const WB_LAND: Source = {
   name: 'World Bank (AG.LND.AGRI.ZS, ER.LND.PTLD.ZS)',
   url: 'https://data.worldbank.org/country/bosnia-and-herzegovina',
 };
-const EEZ: Source = {
-  name: 'Sea Around Us / Marine Regions, exclusive economic zones',
-  url: 'https://www.marineregions.org/',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -53,10 +48,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: 'Small, shared with Croatia',
-          confidence: 'estimate',
+          value: '13 km²',
+          confidence: 'computed',
           note: 'Neum\'s waters are enclosed by Croatia\'s, so the claim is very small. The Factbook gives no maritime claims.',
-          source: EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

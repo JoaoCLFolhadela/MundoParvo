@@ -2,9 +2,9 @@ import type { StatSection, Source } from '../../types';
 import { POWER_SOURCES } from '../../energy';
 import { shared } from './shared';
 
-const NBM_DEFICIT: Source = {
-  name: 'Trading Economics, Moldova government budget (National Bank of Moldova data), 2025',
-  url: 'https://tradingeconomics.com/moldova/government-budget',
+const IMF_DEFICIT: Source = {
+  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government balance, 2025',
+  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
 };
 
 const SP_2025: Source = {
@@ -12,9 +12,9 @@ const SP_2025: Source = {
   url: 'https://tradingeconomics.com/moldova/rating',
 };
 
-const WIKI_ECONOMY: Source = {
-  name: 'Wikipedia: Economy of Moldova (GDP by sector, 2022; export destinations, 2024)',
-  url: 'https://en.wikipedia.org/wiki/Economy_of_Moldova',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
 };
 
 const NBS_TRADE_2025: Source = {
@@ -43,7 +43,8 @@ const HITHORIZONS: Source = {
 };
 
 const SECTOR_COLORS = {
-  farming: '#6f7a5a', industry: '#8c3b2e', services: '#c98b3a',
+  farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
+  trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
 /** Power source inks, the same as the map's Energy layers */
@@ -62,11 +63,11 @@ export const economy: StatSection[] = [
       { ...shared['Public debt'], note: 'Government debt, IMF series. Modest by European standards, but rising as the IMF backs higher spending on investment.' },
       {
         label: 'Budget balance',
-        value: '−4.0% deficit',
+        value: '−3.9% deficit',
         year: '2025',
         confidence: 'estimate',
-        note: 'General government balance as reported by Trading Economics from National Bank of Moldova data; not checked against the Ministry of Finance. The IMF expects the deficit to widen to 4.8% in 2026 on a sharp rise in capital spending.',
-        source: NBM_DEFICIT,
+        note: 'IMF estimate of the general government balance, after 4.0% in 2024; not checked against the Ministry of Finance. The IMF projects 5.0% for 2026.',
+        source: IMF_DEFICIT,
       },
       {
         label: 'Credit rating',
@@ -86,14 +87,17 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2022',
-        confidence: 'estimate',
-        source: WIKI_ECONOMY,
-        note: 'Wikipedia gives shares of GDP: agriculture 8.3%, industry 19.4% and services 58.4% (2022); the remaining 13.9% is taxes on products. Rescaled here to 100% of value added, so they are not national-accounts figures. Industry includes construction and energy. A more recent breakdown by sector could not be found.',
+        year: '2025',
+        confidence: 'computed',
+        source: EUROSTAT_GVA_2025,
+        note: '€15.5 bn of value added. Manufacturing alone makes 8.6%. Other: property 9.1%, information and communication 8.8%, finance 3.7%, professional and administrative services 3.5%, arts and other services 2.8%.',
         segments: [
-          { label: 'Farming', value: 9.6, color: SECTOR_COLORS.farming },
-          { label: 'Industry & construction', value: 22.6, color: SECTOR_COLORS.industry },
-          { label: 'Services', value: 67.8, color: SECTOR_COLORS.services },
+          { label: 'Farming & fishing', value: 8.6, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 11.4, color: SECTOR_COLORS.industry },
+          { label: 'Construction', value: 8.3, color: SECTOR_COLORS.construction },
+          { label: 'Trade, transport & tourism', value: 24.7, color: SECTOR_COLORS.trade },
+          { label: 'State, schools & health', value: 19.0, color: SECTOR_COLORS.state },
+          { label: 'Finance, property & other', value: 28.0, color: SECTOR_COLORS.other },
         ],
       },
       {
@@ -143,11 +147,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '11,900 kWh',
-        year: '2023',
+        value: '11,850 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',

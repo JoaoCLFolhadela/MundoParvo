@@ -32,6 +32,6 @@ export const facts: string[] = [
   'The Sarajevo Film Festival, founded in 1995 during the siege, is now the largest in southeastern Europe.',
   'The Tunnel of Hope under the Sarajevo airport, 800 m long and dug in 1993, was the only link between the besieged city and the free territory outside.',
   'Srebrenica, where about 8,000 Bosniak men and boys were killed in July 1995, was ruled a genocide by the ICTY and the International Court of Justice.',
-  'The Pliva river in Jajce ends in a 21 m waterfall that about 20 m straight into the Vrbas.',
+  'The Pliva river in Jajce ends in a 21 m waterfall that drops straight into the Vrbas.',
   'Jajce was the seat of the last medieval Bosnian kings and later the place where Yugoslavia\'s wartime AVNOJ council met in 1943.',
 ];

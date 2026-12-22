@@ -10,6 +10,6 @@ export const meta: CountryMeta = {
   nativeName: 'Северна Македонија',
   capital: 'Skopje',
   flag,
-  updated: '2026-12-21',
+  updated: '2026-12-22',
   facts,
 };

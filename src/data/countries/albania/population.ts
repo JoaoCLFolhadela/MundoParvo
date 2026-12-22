@@ -1,6 +1,22 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
+const CENSUS_2023_RELIGION: Source = {
+  name: 'INSTAT Census 2023, religion table (via Wikipedia: Demographics of Albania)',
+  url: 'https://en.wikipedia.org/wiki/Demographics_of_Albania',
+};
+const CENSUS_2023: Source = {
+  name: 'INSTAT, Census of Population and Housing 2023, main results',
+  url: 'https://www.instat.gov.al/media/14303/cens-2023.pdf',
+};
+const EUROSTAT_POVERTY: Source = {
+  name: 'Eurostat (ilc_li02), at-risk-of-poverty rate, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
+};
+const INSTAT_POP_2026: Source = {
+  name: 'INSTAT, Population on 1 January 2026',
+  url: 'https://www.instat.gov.al/media/eixp0cg0/population-on-1-st-january-2026.pdf',
+};
 const INSTAT_DEMO: Source = {
   name: 'INSTAT, Demographic indicators, 2025',
   url: 'https://www.instat.gov.al/media/oyynv1qf/demographic-indicators-year-2025-and-q1.pdf',
@@ -9,29 +25,13 @@ const ACQJ: Source = {
   name: 'ACQJ, Albania continues to shrink (INSTAT 2025 migration figures)',
   url: 'https://acqj.al/en/shqiperia-vazhdon-te-tkurret-humbi-mbi-28-mije-banore-ne-2025/',
 };
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026)',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json',
-};
-const INSTAT_WAGES: Source = {
-  name: 'INSTAT, Wage statistics Q1 2026',
-  url: 'https://www.instat.gov.al/en/themes/labour-market-and-education/wages/publications/2026/wage-statistics-q1-2026/',
-};
 const WAGEINDICATOR: Source = {
   name: 'WageIndicator, minimum wage updated in Albania from 1 January 2026',
   url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-albania-from-01-january-2026-january-01-2026/',
 };
-const INSTAT_SILC: Source = {
-  name: 'INSTAT, Income and living conditions (SILC) 2024',
-  url: 'https://www.instat.gov.al/media/gsfl5zlg/silc-2024.pdf',
-};
 const INSTAT_FOREIGN: Source = {
   name: 'INSTAT, Foreigners in Albania 2025',
   url: 'https://www.instat.gov.al/media/dk2bqjcm/foreigners-in-albania-2025.pdf',
-};
-const INSTAT_CENSUS: Source = {
-  name: 'INSTAT, Population and Housing Census 2023',
-  url: 'https://www.instat.gov.al/en/themes/demography-and-social-indicators/population/',
 };
 
 const FX = 'Converted at the 2025 average of 98.086 lek per euro.';
@@ -57,22 +57,22 @@ export const population: StatSection[] = [
         source: ACQJ,
       },
       {
-        label: 'Median age', value: '37.9 years', year: '2025', confidence: 'estimate',
-        note: 'Half the people are older. A Factbook estimate.',
-        source: FACTBOOK,
+        label: 'Median age', value: '45.0 years', year: '2026', confidence: 'official',
+        note: 'Half the people are older. On 1 January 2026, up from 44.3 a year earlier.',
+        source: INSTAT_POP_2026,
       },
     ],
     bars: [
       {
         title: 'Age structure',
-        year: '2024',
-        confidence: 'estimate',
-        source: FACTBOOK,
-        note: 'Factbook shares: under 15 18.0%, 15–64 66.9%, 65 and over 15.1% (2024 estimate).',
+        year: '2026',
+        confidence: 'computed',
+        source: INSTAT_POP_2026,
+        note: 'On 1 January 2026. Worked out from INSTAT\'s dependency ratios (23.7% young, 35.7% old).',
         segments: [
-          { label: 'Under 15', value: 18.0, color: '#7da64a' },
-          { label: '15–64', value: 66.9, color: '#c98b3a' },
-          { label: '65+', value: 15.1, color: '#8c3b2e' },
+          { label: 'Under 15', value: 14.9, color: '#7da64a' },
+          { label: '15–64', value: 62.7, color: '#c98b3a' },
+          { label: '65+', value: 22.4, color: '#8c3b2e' },
         ],
       },
     ],
@@ -88,22 +88,18 @@ export const population: StatSection[] = [
         note: `ALL 50,000 a month from 1 January 2026, up from ALL 40,000. ${FX}`,
         source: WAGEINDICATOR,
       },
+      { label: 'Monthly pay', value: '€857', year: '2025', confidence: 'computed', note: 'Average gross monthly wage in 2025, ALL 84,100 (mean of the four quarters), converted at ALL 98.09 per euro (2025 average, World Bank). Formal-sector employees only.', source: { name: 'INSTAT, wage statistics, Q1 2026 (with 2025 quarters)', url: 'https://www.instat.gov.al/media/nxshgser/statistikat-e-pagave-t1-2026.pdf' } },
       {
-        label: 'Monthly pay', value: '€919', year: '2026', confidence: 'computed',
-        note: `Average gross pay of ALL 90,119 a month in Q1 2026 (+9.6% on a year earlier), employees in the formal sector. Mean, not median, and gross; net pay is lower. ${FX}`,
-        source: INSTAT_WAGES,
-      },
-      {
-        label: 'At risk of poverty', value: '19.2%', year: '2024', confidence: 'official',
-        note: 'Below 60% of median income (EU definition), threshold ALL 324,336 a year for one adult. It was 19.8% in 2023.',
-        source: INSTAT_SILC,
+        label: 'At risk of poverty', value: '19.0%', year: '2025', confidence: 'official',
+        note: 'Below 60% of median income (EU definition). INSTAT reported 19.2% for 2024.',
+        source: EUROSTAT_POVERTY,
       },
     ],
   },
   {
     title: 'Peoples',
     intro:
-      'Albania is among the most homogeneous countries in Europe: the 2011 census found 82.6% Albanian, with 15.5% not stating an ethnicity. The foreign-resident count is small but growing fast. Religion data are from 2011; the 2023 census results were not checked.',
+      'Albania is among the most homogeneous countries in Europe: the 2023 census found 91.0% Albanian, with 2.8% another ethnicity and the rest not stating one. The foreign-resident count is small but growing fast.',
     bars: [
       {
         title: 'Residents by citizenship',
@@ -118,17 +114,18 @@ export const population: StatSection[] = [
       },
       {
         title: 'Religion',
-        year: '2011',
-        confidence: 'estimate',
+        year: '2023',
+        confidence: 'computed',
         pie: true,
-        source: FACTBOOK,
-        note: 'Census 2011 via the Factbook, scaled to 100% after dropping "unspecified" 16.2%: Muslim 56.7, Catholic 10, Orthodox 6.8, Bektashi 2.1, atheist 2.5, other 5.7. All religion was banned in 1967–1990. Rounded.',
+        source: CENSUS_2023_RELIGION,
+        note: 'Census 2023, with the 15.8% who gave no answer or had no data left out and the rest scaled to 100%. All residents: Sunni Muslim 45.9, Bektashi 4.8, Catholic 8.4, Orthodox 7.2, Evangelical 0.4, atheist 3.6, believers without a denomination 13.8. All religion was banned in 1967–1990.',
         segments: [
-          { label: 'Muslim', value: 67.7, color: RELIGION_COLORS.muslim, icon: 'muslim' },
-          { label: 'Catholic', value: 11.9, color: RELIGION_COLORS.catholic, icon: 'catholic' },
-          { label: 'Orthodox', value: 8.1, color: RELIGION_COLORS.orthodox, icon: 'christian' },
-          { label: 'Bektashi & other', value: 9.3, color: RELIGION_COLORS.bektashi, icon: 'other' },
-          { label: 'No religion', value: 3.0, color: RELIGION_COLORS.none, icon: 'none' },
+          { label: 'Muslim', value: 54.4, color: RELIGION_COLORS.muslim, icon: 'muslim' },
+          { label: 'Catholic', value: 10.0, color: RELIGION_COLORS.catholic, icon: 'catholic' },
+          { label: 'Orthodox', value: 8.6, color: RELIGION_COLORS.orthodox, icon: 'christian' },
+          { label: 'Bektashi & other', value: 6.4, color: RELIGION_COLORS.bektashi, icon: 'other' },
+          { label: 'Believer, no church', value: 16.4, color: '#b59a6a', icon: 'other' },
+          { label: 'No religion', value: 4.2, color: RELIGION_COLORS.none, icon: 'none' },
         ],
       },
     ],
@@ -139,9 +136,9 @@ export const population: StatSection[] = [
         source: INSTAT_FOREIGN,
       },
       {
-        label: 'Born abroad', value: 'Not checked', year: '2023', confidence: 'estimate',
-        note: 'The foreign-born count from the 2023 census was not found in time. Many residents are returning Albanians born in Greece or Italy, so it is not the same as the foreign-citizen count.',
-        source: INSTAT_CENSUS,
+        label: 'Born abroad', value: '1.7%', year: '2023', confidence: 'official',
+        note: 'Share of residents born outside Albania in the 2023 census. About 46% of them were born in Greece and 17% in Italy.',
+        source: CENSUS_2023,
       },
       {
         label: 'Largest foreign group', value: 'Kosovo, 6,284', year: '2025', confidence: 'official',

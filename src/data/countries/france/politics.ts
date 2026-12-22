@@ -4,8 +4,8 @@ import macronPortrait from './portraits/macron.jpg';
 import lecornuPortrait from './portraits/lecornu.jpg';
 
 const PARLIAMENT: Source = {
-  name: 'Assemblée nationale, political groups (Sep 2026)',
-  url: 'https://www.assemblee-nationale.fr/dyn/17/groupes',
+  name: 'Assemblée nationale, political groups (Dec 2026)',
+  url: 'https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif',
 };
 
 export const politics: Politics = {
@@ -68,18 +68,18 @@ export const politics: Politics = {
     nextElection: 'By 2029',
     source: PARLIAMENT,
     parties: [
-      { short: 'RN', spectrum: 2.5, name: 'National Rally', seats: 122, color: '#1f3a6e', ideology: 'Far-right, nationalist' },
-      { short: 'EPR', spectrum: 0.5, name: 'Together for the Republic (Renaissance)', seats: 90, color: '#f2b705', ideology: 'Centrist, liberal', inGovernment: true },
-      { short: 'LFI', spectrum: -2.7, name: 'La France Insoumise', seats: 71, color: '#c4272f', ideology: 'Left-populist, democratic socialist' },
+      { short: 'RN', spectrum: 2.5, name: 'National Rally', seats: 120, color: '#1f3a6e', ideology: 'Far-right, nationalist' },
+      { short: 'EPR', spectrum: 0.5, name: 'Together for the Republic (Renaissance)', seats: 89, color: '#f2b705', ideology: 'Centrist, liberal', inGovernment: true },
+      { short: 'LFI', spectrum: -2.7, name: 'La France Insoumise', seats: 70, color: '#c4272f', ideology: 'Left-populist, democratic socialist' },
       { short: 'PS', spectrum: -1.2, name: 'Socialists and allies', seats: 67, color: '#e0668e', ideology: 'Centre-left, social democratic' },
-      { short: 'DR', spectrum: 1.5, name: 'The Republicans (Droite républicaine)', seats: 48, color: '#2b6cb0', ideology: 'Centre-right, Gaullist', inGovernment: true },
-      { short: 'Eco', spectrum: -1.5, name: 'Ecologists and Social', seats: 38, color: '#5a9a3c', ideology: 'Green, progressive' },
+      { short: 'DR', spectrum: 1.5, name: 'The Republicans (Droite républicaine)', seats: 47, color: '#2b6cb0', ideology: 'Centre-right, Gaullist', inGovernment: true },
+      { short: 'Eco', spectrum: -1.5, name: 'Ecologists and Social', seats: 39, color: '#5a9a3c', ideology: 'Green, progressive' },
       { short: 'MoDem', spectrum: 0.2, name: 'Democrats (MoDem)', seats: 37, color: '#e8873a', ideology: 'Centrist, Christian-democratic', inGovernment: true },
-      { short: 'HOR', spectrum: 0.9, name: 'Horizons', seats: 36, color: '#5bb5d6', ideology: 'Centre-right, liberal', inGovernment: true },
-      { short: 'LIOT', spectrum: 0, name: 'Liberties, Independents, Overseas and Territories', seats: 22, color: '#a89968', ideology: 'Regionalist, mixed' },
+      { short: 'HOR', spectrum: 0.9, name: 'Horizons', seats: 35, color: '#5bb5d6', ideology: 'Centre-right, liberal', inGovernment: true },
+      { short: 'LIOT', spectrum: 0, name: 'Liberties, Independents, Overseas and Territories', seats: 24, color: '#a89968', ideology: 'Regionalist, mixed' },
       { short: 'GDR', spectrum: -2.3, name: 'Democratic and Republican Left', seats: 17, color: '#8a1f2d', ideology: 'Communist and overseas left' },
       { short: 'UDR', spectrum: 2.8, name: 'Union of the Right for the Republic', seats: 17, color: '#4a4a8a', ideology: 'Hard right, allied with the RN' },
-      { short: 'Ind.', spectrum: 0.5, name: 'Non-attached', seats: 12, color: '#8a8a7a', ideology: 'Mixed' },
+      { short: 'Ind.', spectrum: 0.5, name: 'Non-attached and vacant', seats: 15, color: '#8a8a7a', ideology: '12 non-attached deputies and 3 vacant seats' },
     ],
   },
   ideas: [
@@ -93,7 +93,7 @@ export const politics: Politics = {
     },
     {
       title: 'Debt and a lower rating',
-      text: 'The deficit was 5.1% of GDP in 2025 and public debt reached 115.7%. Fitch cut France to A+ in September 2025 and has kept that grade, with a stable outlook, in 2026.',
+      text: 'The deficit was 5.1% of GDP in 2025 and public debt reached 115.7%. Fitch cut France to A+ in September 2025 and turned the outlook negative in October 2026; S&P and Moody’s are negative too.',
     },
     {
       title: 'The race for 2027',

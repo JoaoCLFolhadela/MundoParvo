@@ -1,8 +1,8 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
-const EUROSTAT_BALANCE_2024: Source = {
-  name: 'Eurostat, demographic balance 2024 (demo_gind)',
+const EUROSTAT_BALANCE_2025: Source = {
+  name: 'Eurostat, demographic balance 2025 (demo_gind)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
 };
 const EUROSTAT_AGE_2025: Source = {
@@ -17,13 +17,13 @@ const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
 };
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026)',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sz.json',
-};
 const FSO_NET_MIGRATION_2025: Source = {
   name: 'Federal Statistical Office via Swissinfo (2026)',
   url: 'https://www.swissinfo.ch/eng/various/net-immigration-to-switzerland-declined-10-5-in-2025/90974969',
+};
+const FSO_RELIGION_2024: Source = {
+  name: 'Federal Statistical Office survey 2024, via Wikipedia: Religion in Switzerland',
+  url: 'https://en.wikipedia.org/wiki/Religion_in_Switzerland',
 };
 const FSO_WAGES: Source = {
   name: 'Federal Statistical Office, Swiss wage structure survey 2022, via Wikipedia',
@@ -41,14 +41,14 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Population'] },
       {
-        label: 'Births minus deaths', value: '+6,314', year: '2024', confidence: 'official',
-        note: '78,256 births minus 71,942 deaths. Fertility has fallen for four years in a row.',
-        source: EUROSTAT_BALANCE_2024,
+        label: 'Births minus deaths', value: '+6,249', year: '2025', confidence: 'official',
+        note: '78,153 births minus 71,904 deaths.',
+        source: EUROSTAT_BALANCE_2025,
       },
       {
-        label: 'Net migration', value: '+82,457', year: '2024', confidence: 'official',
-        note: 'Migration drives population growth. For 2025 the Federal Statistical Office counts net immigration of foreign residents at 74,675, down 10.5%.',
-        source: EUROSTAT_BALANCE_2024,
+        label: 'Net migration', value: '+67,010', year: '2025', confidence: 'official',
+        note: 'Migration drives population growth. The Federal Statistical Office counts net immigration of foreign residents alone at 74,675, down 10.5%.',
+        source: EUROSTAT_BALANCE_2025,
       },
       {
         label: 'Median age', value: '42.9 years', year: '2025', confidence: 'official',
@@ -83,11 +83,7 @@ export const population: StatSection[] = [
         note: 'Voters rejected a national minimum of CHF 22 an hour in 2014 (76.3% against). Pay floors come from collective agreements and a few cantons (Geneva CHF 23 an hour from 2021, indexed since; also Neuchâtel, Jura, Ticino and Basel-Stadt).',
         source: FSO_WAGES,
       },
-      {
-        label: 'Monthly pay', value: '€6,756', year: '2022', confidence: 'computed',
-        note: 'Median gross monthly pay of CHF 6,788 (full-time equivalent), converted at CHF 1 = €0.995 (2022 average, Eurostat). Latest figure checked; newer surveys are higher. Median, not mean.',
-        source: FSO_WAGES,
-      },
+      { label: 'Monthly pay', value: '€8,723', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, CHF 98,334 a year ÷ 12 (OECD, from national accounts), converted at CHF 0.9394 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
       {
         label: 'At risk of poverty', value: '16.2%', year: '2024', confidence: 'official',
         note: 'After social transfers, below 60% of median income (EU definition).',
@@ -114,18 +110,18 @@ export const population: StatSection[] = [
       },
       {
         title: 'Religion',
-        year: '2020',
+        year: '2024',
         confidence: 'estimate',
         pie: true,
-        source: FACTBOOK,
-        note: 'Factbook figures from the Federal Statistical Office survey, permanent residents. Unspecified 1.1% is left out of the segments and the others are scaled to 100%: other religions 1.5% include Jewish, Hindu and Buddhist.',
+        source: FSO_RELIGION_2024,
+        note: 'Federal Statistical Office survey of residents aged 15 and over. Unknown 0.9% is left out and the others are scaled to 100%: other religions include Hindu, Buddhist and Jewish. Read through Wikipedia.',
         segments: [
-          { label: 'Catholic', value: 34.8, color: RELIGION_COLORS.catholic, icon: 'catholic' },
-          { label: 'Protestant', value: 22.7, color: RELIGION_COLORS.protestant, icon: 'protestant' },
-          { label: 'Other Christian', value: 5.8, color: RELIGION_COLORS.christian, icon: 'christian' },
-          { label: 'Muslim', value: 5.5, color: RELIGION_COLORS.muslim, icon: 'muslim' },
+          { label: 'Catholic', value: 30.3, color: RELIGION_COLORS.catholic, icon: 'catholic' },
+          { label: 'Protestant', value: 18.9, color: RELIGION_COLORS.protestant, icon: 'protestant' },
+          { label: 'Other Christian', value: 6.1, color: RELIGION_COLORS.christian, icon: 'christian' },
+          { label: 'Muslim', value: 6.1, color: RELIGION_COLORS.muslim, icon: 'muslim' },
           { label: 'Other religions', value: 1.5, color: RELIGION_COLORS.other, icon: 'other' },
-          { label: 'No religion', value: 29.7, color: RELIGION_COLORS.none, icon: 'none' },
+          { label: 'No religion', value: 37.1, color: RELIGION_COLORS.none, icon: 'none' },
         ],
       },
     ],
@@ -136,8 +132,8 @@ export const population: StatSection[] = [
         source: EUROSTAT_CITIZENSHIP_2025,
       },
       {
-        label: 'Born abroad', value: '2.8 M (31.2%)', year: '2024', confidence: 'official',
-        note: '2,794,948 of 8,962,258 residents on 1 January 2024, Swiss citizens born abroad included.',
+        label: 'Born abroad', value: '2.9 M (31.7%)', year: '2025', confidence: 'official',
+        note: '2,870,124 of 9,051,029 residents on 1 January 2025, Swiss citizens born abroad included.',
         source: EUROSTAT_CITIZENSHIP_2025,
       },
       {

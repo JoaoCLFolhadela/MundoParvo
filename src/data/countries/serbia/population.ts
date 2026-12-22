@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const SORS_WAGES: Source = {
-  name: 'Tanjug, citing the Statistical Office of Serbia: average wages in October 2025',
-  url: 'https://www.tanjug.rs/english/economy/218154/serbian-october-average-net-monthly-wage-at-110670-dinars/amp',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, income distribution and poverty (ilc_li02, ilc_peps01n), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -74,7 +70,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '\u20ac744 / month', year: '2026', confidence: 'official', note: 'Eurostat\u2019s figure for the national minimum wage in the first half of 2026 (it was \u20ac619 in 2025). It is set each year by the Social and Economic Council, and net pay is lower.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '\u20ac1,303', year: '2025', confidence: 'computed', note: 'Average gross wage of RSD 153,153 in October 2025, converted at 117.5 dinars per euro. Net pay was RSD 110,670 (about \u20ac942). Half of employees earn less than the average: the median is about a quarter lower.', source: SORS_WAGES },
+      { label: 'Monthly pay', value: '€1,286', year: '2025', confidence: 'computed', note: 'Average gross monthly wage for January to December 2025, RSD 151,086, converted at RSD 117.49 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'Statistical Office of the Republic of Serbia, average earnings, December 2025', url: 'https://publikacije.stat.gov.rs/G2026/HtmlL/G20261050.html' } },
       { label: 'At risk of poverty', value: '19.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income (Eurostat, EU-SILC). Counting social exclusion and material deprivation too, 23.2% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

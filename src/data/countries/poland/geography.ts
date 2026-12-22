@@ -61,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '30,000 km²',
-          confidence: 'estimate',
-          note: 'Territorial sea (12 nautical miles) plus the exclusive economic zone in the southern Baltic, shared with Germany, Denmark, Sweden, Lithuania and Russia by treaty lines. Rounded from the Maritime Office figure; not recomputed.',
-          source: WIKI_GEO,
+          value: '29,800 km²',
+          confidence: 'computed',
+          note: 'Includes the 12-mile territorial sea. The southern Baltic is shared with Germany, Denmark, Sweden, Lithuania and Russia by treaty lines.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

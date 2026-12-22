@@ -5,10 +5,6 @@ const ISTAT_DEMO: Source = {
   name: 'Istat, demographic indicators, year 2025',
   url: 'https://www.istat.it/en/press-release/demographic-indicators-year-2025/',
 };
-const EUROSTAT_PAY: Source = {
-  name: 'Il Sole 24 Ore, citing Eurostat: average gross annual full-time-equivalent salary in the EU (2025)',
-  url: 'https://en.ilsole24ore.com/art/wages-italia-slips-down-the-eu-rankings-were-in-13th-place-were-better-off-than-spain-and-slovenia-AJUsfBDC',
-};
 const EUROFOUND_WAGE: Source = {
   name: 'Eurofound: minimum wage country profile, Italy',
   url: 'https://www.eurofound.europa.eu/en/countries/italy/minimum-wage',
@@ -61,7 +57,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'World Bank figure. Istat\u2019s own estimate for 2025 is 81.7 years for men and 85.7 for women, among the highest in Europe.' },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Italy has no statutory minimum wage. Pay floors are set by sector collective agreements, which cover most employees; a bill to set a legal floor has stalled for years.', source: EUROFOUND_WAGE },
-      { label: 'Monthly pay', value: '€2,851', year: '2025', confidence: 'computed', note: 'Average gross annual pay of €34,213 for a full-time equivalent employee (Eurostat, as reported by Il Sole 24 Ore), divided by 12. Italy ranks 13th in the EU, and real wages are below their 2008 level.', source: EUROSTAT_PAY },
+      { label: 'Monthly pay', value: '€2,851', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €34,213 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '18.6%', year: '2025', confidence: 'official', note: 'About 10.9 million people below 60% of median income (Istat). Counting material deprivation and low work intensity too, 22.6% (13.3 million) are at risk of poverty or social exclusion. The south is far worse off than the north.', source: ISTAT_POVERTY },
     ],
   },
@@ -98,7 +94,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '5.56 M (9.4%)', year: '2026', confidence: 'official', note: '5.56 million people without Italian citizenship on 1 January 2026, up 188,000 in a year. Around 200,000 people a year acquire citizenship, so many more residents are foreign-born.', source: ISTAT_DEMO },
-      { label: 'Born abroad', value: '10.6%', year: '2024', confidence: 'estimate', note: 'Share of residents born outside Italy, about 6.3 million, according to Eurostat\u2019s 2024 country-of-birth table as we read it. Not re-checked against the 2026 release, so treat it as approximate.', source: { name: 'Eurostat, population by country of birth (migr_pop3ctb)', url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table' } },
+      { label: 'Born abroad', value: '6.93 M (11.8%)', year: '2025', confidence: 'official', note: '6,928,045 residents born outside Italy on 1 January 2025: 1.59 million in another EU country and 5.34 million elsewhere. Many hold Italian citizenship.', source: { name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table' } },
       { label: 'Largest foreign group', value: 'Romanians, 1.05 M', year: '2025', confidence: 'official', note: 'Romanian citizens, about one in five foreign residents. Albanians (415,000) and Moroccans (412,000) follow; Chinese (311,000) and Ukrainians (287,000) complete the top five.', source: ISTAT_FOREIGN },
     ],
     items: [

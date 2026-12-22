@@ -2,6 +2,10 @@ import type { StatSection, Source } from '../../types';
 import { POWER_SOURCES } from '../../energy';
 import { shared } from './shared';
 
+const IMF_BALANCE: Source = {
+  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
+  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Belarus (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json',
@@ -13,10 +17,6 @@ const OWID_ENERGY: Source = {
 const IMF_DEBT: Source = {
   name: 'IMF World Economic Outlook (GGXWDG_NGDP)',
   url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
-const REFORM_BUDGET: Source = {
-  name: 'Reform.news, Belarus republican budget 2025',
-  url: 'https://reform.news/en/belarus-s-republican-budget-recorded-a-deficit-of-nearly-2-billion-rubles-in-2025/',
 };
 const WIKI_ECON: Source = {
   name: 'Wikipedia: Economy of Belarus',
@@ -50,11 +50,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Budget balance',
-        value: '−0.7% of GDP',
+        value: '+0.1% of GDP',
         year: '2025',
-        confidence: 'computed',
-        note: 'The republican (central) budget ran a deficit of 1.976 billion rubles (revenue 50.4 bn, spending 52.4 bn), against a planned 4.46 bn. Divided by GDP of about 287 billion rubles (€82.66 bn × 3.4681 BYN/€). The consolidated budget, with local budgets, is not included.',
-        source: REFORM_BUDGET,
+        confidence: 'official',
+        note: 'General government surplus (IMF series), including local budgets. The republican budget alone ran a deficit of 1.976 billion rubles.',
+        source: IMF_BALANCE,
       },
       {
         label: 'Credit rating',
@@ -105,10 +105,10 @@ export const economy: StatSection[] = [
       { label: 'Power produced', indicator: 'power', value: '45.8 TWh', year: '2024', confidence: 'official', note: 'Rose from 41.7 TWh in 2023 as the two Astravets reactors ran fully.', source: OWID_ENERGY },
       { label: 'Power per capita', indicator: 'powerPerPerson', value: '5,059 kWh', year: '2024', confidence: 'computed', note: 'Electricity generated divided by residents.', source: OWID_ENERGY },
       { label: 'Renewable electricity', indicator: 'renewableShare', value: '3.1%', year: '2024', confidence: 'official', note: 'Share of electricity generated: bioenergy 1.2%, hydro 0.9%, solar 0.6%, wind 0.4%. Among the lowest in Europe.', source: OWID_ENERGY },
-      { label: 'Energy use per capita', indicator: 'energyPerPerson', value: '33,300 kWh', year: '2023', confidence: 'computed', note: 'All primary energy (power, heating, transport fuel), divided by residents.', source: OWID_ENERGY },
+      { label: 'Energy use per capita', indicator: 'energyPerPerson', value: '35,230 kWh', year: '2024', confidence: 'computed', note: 'All primary energy (power, heating, transport fuel), divided by residents.', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
       { label: 'Top power source', value: 'Gas, 58.9%', year: '2024', confidence: 'official', note: 'Nuclear followed with 34.2%, then oil 3.7%, bioenergy 1.2%, hydro 0.9%, solar 0.6% and wind 0.4%. Almost all the gas is imported from Russia.', source: OWID_ENERGY },
       { label: 'Nuclear reactors', value: '2', year: '2025', confidence: 'official', note: 'Both at the Astravets (Belarusian) plant near the Lithuanian border, built by Russia’s Rosatom: unit 1 started in 2020, unit 2 in 2023, 2.22 GW net. Lithuania and others objected to its siting.', source: FACTBOOK },
-      { label: 'Power imports', value: '10% of use', year: '2023', confidence: 'computed', note: 'Gross imports 4.0 TWh of 39.9 TWh consumed. Belarus also exported 4.55 TWh, so it was a small net exporter.', source: FACTBOOK },
+      { label: 'Power imports', value: 'Net exporter', year: '2024', confidence: 'computed', note: 'Net exports of 0.6 TWh against 45.2 TWh used.', source: OWID_ENERGY },
     ],
     bars: [
       {
