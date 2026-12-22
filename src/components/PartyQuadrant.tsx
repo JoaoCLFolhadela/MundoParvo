@@ -13,6 +13,7 @@ const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
 /** Puts each name right, left, above or below its dot, wherever it covers least. */
 function placeLabels(dots: { x: number; y: number; r: number; ring: number; text: string }[]) {
   const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
+  taken.push({ x: 6, y: SIZE - 19, w: 96, h: 14 }, { x: SIZE - 106, y: SIZE - 19, w: 100, h: 14 });
   return dots.map((d) => {
     const r = d.r + d.ring;
     const w = d.text.length * 6.4;
@@ -38,13 +39,15 @@ export function hasQuadrant(iso3: string, parties: Party[]) {
   return !!rated && parties.filter((p) => rated[p.short]).length > 1;
 }
 
-/** Parties on two axes, the ones in government ringed in gold. Unrated parties are named, never guessed. */
+/** Who rated the parties, for the Sources view. */
+export const quadrantSource = (iso3: string) => POSITIONS[iso3]?.source;
+
+/** Parties on two axes, the ones in government ringed in gold. Unrated parties are left out, never guessed. */
 export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[] }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const { source, parties: rated } = POSITIONS[iso3];
+  const { parties: rated } = POSITIONS[iso3];
   // Government last, so it is drawn on top
   const shown = parties.filter((p) => rated[p.short]).sort((a, b) => Number(!!a.inGovernment) - Number(!!b.inGovernment));
-  const missing = parties.filter((p) => !rated[p.short]);
   const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), r: 5 + Math.min(4, p.seats / 40), ring: p.inGovernment ? 3 : 0, text: p.short }));
   const labels = placeLabels(dots);
   const party = shown.find((p) => p.short === picked);
@@ -56,6 +59,8 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label="Parties by left–right and authority">
         <rect x={1} y={1} width={SIZE - 2} height={SIZE - 2} className="quadrant-frame" />
         <path d={`M${mid} 1V${SIZE - 1}M1 ${mid}H${SIZE - 1}`} className="quadrant-axis" />
+        <text x={8} y={SIZE - 8} className="quadrant-side">← Economic left</text>
+        <text x={SIZE - 8} y={SIZE - 8} textAnchor="end" className="quadrant-side">Economic right →</text>
         {shown.map((p, i) => (
           <g
             key={p.short}
@@ -76,12 +81,9 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
         ))}
       </svg>
       <p className="quadrant-end">Liberal, libertarian</p>
-      <p className="quadrant-sides"><span>← Economic left</span><span>Economic right →</span></p>
       <p className="quadrant-pick" aria-live="polite">
-        {party ? <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}{rated[party.short][2] ? ` · ${rated[party.short][2]}` : ''}</> : <><i className="quadrant-key" aria-hidden /> In government</>}
+        {party && <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}{rated[party.short][2] ? ` · ${rated[party.short][2]}` : ''}</>}
       </p>
-      {missing.length > 0 && <p className="quadrant-note">Not rated: {missing.map((p) => p.short).join(', ')}</p>}
-      <p className="quadrant-note">Expert ratings: <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>, {source.year}</p>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
 import { societySections } from '../data/society';
+import { hasQuadrant, quadrantSource } from './PartyQuadrant';
 import { SourceDot } from './SourceDot';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
@@ -53,8 +54,10 @@ function groupsFor(c: CountryProfile): Group[] {
   const p = c.politics;
   const g = c.geography;
   const cu = c.culture;
+  const ratings = hasQuadrant(c.iso3, p.parliament.parties) ? quadrantSource(c.iso3) : undefined;
   const politics: Entry[] = [
     { label: p.parliament.name, year: p.parliament.lastElection, source: p.parliament.source },
+    ...(ratings ? [{ label: 'Political quadrant', year: ratings.year, source: ratings }] : []),
     ...(p.power?.source ? [{ label: 'Who holds power', source: p.power.source }] : []),
     ...p.lawSources.map((s) => ({ label: 'Laws of the realm', source: s })),
     ...[p.headOfState, p.headOfGovernment].filter((l) => l.wiki).map((l) => ({ label: l.name, source: { name: 'Wikipedia', url: l.wiki! } })),
