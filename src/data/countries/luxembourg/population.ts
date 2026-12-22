@@ -13,10 +13,6 @@ const EUROSTAT_MINWAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), 2026-S2',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY: Source = {
-  name: 'Eurostat, average full-time adjusted salary per employee (nama_10_fte), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table',
-};
 const EUROSTAT_POVERTY: Source = {
   name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -62,7 +58,7 @@ export const population: StatSection[] = [
       shared['Human Development Index'],
       shared['Life expectancy'],
       { label: 'Minimum wage', value: '€2,771 / mo', year: '2026', confidence: 'official', note: 'Gross, unskilled worker aged 18 or over, as of the second half of 2026 (indexed to prices). Skilled workers get 20% more. The highest in the EU.', source: EUROSTAT_MINWAGE },
-      { label: 'Monthly pay', value: '€7,134', year: '2025', confidence: 'computed', note: '€85,609 a year ÷ 12: average gross wages and salaries per full-time-equivalent employee (national accounts). Pulled up by finance; the median worker earns less.', source: EUROSTAT_PAY },
+      { label: 'Monthly pay', value: '€7,134', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €85,609 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '14.8%', year: '2025', confidence: 'official', note: 'After social transfers, 60% of median income. It was 18.1% in 2024; the large fall may reflect a survey revision, so treat the trend with care.', source: EUROSTAT_POVERTY },
     ],
   },

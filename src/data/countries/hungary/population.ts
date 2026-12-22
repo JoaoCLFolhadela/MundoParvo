@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02) and AROPE (ilc_peps01n), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€906 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker in the second half of 2026, up from €838 in the first half as the forint strengthened (Eurostat’s conversion; HUF 322,800 in forint). A higher guaranteed minimum applies to skilled workers.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,161', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of employees in firms with 10+ staff, excluding public administration (Eurostat structure of earnings survey; 2022 is the latest edition). Pay has risen sharply in forint since, but the forint also lost value.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€1,678', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €20,138 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '14.0%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 19.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

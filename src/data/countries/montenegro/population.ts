@@ -13,10 +13,6 @@ const MONSTAT_SILC_2025: Source = {
   name: 'MONSTAT, Survey on Income and Living Conditions EU-SILC 2025 (preliminary)',
   url: 'https://monstat.org/uploads/files/SILC/2025/RELEASE_Survey_on_Income_and_Living_Conditions_EU-SILC_2025.pdf',
 };
-const MONSTAT_EARNINGS: Source = {
-  name: 'MONSTAT, Average earnings, July 2026',
-  url: 'https://monstat.org/uploads/files/zarade/2026/7/RAD_EN_Jul_2026.pdf',
-};
 const MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), 2026-S2',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
@@ -65,7 +61,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€670 / month', year: '2026', confidence: 'official', note: 'Gross monthly minimum as published by Eurostat, the same in both halves of 2026.', source: MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,238', year: '2026', confidence: 'official', note: 'Average gross monthly earnings, July 2026; net pay (after tax and contributions) was €1,037, up 2.3% on a year earlier.', source: MONSTAT_EARNINGS },
+      { label: 'Monthly pay', value: '€1,206', year: '2025', confidence: 'official', note: 'Average gross monthly earnings for 2025; net pay was €1,012. A mean, so most people earn less.', source: { name: 'MONSTAT, average earnings in 2025', url: 'https://www.monstat.org/eng/novosti.php?id=4285' } },
       { label: 'At risk of poverty', value: '20.9%', year: '2025', confidence: 'official', note: 'Preliminary EU-SILC figure, up 0.9 points on 2024; the line is €4,868 a year for one person. Counting material deprivation and low work intensity too, 28.3% are at risk (AROPE).', source: MONSTAT_SILC_2025 },
     ],
   },

@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const CSB_WAGES_2025: Source = {
-  name: 'Central Statistical Bureau of Latvia: wages and salaries in 2025',
-  url: 'https://stat.gov.lv/en/statistics-themes/labour-market/wages-and-salaries/press-releases/26599-wages-and-salaries-4th',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'Among the lowest in the EU, mainly because of high deaths from heart disease, accidents and alcohol among men.' },
       { label: 'Minimum wage', value: '€780 / month', year: '2026', confidence: 'official', note: 'Gross national monthly minimum for a full-time worker (Eurostat, first half of 2026).', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,815', year: '2025', confidence: 'official', note: 'Average gross monthly wage in full-time units, up 7.7% on 2024. The median is €1,462, so most people earn less than the average.', source: CSB_WAGES_2025 },
+      { label: 'Monthly pay', value: '€1,891', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €22,688 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '22.0%', year: '2025', confidence: 'official', note: 'About 404,000 people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 24.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

@@ -21,10 +21,6 @@ const FSO_NET_MIGRATION_2025: Source = {
   name: 'Federal Statistical Office via Swissinfo (2026)',
   url: 'https://www.swissinfo.ch/eng/various/net-immigration-to-switzerland-declined-10-5-in-2025/90974969',
 };
-const FSO_WAGES_2024: Source = {
-  name: 'Federal Statistical Office, Swiss Earnings Structure Survey 2024 (25 Nov 2025)',
-  url: 'https://www.admin.ch/en/newnsb/CzozNgBTCJOrNyvwsItyp',
-};
 const FSO_RELIGION_2024: Source = {
   name: 'Federal Statistical Office survey 2024, via Wikipedia: Religion in Switzerland',
   url: 'https://en.wikipedia.org/wiki/Religion_in_Switzerland',
@@ -87,11 +83,7 @@ export const population: StatSection[] = [
         note: 'Voters rejected a national minimum of CHF 22 an hour in 2014 (76.3% against). Pay floors come from collective agreements and a few cantons (Geneva CHF 23 an hour from 2021, indexed since; also Neuchâtel, Jura, Ticino and Basel-Stadt).',
         source: FSO_WAGES,
       },
-      {
-        label: 'Monthly pay', value: '€7,374', year: '2024', confidence: 'computed',
-        note: 'Median gross monthly pay of CHF 7,024 (full-time equivalent), converted at CHF 0.9526 per euro (2024 average, Eurostat). Median, not mean.',
-        source: FSO_WAGES_2024,
-      },
+      { label: 'Monthly pay', value: '€8,723', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, CHF 98,334 a year ÷ 12 (OECD, from national accounts), converted at CHF 0.9394 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
       {
         label: 'At risk of poverty', value: '16.2%', year: '2024', confidence: 'official',
         note: 'After social transfers, below 60% of median income (EU definition).',

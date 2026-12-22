@@ -25,10 +25,6 @@ const ACQJ: Source = {
   name: 'ACQJ, Albania continues to shrink (INSTAT 2025 migration figures)',
   url: 'https://acqj.al/en/shqiperia-vazhdon-te-tkurret-humbi-mbi-28-mije-banore-ne-2025/',
 };
-const INSTAT_WAGES: Source = {
-  name: 'INSTAT, Wage statistics Q1 2026',
-  url: 'https://www.instat.gov.al/en/themes/labour-market-and-education/wages/publications/2026/wage-statistics-q1-2026/',
-};
 const WAGEINDICATOR: Source = {
   name: 'WageIndicator, minimum wage updated in Albania from 1 January 2026',
   url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-albania-from-01-january-2026-january-01-2026/',
@@ -92,11 +88,7 @@ export const population: StatSection[] = [
         note: `ALL 50,000 a month from 1 January 2026, up from ALL 40,000. ${FX}`,
         source: WAGEINDICATOR,
       },
-      {
-        label: 'Monthly pay', value: '€919', year: '2026', confidence: 'computed',
-        note: `Average gross pay of ALL 90,119 a month in Q1 2026 (+9.6% on a year earlier), employees in the formal sector. Mean, not median, and gross; net pay is lower. ${FX}`,
-        source: INSTAT_WAGES,
-      },
+      { label: 'Monthly pay', value: '€857', year: '2025', confidence: 'computed', note: 'Average gross monthly wage in 2025, ALL 84,100 (mean of the four quarters), converted at ALL 98.09 per euro (2025 average, World Bank). Formal-sector employees only.', source: { name: 'INSTAT, wage statistics, Q1 2026 (with 2025 quarters)', url: 'https://www.instat.gov.al/media/nxshgser/statistikat-e-pagave-t1-2026.pdf' } },
       {
         label: 'At risk of poverty', value: '19.0%', year: '2025', confidence: 'official',
         note: 'Below 60% of median income (EU definition). INSTAT reported 19.2% for 2024.',

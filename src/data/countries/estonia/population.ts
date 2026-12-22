@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€946 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker, raised from €886 on 1 April 2026.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,824', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Wages have risen strongly since 2022.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€2,318', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €27,821 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'About 263,000 people (Eurostat) live below 60% of median income. Among the highest rates in the EU, especially for older people living alone.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

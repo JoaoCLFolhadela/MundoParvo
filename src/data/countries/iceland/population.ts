@@ -13,10 +13,6 @@ const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
-const STATICE_PAY_2025: Source = {
-  name: 'Statistics Iceland, earnings 2025 (via WageCentre)',
-  url: 'https://wagecentre.com/work/work-in-europe/salary-in-iceland',
-};
 const STATICE_POVERTY: Source = {
   name: 'Statistics Iceland, at-risk-of-poverty rate 2023 (8 January 2025)',
   url: 'https://www.statice.is/publications/news-archive/quality-of-life/at-risk-of-poverty-rate-2023/',
@@ -74,7 +70,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'estimate', note: 'Iceland has no statutory minimum wage. Minimum pay is set by collective agreements between unions (ASÍ, BSRB) and employers (SA) for each occupation, and the rates bind every employer in the sector. No single monthly figure was verified.', source: { name: 'Commoner Law: Minimum Wage and Collective Agreements in Iceland', url: 'https://commoner-law.com/iceland/workers-rights/minimum-wage' } },
-      { label: 'Monthly pay', value: '€5,622', year: '2025', confidence: 'computed', note: 'Mean regular monthly earnings of all employees, ISK 816,000 converted at ISK 145.14 per euro (2025 average, World Bank). For full-time staff alone the mean is ISK 913,000 (€6,291) and the median ISK 826,000 (€5,691).', source: STATICE_PAY_2025 },
+      { label: 'Monthly pay', value: '€7,289', year: '2025', confidence: 'computed', note: 'Average total gross monthly earnings of full-time employees, ISK 1,058,000 including overtime and irregular bonuses, converted at ISK 145.14 per euro (2025 average, World Bank). Payments in kind are left out.', source: { name: 'Statistics Iceland, wage distributions in the Icelandic labour market 2025', url: 'https://www.statice.is/publications/news-archive/wages-and-income/wage-distributions-in-the-icelandic-labour-market-2025/' } },
       { label: 'At risk of poverty', value: '9.0%', year: '2023', confidence: 'official', note: 'People below 60% of median income. Iceland has one of the lowest rates in Europe; the 2023 figure is the latest on Statistics Iceland’s release page.', source: STATICE_POVERTY },
     ],
   },

@@ -63,7 +63,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€12.31 / hour', year: '2026', confidence: 'official', note: 'The SMIC, gross: €1,867 a month full-time (151.67 hours), raised on 1 June 2026.', source: { name: 'French government: SMIC raised on 1 June 2026', url: 'https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026' } },
-      { label: 'Monthly pay', value: '€3,693', year: '2025', confidence: 'official', note: 'Mean gross pay in the private sector, per full-time job; €2,797 net.', source: { name: 'Insee, private-sector salaries in 2025', url: 'https://www.insee.fr/fr/statistiques/9087193' } },
+      { label: 'Monthly pay', value: '€3,728', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €44,734 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '16.3%', year: '2025', confidence: 'official', note: 'Share living below 60% of the median income of the country.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

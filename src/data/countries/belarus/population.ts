@@ -53,7 +53,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
       { ...shared['Life expectancy'], note: 'Both sexes combined; the Factbook gives 69.8 for men and 80.0 for women (2024), one of Europe’s widest gaps.' },
       { label: 'Minimum wage', value: '€247 / month', year: '2026', confidence: 'computed', note: '858 Belarusian rubles a month from January 2026 (726 in 2025) ÷ 3.4681 BYN per euro (2025 average rate).', source: TE_WAGES },
-      { label: 'Monthly pay', value: '€900', year: '2026', confidence: 'estimate', note: 'Gross average, 3,119.90 rubles in October 2026 ÷ 3.4681 BYN per euro; the series is labelled only as "wages" on the source site and was not checked against Belstat. The rouble has moved since 2025, so the euro value is indicative.', source: TE_WAGES },
+      { label: 'Monthly pay', value: '€773', year: '2025', confidence: 'computed', note: 'Average gross monthly wage for 2025, 2,679.7 Belarusian rubles, converted at 3.4681 per euro (2025 average, World Bank). Covers all employees, not only full-time.', source: { name: 'Belstat, number and wages of employees in 2025', url: 'https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf' } },
       { label: 'At risk of poverty', value: '3.5%', year: '2024', confidence: 'estimate', note: 'Share below the national poverty line, an absolute line that is much lower than the EU’s 60%-of-median measure, so it is not comparable with EU figures.', source: WB_POVERTY },
     ],
   },

@@ -1267,11 +1267,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .ledger-toll div { grid-template-columns: 5.6rem 1fr; }
 }
 
-/* The trends window shares .panel-inner with the ledger sheet, which sizes to its content on phones */
-@media (max-width: 700px) {
-  .trends-window.panel-inner { height: 100dvh; max-height: 100%; }
-}
-
 /* ---------- Two layers at once ---------- */
 .mode-buttons button.side0, .mode-buttons button.side1 { color: #fff6e4; }
 .mode-buttons button.side0 { background: #3f6c94; }
@@ -1359,4 +1354,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (min-width: 701px) and (max-height: 820px) {
   .compare-graph { width: 250px; }
   .compare-note { display: none; }
+}
+
+/* The trends window shares .panel-inner with the ledger sheet, which sizes to its content on phones */
+@media (max-width: 700px) {
+  .trends-window.panel-inner { height: 100dvh; max-height: 100%; }
 }

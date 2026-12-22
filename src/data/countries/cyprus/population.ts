@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat minimum wages (earn_mw_cur), as reported by Cyprus Mail (30 Jan 2026)',
   url: 'https://cyprus-mail.com/2026/01/30/cyprus-minimum-wage-remains-below-eu-high-earners',
 };
-const CYSTAT_PAY: Source = {
-  name: 'CYSTAT earnings index, Q1 2026, as reported by Greek Reporter (29 Jul 2026)',
-  url: 'https://greekreporter.com/2026/07/29/cyprus-average-monthly-salary-2026-q1/',
-};
 const EUROSTAT_POVERTY: Source = {
   name: 'Eurostat at-risk-of-poverty rate (ilc_li02), as reported by CNA (2026)',
   url: 'https://www.cna.org.cy/en/article/10355943/risk-of-poverty-in-cyprus-at-14-9-in-2025-according-to-eurostat',
@@ -79,7 +75,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€1,088 / month', year: '2026', confidence: 'official', note: 'Statutory gross national minimum wage for a full-time worker, introduced in December 2022. Eurostat lists it mid-table in the EU.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€2,601', year: '2026', confidence: 'official', note: 'Average gross monthly earnings in the first quarter of 2026 (provisional), up 3.7% on a year earlier. About a third of employees earn under €1,500 a month, and foreign workers are over-represented at both ends.', source: CYSTAT_PAY },
+      { label: 'Monthly pay', value: '€2,462', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €29,547 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '14.9%', year: '2025', confidence: 'official', note: 'People below 60% of median income. Counting social exclusion and material deprivation, 17.1% are at risk (AROPE), under the EU average. Pensioners fare worst.', source: EUROSTAT_POVERTY },
     ],
   },

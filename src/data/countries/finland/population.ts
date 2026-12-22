@@ -74,11 +74,7 @@ export const population: StatSection[] = [
         note: 'Finland has no statutory minimum wage. Pay floors are set by sector-wide collective agreements, which by law bind nearly all employers in a sector once most have signed (about 90% of workers are covered).',
         source: OWN_WAGE_LAW,
       },
-      {
-        label: 'Monthly pay', value: '€3,739', year: '2025', confidence: 'official',
-        note: 'Median gross monthly earnings of full-time wage and salary earners. The mean is higher, €4,201.',
-        source: { name: 'Statistics Finland, median earnings 2025', url: 'https://stat.fi/en/publication/cmfze9wqm434w07ul7yg8y08r' },
-      },
+      { label: 'Monthly pay', value: '€4,247', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €50,960 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       {
         label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official',
         note: 'After social transfers, below 60% of median income (EU definition).',

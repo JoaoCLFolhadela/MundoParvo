@@ -17,10 +17,6 @@ const GOV_MIN_WAGE_2026: Source = {
   name: 'Federal Government of Germany',
   url: 'https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010',
 };
-const DESTATIS_PAY_2025: Source = {
-  name: 'Destatis, average gross monthly earnings',
-  url: 'https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Verdienste-Branche-Berufe/Tabellen/liste-bruttomonatsverdienste.html',
-};
 const DESTATIS_POVERTY_2025: Source = {
   name: 'Destatis, EU-SILC 2025 first results (Feb 2026)',
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_039_63.html',
@@ -72,7 +68,7 @@ export const population: StatSection[] = [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.963', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
         { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. Destatis for 2025: men 79.1, women 83.6, both record highs.' },
         { label: 'Minimum wage', value: '€13.90 / hour', year: '2026', confidence: 'official', note: 'About €2,410 a month full-time (×40 h ×52 ÷ 12). Rises to €14.60 in 2027.', source: GOV_MIN_WAGE_2026 },
-        { label: 'Monthly pay', value: '€4,851', year: '2025', confidence: 'official', note: 'Gross, full-time workers, excluding bonuses. Men €5,046, women €4,435.', source: DESTATIS_PAY_2025 },
+        { label: 'Monthly pay', value: '€4,697', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €56,360 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
         { label: 'At risk of poverty', value: '16.1%', year: '2025', confidence: 'official', note: 'About 13.3 M people; line is €1,446/month for one person. Up from 15.5%.', source: DESTATIS_POVERTY_2025 },
       ],
     },

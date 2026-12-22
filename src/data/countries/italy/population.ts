@@ -5,10 +5,6 @@ const ISTAT_DEMO: Source = {
   name: 'Istat, demographic indicators, year 2025',
   url: 'https://www.istat.it/en/press-release/demographic-indicators-year-2025/',
 };
-const EUROSTAT_PAY: Source = {
-  name: 'Il Sole 24 Ore, citing Eurostat: average gross annual full-time-equivalent salary in the EU (2025)',
-  url: 'https://en.ilsole24ore.com/art/wages-italia-slips-down-the-eu-rankings-were-in-13th-place-were-better-off-than-spain-and-slovenia-AJUsfBDC',
-};
 const EUROFOUND_WAGE: Source = {
   name: 'Eurofound: minimum wage country profile, Italy',
   url: 'https://www.eurofound.europa.eu/en/countries/italy/minimum-wage',
@@ -61,7 +57,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'World Bank figure. Istat\u2019s own estimate for 2025 is 81.7 years for men and 85.7 for women, among the highest in Europe.' },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Italy has no statutory minimum wage. Pay floors are set by sector collective agreements, which cover most employees; a bill to set a legal floor has stalled for years.', source: EUROFOUND_WAGE },
-      { label: 'Monthly pay', value: '€2,851', year: '2025', confidence: 'computed', note: 'Average gross annual pay of €34,213 for a full-time equivalent employee (Eurostat, as reported by Il Sole 24 Ore), divided by 12. Italy ranks 13th in the EU, and real wages are below their 2008 level.', source: EUROSTAT_PAY },
+      { label: 'Monthly pay', value: '€2,851', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €34,213 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '18.6%', year: '2025', confidence: 'official', note: 'About 10.9 million people below 60% of median income (Istat). Counting material deprivation and low work intensity too, 22.6% (13.3 million) are at risk of poverty or social exclusion. The south is far worse off than the north.', source: ISTAT_POVERTY },
     ],
   },

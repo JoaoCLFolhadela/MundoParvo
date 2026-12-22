@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const MIA_WAGE: Source = {
-  name: 'MIA, citing the State Statistical Office: average net wage, March 2026',
-  url: 'https://mia.mk/story/average-wage-in-march-at-mden-48433-statistics',
-};
 const EUROSTAT_POVERTY_2024: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -69,7 +65,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€624 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker: 38,507 denars in the second half of 2026 (Eurostat). The net minimum rose to 26,046 denars (about €420) on 1 March 2026; it is raised twice a year by indexation.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€784', year: '2026', confidence: 'official', note: 'Average net wage per employee in March 2026: 48,433 denars at 61.759 per euro, up 8.2% on a year earlier (State Statistical Office). It is net of tax and contributions, so it is lower than the gross figures in other countries.', source: MIA_WAGE },
+      { label: 'Monthly pay', value: '€1,197', year: '2026', confidence: 'computed', note: 'Average gross wage per employee in September 2026, 73,940 denars, converted at 61.759 per euro (2025 average, World Bank). A single month, as no 2025 full-year figure was verified.', source: { name: 'State Statistical Office of North Macedonia, average gross wage, September 2026', url: 'https://www.stat.mk/en/stat/population-and-living-conditions/labour-market/average-monthly-gross-wage-paid-per-employee/average-monthly-gross-wage-paid-per-employee-september-2026/' } },
       { label: 'At risk of poverty', value: '21.9%', year: '2024', confidence: 'official', note: 'People below 60% of national median equivalised income (Eurostat). One of the highest rates in Europe; the national poverty-line share was 21.8% in 2019 (Factbook).', source: EUROSTAT_POVERTY_2024 },
     ],
   },
