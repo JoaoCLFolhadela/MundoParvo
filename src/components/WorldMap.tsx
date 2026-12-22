@@ -755,7 +755,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     if (!svgRef.current || !zoomRef.current || !selectedId) return;
     const f = features.find((x) => String(x.id) === selectedId);
     if (!f) return;
-    const [[x0, y0], [x1, y1]] = path.bounds(f);
+    let [[x0, y0], [x1, y1]] = path.bounds(f);
+    // Lands cut by the map's edge (the United States' Aleutians, Russia's far east) would span the
+    // whole world: fly to their largest piece instead.
+    if (x1 - x0 > WIDTH / 2 && f.geometry.type === 'MultiPolygon') {
+      const pieces = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }));
+      const main = pieces.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
+      [[x0, y0], [x1, y1]] = path.bounds(main);
+    }
     const k = Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT));
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;

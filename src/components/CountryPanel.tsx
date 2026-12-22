@@ -87,6 +87,9 @@ function Fold({ title, count, children }: { title: string; count?: number; child
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
 const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
+/** A split with no sourced figures stays hidden (its note is still in the Sources view). */
+const withFigures = (bars: ShareBar[] = []) => bars.filter((b) => b.segments.length > 0);
+
 /** A split bar. Its year, note and source are in the Sources view. */
 function Bar({ bar }: { bar: ShareBar }) {
   // One decimal for every segment when any has one, so "16.0%" never shows as "16%" beside "15.6%"
@@ -314,7 +317,7 @@ const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={
 
 function Section({ section }: { section: StatSection }) {
   const iso3 = useContext(CountryCode);
-  const pies = section.bars?.filter((b) => b.pie) ?? [];
+  const pies = withFigures(section.bars).filter((b) => b.pie);
   const hdi = Number(section.stats?.find((s) => s.indicator === 'hdi')?.value);
   return (
     <>
@@ -328,7 +331,7 @@ function Section({ section }: { section: StatSection }) {
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
       {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
       {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
-      {section.bars?.filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
+      {withFigures(section.bars).filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
             {section.items.map((i) => (
