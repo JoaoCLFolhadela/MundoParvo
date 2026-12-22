@@ -2,6 +2,20 @@
 
 Ideas agreed for later. Move an item into the app when we start on it.
 
+## Main idea: zoom out into space
+One of the project's main ideas (not started). Zooming far enough out asks something like "Hey, you're about to go into
+outer space. Are you sure about that?", then leaves the Earth, one level at a time:
+1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
+2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
+3. Our galaxy.
+4. All the galaxies.
+5. The cosmic microwave background, the furthest anyone can explore.
+
+It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
+the Earth and out into space.
+Tracker (what goes in each level, data sources, status): https://claude.ai/artifact/XAj16jeWJrfDKDm1DuWkjF
+To check before building: speed on phones, and whether the data may be used if the app ever earns money.
+
 ## History as eras
 A timeline slider (e.g. by century) that changes the map to show that era:
 - borders and empires of the time (e.g. Portugal's empire in 1500, 1750, 1900),
