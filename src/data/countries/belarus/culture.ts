@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'A potato country: draniki pancakes, dumplings, mushrooms from the forests and rye bread, almost always with sour cream.',
     ranking: {
       hidden: true,
       rank: 90,
@@ -43,6 +44,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Polendvitsa', detail: 'Cured and smoked pork loin, sliced thin and served cold with horseradish or mustard, a traditional Belarusian meat delicacy for festive tables', image: polendvitsa, imageCredit: 'Eugene Zelenko, CC BY-SA 4.0' },
       { course: 'main', name: 'Draniki', detail: 'Crisp pancakes of grated potato, fried in oil and served with sour cream, often with mushrooms, bacon or minced meat; the national dish of a country that eats more potatoes than almost any other', image: draniki, imageCredit: 'Dina Panayotis, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kisiel (kissel)', detail: 'A thick, sweet fruit jelly made from berries thickened with starch and served warm or cold, a common Slavic dessert at Belarusian family tables', image: kissel, imageCredit: 'Wikimedia Commons, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Krambambula', kind: 'Liqueur', detail: 'Spiced honey vodka of the old Lithuanian gentry, drunk warm in winter' },
+      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped from trees each spring and drunk fresh or fermented' },
+      { name: 'Kvass', kind: 'Soft drink', detail: 'Lightly fermented rye bread drink, sold from street tanks in summer' },
     ],
   },
   music: [

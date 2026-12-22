@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Paprika is the signature: goulash, chicken paprikash, fisherman\'s soup, cured sausages and rich layered cakes.',
     ranking: {
       rank: 24,
       of: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Gulyásleves', detail: 'Goulash soup: beef, onions, potato and carrot stewed in lard with sweet paprika and caraway. In Hungary goulash is a soup, not the thick stew eaten abroad; it began as the dish of cattle herders ("gulyás").', image: gulyas, imageCredit: 'Lily15, CC BY-SA 3.0, via Wikimedia Commons' },
       { course: 'main', name: 'Csirkepaprikás', detail: 'Chicken paprikash: chicken braised with onion, sweet paprika and sour cream, served with small egg dumplings (nokedli) and cucumber salad. A staple of Sunday lunch.', image: paprikas, imageCredit: 'Atilla the Great, CC BY-SA 4.0, via Wikimedia Commons' },
       { course: 'dessert', name: 'Dobos torta', detail: 'Five or six thin sponge layers filled with chocolate buttercream under a hard caramel top. Created in 1885 by the Budapest confectioner József C. Dobos and shown at the national exhibition.', image: dobos, imageCredit: 'Savannah Grandfather, CC BY 2.0, via Wikimedia Commons' },
+    ],
+    drinks: [
+      { name: 'Tokaji Aszú', kind: 'Wine', detail: 'Golden sweet wine from noble-rot grapes, \'wine of kings, king of wines\'' },
+      { name: 'Pálinka', kind: 'Spirit', detail: 'Fruit brandy (apricot, plum, pear) protected by EU law' },
+      { name: 'Unicum', kind: 'Liqueur', detail: 'Dark herbal bitter from a 1790 recipe, matured in oak casks' },
     ],
   },
   music: [

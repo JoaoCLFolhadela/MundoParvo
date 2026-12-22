@@ -36,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Coast and mountains: grilled fish and olive oil by the sea, smoked ham, cheese and lamb cooked under the bell inland.',
     ranking: {
       rank: 71,
       of: 100,
@@ -48,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Njeguški pršut', detail: 'Smoke-cured ham from the village of Njeguši near Lovćen, dried by the mountain wind and sliced thin, eaten with local cheese and olives; the classic starter', image: prsut, imageCredit: 'Klavs, CC BY-SA 4.0' },
       { course: 'main', name: 'Kačamak', detail: 'A hearty highland dish of cornmeal and potatoes stirred with butter, cheese and kajmak, served in a wooden bowl with smoked meat; often called the national dish of the north', image: kacamak, imageCredit: 'Anton Nesterov, public domain' },
       { course: 'dessert', name: 'Priganice', detail: 'Montenegrin fried dough balls, served warm with honey, jam or kajmak; a breakfast and festival treat, especially at village fairs', image: priganice, imageCredit: 'BuhaM, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Vranac', kind: 'Wine', detail: 'Dark red from the local Vranac grape' },
+      { name: 'Lozovača', kind: 'Spirit', detail: 'Grape brandy offered to guests' },
+      { name: 'Nikšićko', kind: 'Beer', detail: 'Lager brewed in Nikšić since 1896' },
     ],
   },
   music: [

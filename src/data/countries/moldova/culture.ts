@@ -34,6 +34,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Peasant food of corn and dairy: mămăligă polenta with cheese and sour cream, stuffed cabbage, and plenty of wine.',
     ranking: {
       hidden: true,
       rank: 90,
@@ -46,6 +47,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Plăcinte', detail: 'Thin folded pastry baked or pan-fried and filled with white cheese, potato, cabbage or pumpkin; sold at roadside stalls and bakeries across the country and eaten at any time of day', image: placinta, imageCredit: 'Public domain, via Wikimedia Commons' },
       { course: 'main', name: 'Sarmale with mămăligă', detail: 'Cabbage or vine leaves rolled around minced pork and rice, simmered in tomato and served with polenta (mămăligă), sour cream and chilli; the dish of weddings, Christmas and Easter', image: sarmale, imageCredit: 'Themightyquill, CC BY-SA 2.5' },
       { course: 'dessert', name: 'Cozonac', detail: 'Rich sweet yeast bread swirled with ground walnuts, cocoa and raisins, baked for Easter and Christmas and sliced thick with coffee or wine', image: cozonac, imageCredit: 'Vvssmmaann, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Fetească Neagră', kind: 'Wine', detail: 'Local red grape; Moldova has one of the highest shares of vineyards' },
+      { name: 'Divin', kind: 'Spirit', detail: 'Moldovan brandy aged in oak' },
+      { name: 'Cricova sparkling', kind: 'Wine', detail: 'Sparkling wine aged in 120 km of underground tunnels' },
     ],
   },
   music: [

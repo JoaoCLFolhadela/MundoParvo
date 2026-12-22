@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Plain, hearty food from good land and sea: stews, soda bread, potatoes, salmon, oysters and butter from grass-fed cows.',
     ranking: {
       hidden: true,
       rank: 120,
@@ -43,6 +44,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Soda bread & smoked salmon', detail: 'Brown bread raised with buttermilk and baking soda rather than yeast, baked in a round with a cross cut on top; served with butter, chowder or smoked salmon', image: sodaBread, imageCredit: 'Heather "Moria", CC BY 2.0' },
       { course: 'main', name: 'Irish stew', detail: 'Slow-cooked mutton or lamb with potatoes, onions and carrots; the national comfort dish, cooked in a pot over the fire for centuries', image: irishStew, imageCredit: 'charles Haynes, CC BY-SA 2.0' },
       { course: 'dessert', name: 'Barmbrack', detail: 'Yeasted fruit loaf of raisins and sultanas soaked in tea, eaten at Halloween when a ring baked inside is said to foretell marriage', image: barmbrack, imageCredit: 'Wikimedia Commons, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Guinness', kind: 'Beer', detail: 'Dublin stout brewed at St James\'s Gate since 1759' },
+      { name: 'Irish whiskey', kind: 'Spirit', detail: 'Usually triple-distilled and smooth; Ireland claims to have invented whiskey' },
+      { name: 'Irish coffee', kind: 'Hot drink', detail: 'Coffee, whiskey, sugar and cream, first served at Foynes airport in 1943' },
     ],
   },
   music: [

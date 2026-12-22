@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Fish first: salmon, cod and herring, plus lamb, brown goat cheese, open sandwiches and food preserved for long winters.',
     ranking: {
       hidden: true,
       rank: 41,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Gravlaks', detail: 'Salmon cured for days in salt, sugar and dill, sliced thin and served with mustard sauce and bread; the name means "grave salmon" from the old way of burying fish to ferment', image: gravlaks, imageCredit: 'Tomas er, CC BY-SA 3.0' },
       { course: 'main', name: 'Fårikål', detail: 'The national dish: mutton and cabbage layered with whole black pepper and slowly simmered, eaten with boiled potatoes; its feast day is the last Thursday of September', image: farikal, imageCredit: 'Jarvin, CC BY 3.0' },
       { course: 'dessert', name: 'Multekrem', detail: 'Whipped cream folded with Arctic cloudberries, served at Christmas and on special occasions, often with krumkake', image: multekrem, imageCredit: '"color line" on Flickr, CC BY 2.0' },
+    ],
+    drinks: [
+      { name: 'Linie aquavit', kind: 'Spirit', detail: 'Aquavit aged on ships that cross the equator and back' },
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Norwegians are among the biggest coffee drinkers in the world' },
+      { name: 'Solo', kind: 'Soft drink', detail: 'Orange soda made since 1934' },
     ],
   },
   music: [

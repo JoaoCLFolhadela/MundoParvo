@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Open rye sandwiches (smørrebrød), pork, pickled herring and pastries, and lately the New Nordic kitchen of foraging and fermentation.',
     ranking: {
       rank: 50,
       of: 100,
@@ -44,6 +45,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Smørrebrød', detail: 'Open rye-bread sandwiches with toppings such as pickled herring, liver pâté, roast beef with remoulade or fried plaice; a lunch tradition eaten with a snaps', image: smorrebrod, imageCredit: 'Nillerdk, CC BY-SA 3.0' },
       { course: 'main', name: 'Stegt flæsk med persillesovs', detail: 'Crisp fried pork belly with boiled potatoes and creamy parsley sauce, voted Denmark’s national dish in 2014', image: stegtFlaesk, imageCredit: 'ChildofMidnight (en.wikipedia), CC BY 2.0' },
       { course: 'dessert', name: 'Æbleskiver', detail: 'Round, fluffy pancake balls cooked in a special pan and dusted with sugar, served with jam; eaten at Christmas', image: aebleskiver, imageCredit: 'Christian Ursilva, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Akvavit', kind: 'Spirit', detail: 'Caraway spirit taken as an ice-cold snaps with herring and a skål' },
+      { name: 'Gløgg', kind: 'Hot drink', detail: 'Mulled wine with raisins and almonds, the drink of December' },
+      { name: 'Carlsberg', kind: 'Beer', detail: 'Copenhagen lager; its lab first isolated pure lager yeast in 1883' },
     ],
   },
   music: [

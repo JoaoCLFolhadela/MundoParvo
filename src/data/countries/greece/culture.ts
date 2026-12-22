@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Olive oil, vegetables, pulses, fish and lamb, with feta and herbs: the classic Mediterranean diet, listed by UNESCO.',
     ranking: {
       rank: 2,
       of: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Horiatiki', detail: 'The village salad: ripe tomatoes, cucumber, onion, olives and a slab of feta, dressed with olive oil and oregano, with no lettuce; the staple of every taverna table', image: horiatiki, imageCredit: 'pastitio (Flickr), CC BY 2.0, Wikimedia Commons: Greek_salad.jpg' },
       { course: 'main', name: 'Moussaka', detail: 'Layers of fried aubergine and spiced minced lamb or beef under a thick béchamel, baked until golden; the Greek form was fixed by the chef Nikolaos Tselementes in the 1920s', image: moussaka, imageCredit: 'Cifo Buscemi, CC BY 3.0, Wikimedia Commons: Moussaka.jpg' },
       { course: 'dessert', name: 'Loukoumades', detail: 'Small fried dough balls, crisp outside and soft within, soaked in honey and scattered with cinnamon and walnuts; said to descend from the honey fritters given to winners in ancient Olympic contests', image: loukoumades, imageCredit: 'avlxyz (Flickr), CC BY-SA 2.0, Wikimedia Commons: Loukoumades.jpg' },
+    ],
+    drinks: [
+      { name: 'Ouzo', kind: 'Spirit', detail: 'Anise spirit that turns milky with water, sipped with meze' },
+      { name: 'Frappé', kind: 'Cold drink', detail: 'Shaken iced instant coffee, invented in Thessaloniki in 1957' },
+      { name: 'Retsina', kind: 'Wine', detail: 'White wine flavoured with pine resin, an ancient habit' },
     ],
   },
   music: [

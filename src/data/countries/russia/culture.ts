@@ -34,6 +34,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Soups and dumplings: borscht and shchi, pelmeni, blini with caviar, salted fish and pickles, built to last long winters.',
     ranking: {
       rank: 56,
       of: 100,
@@ -46,6 +47,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Borscht', detail: 'Beetroot soup with cabbage, potato, carrot and beef, served hot with sour cream (smetana) and dark bread; also claimed by Ukraine, which has it on UNESCO’s urgent safeguarding list (2022)', image: borscht, imageCredit: 'Vyacheslav Argenberg, CC BY 4.0' },
       { course: 'main', name: 'Pelmeni', detail: 'Small dumplings of minced meat in thin dough, boiled and eaten with butter, vinegar or sour cream; a staple of Siberia and the Urals, traditionally frozen outdoors for winter', image: pelmeni, imageCredit: 'Eugene Kim, CC BY 2.0' },
       { course: 'dessert', name: 'Medovik', detail: 'Russian honey cake of thin honey-flavoured layers sandwiched with sour cream or condensed-milk cream and left to soften overnight; a classic of birthdays and tea tables', image: medovik, imageCredit: 'Edinburgh blog, CC BY 2.0' },
+    ],
+    drinks: [
+      { name: 'Vodka', kind: 'Spirit', detail: 'Drunk neat and cold, always with a toast and food' },
+      { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon' },
+      { name: 'Mors', kind: 'Soft drink', detail: 'Berry drink of lingonberry or cranberry' },
     ],
   },
   music: [

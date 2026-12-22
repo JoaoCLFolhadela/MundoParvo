@@ -36,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Balkan and Ottoman: tavče gravče bean bake, ajvar pepper relish, stuffed peppers and grilled meat, eaten with white cheese.',
     ranking: {
       rank: 60,
       of: 100,
@@ -48,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Ajvar with lepinja', detail: 'A relish of roasted red peppers and aubergine, cooked down with oil and garlic each autumn in a family ritual, and spread on flatbread (lepinja) or served beside grilled meat', image: ajvar, imageCredit: 'Mila Atkovska, cropped by Off-shell, CC BY-SA 4.0' },
       { course: 'main', name: 'Tavče gravče', detail: 'Baked white beans in a clay dish with onion, paprika and mint, served bubbling hot; widely regarded as the national dish', image: tavceGravce, imageCredit: 'Oliver Manev, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Tulumba', detail: 'Fried batter fingers soaked in sugar syrup, a sweet shared with Turkey and the Balkans, sold at street stalls and bakeries', image: tulumba, imageCredit: 'Risteristevski at English Wikipedia, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Vranec', kind: 'Wine', detail: 'Dark red from the Tikveš region, the country\'s signature grape' },
+      { name: 'Mastika', kind: 'Spirit', detail: 'Anise spirit from Strumica' },
+      { name: 'Skopsko', kind: 'Beer', detail: 'Lager brewed in Skopje since 1924' },
     ],
   },
   music: [

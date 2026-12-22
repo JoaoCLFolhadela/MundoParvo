@@ -30,6 +30,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Mediterranean and Ottoman roots: olive oil, lamb, yoghurt and garden vegetables, slow-baked in clay pots and eaten from long shared tables.',
     ranking: {
       rank: 70,
       of: 100,
@@ -42,6 +43,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Fërgesë', detail: 'A baked dish of peppers and tomatoes with curd cheese (gjizë), traditional in Tirana, often eaten with bread. Variants add liver or meat', image: fergese, imageCredit: 'Rrezjaediellit, CC BY-SA 4.0' },
       { course: 'main', name: 'Tavë kosi', detail: 'Lamb baked under a thick custard of yoghurt and eggs, often called the national dish. Of Elbasan origin, served with rice', image: taveKosi, imageCredit: 'MirelaAndoni, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Bakllava', detail: 'Thin pastry layers with walnuts and syrup, made for holidays across Albania. A shared Ottoman-era sweet, in Albania typically with 30 or more layers', image: baklava, imageCredit: 'BlerimBalaj, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Raki', kind: 'Spirit', detail: 'Clear grape or mulberry brandy, poured for every guest and every toast' },
+      { name: 'Dhallë', kind: 'Soft drink', detail: 'Salted yoghurt and water, the summer drink beside grilled meat' },
+      { name: 'Birra Korça', kind: 'Beer', detail: 'Lager from Korçë, brewed since 1928 by the country\'s oldest brewery' },
     ],
   },
   music: [

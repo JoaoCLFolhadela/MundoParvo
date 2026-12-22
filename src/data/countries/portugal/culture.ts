@@ -24,6 +24,7 @@ export const culture: Culture = {
     heritage,
     dress,
     gastronomy: {
+      about: 'Sea and garden cooking: salt cod, grilled sardines, pork and clams, rich rice dishes and egg-yolk sweets from the convents.',
       ranking: {
         rank: 3,
         of: 100,
@@ -35,6 +36,11 @@ export const culture: Culture = {
         { course: 'starter', name: 'Amêijoas à Bulhão Pato', detail: 'Clams in garlic, olive oil and coriander; No. 91 in TasteAtlas\'s 100 Best Dishes', image: ameijoas, imageCredit: 'ricardo (Flickr), CC BY-SA 2.0' },
         { course: 'main', name: 'Bacalhau', detail: 'Salted cod, said to have a recipe for every day of the year; pictured, loins baked under a golden gratin with piped mash and olives', image: bacalhau },
         { course: 'dessert', name: 'Pastel de nata', detail: 'Custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries', image: nata, imageCredit: 'Mon Œil, CC BY 2.0' },
+      ],
+      drinks: [
+        { name: 'Port wine', kind: 'Wine', detail: 'Fortified wine of the Douro valley, aged in Porto\'s cellars' },
+        { name: 'Vinho Verde', kind: 'Wine', detail: 'Light, young wine from the green northwest' },
+        { name: 'Ginjinha', kind: 'Liqueur', detail: 'Sour cherry liqueur sold by the shot in Lisbon and Óbidos' },
       ],
     },
     music: [

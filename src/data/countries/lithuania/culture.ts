@@ -5,6 +5,8 @@ import { dress } from './dress';
 import saltibarsciai from './dishes/saltibarsciai.jpg';
 import cepelinai from './dishes/cepelinai.jpg';
 import sakotis from './dishes/sakotis.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkGira from './drinks/gira.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Lithuania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json' };
 
@@ -33,6 +35,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Potatoes reign: cepelinai dumplings, kugelis bake and cold pink beet soup, with rye bread, curd cheese and mushrooms.',
     ranking: {
       hidden: true,
       rank: 33,
@@ -45,6 +48,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Šaltibarščiai', detail: 'Cold pink beetroot soup of kefir or buttermilk, cucumber, dill and spring onion, served with hot boiled potatoes on the side; the national summer dish', image: saltibarsciai, imageCredit: 'Bearas, CC BY-SA 3.0' },
       { course: 'main', name: 'Cepelinai', detail: 'Zeppelin-shaped dumplings of grated and mashed potato stuffed with meat, curd or mushrooms, boiled and served with sour cream and bacon sauce; the best-known Lithuanian dish', image: cepelinai, imageCredit: 'Diliff, CC BY-SA 3.0' },
       { course: 'dessert', name: 'Šakotis', detail: 'A tall, branched egg-and-butter cake baked turning on a spit before an open fire, so that its spikes look like a tree; a fixture at weddings', image: sakotis, imageCredit: 'Sven Teschke, CC BY-SA 3.0 de' },
+    ],
+    drinks: [
+      { name: 'Midus', kind: 'Mead', detail: 'Honey wine, one of the oldest drinks of the Baltic' },
+      { name: 'Trauktinė', kind: 'Liqueur', detail: 'Herbal bitters steeped from dozens of plants and roots' },
+      { name: 'Gira', kind: 'Soft drink', detail: 'Lithuanian kvass of fermented bread', image: drinkGira, imageCredit: 'Sakateka, CC BY-SA 4.0' },
     ],
   },
   music: [

@@ -5,6 +5,9 @@ import { dress } from './dress';
 import pastizzi from './dishes/pastizzi.jpg';
 import stuffat from './dishes/stuffat-tal-fenek.jpg';
 import imqaret from './dishes/imqaret.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkKinnie from './drinks/kinnie.jpg';
+import drinkCisk from './drinks/cisk.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Malta', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mt.json' };
 
@@ -33,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Sicilian, Arab and British traces: rabbit stew, pastizzi, fish soups and ħobż bread with tomato and capers.',
     ranking: {
       rank: 94,
       of: 100,
@@ -45,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Pastizzi', detail: 'Flaky, diamond-shaped pastry parcels filled with ricotta or mushy peas, baked and eaten warm from hole-in-the-wall pastizzerias at any hour; TasteAtlas rates the pastizz the best-rated Maltese food', image: pastizzi, imageCredit: 'Kritzolina, CC BY-SA 4.0' },
       { course: 'main', name: 'Stuffat tal-fenek', detail: 'Rabbit stewed slowly in red wine, garlic, tomato and bay, often with peas, served with spaghetti first and the meat after; the centrepiece of the fenkata, a family rabbit feast regarded as the national dish', image: stuffat, imageCredit: 'Renata Apan, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Imqaret', detail: 'Deep-fried pastry sticks filled with spiced date paste and flavoured with aniseed and orange, sold hot from street stalls at festas and outside Valletta’s gates, often with ice cream', image: imqaret, imageCredit: 'Simon Cutajar, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Kinnie', kind: 'Soft drink', detail: 'Bittersweet orange and herb soda created in Malta in 1952', image: drinkKinnie, imageCredit: 'Rhododendrites, CC BY-SA 4.0' },
+      { name: 'Cisk', kind: 'Beer', detail: 'Maltese lager brewed since 1928', image: drinkCisk, imageCredit: 'Flazaza, CC BY-SA 4.0' },
+      { name: 'Bajtra', kind: 'Liqueur', detail: 'Sweet prickly pear liqueur' },
     ],
   },
   music: [

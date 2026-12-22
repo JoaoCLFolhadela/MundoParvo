@@ -36,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Sour soups (ciorbă), sarmale cabbage rolls, mititei grilled sausages and polenta with cheese, under Balkan and Hungarian influence.',
     ranking: {
       rank: 37,
       of: 100,
@@ -48,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Ciorbă de burtă', detail: 'Sour tripe soup simmered with beef or pork stock, thickened with sour cream and egg yolk, and finished with garlic and vinegar. A late-night restaurant staple and a famous hangover cure.', image: ciorba, imageCredit: 'Sacha47, CC BY-SA 4.0' },
       { course: 'main', name: 'Sarmale', detail: 'Cabbage leaves (or vine leaves) rolled around spiced pork and rice, simmered for hours in sauerkraut juice and served with polenta and sour cream. The dish of Christmas and weddings.', image: sarmale, imageCredit: 'Lauren Stephan, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Papanași', detail: 'Fried or boiled doughnuts of fresh cheese, topped with sour cream and sour-cherry jam; a plate of them ends a meal in any Romanian inn.', image: papanasi, imageCredit: 'Toniher, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Țuică', kind: 'Spirit', detail: 'Plum brandy, the welcome drink in the countryside' },
+      { name: 'Socată', kind: 'Soft drink', detail: 'Lightly fermented elderflower drink made at home in spring' },
+      { name: 'Fetească Albă', kind: 'Wine', detail: 'Old local white grape of Transylvania and Moldavia' },
     ],
   },
   music: [

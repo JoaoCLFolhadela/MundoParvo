@@ -36,6 +36,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'An island larder of lamb, cod, skyr and rye bread, plus winter traditions like fermented shark and smoked lamb.',
     ranking: {
       hidden: true,
       rank: 39,
@@ -48,6 +49,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Graflax', detail: 'Salmon cured with salt, sugar and dill, sliced thin and served with mustard sauce on rye; the best-rated Icelandic dish on TasteAtlas (4.3). The photo shows a Scandinavian gravlax plate.', image: graflax, imageCredit: 'Esquilo, CC BY-SA 3.0' },
       { course: 'main', name: 'Hangikjöt', detail: 'Lamb smoked over dung or birch and boiled, eaten cold or hot with white sauce, peas and potatoes; the traditional Christmas dish', image: hangikjot, imageCredit: 'Martin Sønderlev Christensen, CC BY-SA 2.0' },
       { course: 'dessert', name: 'Vínarterta', detail: 'The "Vienna cake", layers of thin cardamom biscuit with prune filling, a Christmas favourite brought to Canada by Icelandic emigrants', image: vinarterta, imageCredit: 'Navaro, CC BY-SA 3.0' },
+    ],
+    drinks: [
+      { name: 'Brennivín', kind: 'Spirit', detail: 'Caraway schnapps nicknamed \'Black Death\', drunk with fermented shark' },
+      { name: 'Jólaöl', kind: 'Soft drink', detail: 'Christmas mix of malt drink and orange soda' },
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Icelanders are among the world\'s biggest coffee drinkers' },
     ],
   },
   music: [

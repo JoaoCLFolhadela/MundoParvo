@@ -37,6 +37,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Alpine, Mediterranean and Pannonian at once: buckwheat žganci, Carniolan sausage, Karst ham, and walnut potica cake.',
     ranking: {
       hidden: true,
       rank: 68,
@@ -49,6 +50,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Kraški pršut', detail: 'Karst air-dried ham, salted and dried by the cold bora wind in the Karst plateau for over a year, then sliced paper-thin and eaten with bread and Teran wine. It has EU protected status', image: prsut, imageCredit: 'Kraskras, CC BY-SA 4.0' },
       { course: 'main', name: 'Idrijski žlikrofi', detail: 'Little dumplings from Idrija filled with potato, onion and bacon, served with goulash or mutton sauce or with chives and cracklings. Made since the 19th century and protected by the EU since 2010', image: zlikrofi, imageCredit: 'Superchilum, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Prekmurska gibanica', detail: 'A layered pastry from the north-east with poppy seeds, walnuts, apples and cottage cheese between thin sheets of dough, topped with soured cream. Often called the national cake, with protected status in the EU', image: gibanica, imageCredit: 'Superchilum, CC BY-SA 4.0' },
+    ],
+    drinks: [
+      { name: 'Cviček', kind: 'Wine', detail: 'Light red blend from Dolenjska, low in alcohol' },
+      { name: 'Teran', kind: 'Wine', detail: 'Deep red from the Karst\'s red soil' },
+      { name: 'Laško', kind: 'Beer', detail: 'Lager brewed in Laško since 1825' },
     ],
   },
   music: [

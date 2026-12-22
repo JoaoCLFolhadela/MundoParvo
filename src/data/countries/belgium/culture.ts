@@ -31,6 +31,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'French finesse with Flemish appetite: mussels and fries, beef stewed in beer, waffles, pralines and the world\'s most varied beer.',
     ranking: {
       rank: 25,
       of: 100,
@@ -42,6 +43,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Moules-frites', detail: 'Mussels steamed in white wine, celery and onion, served with a cone of twice-fried frites and mayonnaise; the classic seaside and brasserie dish', image: moulesFrites, imageCredit: 'Edward, CC BY-SA 4.0' },
       { course: 'main', name: 'Carbonade flamande', detail: 'Flemish beef stew slow-cooked in dark Belgian beer with onions, mustard and gingerbread, eaten with frites or bread', image: carbonade, imageCredit: 'Jiel Beaumadier, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Gaufre de Liège', detail: 'Liège waffle: a dense, chewy yeast dough with pearl sugar that caramelises on the iron, eaten warm from street stalls', image: liegeWaffle, imageCredit: 'Valereee, CC0' },
+    ],
+    drinks: [
+      { name: 'Trappist ale', kind: 'Beer', detail: 'Strong ales brewed inside monasteries such as Westmalle and Chimay; Belgian beer culture is UNESCO heritage' },
+      { name: 'Gueuze', kind: 'Beer', detail: 'Sour blend of wild-fermented lambics, made only around Brussels' },
+      { name: 'Jenever', kind: 'Spirit', detail: 'Juniper malt spirit, the ancestor of gin; Hasselt is its capital' },
     ],
   },
   music: [

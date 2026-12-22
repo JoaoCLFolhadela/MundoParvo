@@ -36,6 +36,7 @@ export const culture: Culture = {
     heritage,
     dress,
     gastronomy: {
+      about: 'Roasts, pies, fish and chips, the full breakfast and afternoon tea, now joined by curry and food from across the old empire.',
       ranking: {
         rank: 36,
         of: 100,
@@ -47,6 +48,11 @@ export const culture: Culture = {
         { course: 'starter', name: 'Scotch egg', detail: 'A boiled egg wrapped in sausage meat and breadcrumbs, then fried, eaten cold at pubs and picnics', image: scotchEgg, imageCredit: 'Natus, CC BY-SA 3.0' },
         { course: 'main', name: 'Fish and chips', detail: 'Battered fried cod or haddock with thick-cut chips, mushy peas and vinegar; the classic British takeaway, served in newspaper in the past', image: fishAndChips, imageCredit: 'Matthias Meckel, CC BY-SA 4.0' },
         { course: 'dessert', name: 'Sticky toffee pudding', detail: 'Moist date sponge drowned in toffee sauce and served with custard or ice cream; a 20th-century favourite of English country-house cooking', image: stickyToffee, imageCredit: 'HarshLight, CC BY 2.0' },
+      ],
+      drinks: [
+        { name: 'Tea', kind: 'Hot drink', detail: 'Black tea with milk, about 100 million cups a day' },
+        { name: 'Scotch whisky', kind: 'Spirit', detail: 'Malt and blended whiskies aged three years or more in Scotland' },
+        { name: 'Cask ale', kind: 'Beer', detail: 'Unfiltered bitter served by hand pump in pubs' },
       ],
     },
     music: [

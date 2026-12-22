@@ -33,6 +33,7 @@ export const culture: Culture = {
   heritage,
   dress,
   gastronomy: {
+    about: 'Hearty Central European cooking: roast pork, dumplings and sauerkraut, beef in cream sauce, and the most beer drunk per capita anywhere.',
     ranking: {
       rank: 35,
       of: 100,
@@ -45,6 +46,11 @@ export const culture: Culture = {
       { course: 'starter', name: 'Česnečka', detail: 'Garlic soup in beef or vegetable broth with caraway, potatoes and croutons, often topped with cheese; the classic hangover cure and a TasteAtlas top-100 dish', image: cesnecka, imageCredit: 'Nillerdk, CC BY 3.0' },
       { course: 'main', name: 'Svíčková na smetaně', detail: 'Beef sirloin marinated and braised in a sauce of root vegetables and cream, served with bread dumplings, cranberries and whipped cream; the national Sunday dish', image: svickova, imageCredit: 'Matyáš Havel, CC BY-SA 3.0' },
       { course: 'dessert', name: 'Valašský frgál', detail: 'A huge round pastry from Wallachia in eastern Moravia, topped with poppy seed, plum jam, curd cheese or pear; the best-rated Czech sweet on TasteAtlas and a cousin of the koláč', image: frgal, imageCredit: 'Tombart, CC BY 3.0' },
+    ],
+    drinks: [
+      { name: 'Pilsner Urquell', kind: 'Beer', detail: 'The first pale lager, brewed in Plzeň since 1842' },
+      { name: 'Becherovka', kind: 'Liqueur', detail: 'Herbal bitters from Karlovy Vary, its recipe known to two people' },
+      { name: 'Kofola', kind: 'Soft drink', detail: 'Herbal cola created in 1960 when Western cola was out of reach' },
     ],
   },
   music: [

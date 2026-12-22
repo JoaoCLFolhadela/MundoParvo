@@ -184,6 +184,17 @@ export interface HeritageSite {
   visitors?: Visitors;
 }
 
+export interface Drink {
+  name: string;
+  /** Plain kind: Wine, Beer, Spirit, Liqueur, Soft drink, Hot drink… */
+  kind: string;
+  detail: string;
+  /** Bundled photo URL (Wikimedia Commons, freely licensed) */
+  image?: string;
+  /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
+  imageCredit?: string;
+}
+
 export interface Culture {
   customs: StatSection;
   /** UNESCO World Heritage: the most visited sites, with pictures */
@@ -191,6 +202,8 @@ export interface Culture {
   /** Traditional dress, by region: picture cards like heritage */
   dress: Dress[];
   gastronomy: {
+    /** One or two plain sentences on what the cuisine is built on */
+    about?: string;
     /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
     ranking?: { rank: number; of: number; score: number; edition: string; source: Source; /** Set while the rank or score is a guess or unchecked: it stays in the data but is not shown */ hidden?: boolean };
     /** Exactly three, in menu order: a starter, a main dish and a dessert */
@@ -203,6 +216,8 @@ export interface Culture {
       /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
       imageCredit?: string;
     }[];
+    /** Known drinks, three or more: a mix of spirits, wine or beer and something soft or hot */
+    drinks?: Drink[];
   };
   music: { name: string; detail: string }[];
   /** Short timeline of key events, oldest first */
