@@ -104,7 +104,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
+          value: 'Mediterranean, Subtropical, Mountain',
           confidence: 'estimate',
           note: 'Köppen Csa along the coasts and in the south. The Po valley is humid subtropical (Cfa) or oceanic (Cfb), and the Alps are alpine (ET, Dfc) above the tree line.',
           source: WIKI_CLIMATE,

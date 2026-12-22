@@ -96,7 +96,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental, Semi-arid',
           confidence: 'estimate',
           note: 'Humid continental in the north and centre, semi-arid steppe in the south-east, a milder oceanic influence in the west and a Mediterranean strip on the south Crimean coast.',
           source: WIKI_GEO,

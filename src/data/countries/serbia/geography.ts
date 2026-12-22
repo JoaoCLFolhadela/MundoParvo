@@ -96,7 +96,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental',
+          value: 'Continental, Mountain',
           confidence: 'estimate',
           note: 'Humid continental in the north and centre; moderate continental to Mediterranean-influenced in the south, and alpine on the high mountains.',
           source: FACTBOOK,

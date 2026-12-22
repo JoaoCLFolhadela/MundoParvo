@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb / Dfb / Csa',
+          value: 'Continental, Mountain, Mediterranean',
           confidence: 'estimate',
           note: 'Humid continental (Dfb) in much of the north and mountains, oceanic (Cfb) around Sarajevo, and hot-summer Mediterranean (Csa) in the Neretva valley around Mostar and on the coast.',
           source: WIKI_GEOGRAPHY,

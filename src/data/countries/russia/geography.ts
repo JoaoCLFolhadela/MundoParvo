@@ -104,7 +104,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental to subarctic',
+          value: 'Subarctic, Continental, Tundra',
           confidence: 'estimate',
           note: 'Humid continental in the European west, subarctic across most of Siberia and the Far East, tundra and ice cap in the Arctic north, and humid subtropical on the Black Sea coast.',
           source: WIKI_CLIMATE_RU,

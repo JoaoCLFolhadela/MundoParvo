@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental, Mediterranean, Mountain',
           confidence: 'estimate',
           note: 'Continental in the north and centre, Mediterranean in the far south and east, with cold, snowy winters in the mountains.',
           source: FACTBOOK,

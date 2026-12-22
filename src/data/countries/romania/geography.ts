@@ -100,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental, Mountain',
           confidence: 'estimate',
           note: 'Humid continental over most of the country, with oceanic influence in the west and a drier, steppe-like edge in the south-east and Dobruja; alpine on the high Carpathians.',
           source: WIKI_CLIMATE,

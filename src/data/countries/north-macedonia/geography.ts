@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental–Mediterranean',
+          value: 'Continental, Mediterranean, Mountain',
           confidence: 'estimate',
           note: 'The southern and eastern plains lie under a Mediterranean influence, the north and west are nearer continental, and the mountains have an alpine climate. The Vardar valley is warm in winter because of the Vardarec wind.',
           source: WIKI_GEO,

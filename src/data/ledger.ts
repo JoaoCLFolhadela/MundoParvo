@@ -112,6 +112,27 @@ function checkSections(where: string, got: StatSection[], want: SectionTemplate[
   }
 }
 
+/**
+ * The only words a climate "Type" may use, so countries can be compared. A country lists one to
+ * three, the one covering most of it first. The hover note carries the detail and Köppen codes.
+ * Grouped from Köppen: Mediterranean = dry summers (Csa/Csb); Oceanic = mild, rain all year
+ * (Cfb/Cfc); Continental = inland, cold winters and warm or hot summers (Dfa/Dfb and inland Cfa/Cfb);
+ * Subtropical = mild winters, hot humid summers (Cfa); Subarctic (Dfc); Tundra (ET);
+ * Mountain = high ground that is clearly colder than its surroundings; Semi-arid (BS).
+ */
+export const CLIMATE_TYPES = [
+  'Mediterranean', 'Oceanic', 'Continental', 'Subtropical', 'Subarctic', 'Tundra', 'Mountain', 'Semi-arid',
+];
+
+function checkClimate(sections: StatSection[], out: string[]) {
+  const type = sections.find((s) => s.title === 'Climate')?.stats?.find((x) => x.label === 'Type');
+  if (!type) return; // a missing row is already reported by checkSections
+  const parts = type.value.split(', ');
+  if (parts.length > 3 || new Set(parts).size !== parts.length || !parts.every((p) => CLIMATE_TYPES.includes(p))) {
+    out.push(`Land › Climate › Type: "${type.value}" must be 1–3 of ${CLIMATE_TYPES.join(', ')}`);
+  }
+}
+
 function checkSection(where: string, s: StatSection, t: SectionTemplate, out: string[]) {
   const labels = (s.stats ?? []).map((x) => x.label);
   if (!same(labels, t.stats)) {
@@ -137,6 +158,7 @@ export function checkLedger(c: CountryProfile): string[] {
   checkSections('Economy', c.economy, L.economy, out);
   checkSections('Population', c.population, L.population, out);
   checkSections('Land', c.geography.sections, L.geography, out);
+  checkClimate(c.geography.sections, out);
   checkSection('Culture › Customs', c.culture.customs, L.customs, out);
 
   const p = c.politics;

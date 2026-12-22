@@ -129,7 +129,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Temperate oceanic: mild winters, cool summers, no dry season. The Scottish Highlands are cooler still.',
           source: WIKI_CLIMATE,

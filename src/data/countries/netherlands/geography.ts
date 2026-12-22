@@ -119,7 +119,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Marine west-coast (oceanic) climate throughout.',
           source: KOPPEN,

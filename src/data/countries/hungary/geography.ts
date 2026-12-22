@@ -92,7 +92,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental',
           confidence: 'estimate',
           note: 'Warm to hot summers, cold cloudy winters. The Great Plain is the driest and most extreme part; the hills and the south-west are milder and wetter.',
           source: FACTBOOK,

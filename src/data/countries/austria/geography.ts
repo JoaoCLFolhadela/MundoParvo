@@ -99,7 +99,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental, alpine',
+          value: 'Oceanic, Continental, Mountain',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the north-west and south, humid continental (Dfb) in the east, e.g. Vienna, and subarctic and alpine types (Dfc, ET) above about 1,500 m.',
           source: WIKI_CLIMATE_AT,
