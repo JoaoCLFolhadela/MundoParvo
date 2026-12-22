@@ -19,7 +19,8 @@
     "timezones": "node scripts/fetch-timezones.mjs",
     "zones": "node scripts/fetch-country-zones.mjs",
     "eez": "node scripts/fetch-eez.mjs",
-    "diet": "node scripts/fetch-diet.mjs"
+    "diet": "node scripts/fetch-diet.mjs",
+    "trends": "node scripts/fetch-trends.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",

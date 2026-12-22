@@ -10,9 +10,10 @@ export interface Line {
   dash?: string;
 }
 
-const W = 640;
 const H = 300;
-const M = { top: 16, right: 96, bottom: 28, left: 58 };
+/** A phone draws on a narrower sheet, so the lettering stays readable, and leaves line names to the legend. */
+const WIDE = { W: 640, M: { top: 16, right: 96, bottom: 28, left: 58 } };
+const NARROW = { W: 380, M: { top: 16, right: 12, bottom: 28, left: 58 } };
 
 function niceTicks(min: number, max: number, count = 5) {
   const span = max - min || Math.abs(max) || 1;
@@ -35,6 +36,8 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
   );
   const shown: Money = { code: money.code, rate: 1 };
   const [hoverYear, setHoverYear] = useState<number | null>(null);
+  const [narrow] = useState(() => window.matchMedia('(max-width: 560px)').matches);
+  const { W, M } = narrow ? NARROW : WIDE;
 
   const geo = useMemo(() => {
     const all = lines.flatMap((l) => l.points);
@@ -52,12 +55,12 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
     const sx = (y: number) => M.left + ((y - x0) / (x1 - x0 || 1)) * (W - M.left - M.right);
     const sy = (v: number) => H - M.bottom - ((v - y0) / (y1 - y0 || 1)) * (H - M.top - M.bottom);
     return { x0, x1, ticks, sx, sy };
-  }, [lines, unit]);
+  }, [lines, unit, W, M]);
 
   if (!geo) return <p className="intro">No data for this indicator.</p>;
   const { x0, x1, ticks, sx, sy } = geo;
   const span = x1 - x0;
-  const yStep = span > 40 ? 10 : span > 16 ? 5 : span > 6 ? 2 : 1;
+  const yStep = (span > 40 ? 10 : span > 16 ? 5 : span > 6 ? 2 : 1) * (narrow && span > 6 && span <= 16 ? 2 : 1);
   const firstTick = Math.ceil(x0 / yStep) * yStep;
   const yearTicks = Array.from({ length: Math.floor((x1 - firstTick) / yStep) + 1 }, (_, i) => firstTick + i * yStep);
 
@@ -108,7 +111,7 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
         {ends.map(({ l, p, y }) => (
           <g key={l.name}>
             <circle cx={sx(p[0])} cy={sy(p[1])} r={3.5} fill={l.color} stroke="#eadfc3" strokeWidth={2} />
-            <text x={sx(p[0]) + 8} y={y + 4} className="end-label">{l.name}</text>
+            {!narrow && <text x={sx(p[0]) + 8} y={y + 4} className="end-label">{l.name}</text>}
           </g>
         ))}
         {hoverYear !== null && (

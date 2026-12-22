@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { RankLaurel } from './RankLaurel';
 import { formatValue, latest, latestRank, medianSeries, ordinal, valueAt, type IndicatorData, type Point } from '../data/indicators';
-import { useIndicators } from '../hooks/useIndicators';
 import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
+import { isFixed, TREND_GROUPS, useTrendData } from '../data/trends';
+import { WorldLadder } from './WorldLadder';
 
 const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
@@ -31,11 +32,19 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
   const then = valueAt(points, last[0] - 10);
   if (then === undefined) return null;
   const diff = last[1] - then;
-  const rel = unit === 'index' || unit === 'score'
-    ? `${diff >= 0 ? '+' : ''}${diff.toFixed(unit === 'index' ? 3 : 2)}`
-    : unit === 'pct' || unit === 'pctGdp' || unit === 'pctLand' || unit === 'years' || unit === 'number'
-    ? `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}${unit === 'years' ? ' yrs' : unit === 'number' ? '' : ' pts'}`
-    : `${diff >= 0 ? '+' : ''}${((diff / Math.abs(then)) * 100).toFixed(0)}%`;
+  const sign = diff >= 0 ? '+' : '−';
+  const abs = Math.abs(diff);
+  // Percent change only makes sense between two positive amounts (net migration can cross zero)
+  const amount = unit === 'eur' || unit === 'count' || unit === 'km2' || unit === 'twh' || unit === 'kwh' || unit === 'kcal' || unit === 'mm';
+  const rel = unit === 'index' ? `${sign}${abs.toFixed(3)}`
+    : unit === 'score' ? `${sign}${abs.toFixed(2)}`
+    : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
+    : unit === 'celsius' ? `${sign}${abs.toFixed(1)} °C`
+    : !amount ? `${sign}${abs.toFixed(1)}${unit === 'number' ? '' : ' pts'}`
+    : then > 0 && last[1] > 0 ? `${sign}${((abs / then) * 100).toFixed(0)}%`
+    : `${sign}${formatValue(abs, unit, true)}`;
+  // No change, nothing to say (land area)
+  if (/^[+−]0(\.0+)?(%| |$)/.test(rel)) return null;
   return (
     <span className="delta" title={`Change since ${last[0] - 10}`}>
       {diff >= 0 ? '▲' : '▼'} {rel}
@@ -43,13 +52,21 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
   );
 }
 
+type View = 'chart' | 'table' | 'ranking';
+
 function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: string }) {
-  const keys = Object.keys(data.indicators).filter((k) => data.indicators[k].series[iso3]);
-  const [key, setKey] = useState(keys.includes('gdpGrowth') ? 'gdpGrowth' : keys[0]);
-  const [table, setTable] = useState(false);
+  const groups = TREND_GROUPS.map((g) => ({ ...g, keys: g.keys.filter((k) => data.indicators[k]?.series[iso3]) })).filter((g) => g.keys.length);
+  const [group, setGroup] = useState(groups[0]?.title);
+  const shownKeys = (groups.find((g) => g.title === group) ?? groups[0])?.keys ?? [];
+  const [picked, setPicked] = useState('gdpGrowth');
+  const key = shownKeys.includes(picked) ? picked : shownKeys[0];
+  const [wanted, setView] = useState<View>('chart');
   const [showEU, setShowEU] = useState(false);
   const [showWorld, setShowWorld] = useState(false);
   const ind = data.indicators[key];
+  const fixed = isFixed(key);
+  const ranked = Boolean(ind && !ind.europeOnly);
+  const view: View = fixed ? 'ranking' : wanted === 'ranking' && !ranked ? 'chart' : wanted;
   const money = useMoney();
 
   // Year range: limited to the years this country has data for
@@ -67,78 +84,97 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
     const clip = (pts: Point[]) => pts.filter(([y]) => y >= from && y <= to);
     const out: Line[] = [{ name, points: clip(ind.series[iso3] ?? []), color: COUNTRY_COLOR, width: 2.5 }];
     if (showEU && ind.series.EUU && iso3 !== 'EUU') out.push({ name: 'EU', points: clip(ind.series.EUU), color: EU_COLOR, width: 2 });
-    if (showWorld) out.push({ name: 'World median', points: clip(medianSeries(data, key)), color: WORLD_COLOR, width: 2, dash: '5 4' });
+    if (showWorld && ranked) out.push({ name: 'World median', points: clip(medianSeries(data, key)), color: WORLD_COLOR, width: 2, dash: '5 4' });
     return out;
-  }, [data, ind, iso3, key, name, showEU, showWorld, from, to]);
+  }, [data, ind, iso3, key, name, showEU, showWorld, ranked, from, to]);
 
   if (!ind) return null;
   const last = latest(ind.series[iso3]);
-  const groups = [...new Set(keys.map((k) => data.indicators[k].group))];
 
   return (
     <div className="trends-body">
-      <nav className="trend-list">
-        {groups.map((g) => (
-          <div key={g}>
-            <h4>{g}</h4>
-            {keys.filter((k) => data.indicators[k].group === g).map((k) => {
-              const it = data.indicators[k];
-              const s = it.series[iso3];
-              const l = latest(s);
-              const r = latestRank(data, k, iso3);
-              return (
-                <button
-                  key={k}
-                  className={k === key ? 'active' : ''}
-                  onClick={() => setKey(k)}
-                  title={r ? `${ordinal(r.rank)} of ${r.of} in ${r.year}` : undefined}
-                >
-                  <span className="tl-rank">{r && <RankLaurel rank={r.rank} of={r.of} quiet />}</span>
-                  <span className="tl-name">{it.label}</span>
-                  <span className="tl-value">{l ? formatValue(l[1], it.unit, true, money) : '–'}</span>
-                  <Sparkline points={s} color={COUNTRY_COLOR} />
-                  <Delta points={s} unit={it.unit} />
-                </button>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
+      <div className="trend-side">
+        <div className="trend-tabs" role="tablist">
+          {groups.map((g) => (
+            <button key={g.title} role="tab" aria-selected={g.keys.includes(key)} className={g.keys.includes(key) ? 'active' : ''} onClick={() => setGroup(g.title)}>
+              {g.title}
+            </button>
+          ))}
+        </div>
+        <nav className="trend-list">
+          {shownKeys.map((k) => {
+            const it = data.indicators[k];
+            const s = it.series[iso3];
+            const l = latest(s);
+            const r = latestRank(data, k, iso3);
+            return (
+              <button
+                key={k}
+                className={k === key ? 'active' : ''}
+                onClick={() => setPicked(k)}
+                title={r ? `${ordinal(r.rank)} of ${r.of}${r.year ? ` in ${r.year}` : ''}` : it.europeOnly ? 'Europe only: no world rank' : undefined}
+              >
+                <span className="tl-rank">{r && <RankLaurel rank={r.rank} of={r.of} quiet />}</span>
+                <span className="tl-name">{it.label}</span>
+                <span className="tl-value">{l ? formatValue(l[1], it.unit, true, money) : '–'}</span>
+                <Sparkline points={s} color={COUNTRY_COLOR} />
+                <Delta points={s} unit={it.unit} />
+              </button>
+            );
+          })}
+        </nav>
+      </div>
       <section className="trend-main">
         <div className="trend-head">
           <div>
             <h3>{ind.label}</h3>
-            {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} <span className="year">{last[0]}</span></div>}
+            {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} {last[0] > 0 && <span className="year">{last[0]}</span>}</div>}
           </div>
+          {!fixed && (
+            <div className="view-switch" role="radiogroup" aria-label="Show as">
+              {(['chart', 'table', ...(ranked ? ['ranking'] : [])] as View[]).map((v) => (
+                <button key={v} role="radio" aria-checked={view === v} className={view === v ? 'active' : ''} onClick={() => setView(v)}>
+                  {v === 'chart' ? 'Chart' : v === 'table' ? 'Table' : 'World ranks'}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="chart-controls">
-          <span className="legend-key"><i style={{ background: COUNTRY_COLOR }} />{name}</span>
-          <label className={`toggle${ind.series.EUU ? '' : ' disabled'}`}>
-            <input type="checkbox" checked={showEU} disabled={!ind.series.EUU} onChange={(e) => setShowEU(e.target.checked)} />
-            <i style={{ background: EU_COLOR }} />EU
-          </label>
-          <label className="toggle">
-            <input type="checkbox" checked={showWorld} onChange={(e) => setShowWorld(e.target.checked)} />
-            <i className="dashed" />World median
-          </label>
-          <button className="link-btn" onClick={() => setTable((t) => !t)}>{table ? 'Show chart' : 'Show table'}</button>
-        </div>
-        <div className="chart-controls range">
-          <span>Years</span>
-          <select aria-label="From year" value={from} onChange={(e) => setRange((r) => ({ ...r, from: Number(e.target.value) }))}>
-            {years.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-          <span>to</span>
-          <select aria-label="To year" value={to} onChange={(e) => setRange((r) => ({ ...r, to: Number(e.target.value) }))}>
-            {years.filter((y) => y >= from).map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-          <span className="presets">
-            <button onClick={() => preset(10)}>10 yrs</button>
-            <button onClick={() => preset(25)}>25 yrs</button>
-            <button onClick={() => preset(null)}>All</button>
-          </span>
-        </div>
-        {table ? (
+        {view !== 'ranking' && (
+          <>
+            <div className="chart-controls">
+              <span className="legend-key"><i style={{ background: COUNTRY_COLOR }} />{name}</span>
+              <label className={`toggle${ind.series.EUU ? '' : ' disabled'}`}>
+                <input type="checkbox" checked={showEU && Boolean(ind.series.EUU)} disabled={!ind.series.EUU} onChange={(e) => setShowEU(e.target.checked)} />
+                <i style={{ background: EU_COLOR }} />EU
+              </label>
+              {ranked && (
+                <label className="toggle">
+                  <input type="checkbox" checked={showWorld} onChange={(e) => setShowWorld(e.target.checked)} />
+                  <i className="dashed" />World median
+                </label>
+              )}
+            </div>
+            <div className="chart-controls range">
+              <span>Years</span>
+              <select aria-label="From year" value={from} onChange={(e) => setRange((r) => ({ ...r, from: Number(e.target.value) }))}>
+                {years.map((y) => <option key={y} value={y}>{y}</option>)}
+              </select>
+              <span>to</span>
+              <select aria-label="To year" value={to} onChange={(e) => setRange((r) => ({ ...r, to: Number(e.target.value) }))}>
+                {years.filter((y) => y >= from).map((y) => <option key={y} value={y}>{y}</option>)}
+              </select>
+              <span className="presets">
+                <button onClick={() => preset(10)}>10 yrs</button>
+                <button onClick={() => preset(25)}>25 yrs</button>
+                <button onClick={() => preset(null)}>All</button>
+              </span>
+            </div>
+          </>
+        )}
+        {view === 'ranking' ? (
+          <WorldLadder data={data} indicator={key} iso3={iso3} name={name} money={money} />
+        ) : view === 'table' ? (
           <div className="trend-table">
             <table>
               <thead><tr><th>Year</th>{lines.map((l) => <th key={l.name}>{l.name}</th>)}</tr></thead>
@@ -164,7 +200,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
 }
 
 export function TrendsWindow({ iso3, name, onClose }: { iso3: string; name: string; onClose: () => void }) {
-  const data = useIndicators();
+  const data = useTrendData();
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="trends-window panel-inner" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`Trends of ${name}`}>

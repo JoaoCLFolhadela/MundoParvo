@@ -95,6 +95,10 @@ show it as an indicative ratio, marked as computed.
 | [GeoNuclearData](https://github.com/cristianst85/GeoNuclearData) | Every power reactor with coordinates, status and capacity, from IAEA PRIS. Last updated March 2024, so reactors connected since then still show as being built | JSON on raw.githubusercontent.com | No | ODbL 1.0 (database), DbCL (contents) |
 | [IAEA PRIS](https://pris.iaea.org/) | The official reactor register: use it to check or refresh the reactor layer (427 working, 75 being built in Aug 2026 per Wikipedia) | Web pages (blocked from the build sandbox) | No | IAEA terms |
 
+### Trends and world ranks window
+
+Written by `npm run trends` into `src/data/generated/trends.json`: budget balance (IMF WEO), births minus deaths, net migration and median age (Eurostat for European countries; World Bank and UN elsewhere), share aged 65 and over, born abroad, agricultural and protected land (World Bank), minimum wage and poverty risk (Eurostat, Europe only, so not ranked), calories per person (FAO) and mean temperature (Copernicus ERA5), both via Our World in Data, net power imports and the EU energy lines (Our World in Data energy dataset).
+
 ### Culture and character
 
 | Source | Data | Access | Key | Licence |

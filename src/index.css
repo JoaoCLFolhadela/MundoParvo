@@ -397,8 +397,23 @@ a.src-name:hover { color: #a33b25; }
 .window-head { padding: 0.8rem 1.2rem 0.6rem; border-bottom: 2px double var(--bronze-dark); }
 .window-head h2 { margin: 0; font-family: var(--display); letter-spacing: 0.08em; }
 .trends-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 330px 1fr; }
-.trend-list { overflow-y: auto; padding: 0.5rem 0.7rem; border-right: 2px double var(--bronze-dark); background: rgba(110,75,30,0.07); }
-.trend-list h4 { margin: 0.6rem 0 0.3rem; font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6b2a1d; }
+.trend-side { min-height: 0; display: flex; flex-direction: column; border-right: 2px double var(--bronze-dark); background: rgba(110,75,30,0.07); }
+.trend-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0.5rem 0.7rem; }
+.trend-tabs { display: flex; gap: 3px; padding: 0.5rem 0.7rem 0; }
+.trend-tabs button, .view-switch button {
+  font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--parchment);
+  background: linear-gradient(180deg, var(--wood-light), var(--wood-dark)); border: 1px solid var(--bronze-dark); padding: 0.3rem 0.4rem;
+}
+.trend-tabs button { flex: 1 1 auto; min-width: 0; }
+.trend-tabs button.active, .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
+.view-switch { display: flex; gap: 3px; flex: none; }
+.ladder { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.95rem; }
+.ladder td { padding: 0.22rem 0.5rem; border-bottom: 1px dotted rgba(90,70,50,0.35); }
+.ladder td:first-child { width: 3.2rem; font-family: var(--display); font-size: 0.8rem; color: var(--ink-soft); }
+.ladder td:last-child { text-align: right; white-space: nowrap; }
+.ladder tr.self td { background: rgba(243,210,122,0.55); font-weight: 700; color: var(--ink); }
+.ladder tr.gap td { text-align: center; color: var(--ink-soft); padding: 0; }
+.ladder-note { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .trend-list button {
   width: 100%; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; gap: 0 0.5rem; align-items: center;
   padding: 0.35rem 0.5rem; margin-bottom: 3px; text-align: left; color: var(--ink);
@@ -444,7 +459,6 @@ a.src-name:hover { color: #a33b25; }
   background: linear-gradient(180deg, var(--wood-light), var(--wood-dark)); border: 1px solid var(--bronze-dark);
 }
 .presets button:hover { color: var(--bronze-light); }
-.link-btn { margin-left: auto; background: none; border: none; color: #6b2a1d; font-style: italic; text-decoration: underline dotted; }
 .trend-chart { position: relative; }
 .trend-chart svg { width: 100%; height: auto; display: block; }
 .trend-chart .grid { stroke: rgba(90,70,50,0.18); stroke-width: 1; }
@@ -458,7 +472,7 @@ a.src-name:hover { color: #a33b25; }
   background: #f6ecd2; border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
 }
 .chart-tip i { display: inline-block; width: 10px; height: 3px; margin-right: 0.35rem; vertical-align: middle; }
-.trend-table { max-height: 320px; overflow-y: auto; }
+.trend-table { max-height: 320px; flex: none; overflow-y: auto; margin-top: 0.4rem; }
 .trend-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .trend-table th { font-family: var(--display); font-size: 0.75rem; text-align: right; border-bottom: 2px solid var(--bronze-dark); padding: 0.2rem 0.4rem; position: sticky; top: 0; background: var(--parchment); }
 .trend-table td { text-align: right; padding: 0.15rem 0.4rem; border-bottom: 1px dotted rgba(90,70,50,0.35); }
@@ -467,8 +481,12 @@ a.src-name:hover { color: #a33b25; }
 code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); padding: 0 0.25rem; }
 
 @media (max-width: 800px) {
-  .trends-body { grid-template-columns: 1fr; grid-template-rows: 180px 1fr; }
-  .trend-list { border-right: none; border-bottom: 2px double var(--bronze-dark); }
+  /* Phone and tablet: the list sits on top, one line per figure, and the chart below it */
+  .trends-body { grid-template-columns: 1fr; grid-template-rows: 38% 1fr; }
+  .trend-side { border-right: none; border-bottom: 2px double var(--bronze-dark); }
+  .trend-list button { grid-template-rows: auto; }
+  .tl-rank { grid-row: 1; }
+  .trend-list .spark, .trend-list .delta { display: none; }
 }
 
 .climate svg { width: 100%; height: auto; display: block; }
@@ -1231,4 +1249,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .battle-box .battle-box-label td { padding: 0.25rem 0.3rem 0; text-align: center; font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border-left: 0; border-top: 1px solid rgba(90,70,50,0.18); }
 @media (max-width: 700px) {
   .ledger-toll div { grid-template-columns: 5.6rem 1fr; }
+}
+
+/* The trends window shares .panel-inner with the ledger sheet, which sizes to its content on phones */
+@media (max-width: 700px) {
+  .trends-window.panel-inner { height: 100dvh; max-height: 100%; }
 }
