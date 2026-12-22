@@ -127,7 +127,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb / Csa',
+          value: 'Oceanic, Mediterranean, Mountain',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) over most of the country, e.g. Paris and Brittany; hot-summer Mediterranean (Csa) on the Riviera and in Languedoc; humid continental and highland types in the east and Alps.',
           source: KOPPEN,

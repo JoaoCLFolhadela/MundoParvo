@@ -100,9 +100,9 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental inland, Mediterranean coast',
+          value: 'Continental, Mediterranean, Mountain',
           confidence: 'estimate',
-          note: 'Most of the country is temperate oceanic or humid subtropical (Cfb/Cfa); the central and southern coast is Mediterranean (Csa/Csb); the high Dinaric peaks are cold.',
+          note: 'Inland is rainy all year with cold winters (Köppen Cfb/Cfa); the central and southern coast is Mediterranean (Csa/Csb); the high Dinaric peaks are cold mountain climate.',
           source: WIKI_CLIMATE,
         },
         {

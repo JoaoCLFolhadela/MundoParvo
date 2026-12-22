@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental',
           confidence: 'estimate',
           note: 'Warm summers and moderate winters (Factbook); the south is drier and warmer, almost steppe, and the northern hills cooler and wetter.',
           source: FACTBOOK,

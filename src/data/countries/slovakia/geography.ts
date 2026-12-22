@@ -88,8 +88,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Temperate continental',
-          confidence: 'official',
+          value: 'Continental, Mountain',
+          confidence: 'estimate',
           note: 'Temperate with cool summers and cold, cloudy, humid winters (Factbook); the warm Danube lowlands differ sharply from the Tatras, where it turns alpine.',
           source: FACTBOOK,
         },

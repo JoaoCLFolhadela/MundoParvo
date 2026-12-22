@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Temperate south, subarctic north',
+          value: 'Subarctic, Continental, Oceanic',
           confidence: 'estimate',
           note: 'The Gulf Stream keeps the south and the coast milder than other places at this latitude. The north (Lapland) has a subarctic climate and the mountains tundra.',
           source: FACTBOOK,

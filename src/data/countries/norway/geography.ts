@@ -35,7 +35,7 @@ export const geography: Geography = {
       intro:
         'Milder than its latitude suggests, thanks to the North Atlantic Current: temperate and wet on the west coast, colder and drier inland, tundra and polar nights in the far north.',
       stats: [
-        { label: 'Type', value: 'Oceanic coast, subarctic and tundra inland and north', confidence: 'estimate', note: 'Factbook: temperate along the coast, colder interior with colder summers, rainy year round on the west coast, arctic tundra in the north.', source: FACTBOOK },
+        { label: 'Type', value: 'Subarctic, Oceanic, Tundra', confidence: 'estimate', note: 'Factbook: temperate along the coast, colder interior with colder summers, rainy year round on the west coast, arctic tundra in the north.', source: FACTBOOK },
         { label: 'Mean temperature', value: '7.0 °C', year: '1991–2020', confidence: 'estimate', note: 'Daily mean at Oslo Blindern. The Arctic is far colder; Bergen on the west coast is milder in winter.', source: WIKI_OSLO },
         { label: 'Rainfall', value: '835 mm', year: '1991–2020', confidence: 'estimate', note: 'Yearly average at Oslo Blindern. Bergen on the west coast gets over 2,000 mm.', source: WIKI_OSLO },
         { label: 'Record high', value: '35.6 °C', confidence: 'official', note: 'Nesbyen in Buskerud. The date was not checked on the source page. Oslo Blindern’s record is 35.0 °C (July).', source: WIKI_CLIMATE },

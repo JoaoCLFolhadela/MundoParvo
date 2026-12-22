@@ -100,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental',
           confidence: 'estimate',
           note: 'Köppen Dfb (warm summer, no dry season) over most of the country; the coast is milder and more maritime.',
           source: FACTBOOK,

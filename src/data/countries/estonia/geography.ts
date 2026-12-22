@@ -92,7 +92,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental',
           confidence: 'estimate',
           note: 'Cold, snowy winters and mild summers; the Baltic softens the coast and the islands. The Factbook calls it maritime, with wet, moderate winters and cool summers.',
           source: WIKI_CLIMATE,

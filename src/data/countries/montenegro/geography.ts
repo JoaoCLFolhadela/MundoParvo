@@ -44,7 +44,7 @@ export const geography: Geography = {
       title: 'Climate',
       intro: 'Mediterranean on the coast and around Podgorica, with hot dry summers; alpine in the mountains, where winters bring heavy snow. The Bay of Kotor is among the wettest places in Europe.',
       stats: [
-        { label: 'Type', value: 'Mediterranean, alpine inland', confidence: 'official', note: 'Hot dry summers and autumns and relatively cold winters with heavy snowfalls inland (Factbook).', source: FACTBOOK },
+        { label: 'Type', value: 'Mountain, Mediterranean', confidence: 'estimate', note: 'Hot dry summers and autumns and relatively cold winters with heavy snowfalls inland (Factbook).', source: FACTBOOK },
         { label: 'Mean temperature', value: '16.9 °C', year: '1991–2020', confidence: 'computed', note: 'Podgorica: the mean of the daily maximum (22.1 °C) and minimum (11.6 °C). The mountain town of Žabljak (1,456 m) averages only 6.3 °C.', source: WIKI_PODGORICA },
         { label: 'Rainfall', value: '1,693 mm', year: '1991–2020', confidence: 'estimate', note: 'Yearly total at Podgorica, with a dry summer and wet autumn and winter. Wikipedia’s text gives 1,659 mm. Žabljak gets 1,505 mm and some Bay of Kotor stations more than 4,000 mm.', source: WIKI_PODGORICA },
         { label: 'Record high', value: '44.8 °C', year: '2007', confidence: 'estimate', note: 'Podgorica, August 2007 (record in the 1947–present series).', source: WIKI_PODGORICA },
