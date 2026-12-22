@@ -148,8 +148,8 @@ export const shared: Record<string, Stat> = {
   "Education spending": {
     "label": "Education spending",
     "indicator": "education",
-    "value": "5.1% of GDP",
-    "year": "2025",
+    "value": "4.9% of GDP",
+    "year": "2023",
     "confidence": "official",
     "source": {
       "name": "World Bank (SE.XPD.TOTL.GD.ZS)",

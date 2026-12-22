@@ -159,8 +159,8 @@ export const shared: Record<string, Stat> = {
   "Health spending": {
     "label": "Health spending",
     "indicator": "health",
-    "value": "9.9% of GDP",
-    "year": "2024",
+    "value": "9.3% of GDP",
+    "year": "2023",
     "confidence": "official",
     "note": "Public and private together.",
     "source": {

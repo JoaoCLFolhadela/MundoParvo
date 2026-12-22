@@ -28,8 +28,8 @@ const WB = [
   { key: 'rain', code: 'AG.LND.PRCP.MM', label: 'Rainfall', unit: 'mm', group: 'Geography', latestOnly: true },
   { key: 'murder', code: 'VC.IHR.PSRC.P5', label: 'Murder rate', unit: 'per100k', group: 'Population' },
   { key: 'military', code: 'MS.MIL.XPND.GD.ZS', label: 'Military spending', unit: 'pctGdp', group: 'Economy' },
-  { key: 'education', code: 'SE.XPD.TOTL.GD.ZS', label: 'Education spending', unit: 'pctGdp', group: 'Economy' },
-  { key: 'health', code: 'SH.XPD.CHEX.GD.ZS', label: 'Health spending', unit: 'pctGdp', group: 'Economy' },
+  { key: 'education', code: 'SE.XPD.TOTL.GD.ZS', label: 'Education spending', unit: 'pctGdp', group: 'Economy', broadYears: true },
+  { key: 'health', code: 'SH.XPD.CHEX.GD.ZS', label: 'Health spending', unit: 'pctGdp', group: 'Economy', broadYears: true },
 ];
 /** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
 const OWID = [
@@ -52,6 +52,18 @@ const DEM_PER_EUR = 1.95583;
 const CURRENCY_CSV = 'https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv';
 
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+
+/**
+ * Drops the newest years while only a few countries have reported them: a rank among the early
+ * reporters would call a country 1st in the world when the leaders are simply not in yet.
+ */
+function broadYears(series) {
+  const count = {};
+  for (const pts of Object.values(series)) for (const [y] of pts) count[y] = (count[y] ?? 0) + 1;
+  const most = Math.max(...Object.values(count));
+  const last = Math.max(...Object.keys(count).map(Number).filter((y) => count[y] >= most * 0.75));
+  return Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.filter(([y]) => y <= last)]).filter(([, pts]) => pts.length));
+}
 
 /** Keep only each country's latest point (for long-term averages repeated every year). */
 const lastPoint = (series) => Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.slice(-1)]));
@@ -177,6 +189,7 @@ async function main() {
       if (ind.usd) throw new Error(`${ind.key} needs exchange rates: run the full script`);
       let series = await worldBankRows(ind.code);
       if (ind.latestOnly) series = lastPoint(series);
+      if (ind.broadYears) series = broadYears(series);
       snapshot.indicators[ind.key] = {
         label: ind.label, unit: ind.unit, group: ind.group,
         source: { name: `World Bank (${ind.code})`, url: `https://data.worldbank.org/indicator/${ind.code}` },
@@ -246,6 +259,7 @@ async function main() {
   async function addWorldBank(ind) {
     let series = await worldBankRows(ind.code);
     if (ind.latestOnly) series = lastPoint(series);
+    if (ind.broadYears) series = broadYears(series);
     indicators[ind.key] = {
       label: ind.label, unit: ind.unit, group: ind.group,
       source: ind.usd
