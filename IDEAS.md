@@ -25,10 +25,17 @@ Source candidates: UBS Global Wealth Report (yearly, about 56 markets with full 
 World Inequality Database (wid.world, net personal wealth per adult, most countries).
 
 ## Famous people layer (God mode)
-A God mode layer showing the most famous people from each country (not started yet).
-Open questions: which category tab it lives in (People or Culture), how "famous" is measured
-(e.g. Wikipedia page views or number of language editions, as in MIT's Pantheon dataset),
-and whether the map shows one name per country or pins at birthplaces with a short card on hover.
+The best-known person of each country, for the whole world (on hold since 22 Dec 2026).
+- Wanted look, from a map João saw: the person's photo or painting cut to the shape of their country.
+  Proposed: an SVG clip per country outline, with a small round portrait, shown on zoom, for countries
+  too small or thin for a face. Check map speed and download size on a phone.
+- Picks: the Pantheon dataset covers the job without Wikipedia lookups
+  (`https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2`, columns
+  `bplace_country`, `hpi` = historical popularity, `l` = language editions, `non_en_page_views`).
+  It is subjective, so allow hand overrides and maybe list runners-up on the card. Watch for noise
+  (e.g. David Woodard for the USA by language count) and for countries of birth that differ from how
+  people are identified (Kant is listed under Russia).
+- Portraits: free-licence pictures only, with credits. Not fetched yet.
 
 ## Rain layer (God mode)
 Done: Land › Rainfall (World Bank long-term average, mm a year). Next: a finer picture layer
