@@ -66,6 +66,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Italy does not record ethnicity. The bar and counts use citizenship (Istat), and most people share one national identity, with historic minorities in the border regions: German speakers in South Tyrol, French speakers in Aosta Valley, Slovenes near Trieste, Ladin, Friulian and Sardinian speakers, and old Albanian (Arb\u00ebresh) and Greek villages in the south.',

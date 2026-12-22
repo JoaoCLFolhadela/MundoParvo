@@ -76,6 +76,15 @@ export const population: StatSection[] = [
       ],
     },
     {
+      title: 'Safety & fairness',
+      stats: [
+        shared['Murder rate'],
+        shared['Rich–poor gap'],
+        shared['House price rise'],
+        shared['Clean government'],
+      ],
+    },
+    {
       title: 'Peoples',
       intro:
         "Portugal's census does not record ethnicity. Residents are counted by nationality, and naturalised citizens count as Portuguese. INE estimates and AIMA's residence-permit register give slightly different numbers.",

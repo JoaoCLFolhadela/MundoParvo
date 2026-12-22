@@ -122,6 +122,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Ukraine publishes no citizenship split and no census since 2001. The bar shows the 2001 census by self-declared nationality (the census asked nationality, meaning ethnic belonging, not citizenship). The foreign-resident counts are small: most foreign-born people are Soviet-era migrants who stayed after 1991. Russian and Ukrainian are both widely spoken, and national identity has strengthened since 2014.',

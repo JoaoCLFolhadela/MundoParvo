@@ -80,6 +80,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Malta’s population is Maltese in language and Catholic in tradition, but nearly a third of residents are now foreign nationals who came to work since the 2000s. Eurostat does not itemise nationalities for so small a country, so the five-name list uses the 2021 census.',

@@ -1,7 +1,7 @@
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -37,7 +37,8 @@ export interface IndicatorData {
 export type IndicatorKey =
   | 'gdp' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
   | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'rain' | 'hdi' | 'happiness'
-  | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson';
+  | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson'
+  | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment';
 
 let cache: Promise<IndicatorData | null> | null = null;
 
@@ -60,7 +61,7 @@ export const latest = (s?: Point[]) => (s && s.length ? s[s.length - 1] : undefi
 export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => p[0] === year)?.[1];
 
 /** Indicators where less is better: the lowest value ranks 1st (least debt, fewest out of work). */
-export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'poverty']);
+export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'murder', 'gap', 'co2', 'housePrices', 'poverty']);
 
 /** Rank of a country among real countries (aggregates excluded) for one year: highest value = 1, or lowest for LOWER_IS_BETTER. */
 export function rankIn(data: IndicatorData, key: string, iso3: string, year: number) {
@@ -144,6 +145,11 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} per capita`;
     case 'celsius': return `${v.toFixed(1)} °C`;
     case 'kcal': return `${Math.round(v).toLocaleString('en-GB')} kcal`;
+    case 'per100k': return short ? v.toFixed(1) : `${v.toFixed(1)} per 100,000`;
+    case 'times': return short ? `${v.toFixed(1)}×` : `${v.toFixed(1)} times`;
+    case 'co2': return short ? `${v.toFixed(1)} t` : `${v.toFixed(1)} tonnes`;
+    case 'score100': return short ? v.toFixed(0) : `${v.toFixed(0)} out of 100`;
+    case 'rise': { const t = `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}%`; return short ? t : `${t} since 2015`; }
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);
   }

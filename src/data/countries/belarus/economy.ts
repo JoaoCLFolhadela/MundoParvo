@@ -68,6 +68,14 @@ export const economy: StatSection[] = [
     ],
   },
   {
+    title: 'Spending',
+    stats: [
+      shared['Military spending'],
+      shared['Education spending'],
+      shared['Health spending'],
+    ],
+  },
+  {
     title: 'Industry & trade',
     stats: [],
     bars: [
@@ -106,6 +114,7 @@ export const economy: StatSection[] = [
       { label: 'Power per capita', indicator: 'powerPerPerson', value: '5,059 kWh', year: '2024', confidence: 'computed', note: 'Electricity generated divided by residents.', source: OWID_ENERGY },
       { label: 'Renewable electricity', indicator: 'renewableShare', value: '3.1%', year: '2024', confidence: 'official', note: 'Share of electricity generated: bioenergy 1.2%, hydro 0.9%, solar 0.6%, wind 0.4%. Among the lowest in Europe.', source: OWID_ENERGY },
       { label: 'Energy use per capita', indicator: 'energyPerPerson', value: '35,230 kWh', year: '2024', confidence: 'computed', note: 'All primary energy (power, heating, transport fuel), divided by residents.', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+      shared['CO2 per capita'],
       { label: 'Top power source', value: 'Gas, 58.9%', year: '2024', confidence: 'official', note: 'Nuclear followed with 34.2%, then oil 3.7%, bioenergy 1.2%, hydro 0.9%, solar 0.6% and wind 0.4%. Almost all the gas is imported from Russia.', source: OWID_ENERGY },
       { label: 'Nuclear reactors', value: '2', year: '2025', confidence: 'official', note: 'Both at the Astravets (Belarusian) plant near the Lithuanian border, built by Russia’s Rosatom: unit 1 started in 2020, unit 2 in 2023, 2.22 GW net. Lithuania and others objected to its siting.', source: FACTBOOK },
       { label: 'Power imports', value: 'Net exporter', year: '2024', confidence: 'computed', note: 'Net exports of 0.6 TWh against 45.2 TWh used.', source: OWID_ENERGY },

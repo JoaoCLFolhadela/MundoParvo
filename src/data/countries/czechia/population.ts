@@ -74,6 +74,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Czechia is one of Europe’s most homogeneous countries, but since 2022 it has taken in more refugees per head than almost any other. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way. The 2021 census let people give Czech, Moravian or Silesian nationality.',

@@ -79,6 +79,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Norway counts immigration by country of birth and background, not by ethnicity. The Sámi, the Arctic Indigenous people of the north, number around 60,000 (Factbook), and Kvens and Roma are other recognised national minorities. SSB counted 987,120 immigrants and 238,507 people born in Norway to immigrant parents on 1 January 2026. The bar and the five groups below use Eurostat’s citizenship figures.',

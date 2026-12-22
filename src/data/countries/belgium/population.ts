@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Belgium does not record ethnicity or mother tongue. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way. The main divide is linguistic: Dutch-speaking Flanders in the north, French-speaking Wallonia in the south, bilingual Brussels, and a small German-speaking community in the east.',

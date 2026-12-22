@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'The bar and counts use citizenship and country of birth (Eurostat). About a quarter of residents have a Russian-speaking background, a legacy of Soviet-era settlement: 28.5% name Russian as their first language (2021 census). Many people in Estonia hold "undetermined citizenship" (grey passports) and are neither Estonian nor Russian citizens.',

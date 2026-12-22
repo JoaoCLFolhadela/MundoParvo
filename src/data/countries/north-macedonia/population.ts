@@ -74,6 +74,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'North Macedonia counts ethnicity, not citizenship, in its census, and almost every resident is a citizen. The bar below therefore shows the 2021 census ethnic groups: Macedonians, a large Albanian minority in the west and north-west, Turks, Roma, Serbs and others. Foreigners are few and arrive mostly to study or work.',

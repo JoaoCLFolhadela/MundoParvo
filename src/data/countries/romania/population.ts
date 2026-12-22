@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Romania is overwhelmingly Romanian-speaking and Orthodox, with a Hungarian minority in Transylvania (6% of those who declared an ethnicity in 2021) and a Romani community officially counted at 3.4% but probably larger. The bar and counts below use citizenship and country of birth (Eurostat), which every EU country reports the same way.',

@@ -79,6 +79,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Iceland’s population was among the most uniform in Europe, descended from Norse settlers and Irish and Scottish people brought as slaves or wives in the 9th and 10th centuries. Since 2000 labour migration has changed that: nearly one resident in five was born abroad.',

@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Lithuania is the most homogeneous of the Baltic states: 84.6% Lithuanian by ethnicity at the 2021 census, with Polish (6.5%) and Russian (5.0%) minorities. The bar and counts below use citizenship and country of birth (Eurostat), which every EU country reports the same way. Since 2022 war refugees and workers from Ukraine and Belarus have become the largest foreign groups.',

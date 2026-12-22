@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Hungary is one of the EU’s most homogeneous countries: Hungarian speakers are 98.8% of the population in the Factbook. The Roma, a few percent by census and more by outside estimates, are the largest minority, and there are small German, Slovak, Romanian, Croatian and Serb communities. Hungarian minorities also live in neighbouring countries, a major theme in politics. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way.',

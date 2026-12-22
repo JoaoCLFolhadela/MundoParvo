@@ -84,6 +84,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Ireland’s census asks about citizenship, birthplace and ethnic or cultural background. The religion bar uses the April 2022 census, the latest full count. Citizenship and birthplace use Eurostat figures for 1 January 2025. Irish Travellers are recognised as an ethnic minority since 2017.',

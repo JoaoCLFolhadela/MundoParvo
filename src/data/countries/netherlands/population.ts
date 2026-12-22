@@ -83,6 +83,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       "The Netherlands does not record ethnicity. CBS groups people by country of origin (the person's own or parents' birth country): 12.86 million have a Dutch origin, and the largest other origins on 1 January 2026 were Türkiye 480,000, Morocco 437,000, Suriname 370,000 and Indonesia 348,000. The bar and the born-abroad count use Eurostat's citizenship and country-of-birth figures, which every EU country reports the same way.",

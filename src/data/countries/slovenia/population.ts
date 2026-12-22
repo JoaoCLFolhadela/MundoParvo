@@ -94,6 +94,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Slovenia is 83% ethnic Slovene in the last census that asked (2002). Italian and Hungarian minorities are autochthonous and each has a reserved seat in parliament; Roma are also recognised. The largest foreign groups are from the former Yugoslavia.',

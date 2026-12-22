@@ -79,6 +79,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Croatia is overwhelmingly Croat: the 2021 census counted 91.6% Croats and 3.2% Serbs, the largest minority. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way. Foreign workers for tourism, building and care have swelled the foreign population in recent years.',

@@ -77,6 +77,15 @@ export const population: StatSection[] = [
       ],
     },
     {
+      title: 'Safety & fairness',
+      stats: [
+        shared['Murder rate'],
+        shared['Rich–poor gap'],
+        shared['House price rise'],
+        shared['Clean government'],
+      ],
+    },
+    {
       title: 'Peoples',
       intro:
         "Germany does not record ethnicity. Destatis counts origin by 'immigration history' (Einwanderungsgeschichte): people who moved to Germany since 1950, or whose parents both did. The bar and the born-abroad count use Eurostat's citizenship and country-of-birth figures, which every EU country reports the same way.",

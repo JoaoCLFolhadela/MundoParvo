@@ -75,6 +75,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Spain does not record ethnicity. The bar and counts use citizenship and country of birth (Eurostat), which every EU country reports the same way. The main divide is regional and linguistic: Castilian Spanish is spoken everywhere, while Catalan, Galician and Basque are co-official in their regions. The largest immigrant groups come from Morocco and Latin America.',

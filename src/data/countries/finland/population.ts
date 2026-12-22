@@ -87,6 +87,15 @@ export const population: StatSection[] = [
     ],
   },
   {
+    title: 'Safety & fairness',
+    stats: [
+      shared['Murder rate'],
+      shared['Rich–poor gap'],
+      shared['House price rise'],
+      shared['Clean government'],
+    ],
+  },
+  {
     title: 'Peoples',
     intro:
       'Finland records language and citizenship, not ethnicity. Finnish speakers are about 86%, Swedish speakers 5%, and the Sámi, the Indigenous people of Lapland, number around 10,000. Foreign-language speakers have grown to about one in ten.',

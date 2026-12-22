@@ -26,6 +26,10 @@ const WB = [
   { key: 'forest', code: 'AG.LND.FRST.ZS', label: 'Forest cover', unit: 'pctLand', group: 'Geography' },
   // A long-term average the World Bank repeats every year, not a yearly measurement
   { key: 'rain', code: 'AG.LND.PRCP.MM', label: 'Rainfall', unit: 'mm', group: 'Geography', latestOnly: true },
+  { key: 'murder', code: 'VC.IHR.PSRC.P5', label: 'Murder rate', unit: 'per100k', group: 'Population' },
+  { key: 'military', code: 'MS.MIL.XPND.GD.ZS', label: 'Military spending', unit: 'pctGdp', group: 'Economy' },
+  { key: 'education', code: 'SE.XPD.TOTL.GD.ZS', label: 'Education spending', unit: 'pctGdp', group: 'Economy' },
+  { key: 'health', code: 'SH.XPD.CHEX.GD.ZS', label: 'Health spending', unit: 'pctGdp', group: 'Economy' },
 ];
 /** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
 const OWID = [
@@ -33,6 +37,10 @@ const OWID = [
     source: { name: 'UNDP Human Development Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/human-development-index' } },
   { key: 'happiness', slug: 'happiness-cantril-ladder', column: 'cantril_ladder_score', label: 'Happiness', unit: 'score', group: 'Population',
     source: { name: 'World Happiness Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' } },
+  { key: 'co2', slug: 'co-emissions-per-capita', column: 'emissions_total_per_capita', label: 'CO2 per capita', unit: 'co2', group: 'Energy',
+    source: { name: 'Global Carbon Project (fossil fuels and industry), via Our World in Data', url: 'https://ourworldindata.org/grapher/co-emissions-per-capita' } },
+  { key: 'cleanGovernment', slug: 'corruption-perceptions-index', column: 'cpi_score', label: 'Clean government', unit: 'score100', group: 'Population',
+    source: { name: 'Transparency International Corruption Perceptions Index, via Our World in Data', url: 'https://ourworldindata.org/grapher/corruption-perceptions-index' } },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
 
@@ -82,6 +90,83 @@ async function main() {
     return series;
   }
 
+  // Rich–poor gap: what the richest fifth earn for each unit the poorest fifth earn
+  async function addGap() {
+    const top = await worldBankRows('SI.DST.05TH.20');
+    const bottom = await worldBankRows('SI.DST.FRST.20');
+    const series = {};
+    for (const [iso, pts] of Object.entries(top)) {
+      const low = new Map(bottom[iso] ?? []);
+      const ratio = pts.filter(([y]) => low.get(y) > 0).map(([y, v]) => [y, Math.round((v / low.get(y)) * 10) / 10]);
+      if (ratio.length) series[iso] = ratio;
+    }
+    indicators.gap = {
+      label: 'Rich–poor gap', unit: 'times', group: 'Population',
+      source: { name: 'World Bank (SI.DST.05TH.20 ÷ SI.DST.FRST.20)', url: 'https://data.worldbank.org/indicator/SI.DST.05TH.20' },
+      series,
+    };
+    console.log(`gap: ${Object.keys(series).length} countries`);
+  }
+
+  // House prices: Eurostat's yearly index (2015 = 100). One dataset has Greece and the EU only,
+  // the other adds Iceland, Norway and others, so both are read.
+  async function addHousePrices() {
+    const iso2to3 = Object.fromEntries(list.map((c) => [c.iso2Code, c.id]));
+    Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', EU27_2020: 'EUU' });
+    const series = {};
+    for (const query of ['tipsho20?unit=I15_A_AVG', 'prc_hpi_a?unit=I15_A_AVG&purchase=TOTAL']) {
+      const js = await getJson(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${query}&format=JSON&sinceTimePeriod=2015`);
+      // Only geo and time have more than one category, so the flat index is geo × years + year
+      const geo = js.dimension.geo.category.index;
+      const time = js.dimension.time.category.index;
+      for (const [code, g] of Object.entries(geo)) {
+        const iso3 = iso2to3[code];
+        if (!iso3 || series[iso3] || (!(iso3 in countries) && !(iso3 in KEEP_AGGREGATES))) continue;
+        const pts = Object.entries(time)
+          .map(([year, t]) => [Number(year), js.value[g * Object.keys(time).length + t]])
+          .filter(([y, v]) => y <= TO && v !== undefined)
+          .map(([y, v]) => [y, Math.round((v - 100) * 10) / 10])
+          .sort((a, b) => a[0] - b[0]);
+        // A series that stopped years ago (the UK, after leaving the EU) would compare badly
+        if (pts.length && pts.at(-1)[0] >= TO - 2) series[iso3] = pts;
+      }
+    }
+    indicators.housePrices = {
+      label: 'House price rise', unit: 'rise', group: 'Population', europeOnly: true,
+      source: { name: 'Eurostat house price index (prc_hpi_a, tipsho20)', url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_a/default/table' },
+      series,
+    };
+    console.log(`housePrices: ${Object.keys(series).length} countries (Eurostat)`);
+  }
+
+  async function addOwid(ind) {
+    const res = await fetch(`https://ourworldindata.org/grapher/${ind.slug}.csv?v=1&csvType=full&useColumnShortNames=true`, {
+      headers: { 'user-agent': 'mundoparvo-data-script' },
+    });
+    if (!res.ok) {
+      console.warn(`${ind.key}: Our World in Data unavailable (${res.status}), skipped.`);
+      return;
+    }
+    const [head, ...rows] = (await res.text()).trim().split('\n');
+    // Entity names can hold commas inside quotes, so read code/year/value from the right-hand columns
+    const cols = head.split(',');
+    const ci = cols.indexOf('code');
+    const yi = cols.indexOf('year');
+    const vi = cols.indexOf(ind.column);
+    const series = {};
+    for (const line of rows) {
+      const cells = line.match(/("[^"]*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
+      const code = cells[ci];
+      const year = Number(cells[yi]);
+      const v = cells[vi];
+      if (!(code in countries) || v === '' || year < FROM || year > TO) continue;
+      (series[code] ??= []).push([year, round(v)]);
+    }
+    for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
+    indicators[ind.key] = { label: ind.label, unit: ind.unit, group: ind.group, source: ind.source, series };
+    console.log(`${ind.key}: ${Object.keys(series).length} countries (OWID)`);
+  }
+
   if (ONLY) {
     const snapshot = JSON.parse(await readFile(OUT, 'utf8'));
     for (const ind of IMF.filter((i) => ONLY.includes(i.key))) {
@@ -99,6 +184,13 @@ async function main() {
       };
       console.log(`${ind.key}: ${Object.keys(series).length} countries`);
     }
+    for (const ind of OWID.filter((i) => ONLY.includes(i.key))) {
+      await addOwid(ind);
+      if (indicators[ind.key]) snapshot.indicators[ind.key] = indicators[ind.key];
+    }
+    if (ONLY.includes('gap')) await addGap();
+    if (ONLY.includes('housePrices')) await addHousePrices();
+    for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
     await writeFile(OUT, JSON.stringify(snapshot));
     console.log(`Updated ${OUT.pathname}`);
     return;
@@ -272,33 +364,9 @@ async function main() {
 
   for (const ind of IMF) await addImfDebt(ind);
 
-  for (const ind of OWID) {
-    const res = await fetch(`https://ourworldindata.org/grapher/${ind.slug}.csv?v=1&csvType=full&useColumnShortNames=true`, {
-      headers: { 'user-agent': 'mundoparvo-data-script' },
-    });
-    if (!res.ok) {
-      console.warn(`${ind.key}: Our World in Data unavailable (${res.status}), skipped.`);
-      continue;
-    }
-    const [head, ...rows] = (await res.text()).trim().split('\n');
-    // Entity names can hold commas inside quotes, so read code/year/value from the right-hand columns
-    const cols = head.split(',');
-    const ci = cols.indexOf('code');
-    const yi = cols.indexOf('year');
-    const vi = cols.indexOf(ind.column);
-    const series = {};
-    for (const line of rows) {
-      const cells = line.match(/("[^"]*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
-      const code = cells[ci];
-      const year = Number(cells[yi]);
-      const v = cells[vi];
-      if (!(code in countries) || v === '' || year < FROM || year > TO) continue;
-      (series[code] ??= []).push([year, round(v)]);
-    }
-    for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
-    indicators[ind.key] = { label: ind.label, unit: ind.unit, group: ind.group, source: ind.source, series };
-    console.log(`${ind.key}: ${Object.keys(series).length} countries (OWID)`);
-  }
+  for (const ind of OWID) await addOwid(ind);
+  await addGap();
+  await addHousePrices();
 
   await mkdir(new URL('.', OUT), { recursive: true });
   const out = { generatedAt: new Date().toISOString().slice(0, 10), countries, aggregates: KEEP_AGGREGATES, fx, indicators };
