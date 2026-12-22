@@ -45,6 +45,18 @@ projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live i
 `npm run energy` downloads electricity and energy series and each country's power mix (Our World in Data,
 CC BY 4.0) and the nuclear reactor list (GeoNuclearData, ODbL) into `src/data/generated/energy.json`.
 
+## Refresh everything
+
+`npm run refresh` runs the fetch scripts that can change (world series, energy, diet, religion), rewrites every
+country's `shared.ts`, moves the ledger figures that were copied from a world series, then runs the check and the
+gaps report. A source that fails or comes back thin keeps its old data. Add `-- --dry-run` to see what would
+change, `-- --geo` for cities, time zones and sea zones, `-- --density` for the population layer. The report is in
+`.cache/refresh-report.md`; exit code 0 is clean, 2 means some source was kept old, 1 means the check failed.
+
+It does not research anything: hand-written ledger rows, notes, leaders, companies, laws, photos, curiosities and
+map pins stay as they are. The **Refresh data** workflow on GitHub runs it on demand and opens a pull request;
+its weekly schedule is written but commented out.
+
 ## Deploy
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).

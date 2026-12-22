@@ -8,6 +8,7 @@
     "build": "npm run check && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "refresh": "node scripts/refresh.mjs",
     "data": "node scripts/fetch-indicators.mjs",
     "cities": "node scripts/fetch-cities.mjs",
     "scaffold": "node scripts/scaffold-shared.mjs",

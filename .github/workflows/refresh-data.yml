@@ -1,0 +1,57 @@
+name: Refresh data
+
+# Runs `npm run refresh` and opens a pull request with whatever changed. Nothing reaches the site until
+# that pull request is merged. Started by hand only; to run it every week, uncomment the schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      options:
+        description: 'Extra options, e.g. --geo --density'
+        required: false
+        default: ''
+  # schedule:
+  #   - cron: '0 6 * * 1' # Mondays 06:00 UTC ('0 6 * * *' for daily)
+
+# Opening the pull request also needs: Settings > Actions > General >
+# "Allow GitHub Actions to create and approve pull requests".
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh
+        env:
+          OPTIONS: ${{ inputs.options }}
+        run: |
+          status=0
+          npm run refresh -- $OPTIONS || status=$?
+          # 2 = a source was unreachable and its old data was kept: still worth a pull request
+          [ "$status" -eq 0 ] || [ "$status" -eq 2 ]
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$(git status --porcelain)" ] || { echo "Nothing changed."; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B data-refresh
+          git add -A
+          git commit -m "Refresh data ($(date -u +%F))"
+          git push -f origin data-refresh
+          if [ -z "$(gh pr list --head data-refresh --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head data-refresh --title "Refresh data" --body-file .cache/refresh-report.md
+          else
+            gh pr edit data-refresh --body-file .cache/refresh-report.md
+          fi
