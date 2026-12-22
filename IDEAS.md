@@ -14,6 +14,14 @@ outer space. Are you sure about that?", then leaves the Earth, one level at a ti
 It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
 the Earth and out into space.
 Tracker (what goes in each level, data sources, status): https://claude.ai/artifact/XAj16jeWJrfDKDm1DuWkjF
+Look and shape (ideas, nothing decided):
+- In space the interface changes colour, from red and gold to space black, blue and cyan.
+- Space probably has to be 3D. The world map stays 2D, because its simplicity is a main selling point.
+- Proposed: Three.js for space only, loaded when someone leaves Earth, with the flat map folding into a globe.
+- Proposed: the ISS and similar objects as small glowing markers that face the viewer, bigger than true scale,
+  moving along a drawn orbit; tapping one opens a card and a close-up 3D model.
+- Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
+
 To check before building: speed on phones, and whether the data may be used if the app ever earns money.
 
 ## History as eras
