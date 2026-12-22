@@ -1,6 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
+const WIKI_HEAT_2026: Source = {
+  name: 'Wikipedia: 2026 European heatwaves (citing BelTA)',
+  url: 'https://en.wikipedia.org/wiki/2026_European_heatwaves',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Belarus (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json',
@@ -40,10 +44,10 @@ export const geography: Geography = {
       intro:
         'Between continental and maritime: cold, snowy winters and cool, moist summers. Weather stations disagree little across the flat country, so Minsk stands for the whole.',
       stats: [
-        { label: 'Type', value: 'Humid continental', confidence: 'estimate', note: 'Cold winters, cool and moist summers; transitional between continental and maritime (Factbook).', source: FACTBOOK },
+        { label: 'Type', value: 'Continental', confidence: 'estimate', note: 'Cold winters, cool and moist summers; transitional between continental and maritime (Factbook).', source: FACTBOOK },
         { label: 'Mean temperature', value: '7.4 °C', year: '2020', confidence: 'computed', note: 'Minsk, mean of monthly highs and lows in 1991–2020 normals; the capital is a few tenths warmer than the countryside.', source: WIKI_MINSK },
         { label: 'Rainfall', value: '686 mm', year: '2020', confidence: 'estimate', note: 'Minsk, 1991–2020 normals. The country averages 550–700 mm a year; Navahrudak in the west is wettest at 769 mm.', source: WIKI_MINSK },
-        { label: 'Record high', value: '35.8 °C', confidence: 'estimate', note: 'Minsk station record (June and August); a national record from another station was not verified and may be higher.', source: WIKI_MINSK },
+        { label: 'Record high', value: '40.4 °C', year: '2026', confidence: 'estimate', note: 'Pinsk, 29 June 2026, the first time Belarus passed 40 °C.', source: WIKI_HEAT_2026 },
         { label: 'Record low', value: '−39.1 °C', confidence: 'estimate', note: 'Minsk station record (January); a national record from another station was not verified and may be lower.', source: WIKI_MINSK },
         { label: 'Main hazard', value: 'Marshes & radiation', confidence: 'estimate', note: 'Large tracts of marshland flood; the southeast is still contaminated with fallout from the 1986 Chornobyl accident in neighbouring Ukraine.', source: FACTBOOK },
       ],

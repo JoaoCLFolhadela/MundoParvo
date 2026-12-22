@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur): Denmark has no national statutory minimum',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -71,7 +67,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Denmark has no statutory minimum wage. Unions and employers set pay floors sector by sector in collective agreements, which cover roughly four in five employees. In 2022 the EU adopted a minimum-wage directive that Denmark and Sweden contested; the EU Court of Justice annulled parts of it in 2025.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€4,310', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of all employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Among the highest in the EU.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€6,125', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €73,500 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '11.8%', year: '2025', confidence: 'official', note: 'About 700,000 people below 60% of median income after transfers. Counting social exclusion and material deprivation too, 17.9% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

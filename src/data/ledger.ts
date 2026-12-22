@@ -1,4 +1,5 @@
 import { latest, rankIn, type IndicatorData } from './indicators';
+import { formatKm2, isLandlocked, type SeaZones } from './eez';
 import { ledgerStats } from './ledgerStats';
 import type { CountryProfile, StatSection } from './types';
 
@@ -112,6 +113,31 @@ function checkSections(where: string, got: StatSection[], want: SectionTemplate[
   }
 }
 
+/**
+ * The only words a climate "Type" may use, so countries can be compared. A country lists one to
+ * three, the one covering most of it first. The hover note carries the detail and Köppen codes.
+ * The list covers every Köppen group, so it also serves countries outside Europe:
+ * Tropical rainforest (Af); Tropical monsoon (Am); Tropical savanna (Aw/As); Desert (BW);
+ * Semi-arid (BS); Mediterranean (Cs); Subtropical = mild winters, hot humid summers (Cfa/Cwa);
+ * Oceanic = mild, no extremes, incl. tropical highlands (Cfb/Cfc/Cwb/Cwc); Continental = inland,
+ * cold winters and warm or hot summers (Da/Db, and inland Cfa/Cfb with frosty winters);
+ * Subarctic (Dc/Dd); Tundra (ET); Ice cap (EF); Mountain = high ground clearly colder than its
+ * surroundings.
+ */
+export const CLIMATE_TYPES = [
+  'Tropical rainforest', 'Tropical monsoon', 'Tropical savanna', 'Desert', 'Semi-arid',
+  'Mediterranean', 'Subtropical', 'Oceanic', 'Continental', 'Subarctic', 'Tundra', 'Ice cap', 'Mountain',
+];
+
+function checkClimate(sections: StatSection[], out: string[]) {
+  const type = sections.find((s) => s.title === 'Climate')?.stats?.find((x) => x.label === 'Type');
+  if (!type) return; // a missing row is already reported by checkSections
+  const parts = type.value.split(', ');
+  if (parts.length > 3 || new Set(parts).size !== parts.length || !parts.every((p) => CLIMATE_TYPES.includes(p))) {
+    out.push(`Land › Climate › Type: "${type.value}" must be 1–3 of ${CLIMATE_TYPES.join(', ')}`);
+  }
+}
+
 function checkSection(where: string, s: StatSection, t: SectionTemplate, out: string[]) {
   const labels = (s.stats ?? []).map((x) => x.label);
   if (!same(labels, t.stats)) {
@@ -137,6 +163,7 @@ export function checkLedger(c: CountryProfile): string[] {
   checkSections('Economy', c.economy, L.economy, out);
   checkSections('Population', c.population, L.population, out);
   checkSections('Land', c.geography.sections, L.geography, out);
+  checkClimate(c.geography.sections, out);
   checkSection('Culture › Customs', c.culture.customs, L.customs, out);
 
   const p = c.politics;
@@ -207,4 +234,11 @@ export function checkRanks(c: CountryProfile, data: IndicatorData): string[] {
     if (rank !== own) out.push(`${s.label}: shows ${s.value} (would be ${own}) but is ranked ${rank} on ${world} (${year})`);
   }
   return out;
+}
+
+/** The Sea zone row and the pill under the country's name must give the same figure (from eez.json). */
+export function checkSeaZone(c: CountryProfile, zones: SeaZones): string[] {
+  const row = c.geography.sections.flatMap((s) => s.stats ?? []).find((x) => x.label === 'Sea zone');
+  const want = isLandlocked(c.iso3) ? 'None' : zones[c.iso3] && formatKm2(zones[c.iso3].km2);
+  return row && want && !row.value.startsWith(want) ? [`Sea zone: shows ${row.value}, the pill shows ${want}`] : [];
 }

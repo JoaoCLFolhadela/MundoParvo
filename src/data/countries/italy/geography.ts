@@ -25,10 +25,6 @@ const WIKI_QUAKES: Source = {
   name: 'Wikipedia: List of earthquakes in Italy',
   url: 'https://en.wikipedia.org/wiki/List_of_earthquakes_in_Italy',
 };
-const EEZ_SRC: Source = {
-  name: 'Marine Regions, Maritime Boundaries v11 (Exclusive Economic Zones)',
-  url: 'https://www.marineregions.org/',
-};
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
@@ -69,10 +65,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '536,204 km²',
-          confidence: 'estimate',
+          value: '536,200 km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone as drawn in the Marine Regions dataset. Italy created its own EEZ only in 2021, so most of the central Mediterranean is still shared by median lines with neighbours and boundaries partly undecided.',
-          source: EEZ_SRC,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -104,14 +100,14 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
+          value: 'Mediterranean, Subtropical, Mountain',
           confidence: 'estimate',
           note: 'Köppen Csa along the coasts and in the south. The Po valley is humid subtropical (Cfa) or oceanic (Cfb), and the Alps are alpine (ET, Dfc) above the tree line.',
           source: WIKI_CLIMATE,
         },
         {
           label: 'Mean temperature',
-          value: '15.6 °C',
+          value: '16.4 °C',
           year: '1991\u20132020',
           confidence: 'estimate',
           note: 'Daily mean at Rome (Urbe), the reference station. Milan is about 13 °C, Palermo 18 °C and Bolzano 12 °C.',
@@ -119,10 +115,10 @@ export const geography: Geography = {
         },
         {
           label: 'Rainfall',
-          value: '800 mm',
+          value: '752 mm',
           year: '1991\u20132020',
           confidence: 'estimate',
-          note: 'Yearly average at Rome, rounded; most falls from October to December and summers are dry. The eastern Alps and the Ligurian hills receive over 1,500 mm.',
+          note: 'Yearly average at Rome (Urbe); most falls from October to December and summers are dry. The eastern Alps and the Ligurian hills receive over 1,500 mm.',
           source: WIKI_ROME,
         },
         {
@@ -194,10 +190,10 @@ export const geography: Geography = {
         },
         {
           label: 'Protected land',
-          value: '21.7%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Share of land under Natura 2000 or national protection, counted once, as reported by Eurostat; not re-checked for the latest release.',
+          value: '21.5%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Share of land under Natura 2000 or national protection, counted once, as reported by Eurostat.',
           source: EUROSTAT_PROTECTED,
         },
       ],
@@ -225,8 +221,8 @@ export const geography: Geography = {
     city: 'Rome (Urbe)',
     period: '1991\u20132020',
     source: WIKI_ROME,
-    highC: [12.9, 14.0, 16.5, 19.2, 24.0, 28.3, 31.4, 31.6, 27.1, 22.6, 17.2, 13.7],
-    lowC: [3.6, 4.0, 6.3, 8.9, 12.9, 16.8, 19.5, 19.7, 15.8, 12.4, 7.9, 4.8],
-    rainMm: [68, 63, 58, 80, 52, 29, 18, 31, 66, 106, 114, 78],
+    highC: [12.6, 13.8, 16.8, 20.0, 24.8, 29.5, 32.6, 32.7, 27.9, 22.8, 17.1, 13.2],
+    lowC: [3.2, 3.4, 5.6, 8.3, 12.5, 16.7, 19.3, 19.5, 15.9, 12.1, 7.7, 4.2],
+    rainMm: [65.6, 62.8, 58.6, 68.6, 56.9, 30.1, 19.8, 30.2, 64.9, 88.1, 108.2, 98.3],
   },
 };

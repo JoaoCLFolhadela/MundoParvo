@@ -2,6 +2,22 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
+const EUROSTAT_SIZE: Source = {
+  name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+};
+const EUROSTAT_GVA: Source = {
+  name: 'Eurostat (nama_10_a10), gross value added by sector, 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
+};
+const EUROSTAT_POWER: Source = {
+  name: 'Eurostat (nrg_cb_e), electricity imports, exports and production',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
+};
+const IMF_BALANCE: Source = {
+  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
+  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
+};
 const IMF_DEBT: Source = {
   name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
   url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
@@ -12,20 +28,12 @@ const SP_RATING: Source = {
   url: 'https://www.thestar.com.my/news/world/2026/08/05/sp-affirms-bih039s-b-rating-outlook-stable',
 };
 
-const FACTBOOK_BUDGET: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026), Economy: budget',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json',
-};
 
 const CBBH: Source = {
   name: 'Central Bank of Bosnia and Herzegovina, currency board',
   url: 'https://www.cbbh.ba/',
 };
 
-const WB_STRUCTURE: Source = {
-  name: 'World Bank (NV.AGR.TOTL.ZS, NV.IND.MANF.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS), 2025',
-  url: 'https://data.worldbank.org/country/bosnia-and-herzegovina',
-};
 
 const WB_EXPORTS: Source = {
   name: 'World Bank (TX.VAL.MANF.ZS.UN and related merchandise export shares), 2025',
@@ -42,10 +50,6 @@ const FACTBOOK_ELEC: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json',
 };
 
-const EC_SME: Source = {
-  name: 'European Commission, SME fact sheet 2021: Bosnia and Herzegovina (2018 data)',
-  url: 'https://enlargement.ec.europa.eu/system/files/2021-09/bih_-_sme_fact_sheet_2021.pdf',
-};
 
 const TOP_COMPANIES: Source = {
   name: 'biznis.rs, 99 most successful large companies in Bosnia and Herzegovina (2023 accounts)',
@@ -82,11 +86,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Budget balance',
-        value: '−2.6% deficit',
-        year: '2023',
-        confidence: 'estimate',
-        note: 'Revenues of US$10.2 bn against spending of US$10.5 bn (Factbook estimate for 2023), so a deficit of US$0.27 bn, 2.6% of revenue. S&P expects deficits above 3% of GDP at all levels of government in 2026 (higher pensions and public pay). Budgets are set separately by the state, the Federation, Republika Srpska and Brčko.',
-        source: FACTBOOK_BUDGET,
+        value: '−2.5% deficit',
+        year: '2025',
+        confidence: 'official',
+        note: 'General government net borrowing (IMF series). The IMF expects 4.2% for 2026. Budgets are set separately by the state, the Federation, Republika Srpska and Brčko.',
+        source: IMF_BALANCE,
       },
       {
         label: 'Credit rating',
@@ -114,13 +118,15 @@ export const economy: StatSection[] = [
         pie: true,
         year: '2025',
         confidence: 'computed',
-        source: WB_STRUCTURE,
-        note: 'World Bank shares of GDP (farming 4.3%, manufacturing 12.6%, all industry including construction and power 22.6%, services 57.0%), rescaled to 100% because taxes on products (16.1% of GDP) are left out. Other industry includes mining, power, water and construction. Services include trade, transport, finance and the state.',
+        source: EUROSTAT_GVA,
+        note: '€25.0 bn of value added. Finance, property & other: information 5.5%, finance 4.3%, property 4.9%, business services 5.6%, arts and other services 3.3%. Industry includes mining, manufacturing (15.0%) and power.',
         segments: [
-          { label: 'Farming & forestry', value: 5.1, color: SECTOR_COLORS.farming },
-          { label: 'Manufacturing', value: 15.0, color: SECTOR_COLORS.manufacturing },
-          { label: 'Mining, power & construction', value: 12.0, color: SECTOR_COLORS.otherIndustry },
-          { label: 'Services', value: 67.9, color: SECTOR_COLORS.services },
+          { label: 'Farming & fishing', value: 5.1, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 21.3, color: SECTOR_COLORS.manufacturing },
+          { label: 'Construction', value: 5.7, color: SECTOR_COLORS.otherIndustry },
+          { label: 'Trade, transport & tourism', value: 24.8, color: SECTOR_COLORS.services },
+          { label: 'State, schools & health', value: 19.6, color: '#4f6b7a' },
+          { label: 'Finance, property & other', value: 23.5, color: '#9a7f6a' },
         ],
       },
       {
@@ -169,11 +175,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '26,740 kWh',
-        year: '2023',
+        value: '27,660 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -193,11 +199,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: 'Net exporter, 27% of use',
-        year: '2023',
+        value: 'Net exporter, 18% of use',
+        year: '2024',
         confidence: 'computed',
-        note: 'Exports of 7.1 TWh minus imports of 3.6 TWh = 3.5 TWh net, against 12.9 TWh consumed (Factbook estimates). Electricity is among the country\'s main exports. Losses in the grid were 1.3 TWh.',
-        source: FACTBOOK_ELEC,
+        note: 'Exports of 7.2 TWh minus imports of 4.7 TWh = 2.5 TWh net, against 13.5 TWh used. Electricity is among the country\'s main exports.',
+        source: EUROSTAT_POWER,
       },
     ],
     bars: [
@@ -259,13 +265,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2018',
-        confidence: 'computed',
-        source: EC_SME,
-        note: 'Share of value added in the business economy: firms with under 250 people (SMEs) 62.7% (€5.26 bn) and large firms 37.3% (€3.12 bn). The source gives no finer split, so micro, small and medium firms are shown together.',
+        year: '2024',
+        confidence: 'official',
+        source: EUROSTAT_SIZE,
+        note: 'Share of value added in the business economy by firm size (people employed): €15.7 bn in all. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 37.3, color: '#8c3b2e' },
-          { label: 'SMEs (under 250)', value: 62.7, color: '#c98b3a' },
+          { label: 'Large (250+)', value: 31.1, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 23.4, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 21.4, color: '#a8a27a' },
+          { label: 'Micro', value: 24.1, color: '#6f7a5a' },
         ],
       },
     ],
@@ -280,11 +288,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '37.3%',
-        year: '2018',
-        confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €3.12 bn of €8.38 bn. Latest figure checked.',
-        source: EC_SME,
+        value: '31.1%',
+        year: '2024',
+        confidence: 'official',
+        note: 'Share of business value added made by firms with 250 or more people: €4.9 bn of €15.7 bn.',
+        source: EUROSTAT_SIZE,
       },
     ],
   },

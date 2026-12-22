@@ -1,7 +1,7 @@
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -9,6 +9,10 @@ export interface Indicator {
   unit: Unit;
   group: string;
   source: { name: string; url: string };
+  /** Figures exist for European countries only: charted, but not ranked as if against the world */
+  europeOnly?: boolean;
+  /** Every series in it is a country, listed in the World Bank's or not (the sea zones include Taiwan) */
+  allCountries?: boolean;
   /** ISO3 code → [year, value][], oldest first. Includes EUU (EU) and WLD (World) aggregates. */
   series: Record<string, Point[]>;
 }
@@ -56,15 +60,15 @@ export const latest = (s?: Point[]) => (s && s.length ? s[s.length - 1] : undefi
 export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => p[0] === year)?.[1];
 
 /** Indicators where less is better: the lowest value ranks 1st (least debt, fewest out of work). */
-export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment']);
+export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'poverty']);
 
 /** Rank of a country among real countries (aggregates excluded) for one year: highest value = 1, or lowest for LOWER_IS_BETTER. */
 export function rankIn(data: IndicatorData, key: string, iso3: string, year: number) {
   const ind = data.indicators[key];
-  if (!ind) return undefined;
+  if (!ind || ind.europeOnly) return undefined;
   const vals: { iso: string; v: number }[] = [];
   for (const [iso, s] of Object.entries(ind.series)) {
-    if (!(iso in data.countries)) continue;
+    if (!(iso in data.countries) && !ind.allCountries) continue;
     const v = valueAt(s, year);
     if (v !== undefined) vals.push({ iso, v });
   }
@@ -110,13 +114,18 @@ export const ordinal = (n: number) => {
 };
 
 export function formatValue(v: number, unit: Unit, short = false, money: Money = EURO): string {
+  // A true minus sign, as the ledger writes it
+  return written(v, unit, short, money).replace(/^-/, '−');
+}
+
+function written(v: number, unit: Unit, short: boolean, money: Money): string {
   const big = (x: number) =>
-    x >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : x >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : x >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
+    Math.abs(x) >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : Math.abs(x) >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
   switch (unit) {
     case 'eur': return formatMoney(v * money.rate, money.code, short);
     case 'count': return big(v);
     case 'pct': return `${v.toFixed(1)}%`;
-    case 'pctGdp': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of GDP`;
+    case 'pctGdp': return short ? `${v.toFixed(Math.abs(v) < 10 ? 1 : 0)}%` : `${v.toFixed(1)}% of GDP`;
     case 'years': return `${v.toFixed(1)} yrs`;
     case 'pctLand': return short ? `${v.toFixed(0)}%` : `${v.toFixed(1)}% of land`;
     case 'km2': return `${big(v)} km²`;
@@ -133,6 +142,8 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
     case 'litres': return `${big(v)} L`;
     case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per capita`;
     case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} per capita`;
+    case 'celsius': return `${v.toFixed(1)} °C`;
+    case 'kcal': return `${Math.round(v).toLocaleString('en-GB')} kcal`;
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);
   }

@@ -5,6 +5,9 @@ import { dress } from './dress';
 import schwarzwaelder from './dishes/schwarzwaelder.jpg';
 import zwiebelrostbraten from './dishes/zwiebelrostbraten.jpg';
 import weisswurst from './dishes/weisswurst.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkWeissbier from './drinks/weissbier.jpg';
+import drinkApfelschorle from './drinks/apfelschorle.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -45,9 +48,9 @@ export const culture: Culture = {
         { course: 'dessert', name: 'Schwarzwälder Kirschtorte', detail: 'Black Forest gâteau: chocolate sponge, cherries, cream and kirsch; No. 42 in TasteAtlas\'s 100 Best Cakes', image: schwarzwaelder, imageCredit: 'Mikelo, CC BY-SA 2.0' },
       ],
       drinks: [
-        { name: 'Weißbier', kind: 'Beer', detail: 'Bavarian wheat beer, cloudy and fruity, poured into tall glasses' },
+        { name: 'Weißbier', kind: 'Beer', detail: 'Bavarian wheat beer, cloudy and fruity, poured into tall glasses', image: drinkWeissbier, imageCredit: 'Takeaway, CC BY-SA 3.0' },
         { name: 'Riesling', kind: 'Wine', detail: 'White wine of the Rhine and Mosel valleys, from dry to lusciously sweet' },
-        { name: 'Apfelschorle', kind: 'Soft drink', detail: 'Apple juice mixed with sparkling water, the everyday German drink' },
+        { name: 'Apfelschorle', kind: 'Soft drink', detail: 'Apple juice mixed with sparkling water, the everyday German drink', image: drinkApfelschorle, imageCredit: 'Bundesstefan, Public domain' },
       ],
     },
     music: [

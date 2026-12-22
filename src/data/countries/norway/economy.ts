@@ -8,25 +8,25 @@ const IMF_WEO: Source = {
   name: 'IMF DataMapper (World Economic Outlook): general government gross debt and net lending, % of GDP',
   url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
 };
-const IMF_BALANCE: Source = {
-  name: 'IMF DataMapper (World Economic Outlook): general government net lending/borrowing, % of GDP',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
-};
 const WIKI_ECON: Source = {
   name: 'Wikipedia: Economy of Norway (credit ratings of S&P, Moody’s, Fitch and Scope)',
   url: 'https://en.wikipedia.org/wiki/Economy_of_Norway',
 };
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026): Norway',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
+};
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2024',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
+};
+const EUROSTAT_GOV_2025: Source = {
+  name: 'Eurostat, general government balance (gov_10a_main), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table',
 };
 const SSB_TRADE: Source = {
   name: 'Statistics Norway (SSB), external trade in goods, 2025',
   url: 'https://www.ssb.no/en/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer',
-};
-const SSB_FIRMS: Source = {
-  name: 'Statistics Norway (SSB), active enterprises and employed persons by size, 2024',
-  url: 'https://www.ssb.no/en/virksomheter-foretak-og-regnskap/virksomheter-og-foretak/statistikk/foretak',
 };
 const OWID_ENERGY: Source = {
   name: 'Our World in Data energy dataset (Ember, Energy Institute)',
@@ -56,11 +56,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Budget balance',
-        value: '+10.6% surplus',
+        value: '+10.5% surplus',
         year: '2025',
-        confidence: 'estimate',
-        note: 'IMF estimate of the general government balance, inflated by oil and gas income. Excluding oil, the state runs a large structural deficit of 12.6% of trend mainland GDP (IMF, 2026), financed by up to 3% a year from the wealth fund.',
-        source: IMF_BALANCE,
+        confidence: 'official',
+        note: 'General government surplus, inflated by oil and gas income. Excluding oil, the state runs a large structural deficit of 12.6% of trend mainland GDP (IMF, 2026), financed by up to 3% a year from the wealth fund.',
+        source: EUROSTAT_GOV_2025,
       },
       {
         label: 'Credit rating',
@@ -80,15 +80,17 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
-        confidence: 'estimate',
-        source: FACTBOOK,
-        note: 'Share of GDP by sector of origin, CIA Factbook 2024 estimate. The Factbook says figures may not total 100% because some consumption is not allocated to a sector, so the remaining 9.2% is shown as taxes and unallocated. Industry includes oil and gas extraction, shipping-related manufacturing, metals and construction.',
+        year: '2025',
+        confidence: 'computed',
+        source: EUROSTAT_GVA_2025,
+        note: '€435 bn of value added. Industry includes oil and gas extraction; manufacturing alone makes 6.4%. Other: property 9.7%, business services 7.3%, information 4.5%, finance 4.1%, arts and other services 1.7%.',
         segments: [
-          { label: 'Farming, forestry & fishing', value: 2.0, color: '#6f7a5a' },
-          { label: 'Industry, oil & construction', value: 37.0, color: '#8c3b2e' },
-          { label: 'Services', value: 51.8, color: '#4f6b7a' },
-          { label: 'Taxes & unallocated', value: 9.2, color: '#9a7f6a' },
+          { label: 'Farming & fishing', value: 1.8, color: '#6f7a5a' },
+          { label: 'Industry & energy', value: 32.6, color: '#8c3b2e' },
+          { label: 'Construction', value: 5.2, color: '#a8a27a' },
+          { label: 'Trade, transport & tourism', value: 12.4, color: '#c98b3a' },
+          { label: 'State, schools & health', value: 20.7, color: '#4f6b7a' },
+          { label: 'Finance, property & other', value: 27.3, color: '#9a7f6a' },
         ],
       },
       {
@@ -136,11 +138,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '99,920 kWh',
-        year: '2023',
+        value: '54,740 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel and the energy used by the oil sector), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -160,11 +162,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Power imports',
-        value: '10% of use',
-        year: '2023',
+        value: 'Net exporter, 18 TWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'Gross imports of 13.2 TWh against use of 127.3 TWh. Norway is still a net exporter: it sold 31.0 TWh abroad, mostly to Sweden, Denmark, the Netherlands, Germany and the UK, and buys back power when its reservoirs are low.',
-        source: FACTBOOK,
+        note: 'Net exports of 18.4 TWh against 138.7 TWh used. Power is bought back when reservoirs are low. In 2025 net exports rose to 23.1 TWh.',
+        source: OWID_ENERGY,
       },
     ],
     bars: [
@@ -228,12 +230,13 @@ export const economy: StatSection[] = [
         title: 'Who makes the business economy',
         year: '2024',
         confidence: 'computed',
-        source: SSB_FIRMS,
-        note: 'Share of jobs, not of value added (value added by size class was not available for Norway): of 1,677,808 people employed in active enterprises, by enterprise size in number of employees. Firms with 10 or more are not split further by SSB.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €356.1 bn in total, oil and gas extraction included. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: '10 or more employed', value: 77.9, color: '#8c3b2e' },
-          { label: '5–9 employed', value: 9.4, color: '#c98b3a' },
-          { label: '1–4 employed', value: 12.7, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 57.6, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 14.7, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 11.9, color: '#a8a27a' },
+          { label: 'Micro', value: 15.8, color: '#6f7a5a' },
         ],
       },
     ],
@@ -248,11 +251,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: 'Not available',
+        value: '57.6%',
         year: '2024',
-        confidence: 'estimate',
-        note: 'The share of business value added made by firms with 250 or more people could not be retrieved for Norway (Eurostat’s database was unreachable and SSB publishes size bands of 10 or more). 77.9% of jobs are in firms with 10 or more employees. Flagged as a gap.',
-        source: SSB_FIRMS,
+        confidence: 'computed',
+        note: 'Share of business value added made by the 819 firms with 250 or more people: €205.1 bn of €356.1 bn. Oil and gas companies weigh heavily.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

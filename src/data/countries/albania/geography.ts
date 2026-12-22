@@ -1,6 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
+const EUROSTAT_PROTECTED: Source = {
+  name: 'Eurostat (env_bio4), terrestrial protected areas',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json',
@@ -20,10 +24,6 @@ const WIKI_DRIN: Source = {
 const WIKI_TREES: Source = {
   name: 'Wikipedia: Forestry in Albania',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Albania',
-};
-const WDPA: Source = {
-  name: 'Protected Planet (UNEP-WCMC), Albania',
-  url: 'https://www.protectedplanet.net/country/ALB',
 };
 
 export const geography: Geography = {
@@ -57,10 +57,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '12 nm territorial sea',
-          confidence: 'official',
-          note: 'Continental shelf out to 200 m depth or exploitability. The exclusive economic zone was not checked.',
-          source: FACTBOOK,
+          value: '12,100 km²',
+          confidence: 'computed',
+          note: 'Albania claims a 12-mile territorial sea; the area is what the Marine Regions maritime map gives it.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -92,7 +92,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Csa / Cfa / Dfb',
+          value: 'Mediterranean, Mountain',
           confidence: 'estimate',
           note: 'Hot-summer Mediterranean (Csa) on the coast and in Tirana; oceanic and humid-continental climates in the interior highlands; alpine on the highest peaks.',
           source: WIKI_CLIMATE,
@@ -180,10 +180,11 @@ export const geography: Geography = {
         },
         {
           label: 'Protected land',
-          value: 'Not checked',
-          confidence: 'estimate',
-          note: 'The share of land in protected areas was not read from the source; Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.',
-          source: WDPA,
+          value: '23.1%',
+          year: '2024',
+          confidence: 'official',
+          note: 'Share of land in protected areas. Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.',
+          source: EUROSTAT_PROTECTED,
         },
       ],
       items: [

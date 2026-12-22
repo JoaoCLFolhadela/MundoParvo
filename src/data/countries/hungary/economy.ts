@@ -12,8 +12,8 @@ const FITCH_2026: Source = {
   url: 'https://444.hu/2026/12/04/egy-eve-a-bovli-szelere-lokte-az-orszagot-most-javitott-a-magyar-adossagkilatasokon-a-fitch',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -142,11 +142,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '26,360 kWh',
-        year: '2023',
+        value: '26,050 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -236,15 +236,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €110.8 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €117.5 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 46.2, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 17.0, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 16.8, color: '#a8a27a' },
-          { label: 'Micro', value: 20.0, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 46.0, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 17.1, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 17.4, color: '#a8a27a' },
+          { label: 'Micro', value: 19.5, color: '#6f7a5a' },
         ],
       },
     ],
@@ -259,11 +259,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '46.2%',
-        year: '2023',
+        value: '46.0%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €51.3 bn of €110.8 bn. Foreign-controlled firms dominate vehicles, electronics and electrical equipment.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €54.0 bn of €117.5 bn. Foreign-controlled firms dominate vehicles, electronics and electrical equipment.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

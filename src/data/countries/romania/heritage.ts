@@ -10,9 +10,9 @@ import dacian from './heritage/dacian.jpg';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
 export const heritage: NonNullable<Culture['heritage']> = {
-  total: 9,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme. Seven are cultural and two natural (the Danube Delta and a share of the Carpathian beech forests).',
-  source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ro' },
+  total: 11,
+  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme. Nine are cultural and two natural (the Danube Delta and a share of the Carpathian beech forests).',
+  source: { name: 'Wikipedia: List of World Heritage Sites in Romania', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Romania' },
   sites: [
     { name: 'Churches of Moldavia', place: 'Voroneț and other monasteries, Suceava County', inscribed: '1993', image: voronet, imageCredit: 'Dstefanescu, public domain', imagePage: commons('Voronet_Intrare.JPG'), detail: 'Eight 15th and 16th century churches whose outer walls are covered in frescoes: the blue of Voroneț and the Last Judgement on its west wall are the best known. Painted to teach the faith to villagers who could not read.', wiki: 'https://en.wikipedia.org/wiki/Churches_of_Moldavia' },
     { name: 'Historic Centre of Sighișoara', place: 'Sighișoara, Mureș', inscribed: '1999', image: sighisoara, imageCredit: 'Deak Mihai, CC BY-SA 3.0 ro', imagePage: commons('Turnul_cu_Ceas_-_Sighisoara.jpg'), detail: 'A walled hilltop town founded by Transylvanian Saxons in the 12th century, with the 64 m Clock Tower and nine surviving guild towers. Vlad the Impaler, the model for Dracula, was probably born here.', wiki: 'https://en.wikipedia.org/wiki/Historic_Centre_of_Sighi%C8%99oara' },

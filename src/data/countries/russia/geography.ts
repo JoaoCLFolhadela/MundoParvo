@@ -3,7 +3,7 @@ import { shared } from './shared';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Russia',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/rs.json',
+  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json',
 };
 const WIKI_GEO: Source = {
   name: 'Wikipedia: Geography of Russia',
@@ -20,10 +20,6 @@ const WIKI_CLIMATE_RU: Source = {
 const WB_RAIN: Source = {
   name: 'World Bank / FAO AQUASTAT: average precipitation in depth (mm per year)',
   url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM',
-};
-const MARINE: Source = {
-  name: 'Flanders Marine Institute, Maritime Boundaries / EEZ (v12), via the atlas EEZ layer',
-  url: 'https://www.marineregions.org/',
 };
 const WIKI_RECORDS: Source = {
   name: 'Wikipedia: List of weather records (Russia: Utta 2010, Oymyakon 1933)',
@@ -55,7 +51,7 @@ export const geography: Geography = {
         },
         {
           label: 'Land border',
-          value: '22,408 km',
+          value: '22,407 km',
           confidence: 'estimate',
           note: 'Factbook total. Longest are Kazakhstan (7,644 km), China (4,179 km), Mongolia (3,452 km) and Ukraine (1,944 km, measured to Ukraine’s recognised borders). The second-longest land border in the world.',
           source: FACTBOOK,
@@ -69,10 +65,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '7.69 M km²',
-          confidence: 'estimate',
+          value: '7.69M km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone including Arctic and Pacific waters; one of the largest in the world. The figure may include waters off Crimea that Ukraine claims. Russia has also lodged a continental-shelf claim in the Arctic with the UN, which is under review.',
-          source: MARINE,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -104,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental to subarctic',
+          value: 'Subarctic, Continental, Tundra',
           confidence: 'estimate',
           note: 'Humid continental in the European west, subarctic across most of Siberia and the Far East, tundra and ice cap in the Arctic north, and humid subtropical on the Black Sea coast.',
           source: WIKI_CLIMATE_RU,
@@ -186,8 +182,8 @@ export const geography: Geography = {
         },
         {
           label: 'Agricultural land',
-          value: '13.1%',
-          year: '2022',
+          value: '13.2%',
+          year: '2023',
           confidence: 'estimate',
           note: 'Mainly in the black-earth belt of the south and the Volga region. Russia is nevertheless among the top wheat exporters.',
           source: FACTBOOK,

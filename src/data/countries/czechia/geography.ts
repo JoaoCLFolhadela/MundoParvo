@@ -100,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Temperate, oceanic to humid continental',
+          value: 'Oceanic, Continental',
           confidence: 'estimate',
           note: 'Oceanic influences in Bohemia, more continental in Moravia; the mountains are cooler and snowy.',
           source: FACTBOOK,

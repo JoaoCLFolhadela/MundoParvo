@@ -25,11 +25,6 @@ const WIKI_FIRES: Source = {
   name: 'Wikipedia: 2018 Attica wildfires',
   url: 'https://en.wikipedia.org/wiki/2018_Attica_wildfires',
 };
-const MARINE_REGIONS: Source = {
-  name: 'Marine Regions / Flanders Marine Institute: Maritime Boundaries v12, Greek EEZ',
-  url: 'https://www.marineregions.org/',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -61,10 +56,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '482,995 km²',
-          confidence: 'estimate',
+          value: '483,000 km²',
+          confidence: 'computed',
           note: 'Area of the exclusive economic zone in the Marine Regions dataset, nearly four times the land area. Greece claims a 6-nautical-mile territorial sea, and its EEZ limits with Turkey and Libya are disputed.',
-          source: MARINE_REGIONS,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -96,8 +91,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
-          confidence: 'official',
+          value: 'Mediterranean, Mountain',
+          confidence: 'estimate',
           note: 'Hot-summer Mediterranean on the coasts and islands; semi-arid in the south-east Aegean and Attica; colder, continental and alpine in the north and the high Pindus.',
           source: FACTBOOK,
         },

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import type { Company, CountryProfile, Confidence, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
+import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
@@ -15,6 +15,7 @@ import { convertText } from '../data/money';
 import { ledgerStats } from '../data/ledgerStats';
 import { RankLaurel } from './RankLaurel';
 import { SourcesView } from './SourcesView';
+import { SourceDot } from './SourceDot';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
@@ -38,16 +39,6 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'culture', label: 'Culture', icon: 'M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5' },
 ];
 
-const CONFIDENCE_LABEL: Record<Confidence, string> = {
-  official: 'Official figure',
-  computed: 'Calculated from official figures',
-  estimate: 'Estimate, to be verified',
-};
-
-function Seal({ c }: { c: Confidence }) {
-  return <span className={`seal seal-${c}`} title={CONFIDENCE_LABEL[c]} aria-label={CONFIDENCE_LABEL[c]} />;
-}
-
 /** World-rank laurel ("34th of 190" on hover/tap), from the World Bank / IMF snapshot. */
 function RankTag({ indicator }: { indicator: string }) {
   const iso3 = useContext(CountryCode);
@@ -64,7 +55,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   // Grid: seal | name (rank beneath it) | value
   return (
     <div className="stat">
-      <Seal c={stat.confidence} />
+      <SourceDot c={stat.confidence} label={stat.label} />
       <span className="stat-label">{stat.label}</span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
       {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>
@@ -101,7 +92,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className="share">
-      <div className="share-title"><Seal c={bar.confidence} /> {bar.title}</div>
+      <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
@@ -154,10 +145,10 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   return (
     <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`}>
       {side ? (
-        <div className="share-title"><Seal c={bar.confidence} /> {bar.title}</div>
+        <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
       ) : (
         <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          <Seal c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
+          <SourceDot c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
         </button>
       )}
       <div className="pie-row" onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}>
@@ -233,7 +224,7 @@ function CompanyCard({ company: c }: { company: Company }) {
       <b className="company-figure">{convertText(c.figure, money)}</b>
       {open && (
           <div className="company-more">
-            <span className="company-sector"><Seal c={c.confidence} /> {c.sector} · {c.figureLabel}</span>
+            <span className="company-sector"><SourceDot c={c.confidence} /> {c.sector} · {c.figureLabel}</span>
             {c.detail && <span>{c.detail}</span>}
           </div>
       )}
@@ -293,7 +284,7 @@ function VisitorLine({ v }: { v?: Visitors }) {
   if (!v) return <span className="heritage-visitors none">No visitor count</span>;
   return (
     <span className="heritage-visitors">
-      <Seal c={v.confidence} />
+      <SourceDot c={v.confidence} />
       {shortCount(v.count)} yearly visitors
     </span>
   );
@@ -462,7 +453,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
               <Tip as="li" key={l.topic} text={l.summary}>
                 <span className={`law-badge law-${l.status}`}>{l.status}</span>
                 <div>
-                  <strong><Seal c={l.confidence} /> {l.topic}</strong>
+                  <strong><SourceDot c={l.confidence} label={l.topic} law /> {l.topic}</strong>
                   {l.since && <span className="year">{l.since}</span>}
                 </div>
               </Tip>
@@ -1025,11 +1016,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
               </div>
             </CountryCode.Provider>
             <footer className="panel-foot">
-              <span className="foot-legend">
-                <span><Seal c="official" /> official</span>
-                <span><Seal c="computed" /> calculated</span>
-                <span><Seal c="estimate" /> estimate</span>
-              </span>
+              <span aria-hidden />
               <button className={`sources-btn${sources ? ' active' : ''}`} onClick={() => setSources((o) => !o)} aria-pressed={sources}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
                 Sources

@@ -11,11 +11,6 @@ const FACTBOOK: Source = {
   url: 'https://www.indexmundi.com/portugal/geography_profile.html',
 };
 
-const EU_BLUE: Source = {
-  name: 'EU Blue Economy Observatory',
-  url: 'https://blue-economy-observatory.ec.europa.eu/country-profiles/portugal_en',
-};
-
 const INFOPEDIA_TEJO: Source = {
   name: 'Infopédia (Porto Editora): Rio Tejo',
   url: 'https://www.infopedia.pt/artigos/$rio-tejo',
@@ -92,10 +87,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '1.7 M km²',
-          confidence: 'official',
-          note: 'About 18 times the land area, one of the largest EEZs in Europe. A continental-shelf claim under UN review could take the sea area under Portuguese jurisdiction to about 4.1 million km².',
-          source: EU_BLUE,
+          value: '1.73M km²',
+          confidence: 'computed',
+          note: 'About 19 times the land area, one of the largest in Europe. A continental-shelf claim under UN review could take Portuguese jurisdiction to about 4.1 million km².',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -128,7 +123,7 @@ export const geography: Geography = {
         {
           label: 'Type',
           value: 'Mediterranean',
-          confidence: 'official',
+          confidence: 'estimate',
           note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast. The Azores are mostly temperate oceanic (Cfb), wet all year; Madeira is subtropical-Mediterranean.',
           source: IPMA_CLIMATE,
         },

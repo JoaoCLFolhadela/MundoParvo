@@ -5,11 +5,6 @@ const FACTBOOK: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json',
 };
 
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: Exclusive economic zone, list by area (Sea Around Us data)',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone',
-};
-
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of the Netherlands (KNMI normals 1991–2020, De Bilt; national records)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_the_Netherlands',
@@ -84,10 +79,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '64,292 km²',
-          confidence: 'estimate',
-          note: 'The Dutch part of the North Sea beyond the 12-nautical-mile territorial sea, from the Sea Around Us list; larger than the country itself. Caribbean zones are not counted.',
-          source: WIKI_EEZ,
+          value: '144,900 km²',
+          confidence: 'computed',
+          note: 'Includes the Caribbean islands and the 12-mile coastal sea. The Dutch part of the North Sea beyond that coastal sea is 64,292 km².',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -119,7 +114,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Marine west-coast (oceanic) climate throughout.',
           source: KOPPEN,

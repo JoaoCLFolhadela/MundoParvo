@@ -87,7 +87,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Oceanic: no dry season and warm, not hot, summers. The Atlantic reaches the north first, so the Ösling is cloudier and drizzlier than the Gutland.',
           source: WIKI_CITY,

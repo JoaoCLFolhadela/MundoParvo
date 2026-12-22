@@ -6,9 +6,9 @@ const IMF_DEBT: Source = {
   name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
   url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
 };
-const IMF_ARTICLE_IV: Source = {
-  name: 'IMF: Montenegro, 2025 Article IV consultation (press release 25/381, Nov 2025)',
-  url: 'https://www.imf.org/en/news/articles/2025/11/19/pr-25381-montenegro-imf-executive-board-concludes-2025-article-iv-consultation',
+const IMF_DEFICIT: Source = {
+  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government balance, 2025',
+  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
 };
 const RATINGS: Source = {
   name: 'Trading Economics: Montenegro credit rating (S&P action of 27 Feb 2026)',
@@ -18,9 +18,13 @@ const MONSTAT_SBS_2024: Source = {
   name: 'MONSTAT, Structural business statistics 2024 (business economy, size classes and sectors)',
   url: 'https://monstat.org/uploads/files/SBS/2025/Structural_survey_on_enterprise_businesses_activities_2024.pdf',
 };
-const OEC_EXPORTS: Source = {
-  name: 'Observatory of Economic Complexity: Montenegro (exports 2017)',
-  url: 'https://oec.world/en/profile/country/mne',
+const EUROSTAT_GVA_2025: Source = {
+  name: 'Eurostat, value added by industry (nama_10_a10), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
+};
+const WB_EXPORTS: Source = {
+  name: 'World Bank, merchandise export shares (TX.VAL series, from UN Comtrade), 2025',
+  url: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=ME',
 };
 const OWID_ENERGY: Source = {
   name: 'Our World in Data energy dataset (Ember, Energy Institute)',
@@ -55,11 +59,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Budget balance',
-        value: '−3.6% deficit',
+        value: '−4.3% deficit',
         year: '2025',
         confidence: 'estimate',
-        note: 'General government deficit projected by the IMF at 3.6% of GDP for 2025, up from 2.9% in 2024. No final outturn was checked.',
-        source: IMF_ARTICLE_IV,
+        note: 'IMF World Economic Outlook estimate of the general government deficit, up from 3.3% in 2024. No final outturn was checked.',
+        source: IMF_DEFICIT,
       },
       {
         label: 'Credit rating',
@@ -79,33 +83,32 @@ export const economy: StatSection[] = [
       {
         title: 'What it makes',
         pie: true,
-        year: '2024',
+        year: '2025',
         confidence: 'computed',
-        source: MONSTAT_SBS_2024,
-        note: 'Share of value added in the business economy only (€3.70 bn): farming, finance, state and schools are not covered. Industry and energy: manufacturing 7.4%, electricity and gas 5.3%, mining 2.1%, water and waste 2.9%. Transport and information: 8.5% and 8.9%. Other: professional services 6.8%, administration 3.3%, arts 3.4%, property 2.0%, other services 1.8%, health 1.4%, education 0.9%.',
+        source: EUROSTAT_GVA_2025,
+        note: '€6.5 bn of value added. Manufacturing alone makes 4.5%. Other: property 8.3%, professional and administrative services 7.0%, arts and other services 5.4%, finance 5.3%, information and communication 5.1%.',
         segments: [
-          { label: 'Trade', value: 26.7, color: SECTOR_COLORS.trade },
-          { label: 'Hotels & food', value: 12.1, color: SECTOR_COLORS.farming },
-          { label: 'Transport & information', value: 17.4, color: SECTOR_COLORS.state },
-          { label: 'Industry & energy', value: 17.7, color: SECTOR_COLORS.industry },
-          { label: 'Construction', value: 6.5, color: SECTOR_COLORS.construction },
-          { label: 'Other services', value: 19.6, color: SECTOR_COLORS.other },
+          { label: 'Farming & fishing', value: 4.3, color: SECTOR_COLORS.farming },
+          { label: 'Industry & energy', value: 9.0, color: SECTOR_COLORS.industry },
+          { label: 'Construction', value: 5.1, color: SECTOR_COLORS.construction },
+          { label: 'Trade, transport & tourism', value: 33.6, color: SECTOR_COLORS.trade },
+          { label: 'State, schools & health', value: 16.9, color: SECTOR_COLORS.state },
+          { label: 'Finance, property & other', value: 31.1, color: SECTOR_COLORS.other },
         ],
       },
       {
         title: 'What it exports',
         pie: true,
-        year: '2017',
+        year: '2025',
         confidence: 'computed',
-        source: OEC_EXPORTS,
-        note: 'Goods only, from the latest breakdown found: $506 m of exports in 2017 (aluminium ore $88.6 m, raw aluminium $83.2 m, special-purpose ships $33.3 m, cars $24.8 m, packaged medicines $19.0 m). The aluminium plant has since closed, and electricity became the top export item (about €200 m in 2023), so today’s mix differs.',
+        source: WB_EXPORTS,
+        note: 'Goods only: US$646 m in 2025, much less than tourism and other services. Fuels include electricity. Manufactures exclude metals, which are counted with ores.',
         segments: [
-          { label: 'Aluminium ore', value: 17.5, color: '#8c3b2e' },
-          { label: 'Raw aluminium', value: 16.4, color: '#c98b3a' },
-          { label: 'Ships', value: 6.6, color: '#4f6b7a' },
-          { label: 'Cars', value: 4.9, color: '#6f7a5a' },
-          { label: 'Medicines', value: 3.8, color: '#a8a27a' },
-          { label: 'Everything else', value: 50.8, color: '#d8cdb0' },
+          { label: 'Manufactures', value: 36.9, color: '#c98b3a' },
+          { label: 'Fuels & power', value: 23.8, color: '#4f6b7a' },
+          { label: 'Food', value: 18.6, color: '#a8a27a' },
+          { label: 'Ores & metals', value: 14.5, color: '#8c3b2e' },
+          { label: 'Farm raw materials', value: 6.2, color: '#6f7a5a' },
         ],
       },
     ],
@@ -133,9 +136,9 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '18,580 kWh', year: '2023', confidence: 'computed',
+        value: '18,520 kWh', year: '2024', confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel) divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',

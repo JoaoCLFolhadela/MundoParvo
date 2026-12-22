@@ -5,6 +5,9 @@ import { dress } from './dress';
 import soupe from './dishes/soupe-oignon.jpg';
 import bourguignon from './dishes/boeuf-bourguignon.jpg';
 import brulee from './dishes/creme-brulee.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkChampagne from './drinks/champagne.jpg';
+import drinkCognac from './drinks/cognac.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -20,11 +23,11 @@ export const culture: Culture = {
       { label: 'National day', value: '14 July, Bastille Day', note: 'Marks the storming of the Bastille in 1789 and the Fête de la Fédération of 1790. A military parade runs down the Champs-Élysées.', confidence: 'official' },
       {
         label: 'UNESCO World Heritage sites',
-        value: '55',
+        value: '56',
         year: '2026',
-        note: 'The newest are the D-Day landing beaches of Normandy and the Cathar castles, added in 2025. Count to be checked against the UNESCO list.',
-        confidence: 'estimate',
-        source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/fr' },
+        note: 'The newest, added in 2026, are the D-Day landing beaches of Normandy and the royal fortresses of Languedoc.',
+        confidence: 'official',
+        source: { name: 'French Ministry of Culture: D-Day beaches and Languedoc fortresses join the list', url: 'https://www.culture.gouv.fr/actualites/les-plages-du-debarquement-et-les-forteresses-royales-du-languedoc-a-l-unesco' },
       },
     ],
   },
@@ -45,9 +48,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Crème brûlée', detail: 'A chilled vanilla custard under a thin crust of caramelised sugar, cracked with the spoon', image: brulee, imageCredit: 'Anagoria, CC BY 3.0, via Wikimedia Commons' },
     ],
     drinks: [
-      { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere' },
+      { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere', image: drinkChampagne, imageCredit: 'bgvjpe, CC BY 2.0' },
       { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux' },
-      { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak' },
+      { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak', image: drinkCognac, imageCredit: 'Didier Descouens, CC BY-SA 3.0' },
     ],
   },
   music: [

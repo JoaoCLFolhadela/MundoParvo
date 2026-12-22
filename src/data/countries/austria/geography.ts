@@ -1,5 +1,9 @@
 import type { Geography, Source } from '../../types';
 
+const WIKI_HEAT_2026: Source = {
+  name: 'Wikipedia: 2026 European heatwaves (record table)',
+  url: 'https://en.wikipedia.org/wiki/2026_European_heatwaves',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Austria (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json',
@@ -99,7 +103,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Continental, alpine',
+          value: 'Oceanic, Continental, Mountain',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the north-west and south, humid continental (Dfb) in the east, e.g. Vienna, and subarctic and alpine types (Dfc, ET) above about 1,500 m.',
           source: WIKI_CLIMATE_AT,
@@ -122,11 +126,11 @@ export const geography: Geography = {
         },
         {
           label: 'Record high',
-          value: '40.5 °C',
-          year: '2013',
+          value: '41.2 °C',
+          year: '2026',
           confidence: 'estimate',
-          note: 'Bad Deutsch-Altenburg (Lower Austria), 8 August 2013. Not re-checked against any 2026 heat records.',
-          source: WIKI_CLIMATE_AT,
+          note: 'Bad Deutsch-Altenburg (Lower Austria), 5 August 2026. It beat 40.5 °C, set there in 2013.',
+          source: WIKI_HEAT_2026,
         },
         {
           label: 'Record low',

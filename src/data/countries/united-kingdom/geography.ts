@@ -5,11 +5,6 @@ const FACTBOOK: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json',
 };
 
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: Exclusive economic zone of the United Kingdom (Sea Around Us)',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone_of_the_United_Kingdom',
-};
-
 const WIKI_SEVERN: Source = {
   name: 'Wikipedia: River Severn',
   url: 'https://en.wikipedia.org/wiki/River_Severn',
@@ -94,10 +89,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '773,676 km²',
-          confidence: 'estimate',
-          note: 'The UK’s own waters in Europe, more than three times its land area. Counting the overseas territories and Crown dependencies, the UK’s EEZ is 6.8 million km², the fifth largest in the world.',
-          source: WIKI_EEZ,
+          value: '4.09M km²',
+          confidence: 'computed',
+          note: 'Includes the overseas territories and Crown dependencies. The waters around the UK itself are about 773,700 km².',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -129,7 +124,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Temperate oceanic: mild winters, cool summers, no dry season. The Scottish Highlands are cooler still.',
           source: WIKI_CLIMATE,

@@ -12,8 +12,8 @@ const RATINGS_2026: Source = {
   url: 'https://finmin.lrv.lt/en/competence-areas/state-debt-management/credit-ratings/sovereign-ratings-central-and-eastern-europe/',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -137,11 +137,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '41,160 kWh',
-        year: '2023',
+        value: '38,920 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel and the shale-oil industry), divided by residents.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -227,15 +227,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added at factor cost in the business economy by firm size (people employed): €22.8 bn in total. Micro firms have under 10 people; small 10–49. Shares sum to 99.9 because of rounding.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added at factor cost in the business economy by firm size (people employed): €23.5 bn in total. Micro firms have under 10 people; small 10–49. Shares sum to 99.9 because of rounding.',
         segments: [
-          { label: 'Large (250+)', value: 24.0, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 24.5, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 22.6, color: '#a8a27a' },
-          { label: 'Micro', value: 28.8, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 24.4, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 23.6, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 22.2, color: '#a8a27a' },
+          { label: 'Micro', value: 29.7, color: '#6f7a5a' },
         ],
       },
     ],
@@ -250,11 +250,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Large firms',
-        value: '24.0%',
-        year: '2023',
+        value: '24.4%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €5.5 bn of €22.8 bn. Far below Germany (54%): Estonia’s economy rests on small and medium firms.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €5.7 bn of €23.5 bn. Far below Germany (54%): Estonia’s economy rests on small and medium firms.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

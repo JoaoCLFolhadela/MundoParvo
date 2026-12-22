@@ -5,6 +5,9 @@ import { dress } from './dress';
 import horiatiki from './dishes/horiatiki.jpg';
 import moussaka from './dishes/moussaka.jpg';
 import loukoumades from './dishes/loukoumades.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkFrappe from './drinks/frappe.jpg';
+import drinkRetsina from './drinks/retsina.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Greece', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json' };
 
@@ -22,9 +25,9 @@ export const culture: Culture = {
       { label: 'National day', value: '25 March', note: 'Independence Day, marking the start of the 1821 revolution against Ottoman rule; it falls on the Feast of the Annunciation. 28 October (Ochi Day) marks the refusal of Mussolini’s ultimatum in 1940.', confidence: 'official', source: FACTBOOK },
       {
         label: 'UNESCO World Heritage sites',
-        value: '20',
+        value: '21',
         year: '2026',
-        note: '18 cultural and 2 mixed (Mount Athos and Meteora). The newest, the Minoan Palatial Centres of Crete (including Knossos), was added in 2025; Zagori followed in 2023.',
+        note: '18 cultural and 3 mixed (Mount Athos, Meteora and Mount Olympus). The newest, the wider area of Mount Olympus, was added in 2026.',
         confidence: 'official',
         source: { name: 'Wikipedia: List of World Heritage Sites in Greece (UNESCO World Heritage Centre data)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Greece' },
       },
@@ -49,8 +52,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Ouzo', kind: 'Spirit', detail: 'Anise spirit that turns milky with water, sipped with meze' },
-      { name: 'Frappé', kind: 'Cold drink', detail: 'Shaken iced instant coffee, invented in Thessaloniki in 1957' },
-      { name: 'Retsina', kind: 'Wine', detail: 'White wine flavoured with pine resin, an ancient habit' },
+      { name: 'Frappé', kind: 'Cold drink', detail: 'Shaken iced instant coffee, invented in Thessaloniki in 1957', image: drinkFrappe, imageCredit: 'philleb, CC0' },
+      { name: 'Retsina', kind: 'Wine', detail: 'White wine flavoured with pine resin, an ancient habit', image: drinkRetsina, imageCredit: 'Nsaa, CC BY 2.5' },
     ],
   },
   music: [

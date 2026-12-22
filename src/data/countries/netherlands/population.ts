@@ -9,6 +9,10 @@ const CBS_GROWTH_2025: Source = {
   name: 'Statistics Netherlands (CBS), population growth slows for third consecutive year (Feb 2026)',
   url: 'https://www.cbs.nl/en-gb/news/2026/06/population-growth-slows-for-third-consecutive-year',
 };
+const EUROSTAT_DEMO_2025: Source = {
+  name: 'Eurostat, population change (demo_gind), 2025',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
+};
 const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
@@ -20,10 +24,6 @@ const UNDP_HDR_2026: Source = {
 const GOV_MIN_WAGE_2026: Source = {
   name: 'Government of the Netherlands, minimum wage amounts',
   url: 'https://www.government.nl/topics/minimum-wage/minimum-wage-amounts',
-};
-const CBS_PAY_2025: Source = {
-  name: 'Statistics Netherlands (CBS), employment: jobs, wages, working hours',
-  url: 'https://www.cbs.nl/nl-nl/cijfers/detail/81431ENG',
 };
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), EU-SILC 2025',
@@ -47,7 +47,7 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { label: 'Population', indicator: 'population', value: '18,130,208', year: '2026', confidence: 'official', note: 'On 1 January 2026 in the European Netherlands, up 87,200 (+0.5%) in 2025. The Caribbean Netherlands (Bonaire, Sint Eustatius, Saba) adds about 33,000 more.', source: CBS_NATIONALITY_2026 },
-      { label: 'Births minus deaths', value: '−7,500', year: '2025', confidence: 'official', note: '165,900 births against 173,300 deaths: the second year in a row with more deaths than births.', source: CBS_GROWTH_2025 },
+      { label: 'Births minus deaths', value: '−8,624', year: '2025', confidence: 'official', note: '164,870 births against 173,494 deaths: the fourth year in a row with more deaths than births.', source: EUROSTAT_DEMO_2025 },
       { label: 'Net migration', value: '+94,600', year: '2025', confidence: 'official', note: '306,500 arrivals minus 211,900 departures, down from about +110,000 in 2024. Migration is the only source of growth; Syria, Ukraine and Türkiye led the net inflow.', source: CBS_GROWTH_2025 },
       { label: 'Median age', value: '42.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 42.2 for 2025.', source: EUROSTAT_AGE_2025 },
     ],
@@ -74,7 +74,7 @@ export const population: StatSection[] = [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.960', year: '2025', confidence: 'official', note: 'Very high; ninth in the world (UNDP HDR 2026).', source: UNDP_HDR_2026 },
       { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. CBS for 2025: men 80.7, women 83.5.' },
       { label: 'Minimum wage', value: '€14.99 / hour', year: '2026', confidence: 'official', note: 'Statutory minimum for adults 21 and over from 1 July 2026 (€14.71 from 1 January). About €2,598 a month for 40 hours a week (×40 h ×52 ÷ 12, computed from the hourly rate).', source: GOV_MIN_WAGE_2026 },
-      { label: 'Monthly pay', value: '€3,407', year: '2025', confidence: 'official', note: 'Gross wage per job including paid overtime (€3,375 without), all jobs including part-time ones; 2024 was €3,249. Part-time work is common, so this is lower than a full-time wage.', source: CBS_PAY_2025 },
+      { label: 'Monthly pay', value: '€5,124', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, €61,492 a year ÷ 12 (OECD, from national accounts). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
       { label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official', note: 'Below 60% of median income; the line is €20,680 a year (about €1,723 a month) for one adult. 12.1% in 2024.', source: EUROSTAT_POVERTY_2025 },
     ],
   },

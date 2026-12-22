@@ -9,10 +9,6 @@ const WIKI_GEO: Source = {
   name: 'Wikipedia: Geography of Spain',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Spain',
 };
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: List of exclusive economic zones',
-  url: 'https://en.wikipedia.org/wiki/List_of_exclusive_economic_zones',
-};
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Madrid (Buen Retiro station, 1991–2020 normals from AEMET)',
   url: 'https://en.wikipedia.org/wiki/Madrid',
@@ -65,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '1.01 million km²',
-          confidence: 'estimate',
+          value: '1.01M km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone, most of it around the Canary Islands and the Atlantic coast. Spain does not claim a 200-mile EEZ in the Mediterranean.',
-          source: WIKI_EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -100,7 +96,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
+          value: 'Mediterranean, Semi-arid, Oceanic',
           confidence: 'estimate',
           note: 'Hot- and cool-summer Mediterranean over most of the country; semi-arid in the south-east, oceanic in Galicia and the Cantabrian north, subtropical in the Canaries.',
           source: WIKI_CLIMATE_ES,

@@ -1,6 +1,10 @@
 import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 
+const WB_POVERTY: Source = {
+  name: 'World Bank (SI.POV.NAHC), national poverty line',
+  url: 'https://data.worldbank.org/indicator/SI.POV.NAHC?locations=BY',
+};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Belarus (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json',
@@ -23,7 +27,7 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'], note: 'World Bank estimate; the 2019 census counted 9,413,446. The population has fallen since the mid-1990s, when it was about 10.2 million.' },
-      { label: 'Births minus deaths', value: '−45,900', year: '2025', confidence: 'computed', note: 'Factbook rates of 8.16 births and 13.21 deaths per 1,000 (−5.05) × 9.08 million people. Fertility is 1.45 children per woman in the Factbook (World Bank gives 1.2).', source: FACTBOOK },
+      { label: 'Births minus deaths', value: '−62,273', year: '2025', confidence: 'computed', note: '54,257 births and 116,530 deaths (Belstat figures, via Wikipedia). Fertility was 1.03 children per woman.', source: WIKI_DEMO },
       { label: 'Net migration', value: '+9,073', year: '2025', confidence: 'official', note: 'Belstat: 46,897 arrivals and 37,824 departures. Figures for 2020–2023 were not published, and counts of people who left after the 2020 protests and the 2022 war are not in this series.', source: WIKI_DEMO },
       { label: 'Median age', value: '42.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. Factbook estimate: 39.5 for men, 45.0 for women.', source: FACTBOOK },
     ],
@@ -49,8 +53,8 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
       { ...shared['Life expectancy'], note: 'Both sexes combined; the Factbook gives 69.8 for men and 80.0 for women (2024), one of Europe’s widest gaps.' },
       { label: 'Minimum wage', value: '€247 / month', year: '2026', confidence: 'computed', note: '858 Belarusian rubles a month from January 2026 (726 in 2025) ÷ 3.4681 BYN per euro (2025 average rate).', source: TE_WAGES },
-      { label: 'Monthly pay', value: '€900', year: '2026', confidence: 'estimate', note: 'Gross average, 3,119.90 rubles in October 2026 ÷ 3.4681 BYN per euro; the series is labelled only as "wages" on the source site and was not checked against Belstat. The rouble has moved since 2025, so the euro value is indicative.', source: TE_WAGES },
-      { label: 'At risk of poverty', value: '3.9%', year: '2022', confidence: 'estimate', note: 'Share below the national poverty line, an absolute line that is much lower than the EU’s 60%-of-median measure, so it is not comparable with EU figures.', source: FACTBOOK },
+      { label: 'Monthly pay', value: '€773', year: '2025', confidence: 'computed', note: 'Average gross monthly wage for 2025, 2,679.7 Belarusian rubles, converted at 3.4681 per euro (2025 average, World Bank). Covers all employees, not only full-time.', source: { name: 'Belstat, number and wages of employees in 2025', url: 'https://www.belstat.gov.by/upload/iblock/2d2/iotagk0izrm0ml29ar75z7rf8seyrgv1.pdf' } },
+      { label: 'At risk of poverty', value: '3.5%', year: '2024', confidence: 'estimate', note: 'Share below the national poverty line, an absolute line that is much lower than the EU’s 60%-of-median measure, so it is not comparable with EU figures.', source: WB_POVERTY },
     ],
   },
   {

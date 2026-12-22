@@ -97,7 +97,7 @@ export const politics: Politics = {
     },
     {
       title: 'Nuclear and a stronger premier',
-      text: 'The coalition wants to bring nuclear power back after the 1987 and 2011 referendums and has proposed direct election of the Prime Minister (premierato) and a new electoral law. Neither has been enacted.',
+      text: 'The coalition wants to bring nuclear power back after the 1987 and 2011 referendums and in September 2026 passed a law allowing new plants. A new electoral law with a majority bonus followed in October 2026. Direct election of the Prime Minister (premierato) has been proposed but not enacted.',
     },
   ],
   laws: [

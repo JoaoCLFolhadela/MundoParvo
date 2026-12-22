@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -29,8 +25,8 @@ const EUROSTAT_BIRTH_2025: Source = {
   name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
-const EUROSTAT_PERMITS_2024: Source = {
-  name: 'Eurostat, valid residence permits by citizenship (migr_resvalid), 31 December 2024',
+const EUROSTAT_PERMITS_2025: Source = {
+  name: 'Eurostat, valid residence permits by citizenship (migr_resvalid), 31 December 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_resvalid/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
@@ -74,7 +70,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€1,050 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker, paid in 12 months (Eurostat).', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,397', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; 2022 is the latest edition and is out of date: wages have risen fast since, so current pay is clearly higher).', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€2,244', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €26,933 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'People below 60% of median income. Counting social exclusion and material deprivation too, 20.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },
@@ -115,14 +111,14 @@ export const population: StatSection[] = [
     stats: [
       { label: 'Foreign residents', value: '153,756 (4.0%)', year: '2025', confidence: 'official', note: 'People without Croatian citizenship on 1 January 2025, including 558 stateless. Naturalised citizens are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
       { label: 'Born abroad', value: '546,622 (14.1%)', year: '2025', confidence: 'official', note: '66,952 were born in another EU country and 479,670 elsewhere, many of them ethnic Croats born in Bosnia and Herzegovina or Serbia, and returnees. Most hold Croatian citizenship.', source: EUROSTAT_BIRTH_2025 },
-      { label: 'Largest foreign group', value: 'Bosnia & Herzegovina, 34,897', year: '2024', confidence: 'official', note: 'Valid residence permits held by citizens of Bosnia and Herzegovina, 31 December 2024. Eurostat’s population tables give no country breakdown for Croatia, so the five groups are non-EU permit holders (total 140,634, which counts permits not residents); EU citizens, 23,448 in all, are too few to rank.', source: EUROSTAT_PERMITS_2024 },
+      { label: 'Largest foreign group', value: 'Bosnia & Herzegovina, 31,740', year: '2025', confidence: 'official', note: 'Valid residence permits held by citizens of Bosnia and Herzegovina, 31 December 2025. Eurostat’s population tables give no country breakdown for Croatia, so the five groups are non-EU permit holders (total 135,075, which counts permits not residents); EU citizens, 23,448 in all, are too few to rank.', source: EUROSTAT_PERMITS_2025 },
     ],
     items: [
-      { name: 'Bosnia and Herzegovina', detail: '34,897 residence permits (Eurostat, end 2024)' },
-      { name: 'Nepal', detail: '19,718 residence permits (Eurostat, end 2024)' },
-      { name: 'Serbia', detail: '15,342 residence permits (Eurostat, end 2024)' },
-      { name: 'India', detail: '11,606 residence permits (Eurostat, end 2024)' },
-      { name: 'Philippines', detail: '10,369 residence permits (Eurostat, end 2024)' },
+      { name: 'Bosnia and Herzegovina', detail: '31,740 residence permits (Eurostat, end 2025)' },
+      { name: 'Nepal', detail: '22,156 residence permits (Eurostat, end 2025)' },
+      { name: 'Serbia', detail: '13,569 residence permits (Eurostat, end 2025)' },
+      { name: 'Philippines', detail: '13,235 residence permits (Eurostat, end 2025)' },
+      { name: 'India', detail: '10,804 residence permits (Eurostat, end 2025)' },
     ],
   },
 ];

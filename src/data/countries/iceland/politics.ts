@@ -83,7 +83,7 @@ export const politics: Politics = {
     },
     {
       title: 'Cooling economy, high prices',
-      text: 'Inflation was 4.1% in 2025 and growth 1.1%, after a long run of interest-rate rises. Housing costs are the main complaint, and the government is cutting its deficit to 2.8% of GDP while Moody’s kept the A1 rating.',
+      text: 'Inflation was 4.1% in 2025 and growth 1.1%, after a long run of interest-rate rises. Housing costs are the main complaint, and the government is cutting its deficit, 2.6% of GDP in 2025, while Moody’s kept the A1 rating.',
     },
     {
       title: 'Immigration and integration',

@@ -5,6 +5,9 @@ import { dress } from './dress';
 import ciorba from './dishes/ciorba-de-burta.jpg';
 import sarmale from './dishes/sarmale.jpg';
 import papanasi from './dishes/papanasi.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkTuica from './drinks/tuica.jpg';
+import drinkSocata from './drinks/socata.jpg';
 
 const FACTBOOK = {
   name: 'CIA World Factbook (final edition, Jan 2026): Romania',
@@ -25,11 +28,11 @@ export const culture: Culture = {
       { label: 'National day', value: '1 December', note: 'Great Union Day: marks the union of Transylvania with the Kingdom of Romania, declared at Alba Iulia in 1918.', confidence: 'official', source: FACTBOOK },
       {
         label: 'UNESCO World Heritage sites',
-        value: '9',
+        value: '11',
         year: '2026',
-        note: '7 cultural and 2 natural (the Danube Delta, and a share of the Carpathian beech forests). The newest, the Roșia Montană Mining Landscape, was added in 2021.',
+        note: '9 cultural and 2 natural (the Danube Delta, and a share of the Carpathian beech forests). The newest, added in 2024, are Brâncuși’s monuments at Târgu Jiu and the Roman frontier in Dacia.',
         confidence: 'official',
-        source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ro' },
+        source: { name: 'Wikipedia: List of World Heritage Sites in Romania', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Romania' },
       },
     ],
   },
@@ -51,8 +54,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Papanași', detail: 'Fried or boiled doughnuts of fresh cheese, topped with sour cream and sour-cherry jam; a plate of them ends a meal in any Romanian inn.', image: papanasi, imageCredit: 'Toniher, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Țuică', kind: 'Spirit', detail: 'Plum brandy, the welcome drink in the countryside' },
-      { name: 'Socată', kind: 'Soft drink', detail: 'Lightly fermented elderflower drink made at home in spring' },
+      { name: 'Țuică', kind: 'Spirit', detail: 'Plum brandy, the welcome drink in the countryside', image: drinkTuica, imageCredit: 'Chainwit., CC BY-SA 4.0' },
+      { name: 'Socată', kind: 'Soft drink', detail: 'Lightly fermented elderflower drink made at home in spring', image: drinkSocata, imageCredit: 'Bogdan29roman, CC BY-SA 3.0' },
       { name: 'Fetească Albă', kind: 'Wine', detail: 'Old local white grape of Transylvania and Moldavia' },
     ],
   },

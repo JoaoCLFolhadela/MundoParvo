@@ -63,9 +63,9 @@ export const geography: Geography = {
         {
           label: 'Sea zone',
           value: '213 km²',
-          confidence: 'estimate',
+          confidence: 'computed',
           note: 'Territorial sea of 12 nautical miles claimed (Factbook), as far as the borders in the gulf allow. The area is the map\u2019s sea-zone figure and the boundary is contested with Croatia.',
-          source: FACTBOOK,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -97,9 +97,9 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb / Cfa / Dfb',
+          value: 'Continental, Mountain, Mediterranean',
           confidence: 'estimate',
-          note: 'Oceanic (Cfb) around Ljubljana, humid subtropical (Cfa) on the coast and in the east, and cold-summer continental (Dfb) and alpine climates in the mountains.',
+          note: 'Continental on the plateaus and in the east, with hot summers and cold winters (Köppen Cfb/Cfa); mountain climate in the Alps (Dfb and colder); Mediterranean influence on the short coast.',
           source: WIKI_CLIMATE,
         },
         {

@@ -88,7 +88,7 @@ export const politics: Politics = {
     },
     {
       title: 'A country of commuters',
-      text: 'Around 205,000 workers cross the border every day from France, Belgium and Germany, nearly half the jobs. Tax, pension and telework rules with the neighbours are a constant negotiation.',
+      text: 'About 226,000 employees crossed the border from France, Belgium and Germany to work in 2023, nearly half the jobs. Tax, pension and telework rules with the neighbours are a constant negotiation.',
     },
     {
       title: 'Financial centre and tax image',

@@ -10,6 +10,6 @@ export const meta: CountryMeta = {
   nativeName: 'Nederland',
   capital: 'Amsterdam',
   flag,
-  updated: '2026-12-18',
+  updated: '2026-12-22',
   facts,
 };

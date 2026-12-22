@@ -11,8 +11,8 @@ import moen from './heritage/moens-klint.jpg';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
 export const heritage: NonNullable<Culture['heritage']> = {
-  total: 12,
-  note: 'The Kingdom of Denmark has 12 sites: 8 cultural and 4 natural, of which 9 are in Denmark proper and 3 in Greenland (Ilulissat Icefjord, Kujataa, Aasivissuit–Nipisat). Eight of the nine Danish sites are shown (the Par force hunting landscape in North Zealand is left out). No yearly visitor counts were checked.',
+  total: 13,
+  note: 'The Kingdom of Denmark has 13 sites: 8 cultural and 5 natural, of which 10 are in Denmark proper and 3 in Greenland (Ilulissat Icefjord, Kujataa, Aasivissuit–Nipisat). Eight of the ten Danish sites are shown (the Par force hunting landscape in North Zealand and the Limfjord fish fossils, added in 2026, are left out). No yearly visitor counts were checked.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/dk' },
   sites: [
     { name: 'Jelling Mounds, Runic Stones and Church', place: 'Jelling, Jutland', inscribed: '1994', image: jelling, imageCredit: 'Alicudi, CC BY-SA 3.0', imagePage: commons('Runesten_i_Jelling.jpg'), detail: 'Two great burial mounds, a church and two rune stones from the 10th century. The larger stone, raised by King Harald Bluetooth, is called Denmark’s birth certificate: it records that he “made the Danes Christian”.', wiki: 'https://en.wikipedia.org/wiki/Jelling_stones' },
@@ -22,6 +22,6 @@ export const heritage: NonNullable<Culture['heritage']> = {
     { name: 'Viking-Age Ring Fortresses', place: 'Trelleborg, Zealand and four others', inscribed: '2023', image: trelleborg, imageCredit: 'Thue C. Leibrandt, CC BY-SA 3.0', imagePage: commons('Trelleborg_airphoto.JPG'), detail: 'Five perfectly circular Viking fortresses built around 980 under King Harald Bluetooth: Trelleborg, Aggersborg, Fyrkat, Nonnebakken and Borgring. Their geometry has been mapped from the air.', wiki: 'https://en.wikipedia.org/wiki/Trelleborg_(Slagelse)' },
     { name: 'Wadden Sea', place: 'Southwest Jutland', inscribed: '2014', image: wadden, imageCredit: 'Ralf Roletschek, CC BY-SA 3.0', imagePage: commons('13-09-29-nordfriesisches-wattenmeer-RalfR-19.jpg'), detail: 'The Danish part of the world’s largest unbroken system of tidal flats, shared with Germany and the Netherlands. Millions of migratory birds stop here, and the autumn starling flocks are called the black sun.', wiki: 'https://en.wikipedia.org/wiki/Wadden_Sea' },
     { name: 'Stevns Klint', place: 'Stevns, Zealand', inscribed: '2014', image: stevns, imageCredit: 'kallerna, CC BY-SA 4.0', imagePage: commons('Stevns_Klint_chalk_cliffs_4.jpg'), detail: '15 km of chalk cliffs showing the thin dark Fish Clay layer that records the asteroid impact 66 million years ago that ended the dinosaurs.', wiki: 'https://en.wikipedia.org/wiki/Stevns_Klint' },
-    { name: 'Møns Klint', place: 'Møn, Zealand', inscribed: '2024', image: moen, imageCredit: 'Bob Collowan, CC BY-SA 3.0', imagePage: commons('Møns_Klint_7.jpg'), detail: 'Chalk cliffs up to 128 m high, pushed up by ice-age glaciers, with beech forest on top and fossils in the scree below.', wiki: 'https://en.wikipedia.org/wiki/M%C3%B8ns_Klint' },
+    { name: 'Møns Klint', place: 'Møn, Zealand', inscribed: '2025', image: moen, imageCredit: 'Bob Collowan, CC BY-SA 3.0', imagePage: commons('Møns_Klint_7.jpg'), detail: 'Chalk cliffs up to 128 m high, pushed up by ice-age glaciers, with beech forest on top and fossils in the scree below.', wiki: 'https://en.wikipedia.org/wiki/M%C3%B8ns_Klint' },
   ],
 };

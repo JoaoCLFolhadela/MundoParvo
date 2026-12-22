@@ -11,6 +11,9 @@ import { writeFile, mkdir } from 'node:fs/promises';
 const OUT = new URL('../src/data/generated/energy.json', import.meta.url);
 const FROM = 1985;
 const OWID_CSV = 'https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv';
+// Energy use per person comes from OWID's current chart: the CSV above was archived in April 2026 and
+// counts it the old way. It measures total energy supply.
+const USE_CSV = 'https://ourworldindata.org/grapher/energy-mix.csv?metric=per_capita&source=total&csvType=full';
 const GND = 'https://raw.githubusercontent.com/cristianst85/GeoNuclearData/master/data/json/denormalized/nuclear_power_plants.json';
 const COUNTRY_CODES = 'https://raw.githubusercontent.com/datasets/country-codes/main/data/country-codes.csv';
 
@@ -22,7 +25,6 @@ const SERIES = [
   { key: 'power', column: 'electricity_generation', label: 'Power produced', unit: 'twh' },
   { key: 'powerPerPerson', column: 'per_capita_electricity', label: 'Power per capita', unit: 'kwh' },
   { key: 'renewableShare', column: 'renewables_share_elec', label: 'Renewable electricity', unit: 'pct' },
-  { key: 'energyPerPerson', column: 'energy_per_capita', label: 'Energy use per capita', unit: 'kwh' },
 ];
 /** Electricity mix, as shares of generation. "other" = other renewables minus bioenergy (mostly geothermal). */
 const MIX = {
@@ -73,6 +75,15 @@ async function main() {
       const total = Object.values(shares).reduce((a, v) => a + v, 0);
       if (total > 95) (mixByYear[iso] ??= {})[year] = Object.fromEntries(Object.entries(shares).map(([k, v]) => [k, Math.max(0, round(v, 3))]));
     }
+  }
+  const use = (indicators.energyPerPerson = {
+    label: 'Energy use per capita', unit: 'kwh', group: 'Energy', series: {},
+    source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
+  });
+  const [, ...useRows] = (await (await get(USE_CSV)).text()).trim().split('\n');
+  for (const line of useRows) {
+    const [, iso, year, v] = cells(line);
+    if (/^[A-Z]{3}$/.test(iso ?? '') && Number(year) >= FROM && v !== '') (use.series[iso] ??= []).push([Number(year), round(v)]);
   }
   // Drop thin trailing years (e.g. a new year only some countries have reported yet), so every
   // country is ranked within the same, near-complete year

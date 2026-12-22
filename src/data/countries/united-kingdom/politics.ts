@@ -75,14 +75,14 @@ export const politics: Politics = {
       parties: [
         { short: 'Labour', spectrum: -1, name: 'Labour Party (incl. Co-operative)', seats: 405, color: '#c4413a', ideology: 'Centre-left, social democratic', inGovernment: true },
         { short: 'Con', spectrum: 2, name: 'Conservative and Unionist Party', seats: 118, color: '#3a6fb0', ideology: 'Centre-right, conservative' },
-        { short: 'LD', spectrum: -0.3, name: 'Liberal Democrats', seats: 71, color: '#e0a030', ideology: 'Liberal, centrist' },
+        { short: 'LD', spectrum: -0.3, name: 'Liberal Democrats', seats: 72, color: '#e0a030', ideology: 'Liberal, centrist' },
         { short: 'SNP', spectrum: -1.3, name: 'Scottish National Party', seats: 8, color: '#d4a72c', ideology: 'Scottish independence, centre-left' },
         { short: 'Reform', spectrum: 3, name: 'Reform UK', seats: 8, color: '#3fb5c5', ideology: 'Right-wing populist, anti-immigration' },
         { short: 'SF', spectrum: -2, name: 'Sinn Féin (abstentionist)', seats: 7, color: '#2f6b5a', ideology: 'Irish nationalist, left-wing' },
         { short: 'Green', spectrum: -2.3, name: 'Green Party of England and Wales', seats: 5, color: '#5a9a3c', ideology: 'Green, left-wing' },
         { short: 'DUP', spectrum: 2.2, name: 'Democratic Unionist Party', seats: 4, color: '#a3245e', ideology: 'Northern Ireland unionist, social conservative' },
         { short: 'PC', spectrum: -1.5, name: 'Plaid Cymru', seats: 4, color: '#2f8a4a', ideology: 'Welsh nationalist, centre-left' },
-        { short: 'Others', spectrum: 0, name: 'Independents, small parties and the Speaker', seats: 20, color: '#8a8a7a', ideology: 'Mixed: SDLP, Alliance, UUP, TUV, Your Party, Restore Britain, independents' },
+        { short: 'Others', spectrum: 0, name: 'Independents, small parties and the Speaker', seats: 19, color: '#8a8a7a', ideology: 'Mixed: SDLP, Alliance, UUP, TUV, Your Party, Restore Britain, independents' },
       ],
     },
     ideas: [

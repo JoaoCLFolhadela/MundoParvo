@@ -16,8 +16,8 @@ const SP_2026: Source = {
   url: 'https://agerpres.ro/english/2026/10/03/standard-poor-s-affirms-romania-bbb--a-3-ratings-outlook-negative--1599689',
 };
 
-const EUROSTAT_SIZE_2023: Source = {
-  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2023',
+const EUROSTAT_SIZE_2024: Source = {
+  name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
 
@@ -151,11 +151,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '18,800 kWh',
-        year: '2023',
+        value: '16,960 kWh',
+        year: '2024',
         confidence: 'computed',
         note: 'All primary energy (power, heating, transport fuel), divided by residents. One of the lowest in the EU.',
-        source: OWID_ENERGY,
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',
@@ -243,15 +243,15 @@ export const economy: StatSection[] = [
     bars: [
       {
         title: 'Who makes the business economy',
-        year: '2023',
+        year: '2024',
         confidence: 'computed',
-        source: EUROSTAT_SIZE_2023,
-        note: 'Share of value added in the business economy by firm size (people employed): €143 bn in total. Micro firms have under 10 people; small 10–49.',
+        source: EUROSTAT_SIZE_2024,
+        note: 'Share of value added in the business economy by firm size (people employed): €152 bn in total. Micro firms have under 10 people; small 10–49.',
         segments: [
-          { label: 'Large (250+)', value: 45.4, color: '#8c3b2e' },
-          { label: 'Medium (50–249)', value: 17.1, color: '#c98b3a' },
-          { label: 'Small (10–49)', value: 17.1, color: '#a8a27a' },
-          { label: 'Micro', value: 20.4, color: '#6f7a5a' },
+          { label: 'Large (250+)', value: 46.3, color: '#8c3b2e' },
+          { label: 'Medium (50–249)', value: 17.3, color: '#c98b3a' },
+          { label: 'Small (10–49)', value: 17.0, color: '#a8a27a' },
+          { label: 'Micro', value: 19.4, color: '#6f7a5a' },
         ],
       },
     ],
@@ -261,16 +261,16 @@ export const economy: StatSection[] = [
         value: '7% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€7.05 + 5.92 + 5.39 + 4.20 + 4.14 bn) = €26.7 bn in sales ÷ GDP of €379 bn. Most of it is earned at home; the owners are foreign.',
+        note: '(€7.05 + 5.92 + 5.39 + 4.20 + 4.14 bn) = €26.7 bn in sales ÷ GDP of €382 bn. Most of it is earned at home; the owners are foreign.',
         source: { name: 'SeeNews SEE TOP 100 via Economedia; GDP from World Bank', url: 'https://economedia.ro/?p=384882' },
       },
       {
         label: 'Large firms',
-        value: '45.4%',
-        year: '2023',
+        value: '46.3%',
+        year: '2024',
         confidence: 'computed',
-        note: 'Share of business value added made by firms with 250 or more people: €65.1 bn of €143.3 bn. Foreign-owned exporters dominate this group.',
-        source: EUROSTAT_SIZE_2023,
+        note: 'Share of business value added made by firms with 250 or more people: €70.2 bn of €151.7 bn. Foreign-owned exporters dominate this group.',
+        source: EUROSTAT_SIZE_2024,
       },
     ],
   },

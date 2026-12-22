@@ -24,7 +24,7 @@ export const geography: Geography = {
         { label: 'Neighbours', value: '3 countries', confidence: 'official', note: 'Sweden (1,666 km), Finland (709 km) and Russia (191 km). Sweden and Finland are in the EU, Russia is not. Norway’s borders with Finland and Russia lie in the Arctic.', source: FACTBOOK },
         { label: 'Land border', value: '2,566 km', confidence: 'official', note: 'Factbook total for the three neighbours.', source: FACTBOOK },
         { label: 'Coastline', value: '25,148 km', confidence: 'official', note: 'Among the longest in the world: 2,650 km along the mainland plus 22,498 km of fjords, inlets and small islands. Counting all island shores it reaches 58,133 km.', source: FACTBOOK },
-        { label: 'Sea zone', value: '2,385,178 km²', confidence: 'official', note: 'Exclusive economic zone including Svalbard (803,993 km²) and Jan Mayen (29,349 km²); the mainland zone alone is 878,575 km². The 17th largest in the world, and the source of Norway’s oil, gas and fish.', source: WIKI_GEO },
+        { label: 'Sea zone', value: '2.01M km²', confidence: 'computed', note: 'Includes Svalbard and Jan Mayen. Norway’s own statistics give 2,385,178 km², a little more than the map does.', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
         { label: 'Highest point', value: '2,469 m', confidence: 'official', note: 'Galdhøpiggen in the Jotunheimen mountains. On Svalbard, Newtontoppen reaches 1,713 m.', source: FACTBOOK },
         { label: 'Lowest point', value: '0 m', confidence: 'official', note: 'The Norwegian Sea. Several fjords are deeper than 1,000 m below the surface; Sognefjord drops to 1,308 m.', source: FACTBOOK },
         { label: 'Longest river', value: 'Glomma, 604 km', confidence: 'official', note: 'Rises near Røros and flows south-east through Østlandet to the Oslofjord at Fredrikstad. Its basin is the largest in Norway.', source: WIKI_GEO },
@@ -35,7 +35,7 @@ export const geography: Geography = {
       intro:
         'Milder than its latitude suggests, thanks to the North Atlantic Current: temperate and wet on the west coast, colder and drier inland, tundra and polar nights in the far north.',
       stats: [
-        { label: 'Type', value: 'Oceanic coast, subarctic and tundra inland and north', confidence: 'estimate', note: 'Factbook: temperate along the coast, colder interior with colder summers, rainy year round on the west coast, arctic tundra in the north.', source: FACTBOOK },
+        { label: 'Type', value: 'Subarctic, Oceanic, Tundra', confidence: 'estimate', note: 'Factbook: temperate along the coast, colder interior with colder summers, rainy year round on the west coast, arctic tundra in the north.', source: FACTBOOK },
         { label: 'Mean temperature', value: '7.0 °C', year: '1991–2020', confidence: 'estimate', note: 'Daily mean at Oslo Blindern. The Arctic is far colder; Bergen on the west coast is milder in winter.', source: WIKI_OSLO },
         { label: 'Rainfall', value: '835 mm', year: '1991–2020', confidence: 'estimate', note: 'Yearly average at Oslo Blindern. Bergen on the west coast gets over 2,000 mm.', source: WIKI_OSLO },
         { label: 'Record high', value: '35.6 °C', confidence: 'official', note: 'Nesbyen in Buskerud. The date was not checked on the source page. Oslo Blindern’s record is 35.0 °C (July).', source: WIKI_CLIMATE },

@@ -60,10 +60,6 @@ const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
 };
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: Exclusive economic zone of Germany',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone_of_Germany',
-};
 const THUENEN_BWI: Source = {
   name: 'Thünen Institute, National Forest Inventory 2022, press release (Oct 2024)',
   url: 'https://thuenen.de/media/ti/Newsroom/Presse/Pressemitteilungen/2024/2024-10-08_Bundeswaldinventur_2022/2024-10-08_PM_BWI.pdf',
@@ -108,10 +104,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '32,982 km²',
-          confidence: 'estimate',
-          note: 'Beyond the 12-mile coastal sea: about 70% in the North Sea, 29% in the Baltic. Small, as both seas are shared with close neighbours.',
-          source: WIKI_EEZ,
+          value: '56,500 km²',
+          confidence: 'computed',
+          note: 'Includes the 12-mile coastal sea. The economic zone beyond it, the figure often quoted, is 32,982 km².',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -146,7 +142,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Oceanic, continental',
+          value: 'Oceanic, Continental',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the west, e.g. Cologne and Frankfurt; humid continental (Dfb) in the east and south, e.g. Berlin and Munich.',
           source: KOPPEN,

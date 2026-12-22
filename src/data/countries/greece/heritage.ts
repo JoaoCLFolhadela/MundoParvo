@@ -10,7 +10,7 @@ import rhodes from './heritage/rhodes.jpg';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
 export const heritage: NonNullable<Culture['heritage']> = {
-  total: 20,
+  total: 21,
   note: 'No yearly visitor counts were checked; sites are shown in no particular order.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/gr' },
   sites: [

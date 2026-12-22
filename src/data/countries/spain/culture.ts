@@ -5,6 +5,8 @@ import { dress } from './dress';
 import gazpacho from './dishes/gazpacho.jpg';
 import paella from './dishes/paella.jpg';
 import cremaCatalana from './dishes/crema-catalana.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkHorchata from './drinks/horchata.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Spain', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json' };
 
@@ -49,7 +51,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Rioja', kind: 'Wine', detail: 'Oak-aged Tempranillo reds from northern Spain' },
       { name: 'Sherry', kind: 'Wine', detail: 'Fortified wine of Jerez, from bone-dry fino to sweet' },
-      { name: 'Horchata', kind: 'Soft drink', detail: 'Cold tiger nut milk from Valencia' },
+      { name: 'Horchata', kind: 'Soft drink', detail: 'Cold tiger nut milk from Valencia', image: drinkHorchata, imageCredit: 'Photocapy, CC BY-SA 2.0' },
     ],
   },
   music: [

@@ -10,6 +10,6 @@ export const meta: CountryMeta = {
   nativeName: 'Norge / Noreg',
   capital: 'Oslo',
   flag,
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   facts,
 };

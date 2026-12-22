@@ -13,11 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Malta (Luqa, 1991–2020 normals from Malta Meteorological Office)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Malta',
 };
-const MARINE_REGIONS: Source = {
-  name: 'Marine Regions (Flanders Marine Institute), Maritime Boundaries Geodatabase: Exclusive Economic Zones',
-  url: 'https://www.marineregions.org/',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -49,10 +44,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '52,921 km²',
-          confidence: 'estimate',
+          value: '52,900 km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone and shelf as drawn in the Marine Regions dataset. Malta claims a 12-nm territorial sea and a 25-nm fishing zone; boundaries with Italy, Libya and Tunisia are partly disputed.',
-          source: MARINE_REGIONS,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
@@ -84,8 +79,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Hot-summer Mediterranean',
-          confidence: 'official',
+          value: 'Mediterranean',
+          confidence: 'estimate',
           note: 'Köppen class Csa, tempered by the sea. The sirocco, a hot wind from Africa, occasionally pushes heat up in summer.',
           source: WIKI_CLIMATE,
         },
