@@ -29,10 +29,6 @@ const IBEC_MIN_WAGE: Source = {
   name: 'Ibec, National Minimum Wage 2026',
   url: 'https://www.ibec.ie/employer-hub/latest-hr-and-ir-news/news/2025/12/22/national-minimum-wage-increases-to-14-euro-15-cent-per-hour-from-january-1-2026',
 };
-const CSO_EARNINGS: Source = {
-  name: 'CSO, Earnings and Labour Costs Q4 2025, via Irish Examiner',
-  url: 'https://www.irishexaminer.com/business/economy/arid-41799242.html',
-};
 const CSO_SILC_2025: Source = {
   name: 'CSO, Survey on Income and Living Conditions 2025',
   url: 'https://www.cso.ie/en/releasesandpublications/ep/p-silc/surveyonincomeandlivingconditionssilc2025/keyfindings',
@@ -79,7 +75,7 @@ export const population: StatSection[] = [
       { label: 'Human Development Index', indicator: 'hdi', value: '0.956', year: '2025', confidence: 'official', note: 'Very high (UNDP).', source: UNDP_HDI },
       { label: 'Life expectancy', indicator: 'lifeExpectancy', value: '83.0 years', year: '2024', confidence: 'official', note: 'Both sexes combined; the Factbook gives 80.3 for men and 83.9 for women (2024 estimate).', source: WB_LIFE },
       { label: 'Minimum wage', value: '€14.15 / hour', year: '2026', confidence: 'official', note: 'About €2,391 a month for a 39-hour week (×39 h ×52 ÷ 12). A 2027 rate of €14.94 has been reported.', source: IBEC_MIN_WAGE },
-      { label: 'Monthly pay', value: '€4,385', year: '2025', confidence: 'computed', note: 'Gross average for all employees in Q4 2025: €1,011.88 a week × 52 ÷ 12. Hourly earnings were €31.22.', source: CSO_EARNINGS },
+      { label: 'Monthly pay', value: '€5,366', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €64,387 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '12.6%', year: '2025', confidence: 'official', note: 'Up from 11.7%. The line is €19,060 a year (€1,588 a month) for one adult, 60% of median income.', source: CSO_SILC_2025 },
     ],
   },

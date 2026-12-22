@@ -21,10 +21,6 @@ const MIN_WAGE: Source = {
   name: 'MoldPres: Government approves minimum wage of 6,300 lei from 1 January 2026',
   url: 'https://www.moldpres.md/eng/economy/approved-by-government-minimum-wage-to-increase-to-6-300-lei-as-of-1-january',
 };
-const NBS_PAY: Source = {
-  name: 'National Bureau of Statistics (Moldova): average gross monthly earnings, Q4 2025',
-  url: 'https://statistica.gov.md/en/print/the-average-gross-monthly-earnings-and-average-number-of-employees-index-in-the---9436_62338.html',
-};
 const NBS_POVERTY: Source = {
   name: 'Logos Press, reporting National Bureau of Statistics: absolute poverty rate 2025',
   url: 'https://logos-pres.md/en/news/nbs-poverty-in-moldova-retreated/',
@@ -61,7 +57,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'World Bank figure. The statistics office gives 72.8 years for 2025 on the right bank: 68.4 for men and 77.2 for women, a nine-year gap.' },
       { label: 'Minimum wage', value: '€313 / month', year: '2026', confidence: 'official', note: '6,300 lei a month for a full schedule of 169 hours, up 15% from 5,500 lei in 2025 (set by the Government on 17 December 2025). Converted at 20.12 lei per euro.', source: MIN_WAGE },
-      { label: 'Monthly pay', value: '€813', year: '2025', confidence: 'official', note: 'Average gross monthly earnings of 16,355 lei in the fourth quarter of 2025, up 8.9% on a year earlier; converted at 20.12 lei per euro. It is a late-year quarter, so the full-year average is lower. Excludes the Transnistrian region.', source: NBS_PAY },
+      { label: 'Monthly pay', value: '€794', year: '2025', confidence: 'computed', note: 'Average gross monthly earnings for 2025, 15,594.5 lei, up 11.5% on 2024, converted at 19.64 lei per euro (2025 average, World Bank). Excludes the Transnistrian region.', source: { name: 'National Bureau of Statistics of Moldova, earnings and labour costs in 2025', url: 'https://statistica.gov.md/ro/castigurile-salariale-costul-fortei-de-munca-si-numarul-salariatilor-9436_62601.html' } },
       { label: 'At risk of poverty', value: '31.1%', year: '2025', confidence: 'official', note: 'This is the national absolute poverty rate (consumption below 3,764 lei per person a month), not the EU’s relative measure, which Moldova does not publish in final form. A new method lowered the figure by about 3 points, so earlier years are not comparable; 15.1% fall below the extreme-poverty line.', source: NBS_POVERTY },
     ],
   },

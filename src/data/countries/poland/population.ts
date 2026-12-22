@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY: Source = {
   name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025; at risk of poverty or social exclusion (ilc_peps01n), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -73,7 +69,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€1,119 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker (PLN 4,806 a month, second half of 2026), set by the government each year; one of the largest rises in the EU since 2015.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,414', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). Wages have risen sharply since: Statistics Poland reports the average in the enterprise sector well above PLN 8,000 in 2025, but that is a different measure.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€1,988', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €23,853 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '13.2%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers (Eurostat). 13.8% in 2024. Counting social exclusion and material deprivation too, 15.0% were at risk in 2025 (AROPE).', source: EUROSTAT_POVERTY },
     ],
   },

@@ -13,10 +13,6 @@ const EUROSTAT_AGE_2025: Source = {
   name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€2,234 / month', year: '2026', confidence: 'official', note: 'Gross national minimum income for a full-time adult worker from 1 July 2026 (€2,233.61), set by collective agreement.', source: BE_MIN_WAGE },
-      { label: 'Monthly pay', value: '€4,140', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings of full-time employees (Eurostat structure of earnings survey; the 2022 edition is the latest). A private Jobat survey puts 2026 pay at €4,471, but it is not an official count.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€5,165', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €61,984 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '10.9%', year: '2025', confidence: 'official', note: 'About 1.27 million people below 60% of median income. Counting social exclusion and material deprivation too, 16.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
     ],
   },

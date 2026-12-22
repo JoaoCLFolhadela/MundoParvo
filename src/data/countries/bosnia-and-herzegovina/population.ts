@@ -29,10 +29,6 @@ const UN_STOCK: Source = {
   name: 'UN DESA International Migrant Stock 2024, via World Bank (SM.POP.TOTL) and Prague Process',
   url: 'https://www.pragueprocess.eu/en/countries/838-bosnia-and-herzegovina',
 };
-const RAS_WAGE: Source = {
-  name: 'Agency for Statistics of Bosnia and Herzegovina via raditi.eu, average net salary August 2026',
-  url: 'https://raditi.eu/en/vijesti/average-net-salary-in-bosnia-and-herzegovina-around-870-croatias-average-higher-by-673',
-};
 const CENSUS: Source = {
   name: 'Agency for Statistics of Bosnia and Herzegovina, 2013 census (via CIA World Factbook)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json',
@@ -92,11 +88,7 @@ export const population: StatSection[] = [
         note: 'The Federation of BiH minimum of KM 1,027 net for 2026. Republika Srpska set KM 1,000 (€511) and Brčko sets its own, so there is no state-wide minimum.',
         source: FENA_MIN_WAGE,
       },
-      {
-        label: 'Monthly pay', value: '€870', year: '2026', confidence: 'official',
-        note: 'Average net monthly pay of KM 1,701 in August 2026, converted at the fixed rate of KM 1.95583 per euro. A mean, not a median, and before the large informal sector is counted.',
-        source: RAS_WAGE,
-      },
+      { label: 'Monthly pay', value: '€1,246', year: '2025', confidence: 'computed', note: 'Average gross monthly wage in legal entities in 2025, about KM 2,437 (mean of the two half-year figures), converted at the fixed rate of KM 1.95583 per euro. The informal sector is not counted.', source: { name: 'Agency for Statistics of BiH, average gross wages, first half of 2026', url: 'https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/LAB_05_2026_H1_1_BS.pdf' } },
       {
         label: 'At risk of poverty', value: '16.9%', year: '2015', confidence: 'estimate',
         note: 'Share below the national poverty line (Household Budget Survey 2015), the latest figure found and not the EU at-risk-of-poverty measure. Old; newer surveys were not available here.',

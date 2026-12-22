@@ -17,10 +17,6 @@ const MROT: Source = {
   name: 'WageIndicator: minimum wage updated in Russia from 1 January 2026 (₽27,093)',
   url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-russia-from-01-january-2026-january-01-2026',
 };
-const ROSSTAT_PAY: Source = {
-  name: 'Rosstat average monthly wage, October 2025 (₽99.7k, via RIA Novosti / dp.ru)',
-  url: 'https://www.dp.ru/a/2026/01/04/srednjaja-zarplata-v-rf-za-2025',
-};
 const ROSSTAT_POVERTY: Source = {
   name: 'Rosstat, poverty rate 2025 (preliminary, 13 Mar 2026, via RBC)',
   url: 'https://www.rbc.ru/society/13/03/2026/69b41e229a7947343b842d41',
@@ -77,7 +73,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'Average of men and women. Women live roughly ten years longer than men, one of the widest gaps in the world. Mortality rose sharply during COVID-19 (2020–21).' },
       { label: 'Minimum wage', value: '€287 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage of ₽27,093 from 1 January 2026, up 20.7% from ₽22,440. Converted at 94.5 roubles per euro, the 2025 average; the rouble value changes more than this stat.', source: MROT },
-      { label: 'Monthly pay', value: '€1,055', year: '2025', confidence: 'official', note: 'Rosstat average nominal wage of ₽99.7k for October 2025, converted at 94.5. Averages are pulled up by Moscow, the oil regions and the military; the median is far lower. Real wages grew 4.4% in 2025, but inflation eats into this.', source: ROSSTAT_PAY },
+      { label: 'Monthly pay', value: '€1,062', year: '2025', confidence: 'computed', note: 'Average gross monthly wage for 2025, 100,360 roubles (Rosstat), converted at 94.53 roubles per euro (2025 average, World Bank). Covers all employees, not only full-time; the median is far lower.', source: { name: 'Interfax, Rosstat average wage for 2025', url: 'https://www.interfax.ru/russia/1076110' } },
       { label: 'At risk of poverty', value: '6.7%', year: '2025', confidence: 'official', note: 'Preliminary Rosstat share of people below the national poverty line, 9.8 million people. The line is the official subsistence minimum, set low, so the figure is not comparable with the EU’s 60%-of-median measure. Independent researchers dispute how low the line is.', source: ROSSTAT_POVERTY },
     ],
   },

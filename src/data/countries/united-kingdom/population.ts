@@ -21,10 +21,6 @@ const GOV_NLW_2026: Source = {
   name: 'GOV.UK, National Living Wage increases to £12.71 per hour',
   url: 'https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour',
 };
-const ONS_ASHE_2025: Source = {
-  name: 'ONS, Annual Survey of Hours and Earnings 2025',
-  url: 'https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025',
-};
 const DWP_HBAI_2025: Source = {
   name: 'DWP, Households below average income, FYE 2025',
   url: 'https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2025',
@@ -74,7 +70,7 @@ export const population: StatSection[] = [
         { label: 'Human Development Index', indicator: 'hdi', value: '0.948', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
         { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. ONS life tables for 2022 to 2024: men 79.1, women 83.0.' },
         { label: 'Minimum wage', value: '€14.81 / hour', year: '2026', confidence: 'computed', note: '£12.71 an hour (National Living Wage, ages 21 and over, from 1 April 2026), converted at £0.858 per euro. Younger workers get lower rates.', source: GOV_NLW_2026 },
-        { label: 'Monthly pay', value: '€3,791', year: '2025', confidence: 'computed', note: 'Median gross pay of full-time employees: £39,039 a year ÷ 12 = £3,253 a month, converted at £0.858 per euro. The median is lower than a true average.', source: ONS_ASHE_2025 },
+        { label: 'Monthly pay', value: '€4,516', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, £46,511 a year ÷ 12 (OECD, from national accounts), converted at £0.858 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
         { label: 'At risk of poverty', value: '16%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income before housing costs, in the year to March 2025 (up from 15%). After housing costs it is 20%. Unlike the EU, the UK is not covered by EU-SILC.', source: DWP_HBAI_2025 },
       ],
     },

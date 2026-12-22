@@ -13,10 +13,6 @@ const EUROSTAT_MIN_WAGE: Source = {
   name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
-const EUROSTAT_PAY_2022: Source = {
-  name: 'Eurostat, structure of earnings survey, monthly earnings (earn_ses_monthly), 2022',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table',
-};
 const EUROSTAT_POVERTY_2025: Source = {
   name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
@@ -70,7 +66,7 @@ export const population: StatSection[] = [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€825 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker from 1 July 2026, converted to euros by Eurostat (€795 in the first half). Among the lowest in the EU.', source: EUROSTAT_MIN_WAGE },
-      { label: 'Monthly pay', value: '€1,236', year: '2022', confidence: 'official', note: 'Mean gross monthly earnings in industry, construction and services (Eurostat structure of earnings survey; 2022 is the latest edition). The median is lower, at €932.', source: EUROSTAT_PAY_2022 },
+      { label: 'Monthly pay', value: '€1,735', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €20,818 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
       { label: 'At risk of poverty', value: '18.4%', year: '2025', confidence: 'official', note: 'About 3.5 million people below 60% of median income. Counting social exclusion and material deprivation too, 27.4% are at risk (AROPE), among the highest shares in the EU.', source: EUROSTAT_POVERTY_2025 },
     ],
   },
