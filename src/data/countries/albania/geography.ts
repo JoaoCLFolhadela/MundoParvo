@@ -57,10 +57,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '12 nm territorial sea',
-          confidence: 'official',
-          note: 'Continental shelf out to 200 m depth or exploitability. The exclusive economic zone was not checked.',
-          source: FACTBOOK,
+          value: '12,100 km²',
+          confidence: 'computed',
+          note: 'Albania claims a 12-mile territorial sea; the area is what the Marine Regions maritime map gives it.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

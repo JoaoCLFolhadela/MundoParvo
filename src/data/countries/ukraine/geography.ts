@@ -17,10 +17,6 @@ const SREZNEVSKYI: Source = {
   name: 'Central Geophysical Observatory (Sreznevskyi): climate records of Ukraine',
   url: 'https://www.cgo-sreznevskyi.kyiv.ua/en/activity/klimatolohichna/climate-records',
 };
-const MARINE_REGIONS: Source = {
-  name: 'Marine Regions / Flanders Marine Institute: Exclusive Economic Zones (v12)',
-  url: 'https://www.marineregions.org/',
-};
 const WB_PROTECTED: Source = {
   name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas, UNEP-WCMC',
   url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
@@ -61,10 +57,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '135,920 km²',
-          confidence: 'estimate',
+          value: '135,900 km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone in the Black Sea and Azov Sea, including waters around Crimea, which Russia disputes. The Danube delta forms the border with Romania.',
-          source: MARINE_REGIONS,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

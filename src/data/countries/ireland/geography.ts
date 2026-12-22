@@ -32,10 +32,6 @@ const METEIREANN_2025: Source = {
   name: 'Met Éireann climate statement 2025, via Agriland (Jan 2026)',
   url: 'https://www.agriland.ie/farming-news/2025-was-second-warmest-year-on-record-for-ireland-met-eireann/',
 };
-const WIKI_EEZ: Source = {
-  name: 'Wikipedia: Republic of Ireland',
-  url: 'https://en.wikipedia.org/wiki/Republic_of_Ireland',
-};
 const DUBLIN_9120: Source = {
   name: 'Met Éireann 1991–2020 normals, Merrion Square, Dublin, via Wikipedia: Dublin',
   url: 'https://en.wikipedia.org/wiki/Dublin',
@@ -84,10 +80,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '410,310 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone, about six times the land area. Ireland’s wider maritime area, with its continental-shelf claims, is far larger; figure not re-checked against an official source.',
-          source: WIKI_EEZ,
+          value: '425,400 km²',
+          confidence: 'computed',
+          note: 'About six times the land area. With continental-shelf claims, Ireland’s wider sea area is far larger.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

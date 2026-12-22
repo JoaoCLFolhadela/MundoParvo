@@ -5,10 +5,6 @@ const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Croatia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hr.json',
 };
-const WIKI_EEZ: Source = {
-  name: 'Marine Regions / Wikipedia: Exclusive economic zone (Croatia)',
-  url: 'https://en.wikipedia.org/wiki/Exclusive_economic_zone',
-};
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Croatia',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Croatia',
@@ -65,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '55,378 km²',
-          confidence: 'estimate',
+          value: '55,400 km²',
+          confidence: 'computed',
           note: 'Marine Regions’ economic zone in the Adriatic, measured to median lines with Italy, Slovenia, Montenegro and Bosnia. Croatia declared an ecological and fisheries protection zone in 2003, applied to EU states from 2021.',
-          source: WIKI_EEZ,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

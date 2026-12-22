@@ -5,10 +5,6 @@ const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Lithuania',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json',
 };
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Lithuania',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Lithuania',
-};
 const WIKI_NEMAN: Source = {
   name: 'Wikipedia: Neman River',
   url: 'https://en.wikipedia.org/wiki/Neman_(river)',
@@ -65,10 +61,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '7,031 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone in the Baltic Sea, including a 12-nautical-mile territorial sea. Small, shared with Sweden, Latvia, Poland and Russia, and crowded with shipping to Klaipėda.',
-          source: WIKI_GEO,
+          value: '6,800 km²',
+          confidence: 'computed',
+          note: 'A small zone in the Baltic, shared with Sweden, Latvia, Poland and Russia, and crowded with shipping to Klaipėda.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

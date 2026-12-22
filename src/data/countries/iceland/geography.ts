@@ -53,10 +53,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '751,345 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone, a 200-nautical-mile belt that is more than seven times the land area. It holds the fishing grounds on which the economy long depended.',
-          source: WIKI_GEO,
+          value: '758,400 km²',
+          confidence: 'computed',
+          note: 'A 200-mile belt more than seven times the land area, holding the fishing grounds on which the economy long depended.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

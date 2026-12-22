@@ -142,11 +142,11 @@ export const economy: StatSection[] = [
       },
       {
         label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '71,110 kWh',
-        year: '2023',
+        value: '67,320 kWh',
+        year: '2024',
         confidence: 'computed',
-        note: 'All primary energy, divided by residents. Inflated by international shipping and aviation fuel sold on the island (bunkering), not burned at home.',
-        source: OWID_ENERGY,
+        note: 'All primary energy, divided by residents.',
+        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
       },
       {
         label: 'Top power source',

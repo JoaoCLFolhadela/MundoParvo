@@ -57,10 +57,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '12 nm sea, fishing zone to median lines',
-          confidence: 'official',
-          note: 'Territorial sea of 12 nautical miles (3 nm in the Gulf of Finland), contiguous zone of 24 nm and a fishing zone reaching the continental-shelf boundaries with Sweden, Estonia and Russia.',
-          source: FACTBOOK,
+          value: '82,100 km²',
+          confidence: 'computed',
+          note: 'A 12-mile territorial sea (3 miles in the Gulf of Finland) and a fishing zone reaching the lines shared with Sweden, Estonia and Russia.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

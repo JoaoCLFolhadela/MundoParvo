@@ -25,10 +25,6 @@ const WIKI_QUAKES: Source = {
   name: 'Wikipedia: List of earthquakes in Italy',
   url: 'https://en.wikipedia.org/wiki/List_of_earthquakes_in_Italy',
 };
-const EEZ_SRC: Source = {
-  name: 'Marine Regions, Maritime Boundaries v11 (Exclusive Economic Zones)',
-  url: 'https://www.marineregions.org/',
-};
 const EUROSTAT_PROTECTED: Source = {
   name: 'Eurostat, protected areas (env_bio4)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
@@ -69,10 +65,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '536,204 km²',
-          confidence: 'estimate',
+          value: '536,200 km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone as drawn in the Marine Regions dataset. Italy created its own EEZ only in 2021, so most of the central Mediterranean is still shared by median lines with neighbours and boundaries partly undecided.',
-          source: EEZ_SRC,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

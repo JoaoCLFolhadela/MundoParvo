@@ -53,10 +53,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '98,000 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone of the Republic, claimed with a 12-mile territorial sea and boundaries agreed with Egypt, Lebanon and Israel; Turkey disputes its western and southern limits. Rounded; check against Sea Around Us before relying on it.',
-          source: WIKI_GEO,
+          value: '98,500 km²',
+          confidence: 'computed',
+          note: 'Claimed with a 12-mile territorial sea and boundaries agreed with Egypt, Lebanon and Israel; Turkey disputes the western and southern limits.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

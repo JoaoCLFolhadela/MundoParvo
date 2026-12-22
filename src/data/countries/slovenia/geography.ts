@@ -63,9 +63,9 @@ export const geography: Geography = {
         {
           label: 'Sea zone',
           value: '213 km²',
-          confidence: 'estimate',
+          confidence: 'computed',
           note: 'Territorial sea of 12 nautical miles claimed (Factbook), as far as the borders in the gulf allow. The area is the map\u2019s sea-zone figure and the boundary is contested with Croatia.',
-          source: FACTBOOK,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

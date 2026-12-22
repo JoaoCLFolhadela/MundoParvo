@@ -53,10 +53,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '160,885 km²',
-          confidence: 'estimate',
-          note: 'Exclusive economic zone, mostly in the Baltic Sea and the Gulf of Bothnia, with a 12-mile territorial sea; boundaries are agreed with neighbours or follow the midline.',
-          source: WIKI_GEO,
+          value: '155,100 km²',
+          confidence: 'computed',
+          note: 'Mostly in the Baltic Sea and the Gulf of Bothnia; boundaries are agreed with neighbours or follow the midline.',
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',

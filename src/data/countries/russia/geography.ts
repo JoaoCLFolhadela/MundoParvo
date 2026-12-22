@@ -21,10 +21,6 @@ const WB_RAIN: Source = {
   name: 'World Bank / FAO AQUASTAT: average precipitation in depth (mm per year)',
   url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM',
 };
-const MARINE: Source = {
-  name: 'Flanders Marine Institute, Maritime Boundaries / EEZ (v12), via the atlas EEZ layer',
-  url: 'https://www.marineregions.org/',
-};
 const WIKI_RECORDS: Source = {
   name: 'Wikipedia: List of weather records (Russia: Utta 2010, Oymyakon 1933)',
   url: 'https://en.wikipedia.org/wiki/List_of_extreme_temperatures_in_Russia',
@@ -69,10 +65,10 @@ export const geography: Geography = {
         },
         {
           label: 'Sea zone',
-          value: '7.69 M km²',
-          confidence: 'estimate',
+          value: '7.69M km²',
+          confidence: 'computed',
           note: 'Exclusive economic zone including Arctic and Pacific waters; one of the largest in the world. The figure may include waters off Crimea that Ukraine claims. Russia has also lodged a continental-shelf claim in the Arctic with the UN, which is under review.',
-          source: MARINE,
+          source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
         {
           label: 'Highest point',
