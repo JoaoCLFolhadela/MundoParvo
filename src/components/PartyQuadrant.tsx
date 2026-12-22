@@ -3,7 +3,7 @@ import positions from '../data/generated/party-positions.json';
 import type { Party } from '../data/types';
 
 /** Expert scores, 0–10: economy (left to right) and society (liberal at 0 to authoritarian at 10). */
-type Position = [economy: number, society: number];
+type Position = [economy: number, society: number, note?: string];
 const POSITIONS = positions as unknown as Record<string, { source: { name: string; url: string; year: string }; parties: Record<string, Position> }>;
 
 const SIZE = 320;
@@ -34,7 +34,8 @@ function placeLabels(dots: { x: number; y: number; r: number; ring: number; text
 
 export function hasQuadrant(iso3: string, parties: Party[]) {
   const rated = POSITIONS[iso3]?.parties;
-  return !!rated && parties.some((p) => rated[p.short]);
+  // One dot alone compares nothing
+  return !!rated && parties.filter((p) => rated[p.short]).length > 1;
 }
 
 /** Parties on two axes, the ones in government ringed in gold. Unrated parties are named, never guessed. */
@@ -66,6 +67,8 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             onClick={() => setPicked(p.short)}
             onFocus={() => setPicked(p.short)}
           >
+            {/* A wider target, so small dots can be tapped */}
+            <circle cx={dots[i].x} cy={dots[i].y} r={14} fill="transparent" />
             {p.inGovernment && <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r + 3} className="quadrant-ring" />}
             <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
             <text x={labels[i].x} y={labels[i].y}>{p.short}</text>
@@ -75,7 +78,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
       <p className="quadrant-end">Liberal, libertarian</p>
       <p className="quadrant-sides"><span>← Economic left</span><span>Economic right →</span></p>
       <p className="quadrant-pick" aria-live="polite">
-        {party ? <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}</> : <><i className="quadrant-key" aria-hidden /> In government</>}
+        {party ? <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}{rated[party.short][2] ? ` · ${rated[party.short][2]}` : ''}</> : <><i className="quadrant-key" aria-hidden /> In government</>}
       </p>
       {missing.length > 0 && <p className="quadrant-note">Not rated: {missing.map((p) => p.short).join(', ')}</p>}
       <p className="quadrant-note">Expert ratings: <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>, {source.year}</p>
