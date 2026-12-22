@@ -1,0 +1,54 @@
+{
+  "1": {
+    "why": "It starts in Asia: India and its neighbours and China are the great centres of output, and Asia far outweighs western Europe.",
+    "source": { "name": "Economic history of the world", "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_world" }
+  },
+  "1000": {
+    "why": "It has barely moved in a thousand years. India and China still anchor the world's output, and Song China is in the middle of an economic revolution.",
+    "source": { "name": "Song dynasty", "url": "https://en.wikipedia.org/wiki/Song_dynasty" }
+  },
+  "1500": {
+    "why": "Barely moved, only a touch north. China and India remain the giants, though western Europe's share has grown.",
+    "source": { "name": "Economic history of the world", "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_world" }
+  },
+  "1600": {
+    "why": "Still close to home. New sea routes are spurring world trade, but Mughal India and China keep the weight of output in Asia.",
+    "source": { "name": "Age of Discovery", "url": "https://en.wikipedia.org/wiki/Age_of_Discovery" }
+  },
+  "1700": {
+    "why": "It has shifted little. India and China are still the two largest economies, while western Europe slowly gains ground.",
+    "source": { "name": "Economic history of the world", "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_world" }
+  },
+  "1820": {
+    "why": "It moves north-east as China's share swells and India's falls. Britain is a leading trading power, yet China's economy is still six times larger.",
+    "source": { "name": "Economy of China", "url": "https://en.wikipedia.org/wiki/Economy_of_China" }
+  },
+  "1870": {
+    "why": "A great leap west. The Industrial Revolution carries most manufacturing from China and India to western Europe and North America.",
+    "source": { "name": "Industrial Revolution", "url": "https://en.wikipedia.org/wiki/Industrial_Revolution" }
+  },
+  "1913": {
+    "why": "The march west goes on as a second industrial wave lifts Britain, Germany and above all the United States, while Asia's share shrinks.",
+    "source": { "name": "Second Industrial Revolution", "url": "https://en.wikipedia.org/wiki/Second_Industrial_Revolution" }
+  },
+  "1950": {
+    "why": "Its farthest west. The United States comes out of the Second World War far richer than any other nation and dominates the world economy.",
+    "source": { "name": "World War II", "url": "https://en.wikipedia.org/wiki/World_War_II" }
+  },
+  "1973": {
+    "why": "The tide turns east. Japan's post-war boom makes it one of the largest economies, and Asia begins to win back ground.",
+    "source": { "name": "Japanese post-war economic miracle", "url": "https://en.wikipedia.org/wiki/Japanese_post-war_economic_miracle" }
+  },
+  "2000": {
+    "why": "A strong pull east. China's opening since 1978, the Asian Tigers and India's 1991 reforms raise Asia well above its 1973 weight.",
+    "source": { "name": "Reform and opening up", "url": "https://en.wikipedia.org/wiki/Reform_and_opening_up" }
+  },
+  "2010": {
+    "why": "It keeps heading back toward Asia, driven above all by China's rapid growth since it opened its economy.",
+    "source": { "name": "Economy of China", "url": "https://en.wikipedia.org/wiki/Economy_of_China" }
+  },
+  "2025": {
+    "why": "Asia holds over half of world output again. China is the largest economy by purchasing power and India the third, drawing the centre to the Urals.",
+    "source": { "name": "Economy of China", "url": "https://en.wikipedia.org/wiki/Economy_of_China" }
+  }
+}

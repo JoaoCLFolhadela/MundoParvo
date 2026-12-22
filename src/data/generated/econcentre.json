@@ -1,0 +1,247 @@
+{
+ "generatedAt": "2026-12-22",
+ "points": [
+  {
+   "year": 1,
+   "at": [
+    71.97,
+    36.81
+   ],
+   "depthKm": 1310,
+   "city": "Saidu",
+   "cityKm": 230,
+   "on": "Tajikistan",
+   "share": {
+    "China": 25,
+    "India and neighbours": 32,
+    "All Asia": 73,
+    "Western Europe": 14,
+    "United States": 0
+   },
+   "rough": true
+  },
+  {
+   "year": 1000,
+   "at": [
+    70.67,
+    36.05
+   ],
+   "depthKm": 1620,
+   "city": "Jalalabad",
+   "cityKm": 180,
+   "on": "Afghanistan",
+   "share": {
+    "China": 22,
+    "India and neighbours": 28,
+    "All Asia": 71,
+    "Western Europe": 9,
+    "United States": 0
+   },
+   "rough": true
+  },
+  {
+   "year": 1500,
+   "at": [
+    72.64,
+    39.56
+   ],
+   "depthKm": 1640,
+   "city": "Osh",
+   "cityKm": 110,
+   "on": "Kyrgyzstan",
+   "share": {
+    "China": 25,
+    "India and neighbours": 24,
+    "All Asia": 65,
+    "Western Europe": 18,
+    "United States": 0
+   },
+   "rough": true
+  },
+  {
+   "year": 1600,
+   "at": [
+    74.31,
+    40.51
+   ],
+   "depthKm": 1480,
+   "city": "Osh",
+   "cityKm": 130,
+   "on": "Kyrgyzstan",
+   "share": {
+    "China": 29,
+    "India and neighbours": 22,
+    "All Asia": 65,
+    "Western Europe": 20,
+    "United States": 0
+   },
+   "rough": true
+  },
+  {
+   "year": 1700,
+   "at": [
+    70.45,
+    41.46
+   ],
+   "depthKm": 1550,
+   "city": "Tashkent",
+   "cityKm": 100,
+   "on": "Kyrgyzstan",
+   "share": {
+    "China": 22,
+    "India and neighbours": 24,
+    "All Asia": 62,
+    "Western Europe": 22,
+    "United States": 0
+   },
+   "rough": true
+  },
+  {
+   "year": 1820,
+   "at": [
+    74.73,
+    46.66
+   ],
+   "depthKm": 1650,
+   "city": "Qaraghandy",
+   "cityKm": 380,
+   "on": "Kazakhstan",
+   "share": {
+    "China": 33,
+    "India and neighbours": 16,
+    "All Asia": 59,
+    "Western Europe": 23,
+    "United States": 2
+   },
+   "rough": true
+  },
+  {
+   "year": 1870,
+   "at": [
+    48.17,
+    56.25
+   ],
+   "depthKm": 1970,
+   "city": "Yoshkar Ola",
+   "cityKm": 50,
+   "on": "Russia",
+   "share": {
+    "China": 17,
+    "India and neighbours": 12,
+    "All Asia": 38,
+    "Western Europe": 33,
+    "United States": 9
+   },
+   "rough": true
+  },
+  {
+   "year": 1913,
+   "at": [
+    18.3,
+    64.26
+   ],
+   "depthKm": 2270,
+   "city": "Stockholm",
+   "cityKm": 550,
+   "on": "Sweden",
+   "share": {
+    "China": 9,
+    "India and neighbours": 7,
+    "All Asia": 25,
+    "Western Europe": 33,
+    "United States": 19
+   },
+   "rough": true
+  },
+  {
+   "year": 1950,
+   "at": [
+    -13,
+    65.93
+   ],
+   "depthKm": 2580,
+   "city": "Reykjavík",
+   "cityKm": 460,
+   "on": null,
+   "share": {
+    "China": 5,
+    "India and neighbours": 5,
+    "All Asia": 19,
+    "Western Europe": 26,
+    "United States": 28
+   }
+  },
+  {
+   "year": 1973,
+   "at": [
+    0.76,
+    68.65
+   ],
+   "depthKm": 2680,
+   "city": "Oslo",
+   "cityKm": 1080,
+   "on": null,
+   "share": {
+    "China": 5,
+    "India and neighbours": 4,
+    "All Asia": 24,
+    "Western Europe": 25,
+    "United States": 22
+   }
+  },
+  {
+   "year": 2000,
+   "at": [
+    25.22,
+    72.86
+   ],
+   "depthKm": 3020,
+   "city": "Murmansk",
+   "cityKm": 520,
+   "on": null,
+   "share": {
+    "China": 10,
+    "India and neighbours": 6,
+    "All Asia": 36,
+    "Western Europe": 21,
+    "United States": 22
+   }
+  },
+  {
+   "year": 2010,
+   "at": [
+    48.8,
+    65.55
+   ],
+   "depthKm": 3000,
+   "city": "Archangel",
+   "cityKm": 400,
+   "on": "Russia",
+   "share": {
+    "China": 14,
+    "India and neighbours": 7,
+    "All Asia": 42,
+    "Western Europe": 17,
+    "United States": 17
+   }
+  },
+  {
+   "year": 2025,
+   "at": [
+    71.15,
+    58.11
+   ],
+   "depthKm": 2830,
+   "city": "Tyumen",
+   "cityKm": 350,
+   "on": "Russia",
+   "share": {
+    "China": 22,
+    "India and neighbours": 11,
+    "All Asia": 52,
+    "Western Europe": 13,
+    "United States": 15
+   }
+  }
+ ]
+}
