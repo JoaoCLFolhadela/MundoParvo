@@ -11,6 +11,12 @@ export type UnlockReason = 'countries' | 'trends' | 'secret';
 export interface ExplorerState {
   /** Map ids of the lands opened so far */
   seen: string[];
+  /** Map layers and pin sets tried, and lands whose fact was read: both earn rank points */
+  layers: string[];
+  facts: string[];
+  /** Ids of quiz questions answered right at least once, and the best round */
+  correct: string[];
+  best: number;
   /** How many times the trends window was opened */
   trends: number;
   mode: Mode;
@@ -24,7 +30,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], layers: [], facts: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -56,9 +62,22 @@ function checkUnlock() {
 }
 
 export const explorer = {
+  get: () => state,
   recordCountry(id: string) {
     if (!state.seen.includes(id)) set({ seen: [...state.seen, id] });
     checkUnlock();
+  },
+  recordLayer(layer: string) {
+    if (!state.layers.includes(layer)) set({ layers: [...state.layers, layer] });
+  },
+  recordFact(id: string) {
+    if (!state.facts.includes(id)) set({ facts: [...state.facts, id] });
+  },
+  recordAnswer(question: string) {
+    if (!state.correct.includes(question)) set({ correct: [...state.correct, question] });
+  },
+  recordRound(score: number) {
+    if (score > state.best) set({ best: score });
   },
   recordTrends() {
     set({ trends: state.trends + 1 });
