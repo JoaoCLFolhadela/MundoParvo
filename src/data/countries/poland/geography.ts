@@ -96,7 +96,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Temperate, humid continental',
+          value: 'Continental, Oceanic',
           confidence: 'estimate',
           note: 'Warm, humid-continental across most of the country and oceanic influence in the north-west; the Tatras have a mountain climate.',
           source: WIKI_GEO,

@@ -92,7 +92,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Dfb / Dfc',
+          value: 'Subarctic, Continental',
           confidence: 'estimate',
           note: 'Humid continental (Dfb) along the south coast and subarctic (Dfc) over most of the rest, with tundra only on the highest Lapland fells.',
           source: FACTBOOK,

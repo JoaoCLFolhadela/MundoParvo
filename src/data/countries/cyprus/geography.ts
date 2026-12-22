@@ -88,8 +88,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean, hot semi-arid inland',
-          confidence: 'official',
+          value: 'Mediterranean, Semi-arid',
+          confidence: 'estimate',
           note: 'Mediterranean (Csa) on the coast and Troodos; hot semi-arid (BSh) on the central Mesaoria plain around Nicosia.',
           source: WIKI_CLIMATE,
         },

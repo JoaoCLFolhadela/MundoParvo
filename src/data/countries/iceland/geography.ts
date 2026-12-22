@@ -88,7 +88,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Subpolar oceanic',
+          value: 'Tundra, Oceanic',
           confidence: 'estimate',
           note: 'Köppen Cfc on the south and west coasts; tundra (ET) in the highlands. Winters are mild for the latitude, summers are cool and damp.',
           source: WIKI_CLIMATE,

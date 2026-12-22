@@ -96,7 +96,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Temperate oceanic',
+          value: 'Oceanic',
           confidence: 'estimate',
           note: 'Köppen types Cfb and Cfa meet in Denmark: damp, cloudy and windy, with the sea moderating winter cold.',
           source: WIKI_CLIMATE_DK,

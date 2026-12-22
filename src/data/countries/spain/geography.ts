@@ -100,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
+          value: 'Mediterranean, Semi-arid, Oceanic',
           confidence: 'estimate',
           note: 'Hot- and cool-summer Mediterranean over most of the country; semi-arid in the south-east, oceanic in Galicia and the Cantabrian north, subtropical in the Canaries.',
           source: WIKI_CLIMATE_ES,

@@ -146,7 +146,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Oceanic, continental',
+          value: 'Oceanic, Continental',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) in the west, e.g. Cologne and Frankfurt; humid continental (Dfb) in the east and south, e.g. Berlin and Munich.',
           source: KOPPEN,

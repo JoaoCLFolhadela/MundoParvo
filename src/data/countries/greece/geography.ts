@@ -96,8 +96,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Mediterranean',
-          confidence: 'official',
+          value: 'Mediterranean, Mountain',
+          confidence: 'estimate',
           note: 'Hot-summer Mediterranean on the coasts and islands; semi-arid in the south-east Aegean and Attica; colder, continental and alpine in the north and the high Pindus.',
           source: FACTBOOK,
         },

@@ -100,7 +100,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Humid continental',
+          value: 'Continental',
           confidence: 'estimate',
           note: 'Köppen Dfb over most of the country, a transition between oceanic and continental; the coast is milder and wetter.',
           source: WIKI_CLIMATE,

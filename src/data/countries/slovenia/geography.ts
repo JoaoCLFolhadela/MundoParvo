@@ -97,9 +97,9 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb / Cfa / Dfb',
+          value: 'Continental, Mountain, Mediterranean',
           confidence: 'estimate',
-          note: 'Oceanic (Cfb) around Ljubljana, humid subtropical (Cfa) on the coast and in the east, and cold-summer continental (Dfb) and alpine climates in the mountains.',
+          note: 'Continental on the plateaus and in the east, with hot summers and cold winters (Köppen Cfb/Cfa); mountain climate in the Alps (Dfb and colder); Mediterranean influence on the short coast.',
           source: WIKI_CLIMATE,
         },
         {

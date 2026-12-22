@@ -102,7 +102,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Cfb / ET',
+          value: 'Oceanic, Mountain',
           confidence: 'estimate',
           note: 'Oceanic (Cfb) on the central plateau; tundra (ET) and ice cap (EF) in the high Alps; south of the Alps it turns humid subtropical (Cfa) around Lugano and Locarno.',
           source: WIKI_CLIMATE,

@@ -92,7 +92,7 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Csa / Cfa / Dfb',
+          value: 'Mediterranean, Mountain',
           confidence: 'estimate',
           note: 'Hot-summer Mediterranean (Csa) on the coast and in Tirana; oceanic and humid-continental climates in the interior highlands; alpine on the highest peaks.',
           source: WIKI_CLIMATE,

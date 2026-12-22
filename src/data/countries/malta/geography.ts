@@ -84,8 +84,8 @@ export const geography: Geography = {
       stats: [
         {
           label: 'Type',
-          value: 'Hot-summer Mediterranean',
-          confidence: 'official',
+          value: 'Mediterranean',
+          confidence: 'estimate',
           note: 'Köppen class Csa, tempered by the sea. The sirocco, a hot wind from Africa, occasionally pushes heat up in summer.',
           source: WIKI_CLIMATE,
         },
