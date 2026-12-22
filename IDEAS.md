@@ -21,6 +21,10 @@ Look and shape (ideas, nothing decided):
 - Proposed: the ISS and similar objects as small glowing markers that face the viewer, bigger than true scale,
   moving along a drawn orbit; tapping one opens a card and a close-up 3D model.
 - Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
+- Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
+  you can turn, hovering against a starry background, with a ledger of its statistics beside it.
+
+Order of work: all countries get filled in before any launch. Space comes after.
 
 To check before building: speed on phones, and whether the data may be used if the app ever earns money.
 
