@@ -93,3 +93,16 @@ Clicking the USA, Russia, New Zealand or Fiji flies to the wrong place: part of 
 180° line, so its bounding box spans the whole map (`path.bounds` in the fly-to effect of `WorldMap.tsx`).
 Fix: frame the largest piece of land instead of the whole outline. France also zooms far out, because of French
 Guiana, the Caribbean islands and Réunion; that one is known and can stay as it is.
+
+## Country videos (God mode)
+An idea, not started, and maybe a bit too ambitious: it would take a long time to make.
+Each country gets a video of about two minutes on its whole history and its present, what it looks like and what
+its people are like, as a short summary of its ledger and the layers connected to it. A "play video" button sits
+in the top corner, unlocked only in God mode.
+
+Style: animated, but not a fully animated film. It can be like a slideshow: still pictures that zoom in and out so
+that people seem to move. The reference is the animation of "Very Static" (name unconfirmed: from a voice call,
+probably the YouTube channel Veritasium misheard).
+
+To consider, not decided: fully AI-generated video for every country would be costly and could get history or
+faces wrong. A narrated piece built from the app's own photos, maps and data would stay accurate.
