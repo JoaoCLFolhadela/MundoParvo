@@ -4,6 +4,8 @@ import { dress } from './dress';
 import fergese from './dishes/fergese.jpg';
 import taveKosi from './dishes/tave-kosi.jpg';
 import baklava from './dishes/baklava.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkBirraKorca from './drinks/birra-korca.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -47,7 +49,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Raki', kind: 'Spirit', detail: 'Clear grape or mulberry brandy, poured for every guest and every toast' },
       { name: 'Dhallë', kind: 'Soft drink', detail: 'Salted yoghurt and water, the summer drink beside grilled meat' },
-      { name: 'Birra Korça', kind: 'Beer', detail: 'Lager from Korçë, brewed since 1928 by the country\'s oldest brewery' },
+      { name: 'Birra Korça', kind: 'Beer', detail: 'Lager from Korçë, brewed since 1928 by the country\'s oldest brewery', image: drinkBirraKorca, imageCredit: 'Karelj, CC BY-SA 4.0' },
     ],
   },
   music: [

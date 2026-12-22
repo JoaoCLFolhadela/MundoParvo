@@ -5,6 +5,9 @@ import { dress } from './dress';
 import kiluvoileib from './dishes/kiluvoileib.jpg';
 import mulgipuder from './dishes/mulgipuder.jpg';
 import kama from './dishes/kama.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkKali from './drinks/kali.jpg';
+import drinkBirchSap from './drinks/birch-sap.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Estonia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/en.json' };
 
@@ -49,8 +52,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Vana Tallinn', kind: 'Liqueur', detail: 'Dark rum liqueur with vanilla and citrus, made since 1960' },
-      { name: 'Kali', kind: 'Soft drink', detail: 'Estonian kvass from fermented rye bread' },
-      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped in April and drunk fresh as a spring tonic' },
+      { name: 'Kali', kind: 'Soft drink', detail: 'Estonian kvass from fermented rye bread', image: drinkKali, imageCredit: 'Mr.Icon (Mricon), CC BY-SA 3.0' },
+      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped in April and drunk fresh as a spring tonic', image: drinkBirchSap, imageCredit: 'R adept, CC BY-SA 4.0' },
     ],
   },
   music: [

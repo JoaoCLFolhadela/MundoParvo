@@ -5,6 +5,9 @@ import { dress } from './dress';
 import sodaBread from './dishes/soda-bread.jpg';
 import irishStew from './dishes/irish-stew.jpg';
 import barmbrack from './dishes/barmbrack.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkIrishWhiskey from './drinks/irish-whiskey.jpg';
+import drinkIrishCoffee from './drinks/irish-coffee.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -47,8 +50,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Guinness', kind: 'Beer', detail: 'Dublin stout brewed at St James\'s Gate since 1759' },
-      { name: 'Irish whiskey', kind: 'Spirit', detail: 'Usually triple-distilled and smooth; Ireland claims to have invented whiskey' },
-      { name: 'Irish coffee', kind: 'Hot drink', detail: 'Coffee, whiskey, sugar and cream, first served at Foynes airport in 1943' },
+      { name: 'Irish whiskey', kind: 'Spirit', detail: 'Usually triple-distilled and smooth; Ireland claims to have invented whiskey', image: drinkIrishWhiskey, imageCredit: 'Hammersbach, CC BY-SA 3.0' },
+      { name: 'Irish coffee', kind: 'Hot drink', detail: 'Coffee, whiskey, sugar and cream, first served at Foynes airport in 1943', image: drinkIrishCoffee, imageCredit: 'jules / stone soup, CC BY 2.0' },
     ],
   },
   music: [

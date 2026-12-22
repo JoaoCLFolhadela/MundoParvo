@@ -5,6 +5,9 @@ import { dress } from './dress';
 import frittatensuppe from './dishes/frittatensuppe.jpg';
 import schnitzel from './dishes/schnitzel.jpg';
 import kaiserschmarrn from './dishes/kaiserschmarrn.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkWienerMelange from './drinks/wiener-melange.jpg';
+import drinkAlmdudler from './drinks/almdudler.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -47,8 +50,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Grüner Veltliner', kind: 'Wine', detail: 'Peppery dry white, Austria\'s own grape and its most planted' },
-      { name: 'Wiener Melange', kind: 'Hot drink', detail: 'Espresso with steamed milk and foam, served on a silver tray with water in Viennese cafés' },
-      { name: 'Almdudler', kind: 'Soft drink', detail: 'Herbal lemonade made since 1957, mixed with white wine as a spritzer' },
+      { name: 'Wiener Melange', kind: 'Hot drink', detail: 'Espresso with steamed milk and foam, served on a silver tray with water in Viennese cafés', image: drinkWienerMelange, imageCredit: 'Rüdiger Wölk, CC BY-SA 2.0 de' },
+      { name: 'Almdudler', kind: 'Soft drink', detail: 'Herbal lemonade made since 1957, mixed with white wine as a spritzer', image: drinkAlmdudler, imageCredit: 'Loimo, CC BY-SA 4.0' },
     ],
   },
   music: [

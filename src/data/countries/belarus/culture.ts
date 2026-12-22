@@ -5,6 +5,9 @@ import { dress } from './dress';
 import polendvitsa from './dishes/polendvitsa.jpg';
 import draniki from './dishes/draniki.jpg';
 import kissel from './dishes/kissel.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkBirchSap from './drinks/birch-sap.jpg';
+import drinkKvass from './drinks/kvass.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -47,8 +50,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Krambambula', kind: 'Liqueur', detail: 'Spiced honey vodka of the old Lithuanian gentry, drunk warm in winter' },
-      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped from trees each spring and drunk fresh or fermented' },
-      { name: 'Kvass', kind: 'Soft drink', detail: 'Lightly fermented rye bread drink, sold from street tanks in summer' },
+      { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped from trees each spring and drunk fresh or fermented', image: drinkBirchSap, imageCredit: 'R adept, CC BY-SA 4.0' },
+      { name: 'Kvass', kind: 'Soft drink', detail: 'Lightly fermented rye bread drink, sold from street tanks in summer', image: drinkKvass, imageCredit: 'Mr.Icon (Mricon), CC BY-SA 3.0' },
     ],
   },
   music: [
