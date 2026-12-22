@@ -35,6 +35,9 @@ or Eurostat if the IMF API refuses) into `src/data/generated/indicators.json`. T
 
 Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE_USE_ENV_PROXY=1 npm run data`).
 
+`npm run trends` (after `npm run data`) downloads the extra series only the trends window uses, such as
+budget balance, migration, median age and temperature.
+
 `npm run cities` downloads capitals and major cities (Natural Earth, public domain) into
 `src/data/generated/cities.json`; they appear on the map as you zoom in.
 
