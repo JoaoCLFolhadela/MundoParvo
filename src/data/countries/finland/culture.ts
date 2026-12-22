@@ -5,6 +5,10 @@ import { dress } from './dress';
 import karjalanpiirakka from './dishes/karjalanpiirakka.jpg';
 import lohikeitto from './dishes/lohikeitto.jpg';
 import runeberg from './dishes/runeberg.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkCoffee from './drinks/coffee.jpg';
+import drinkLonkero from './drinks/lonkero.jpg';
+import drinkSalmiakkiKoskenkorva from './drinks/salmiakki-koskenkorva.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -46,9 +50,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Runebergintorttu', detail: 'A small almond and rum cake topped with raspberry jam and sugar ring, eaten on 5 February in honour of the national poet Johan Ludvig Runeberg, whose wife is said to have invented it', image: runeberg, imageCredit: 'Ville Koistinen, modified by Majestic, CC BY 2.5' },
     ],
     drinks: [
-      { name: 'Coffee', kind: 'Hot drink', detail: 'Finns drink the most coffee in the world, light-roasted and often' },
-      { name: 'Lonkero', kind: 'Long drink', detail: 'Gin and grapefruit soda, created for the 1952 Helsinki Olympics' },
-      { name: 'Salmiakki Koskenkorva', kind: 'Spirit', detail: 'Black salty liquorice vodka, a Finnish acquired taste' },
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Finns drink the most coffee in the world, light-roasted and often', image: drinkCoffee, imageCredit: 'Bex Walton, CC BY 2.0' },
+      { name: 'Lonkero', kind: 'Long drink', detail: 'Gin and grapefruit soda, created for the 1952 Helsinki Olympics', image: drinkLonkero, imageCredit: 'Edsel L, CC BY-SA 2.0' },
+      { name: 'Salmiakki Koskenkorva', kind: 'Spirit', detail: 'Black salty liquorice vodka, a Finnish acquired taste', image: drinkSalmiakkiKoskenkorva, imageCredit: 'Superbass, CC BY-SA 4.0' },
     ],
   },
   music: [

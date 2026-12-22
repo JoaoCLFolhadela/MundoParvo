@@ -5,6 +5,10 @@ import { dress } from './dress';
 import piragi from './dishes/piragi.jpg';
 import greyPeas from './dishes/grey-peas.jpg';
 import rupjmaizes from './dishes/rupjmaizes-kartojums.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkRigaBlackBalsam from './drinks/riga-black-balsam.jpg';
+import drinkKvass from './drinks/kvass.jpg';
+import drinkKefir from './drinks/kefir.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Latvia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lg.json' };
 
@@ -48,9 +52,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Rupjmaizes kārtojums', detail: 'Layered dessert of crumbled dark rye bread, whipped cream and berry jam, often lingonberry or cranberry. A sweet version of the bread that is Latvia’s everyday staple.', image: rupjmaizes, imageCredit: 'Krists Luhaers, CC BY 2.0' },
     ],
     drinks: [
-      { name: 'Riga Black Balsam', kind: 'Liqueur', detail: 'Black herbal bitters in a clay bottle, made in Riga since 1752' },
-      { name: 'Kvass', kind: 'Soft drink', detail: 'Fermented rye bread drink, sold in summer' },
-      { name: 'Kefir', kind: 'Soft drink', detail: 'Sour fermented milk, drunk daily' },
+      { name: 'Riga Black Balsam', kind: 'Liqueur', detail: 'Black herbal bitters in a clay bottle, made in Riga since 1752', image: drinkRigaBlackBalsam, imageCredit: 'Turaids, CC BY-SA 4.0' },
+      { name: 'Kvass', kind: 'Soft drink', detail: 'Fermented rye bread drink, sold in summer', image: drinkKvass, imageCredit: 'Mr.Icon (Mricon), CC BY-SA 3.0' },
+      { name: 'Kefir', kind: 'Soft drink', detail: 'Sour fermented milk, drunk daily', image: drinkKefir, imageCredit: 'Quijote at Russian Wikipedia, CC BY-SA 3.0' },
     ],
   },
   music: [

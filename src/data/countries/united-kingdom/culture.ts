@@ -5,6 +5,10 @@ import { dress } from './dress';
 import scotchEgg from './dishes/scotch-egg.jpg';
 import fishAndChips from './dishes/fish-and-chips.jpg';
 import stickyToffee from './dishes/sticky-toffee-pudding.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkTea from './drinks/tea.jpg';
+import drinkScotch from './drinks/scotch.jpg';
+import drinkCaskAle from './drinks/cask-ale.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -50,9 +54,9 @@ export const culture: Culture = {
         { course: 'dessert', name: 'Sticky toffee pudding', detail: 'Moist date sponge drowned in toffee sauce and served with custard or ice cream; a 20th-century favourite of English country-house cooking', image: stickyToffee, imageCredit: 'HarshLight, CC BY 2.0' },
       ],
       drinks: [
-        { name: 'Tea', kind: 'Hot drink', detail: 'Black tea with milk, about 100 million cups a day' },
-        { name: 'Scotch whisky', kind: 'Spirit', detail: 'Malt and blended whiskies aged three years or more in Scotland' },
-        { name: 'Cask ale', kind: 'Beer', detail: 'Unfiltered bitter served by hand pump in pubs' },
+        { name: 'Tea', kind: 'Hot drink', detail: 'Black tea with milk, about 100 million cups a day', image: drinkTea, imageCredit: 'Vanderdecken, Public domain' },
+        { name: 'Scotch whisky', kind: 'Spirit', detail: 'Malt and blended whiskies aged three years or more in Scotland', image: drinkScotch, imageCredit: 'Sansvase, CC BY-SA 3.0' },
+        { name: 'Cask ale', kind: 'Beer', detail: 'Unfiltered bitter served by hand pump in pubs', image: drinkCaskAle, imageCredit: 'Jongleur100, Public domain' },
       ],
     },
     music: [

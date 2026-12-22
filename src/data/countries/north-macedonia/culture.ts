@@ -5,6 +5,9 @@ import { dress } from './dress';
 import ajvar from './dishes/ajvar.jpg';
 import tavceGravce from './dishes/tavce-gravce.jpg';
 import tulumba from './dishes/tulumba.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkVranec from './drinks/vranec.jpg';
+import drinkSkopsko from './drinks/skopsko.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
@@ -51,9 +54,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Tulumba', detail: 'Fried batter fingers soaked in sugar syrup, a sweet shared with Turkey and the Balkans, sold at street stalls and bakeries', image: tulumba, imageCredit: 'Risteristevski at English Wikipedia, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Vranec', kind: 'Wine', detail: 'Dark red from the Tikveš region, the country\'s signature grape' },
+      { name: 'Vranec', kind: 'Wine', detail: 'Dark red from the Tikveš region, the country\'s signature grape', image: drinkVranec, imageCredit: 'User:Agne27, CC BY-SA 3.0' },
       { name: 'Mastika', kind: 'Spirit', detail: 'Anise spirit from Strumica' },
-      { name: 'Skopsko', kind: 'Beer', detail: 'Lager brewed in Skopje since 1924' },
+      { name: 'Skopsko', kind: 'Beer', detail: 'Lager brewed in Skopje since 1924', image: drinkSkopsko, imageCredit: 'Sandor Diego Weijn, CC BY 2.0' },
     ],
   },
   music: [

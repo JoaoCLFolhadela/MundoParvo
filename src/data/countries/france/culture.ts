@@ -5,6 +5,9 @@ import { dress } from './dress';
 import soupe from './dishes/soupe-oignon.jpg';
 import bourguignon from './dishes/boeuf-bourguignon.jpg';
 import brulee from './dishes/creme-brulee.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkChampagne from './drinks/champagne.jpg';
+import drinkCognac from './drinks/cognac.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -45,9 +48,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Crème brûlée', detail: 'A chilled vanilla custard under a thin crust of caramelised sugar, cracked with the spoon', image: brulee, imageCredit: 'Anagoria, CC BY 3.0, via Wikimedia Commons' },
     ],
     drinks: [
-      { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere' },
+      { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere', image: drinkChampagne, imageCredit: 'bgvjpe, CC BY 2.0' },
       { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux' },
-      { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak' },
+      { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak', image: drinkCognac, imageCredit: 'Didier Descouens, CC BY-SA 3.0' },
     ],
   },
   music: [

@@ -5,6 +5,10 @@ import { dress } from './dress';
 import burek from './dishes/burek.jpg';
 import cevapi from './dishes/cevapi.jpg';
 import tufahija from './dishes/tufahija.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkBosnianCoffee from './drinks/bosnian-coffee.jpg';
+import drinkSljivovica from './drinks/sljivovica.jpg';
+import drinkBoza from './drinks/boza.jpg';
 
 const FACTBOOK: { name: string; url: string } = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -58,9 +62,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Tufahija', detail: 'A whole apple, poached in sugar syrup, stuffed with walnuts and topped with whipped cream, an Ottoman-era dessert of Sarajevo and Mostar, often served after a meal with Bosnian coffee', image: tufahija, imageCredit: 'Pavouk, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Bosnian coffee', kind: 'Hot drink', detail: 'Boiled in a copper džezva and sipped slowly with sugar cubes and rahat lokum' },
-      { name: 'Šljivovica', kind: 'Spirit', detail: 'Plum brandy, distilled at home in most villages' },
-      { name: 'Boza', kind: 'Soft drink', detail: 'Thick, sweet fermented corn drink sold in Sarajevo\'s old bazaar' },
+      { name: 'Bosnian coffee', kind: 'Hot drink', detail: 'Boiled in a copper džezva and sipped slowly with sugar cubes and rahat lokum', image: drinkBosnianCoffee, imageCredit: 'Eaeeae, CC BY-SA 3.0' },
+      { name: 'Šljivovica', kind: 'Spirit', detail: 'Plum brandy, distilled at home in most villages', image: drinkSljivovica, imageCredit: 'Chr, Public domain' },
+      { name: 'Boza', kind: 'Soft drink', detail: 'Thick, sweet fermented corn drink sold in Sarajevo\'s old bazaar', image: drinkBoza, imageCredit: 'FoPen, CC BY-SA 3.0' },
     ],
   },
   music: [

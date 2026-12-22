@@ -5,6 +5,9 @@ import { dress } from './dress';
 import nata from './dishes/nata.jpg';
 import bacalhau from './dishes/bacalhau.jpg';
 import ameijoas from './dishes/ameijoas.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkPort from './drinks/port.jpg';
+import drinkGinjinha from './drinks/ginjinha.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -38,9 +41,9 @@ export const culture: Culture = {
         { course: 'dessert', name: 'Pastel de nata', detail: 'Custard tart from the Belém monastery; No. 1 in TasteAtlas\'s 100 Best Pastries', image: nata, imageCredit: 'Mon Œil, CC BY 2.0' },
       ],
       drinks: [
-        { name: 'Port wine', kind: 'Wine', detail: 'Fortified wine of the Douro valley, aged in Porto\'s cellars' },
+        { name: 'Port wine', kind: 'Wine', detail: 'Fortified wine of the Douro valley, aged in Porto\'s cellars', image: drinkPort, imageCredit: 'Jon Sullivan, Public domain' },
         { name: 'Vinho Verde', kind: 'Wine', detail: 'Light, young wine from the green northwest' },
-        { name: 'Ginjinha', kind: 'Liqueur', detail: 'Sour cherry liqueur sold by the shot in Lisbon and Óbidos' },
+        { name: 'Ginjinha', kind: 'Liqueur', detail: 'Sour cherry liqueur sold by the shot in Lisbon and Óbidos', image: drinkGinjinha, imageCredit: 'MiguelAlanCS, CC BY-SA 4.0' },
       ],
     },
     music: [

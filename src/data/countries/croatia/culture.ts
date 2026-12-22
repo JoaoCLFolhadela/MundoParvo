@@ -5,6 +5,8 @@ import { dress } from './dress';
 import strukli from './dishes/strukli.jpg';
 import pasticada from './dishes/pasticada.jpg';
 import kremsnita from './dishes/samoborska-kremsnita.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkMaraschino from './drinks/maraschino.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Croatia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hr.json' };
 
@@ -47,7 +49,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Samoborska kremšnita', detail: 'Samobor cream cake: a square of thick vanilla custard and whipped cream between two sheets of crisp puff pastry, a speciality of the town west of Zagreb', image: kremsnita, imageCredit: 'M3zzz00, CC0' },
     ],
     drinks: [
-      { name: 'Maraschino', kind: 'Liqueur', detail: 'Sour cherry liqueur from Zadar, made there since the 1500s' },
+      { name: 'Maraschino', kind: 'Liqueur', detail: 'Sour cherry liqueur from Zadar, made there since the 1500s', image: drinkMaraschino, imageCredit: 'Kenneth C. Zirkel, CC BY-SA 4.0' },
       { name: 'Plavac Mali', kind: 'Wine', detail: 'Big Dalmatian red grown on steep sea slopes of Pelješac' },
       { name: 'Pelinkovac', kind: 'Liqueur', detail: 'Bitter wormwood liqueur taken as a digestif' },
     ],

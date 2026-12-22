@@ -5,6 +5,10 @@ import { dress } from './dress';
 import gibanica from './dishes/gibanica.jpg';
 import cevapi from './dishes/cevapi.jpg';
 import tulumba from './dishes/tulumba.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkSljivovica from './drinks/sljivovica.jpg';
+import drinkBermet from './drinks/bermet.jpg';
+import drinkSerbianCoffee from './drinks/serbian-coffee.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Serbia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ri.json' };
 
@@ -48,9 +52,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Tulumba', detail: 'Fried choux-pastry fingers soaked in sugar syrup, a sweet of Ottoman origin sold warm in every bakery', image: tulumba, imageCredit: 'Risteristevski, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Šljivovica', kind: 'Spirit', detail: 'Plum brandy; its making in Serbia is UNESCO heritage since 2022' },
-      { name: 'Bermet', kind: 'Wine', detail: 'Spiced dessert wine from Fruška Gora' },
-      { name: 'Serbian coffee', kind: 'Hot drink', detail: 'Boiled coffee in a small pot, at the centre of social life' },
+      { name: 'Šljivovica', kind: 'Spirit', detail: 'Plum brandy; its making in Serbia is UNESCO heritage since 2022', image: drinkSljivovica, imageCredit: 'Chr, Public domain' },
+      { name: 'Bermet', kind: 'Wine', detail: 'Spiced dessert wine from Fruška Gora', image: drinkBermet, imageCredit: 'SofijaSimunovic, CC BY-SA 4.0' },
+      { name: 'Serbian coffee', kind: 'Hot drink', detail: 'Boiled coffee in a small pot, at the centre of social life', image: drinkSerbianCoffee, imageCredit: 'Eaeeae, CC BY-SA 3.0' },
     ],
   },
   music: [
