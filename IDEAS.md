@@ -100,9 +100,11 @@ Each country gets a video of about two minutes on its whole history and its pres
 its people are like, as a short summary of its ledger and the layers connected to it. A "play video" button sits
 in the top corner, unlocked only in God mode.
 
-Style: animated, but not a fully animated film. It can be like a slideshow: still pictures that zoom in and out so
-that people seem to move. The reference is the animation of "Very Static" (name unconfirmed: from a voice call,
-probably the YouTube channel Veritasium misheard).
+Order: the history part comes first and should be properly animated. How to do that is still open.
+
+Style for the present day: animated, but not a fully animated film. It can be like a slideshow: still pictures that
+zoom in and out so that people seem to move. The reference is the animation in some videos of the YouTube channel
+Veritasium. João may send example videos later.
 
 To consider, not decided: fully AI-generated video for every country would be costly and could get history or
 faces wrong. A narrated piece built from the app's own photos, maps and data would stay accurate.
