@@ -14,8 +14,11 @@ import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
+import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
+import { CompareBar, CompareKey } from './CompareBar';
+import { CompareGraph } from './CompareGraph';
 import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
-import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot } from '../data/trivia';
+import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
@@ -153,6 +156,8 @@ const UNCHARTED = '#efe8da';
 interface Props {
   selectedId: string | null;
   onSelect: (id: string, name: string) => void;
+  /** Closes the ledger */
+  onClose: () => void;
   /** God mode: map modes and fuller glance cards */
   god: boolean;
 }
@@ -160,7 +165,7 @@ interface Props {
 type Hover = { id: string; name: string; x: number; y: number };
 
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
-function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode['id']; layer: string; faith?: Record<Faith, number> }) {
+function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onClose }: { opens?: boolean; onClose?: () => void; hover: Hover; mode: MapMode['id']; layer: string; second?: { mode: MapMode['id']; layer: string }; says?: PairPoint; faith?: Record<Faith, number> }) {
   const data = useIndicators();
   const money = useMoney();
   const profile = countries[hover.id];
@@ -171,6 +176,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   const gdp = data && iso3 && mode === 'political' ? glance(data, 'gdpPerCapita', iso3) : null;
   const energy = useEnergy();
   const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3) : null;
+  const m2 = data && iso3 && second ? glance(data, second.layer, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
   const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
@@ -191,10 +197,11 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
   };
   const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
-  const left = Math.min(hover.x + 14, window.innerWidth - 270);
-  const top = hover.y + 200 > window.innerHeight ? hover.y - 14 : hover.y + 14;
+  const left = Math.max(8, Math.min(hover.x + 14, window.innerWidth - 270));
+  const top = hover.y > window.innerHeight / 2 ? hover.y - 14 : hover.y + 14;
   return (
-    <div className={`map-tooltip glance${top < hover.y ? ' above' : ''}`} style={{ left, top }}>
+    <div className={`map-tooltip glance${top < hover.y ? ' above' : ''}${onClose ? ' pinned' : ''}`} style={{ left, top }}>
+      {onClose && <button className="glance-close" onClick={onClose} aria-label="Close">×</button>}
       <div className="glance-head">
         {profile && <img className="glance-flag" src={profile.flag} alt="" />}
         <div>
@@ -202,12 +209,26 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
+      {says && <b className="glance-says"><i style={{ background: says.colour }} />{says.says}</b>}
+      {second && data && !m && (
+        <div className="glance-mode">
+          <span>{layerIndicator(data, layer)?.label}</span>
+          <b>No data</b>
+        </div>
+      )}
       {m && (
         <div className="glance-mode">
           <span>{m.label}</span>
           <b>{m.value === 0 && isTrivia(mode) ? 'None' : text(layer, m.value, m.unit)}</b>
           {m.rank && <small>{ordinal(m.rank.rank)} of {m.rank.of} · {m.year}</small>}
           {names && <i className="glance-names">{listNames(names)}</i>}
+        </div>
+      )}
+      {second && data && (
+        <div className="glance-mode">
+          <span>{layerIndicator(data, second.layer)?.label}</span>
+          <b>{!m2 ? 'No data' : m2.value === 0 && isTrivia(second.mode) ? 'None' : text(second.layer, m2.value, m2.unit)}</b>
+          {m2?.rank && <small>{ordinal(m2.rank.rank)} of {m2.rank.of} · {m2.year}</small>}
         </div>
       )}
       {perPerson && (
@@ -240,7 +261,7 @@ function GlanceCard({ hover, mode, layer, faith }: { hover: Hover; mode: MapMode
           {gdp && <><dt>GDP per capita</dt><dd>{text('gdpPerCapita', gdp.value, 'eur')}</dd></>}
         </dl>
       )}
-      {profile && <em className="glance-cta">Click to open the ledger</em>}
+      {profile && <em className="glance-cta">{opens ? 'Click to open the ledger' : 'Ledger: Land maps only'}</em>}
     </div>
   );
 }
@@ -262,7 +283,23 @@ interface PerCapita { on: boolean; set: (on: boolean) => void }
  */
 type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
 
-function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
+interface Comparing {
+  on: boolean;
+  second: MapMode['id'] | null;
+  slot: 0 | 1;
+  pair: Pair | null;
+  graph: boolean;
+  start: () => void;
+  stop: () => void;
+  setSlot: (s: 0 | 1) => void;
+  showGraph: (on: boolean) => void;
+}
+
+/** A layer's name in the compare chips. */
+const layerName = (id: MapMode['id'], perCapita: boolean) =>
+  `${MAP_MODES.find((m) => m.id === id)!.label}${perCapita && hasPerCapita(id) ? ' per capita' : ''}`;
+
+function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: {
   mode: MapMode['id'];
   onMode: (m: MapMode['id']) => void;
   pick: BeltPick;
@@ -270,12 +307,13 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
   extras?: CategoryExtras;
   /** Categories with pins switched on, which get the same gold pip as the current layer's */
   lit?: Set<LayerCategoryId>;
+  compare: Comparing;
 }) {
   const data = useIndicators();
   const money = useMoney();
   const energy = useEnergy();
   const layer = layerKey(mode, perCapita.on);
-  const scale = data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null;
+  const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit ?? TRIVIA[mode].unit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
@@ -300,16 +338,37 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
           </button>
         ))}
       </div>
+      {compare.on && (
+        <CompareBar
+          names={[layerName(mode, perCapita.on), compare.second && layerName(compare.second, perCapita.on)]}
+          slot={compare.slot}
+          onSlot={compare.setSlot}
+          onStop={compare.stop}
+        />
+      )}
       {layers.length > 0 && (
         <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
           {layers.map((m) => (
-            <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? 'active' : ''} onClick={() => onMode(m.id)} title={m.label}>
+            <button
+              key={m.id}
+              role="radio"
+              aria-checked={mode === m.id || compare.second === m.id}
+              className={mode === m.id ? (compare.on ? 'side0' : 'active') : compare.second === m.id ? 'side1' : ''}
+              // Comparing needs a number per country, and two different layers
+              disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
+              onClick={() => onMode(m.id)}
+              title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
+            >
               <LayerIcon id={modeIcon(m)} />{m.label}
             </button>
           ))}
         </div>
       )}
+      {!compare.on && canCompare(mode) && (
+        <button className="compare-start" onClick={compare.start}>+ Compare with a second layer</button>
+      )}
       {extras[open]}
+      {compare.pair && <CompareKey pair={compare.pair} graph={compare.graph} onGraph={compare.showGraph} />}
       {scale && unit && (
         <div className="mode-legend">
           {scale.min === scale.max ? (
@@ -327,17 +386,19 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit }: {
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
-      {snap && (
+      {(snap || (compare.second && hasPerCapita(compare.second))) && (
         <div className="mode-extra">
-          {hasPerCapita(mode) && (
+          {(hasPerCapita(mode) || (compare.second && hasPerCapita(compare.second))) && (
             <label className="per-capita">
               <input type="checkbox" checked={perCapita.on} onChange={(e) => perCapita.set(e.target.checked)} />
               Per capita
             </label>
           )}
-          <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
-            {sourceTitle(snap.source.name)} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
-          </a>
+          {snap && !compare.pair && (
+            <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
+              {sourceTitle(snap.source.name)} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
+            </a>
+          )}
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
@@ -464,7 +525,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
   );
 }
 
-export function WorldMap({ selectedId, onSelect, god }: Props) {
+export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -480,6 +541,18 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
   const [perCapita, setPerCapita] = useState(false);
   const layer = layerKey(mode, perCapita);
   const data = useIndicators();
+  /** Two layers at once (God mode): the second layer, and which of the two the next pick changes */
+  const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; perCapitaBefore: boolean } | null>(null);
+  const compareOn = god && comparing !== null;
+  const second = compareOn ? comparing.second : null;
+  const secondLayer = second ? layerKey(second, perCapita) : null;
+  const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
+  // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
+  const [graph, setGraph] = useState(() => window.innerWidth >= 700);
+  /** The ledger opens from the Land maps only. On every other layer a click or tap just shows the glance card. */
+  const ledgerOpens = !compareOn && MAP_MODES.find((m) => m.id === mode)?.category === 'land';
+  /** The country picked on such a layer, outlined on the map and lit on the graph; `card` while its card is up */
+  const [picked, setPicked] = useState<(Hover & { card: boolean }) | null>(null);
   const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
   const energy = useEnergy();
@@ -649,6 +722,8 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
           setBeltCard(null);
           setSpot(null);
           setWar(null);
+          // A drag puts the card away but keeps the country outlined
+          if (e.sourceEvent.type !== 'mousedown') setPicked((p) => p && { ...p, card: false });
         }
       })
       .on('zoom', (e) => {
@@ -872,15 +947,26 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     [mode, energy, projection],
   );
 
-  const selectedIndex = features.findIndex((f) => String(f.id) === selectedId);
+  const marked = !ledgerOpens && picked ? picked.id : selectedId;
+  const selectedIndex = features.findIndex((f) => String(f.id) === marked);
   const seaZones = useSeaZones(selectedId !== null);
   const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
-  const onSelectRef = useRef(onSelect);
+  const onPickRef = useRef<(id: string, name: string, x: number, y: number) => void>(() => {});
   useEffect(() => {
-    onSelectRef.current = onSelect;
-  }, [onSelect]);
+    onPickRef.current = (id, name, x, y) => {
+      if (ledgerOpens) return onSelect(id, name);
+      // A ledger left open from a Land map would now show a different country from the card
+      if (selectedId) onClose();
+      setPicked({ id, name, x, y, card: true });
+    };
+  }, [ledgerOpens, selectedId, onSelect, onClose]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPicked(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const countryAt = (e: MouseEvent) => {
     const el = e.target as SVGElement;
     return el.dataset.id ? { id: el.dataset.id, name: el.dataset.name ?? '' } : null;
@@ -898,7 +984,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
     setSpot(null);
     setWar(null);
     const c = countryAt(e);
-    if (c) onSelectRef.current(c.id, c.name);
+    if (c) onPickRef.current(c.id, c.name, e.clientX, e.clientY);
   }, []);
 
   const fills = useMemo(
@@ -910,15 +996,16 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
       if (zonesMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
+      if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
+    [features, pair, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
   );
 
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
-      <div className="map-box" onClick={() => { setSite(null); setSpot(null); setRoad(null); setWar(null); }}>
+      <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
@@ -955,7 +1042,7 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
                   // on a phone, with no hover, a tap shows the war's card
                   if (!narrow) {
                     const under = document.elementsFromPoint(x, y).find((el) => (el as SVGElement).dataset?.id) as SVGElement | undefined;
-                    if (under?.dataset.id) { setWar(null); onSelectRef.current(under.dataset.id, under.dataset.name ?? ''); }
+                    if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? '', x, y); }
                     return;
                   }
                   setSpot(null); setRoad(null); setWar({ c, x, y, pinned: true });
@@ -1010,14 +1097,62 @@ export function WorldMap({ selectedId, onSelect, god }: Props) {
         </svg>
         <PaperGrain narrow={narrow} />
       </div>
-      {hover && !narrow && !beltCard && !site && !spot && !road && !war && <GlanceCard hover={hover} mode={mode} layer={layer} faith={religion?.countries[NUMERIC_TO_ISO3[hover.id]]} />}
+      {pair && graph && (
+        <CompareGraph
+          pair={pair}
+          lit={NUMERIC_TO_ISO3[hover?.id ?? marked ?? '']}
+          onPick={(iso) => {
+            const f = features.find((x) => NUMERIC_TO_ISO3[String(x.id)] === iso);
+            if (!f) return;
+            if (selectedId) onClose();
+            setPicked({ id: String(f.id), name: f.properties.name, x: 0, y: 0, card: false });
+          }}
+          onClose={() => setGraph(false)}
+        />
+      )}
+      {(() => {
+        // The card under the pointer, or else the one a tap pinned (never over the phone's graph)
+        const at = !narrow && hover ? hover : !ledgerOpens && picked?.card && !(narrow && graph && pair) ? picked : null;
+        if (!at || beltCard || site || spot || road || war) return null;
+        return (
+          <GlanceCard
+            key={at.id}
+            hover={at}
+            mode={mode}
+            layer={layer}
+            second={second && secondLayer ? { mode: second, layer: secondLayer } : undefined}
+            says={pair?.byIso[NUMERIC_TO_ISO3[at.id]]}
+            faith={religion?.countries[NUMERIC_TO_ISO3[at.id]]}
+            opens={ledgerOpens}
+            onClose={at === picked ? () => setPicked({ ...picked, card: false }) : undefined}
+          />
+        );
+      })()}
       {site && mode === 'reactors' && <SiteCard {...site} onClose={() => setSite(null)} />}
       {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
       {road && !spot && god && roadsOn && <RoadCard {...road} onClose={() => setRoad(null)} />}
       {war && !spot && !road && god && warsOn && <WarCard {...war} onClose={() => setWar(null)} />}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
-        <MapModes mode={mode} onMode={setMode} perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
+        <MapModes
+          mode={mode}
+          onMode={(m) => {
+            if (comparing?.slot === 1) setComparing({ ...comparing, second: m });
+            else setMode(m);
+          }}
+          compare={{
+            on: compareOn,
+            second,
+            slot: comparing?.slot ?? 0,
+            pair,
+            graph,
+            // Totals mostly track a country's size, so pairs start per capita
+            start: () => { setComparing({ second: null, slot: 1, perCapitaBefore: perCapita }); setPerCapita(true); },
+            stop: () => { setPerCapita(comparing?.perCapitaBefore ?? false); setComparing(null); },
+            setSlot: (slot) => comparing && setComparing({ ...comparing, slot }),
+            showGraph: (on) => setGraph(on),
+          }}
+          perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
