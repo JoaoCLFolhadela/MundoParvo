@@ -36,7 +36,7 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
   );
   const shown: Money = { code: money.code, rate: 1 };
   const [hoverYear, setHoverYear] = useState<number | null>(null);
-  const [narrow] = useState(() => window.matchMedia('(max-width: 560px)').matches);
+  const [narrow] = useState(() => window.matchMedia('(max-width: 560px), (min-width: 801px) and (max-width: 950px)').matches);
   const { W, M } = narrow ? NARROW : WIDE;
 
   const geo = useMemo(() => {

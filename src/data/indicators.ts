@@ -114,8 +114,13 @@ export const ordinal = (n: number) => {
 };
 
 export function formatValue(v: number, unit: Unit, short = false, money: Money = EURO): string {
+  // A true minus sign, as the ledger writes it
+  return written(v, unit, short, money).replace(/^-/, '−');
+}
+
+function written(v: number, unit: Unit, short: boolean, money: Money): string {
   const big = (x: number) =>
-    Math.abs(x) >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : Math.abs(x) >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 }).replace('-', '−');
+    Math.abs(x) >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : Math.abs(x) >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
   switch (unit) {
     case 'eur': return formatMoney(v * money.rate, money.code, short);
     case 'count': return big(v);
