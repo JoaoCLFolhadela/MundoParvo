@@ -17,7 +17,7 @@ export const politics: Politics = {
     name: 'Karol Nawrocki',
     since: '6 August 2025',
     portrait: nawrockiPortrait,
-    portraitCredit: 'Daina Le Lardic, © European Union 2026 (European Parliament), via Wikimedia Commons',
+    portraitCredit: 'Daina Le Lardic, © European Union 2026, reuse with attribution, via Wikimedia Commons',
     bio: 'Born in 1983 in Gdańsk, a historian who ran the Museum of the Second World War in Gdańsk and then the Institute of National Remembrance (2021–2025). Backed by Law and Justice as an independent candidate, he won the second round on 1 June 2025 with 50.9% against Warsaw mayor Rafał Trzaskowski and took office on 6 August 2025. He has used the veto often against the Tusk government.',
     wiki: 'https://en.wikipedia.org/wiki/Karol_Nawrocki',
   },
