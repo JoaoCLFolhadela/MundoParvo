@@ -555,7 +555,12 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
   return createPortal(
     <div className="lightbox" role="dialog" aria-modal aria-label={p.name} onClick={onClose}>
       <figure onClick={(e) => e.stopPropagation()}>
-        {p.image ? <img src={p.image} alt={p.name} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+        {/* The arrows are centred on this box, so they never reach the text under the picture */}
+        <div className="lightbox-photo">
+          {p.image ? <img src={p.image} alt={p.name} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+          <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
+          <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
+        </div>
         <figcaption>
           <small className="course">{p.label}</small>
           <strong>{p.name}</strong>
@@ -563,8 +568,6 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
           {p.imageCredit && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
         </figcaption>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
-        <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
-        <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
       </figure>
     </div>,
     document.body,
