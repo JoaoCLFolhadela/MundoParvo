@@ -24,6 +24,12 @@ Look and shape (ideas, nothing decided):
 - Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
   you can turn, hovering against a starry background, with a ledger of its statistics beside it.
 
+Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
+a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
+Wright brothers' plane (1903), the German V-2 (flew 1942, reached space 1944) and Saturn V (1967, to the Moon 1969).
+Only a few, so it isn't crowded and people want to keep zooming out. They follow history, not height: weather
+balloons (about 30 km) fly far higher than the first planes.
+
 Order of work: all countries get filled in before any launch. Space comes after.
 
 To check before building: speed on phones, and whether the data may be used if the app ever earns money.
