@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import positions from '../data/generated/party-positions.json';
+import type { Party } from '../data/types';
+
+/** Expert scores, 0–10: economy (left to right) and society (liberal at 0 to authoritarian at 10). */
+type Position = [economy: number, society: number];
+const POSITIONS = positions as unknown as Record<string, { source: { name: string; url: string; year: string }; parties: Record<string, Position> }>;
+
+const SIZE = 320;
+const PAD = 22;
+const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
+
+/** Puts each name right, left, above or below its dot, wherever it covers least. */
+function placeLabels(dots: { x: number; y: number; r: number; ring: number; text: string }[]) {
+  const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
+  return dots.map((d) => {
+    const r = d.r + d.ring;
+    const w = d.text.length * 6.4;
+    const h = 11;
+    const spots = [
+      { x: d.x + r + 3, y: d.y - h / 2 },
+      { x: d.x - r - 3 - w, y: d.y - h / 2 },
+      { x: d.x - w / 2, y: d.y - r - 2 - h },
+      { x: d.x - w / 2, y: d.y + r + 2 },
+    ];
+    const cost = (s: { x: number; y: number }) =>
+      taken.reduce((a, t) => a + Math.max(0, Math.min(s.x + w, t.x + t.w) - Math.max(s.x, t.x)) * Math.max(0, Math.min(s.y + h, t.y + t.h) - Math.max(s.y, t.y)), 0)
+      + (s.x < 2 || s.x + w > SIZE - 2 || s.y < 2 || s.y + h > SIZE - 2 ? 1000 : 0);
+    const best = spots.reduce((a, s) => (cost(s) < cost(a) ? s : a));
+    taken.push({ ...best, w, h });
+    return { x: best.x, y: best.y + h - 2 };
+  });
+}
+
+export function hasQuadrant(iso3: string, parties: Party[]) {
+  const rated = POSITIONS[iso3]?.parties;
+  return !!rated && parties.some((p) => rated[p.short]);
+}
+
+/** Parties on two axes, the ones in government ringed in gold. Unrated parties are named, never guessed. */
+export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[] }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const { source, parties: rated } = POSITIONS[iso3];
+  // Government last, so it is drawn on top
+  const shown = parties.filter((p) => rated[p.short]).sort((a, b) => Number(!!a.inGovernment) - Number(!!b.inGovernment));
+  const missing = parties.filter((p) => !rated[p.short]);
+  const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), r: 5 + Math.min(4, p.seats / 40), ring: p.inGovernment ? 3 : 0, text: p.short }));
+  const labels = placeLabels(dots);
+  const party = shown.find((p) => p.short === picked);
+  const mid = SIZE / 2;
+
+  return (
+    <div className="quadrant">
+      <p className="quadrant-end">Traditional, authoritarian</p>
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label="Parties by left–right and authority">
+        <rect x={1} y={1} width={SIZE - 2} height={SIZE - 2} className="quadrant-frame" />
+        <path d={`M${mid} 1V${SIZE - 1}M1 ${mid}H${SIZE - 1}`} className="quadrant-axis" />
+        {shown.map((p, i) => (
+          <g
+            key={p.short}
+            className={`quadrant-party${p.inGovernment ? ' gov' : ''}${picked === p.short ? ' on' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-label={`${p.name}${p.inGovernment ? ', in government' : ''}`}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setPicked(p.short)}
+            onClick={() => setPicked(p.short)}
+            onFocus={() => setPicked(p.short)}
+          >
+            {p.inGovernment && <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r + 3} className="quadrant-ring" />}
+            <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
+            <text x={labels[i].x} y={labels[i].y}>{p.short}</text>
+          </g>
+        ))}
+      </svg>
+      <p className="quadrant-end">Liberal, libertarian</p>
+      <p className="quadrant-sides"><span>← Economic left</span><span>Economic right →</span></p>
+      <p className="quadrant-pick" aria-live="polite">
+        {party ? <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}</> : <><i className="quadrant-key" aria-hidden /> In government</>}
+      </p>
+      {missing.length > 0 && <p className="quadrant-note">Not rated: {missing.map((p) => p.short).join(', ')}</p>}
+      <p className="quadrant-note">Expert ratings: <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>, {source.year}</p>
+    </div>
+  );
+}
