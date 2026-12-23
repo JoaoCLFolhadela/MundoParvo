@@ -107,9 +107,38 @@ function draw(chart: Chart) {
   return box
 }
 
+/** None of these asks for its credit beside the chart, so they all sit in one closed menu. */
+const SOURCES = [
+  ['Wikipedia: ISS flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_human_spaceflights_to_the_International_Space_Station'],
+  ['Wikipedia: ISS cargo flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/Uncrewed_spaceflights_to_the_International_Space_Station'],
+  ['Wikipedia: ISS expeditions (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_International_Space_Station_expeditions'],
+  ['Wikipedia: ISS assembly (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/Assembly_of_the_International_Space_Station'],
+  ['US Congressional Research Service', 'https://www.everycrsreport.com/files/2026-04-29_R43419_1b2c3e33791bbd087d55d0f51cfefe91d1eb1c0e.html'],
+  ['NASA Inspector General', 'https://oig.nasa.gov/wp-content/uploads/2024/09/ig-24-020.pdf'],
+  ['European Space Agency', 'https://www.esa.int/esaHS/ESAQHA0VMOC_iss_0.html'],
+  ['JAXA, for Japan’s science ministry', 'https://www.mext.go.jp/b_menu/shingi/gijyutu/gijyutu2/071/shiryo/__icsFiles/afieldfile/2014/04/24/1344413_02.pdf'],
+  ['Canadian Space Agency', 'https://asc-csa.gc.ca/eng/publications/er-1718-0201.asp'],
+  ['RIA Novosti', 'https://ria.ru/20181121/1533179241.html'],
+  ['Eurostat exchange rates', 'https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table'],
+]
+
+function sources() {
+  const menu = el('details', '', 'sources')
+  const list = el('ul')
+  for (const [name, url] of SOURCES) {
+    const link = el('a', name)
+    link.href = url
+    link.target = '_blank'
+    link.rel = 'noreferrer'
+    const item = el('li')
+    item.append(link)
+    list.append(item)
+  }
+  menu.append(el('summary', 'Sources'), list)
+  return menu
+}
+
 export function fillTrends(panel: HTMLElement) {
   panel.append(...CHARTS.map(draw), moneyChart())
-  panel.append(
-    el('p', 'Sources: Wikipedia lists of ISS flights and modules (CC BY-SA 4.0). Money: NASA; US Congressional Research Service; ESA; JAXA and Japan’s science ministry; Canadian Space Agency; RIA Novosti. Euros at each year’s average European Central Bank rate. 2026 runs to 23 December.', 'sources'),
-  )
+  panel.append(sources())
 }
