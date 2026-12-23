@@ -4,6 +4,10 @@ import { CENTRE, yearLabel, type CentrePoint } from '../data/econCentre';
 
 const screenSized = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px) scale(calc(1 / var(--k, 1)))` });
 const PRESENT = CENTRE[CENTRE.length - 1];
+/** The dates shown before zooming in: where it began, where it turned, and today */
+const TURNS = new Set([1, 1820, 1913, 1950, 2000, PRESENT.year]);
+/** From this zoom every date has its dot */
+const ALL_DOTS_AT = 2;
 
 export interface CentreSpot {
   p: CentrePoint;
@@ -30,7 +34,7 @@ function placeYears(dots: { p: CentrePoint; x: number; y: number }[], k: number)
   const taken: Box[] = dots.map(({ x, y }) => [x - 5 / k, y - 5 / k, x + 5 / k, y + 5 / k]);
   const out = new Map<number, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }>();
   // The present first, then the turning points; the crowded old dates get what room is left
-  const first = [PRESENT.year, 1, 1950, 1913, 1870, 2000];
+  const first = [PRESENT.year, 1, 1950, 1913, 1820, 2000];
   const rank = (y: number) => (first.indexOf(y) + 1 || first.length + 1);
   for (const { p, x, y } of [...dots].sort((a, b) => rank(a.p.year) - rank(b.p.year))) {
     const w = yearLabel(p.year).length * 7 + 2;
@@ -53,8 +57,8 @@ function placeYears(dots: { p: CentrePoint; x: number; y: number }[], k: number)
 }
 
 /**
- * The path of the world's economic centre: dashed where the figures are rough, a small dot for each date and a
- * large one for today. Hover or tap a dot to read about it.
+ * The path of the world's economic centre: small dots for past dates (only the turning points until zoomed in)
+ * and a large one for today. Hover or tap a dot to read about it.
  */
 export function EconCentreLayer({ projection, path, k, active, onHover, onLeave, onPick }: {
   projection: (at: [number, number]) => [number, number] | null;
@@ -68,10 +72,11 @@ export function EconCentreLayer({ projection, path, k, active, onHover, onLeave,
   const dots = useMemo(() => CENTRE.map((p) => { const [x, y] = projection(p.at)!; return { p, x, y }; }), [projection]);
   // Each leg follows the shortest way over the globe
   const legs = useMemo(
-    () => CENTRE.slice(1).map((p, i) => ({ d: path({ type: 'LineString', coordinates: [CENTRE[i].at, p.at] }) ?? '', rough: Boolean(p.rough), year: p.year })),
+    () => CENTRE.slice(1).map((p, i) => ({ d: path({ type: 'LineString', coordinates: [CENTRE[i].at, p.at] }) ?? '', year: p.year })),
     [path],
   );
-  const labels = useMemo(() => placeYears(dots, k), [dots, k]);
+  const shown = useMemo(() => dots.filter(({ p }) => k >= ALL_DOTS_AT || TURNS.has(p.year) || p.year === active), [dots, k, active]);
+  const labels = useMemo(() => placeYears(shown, k), [shown, k]);
   const spotOf = (p: CentrePoint, el: Element) => {
     const r = el.getBoundingClientRect();
     return { p, x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -79,16 +84,16 @@ export function EconCentreLayer({ projection, path, k, active, onHover, onLeave,
   return (
     <g className="econ-centre">
       {legs.map((l) => <path key={l.year} d={l.d} className="centre-casing" />)}
-      {legs.map((l) => <path key={l.year} d={l.d} className={`centre-line${l.rough ? ' rough' : ''}`} />)}
+      {legs.map((l) => <path key={l.year} d={l.d} className="centre-line" />)}
       {/* Today is drawn last, so it is never buried */}
-      {dots.map(({ p, x, y }) => {
+      {shown.map(({ p, x, y }) => {
         const label = labels.get(p.year);
         const now = p === PRESENT;
         return (
           <g
             key={p.year}
             style={screenSized(x, y)}
-            className={`centre-dot${p.rough ? ' rough' : ''}${now ? ' now' : ''}${active === p.year ? ' active' : ''}`}
+            className={`centre-dot${now ? ' now' : ''}${active === p.year ? ' active' : ''}`}
             role="button"
             aria-label={`Economic centre, ${yearLabel(p.year)}`}
             onMouseEnter={(e) => onHover(spotOf(p, e.currentTarget))}
@@ -139,22 +144,42 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
       {p.rough && <span className="ledger-status">Rough estimate</span>}
       <p>{p.why}</p>
       <dl className="ledger-toll">
+        <div className="share-head"><dt>Share of world output</dt></div>
         {['All Asia', 'China', 'Western Europe', 'United States'].map((k) => (
-          <div key={k}><dt>{k === 'All Asia' ? 'Asia' : k}</dt><dd>{p.share[k] < 1 ? 'Under 1%' : `${p.share[k]}%`} of world output</dd></div>
+          <div key={k}><dt>{k === 'All Asia' ? 'Asia' : k}</dt><dd>{p.share[k] < 1 ? 'Under 1%' : `${p.share[k]}%`}</dd></div>
         ))}
       </dl>
-      <span className="ledger-foot">The true centre is {km(p.depthKm)} underground. The dot is the ground straight above it.</span>
       {pinned && (
         <>
           <div className="centre-steps">
             <button disabled={i === 0} onClick={() => onStep(CENTRE[i - 1].year)}>‹ {i > 0 && yearLabel(CENTRE[i - 1].year)}</button>
             <button disabled={i === CENTRE.length - 1} onClick={() => onStep(CENTRE[i + 1].year)}>{i < CENTRE.length - 1 && yearLabel(CENTRE[i + 1].year)} ›</button>
           </div>
-          <span className="ledger-foot">
-            Computed from <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noreferrer">Maddison</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD" target="_blank" rel="noreferrer">World Bank</a> figures
-          </span>
           <a className="landmark-wiki" href={p.source.url} target="_blank" rel="noreferrer">{p.source.name} ›</a>
         </>
+      )}
+    </div>
+  );
+}
+
+/** "About this", in the map's left corner: what the line means and where its figures come from. */
+export function EconCentreAbout({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  return (
+    <div className="centre-about" onClick={(e) => e.stopPropagation()}>
+      <button className="centre-about-button" aria-expanded={open} onClick={onToggle}>About this</button>
+      {open && (
+        <div className="centre-about-text" role="dialog" aria-label="About the economic centre">
+          <div className="belt-card-head">
+            <strong><CentreBadge size={18} />Where wealth balances</strong>
+            <button onClick={onToggle} aria-label="Close">×</button>
+          </div>
+          <p>Imagine every country pulling a point towards itself, as hard as its economy is big. The centre is where the pulls balance, so it moves as wealth moves.</p>
+          <p>Countries sit around a globe, so the real balance point lies deep inside the Earth. Each dot marks the ground straight above. That is why the line runs so far north, even over empty sea.</p>
+          <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Dates before 1950 are rough estimates.</p>
+          <p className="centre-about-source">
+            Computed from <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noreferrer">Maddison</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD" target="_blank" rel="noreferrer">World Bank</a> figures
+          </p>
+        </div>
       )}
     </div>
   );
