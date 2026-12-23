@@ -73,9 +73,9 @@ const mars: WorldLedger = {
         type: 'rows',
         title: 'What the air is made of',
         rows: [
-          { label: 'Carbon dioxide', value: '96%' },
+          { label: 'Carbon dioxide', value: '95%' },
           { label: 'Argon', value: '1.9%' },
-          { label: 'Nitrogen', value: '1.9%' },
+          { label: 'Nitrogen', value: '2.6%' },
           { label: 'Oxygen', value: '0.15%' },
           { label: 'Water vapour', value: '0.02%' },
         ],
@@ -148,9 +148,9 @@ const mars: WorldLedger = {
         type: 'items',
         title: 'Silent, but still up there',
         items: [
-          { name: 'Mars Global Surveyor', value: 'Silent since 2006', text: 'It mapped the planet for years and is expected to fall in the 2040s.' },
+          { name: 'Mars Global Surveyor', value: 'Silent since 2006', text: 'It mapped the planet for years and is expected to fall around 2050.' },
           { name: 'MAVEN', value: 'Lost in 2025', text: 'It studied how Mars loses its air. It should stay in orbit for 50 to 100 years.' },
-          { name: 'Mars Odyssey', value: 'Ended in 2026', text: 'It ran out of fuel after circling Mars more than 100,000 times.' },
+          { name: 'Mars Odyssey', value: 'Ended in 2026', text: 'Retired with too little fuel left to keep it pointed, after circling Mars more than 100,000 times.' },
         ],
       },
     ],
@@ -248,6 +248,8 @@ const mars: WorldLedger = {
     ],
   },
   sources: [
+    { label: 'NASA: Mars fact sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html', for: 'What the air is made of' },
+    { label: 'Wikipedia: Mars Global Surveyor', url: `${WIKI}Mars_Global_Surveyor`, for: 'When it is expected to fall' },
     { label: 'Wikipedia: Mars', url: `${WIKI}Mars`, for: 'Distances, air, water, inside, moons, names and life clues' },
     { label: 'Wikipedia: Climate of Mars', url: `${WIKI}Climate_of_Mars`, for: 'Temperatures and dust storms' },
     { label: 'NASA: temperatures at Gale Crater', url: 'https://science.nasa.gov/resource/steady-temperatures-at-mars-gale-crater', for: 'The daily temperature curve' },
