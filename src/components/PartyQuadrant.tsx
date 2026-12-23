@@ -13,8 +13,8 @@ const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
 /** Puts each name right, left, above or below its dot, wherever it covers least. */
 function placeLabels(dots: { x: number; y: number; r: number; ring: number; text: string }[]) {
   const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
-  // The two axis names in the bottom left corner
-  taken.push({ x: 4, y: SIZE - 18, w: 100, h: 14 }, { x: 4, y: SIZE - 90, w: 14, h: 72 });
+  // The two axis names in the bottom right corner
+  taken.push({ x: SIZE - 104, y: SIZE - 18, w: 100, h: 14 }, { x: SIZE - 18, y: SIZE - 90, w: 14, h: 72 });
   return dots.map((d) => {
     const r = d.r + d.ring;
     const w = d.text.length * 6.4;
@@ -63,8 +63,8 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
         <text x={mid} y={SIZE + 13} textAnchor="middle" className="quadrant-end">Libertarian</text>
         <text x={-5} y={mid + 4} textAnchor="end" className="quadrant-end">Left</text>
         <text x={SIZE + 5} y={mid + 4} className="quadrant-end">Right</text>
-        <text x={16} y={SIZE - 7} className="quadrant-side">Economic axis</text>
-        <text transform={`translate(13 ${SIZE - 20}) rotate(-90)`} className="quadrant-side">Social axis</text>
+        <text x={SIZE - 16} y={SIZE - 7} textAnchor="end" className="quadrant-side">Economic axis</text>
+        <text transform={`translate(${SIZE - 7} ${SIZE - 20}) rotate(-90)`} className="quadrant-side">Social axis</text>
         {shown.map((p, i) => (
           <g
             key={p.short}
