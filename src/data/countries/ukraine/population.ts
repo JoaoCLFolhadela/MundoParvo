@@ -127,7 +127,7 @@ export const population: StatSection[] = [
       shared['Murder rate'],
       shared['Rich–poor gap'],
       shared['House price rise'],
-      shared['Clean government'],
+      shared['Corruption'],
     ],
   },
   {

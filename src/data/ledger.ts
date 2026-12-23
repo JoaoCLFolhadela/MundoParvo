@@ -64,7 +64,7 @@ export const LEDGER = {
     },
     {
       title: 'Safety & fairness',
-      stats: ['Murder rate', 'Rich–poor gap', 'House price rise', 'Clean government'],
+      stats: ['Murder rate', 'Rich–poor gap', 'House price rise', 'Corruption'],
     },
     {
       title: 'Peoples',
