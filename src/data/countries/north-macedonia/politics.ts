@@ -17,7 +17,7 @@ export const politics: Politics = {
     name: 'Gordana Siljanovska-Davkova',
     since: '12 May 2024',
     portrait: siljanovskaPortrait,
-    portraitCredit: '© European Union 2025 (European Parliament), via Wikimedia Commons',
+    portraitCredit: '© European Union 2025, reuse with attribution, via Wikimedia Commons',
     bio: 'A professor of constitutional law at Ss. Cyril and Methodius University in Skopje, she was the VMRO-DPMNE-backed candidate and won the 2024 presidential run-off by a landslide. She is the first woman to be president of North Macedonia. She has held the post since 12 May 2024 for a five-year term.',
     wiki: 'https://en.wikipedia.org/wiki/Gordana_Siljanovska-Davkova',
   },

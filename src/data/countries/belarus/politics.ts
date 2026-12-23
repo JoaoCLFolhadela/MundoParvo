@@ -27,7 +27,7 @@ export const politics: Politics = {
     party: 'Non-partisan, appointed by the President',
     since: '10 March 2025',
     portrait: turchinPortrait,
-    portraitCredit: 'Wikimedia Commons',
+    portraitCredit: 'Dmitry Astakhov / RIA Novosti, CC BY 4.0, via Wikimedia Commons',
     bio: 'Former head of the Minsk regional executive committee, chief of staff of the Council of Ministers in 2016 and first deputy prime minister in 2018–2019. Lukashenko appointed him on 10 March 2025, replacing Roman Golovchenko, and the National Assembly approved him.',
     wiki: 'https://en.wikipedia.org/wiki/Alexander_Turchin',
   },

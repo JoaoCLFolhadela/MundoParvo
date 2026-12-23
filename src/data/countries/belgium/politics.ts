@@ -17,7 +17,7 @@ export const politics: Politics = {
     name: 'Philippe',
     since: '21 July 2013',
     portrait: philippePortrait,
-    portraitCredit: 'Laurie Dieffembacq, © European Union 2025 (European Parliament), via Wikimedia Commons',
+    portraitCredit: 'Laurie Dieffembacq, © European Union 2025, reuse with attribution, via Wikimedia Commons',
     bio: 'Born in 1960 in Laeken, he became king when his father Albert II abdicated on 21 July 2013. He was Duke of Brabant from 1993 and led more than 60 economic missions abroad before his accession. He married Mathilde d’Udekem d’Acoz in 1999; their eldest child, Princess Elisabeth, is heir apparent.',
     wiki: 'https://en.wikipedia.org/wiki/Philippe_of_Belgium',
   },
