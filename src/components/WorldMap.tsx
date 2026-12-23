@@ -92,10 +92,10 @@ const WIDTH = 1000;
 const HEIGHT = 520;
 
 /**
- * The 10° grid. Every line stops at 80°: d3's own runs only every fourth of them on to the poles,
- * which leaves ragged stubs along the top and bottom of the map.
+ * The 10° grid, every meridian run right to the top and bottom edges (d3's own takes only every
+ * fourth one that far, which leaves ragged stubs there).
  */
-const GRATICULE = geoGraticule().extent([[-180, -80.001], [180, 80.001]]).step([10, 10])();
+const GRATICULE = geoGraticule().extent([[-180, -90], [180, 90]]).step([10, 10])();
 
 /** The density picture: a half-size base for the whole world, then full-size tiles (see scripts/fetch-density.mjs). */
 const TILE_COLS = 8;
