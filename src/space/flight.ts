@@ -1,0 +1,165 @@
+/**
+ * The trip from the map to the edge of what can be seen, as one number: 0 is the whole map, 1 is the Earth in space,
+ * and each whole number after it is the next place out (see levels.ts), up to FAR. Zooming (pinch or scroll) moves it.
+ * Until the bar is full nothing is decided: let go and it drains back. Inside the clouds the trip carries itself.
+ * Past them the fingers hold it, folding and unfolding the map; let go and it finishes in the direction it was going,
+ * so nobody is left hanging halfway. Past the Earth it settles at the next stop in the same way.
+ */
+export const FULL = 0.35;
+/** Where the clouds are thickest: the map and space swap places behind them here */
+export const SWAP = 0.43;
+/** As far out as it goes: the oldest light */
+export const FAR = 6;
+/** Out of the clouds: from here on the fingers are in charge */
+const CLEAR = 0.52;
+/** Zooming in from space below this heads home */
+const TURN_BACK = 0.86;
+
+const LET_GO_MS = 1000;
+const DRAIN_MS = 5000;
+const OUT_MS = 6500;
+const HOME_MS = 4200;
+/** The bar can't fill faster than this, so one flick of a trackpad never throws anyone into space */
+const FILL_PER_MS = FULL / 1100;
+/** Past the Earth the same pinch carries further */
+const DEEP_GAIN = 1.7;
+/** A zoom that has been quiet this long is over */
+const PAUSE_MS = 250;
+/** How briskly the picture settles at a stop, per millisecond */
+const SETTLE = 0.0034;
+/** Let go past this much of the way and it goes on to the next stop, otherwise back */
+const CARRY_ON = 0.12;
+
+export class Flight {
+  /** Where the zoom wants to be, and where the picture is: it eases after the zoom */
+  goal = 0;
+  t = 0;
+  heading: 'out' | 'home' | null = null;
+  /** Two fingers are on the screen */
+  touching = false;
+  /** Space is loaded and drawn once: until then the bar waits just short of full */
+  ready = false;
+  /** 0–1, how much of space has loaded */
+  loaded = 0;
+  /** Space could not be shown: the zoom is ignored from here on */
+  failed = false;
+  readonly still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private idle = 0;
+  private wanted = 0;
+  /** The stop past the Earth it is settling at, and how fast it moves there */
+  private aim: number | null = null;
+  private pace = 0;
+  private outwards = true;
+  /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
+  private pushed = 0;
+  private low = 0;
+  private high = 1;
+
+  get active() {
+    return this.goal > 0 || this.t > 0 || this.wanted > 0;
+  }
+
+  /** Zooming out is positive. */
+  push(d: number) {
+    if (this.failed || !d) return;
+    this.pushed = performance.now();
+    if (this.goal > 1) this.low = 1;
+    else if (this.goal < 1) this.high = 1;
+    this.idle = 0;
+    this.aim = null;
+    this.pace = 0;
+    this.outwards = d > 0;
+    if (this.t < FULL && !this.heading) {
+      this.wanted = Math.max(0, Math.min(FULL, this.wanted + d));
+      return;
+    }
+    this.goal = Math.max(this.low, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
+    if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
+    else if (this.goal < TURN_BACK) this.heading = 'home';
+  }
+
+  home() {
+    this.aim = null;
+    this.heading = 'home';
+  }
+
+  /** On to the next stop out (1) or back in (-1). In from the Earth is home. */
+  step(by: 1 | -1) {
+    const to = (this.aim ?? Math.round(this.goal)) + by;
+    if (to < 1) return this.home();
+    this.heading = null;
+    this.idle = PAUSE_MS;
+    this.aim = Math.min(FAR, to);
+  }
+
+  private settle(dt: number) {
+    if (this.aim === null) {
+      if (this.touching || this.idle < 160 || Number.isInteger(this.goal)) return;
+      const from = Math.floor(this.goal);
+      const way = this.goal - from;
+      this.aim = from + ((this.outwards ? way > CARRY_ON : way > 1 - CARRY_ON) ? 1 : 0);
+    }
+    const left = this.aim - this.goal;
+    if (this.still || (Math.abs(left) < 0.001 && Math.abs(this.pace) < 0.00002)) {
+      this.goal = this.aim;
+      if (this.still) this.t = this.goal;
+      this.aim = null;
+      this.pace = 0;
+      return;
+    }
+    // Sets off gently and arrives gently
+    this.pace += (left * SETTLE * SETTLE - 2 * SETTLE * this.pace) * dt;
+    this.goal += this.pace * dt;
+  }
+
+  /** Back to the map at once: space failed to load, or the graphics were lost. */
+  abort() {
+    this.failed = true;
+    this.goal = this.t = this.wanted = 0;
+    this.heading = null;
+  }
+
+  tick(dt: number) {
+    this.idle += dt;
+    if (this.goal === 1 && this.t > 0.97 && performance.now() - this.pushed > PAUSE_MS) {
+      this.low = 0;
+      this.high = FAR;
+    }
+    const held = this.t > CLEAR && (this.touching || this.idle < 160);
+    if (this.heading === 'out') {
+      if (!held && this.goal < 1) this.goal = Math.min(1, this.goal + dt / OUT_MS);
+    } else if (this.heading === 'home') {
+      if (!held) this.goal = Math.max(0, this.goal - (dt / HOME_MS) * (this.t > 1 ? 3 + 5 * (this.t - 1) : 1));
+    } else if (this.goal >= 1 && this.t >= FULL) {
+      this.settle(dt);
+    } else if (this.t >= FULL) {
+      if (this.goal < 1 && !this.touching && this.idle > 300) this.goal = Math.min(1, this.goal + dt / HOME_MS);
+    } else {
+      // Zoomed all the way: the bar fills to the end even if the fingers have left
+      const committed = this.wanted >= FULL;
+      if (!committed && !this.touching && this.idle > LET_GO_MS) this.wanted = Math.max(0, this.wanted - dt / DRAIN_MS);
+      const step = FILL_PER_MS * dt;
+      this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
+    }
+
+    if (this.still && this.heading) this.goal = this.t = this.heading === 'out' ? 1 : 0;
+    this.t += (this.goal - this.t) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(this.goal - this.t) < 0.0006) this.t = this.goal;
+
+    if (!this.heading && this.t <= FULL && this.t > FULL - 0.004 && this.ready) {
+      this.goal = this.t = FULL;
+      this.heading = 'out';
+    }
+    if (!this.ready) this.t = Math.min(this.t, FULL - 0.002);
+    if (this.t >= 1 && this.heading === 'out') this.heading = null;
+    if (this.t === 0 && this.goal === 0 && this.heading === 'home') {
+      this.heading = null;
+      this.wanted = 0;
+    }
+  }
+
+  /** How full the bar is: never ahead of what has really loaded */
+  get bar() {
+    return Math.min(this.t / (FULL - 0.004), this.ready ? 1 : 0.15 + this.loaded * 0.8);
+  }
+}

@@ -36,6 +36,7 @@ export default function App() {
   const god = ex.mode === 'god';
   const [rankOpen, setRankOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [inSpace, setInSpace] = useState(false);
   const { rank, index: rankIndex, progress } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
@@ -76,12 +77,12 @@ export default function App() {
   }, [settingsOpen, rankOpen, trendsOpen, ex.prompt]);
 
   return (
-    <div className={`app${god ? ' god' : ''}`}>
+    <div className={`app${god ? ' god' : ''}${inSpace ? ' in-space' : ''}`}>
       <header className="topbar">
         <div className="title">
           <h1><img className="wordmark" src={wordmark} alt="Mundo Parvo" /></h1>
           <p className="tagline">
-            <span>{god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
+            <span>{inSpace ? 'Seen from space' : god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
             <small>{today}</small>
           </p>
         </div>
@@ -103,7 +104,7 @@ export default function App() {
         </div>
       </header>
       <main className="stage">
-        <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} />
+        <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} inSpace={inSpace} onSpace={setInSpace} />
         {selected?.id === ANTARCTICA_ID && <AntarcticaPanel onClose={closeLedger} />}
         {selected && selected.id !== ANTARCTICA_ID && shown && shown.id !== ANTARCTICA_ID && (
           <CountryPanel
