@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { setCurrency, useCurrency } from '../hooks/useCurrency';
 import { currencyName, symbolOf } from '../data/money';
+import { explorer, useExplorer } from '../hooks/useExplorer';
 import { AppSources } from './AppSources';
+import { LayerIcon } from './LayerIcons';
 
 /** The app's settings, plus the sources that are not tied to one country. Everything is kept on this device. */
 export function SettingsWindow({ onClose }: { onClose: () => void }) {
@@ -23,6 +25,7 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
             <AppSources />
           ) : (
             <>
+              <ViewSetting />
               <MoneySetting />
               <button className="settings-row" onClick={() => setSources(true)}>
                 <span>Sources</span>
@@ -31,6 +34,29 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
             </>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Observer or God mode: offered only once God mode has been earned. */
+function ViewSetting() {
+  const { mode, unlockedBy } = useExplorer();
+  if (!unlockedBy) return null;
+  const god = mode === 'god';
+  return (
+    <div className="settings-row">
+      <span>
+        View
+        <small>{god ? 'All map layers' : 'The essentials'}</small>
+      </span>
+      <div className="mode-switch" role="radiogroup" aria-label="Viewing mode">
+        <button role="radio" aria-checked={!god} className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')}>
+          <LayerIcon id="eye" />Observer
+        </button>
+        <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')}>
+          <LayerIcon id="crown" />God
+        </button>
       </div>
     </div>
   );

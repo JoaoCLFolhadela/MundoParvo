@@ -1404,7 +1404,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .tagline span { font-family: var(--display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; color: var(--parchment); }
 .tagline small { font-size: 0.88rem; line-height: 1.1; color: var(--parchment-dark); opacity: 0.8; }
 .controls { display: flex; align-items: center; gap: 0.6rem; flex: none; }
-.rank-btn, .mode-switch, .settings-btn {
+.rank-btn, .settings-window .mode-switch, .settings-btn {
   height: var(--control); font-family: var(--display); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
   color: var(--parchment); background: linear-gradient(180deg, #35271c, #1d140e);
   border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: inset 0 1px 0 rgba(243,210,122,0.18), 0 1px 3px rgba(0,0,0,0.5);
@@ -1422,7 +1422,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .meter i { display: block; height: 100%; border-radius: inherit; background: var(--bronze-light); transition: width 500ms ease-out; }
 
 .mode-switch { display: flex; padding: 3px; gap: 2px; }
-.mode-switch button { display: flex; align-items: center; gap: 0.4rem; padding: 0 0.7rem; letter-spacing: inherit; font-weight: inherit; color: var(--parchment-dark); background: none; border: 0; border-radius: 2px; }
+.mode-switch button { cursor: pointer; display: flex; align-items: center; gap: 0.4rem; padding: 0 0.7rem; letter-spacing: inherit; font-weight: inherit; color: var(--parchment-dark); background: none; border: 0; border-radius: 2px; }
 .mode-switch button:hover { color: var(--bronze-light); }
 .mode-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
 .mode-switch button.active .layer-icon { --icon-cut: var(--bronze-light); }
@@ -1437,9 +1437,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .controls { gap: 0.35rem; }
   .rank-btn { gap: 0.4rem; padding-left: 0.3rem; }
   .rank-btn .medal { font-size: 26px; }
-  .rank-btn-text, .mode-label { display: none; }
+  .rank-btn-text { display: none; }
   .rank-btn-quiz { padding: 0 0.6rem; margin: 0; font-size: 0.78rem; }
-  .mode-switch button { padding: 0 0.45rem; font-size: 0.9rem; }
 }
 @media (max-width: 379px) { .topbar .wordmark { height: 1.35rem; } }
 
@@ -1606,3 +1605,6 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .src-from { display: flex; flex-direction: column; align-items: flex-end; }
 .src-from .src-name { align-self: flex-end; }
 .src-from small { font-size: 0.72rem; line-height: 1.3; color: var(--ink-soft); }
+.settings-window { --control: 40px; }
+.settings-window .mode-switch { flex: none; }
+.settings-window .mode-switch button:focus-visible { outline: 2px solid var(--bronze-light); outline-offset: 1px; }

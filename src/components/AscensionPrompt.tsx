@@ -20,7 +20,7 @@ export function AscensionPrompt({ reason }: { reason: UnlockReason }) {
           <button className="ascend" onClick={explorer.ascend} autoFocus>Ascend. I am a God.</button>
           <button className="stay" onClick={explorer.decline}>Not yet. I am but an observer.</button>
         </div>
-        <p className="ascension-note">Choose again any time from the crown in the top bar.</p>
+        <p className="ascension-note">Choose again any time in Settings, behind the gear.</p>
       </div>
     </div>
   );

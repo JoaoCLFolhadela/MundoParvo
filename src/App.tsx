@@ -4,7 +4,6 @@ import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
 import { AscensionPrompt } from './components/AscensionPrompt';
 import { SettingsWindow } from './components/SettingsWindow';
-import { LayerIcon } from './components/LayerIcons';
 import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
@@ -92,16 +91,6 @@ export default function App() {
             </span>
             <span className="rank-btn-quiz">Quiz</span>
           </button>
-          {ex.unlockedBy && (
-            <div className="mode-switch" role="radiogroup" aria-label="Viewing mode">
-              <button role="radio" aria-checked={!god} aria-label="Observer" className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')} title="Simple view: the essentials first">
-                <LayerIcon id="eye" /><span className="mode-label">Observer</span>
-              </button>
-              <button role="radio" aria-checked={god} aria-label="God" className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes and more">
-                <LayerIcon id="crown" /><span className="mode-label">God</span>
-              </button>
-            </div>
-          )}
           <button className="settings-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings" title="Settings">
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d="M10.3 2h3.4l.5 2.7 1.7.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.6 2.3-2.4 2.4-2.3-1.6-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.6-2.4-2.4 1.6-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.6-2.3 2.4-2.4 2.3 1.6 1.7-.7z" />
