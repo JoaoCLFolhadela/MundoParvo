@@ -3,22 +3,19 @@ import { LANDMARK_LAYERS } from './landmarks';
 import { MAP_MODES } from './mapModes';
 
 /**
- * Rank comes from how far along the journey you are, in percent. 100% is the whole Earth, but it
- * has no ceiling: more questions than the goal, and a fact read each day, carry on past it.
- * Exploring can give at most 60%
- * (every charted country and every layer, plus a small hidden bonus for facts of the day, which take only a tap);
- * the rest has to be won in the quiz.
- * Shares, not points, so the balance holds as countries and layers are added.
+ * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
+ * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const SHARE = { countries: 40, facts: 3, layers: 17, quiz: 40 };
-/** Different questions answered right for the quiz's full share */
-export const QUIZ_GOAL = 400;
-/** Percent for each day a fact of the day is read: slow on purpose, and hidden */
-export const DAY_BONUS = 0.1;
+export const POINTS = { country: 100, layer: 30, fact: 8, day: 10, answer: 10 };
+/**
+ * Everything there is to explore is worth this share of the whole journey; the rest has to be won
+ * in the quiz. The marks for each rank follow from it, so they rise as countries and layers are added.
+ */
+const EXPLORE_SHARE = 0.6;
 
 export interface Rank {
   name: string;
-  /** Percent of the journey needed */
+  /** Where the rank sits on the journey, 0–100; its mark in points is worked out from this */
   at: number;
   /** Out of reach until the space levels exist */
   locked?: boolean;
@@ -57,16 +54,19 @@ export function standing(p: Progress) {
   const lands = Object.keys(countries).length;
   const done = {
     countries: { have: charted(p.seen), of: lands },
-    facts: { have: charted(p.facts), of: lands },
     layers: { have: p.layers.filter((l) => LAYERS.has(l)).length, of: LAYERS.size },
-    quiz: { have: p.correct.length, of: QUIZ_GOAL },
   };
-  const shares = (Object.keys(SHARE) as (keyof typeof SHARE)[]).reduce((sum, k) => sum + (SHARE[k] * done[k].have) / done[k].of, 0);
-  const exact = shares + p.factDays.length * DAY_BONUS;
-  // Rounded down, so a rank is never shown as reached before it is (the nudge absorbs float error)
-  const percent = Math.floor(exact + 1e-9);
+  const points =
+    done.countries.have * POINTS.country +
+    done.layers.have * POINTS.layer +
+    charted(p.facts) * POINTS.fact +
+    p.factDays.length * POINTS.day +
+    p.correct.length * POINTS.answer;
+  const whole = (lands * (POINTS.country + POINTS.fact) + LAYERS.size * POINTS.layer) / EXPLORE_SHARE;
+  // Round hundreds read better than exact shares
+  const marks = RANKS.map((r) => Math.round((r.at * whole) / 10_000) * 100);
   let index = 0;
-  while (index + 1 < RANKS.length && !RANKS[index + 1].locked && percent >= RANKS[index + 1].at) index++;
-  const next = RANKS[index + 1] && !RANKS[index + 1].locked ? RANKS[index + 1] : undefined;
-  return { percent, done, index, rank: RANKS[index], next };
+  while (index + 1 < RANKS.length && !RANKS[index + 1].locked && points >= marks[index + 1]) index++;
+  const next = RANKS[index + 1] && !RANKS[index + 1].locked ? { ...RANKS[index + 1], mark: marks[index + 1] } : undefined;
+  return { points, marks, done: { ...done, quiz: p.correct.length }, index, rank: RANKS[index], next };
 }
