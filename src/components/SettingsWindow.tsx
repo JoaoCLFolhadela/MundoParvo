@@ -50,7 +50,7 @@ function ViewSetting() {
         View
         <small>{god ? 'All map layers' : 'The essentials'}</small>
       </span>
-      <div className="mode-switch" role="radiogroup" aria-label="Viewing mode">
+      <div className="settings-control settings-view" role="radiogroup" aria-label="Viewing mode">
         <button role="radio" aria-checked={!god} className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')}>
           <LayerIcon id="eye" />Observer
         </button>
@@ -73,7 +73,7 @@ function MoneySetting() {
         Money
         {current.code !== 'EUR' && <small>€1 = {symbolOf(current.code)} {current.rate.toLocaleString('en-GB', { maximumFractionDigits: 2 })} ({current.year})</small>}
       </span>
-      <select value={current.code} onChange={(e) => setCurrency(e.target.value)} aria-label="Show money in">
+      <select className="settings-control" value={current.code} onChange={(e) => setCurrency(e.target.value)} aria-label="Show money in">
         <option value="EUR">{label('EUR')}</option>
         {detected !== 'EUR' && <option value={detected}>{label(detected)}</option>}
         {codes.filter((c) => c !== 'EUR' && c !== detected).map((c) => (
