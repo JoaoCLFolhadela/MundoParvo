@@ -75,10 +75,11 @@ button { font: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .graticule { fill: none; stroke: #9fc1bd; stroke-opacity: 0.18; stroke-width: calc(0.6px / var(--k, 1)); }
-.sphere-edge { fill: none; stroke: #1d2b2d; stroke-width: calc(2px / var(--k, 1)); }
+.sphere-edge { pointer-events: none; fill: none; stroke: #1d2b2d; stroke-width: calc(2px / var(--k, 1)); }
 .country { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
 .country:hover { fill: var(--hover); }
-.antarctica { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); }
+.antarctica { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
+.antarctica:hover { filter: brightness(1.08); }
 .selected-outline { stroke-width: calc(2px / var(--k, 1)); }
 .selected-glow { stroke-width: calc(7px / var(--k, 1)); stroke-opacity: 0.35; stroke-linejoin: round; }
 .city text {
@@ -1641,3 +1642,35 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .src-from { display: flex; flex-direction: column; align-items: flex-end; }
 .src-from .src-name { align-self: flex-end; }
 .src-from small { font-size: 0.72rem; line-height: 1.3; color: var(--ink-soft); }
+
+/* Antarctica's ledger */
+.polar-crest { width: 32px; height: 32px; fill: none; stroke: #33545c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.polar-photo { margin: 0.6rem 0 0.7rem; }
+.polar-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--bronze); filter: sepia(0.15) saturate(0.95); }
+.polar-photo figcaption { display: flex; flex-direction: column; margin-top: 0.25rem; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
+.polar-photo a { font-size: 0.72rem; color: inherit; }
+.polar-chart { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.polar-sea { fill: #4f7378; stroke: #3a2a1a; }
+.polar-land { fill: #f1ead8; stroke: #3a2a1a; stroke-width: 0.6; }
+.polar-grid { stroke: #3a2a1a; stroke-opacity: 0.2; stroke-dasharray: 2 3; pointer-events: none; }
+.polar-unclaimed { fill: none; stroke: #3a2a1a; stroke-opacity: 0.5; stroke-dasharray: 3 3; }
+.polar-claim { cursor: pointer; }
+.polar-sector { fill-opacity: 0; stroke: #f6ecd2; stroke-opacity: 0.35; stroke-width: 0.6; }
+.polar-wedge { fill-opacity: 0.45; stroke: #3a2a1a; stroke-opacity: 0.5; stroke-width: 0.6; }
+.polar-claim.lit .polar-sector { fill-opacity: 0.5; }
+.polar-claim.lit .polar-wedge { fill-opacity: 0.95; }
+.polar-rim { fill: none; stroke-width: 5; }
+.polar-station { cursor: pointer; fill: #6b2a1d; stroke: #f6ecd2; stroke-width: 1.2; }
+.polar-station.summer { fill: #c9a24a; }
+.polar-station.lit { fill: #f3d27a; stroke: #3a2a1a; }
+.polar-hit { fill: transparent; stroke: none; }
+.polar-name { font-family: var(--display); font-weight: 700; font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: #f6ecd2; stroke-width: 3px; pointer-events: none; }
+.polar-key { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; }
+.polar-key button { display: grid; grid-template-columns: auto 1fr; column-gap: 0.4rem; align-items: center; width: 100%; padding: 0.2rem 0.3rem; border: 1px solid transparent; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.polar-key button:disabled { cursor: default; }
+.polar-key button.lit { border-color: var(--bronze-dark); background: rgba(201,162,74,0.25); }
+.polar-key i { width: 0.75rem; height: 0.75rem; grid-row: span 2; border: 1px solid #3a2a14; }
+.polar-key i.nobody { border-style: dashed; }
+.polar-key strong { font-size: 0.95rem; line-height: 1.15; }
+.polar-key span { font-size: 0.78rem; font-style: italic; color: var(--ink-soft); }
+.polar-key.stations button { display: flex; flex-direction: column; align-items: flex-start; }
