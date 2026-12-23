@@ -1055,7 +1055,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
-      <SpaceGate svgRef={svgRef} viewRef={viewRef} atEdge={atEdge} onAway={onAway} />
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} atEdge={atEdge} onAway={onAway} />
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">

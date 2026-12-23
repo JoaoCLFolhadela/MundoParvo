@@ -10,6 +10,8 @@ export interface SpaceViewProps {
   flight: Flight;
   /** The map's drawing, to lay the flat Earth exactly over it */
   mapRef: RefObject<SVGGElement | null>;
+  /** The longitude in the middle of the flat map */
+  mapCentre: number;
   onAway: (away: boolean) => void;
   onHome: () => void;
 }
@@ -28,7 +30,7 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef<(HTMLButtonElement | null)[]>([]);
@@ -97,7 +99,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       if (atlas) atlas.style.transform = '';
       flat = flatMap();
     };
-    makeGlobe(globeAt, radius * Math.min(2, window.devicePixelRatio || 1) * 2 * Math.PI > 2300, (p) => { flight.loaded = p; }).then((made) => {
+    makeGlobe(globeAt, radius * Math.min(2, window.devicePixelRatio || 1) * 2 * Math.PI > 2300, mapCentre, (p) => { flight.loaded = p; }).then((made) => {
       if (gone) return made.dispose();
       globe = made;
       globe.resize(w, h);
@@ -236,7 +238,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       box.removeEventListener('pointerup', up);
       box.removeEventListener('pointercancel', up);
     };
-  }, [flight, mapRef]);
+  }, [flight, mapRef, mapCentre]);
 
   useEffect(() => {
     if (!picked) return;
