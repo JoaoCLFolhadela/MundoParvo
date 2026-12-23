@@ -1,4 +1,5 @@
 import { seeded } from './clouds';
+import type { Card } from './levels';
 
 /*
  * What circles the Earth. Tilts and lap times are the real ones; heights keep their real order but are drawn many
@@ -27,12 +28,7 @@ function orbit(r: number, tilt: number, node: number, start: number, lap: number
   return { r, start, speed: 9.7 / lap, p: turn([0, 0, 1]), q: turn([Math.cos(tilt), Math.sin(tilt), 0]) };
 }
 
-export interface Craft {
-  id: string;
-  name: string;
-  full: string;
-  about: string;
-  facts: [string, string][];
+export interface Craft extends Card {
   orbit: Orbit;
 }
 

@@ -69,6 +69,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
     const onTouchStart = (e: TouchEvent) => {
       gap = e.touches.length === 2 && (flight.current || (onMap(e) && atEdge())) ? spread(e) : 0;
       if (!flight.current) return;
+      const on = e.target as Node;
+      for (const type of ['touchmove', 'touchend', 'touchcancel']) on.addEventListener(type, orphan, { passive: false });
       flight.current.touching = gap > 0;
       if (onMap(e)) e.stopPropagation();
     };
@@ -92,6 +94,13 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
       if (e.touches.length > 1) return;
       gap = 0;
       if (flight.current) flight.current.touching = false;
+    };
+
+    /** A finger that came down on a place's name keeps reporting there, even once that name is gone from the page */
+    const orphan = (e: Event) => {
+      if ((e.target as Node).isConnected) return;
+      if (e.type === 'touchmove') onTouchMove(e as TouchEvent);
+      else onTouchEnd(e as TouchEvent);
     };
 
     const opts = { capture: true, passive: false };

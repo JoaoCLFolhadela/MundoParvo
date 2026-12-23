@@ -3,8 +3,8 @@
 Ideas agreed for later. Move an item into the app when we start on it.
 
 ## Main idea: zoom out into space
-One of the project's main ideas. Started in December 2026: the first step (clouds, loading bar, the map folding
-into a globe, the Earth with the ISS, Tiangong, Hubble, Starlink and debris) is in `src/space/`. Zooming out past the whole map brings in clouds and
+One of the project's main ideas. Started in December 2026: all five levels below can be reached by zooming out, in
+`src/space/` (levels.ts holds what is at each stop, cosmos.ts draws them). Zooming out past the whole map brings in clouds and
 fills a loading bar ("You are about to leave Earth for outer space"). Once it is full you leave the Earth, one level at a time:
 1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
 2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
@@ -36,7 +36,11 @@ Only a few, so it isn't crowded and people want to keep zooming out. They follow
 balloons (about 30 km) fly far higher than the first planes.
 
 Order of work: João started space on 23 December 2026, alongside the countries. All countries still get filled in
-before any launch. Next for space: the ISS ledger with its 3D model, live positions, then the planets.
+before any launch. Next for space: zoom in on each planet (moons, spacecraft, rovers), ledgers
+instead of cards starting with the ISS and its 3D model, live positions, and the god rank for reaching the oldest light.
+
+The oldest light is our own drawing with specks of the typical real size: ESA's Planck data may not be used
+commercially without permission. Planet positions are real for the day; galaxies lie in their real directions.
 
 To check: whether data on live positions may be used if the app ever earns money.
 

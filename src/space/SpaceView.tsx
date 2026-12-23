@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { makeClouds, ramp, seeded } from './clouds';
 import { DEBRIS, FAMOUS, STARLINK } from './craft';
+import { OPENS, makeCosmos, sizeAt } from './cosmos';
 import { FAR, FULL, SWAP, type Flight } from './flight';
 import { makeGlobe } from './globe';
+import { LEVELS, PLANETS, type Card } from './levels';
+import { makeLight } from './light';
 import { drawStars, makeOrbits } from './orbits';
 import './space.css';
 
@@ -23,6 +26,8 @@ const HOME_TILT = 20 * DEG;
 const STARLINK_COLOUR = '#7db4ff';
 const DEBRIS_COLOUR = '#a3a9b8';
 const smooth = (t: number) => t * t * (3 - 2 * t);
+/** What can be pressed at each stop; the Earth's own are the spacecraft around it */
+const PLACES: Card[][] = LEVELS.map((l, i) => (i === 0 ? FAMOUS : i === 1 ? [...PLANETS, ...l.places] : l.places));
 
 /** The day sky at the top of the clouds, darkening into space */
 function skyAt(dark: number) {
@@ -33,8 +38,11 @@ function skyAt(dark: number) {
 export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const labels = useRef<(HTMLButtonElement | null)[]>([]);
+  const labels = useRef(new Map<string, HTMLButtonElement>());
   const [arrived, setArrived] = useState(false);
+  /** Which stop we are at or nearest to, and whether we rest there */
+  const [level, setLevel] = useState(0);
+  const [resting, setResting] = useState(true);
   const [starlink, setStarlink] = useState(false);
   const [debris, setDebris] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -57,9 +65,14 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     const cloudsAt = layer('space-clouds');
     const orbitsAt = layer('space-orbits');
     const globeAt = layer('space-globe');
+    const lightAt = layer('space-light');
+    const cosmosAt = layer('space-cosmos');
     const starsAt = layer('space-stars');
     const clouds = makeClouds(cloudsAt);
     const orbits = makeOrbits(orbitsAt);
+    const cosmos = makeCosmos(cosmosAt);
+    /** The oldest light, made on the way there. Null if this device can't draw it */
+    let light: ReturnType<typeof makeLight> | undefined;
     let globe: Awaited<ReturnType<typeof makeGlobe>> | null = null;
 
     let w = 0;
@@ -82,6 +95,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     let spin = 0;
     let turn = 10 * DEG;
     let tilt = HOME_TILT;
+    /** Half the width of a level drawn as a disc, and as a ball */
+    let disc = 0;
+    let ball = 0;
+    let yaw = 0.5;
+    let pitch = 0;
+    let stop = 0;
+    let rests = true;
+    /** Each name's width, and the side of its place it is on */
+    const widths: Record<string, number> = {};
+    const sides: Record<string, number> = {};
     let drag: { id: number; x: number; y: number; moved: number } | null = null;
 
     const resize = () => {
@@ -89,10 +112,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       h = box.clientHeight;
       // Room for the highest orbit, and for the buttons underneath
       // (a phone on its side has them in the corner instead)
-      const foot = h < 450 ? 0 : 20;
+      const foot = h < 450 ? 10 : 30;
       middle = h / 2 - foot;
       radius = Math.min(w * 0.335, (h - foot * 4.5) * 0.345);
+      ball = Math.min(w * 0.45, (h - foot * 5) * 0.5);
+      disc = Math.min(w * 0.45, ball * 1.32);
+      // Tall screens look down more steeply, which fills them better
+      pitch ||= (w < h ? 62 : 46) * DEG;
       clouds.resize(w, h);
+      cosmos.resize(w, h);
+      light?.resize(w, h);
       orbits.resize(w, h);
       globe?.resize(w, h);
       drawStars(starsAt, w, h, seeded(17));
@@ -132,7 +161,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > THERE && !drag && !live.current.picked) spin += dt * 0.00004;
+        if (t > THERE && !drag && !live.current.picked) {
+          if (t < 2) spin += dt * 0.00004;
+          if (t > 1.5) yaw += dt * 0.00002;
+        }
       }
 
       const nowAway = t > SWAP;
@@ -143,17 +175,32 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         setArrived(there);
         if (!there) setPicked(null);
       }
+      const deep = Math.max(0, t - 1);
+      if (t >= 1) cosmos.prepare();
+      if (Math.round(deep) !== stop) {
+        stop = Math.round(deep);
+        setLevel(stop);
+        setPicked(null);
+      }
+      const nowRests = Math.abs(deep - stop) < 0.05;
+      if (nowRests !== rests) setResting((rests = nowRests));
 
-      const room = live.current.picked && w <= 700 ? Math.max(0, middle - 70 - radius * 1.42) : 0;
+      const unit = disc + (ball - disc) * smooth(ramp(3, 4, deep));
+      const tall = deep < 0.5 ? radius * 1.42 : deep > 4.5 ? unit * 0.6 : unit * 0.9;
+      const room = live.current.picked && w <= 700 ? Math.max(0, middle - 70 - tall) : 0;
       lift += (room - lift) * (flight.still ? 1 : 1 - Math.exp(-dt / 160));
       midY = middle - lift;
 
-      globeAt.style.visibility = orbitsAt.style.visibility = away ? 'visible' : 'hidden';
+      orbitsAt.style.visibility = away && deep < 0.4 ? 'visible' : 'hidden';
+      globeAt.style.visibility = away && deep < 0.7 ? 'visible' : 'hidden';
+      cosmosAt.style.visibility = deep > 0 ? 'visible' : 'hidden';
+      lightAt.style.visibility = deep > 4.2 ? 'visible' : 'hidden';
       box.style.backgroundColor = away ? skyAt(ramp(0.48, 0.68, t)) : 'transparent';
       // Everything draws back the whole way: the map under the clouds, then the Earth and the stars
       if (atlas && !away) atlas.style.transform = `scale(${1 - 0.14 * ramp(0, SWAP, t)})`;
-      starsAt.style.transform = `scale(${1.45 - 0.3 * ramp(SWAP, 1, t) - 0.15 * ramp(1, FAR, t)})`;
-      starsAt.style.opacity = String(ramp(0.54, 0.74, t));
+      starsAt.style.transform = `scale(${1.45 - 0.3 * ramp(SWAP, 1, t) - 0.15 * ramp(1, 3, t)})`;
+      // Beyond our galaxy there are no stars left to pass
+      starsAt.style.opacity = String(ramp(0.54, 0.74, t) * (1 - ramp(1.5, 2.6, deep)));
       clouds.draw(t, wind);
       if (bar.current) {
         const show = t < FULL + 0.05 && flight.heading !== 'home';
@@ -163,38 +210,75 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         bar.current.style.setProperty('--full', String(full));
       }
 
-      if (globe && away) {
+      let spots = new Map<string, { x: number; y: number; hidden: boolean; gap?: number }>();
+      let earth = { x: w / 2, y: midY, size: 1 };
+      if (deep > 0) ({ spots, earth } = cosmos.draw({ w, h, x: w / 2, y: midY, unit, earth: radius, deep, yaw, pitch }));
+      if (light === undefined && ((stop >= 2 && rests) || deep > 3.3)) {
+        light = makeLight(lightAt, w > 700);
+        light?.resize(w, h);
+      }
+      if (light && deep > 4.2) {
+        const open = smooth(ramp(4 + OPENS + 0.02, 4.99, deep));
+        light.draw({
+          x: 0, y: midY - h / 2, radius: unit * sizeAt(5, deep) * (1 - 0.12 * open), spread: Math.min(w * 0.465, ball * 1.7),
+          open, solid: smooth(ramp(4.44, 4.64, deep)), shown: ramp(4.25, 4.4, deep), turn: yaw, tilt: (0.4 - pitch * 0.2) * (1 - open),
+        });
+      }
+
+      if (globe && away && deep < 0.7) {
         // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
-        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * (1 - 0.55 * smooth(ramp(1, FAR, t)));
+        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size;
         globe.draw({
           fold,
           cold: smooth(ramp(0.5, 0.8, t)),
           radius: radius * size,
           halfWidth: flat.half * 0.86 * size,
-          x: flat.x * (1 - fold),
-          y: flat.y * (1 - fold) + (midY - h / 2) * fold,
+          x: flat.x * (1 - fold) + earth.x - w / 2,
+          y: flat.y * (1 - fold) + (earth.y - h / 2) * fold,
           lon: turn - spin,
           lat: tilt,
         });
         const swarms = [];
         if (live.current.debris) swarms.push({ orbits: DEBRIS, colour: DEBRIS_COLOUR, size: 1.5 });
         if (live.current.starlink) swarms.push({ orbits: STARLINK, colour: STARLINK_COLOUR, size: 1.8 });
-        const spots = orbits.draw({ w, h, x: w / 2, y: midY, radius: radius * size, turn, tilt, seconds, shown: ramp(0.86, 0.95, t) }, swarms, live.current.picked);
-        // Names turn inwards at the screen's edge and beside an open card, and step apart when two craft meet
-        const edge = w - 96 - (live.current.picked && w > 700 ? 300 : 0);
-        const near = (a: typeof spots[number], b: typeof a) => a !== b && !b.hidden && Math.abs(a.x - b.x) < 90 && Math.abs(a.y - b.y) < 20;
-        spots.forEach((s, i) => {
-          const el = labels.current[i];
-          if (!el) return;
-          el.style.transform = `translate(${s.x}px, ${s.y}px)`;
-          el.classList.toggle('left', s.x > edge);
-          const other = spots.find((o) => near(s, o));
-          el.classList.toggle('up', other !== undefined && s.y <= other.y);
-          el.classList.toggle('down', other !== undefined && s.y > other.y);
-          el.classList.toggle('behind', s.hidden);
+        const craft = orbits.draw({ w, h, x: earth.x, y: earth.y, radius: radius * size, turn, tilt, seconds, shown: ramp(0.86, 0.95, t) * (1 - ramp(0.08, 0.35, deep)) }, swarms, live.current.picked);
+        if (!stop) craft.forEach((s, i) => spots.set(FAMOUS[i].id, s));
+      }
+      if (t > 0.8) {
+        // Each name goes where it is clear of the other names and places, the screen's edge and an open card,
+        // and stays there for as long as it can
+        const edge = w - 8 - (live.current.picked && w > 700 ? 310 : 0);
+        const here = PLACES[stop].flatMap((p) => {
+          const at = spots.get(p.id);
+          const el = labels.current.get(p.id);
+          return at && el ? [{ ...at, id: p.id, el, gap: at.gap ?? 13 }] : [];
         });
+        const taken: [number, number, number, number][] = [];
+        for (const s of here) {
+          s.el.style.transform = `translate(${s.x}px, ${s.y}px)`;
+          s.el.classList.toggle('behind', s.hidden);
+          if (s.hidden) continue;
+          const name = s.el.lastElementChild as HTMLElement;
+          const wide = (widths[s.id] ||= name.offsetWidth);
+          const g = s.gap;
+          const ways = [[g, 0], [-g - wide, 0], [g * 0.7, -15], [g * 0.7, 15], [-g * 0.7 - wide, -15], [-g * 0.7 - wide, 15], [-wide / 2, -g - 9], [-wide / 2, g + 9]];
+          const onScreen = ([dx]: number[]) => s.x + dx > 8 && s.x + dx + wide < edge;
+          const clear = ([dx, dy]: number[]) => {
+            const [l, t, r, b] = [s.x + dx, s.y + dy - 9, s.x + dx + wide, s.y + dy + 9];
+            return onScreen([dx, dy]) && taken.every((k) => l > k[2] || r < k[0] || t > k[3] || b < k[1])
+              && here.every((o) => o === s || o.hidden || o.x + o.gap - 4 < l || o.x - o.gap + 4 > r || o.y + o.gap - 4 < t || o.y - o.gap + 4 > b);
+          };
+          let way = sides[s.id] ?? 0;
+          if (!clear(ways[way])) {
+            const free = ways.findIndex(clear);
+            way = sides[s.id] = free >= 0 ? free : Math.max(0, ways.findIndex(onScreen));
+          }
+          const [dx, dy] = ways[way];
+          name.style.transform = `translate(${dx}px, ${dy}px)`;
+          taken.push([s.x + dx, s.y + dy - 9, s.x + dx + wide, s.y + dy + 9]);
+        }
       }
       raf = requestAnimationFrame(frame);
     };
@@ -209,8 +293,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     };
     const move = (e: PointerEvent) => {
       if (drag?.id !== e.pointerId || flight.touching) return;
-      turn -= (e.clientX - drag.x) / radius;
-      tilt = Math.max(-1.4, Math.min(1.4, tilt + (e.clientY - drag.y) / radius));
+      if (flight.t < 1.5) {
+        turn -= (e.clientX - drag.x) / radius;
+        tilt = Math.max(-1.4, Math.min(1.4, tilt + (e.clientY - drag.y) / radius));
+      } else {
+        yaw += (e.clientX - drag.x) / disc;
+        pitch = Math.max(0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
+      }
       drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
       drag.x = e.clientX;
       drag.y = e.clientY;
@@ -232,7 +321,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       sizes.disconnect();
       if (atlas) atlas.style.transform = '';
       globe?.dispose();
-      for (const c of [cloudsAt, orbitsAt, globeAt, starsAt]) c.remove();
+      light?.dispose();
+      for (const c of [cloudsAt, orbitsAt, globeAt, lightAt, cosmosAt, starsAt]) c.remove();
       box.removeEventListener('pointerdown', down);
       box.removeEventListener('pointermove', move);
       box.removeEventListener('pointerup', up);
@@ -247,34 +337,51 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     return () => window.removeEventListener('keydown', onKey);
   }, [picked]);
 
-  const craft = FAMOUS.find((c) => c.id === picked);
+  const { title, line, card: about } = LEVELS[level];
+  const card = [about, ...PLACES[level]].find((c) => c.id === picked);
+  const pick = (id: string) => setPicked(picked === id ? null : id);
   return (
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}`}>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
       </div>
       <div className="space-ui" inert={!arrived}>
-        {FAMOUS.map((c, i) => (
-          <button key={c.id} ref={(el) => { labels.current[i] = el; }} className={`space-craft${picked === c.id ? ' picked' : ''}`} aria-pressed={picked === c.id} onClick={() => setPicked(picked === c.id ? null : c.id)}>
-            <i /><span>{c.name}</span>
-          </button>
-        ))}
+        <div className="space-places" inert={!resting}>
+          {PLACES[level].map((c) => (
+            <button
+              key={`${level} ${c.id}`}
+              ref={(el) => { if (el) labels.current.set(c.id, el); else labels.current.delete(c.id); }}
+              className={`space-craft${(level === 1 && c.id !== 'voyager') || level === 3 ? ' drawn' : ''}${picked === c.id ? ' picked' : ''}`}
+              aria-pressed={picked === c.id}
+              onClick={() => pick(c.id)}
+            >
+              <i /><span>{c.name}</span>
+            </button>
+          ))}
+        </div>
         <button className="space-btn space-home" onClick={() => flight.home()}>
           <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back to the map
         </button>
-        {craft && (
-          <section className="space-card" aria-label={craft.full}>
+        {card && (
+          <section className="space-card" aria-label={card.full}>
             <button className="space-close" onClick={() => setPicked(null)} aria-label="Close">×</button>
-            <h2>{craft.full}</h2>
-            <p>{craft.about}</p>
-            <dl>{craft.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <h2>{card.full}</h2>
+            <p>{card.about}</p>
+            <dl>{card.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </section>
         )}
-        <div className="space-toggles" role="group" aria-label="Also show">
-          <button className="space-btn" aria-pressed={starlink} onClick={() => setStarlink(!starlink)}><i style={{ background: STARLINK_COLOUR }} />Starlink</button>
-          <button className="space-btn" aria-pressed={debris} onClick={() => setDebris(!debris)}><i style={{ background: DEBRIS_COLOUR }} />Debris</button>
-        </div>
+        {level === 0 && (
+          <div className="space-toggles" role="group" aria-label="Also show">
+            <button className="space-btn" aria-pressed={starlink} onClick={() => setStarlink(!starlink)}><i style={{ background: STARLINK_COLOUR }} />Starlink</button>
+            <button className="space-btn" aria-pressed={debris} onClick={() => setDebris(!debris)}><i style={{ background: DEBRIS_COLOUR }} />Debris</button>
+          </div>
+        )}
+        <nav className="space-nav" aria-label="Zoom">
+          <button onClick={() => flight.step(-1)} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
+          <button className="space-title" aria-pressed={picked === about.id} onClick={() => pick(about.id)}><b>{title}</b>{line && <small>{line}</small>}</button>
+          <button onClick={() => flight.step(1)} disabled={level === FAR - 1} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
+        </nav>
       </div>
     </div>
   );

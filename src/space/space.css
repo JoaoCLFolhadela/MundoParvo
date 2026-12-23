@@ -18,13 +18,14 @@
 .space-ui button:focus-visible { outline: 2px solid var(--sp-cyan); outline-offset: 2px; }
 
 /* A craft: a glowing dot with its name; the button around it is a full fingertip wide */
-.space-craft { position: absolute; left: -22px; top: -22px; display: flex; align-items: center; height: 44px; padding: 0 6px 0 15px; background: none; border: 0; border-radius: 22px; }
-.space-craft i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 28%, var(--sp-cyan) 46%, transparent 72%); box-shadow: 0 0 12px 3px rgba(85,230,230,0.45); }
-.space-craft span { margin-left: 5px; font-size: 1rem; font-weight: 600; line-height: 1; transition: transform 200ms; text-shadow: 0 0 4px #04060d, 0 0 8px #04060d, 0 0 2px #04060d; }
-.space-craft.left span { position: absolute; right: calc(100% - 12px); }
-.space-craft.up span { transform: translateY(-11px); }
-.space-craft.down span { transform: translateY(11px); }
+.space-craft { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 22px; }
+.space-craft i { position: absolute; left: 15px; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 28%, var(--sp-cyan) 46%, transparent 72%); box-shadow: 0 0 12px 3px rgba(85,230,230,0.45); }
+.space-craft span { position: absolute; left: 22px; top: 11px; font-size: 1rem; font-weight: 600; line-height: 22px; white-space: nowrap; transition: transform 200ms; text-shadow: 0 0 2px #04060d, 0 0 3px #04060d, 0 0 4px #04060d, 0 0 6px #04060d, 0 0 9px #04060d; }
 .space-craft.behind { visibility: hidden; }
+/* Planets and the Sun are in the picture already: only the name is added, clear of them */
+.space-craft.drawn i { visibility: hidden; }
+.space-places { opacity: 0; transition: opacity 250ms; }
+.space-view.resting .space-places { opacity: 1; }
 .space-craft:hover span, .space-craft.picked span { color: var(--sp-cyan); }
 
 .space-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 1rem; font-size: 1rem; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
@@ -34,10 +35,20 @@
 .space-btn[aria-pressed='true'] i { opacity: 1; }
 .space-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .space-home { position: absolute; left: 16px; top: 16px; }
-.space-toggles { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 0.6rem; pointer-events: none; }
-.space-toggles button { pointer-events: auto; }
+.space-toggles { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 0.6rem; }
 
-.space-card { position: absolute; right: 20px; bottom: 20px; width: 290px; padding: 1rem 1.1rem; cursor: auto; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
+/* Where we are, with a step further in or out on either side */
+.space-nav { position: absolute; left: 50%; bottom: 16px; display: flex; width: min(340px, calc(100% - 24px)); transform: translateX(-50%); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
+.space-nav button { flex: none; width: 52px; min-height: 54px; background: none; border: 0; }
+.space-nav button:disabled { opacity: 0.25; }
+.space-nav svg { width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; }
+.space-nav .space-title { flex: 1; width: auto; min-width: 0; padding: 0.3rem 0; border: 1px solid var(--sp-line); border-width: 0 1px; }
+.space-title b { display: block; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.space-title small { display: block; font-size: 0.92rem; line-height: 1.2; color: var(--sp-soft); }
+.space-title[aria-pressed='true'] { background: #0f2a4d; }
+@media (hover: hover) { .space-nav button:not(:disabled):hover { background: #0f2a4d; } }
+
+.space-card { position: absolute; right: 20px; bottom: 20px; width: 290px; padding: 1rem 1.1rem; cursor: auto; background: rgba(7,14,30,0.97); border: 1px solid var(--sp-line); border-radius: 6px; }
 .space-card h2 { margin: 0 2rem 0.35rem 0; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; color: var(--sp-ink); }
 .space-card p { margin: 0 0 0.7rem; line-height: 1.35; color: var(--sp-soft); }
 .space-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; margin: 0; }
@@ -47,14 +58,20 @@
 
 @media (max-width: 700px) {
   .space-home { left: 12px; top: 12px; }
-  .space-card { left: 12px; right: 12px; bottom: 76px; width: auto; }
-  .space-toggles { bottom: 16px; }
+  .space-card { left: 12px; right: 12px; bottom: 84px; width: auto; }
+  .space-nav { bottom: 14px; }
+  .space-toggles { left: 0; right: 0; bottom: 80px; justify-content: center; pointer-events: none; }
+  .space-toggles button { pointer-events: auto; }
+  .space-card ~ .space-toggles { visibility: hidden; }
 }
-@media (min-width: 701px) and (max-width: 1000px) { .space-card { bottom: 80px; } }
+@media (min-width: 701px) and (max-width: 1000px) { .space-toggles, .space-card { bottom: 86px; } }
 /* A phone on its side */
 @media (max-height: 510px) {
-  .space-toggles { justify-content: flex-start; left: 16px; bottom: 16px; }
-  .space-card { left: auto; right: 16px; bottom: 16px; width: 290px; }
+  .space-nav { left: auto; right: 12px; bottom: 12px; width: 270px; transform: none; }
+  .space-title small { display: none; }
+  .space-toggles { left: 12px; right: auto; bottom: 12px; }
+  .space-card { left: auto; right: 12px; bottom: 76px; width: 290px; max-height: calc(100% - 88px); overflow-y: auto; }
+  .space-card ~ .space-toggles { visibility: visible; }
 }
 
 /* The map rests, unpainted, while it is out of sight */

@@ -14,14 +14,14 @@ export function seeded(seed: number) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 }
 
-function sprite(size: number, paint: (g: CanvasRenderingContext2D) => void) {
+export function sprite(size: number, paint: (g: CanvasRenderingContext2D) => void) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   paint(c.getContext('2d')!);
   return c;
 }
 
-function blob(g: CanvasRenderingContext2D, x: number, y: number, inner: number, r: number, rgb: string, alpha: number) {
+export function blob(g: CanvasRenderingContext2D, x: number, y: number, inner: number, r: number, rgb: string, alpha: number) {
   const gr = g.createRadialGradient(x, y, inner, x, y, r);
   gr.addColorStop(0, `rgba(${rgb},${alpha})`);
   gr.addColorStop(1, `rgba(${rgb},0)`);
