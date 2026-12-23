@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RANKS } from '../data/ranks';
+import { RankMedal } from './RankMedal';
 
 /** A small banner when a new rank is reached. It waits while the rank window is open, then fades by itself. */
 export function RankToast({ index, hidden, onOpen }: { index: number; hidden: boolean; onOpen: () => void }) {
@@ -23,8 +24,11 @@ export function RankToast({ index, hidden, onOpen }: { index: number; hidden: bo
     <div className="rank-toast-slot" role="status">
       {shown !== null && !hidden && (
         <button className="rank-toast" onClick={() => { setShown(null); onOpen(); }}>
-          <small>New rank</small>
-          <strong>{RANKS[shown].name}</strong>
+          <RankMedal index={shown} />
+          <span>
+            <small>New rank</small>
+            <strong>{RANKS[shown].name}</strong>
+          </span>
         </button>
       )}
     </div>

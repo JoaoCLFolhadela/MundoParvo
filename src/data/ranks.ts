@@ -1,6 +1,7 @@
 import { countries } from './index';
 import { LANDMARK_LAYERS } from './landmarks';
 import { MAP_MODES } from './mapModes';
+import type { LayerIconId } from '../components/LayerIcons';
 
 /**
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
@@ -19,20 +20,23 @@ export interface Rank {
   name: string;
   /** Where the rank sits on the journey, 0–100; its mark in points is worked out from this */
   at: number;
+  /** Drawn on the rank's medal, struck in this metal */
+  icon: LayerIconId;
+  metal: 'iron' | 'bronze' | 'silver' | 'gold';
   /** Out of reach until the space levels exist */
   locked?: boolean;
 }
 
 export const RANKS: Rank[] = [
-  { name: 'Parvo', at: 0 },
-  { name: 'Curious Parvo', at: 4 },
-  { name: 'Wandering Parvo', at: 10 },
-  { name: 'Travelled Parvo', at: 18 },
-  { name: 'Learned Parvo', at: 28 },
-  { name: 'Worldly Parvo', at: 42 },
-  { name: 'Wise Parvo', at: 65 },
-  { name: 'Enlightened Parvo', at: 90 },
-  { name: 'Parvo God', at: 100, locked: true },
+  { name: 'Parvo', at: 0, icon: 'parvo', metal: 'iron' },
+  { name: 'Curious Parvo', at: 4, icon: 'faith', metal: 'iron' },
+  { name: 'Wandering Parvo', at: 10, icon: 'compass', metal: 'bronze' },
+  { name: 'Travelled Parvo', at: 18, icon: 'banner', metal: 'bronze' },
+  { name: 'Learned Parvo', at: 28, icon: 'book', metal: 'silver' },
+  { name: 'Worldly Parvo', at: 42, icon: 'land', metal: 'silver' },
+  { name: 'Wise Parvo', at: 65, icon: 'temple', metal: 'gold' },
+  { name: 'Enlightened Parvo', at: 90, icon: 'sun', metal: 'gold' },
+  { name: 'Parvo God', at: 100, icon: 'energy', metal: 'gold', locked: true },
 ];
 
 export interface Progress {
@@ -74,5 +78,7 @@ export function standing(p: Progress) {
   let index = 0;
   while (index + 1 < RANKS.length && !RANKS[index + 1].locked && points >= marks[index + 1]) index++;
   const next = RANKS[index + 1] && !RANKS[index + 1].locked ? { ...RANKS[index + 1], mark: marks[index + 1] } : undefined;
-  return { points, marks, done: { ...done, quiz: p.correct.length }, index, rank: RANKS[index], next };
+  /** How far from the last rank's mark to the next one's, 0–1 */
+  const progress = next ? Math.max(0, (points - marks[index]) / (next.mark - marks[index])) : 1;
+  return { points, marks, progress, done: { ...done, quiz: p.correct.length }, index, rank: RANKS[index], next };
 }

@@ -1,29 +1,83 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { makeRound, SECONDS, type Question } from '../data/quiz';
-import { standing } from '../data/ranks';
+import { makeRound, ROUND, SECONDS, type Question } from '../data/quiz';
+import { formatValue } from '../data/indicators';
+import { EURO } from '../data/money';
+import { POINTS, standing } from '../data/ranks';
+import { useCurrency } from '../hooks/useCurrency';
 import { explorer, useExplorer } from '../hooks/useExplorer';
+import { LayerIcon, type LayerIconId } from './LayerIcons';
 import { QuizMap } from './QuizMap';
-
-/** The answer given: an option's text or a country id; '' when time ran out */
-type Given = string | null;
+import { RankMedal } from './RankMedal';
+import { NextRank } from './RankWindow';
 
 const rightAnswer = (q: Question) => (q.kind === 'map' ? q.target : q.answer);
 
+/** The drawing over a question that has no picture, by what its id says it tests */
+const ICONS: [start: string, icon: LayerIconId][] = [
+  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'coins'], ['most:life', 'hourglass'],
+];
+const iconFor = (id: string) => ICONS.find(([start]) => id.startsWith(start))?.[1] ?? 'parvo';
+
+const verdict = (score: number) =>
+  score === ROUND ? 'Not a parvo at all.' : score >= 7 ? 'The world holds few secrets.' : score >= 4 ? 'Wiser than before.' : 'Gloriously parvo.';
+
+/** Counts down once `running`, and stands still when it stops. Remount (by key) for a new question. */
+function Clock({ running, onEnd }: { running: boolean; onEnd: () => void }) {
+  const [left, setLeft] = useState(SECONDS);
+  useEffect(() => {
+    if (!running) return;
+    const end = performance.now() + SECONDS * 1000;
+    const t = setInterval(() => {
+      const s = Math.max(0, (end - performance.now()) / 1000);
+      setLeft(s);
+      if (s === 0) {
+        clearInterval(t);
+        onEnd();
+      }
+    }, 80);
+    return () => clearInterval(t);
+  }, [running, onEnd]);
+  const whole = Math.ceil(left);
+  return (
+    <div className={`quiz-clock${whole <= 3 ? ' hurry' : ''}${!running && left < SECONDS ? ' stopped' : ''}`} role="timer" aria-label={`${whole} seconds left`}>
+      <svg viewBox="0 0 44 44" aria-hidden>
+        <circle cx="22" cy="22" r="19" />
+        <circle cx="22" cy="22" r="19" pathLength={1} strokeDashoffset={1 - left / SECONDS} />
+      </svg>
+      {whole}
+    </div>
+  );
+}
+
+function Pips({ results, of }: { results: boolean[]; of: number }) {
+  return (
+    <div className="quiz-pips" role="img" aria-label={`${results.filter(Boolean).length} right of ${results.length} answered`}>
+      {Array.from({ length: of }, (_, i) => (
+        <i key={i} className={i < results.length ? (results[i] ? 'right' : 'wrong') : i === results.length ? 'now' : ''} />
+      ))}
+    </div>
+  );
+}
+
 export function Quiz({ onDone }: { onDone: () => void }) {
   const ex = useExplorer();
+  const money = useCurrency().current ?? EURO;
   const [round, setRound] = useState<Question[] | null>(null);
   const [at, setAt] = useState(0);
-  const [score, setScore] = useState(0);
-  const [given, setGiven] = useState<Given>(null);
+  const [results, setResults] = useState<boolean[]>([]);
+  /** The answer given: an option's text or a country id; '' when time ran out */
+  const [given, setGiven] = useState<string | null>(null);
+  /** Points this answer earned: none if the question was already won in an earlier round */
+  const [earned, setEarned] = useState(0);
   /** False while a picture loads: the clock waits for it */
   const [ready, setReady] = useState(false);
-  const [rankBefore, setRankBefore] = useState(() => standing(ex).index);
+  const [before, setBefore] = useState(() => standing(ex));
   const answered = useRef(false);
 
   const start = useCallback(() => {
     setRound(null);
     setAt(0);
-    setScore(0);
+    setResults([]);
     setGiven(null);
     setReady(false);
     answered.current = false;
@@ -37,22 +91,17 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     (a: string) => {
       if (!q || answered.current) return;
       answered.current = true;
+      const right = a === rightAnswer(q);
       setGiven(a);
-      if (a === rightAnswer(q)) {
-        setScore((s) => s + 1);
-        explorer.recordAnswer(q.id);
-      }
+      setResults((r) => [...r, right]);
+      setEarned(right && !explorer.get().correct.includes(q.id) ? POINTS.answer : 0);
+      if (right) explorer.recordAnswer(q.id);
     },
     [q],
   );
+  const timeUp = useCallback(() => answer(''), [answer]);
 
-  const waiting = !!q && q.kind === 'choice' && !!q.picture && !ready;
-  useEffect(() => {
-    if (!q || waiting || given !== null) return;
-    const t = setTimeout(() => answer(''), SECONDS * 1000);
-    return () => clearTimeout(t);
-  }, [q, waiting, given, answer]);
-
+  const score = results.filter(Boolean).length;
   const next = () => {
     if (round && at + 1 === round.length) explorer.recordRound(score);
     answered.current = false;
@@ -61,63 +110,76 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setAt(at + 1);
   };
 
-  if (!round) return <div className="rank-body"><p className="rank-hint">Drawing up the questions…</p></div>;
+  if (!round) return <div className="rank-body quiz-end"><p className="rank-next">Drawing up the questions…</p></div>;
 
   if (!q) {
     const now = standing(ex);
+    const gained = now.points - before.points;
     return (
-      <div className="rank-body">
+      <div className="rank-body quiz-end">
+        <RankMedal index={now.index} />
         <h2>{score} of {round.length}</h2>
-        {now.index > rankBefore && <p className="quiz-rise">You are now {now.rank.name}.</p>}
-        <p className="rank-points">{now.points.toLocaleString('en-GB')} points</p>
-        <button className="quiz-start" onClick={() => { setRankBefore(now.index); start(); }} autoFocus>Another round</button>
-        <button className="quiz-back" onClick={onDone}>Back to ranks</button>
+        <p className="quiz-says">{verdict(score)}</p>
+        <Pips results={results} of={round.length} />
+        {now.index > before.index && <p className="quiz-rise">You are now {now.rank.name}</p>}
+        <p className="rank-points"><b>{gained ? `+${gained}` : 'No new'}</b> points</p>
+        <NextRank />
+        <div className="quiz-buttons">
+          <button className="plain-btn" onClick={onDone}>My rank</button>
+          <button className="gold-btn" onClick={() => { setBefore(now); start(); }} autoFocus>Play again</button>
+        </div>
       </div>
     );
   }
 
   const done = given !== null;
   const right = done && given === rightAnswer(q);
+  const picture = q.kind === 'choice' ? q.picture : undefined;
+  const waiting = !!picture && !ready;
   return (
     <div className="rank-body quiz">
-      <p className="quiz-count">Question {at + 1} of {round.length}</p>
-      <div className="quiz-clock" aria-hidden>
-        <i key={at} className={waiting ? '' : done ? 'stopped' : 'running'} style={{ animationDuration: `${SECONDS}s` }} />
+      <div className="quiz-head">
+        <Clock key={at} running={!done && !waiting} onEnd={timeUp} />
+        <Pips results={results} of={round.length} />
       </div>
-      <h3>{q.text}</h3>
-      {q.kind === 'map' ? (
-        <QuizMap target={q.target} given={given} onPick={answer} />
-      ) : (
-        <>
-          {q.picture && (
-            <figure className="quiz-picture" key={q.id}>
-              <img src={q.picture.src} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} />
-              <figcaption>
-                {q.picture.name}
-                {done && q.picture.credit && <small>Photo: {q.picture.credit}</small>}
-              </figcaption>
-            </figure>
-          )}
-          <div className="quiz-options">
-            {q.options.map((o) => {
-              const state = !done ? '' : o === q.answer ? 'right' : o === given ? 'wrong' : 'other';
-              return (
-                <button key={o} className={state} disabled={done || waiting} onClick={() => answer(o)}>
-                  {o}
-                  {state === 'right' && <span aria-label="correct"> ✓</span>}
-                  {state === 'wrong' && <span aria-label="wrong"> ✗</span>}
-                </button>
-              );
-            })}
-          </div>
-        </>
+      <div className={`quiz-ask${q.kind === 'choice' && !picture ? ' plain' : ''}`}>
+        {q.kind === 'choice' && !picture && <LayerIcon id={iconFor(q.id)} />}
+        <h3>{q.text}</h3>
+        {q.kind === 'map' && <QuizMap target={q.target} given={given} onPick={answer} />}
+        {picture && (
+          <figure className="quiz-picture" key={q.id}>
+            <img src={picture.src} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} />
+            <figcaption>
+              {picture.name}
+              {done && picture.credit && <small>Photo: {picture.credit}</small>}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+      {q.kind === 'choice' && (
+        <div className="quiz-options">
+          {q.options.map((o) => {
+            const state = !done ? '' : o === q.answer ? 'right' : o === given ? 'wrong' : 'other';
+            return (
+              <button key={o} className={state} disabled={done || waiting} onClick={() => answer(o)}>
+                {o}
+                {done && q.figures && <small>{formatValue(q.figures.of[o], q.figures.unit, false, money)}</small>}
+              </button>
+            );
+          })}
+        </div>
       )}
       <div className="quiz-foot" aria-live="polite">
-        {done && (
+        {done ? (
           <>
-            <span className={right ? 'right' : 'wrong'}>{right ? 'Correct' : given === '' ? 'Time is up' : 'Not quite'}</span>
-            <button className="quiz-next" onClick={next} autoFocus>{at + 1 === round.length ? 'See score' : 'Next'}</button>
+            <div>
+              <b className={right ? 'right' : 'wrong'}>{right ? 'Correct' : given === '' ? 'Time is up' : 'Not quite'}</b>
+              {right && <span>{earned ? `+${earned} points` : 'already counted'}</span>}
+            </div>
+            <button className="gold-btn" onClick={next} autoFocus>{at + 1 === round.length ? 'See score' : 'Next'}</button>
           </>
+        ) : (
+          <span>Question {at + 1} of {round.length}</span>
         )}
       </div>
     </div>

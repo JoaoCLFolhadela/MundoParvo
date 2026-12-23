@@ -16,7 +16,8 @@ export function QuizMap({ target, given, onPick }: { target: string; given: stri
         type: 'MultiPoint',
         coordinates: [[-23, 65], [-10, 36], [28, 35], [40, 48], [28, 70]],
       })
-      .clipExtent([[0, 0], [W, H]]);
+      // Taller than the frame, so a tall phone shows more sea and land instead of a cut edge
+      .clipExtent([[-250, -300], [W + 250, H + 300]]);
     const path = geoPath(projection);
     return feature(world, world.objects.countries).features
       .map((f) => ({ id: String(f.id), d: path(f) }))
@@ -24,7 +25,7 @@ export function QuizMap({ target, given, onPick }: { target: string; given: stri
   }, []);
   const done = given !== null;
   return (
-    <svg className="quiz-map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Europe without names">
+    <svg className={`quiz-map${done ? ' done' : ''}`} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Europe without names">
       {shapes.map((s, i) => (
         <path
           key={i}
