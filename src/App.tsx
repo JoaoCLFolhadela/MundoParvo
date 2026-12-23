@@ -9,6 +9,8 @@ import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
 import { standing } from './data/ranks';
 import { countries } from './data';
+import { AntarcticaPanel } from './components/AntarcticaPanel';
+import { ANTARCTICA_ID } from './data/antarctica';
 import { useCountry } from './hooks/useCountry';
 import type { CountryProfile } from './data/types';
 import { explorer, useExplorer } from './hooks/useExplorer';
@@ -52,7 +54,8 @@ export default function App() {
 
   const select = (id: string, name: string) => {
     setSelected({ id, name });
-    explorer.recordCountry(id);
+    // Antarctica is no nation: visiting it does not count towards the lands you have seen
+    if (id !== ANTARCTICA_ID) explorer.recordCountry(id);
   };
   const closeLedger = useCallback(() => setSelected(null), []);
   const openTrends = () => {
@@ -102,7 +105,8 @@ export default function App() {
       </header>
       <main className="stage">
         <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} inSpace={inSpace} onSpace={setInSpace} />
-        {selected && shown && (
+        {selected?.id === ANTARCTICA_ID && <AntarcticaPanel onClose={closeLedger} />}
+        {selected && selected.id !== ANTARCTICA_ID && shown && shown.id !== ANTARCTICA_ID && (
           <CountryPanel
             country={shown.profile}
             id={shown.id}
