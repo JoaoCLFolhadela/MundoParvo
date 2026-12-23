@@ -186,7 +186,7 @@ function Shares({ p, more }: { p: CentrePoint; more: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <div>
-      <span className="share-head">Share of world output{p.rough && ', rough estimate'}</span>
+      <span className="share-head">Share of world output</span>
       <ShareRows rows={open ? p.top : p.top.slice(0, 3)} />
       {more && <button className="centre-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Less' : 'More'}</button>}
     </div>
@@ -227,10 +227,7 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
           <>
             <p>Imagine every country pulling a point towards itself, as hard as its economy is big. The centre is where the pulls balance, so it moves as wealth moves.</p>
             <p>Countries sit around a globe, so the real balance point lies deep inside the Earth. Each dot marks the ground straight above. That is why the line runs so far north, even over empty sea.</p>
-            <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Countries are by today's borders. Dates before 1950 are rough estimates, and there smaller countries get a slice of their region's output by population.</p>
-            <p className="centre-source">
-              Computed from <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noreferrer">Maddison</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD" target="_blank" rel="noreferrer">World Bank</a> figures
-            </p>
+            <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Countries are by today's borders.</p>
           </>
         ) : (
           <>

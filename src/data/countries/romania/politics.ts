@@ -27,7 +27,7 @@ export const politics: Politics = {
     party: 'Independent (PSD and technocrat minority cabinet)',
     since: '20 October 2026',
     portrait: niculescuPortrait,
-    portraitCredit: 'gov.ro (Romanian Government), via Wikimedia Commons',
+    portraitCredit: 'gov.ro (Romanian Government), reuse with attribution, via Wikimedia Commons',
     bio: 'A career diplomat and former journalist, aged 55, with no party. President Dan chose him on 5 October 2026 after three earlier nominees failed. Parliament backed his minority cabinet of Social Democrats and non-party experts by 280 votes to 58 on 20 October, ending nearly six months without a government. The National Liberals back him to 1 March 2027 and the Hungarian alliance (UDMR) for six months, without joining.',
     wiki: 'https://en.wikipedia.org/wiki/Luca_Niculescu',
   },

@@ -1,5 +1,9 @@
-import { PAIR_COLOURS, sentence, type Pair } from '../data/compare';
+import { blend, capital, lean, type Pair } from '../data/compare';
 import { NO_DATA } from '../data/mapModes';
+
+/** The key follows the same uneven blend as the map, sampled along each side */
+const STOPS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => i / 8);
+const FADE = `linear-gradient(to top, ${STOPS.map((t) => `rgba(0,0,0,${lean(t)})`).join(', ')})`;
 
 /** The two layers being paired, and which of them the next pick changes. */
 export function CompareBar({ names, slot, onSlot, onStop }: {
@@ -20,7 +24,7 @@ export function CompareBar({ names, slot, onSlot, onStop }: {
   );
 }
 
-/** Four colours, each a plain sentence about a country: the first layer rises to the right, the second upwards. */
+/** The blend of colours, named on two sides: the first layer rises to the right, the second upwards. */
 export function CompareKey({ pair, graph, onGraph }: { pair: Pair; graph: boolean; onGraph: (on: boolean) => void }) {
   const { x, y } = pair.words;
   return (
@@ -30,18 +34,19 @@ export function CompareKey({ pair, graph, onGraph }: { pair: Pair; graph: boolea
         <button role="radio" aria-checked={!graph} className={graph ? '' : 'active'} onClick={() => onGraph(false)}>Map</button>
         <button role="radio" aria-checked={graph} className={graph ? 'active' : ''} onClick={() => onGraph(true)}>Graph</button>
       </div>
-      <div className="pair-square">
-        {[1, 0].flatMap((hy) => [0, 1].map((hx) => (
-          <span key={`${hx}${hy}`} className={`q${hx}${hy}`} style={{ background: PAIR_COLOURS[hy][hx] }}>
-            {sentence(x[hx], y[hy])}
-          </span>
-        )))}
-      </div>
-      <div className="pair-foot">
-        <span>Above or below the middle country</span>
+      {/* A small framed square of the blend, each side named by what it rises towards. The graph's own axes say the
+          same, so a phone showing the graph leaves it out */}
+      <div className={`pair-key${graph ? ' with-graph' : ''}`}>
+        <span className="up">{capital(y[1])} <b>↑</b></span>
+        <span className="across">{capital(x[1])} <b>→</b></span>
         <span className="pair-none"><i style={{ background: NO_DATA }} /> no data</span>
-        {!graph && <button className="compare-open" onClick={() => onGraph(true)}>Show graph</button>}
+        {/* One gradient left to right along the bottom, another along the top, faded into each other */}
+        <div className="pair-square" aria-hidden="true">
+          <i style={{ background: `linear-gradient(to right, ${STOPS.map((t) => blend(t, 0)).join(', ')})` }} />
+          <i style={{ background: `linear-gradient(to right, ${STOPS.map((t) => blend(t, 1)).join(', ')})`, maskImage: FADE, WebkitMaskImage: FADE }} />
+        </div>
       </div>
+      {!graph && <button className="compare-open" onClick={() => onGraph(true)}>Show graph</button>}
     </div>
   );
 }

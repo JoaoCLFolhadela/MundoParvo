@@ -27,7 +27,7 @@ export const politics: Politics = {
     party: 'New Democracy',
     since: '8 July 2019',
     portrait: mitsotakisPortrait,
-    portraitCredit: '© European Union 2024, via Wikimedia Commons',
+    portraitCredit: '© European Union 2024, reuse with attribution, via Wikimedia Commons',
     bio: 'Born in Athens in 1968, son of former Prime Minister Konstantinos Mitsotakis, he studied at Harvard and Stanford and worked in banking and consulting before entering Parliament in 2004. He has led the centre-right New Democracy since January 2016, was Prime Minister from 2019, and returned after the June 2023 election that gave his party an outright majority. In December 2026 he said the next election will be held in spring 2027.',
     wiki: 'https://en.wikipedia.org/wiki/Kyriakos_Mitsotakis',
   },

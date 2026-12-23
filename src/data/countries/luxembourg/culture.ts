@@ -48,9 +48,9 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, Luxembourg (country page: #125 in the world; field size not published)', url: 'https://www.tasteatlas.com/luxembourg' },
     },
     dishes: [
-      { course: 'starter', name: 'Bouneschlupp', detail: 'Green bean soup with potato, bacon and cream, a summer staple of the countryside', image: bouneschlupp, imageCredit: 'Wikimedia Commons' },
+      { course: 'starter', name: 'Bouneschlupp', detail: 'Green bean soup with potato, bacon and cream, a summer staple of the countryside', image: bouneschlupp, imageCredit: 'SITCK, CC BY-SA 3.0' },
       { course: 'main', name: 'Judd mat Gaardebounen', detail: 'Smoked collar of pork served with broad beans in a cream sauce, widely called the national dish', image: judd, imageCredit: 'Jpatokal, CC BY-SA 3.0, via Wikimedia Commons' },
-      { course: 'dessert', name: 'Quetschentaart', detail: 'Damson plum tart, baked in late summer and autumn when the Quetsch plums ripen', image: quetschentaart, imageCredit: 'Wikimedia Commons' },
+      { course: 'dessert', name: 'Quetschentaart', detail: 'Damson plum tart, baked in late summer and autumn when the Quetsch plums ripen', image: quetschentaart, imageCredit: 'Joel Bez, CC BY 2.5' },
     ],
     drinks: [
       { name: 'Crémant de Luxembourg', kind: 'Wine', detail: 'Sparkling wine of the Moselle, made like Champagne', image: drinkCremant, imageCredit: 'bgvjpe, CC BY 2.0' },
