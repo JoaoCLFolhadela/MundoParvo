@@ -216,10 +216,10 @@ export const shared: Record<string, Stat> = {
       "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_a/default/table"
     }
   },
-  "Clean government": {
-    "label": "Clean government",
+  "Corruption": {
+    "label": "Corruption",
     "indicator": "cleanGovernment",
-    "value": "43 out of 100",
+    "value": "43/100 clean",
     "year": "2024",
     "confidence": "official",
     "note": "How free of corruption the public sector is seen to be. 100 is the cleanest.",

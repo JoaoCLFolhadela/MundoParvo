@@ -26,7 +26,8 @@ export function CompareGraph({ pair, lit, onPick, onClose }: {
   const text = (v: number, unit: Unit) => formatValue(v, unit, true, money);
   const range = (axis: 'x' | 'y') => {
     const values = pair.points.map((p) => p[axis]);
-    return [Math.min(...values), Math.max(...values)];
+    const ends = [Math.min(...values), Math.max(...values)];
+    return pair.flipped[axis] ? ends.reverse() : ends;
   };
   const [x0, x1] = range('x');
   const [y0, y1] = range('y');

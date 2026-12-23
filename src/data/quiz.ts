@@ -1,5 +1,5 @@
 import { countries, loadCountry } from './index';
-import { latest, loadIndicators, type IndicatorData, type IndicatorKey } from './indicators';
+import { latest, loadIndicators, type IndicatorData, type IndicatorKey, type Unit } from './indicators';
 import { NUMERIC_TO_ISO3 } from './isoNumeric';
 import type { CountryProfile } from './types';
 
@@ -18,6 +18,8 @@ export interface ChoiceQuestion extends Base {
   kind: 'choice';
   options: string[];
   answer: string;
+  /** The numbers behind a comparison, shown once it is answered */
+  figures?: { unit: Unit; of: Record<string, number> };
   picture?: { src: string; name: string; credit?: string };
 }
 export interface MapQuestion extends Base {
@@ -37,7 +39,7 @@ const FUN: [country: string, text: string][] = [
   ['352', 'Which country’s parliament, founded in 930, is the oldest still sitting?'],
   ['352', 'Which NATO founding member has no army?'],
   ['756', 'Which country has no capital in law, only a “federal city”?'],
-  ['528', 'Which country was first in the world to let same-sex couples marry?'],
+  ['528', 'Which country was first to allow same-sex marriage?'],
   ['752', 'Which country has not been at war since 1814?'],
   ['040', 'Which country has the oldest zoo in the world?'],
   ['246', 'Which country was first in Europe to give women the vote?'],
@@ -113,10 +115,16 @@ function compare(data: IndicatorData, done: Set<string>, n: number): Question[] 
     const id = `most:${q.key}:${four[0].iso}`;
     if (used.has(id) || (done.has(id) && tries < 100)) continue;
     used.add(id);
-    out.push(choice(id, q.text, name(four[0].iso), four.slice(1).map((x) => name(x.iso))));
+    out.push({
+      ...choice(id, q.text, name(four[0].iso), four.slice(1).map((x) => name(x.iso))),
+      figures: { unit: data.indicators[q.key].unit, of: Object.fromEntries(four.map((x) => [name(x.iso), x.p![1]])) },
+    });
   }
   return out;
 }
+
+/** Names that give the answer away ("Irish stew") are never asked */
+const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales/i;
 
 type Pictured = { name: string; image: string; credit?: string };
 const PICTURES: { tag: string; text: string; of: (c: CountryProfile) => Pictured[] }[] = [
@@ -132,6 +140,8 @@ const PICTURES: { tag: string; text: string; of: (c: CountryProfile) => Pictured
   },
 ];
 
+const fair = (list: Pictured[]) => list.filter((p) => !TELLS.test(p.name));
+
 async function pictures(done: Set<string>): Promise<Question[]> {
   const out: Question[] = [];
   const used = new Set<string>();
@@ -139,9 +149,9 @@ async function pictures(done: Set<string>): Promise<Question[]> {
     // Only the few ledgers a question needs are fetched
     const picked = (await Promise.all(shuffle(Object.keys(countries)).slice(0, 7).map((id) => loadCountry(id).catch(() => null))))
       .filter((c): c is CountryProfile => !!c && !used.has(c.id));
-    const home = picked.find((c) => kind.of(c).length);
+    const home = picked.find((c) => fair(kind.of(c)).length);
     if (!home) continue;
-    const item = freshFirst(kind.of(home), (p) => `${kind.tag}:${home.id}:${p.name}`, done)[0];
+    const item = freshFirst(fair(kind.of(home)), (p) => `${kind.tag}:${home.id}:${p.name}`, done)[0];
     // A dish or site two countries share would have two right answers
     const others = picked.filter((c) => c !== home && !kind.of(c).some((p) => p.name === item.name));
     if (others.length < 3) continue;
