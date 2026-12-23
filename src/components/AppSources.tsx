@@ -54,6 +54,13 @@ export function AppSources() {
   const energy = useEnergy();
   const [religion, setReligion] = useState<ReligionData | null>(null);
   const [query, setQuery] = useState('');
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (title: string) =>
+    setOpened((was) => {
+      const next = new Set(was);
+      if (!next.delete(title)) next.add(title);
+      return next;
+    });
   useEffect(() => {
     let live = true;
     loadReligion().then((r) => live && setReligion(r));
@@ -120,26 +127,37 @@ export function AppSources() {
         aria-label="Search sources"
       />
       {!q && <p className="src-note">Each country's own sources are under Sources in its ledger.</p>}
-      {found.map(({ title, rows }) => (
-        <section className="sources-group" key={title}>
-          <h3>{title}</h3>
-          <ul>
-            {rows.map(([what, ...from]) => (
-              <li key={what}>
-                <span>{what}</span>
-                <div className="src-links">
-                  {from.map((f) => (
-                    <span key={f.url}>
-                      <a className="src-name" href={f.url} target="_blank" rel="noreferrer">{provider(f.name)}</a>
-                      {licenceOf(f.name) && <span className="year">{licenceOf(f.name)}</span>}
-                    </span>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {found.map(({ title, rows }) => {
+        // Folded until tapped; a search shows what it found
+        const open = !!q || opened.has(title);
+        return (
+          <section className="sources-group" key={title}>
+            <h3>
+              <button onClick={() => toggle(title)} aria-expanded={open} disabled={!!q}>
+                {title}
+                <svg viewBox="0 0 10 6" aria-hidden><path d="M1 1l4 4 4-4" /></svg>
+              </button>
+            </h3>
+            {open && (
+              <ul>
+                {rows.map(([what, ...from]) => (
+                  <li key={what}>
+                    <span>{what}</span>
+                    <div className="src-links">
+                      {from.map((f) => (
+                        <span className="src-from" key={f.url}>
+                          <a className="src-name" href={f.url} target="_blank" rel="noreferrer">{provider(f.name)}</a>
+                          {licenceOf(f.name) && <small>{licenceOf(f.name)}</small>}
+                        </span>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
       {!found.length && <p className="src-note">Nothing found.</p>}
     </>
   );
