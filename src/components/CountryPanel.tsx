@@ -488,13 +488,17 @@ function Dimension({ d }: { d: Dim }) {
 
 const COURSE = { starter: 'Starter', main: 'Main', dessert: 'Dessert' } as const;
 
-interface Plate { name: string; label: string; detail: string; image?: string; imageCredit?: string }
+interface Plate { name: string; label: string; detail: string; image?: string; imageCredit?: string; frame?: 'top' | 'whole' }
 
 /** One picture in a strip; a tap opens it full size. Drinks without a photo show a drawn glass. */
 const PlateTile = ({ p, onOpen }: { p: Plate; onOpen: () => void }) => (
   <button className="plate" onClick={onOpen} aria-label={`${p.name}: show larger`}>
-    {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span className="plate-blank" aria-hidden><GlassIcon kind={p.label} /></span>}
     <small className="course">{p.label}</small>
+    {!p.image ? <span className="plate-blank" aria-hidden><GlassIcon kind={p.label} /></span>
+      : p.frame === 'whole' ? (
+        /* A glass, bottle or tall cake is shown whole, over a blurred copy of itself, so nothing (foam, cork) is cut off */
+        <span className="plate-pic"><img src={p.image} alt="" loading="lazy" aria-hidden /><img src={p.image} alt="" loading="lazy" /></span>
+      ) : <img src={p.image} alt="" loading="lazy" className={p.frame} />}
     <strong>{p.name}</strong>
   </button>
 );
@@ -555,7 +559,12 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
   return createPortal(
     <div className="lightbox" role="dialog" aria-modal aria-label={p.name} onClick={onClose}>
       <figure onClick={(e) => e.stopPropagation()}>
-        {p.image ? <img src={p.image} alt={p.name} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+        {/* The arrows are centred on this box, so they never reach the text under the picture */}
+        <div className="lightbox-photo">
+          {p.image ? <img src={p.image} alt={p.name} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+          <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
+          <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
+        </div>
         <figcaption>
           <small className="course">{p.label}</small>
           <strong>{p.name}</strong>
@@ -563,8 +572,6 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
           {p.imageCredit && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
         </figcaption>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
-        <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
-        <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
       </figure>
     </div>,
     document.body,
@@ -624,8 +631,8 @@ function CultureView({ country }: { country: CountryProfile }) {
         )}
         <Plates
           about={c.gastronomy.about}
-          dishes={c.gastronomy.dishes.map((d) => ({ name: d.name, label: COURSE[d.course], detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
-          drinks={(c.gastronomy.drinks ?? []).map((d) => ({ name: d.name, label: d.kind, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
+          dishes={c.gastronomy.dishes.map((d) => ({ name: d.name, label: COURSE[d.course], frame: d.frame, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
+          drinks={(c.gastronomy.drinks ?? []).map((d) => ({ name: d.name, label: d.kind, frame: 'whole' as const, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
         />
         <DietPie iso3={country.iso3} />
       </Fold>
