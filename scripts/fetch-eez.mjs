@@ -20,7 +20,7 @@ const EARTH_KM = 6371.0088;
 // Share of outline points kept for the map: plenty at country zoom, small enough to load on a phone
 const KEEP = Number(process.env.KEEP ?? 0.06);
 // Must match WorldMap.tsx (viewBox 1000 x 520, sphere fitted with an 8-unit margin)
-const projection = geoNaturalEarth1().fitExtent([[8, 8], [992, 512]], { type: 'Sphere' });
+const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8, 8], [992, 512]], { type: 'Sphere' });
 const path = geoPath(projection).digits(1);
 
 const res = await fetch(URL_);

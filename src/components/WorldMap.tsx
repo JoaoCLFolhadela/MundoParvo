@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
@@ -90,6 +90,12 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 
 const WIDTH = 1000;
 const HEIGHT = 520;
+
+/**
+ * The 10° grid, every meridian run right to the top and bottom edges (d3's own takes only every
+ * fourth one that far, which leaves ragged stubs there).
+ */
+const GRATICULE = geoGraticule().extent([[-180, -90], [180, 90]]).step([10, 10])();
 
 /** The density picture: a half-size base for the whole world, then full-size tiles (see scripts/fetch-density.mjs). */
 const TILE_COLS = 8;
@@ -675,17 +681,21 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
+  const { features, paths, antarctica, path, graticule, outline, projection, borders } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
-    const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
+    // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
+    // The layers drawn ahead of time (scripts/fetch-{density,eez,timezones}.mjs) use the same turn.
+    const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
     const p = geoPath(projection);
     const features = fc.features.filter((f) => f.properties.name !== 'Antarctica') as CountryFeature[];
     return {
       features,
       paths: features.map((f) => p(f) ?? ''),
+      // Drawn as bare land: no nation, so nothing to hover, open or colour by a figure
+      antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
-      graticule: p(geoGraticule10()) ?? '',
+      graticule: p(GRATICULE) ?? '',
       // Every border as one path, redrawn above the density picture so nations stay readable under the ink
       borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
@@ -1059,6 +1069,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
+            <path d={antarctica} className="antarctica" pointerEvents="none" fill={density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
