@@ -74,7 +74,6 @@ const TWINS: Record<string, { total: string; perCapita: string }> = {
  * Both are the share times that year's GDP (or GDP per capita).
  */
 const SHARES = new Set(['military', 'health', 'education', 'debt']);
-export type ShareView = 'share' | 'total' | 'perCapita';
 export const isShare = (k: string) => SHARES.has(k);
 const MONEY = { Total: 'gdp', PerPerson: 'gdpPerCapita' } as const;
 
@@ -107,13 +106,37 @@ function combine(data: IndicatorData, a: string, b: string, of: (a: number, b: n
   return { ...first, series };
 }
 
+/** How an amount is shown: in all, per capita, or as a share of GDP. */
+export type View = 'total' | 'perCapita' | 'share';
+
+/** The views a layer can switch between. None for rates, scores and pictures, which get no switch. */
+export function viewsOf(mode: string): View[] {
+  if (isShare(mode)) return ['total', 'perCapita', 'share'];
+  if (mode in TWINS) return ['total', 'perCapita'];
+  if (mode === 'population') return ['total'];
+  // Curiosity counts; the one percentage among them has nothing to switch
+  if (!isTrivia(mode) || TRIVIA[mode].unit === 'pct') return [];
+  return TRIVIA[mode].perCapitaUnit ? ['total', 'perCapita'] : ['total'];
+}
+
+/**
+ * The view a layer is on: the one picked, where the layer has it. Otherwise % of GDP for spending and
+ * debt, and totals for the rest (per capita when comparing, so size alone doesn't pair them).
+ */
+export function viewFor(mode: string, picked: View | null, comparing = false): View {
+  const views = viewsOf(mode);
+  if (picked && views.includes(picked)) return picked;
+  if (views.includes('share')) return 'share';
+  return comparing && views.includes('perCapita') ? 'perCapita' : 'total';
+}
+
 /** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
-export const hasPerCapita = (k: string) => k in TWINS || (isTrivia(k) && !!TRIVIA[k].perCapitaUnit);
-export const layerKey = (mode: string, perCapita: boolean, view: ShareView = 'share') => {
+export const hasPerCapita = (k: string) => viewsOf(k).includes('perCapita');
+export const layerKey = (mode: string, view: View) => {
   if (isShare(mode)) return view === 'share' ? mode : `${mode}${view === 'total' ? 'Total' : 'PerPerson'}`;
   const twin = TWINS[mode];
-  if (twin) return perCapita ? twin.perCapita : twin.total;
-  return perCapita && hasPerCapita(mode) ? `${mode}/pc` : mode;
+  if (twin) return view === 'perCapita' ? twin.perCapita : twin.total;
+  return view === 'perCapita' && hasPerCapita(mode) ? `${mode}/pc` : mode;
 };
 
 const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
