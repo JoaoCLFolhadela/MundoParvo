@@ -26,7 +26,6 @@
       #trends section { margin-bottom: 22px; }
       #trends h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0;
         font-size: 14px; color: #dff7fb; }
-      #trends output { color: #5ee7f5; font-variant-numeric: tabular-nums; }
       #trends p { margin: 2px 0 8px; font-size: 12px; color: #7fa9bd; }
       #trends svg { display: block; width: 100%; touch-action: pan-y; }
       .axis { stroke: #2a4a63; }
@@ -39,8 +38,12 @@
       .card { position: absolute; top: 0; left: 30px; min-width: 150px; max-width: 200px; padding: 8px 10px; pointer-events: none;
         background: #06101e; border: 1px solid #1fd6e8; border-radius: 6px; font-size: 12px; }
       .card.right { left: auto; right: 4px; }
+      section:not(.money) .card { left: 0; min-width: 130px; }
+      section:not(.money) .card.right { left: auto; right: 0; }
       .card[hidden] { display: none; }
       .card h4 { margin: 0 0 4px; font-size: 13px; color: #5ee7f5; }
+      .card b { display: block; font-size: 14px; }
+      .plot > .card { font-variant-numeric: tabular-nums; }
       .card small { display: block; font-size: 12px; line-height: 1.5; }
       #trends .card p { display: grid; grid-template-columns: 8px 1fr auto; gap: 0 6px; align-items: center;
         margin: 2px 0; color: #dff7fb; }

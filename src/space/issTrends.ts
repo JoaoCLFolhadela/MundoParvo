@@ -3,6 +3,7 @@
 // Money has its own chart and sources: issMoney.ts.
 // There is no yearly series of payload mass or experiments, so cargo flights stand in for payloads.
 import data from './issTrends.json'
+import { CARGO_SHIPS, CREW_SHIPS, MODULES_ADDED, NEW_COUNTRIES } from './issDetails'
 import { moneyChart } from './issMoneyChart'
 
 type Points = [number, number][]
@@ -12,19 +13,42 @@ interface Chart {
   note: string
   points: Points
   kind: 'line' | 'bars'
+  /** What the card says about one year: the value first, then a detail or two. */
+  tell: (year: number, value: number, before: number) => (string | undefined)[]
   format?: (value: number) => string
 }
 
 const series = data as unknown as Record<keyof typeof data, Points>
 const peak = new Map(series.peakOnBoard)
 
+const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+const named = (label: string, names?: string) => names && `${label}: ${names}`
+
 const CHARTS: Chart[] = [
-  { title: 'People who have visited', note: 'Each person counted once', points: series.cumulativeVisitors, kind: 'line' },
-  { title: 'Countries represented', note: 'Countries of the people who visited, so far', points: series.cumulativeCountries, kind: 'line' },
-  { title: 'People on board', note: 'Average over each year; point at a bar for the busiest day', points: series.avgOnBoard, kind: 'bars', format: (v) => v.toFixed(1) },
-  { title: 'Modules', note: 'Pressurised modules attached', points: series.pressurisedModules, kind: 'line' },
-  { title: 'Crew ships arriving', note: 'Flights per year', points: series.crewedFlights, kind: 'bars' },
-  { title: 'Cargo ships arriving', note: 'Flights per year', points: series.cargoFlights, kind: 'bars' },
+  {
+    title: 'People who have visited', note: 'Each person counted once', points: series.cumulativeVisitors, kind: 'line',
+    tell: (_, v, before) => [count(v, 'person', 'people'), `${v - before} new that year`],
+  },
+  {
+    title: 'Countries represented', note: 'Countries of the people who visited', points: series.cumulativeCountries, kind: 'line',
+    tell: (year, v) => [count(v, 'country', 'countries'), named('New', NEW_COUNTRIES[year]) ?? 'No new country'],
+  },
+  {
+    title: 'People on board', note: 'Average over each year', points: series.avgOnBoard, kind: 'bars', format: (v) => v.toFixed(1),
+    tell: (year, v) => [`${v.toFixed(1)} on an average day`, `${peak.get(year)} on the busiest day`],
+  },
+  {
+    title: 'Modules', note: 'Pressurised modules attached', points: series.pressurisedModules, kind: 'line',
+    tell: (year, v) => [count(v, 'module'), named('Added', MODULES_ADDED[year])],
+  },
+  {
+    title: 'Crew ships arriving', note: 'Flights per year', points: series.crewedFlights, kind: 'bars',
+    tell: (year, v) => [count(v, 'flight'), CREW_SHIPS[year]],
+  },
+  {
+    title: 'Cargo ships arriving', note: 'Flights per year', points: series.cargoFlights, kind: 'bars',
+    tell: (year, v) => [count(v, 'flight'), CARGO_SHIPS[year]],
+  },
 ]
 
 const W = 300
@@ -48,10 +72,7 @@ function shape(parent: SVGElement, tag: string, attributes: Record<string, strin
 function draw(chart: Chart) {
   const { points, kind, format = String } = chart
   const box = el('section')
-  const head = el('h3', chart.title)
-  const readout = el('output')
-  head.append(readout)
-  box.append(head, el('p', chart.note))
+  box.append(el('h3', chart.title), el('p', chart.note))
 
   const top = Math.max(...points.map(([, v]) => v))
   const step = W / points.length
@@ -72,26 +93,37 @@ function draw(chart: Chart) {
     )
   }
   const cursor = shape(svg, 'line', { y1: 0, y2: H, class: 'cursor' })
+  cursor.setAttribute('visibility', 'hidden')
 
-  const show = (i: number) => {
+  const plot = el('div', '', 'plot')
+  const card = el('div', '', 'card')
+  card.hidden = true
+  plot.append(svg, card)
+
+  const close = () => {
+    card.hidden = true
+    cursor.setAttribute('visibility', 'hidden')
+  }
+  const show = (e: PointerEvent) => {
+    const rect = svg.getBoundingClientRect()
+    const i = Math.max(0, Math.min(points.length - 1, Math.floor(((e.clientX - rect.left) / rect.width) * points.length)))
     const [year, value] = points[i]
-    const busiest = chart.title === 'People on board' ? `, busiest day ${peak.get(year)}` : ''
-    readout.textContent = `${year}: ${format(value)}${busiest}`
+    const [main, ...more] = chart.tell(year, value, i ? points[i - 1][1] : 0)
+    card.replaceChildren(el('h4', String(year)), el('b', main), ...more.flatMap((line) => (line ? [el('small', line)] : [])))
+    // The card keeps to the side away from the year being read.
+    card.classList.toggle('right', i < points.length / 2)
+    card.hidden = false
     cursor.setAttribute('x1', String(x(i)))
     cursor.setAttribute('x2', String(x(i)))
+    cursor.setAttribute('visibility', 'visible')
   }
-  const last = points.length - 1
-  const move = (e: PointerEvent) => {
-    const rect = svg.getBoundingClientRect()
-    show(Math.max(0, Math.min(last, Math.floor(((e.clientX - rect.left) / rect.width) * points.length))))
-  }
-  svg.addEventListener('pointermove', move)
-  svg.addEventListener('pointerdown', move)
-  svg.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && show(last))
-  show(last)
+  svg.addEventListener('pointermove', show)
+  svg.addEventListener('pointerdown', show)
+  svg.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && close())
+  document.addEventListener('pointerdown', (e) => !plot.contains(e.target as Node) && close())
 
   const years = el('div', '', 'years')
-  years.append(el('span', String(points[0][0])), el('span', String(points[last][0])))
+  years.append(el('span', String(points[0][0])), el('span', String(points[points.length - 1][0])))
 
   const table = el('details')
   table.append(el('summary', 'All years'))
@@ -103,7 +135,7 @@ function draw(chart: Chart) {
   }
   table.append(rows)
 
-  box.append(svg, years, table)
+  box.append(plot, years, table)
   return box
 }
 
