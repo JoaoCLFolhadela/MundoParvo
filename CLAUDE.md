@@ -41,6 +41,8 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 `Section` and `StatRow` draw most rows. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
 
+**Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
+
 ## Country data (`src/data/`)
 
 - `countries/<slug>/meta.ts` loads with the map (keep it small). `index.ts` and the section files load only on hover or click. `data/index.ts` finds folders by itself.
