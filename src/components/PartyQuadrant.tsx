@@ -75,8 +75,9 @@ export function compassDetails(iso3: string) {
 }
 
 /** A small crown centred on the dot, as beside the parties in government in the list above. */
-function Crown({ x, y, width }: { x: number; y: number; width: number }) {
-  return <path className="quadrant-crown" transform={`translate(${x} ${y}) scale(${width / 10})`} d="M-5 3.6V-3L-2.4 -0.6L0 -4L2.4 -0.6L5 -3V3.6Z" />;
+/** The same ♛ the parliament list uses, with a parchment edge so it reads on any party colour */
+function Crown({ x, y, size }: { x: number; y: number; size: number }) {
+  return <text className="quadrant-crown" x={x} y={y + size * 0.3} fontSize={size} textAnchor="middle" aria-hidden="true">♛</text>;
 }
 
 /** Parties on two axes, the ones in government crowned. A party with no position is left out. */
@@ -130,7 +131,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             {/* A wider target, so small dots can be tapped */}
             <circle cx={dots[i].x} cy={dots[i].y} r={14} fill="transparent" />
             <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
-            {p.inGovernment && <Crown x={dots[i].x} y={dots[i].y} width={Math.max(9, dots[i].r * 1.2)} />}
+            {p.inGovernment && <Crown x={dots[i].x} y={dots[i].y} size={Math.max(13, dots[i].r * 1.7)} />}
             <text x={labels[i].x} y={labels[i].y} textAnchor={labels[i].anchor}>{p.short}</text>
           </g>
         ))}
