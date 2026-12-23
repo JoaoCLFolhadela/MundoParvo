@@ -7,8 +7,25 @@ const PAD = { l: 26, r: 74, t: 8, b: 22 };
 const x = (t: number) => PAD.l + ((t - TIMES[0]) / (TIMES[TIMES.length - 1] - TIMES[0])) * (W - PAD.l - PAD.r);
 const y = (v: number) => PAD.t + (1 - v / 100) * (H - PAD.t - PAD.b);
 
+/** One world's score today and the five things it is made of */
+export function Score({ here }: { here: string }) {
+  const parts = CONTENDERS.find((c) => c.id === here)?.at[TIMES.indexOf(0)];
+  if (!parts) return null;
+  return (
+    <section className="sl-block">
+      <h3>Habitability</h3>
+      <p className="sl-score"><b>{total(parts)}</b> / 100</p>
+      <ul className="sl-bars">
+        {PARTS.map((name, k) => (
+          <li key={name}><span>{name}</span><span className="sl-meter"><i style={{ width: `${parts[k] * 5}%` }} /></span><b>{parts[k]} / 20</b></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** The habitability score: a line per world through time, and the ranking at the chosen moment */
-export function Life({ here }: { here: string }) {
+export function Ranking({ here }: { here: string }) {
   const [at, setAt] = useState(TIMES.indexOf(0));
   const [other, setOther] = useState('earth');
   const [open, setOpen] = useState<string | null>(here);
@@ -34,7 +51,6 @@ export function Life({ here }: { here: string }) {
 
   return (
     <section className="sl-block">
-      <h3>Habitability through time</h3>
       <svg className="sl-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Habitability score of seven worlds from 4 billion years ago to 7.5 billion years from now`} onPointerDown={seek}>
         {[0, 50, 100].map((v) => (
           <g key={v}><line className="sl-grid" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} /><text x={PAD.l - 5} y={y(v) + 3.5} textAnchor="end">{v}</text></g>
@@ -66,7 +82,6 @@ export function Life({ here }: { here: string }) {
           </li>
         ))}
       </ol>
-      <p className="sl-small">Our own judgement, out of 100, of how well a place suits life as we know it. It is not a measurement, nor the chance that anything lives there.</p>
     </section>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSheetDrag } from '../../hooks/useSheetDrag';
-import { Bars, Blocks, Picture } from './Blocks';
-import { Life } from './Life';
+import { Blocks, Picture } from './Blocks';
+import { Score } from './Life';
+import { PlanetWindow } from './PlanetWindow';
 import { FIGURES, TILES, rankOf } from './planets';
 import type { TabId, WorldLedger as Ledger } from './types';
 import './ledger.css';
@@ -35,36 +36,22 @@ function You({ id }: { id: string }) {
 }
 
 function Overview({ world }: { world: Ledger }) {
-  const [open, setOpen] = useState<string | null>(null);
   const f = FIGURES.find((p) => p.id === world.id);
-  const earth = FIGURES.find((p) => p.id === 'earth')!;
-  const fact = world.facts[DAY % world.facts.length];
-  const shown = TILES.find((t) => t.key === open);
   return (
     <>
       <Picture photo={world.hero} className="hero" />
-      <p className="sl-fact"><b>Fact of the day</b>{fact}</p>
       {f && (
         <div className="sl-tiles">
           {TILES.map((t) => (
-            <button key={t.key} aria-expanded={open === t.key} onClick={() => setOpen(open === t.key ? null : t.key)}>
+            <div key={t.key}>
               <span>{t.label}</span>
               <b>{t.value(f)}</b>
-              <small>{t.versus(f, earth)}</small>
-              <small className="rank">{rankOf(f, t)}</small>
-            </button>
+              <small>{rankOf(f, t)}</small>
+            </div>
           ))}
         </div>
       )}
-      {shown && (
-        <Bars
-          unit={{ across: 'km', gravity: 'g', day: 'h', year: 'days', warm: '°C', moons: '' }[shown.key]}
-          bars={[...FIGURES].sort((a, b) => b[shown.key] - a[shown.key]).map((p) => ({ label: p.name, value: Math.round(p[shown.key] * 100) / 100, here: p.id === world.id }))}
-        />
-      )}
       <dl className="sl-rows">{world.about.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      {f && <section className="sl-block"><h3>You on {world.name}</h3><You id={world.id} /></section>}
-      <section className="sl-block"><h3>Without a suit</h3><p>{world.unprotected}</p></section>
     </>
   );
 }
@@ -75,6 +62,8 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<TabId | null>(null);
   const [sources, setSources] = useState(false);
+  const [factOpen, setFactOpen] = useState(false);
+  const [trends, setTrends] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const drag = useSheetDrag(panel);
@@ -85,10 +74,14 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
     return () => { gone = true; };
   }, [id]);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      if (trends) setTrends(false);
+      else onClose();
+    };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [onClose]);
+  }, [onClose, trends]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab, sources]);
 
   return (
@@ -102,6 +95,17 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               <h2>{world.name}</h2>
               <p>{world.line}</p>
             </header>
+            <div className="sl-actions">
+              <button className="sl-trends" onClick={() => setTrends(true)}>
+                <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
+                Trends &amp; <span className="sl-long">planet </span>ranks
+              </button>
+              <button aria-expanded={factOpen} onClick={() => setFactOpen(!factOpen)}>
+                <svg viewBox="0 0 24 24" aria-hidden><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4zM6 4a2 2 0 0 0-2 2v2h2M10 9h6M10 13h6" /></svg>
+                Fact of the day
+              </button>
+            </div>
+            {factOpen && <p className="sl-fact">{world.facts[DAY % world.facts.length]}</p>}
             <nav className="sl-tabs">
               {TABS.map((t) => (
                 <button key={t.id} aria-pressed={!sources && tab === t.id} onClick={() => { setSources(false); setTab(tab === t.id && !sources ? null : t.id); }}>
@@ -114,12 +118,20 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               {sources ? (
                 <section className="sl-block">
                   <h3>Sources</h3>
+                  <p className="sl-small">The habitability score is our own judgement, out of 100, of how well a place suits life as we know it. It is not a measurement, nor the chance that anything lives there.</p>
                   <ul className="sl-sources">{world.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a><span>{s.for}</span></li>)}</ul>
                 </section>
               ) : tab === null ? <Overview world={world} /> : (
                 <>
-                  {tab === 'life' && <><p className="sl-intro">{world.lifeIntro}</p><Life here={world.id} /></>}
+                  {tab === 'life' && <><p className="sl-intro">{world.lifeIntro}</p><Score here={world.id} /></>}
                   <Blocks blocks={world.tabs[tab]} />
+                  {tab === 'life' && (
+                    <section className="sl-block">
+                      <h3>Living there</h3>
+                      <You id={world.id} />
+                      <p className="sl-small">{world.unprotected}</p>
+                    </section>
+                  )}
                 </>
               )}
             </div>
@@ -130,6 +142,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
           </>
         )}
       </aside>
+      {world && trends && <PlanetWindow world={world} onClose={() => setTrends(false)} />}
     </div>
   );
 }

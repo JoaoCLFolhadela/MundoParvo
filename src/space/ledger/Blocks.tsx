@@ -18,14 +18,18 @@ export function Picture({ photo, className = '' }: { photo: Photo; className?: s
   );
 }
 
+/** Name and figure to glance at; the sentence about it opens on a press */
 function Items({ items }: { items: Item[] }) {
+  const [open, setOpen] = useState<string | null>(null);
   return (
-    <ul className="sl-items">
+    <ul className={items.some((i) => i.photo) ? 'sl-items photos' : 'sl-items'}>
       {items.map((i) => (
         <li key={i.name}>
           {i.photo && <Picture photo={i.photo} />}
-          <p className="sl-name"><b>{i.name}</b>{i.value && <span>{i.value}</span>}</p>
-          <p>{i.text}</p>
+          <button className="sl-name" aria-expanded={open === i.name} onClick={() => setOpen(open === i.name ? null : i.name)}>
+            <b>{i.name} {open === i.name ? '▾' : '▸'}</b>{i.value && <span>{i.value}</span>}
+          </button>
+          {open === i.name && <p>{i.text}</p>}
         </li>
       ))}
     </ul>
@@ -44,21 +48,6 @@ function Rows({ rows }: Extract<Block, { type: 'rows' }>) {
         </div>
       ))}
     </dl>
-  );
-}
-
-export function Bars({ bars, unit }: { unit: string; bars: { label: string; value: number; here?: boolean }[] }) {
-  const max = Math.max(...bars.map((b) => Math.abs(b.value)), 1);
-  return (
-    <ul className="sl-bars">
-      {bars.map((b) => (
-        <li key={b.label} className={b.here ? 'here' : ''}>
-          <span>{b.label}</span>
-          <span className="sl-meter"><i style={{ width: `${(Math.abs(b.value) / max) * 100}%` }} /></span>
-          <b>{num(b.value).replace('-', '−')} {unit}</b>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -91,7 +80,7 @@ function Inside({ layers }: Extract<Block, { type: 'inside' }>) {
   );
 }
 
-function Curve({ lines, ticks, unit, note, title }: Extract<Block, { type: 'curve' }>) {
+export function Curve({ lines, ticks, unit, note, title }: Extract<Block, { type: 'curve' }>) {
   const W = 440, H = 170, PAD = { l: 34, r: 10, t: 10, b: 20 };
   const ys = lines.flatMap((l) => l.points.map((p) => p[1]));
   const lo = Math.floor(Math.min(...ys) / 20) * 20;
@@ -120,24 +109,25 @@ function Curve({ lines, ticks, unit, note, title }: Extract<Block, { type: 'curv
   );
 }
 
+const OUTCOMES = { worked: 'Worked', partly: 'Partly', failed: 'Failed', coming: 'On the way' };
+
 function Timeline({ events }: Extract<Block, { type: 'timeline' }>) {
-  const [failed, setFailed] = useState(true);
-  const count = (o: string) => events.filter((e) => e.outcome === o).length;
-  const words = { worked: 'Worked', partly: 'Partly', failed: 'Failed', coming: 'On the way' };
+  const [open, setOpen] = useState<string | null>(null);
   return (
     <>
       <p className="sl-key">
-        {(Object.keys(words) as (keyof typeof words)[]).map((o) => <span key={o} className={o}>{words[o]} {count(o)}</span>)}
-        <button aria-pressed={!failed} onClick={() => setFailed(!failed)}>{failed ? 'Hide failures' : 'Show failures'}</button>
+        {(Object.keys(OUTCOMES) as (keyof typeof OUTCOMES)[]).map((o) => <span key={o} className={o}>{OUTCOMES[o]} {events.filter((e) => e.outcome === o).length}</span>)}
       </p>
       <ol className="sl-timeline">
-        {events.filter((e) => failed || e.outcome !== 'failed').map((e) => (
+        {events.map((e) => (
           <li key={e.name} className={e.outcome}>
             <span>{e.year}</span>
             <div>
-              <p className="sl-name"><b>{e.name}</b><span>{e.who}</span></p>
-              <p>{e.text}<span className="sr-only"> ({words[e.outcome]})</span></p>
-              {e.photo && <Picture photo={e.photo} />}
+              <button className="sl-name" aria-expanded={open === e.name} onClick={() => setOpen(open === e.name ? null : e.name)}>
+                <b>{e.name} {open === e.name ? '▾' : '▸'}</b><span>{e.who}</span><span className="sr-only">{OUTCOMES[e.outcome]}</span>
+              </button>
+              {open === e.name && <p>{e.text}</p>}
+              {open === e.name && e.photo && <Picture photo={e.photo} />}
             </div>
           </li>
         ))}
@@ -147,14 +137,13 @@ function Timeline({ events }: Extract<Block, { type: 'timeline' }>) {
 }
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
-  return blocks.map((b) => (
+  // Charts over time are in the trends window
+  return blocks.filter((b) => b.type !== 'curve').map((b) => (
     <section key={b.title} className="sl-block">
       <h3>{b.title}</h3>
       {b.type === 'rows' && <Rows {...b} />}
       {b.type === 'items' && <Items items={b.items} />}
-      {b.type === 'bars' && <Bars unit={b.unit} bars={b.bars} />}
       {b.type === 'inside' && <Inside {...b} />}
-      {b.type === 'curve' && <Curve {...b} />}
       {b.type === 'timeline' && <Timeline {...b} />}
     </section>
   ));
