@@ -67,15 +67,9 @@ Done: Land › Rainfall (World Bank long-term average, mm a year). Next: a finer
 (rainfall map), alongside the climate zones candidate.
 
 ## World economic centre of gravity (God mode)
-A layer showing the world's economic centre of gravity as a line that moves across the globe
-through time, played as an animation (not started yet). The point is the GDP-weighted average
-location of all economic activity: for each year, weight each country (or region) by its GDP,
-average their positions in 3D on the globe, and project the result back onto the surface.
-Known versions: McKinsey Global Institute ("Urban world", 2012; AD 1 to 2025, drifting from
-Asia to the North Atlantic around 1950 and swinging back east) and Danny Quah (LSE, 2011).
-Open questions: data source for the past (Maddison Project for long history, World Bank GDP
-from 1960), whether to compute our own line or redraw a published one, play controls
-(could share the slider with "History as eras"), and whether to add a population centre line too.
+Done: Economy › Economic centre, a line with a dot per date from AD 1 to today and a card for each
+(`scripts/fetch-econ-centre.mjs`, card texts in `src/data/econCentreNotes.json`). Still possible:
+play it as an animation (could share the slider with "History as eras") and add a population centre line.
 
 ## Military layers: nuclear detonations and fortresses (God mode)
 Done as pins (Military › Nuclear blasts, Fortresses in `src/data/landmarks.ts`). Still to do: the per-country
