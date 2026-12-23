@@ -284,35 +284,51 @@ button { font: inherit; cursor: pointer; }
 .ruler > div > strong { font-size: 1.05rem; }
 .ruler > div > span { font-size: 0.85rem; color: var(--ink-soft); }
 
-.hemicycle { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.hemicycle { display: block; width: 100%; max-width: 340px; margin: 0 auto 0.5rem; }
+.hemicycle text { font-size: 7.6px; fill: var(--ink-soft); }
+.hemicycle .hemicycle-total { font: 700 19px var(--display); fill: var(--ink); }
+.intro.house { margin-bottom: 0.4rem; }
+.elections { display: flex; justify-content: space-between; gap: 1rem; margin: 0.5rem 0 0.2rem; padding: 0.4rem 0.55rem 0; border-top: 1px solid rgba(122,90,34,0.45); }
+.elections div:first-child { white-space: nowrap; }
+.elections div:last-child { text-align: right; }
+.elections dt { font-size: 0.82rem; color: var(--ink-soft); }
+.elections dd { margin: 0; font-weight: 600; }
+.elections dd::first-letter { text-transform: uppercase; }
 .quadrant { max-width: 380px; margin: 0 auto; }
-.quadrant svg { display: block; width: 100%; overflow: visible; }
+.quadrant-plot > svg { display: block; width: 100%; overflow: visible; }
 .quadrant-frame { fill: rgba(122,90,34,0.07); stroke: var(--wood); }
 .quadrant-axis { stroke: rgba(90,70,50,0.45); stroke-dasharray: 3 3; fill: none; }
-.quadrant-party { cursor: pointer; }
+.quadrant-party { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .quadrant-party text { font-size: 11px; fill: var(--ink); }
 .quadrant-party.gov text, .quadrant-party.on text { font-weight: 700; }
 .quadrant-dot { stroke: var(--wood); stroke-width: 1; }
-.quadrant-party.on .quadrant-dot:not(.hollow), .quadrant-party:focus-visible .quadrant-dot:not(.hollow) { stroke: var(--ink); stroke-width: 2.5; }
-.quadrant-dot.hollow { fill: var(--parchment); stroke-width: 2.5; }
-.quadrant-party.on .quadrant-dot.hollow, .quadrant-party:focus-visible .quadrant-dot.hollow { stroke-width: 4; }
-.quadrant-ring { fill: none; stroke: #b8860b; stroke-width: 2.5; }
+.quadrant-party.on .quadrant-dot, .quadrant-party:focus-visible .quadrant-dot { stroke: var(--ink); stroke-width: 2.5; }
+.quadrant-crown { fill: var(--parchment); pointer-events: none; }
+.quadrant-crown.dark { fill: var(--ink); }
+.crown { margin: 0 0.08em; width: 0.8em; height: 0.88em; fill: currentColor; vertical-align: -0.1em; }
 .quadrant p { margin: 0.2rem 0; font-size: 0.82rem; color: var(--ink-soft); }
 .quadrant-end { font-size: 13px; fill: var(--ink); }
 .quadrant-plot { position: relative; }
 .quadrant-tag {
-  position: absolute; z-index: 2; width: max-content; max-width: 190px; padding: 0.3rem 0.5rem; pointer-events: none;
+  position: absolute; z-index: 2; width: max-content; max-width: 210px; padding: 0.35rem 0.55rem; pointer-events: none;
   display: flex; flex-direction: column; font-size: 0.82rem; line-height: 1.25;
   background: var(--parchment); color: var(--ink); border: 1px solid var(--wood); border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
 }
-.quadrant-tag span { font-size: 0.76rem; color: var(--ink-soft); }
+.quadrant-tag b { display: flex; align-items: center; gap: 0.4rem; line-height: 1.15; }
+.quadrant-tag i { width: 9px; height: 9px; flex: none; border: 1px solid var(--wood); transform: rotate(45deg); }
+.quadrant-tag span { font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.1rem; }
+.quadrant-tag .quadrant-tag-seats { display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 0.25rem; padding-top: 0.2rem; border-top: 1px dotted rgba(90,70,50,0.45); white-space: nowrap; }
+.quadrant-tag em { font-style: normal; white-space: nowrap; color: var(--bronze-dark); }
 .quadrant .quadrant-note { margin: 0.5rem 0 0.2rem; text-align: center; font-size: 0.9rem; color: var(--ink); }
 .quadrant-side { font-size: 11px; font-style: italic; fill: var(--ink-soft); }
-.parties { list-style: none; margin: 0.3rem 0 0.4rem; padding: 0; }
+.bench { margin: 0.4rem 0; padding: 0.35rem 0.55rem; border: 1px solid transparent; border-radius: 3px; }
+.bench.gov { border-color: var(--bronze-dark); background: rgba(201,162,74,0.28); }
+.bench h4 { display: flex; justify-content: space-between; margin: 0; padding: 0.1rem 0; font: 600 0.78rem var(--display); letter-spacing: 0.06em; color: var(--bronze-dark); }
+.parties { list-style: none; margin: 0; padding: 0; }
 .parties li { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; border-bottom: 1px dotted rgba(90,70,50,0.35); }
+.parties li:last-child { border-bottom: 0; }
 .parties i { width: 14px; height: 14px; flex: none; border: 1px solid var(--wood); transform: rotate(45deg); }
 .party-name { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
-.party-name em { color: var(--bronze-dark); font-style: normal; }
 .party-name small { font-size: 0.8rem; font-style: italic; color: var(--ink-soft); }
 .parties b { font-family: var(--display); }
 
