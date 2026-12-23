@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
@@ -90,6 +90,12 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 
 const WIDTH = 1000;
 const HEIGHT = 520;
+
+/**
+ * The 10° grid. Every line stops at 80°: d3's own runs only every fourth of them on to the poles,
+ * which leaves ragged stubs along the top and bottom of the map.
+ */
+const GRATICULE = geoGraticule().extent([[-180, -80.001], [180, 80.001]]).step([10, 10])();
 
 /** The density picture: a half-size base for the whole world, then full-size tiles (see scripts/fetch-density.mjs). */
 const TILE_COLS = 8;
@@ -685,7 +691,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       features,
       paths: features.map((f) => p(f) ?? ''),
       path: p,
-      graticule: p(geoGraticule10()) ?? '',
+      graticule: p(GRATICULE) ?? '',
       // Every border as one path, redrawn above the density picture so nations stay readable under the ink
       borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
