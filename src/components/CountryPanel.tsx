@@ -395,13 +395,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const majority = Math.floor(p.parliament.seats / 2) + 1;
   // The government's parties in their own box, then the rest, each from the most seats down
   const bench = (inGovernment: boolean) => p.parliament.parties.filter((x) => !!x.inGovernment === inGovernment).sort((a, b) => b.seats - a.seats);
-  // Where the president governs, the box is who stands with them, not a government drawn from parliament
-  const [only, ...more] = bench(true);
-  const govName = /presidential republic/i.test(p.system) && !/semi-/i.test(p.system)
-    ? only && !more.length && only.name.startsWith(p.headOfGovernment.party) ? 'President’s party' : 'President’s allies'
-    : govSeats < majority ? 'Minority government' : 'Government';
   const benches = [
-    { name: govName, inGovernment: true, parties: bench(true) },
+    { name: 'Government', inGovernment: true, parties: bench(true) },
     { name: 'Other parties', inGovernment: false, parties: bench(false) },
   ].filter((x) => x.parties.length > 0);
   // Seats no listed party holds, so that the boxes add up to the total in the half-circle
