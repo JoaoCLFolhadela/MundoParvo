@@ -61,7 +61,7 @@ export const latest = (s?: Point[]) => (s && s.length ? s[s.length - 1] : undefi
 export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => p[0] === year)?.[1];
 
 /** Indicators where less is better: the lowest value ranks 1st (least debt, fewest out of work). */
-export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'murder', 'gap', 'co2', 'co2Total', 'housePrices', 'poverty']);
+export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'murder', 'gap', 'co2', 'co2Total', 'debtTotal', 'debtPerPerson', 'housePrices', 'poverty']);
 
 /** Rank of a country among real countries (aggregates excluded) for one year: highest value = 1, or lowest for LOWER_IS_BETTER. */
 export function rankIn(data: IndicatorData, key: string, iso3: string, year: number) {

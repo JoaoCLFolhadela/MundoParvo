@@ -41,9 +41,7 @@ const WORDS: Record<string, [string, string]> = {
   military: ['little on the army', 'much on the army'],
   cleanGovernment: ['less corrupt', 'more corrupt'],
   co2: ['little CO2', 'much CO2'],
-  co2Total: ['little CO2', 'much CO2'],
   power: ['little power', 'much power'],
-  powerPerPerson: ['little power', 'much power'],
   nobel: ['few Nobels', 'many Nobels'],
   olympics: ['few medals', 'many medals'],
   eurovision: ['few Eurovisions', 'many Eurovisions'],
@@ -63,7 +61,7 @@ const WORDS: Record<string, [string, string]> = {
 /** Scores that count the opposite of their name (Corruption's 100 is the cleanest): "high" is the low number. */
 const BACKWARDS = new Set(['cleanGovernment']);
 const signOf = (key: string) => (BACKWARDS.has(key) ? -1 : 1);
-const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0]] ?? ['low', 'high'];
+const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0].replace(/(Total|PerPerson)$/, '')] ?? ['low', 'high'];
 
 export const capital = (s: string) => `${s[0].toUpperCase()}${s.slice(1)}`;
 

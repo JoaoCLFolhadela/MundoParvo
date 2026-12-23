@@ -69,29 +69,75 @@ const TWINS: Record<string, { total: string; perCapita: string }> = {
   co2: { total: 'co2Total', perCapita: 'co2' },
 };
 
-/** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
-export const hasPerCapita = (k: string) => k in TWINS || (isTrivia(k) && !!TRIVIA[k].perCapitaUnit);
-export const layerKey = (mode: string, perCapita: boolean) => {
-  const twin = TWINS[mode];
-  if (twin) return perCapita ? twin.perCapita : twin.total;
-  return perCapita && hasPerCapita(mode) ? `${mode}/pc` : mode;
-};
+/**
+ * World indicator layers measured in % of GDP, which switch to money: in all, or per capita.
+ * Both are the share times that year's GDP (or GDP per capita).
+ */
+const SHARES = new Set(['military', 'health', 'education', 'debt']);
+export const isShare = (k: string) => SHARES.has(k);
+const MONEY = { Total: 'gdp', PerPerson: 'gdpPerCapita' } as const;
 
-/** CO2 a country emits in all: tonnes a head times that year's population. */
-function co2Total(data: IndicatorData): Indicator | undefined {
-  const perCapita = data.indicators.co2;
-  if (!perCapita) return undefined;
+/** Indicators made from two others rather than downloaded: CO2 in all, and the money behind a share of GDP. */
+function derived(data: IndicatorData, key: string): Indicator | undefined {
+  // CO2: tonnes a head times that year's population
+  if (key === 'co2Total') {
+    const co2 = combine(data, 'co2', 'population', (perHead, people) => perHead * people);
+    return co2 && { ...co2, label: 'CO2 emissions', unit: 'tonnes' };
+  }
+  const [, share, kind] = /^(\w+?)(Total|PerPerson)$/.exec(key) ?? [];
+  if (!isShare(share)) return undefined;
+  const money = combine(data, share, MONEY[kind as keyof typeof MONEY], (pct, gdp) => (pct / 100) * gdp);
+  return money && { ...money, label: `${money.label}${kind === 'PerPerson' ? ' per capita' : ''}`, unit: 'eur' };
+}
+
+/** Year-by-year product of two indicators, keeping the first one's name and source. */
+function combine(data: IndicatorData, a: string, b: string, of: (a: number, b: number) => number): Indicator | undefined {
+  const first = data.indicators[a];
+  const second = data.indicators[b];
+  if (!first || !second) return undefined;
   const series: Indicator['series'] = {};
-  for (const [iso, s] of Object.entries(perCapita.series)) {
-    const people = data.indicators.population?.series[iso];
+  for (const [iso, s] of Object.entries(first.series)) {
     const points = s.flatMap(([year, v]): Point[] => {
-      const p = valueAt(people, year);
-      return p === undefined ? [] : [[year, v * p]];
+      const w = valueAt(second.series[iso], year);
+      return w === undefined ? [] : [[year, of(v, w)]];
     });
     if (points.length) series[iso] = points;
   }
-  return { ...perCapita, label: 'CO2 emissions', unit: 'tonnes', series };
+  return { ...first, series };
 }
+
+/** How an amount is shown: in all, per capita, or as a share of GDP. */
+export type View = 'total' | 'perCapita' | 'share';
+
+/** The views a layer can switch between. None for rates, scores and pictures, which get no switch. */
+export function viewsOf(mode: string): View[] {
+  if (isShare(mode)) return ['total', 'perCapita', 'share'];
+  if (mode in TWINS) return ['total', 'perCapita'];
+  if (mode === 'population') return ['total'];
+  // Curiosity counts; the one percentage among them has nothing to switch
+  if (!isTrivia(mode) || TRIVIA[mode].unit === 'pct') return [];
+  return TRIVIA[mode].perCapitaUnit ? ['total', 'perCapita'] : ['total'];
+}
+
+/**
+ * The view a layer is on: the one picked, where the layer has it. Otherwise % of GDP for spending and
+ * debt, and totals for the rest (per capita when comparing, so size alone doesn't pair them).
+ */
+export function viewFor(mode: string, picked: View | null, comparing = false): View {
+  const views = viewsOf(mode);
+  if (picked && views.includes(picked)) return picked;
+  if (views.includes('share')) return 'share';
+  return comparing && views.includes('perCapita') ? 'perCapita' : 'total';
+}
+
+/** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
+export const hasPerCapita = (k: string) => viewsOf(k).includes('perCapita');
+export const layerKey = (mode: string, view: View) => {
+  if (isShare(mode)) return view === 'share' ? mode : `${mode}${view === 'total' ? 'Total' : 'PerPerson'}`;
+  const twin = TWINS[mode];
+  if (twin) return view === 'perCapita' ? twin.perCapita : twin.total;
+  return view === 'perCapita' && hasPerCapita(mode) ? `${mode}/pc` : mode;
+};
 
 const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 
@@ -99,15 +145,15 @@ const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 export function layerIndicator(data: IndicatorData, key: string): Indicator | undefined {
   if (data.indicators[key]) return data.indicators[key];
   const [mode, pc] = key.split('/');
-  if (key !== 'co2Total' && (!isTrivia(mode) || (pc && !hasPerCapita(mode)))) return undefined;
+  if (pc && !(isTrivia(mode) && hasPerCapita(mode))) return undefined;
   let cache = built.get(data);
   if (!cache) built.set(data, (cache = new Map()));
   const hit = cache.get(key);
   if (hit) return hit;
   if (!isTrivia(mode)) {
-    const total = co2Total(data);
-    if (total) cache.set(key, total);
-    return total;
+    const made = derived(data, key);
+    if (made) cache.set(key, made);
+    return made;
   }
 
   const def = TRIVIA[mode];
