@@ -296,7 +296,7 @@ button { font: inherit; cursor: pointer; }
 .quadrant-party.on .quadrant-dot, .quadrant-party:focus-visible .quadrant-dot { stroke: var(--ink); stroke-width: 2.5; }
 .quadrant-crown { fill: var(--parchment); pointer-events: none; }
 .quadrant-crown.dark { fill: var(--ink); }
-.crown { width: 1.15em; height: 0.8em; fill: currentColor; vertical-align: -0.04em; }
+.crown { margin: 0 0.08em; width: 0.8em; height: 0.88em; fill: currentColor; vertical-align: -0.1em; }
 .quadrant p { margin: 0.2rem 0; font-size: 0.82rem; color: var(--ink-soft); }
 .quadrant-end { font-size: 13px; fill: var(--ink); }
 .quadrant-plot { position: relative; }

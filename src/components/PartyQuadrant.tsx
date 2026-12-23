@@ -133,7 +133,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             <circle cx={dots[i].x} cy={dots[i].y} r={14} fill="transparent" />
             <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
             {p.inGovernment && (
-              <g className={`quadrant-crown${isLight(p.color) ? ' dark' : ''}`} transform={`translate(${dots[i].x} ${dots[i].y}) scale(${(dots[i].r * 1.4) / 19})`}><CrownShape /></g>
+              <g className={`quadrant-crown${isLight(p.color) ? ' dark' : ''}`} transform={`translate(${dots[i].x} ${dots[i].y}) scale(${(dots[i].r * 1.15) / 19})`}><CrownShape /></g>
             )}
             <text x={labels[i].x} y={labels[i].y} textAnchor={labels[i].anchor}>{p.short}</text>
           </g>
