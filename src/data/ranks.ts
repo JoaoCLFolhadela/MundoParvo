@@ -50,6 +50,7 @@ const LAYERS = new Set<string>([
   ...LANDMARK_LAYERS.map((l) => `pins:${l.kind}`),
   'roads',
   'wars',
+  'centre',
 ]);
 
 export function standing(p: Progress) {

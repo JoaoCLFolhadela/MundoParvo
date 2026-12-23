@@ -29,6 +29,8 @@ import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
 import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
+import { CentreBadge, EconCentreCard, EconCentreLayer, type CentreSpot } from './EconCentre';
+import { CENTRE } from '../data/econCentre';
 import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimages';
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
@@ -621,6 +623,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       return !on;
     });
   }, []);
+  // The world's economic centre through time (Economy), remembered between visits
+  const [centreOn, setCentreOn] = useState(() => localStorage.getItem('mundoparvo.centre.v1') === '1');
+  const toggleCentre = useCallback(() => {
+    setCentreOn((on) => {
+      localStorage.setItem('mundoparvo.centre.v1', on ? '0' : '1');
+      return !on;
+    });
+  }, []);
+  /** The date whose card is showing: on hover (desktop) or pinned by a click or tap */
+  const [centre, setCentre] = useState<(CentreSpot & { pinned: boolean }) | null>(null);
   // Trying a layer or a set of pins counts towards the explorer's rank
   useEffect(() => {
     if (!god) return;
@@ -629,10 +641,11 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     for (const k of layersOn) explorer.recordLayer(`pins:${k}`);
     if (roadsOn) explorer.recordLayer('roads');
     if (warsOn) explorer.recordLayer('wars');
-  }, [god, mode, second, layersOn, roadsOn, warsOn]);
+    if (centreOn) explorer.recordLayer('centre');
+  }, [god, mode, second, layersOn, roadsOn, warsOn, centreOn]);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
-      [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [
+      [...new Set<LayerCategoryId>([...LANDMARK_LAYERS.map((l) => l.category), 'economy'])].map((c) => [
         c,
         <LandmarkToggles
           key={c}
@@ -642,19 +655,21 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
           extra={
             c === 'faith' ? { label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads }
             : c === 'military' ? { label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars, first: true }
+            : c === 'economy' ? { label: 'Economic centre', badge: <CentreBadge />, on: centreOn, toggle: toggleCentre }
             : undefined
           }
         />,
       ]),
     ),
-    [layersOn, toggleLayer, roadsOn, toggleRoads, warsOn, toggleWars],
+    [layersOn, toggleLayer, roadsOn, toggleRoads, warsOn, toggleWars, centreOn, toggleCentre],
   );
   const litCategories = useMemo(() => {
     const lit = new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category));
     if (roadsOn) lit.add('faith');
     if (warsOn) lit.add('military');
+    if (centreOn) lit.add('economy');
     return lit;
-  }, [layersOn, roadsOn, warsOn]);
+  }, [layersOn, roadsOn, warsOn, centreOn]);
   /** The war whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [war, setWar] = useState<{ c: Conflict; x: number; y: number; pinned: boolean } | null>(null);
   /** The pilgrim road whose card is showing: on hover (desktop) or pinned by a click or tap */
@@ -732,6 +747,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
           setBeltCard(null);
           setSpot(null);
           setWar(null);
+          setCentre(null);
           // A drag puts the card away but keeps the country outlined
           if (e.sourceEvent.type !== 'mousedown') setPicked((p) => p && { ...p, card: false });
         }
@@ -780,6 +796,24 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
   }, [selectedId, features, path, narrow]);
 
+  // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
+  useEffect(() => {
+    const svg = svgRef.current;
+    const behaviour = zoomRef.current;
+    if (!svg || !behaviour || !narrow || !god || !centreOn) return;
+    const pts = CENTRE.map((p) => projection(p.at)!);
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const rect = svg.getBoundingClientRect();
+    const { s, offX, offY } = viewBoxFit(rect, narrow);
+    const k = Math.max(minZoomFor(svg), Math.min(3, (rect.width - 110) / ((x1 - x0) * s)));
+    const target = zoomIdentity
+      .translate((rect.width / 2 - offX) / s, (rect.height * 0.2 - offY) / s)
+      .scale(k)
+      .translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    select(svg).transition().duration(750).call(behaviour.transform, target);
+  }, [centreOn, god, narrow, projection]);
   // A country's capital always appears first: no other city of that country shows before it
   // (otherwise Geneva would stand in for Bern at the European view).
   const beltLabels = useMemo(() => layoutBelts(projection), [projection]);
@@ -903,6 +937,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
     const fixed: Box[] = [
       ...belts.flatMap((l) => beltBoxes(l, k)),
+      ...(god && centreOn ? CENTRE.map((p) => { const [x, y] = projection(p.at)!; return { x0: x - 10 / k, y0: y - 10 / k, x1: x + 10 / k, y1: y + 10 / k }; }) : []),
       ...landmarkPins.map(({ l, x, y }) => ({ x0: x - 10 / k, y0: y - 10 / k, x1: x + (k >= PIN_NAMES_AT ? 14 + l.name.length * 6.4 : 10) / k, y1: y + 10 / k })),
     ];
     const roomy = [...fixed];
@@ -946,7 +981,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       if (side) place(p, side);
     }
     return out;
-  }, [projected, kStep, belts, landmarkPins]);
+  }, [projected, kStep, belts, landmarkPins, god, centreOn, projection]);
 
   // Nuclear sites, biggest drawn first so small ones sit on top and stay hoverable
   const sites = useMemo(
@@ -973,7 +1008,11 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     };
   }, [ledgerOpens, selectedId, onSelect, onClose]);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPicked(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setPicked(null);
+      setCentre(null);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
@@ -1015,7 +1054,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
-      <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
+      <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
@@ -1055,19 +1094,19 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
                     if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? '', x, y); }
                     return;
                   }
-                  setSpot(null); setRoad(null); setWar({ c, x, y, pinned: true });
+                  setSpot(null); setRoad(null); setCentre(null); setWar({ c, x, y, pinned: true });
                 }}
               />
             )}
             <Cities cities={visibleCities} />
-            {wars.length > 0 && <WarMarkers zones={warMarks} active={war?.c ?? null} onHover={(c, x, y) => { if (!narrow && !war?.pinned && !spot?.pinned) setWar({ c, x, y, pinned: false }); }} onLeave={() => setWar((w) => (w?.pinned ? w : null))} onPick={(c, x, y) => { setSpot(null); setRoad(null); setWar({ c, x, y, pinned: true }); }} />}
+            {wars.length > 0 && <WarMarkers zones={warMarks} active={war?.c ?? null} onHover={(c, x, y) => { if (!narrow && !war?.pinned && !spot?.pinned) setWar({ c, x, y, pinned: false }); }} onLeave={() => setWar((w) => (w?.pinned ? w : null))} onPick={(c, x, y) => { setSpot(null); setRoad(null); setCentre(null); setWar({ c, x, y, pinned: true }); }} />}
             {roads.length > 0 && (
               <PilgrimRoads
                 roads={roads}
                 active={road?.p ?? null}
                 onHover={(p, x, y) => { if (!narrow && !road?.pinned && !spot?.pinned) setRoad({ p, x, y, pinned: false }); }}
                 onLeave={() => setRoad((r) => (r?.pinned ? r : null))}
-                onPick={(p, x, y) => { setSpot(null); setWar(null); setRoad({ p, x, y, pinned: true }); }}
+                onPick={(p, x, y) => { setSpot(null); setWar(null); setCentre(null); setRoad({ p, x, y, pinned: true }); }}
               />
             )}
             {sites.length > 0 && (
@@ -1099,7 +1138,17 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
                 active={spot?.l ?? null}
                 onHover={(l, x, y) => { if (!narrow && !spot?.pinned) setSpot({ l, x, y, pinned: false }); }}
                 onLeave={() => setSpot((s) => (s?.pinned ? s : null))}
-                onPick={(l, x, y) => { setRoad(null); setWar(null); setSpot({ l, x, y, pinned: true }); }}
+                onPick={(l, x, y) => { setRoad(null); setWar(null); setCentre(null); setSpot({ l, x, y, pinned: true }); }}
+              />
+            )}
+            {god && centreOn && (
+              <EconCentreLayer
+                projection={projection}
+                k={kStep}
+                active={centre?.p.year ?? null}
+                onHover={(s) => { if (!narrow && !centre?.pinned) setCentre({ ...s, pinned: false }); }}
+                onLeave={() => setCentre((c) => (c?.pinned ? c : null))}
+                onPick={(s) => { setSpot(null); setRoad(null); setWar(null); setPicked((q) => q && { ...q, card: false }); setCentre({ ...s, pinned: true }); }}
               />
             )}
             <path d={outline} className="sphere-edge" />
@@ -1123,7 +1172,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       {(() => {
         // The card under the pointer, or else the one a tap pinned (never over the phone's graph)
         const at = !narrow && hover ? hover : !ledgerOpens && picked?.card && !(narrow && graph && pair) ? picked : null;
-        if (!at || beltCard || site || spot || road || war) return null;
+        if (!at || beltCard || site || spot || road || war || (god && centreOn && centre)) return null;
         return (
           <GlanceCard
             key={at.id}
@@ -1142,6 +1191,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       {spot && god && layersOn.has(spot.l.kind) && <LandmarkCard {...spot} onClose={() => setSpot(null)} />}
       {road && !spot && god && roadsOn && <RoadCard {...road} onClose={() => setRoad(null)} />}
       {war && !spot && !road && god && warsOn && <WarCard {...war} onClose={() => setWar(null)} />}
+      {centre && god && centreOn && (
+        <EconCentreCard
+          spot={centre}
+          pinned={centre.pinned}
+          // Stepping through dates keeps the card where it is, so the arrows stay under the pointer
+          onStep={(year) => setCentre({ ...centre, p: CENTRE.find((q) => q.year === year)! })}
+          onClose={() => setCentre(null)}
+        />
+      )}
       {density && beltCard && <BeltCard {...beltCard} onClose={() => setBeltCard(null)} />}
       {god ? (
         <MapModes
