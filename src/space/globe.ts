@@ -114,6 +114,12 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, progr
       return [lon + shift, lat];
     });
     const over = whole.some(([lon]) => Math.abs(lon) > 180.01);
+    // A ring that goes all the way round (Antarctica's coast) has a pole inside it: close it along that edge
+    const [first, end] = [whole[0], whole[whole.length - 1]];
+    if (Math.abs(end[0] - first[0]) > 359) {
+      const pole = first[1] < 0 ? -90 : 90;
+      whole.push([end[0], pole], [first[0], pole]);
+    }
     for (const by of over ? [-360, 0, 360] : [0]) trace(whole.map(([lon, lat]) => [lon + by, lat]));
   }
   g.fillStyle = '#f00';
