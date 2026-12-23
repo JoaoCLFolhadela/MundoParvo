@@ -288,9 +288,8 @@ button { font: inherit; cursor: pointer; }
 .hemicycle text { font-size: 7.6px; fill: var(--ink-soft); }
 .hemicycle .hemicycle-total { font: 700 19px var(--display); fill: var(--ink); }
 .intro.house { margin-bottom: 0.4rem; }
-.elections { display: flex; justify-content: space-between; gap: 1rem; margin: 0.5rem 0 0.2rem; padding: 0.4rem 0.55rem 0; border-top: 1px solid rgba(122,90,34,0.45); }
-.elections div:first-child { white-space: nowrap; }
-.elections div:last-child { text-align: right; }
+.elections { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 0.5rem 0 0.2rem; padding: 0.4rem 0.55rem 0; border-top: 1px solid rgba(122,90,34,0.45); }
+.elections div:last-child { margin-left: auto; text-align: right; }
 .elections dt { font-size: 0.82rem; color: var(--ink-soft); }
 .elections dd { margin: 0; font-weight: 600; }
 .elections dd::first-letter { text-transform: uppercase; }
