@@ -8,6 +8,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
+import { Crown } from './Crown';
 import { hasQuadrant, PartyQuadrant } from './PartyQuadrant';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
@@ -437,7 +438,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
             <li key={party.short}>
               <i style={{ background: party.color }} />
               <span className="party-name">
-                <span>{party.name} {party.inGovernment && <em title="In government">♛</em>}</span>
+                <span>{party.name} {party.inGovernment && <em title="In government"><Crown /></em>}</span>
                 {!compass && <small>{party.ideology}</small>}
               </span>
               <b>{party.seats}</b>

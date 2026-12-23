@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import notes from '../data/compassNotes.json';
 import positions from '../data/generated/party-positions.json';
 import type { Party } from '../data/types';
+import { Crown, CrownShape } from './Crown';
 
 /**
  * Scores, 0–10: economy (left to right) and society (liberal at 0 to authoritarian at 10).
@@ -74,10 +75,10 @@ export function compassDetails(iso3: string) {
   };
 }
 
-/** A small crown centred on the dot, as beside the parties in government in the list above. */
-/** The same ♛ the parliament list uses, with a parchment edge so it reads on any party colour */
-function Crown({ x, y, size }: { x: number; y: number; size: number }) {
-  return <text className="quadrant-crown" x={x} y={y + size * 0.3} fontSize={size} textAnchor="middle" aria-hidden="true">♛</text>;
+/** Whether a party colour (#rrggbb) needs a dark crown on it rather than a light one, by its relative luminance. */
+function isLight(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3;
 }
 
 /** Parties on two axes, the ones in government crowned. A party with no position is left out. */
@@ -131,7 +132,9 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             {/* A wider target, so small dots can be tapped */}
             <circle cx={dots[i].x} cy={dots[i].y} r={14} fill="transparent" />
             <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
-            {p.inGovernment && <Crown x={dots[i].x} y={dots[i].y} size={Math.max(13, dots[i].r * 1.7)} />}
+            {p.inGovernment && (
+              <g className={`quadrant-crown${isLight(p.color) ? ' dark' : ''}`} transform={`translate(${dots[i].x} ${dots[i].y}) scale(${(dots[i].r * 1.4) / 19})`}><CrownShape /></g>
+            )}
             <text x={labels[i].x} y={labels[i].y} textAnchor={labels[i].anchor}>{p.short}</text>
           </g>
         ))}
@@ -147,7 +150,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
           <span>{party.ideology}</span>
           <span className="quadrant-tag-seats">
             {party.seats} of {total} seats
-            {party.inGovernment && <em>♛ In government</em>}
+            {party.inGovernment && <em><Crown /> In government</em>}
           </span>
         </div>
       )}
