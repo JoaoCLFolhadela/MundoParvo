@@ -576,7 +576,10 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
           <small className="course">{p.label}</small>
           <strong>{p.name}</strong>
           <p>{p.detail.replace(/\.?$/, '.')}</p>
-          {p.imageCredit && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
+          {p.imageCredit && (
+            // Every photo is from Wikimedia Commons; the one made by AI says only that.
+            <span className="heritage-credit">{p.imageCredit === 'AI-generated image' ? p.imageCredit : `Photo: ${p.imageCredit}, Wikimedia Commons`}</span>
+          )}
         </figcaption>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
       </figure>
