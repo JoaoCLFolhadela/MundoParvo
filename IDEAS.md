@@ -29,6 +29,11 @@ Look and shape (ideas, nothing decided):
 - Zoom in on the other planets to see their moons, the spacecraft we sent there and the rovers on the ground. Every
   planet, moon, spacecraft and rover can be pressed to open its own ledger.
 
+Human objects (idea, not started): each planet's and moon's ledger gets one section for what people put there:
+still working in orbit, dead in orbit, on the surface and only flown past, plus a few odd things left behind.
+The Earth gets a chart per year of working satellites, dead ones and junk. Data candidate: GCAT (CC BY, commercial
+use allowed with credit). Details are in the tracker.
+
 The ISS ledger (idea): charts through time, like the country trends. Countries taking part, people
 who have visited, people on board at any moment, money spent, modules added and cargo delivered.
 Every series needs a source.
