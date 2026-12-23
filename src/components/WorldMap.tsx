@@ -28,7 +28,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
 import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
-import { CentreBadge, EconCentreAbout, EconCentreCard, EconCentreLayer, type CentreSpot } from './EconCentre';
+import { CentreBadge, EconCentreCard, EconCentreLayer, type CentreSpot } from './EconCentre';
 import { CENTRE } from '../data/econCentre';
 import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimages';
 import { ReligionToken } from './ReligionIcons';
@@ -632,7 +632,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   }, []);
   /** The date whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [centre, setCentre] = useState<(CentreSpot & { pinned: boolean }) | null>(null);
-  const [aboutCentre, setAboutCentre] = useState(false);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
       [...new Set<LayerCategoryId>([...LANDMARK_LAYERS.map((l) => l.category), 'economy'])].map((c) => [
@@ -1001,7 +1000,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       if (e.key !== 'Escape') return;
       setPicked(null);
       setCentre(null);
-      setAboutCentre(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -1044,7 +1042,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   return (
     <div className="map-frame">
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
-      <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); setAboutCentre(false); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
+      <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
@@ -1139,17 +1137,13 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
                 active={centre?.p.year ?? null}
                 onHover={(s) => { if (!narrow && !centre?.pinned) setCentre({ ...s, pinned: false }); }}
                 onLeave={() => setCentre((c) => (c?.pinned ? c : null))}
-                onPick={(s) => { setAboutCentre(false); setSpot(null); setRoad(null); setWar(null); setPicked((q) => q && { ...q, card: false }); setCentre({ ...s, pinned: true }); }}
+                onPick={(s) => { setSpot(null); setRoad(null); setWar(null); setPicked((q) => q && { ...q, card: false }); setCentre({ ...s, pinned: true }); }}
               />
             )}
             <path d={outline} className="sphere-edge" />
           </g>
         </svg>
         <PaperGrain narrow={narrow} />
-        {/* The graph of two compared layers takes the same corner, and wins it */}
-        {god && centreOn && !(pair && graph) && (
-          <EconCentreAbout open={aboutCentre} onToggle={() => { setCentre(null); setAboutCentre((o) => !o); }} />
-        )}
       </div>
       {pair && graph && (
         <CompareGraph

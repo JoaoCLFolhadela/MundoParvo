@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { GeoPath } from 'd3-geo';
 import { CENTRE, yearLabel, type CentrePoint } from '../data/econCentre';
 
@@ -119,6 +119,7 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
   onClose: () => void;
 }) {
   const { p, x, y } = spot;
+  const [about, setAbout] = useState(false);
   const i = CENTRE.indexOf(p);
   // A hover card sits beside the pointer. A tapped one docks in the corner (the foot of the screen on a phone),
   // clear of the line, so the dots stay in view while the arrows walk through them.
@@ -126,60 +127,50 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
   const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
   const above = y > window.innerHeight / 2;
   const style = pinned ? undefined : { left, width, top: above ? y - 16 : y + 16 };
-  const km = (n: number) => `${n.toLocaleString('en-US')} km`;
   return (
     <div
       className={`map-tooltip belt-card landmark-card ledger-card centre-card${pinned ? ' docked' : above ? ' above' : ''}`}
       style={style}
       role="dialog"
-      aria-label={`Economic centre, ${yearLabel(p.year)}`}
+      aria-label={`World's economic centre, ${yearLabel(p.year)}`}
     >
       <div className="belt-card-head">
-        <strong><CentreBadge size={18} />{p === PRESENT ? `Today (${p.year})` : yearLabel(p.year)}</strong>
+        <strong><CentreBadge size={18} />World's economic centre</strong>
         {pinned && <button onClick={onClose} aria-label="Close">×</button>}
       </div>
-      <span className="landmark-meta">
-        {p.on ? `In today's ${p.on}` : 'At sea'}, {km(p.cityKm)} from {p.city}
-      </span>
-      {p.rough && <span className="ledger-status">Rough estimate</span>}
-      <p>{p.why}</p>
-      <dl className="ledger-toll">
-        <div className="share-head"><dt>Share of world output</dt></div>
-        {['All Asia', 'China', 'Western Europe', 'United States'].map((k) => (
-          <div key={k}><dt>{k === 'All Asia' ? 'Asia' : k}</dt><dd>{p.share[k] < 1 ? 'Under 1%' : `${p.share[k]}%`}</dd></div>
-        ))}
-      </dl>
-      {pinned && (
+      {about ? (
         <>
-          <div className="centre-steps">
-            <button disabled={i === 0} onClick={() => onStep(CENTRE[i - 1].year)}>‹ {i > 0 && yearLabel(CENTRE[i - 1].year)}</button>
-            <button disabled={i === CENTRE.length - 1} onClick={() => onStep(CENTRE[i + 1].year)}>{i < CENTRE.length - 1 && yearLabel(CENTRE[i + 1].year)} ›</button>
-          </div>
-          <a className="landmark-wiki" href={p.source.url} target="_blank" rel="noreferrer">{p.source.name} ›</a>
-        </>
-      )}
-    </div>
-  );
-}
-
-/** "About this", in the map's left corner: what the line means and where its figures come from. */
-export function EconCentreAbout({ open, onToggle }: { open: boolean; onToggle: () => void }) {
-  return (
-    <div className="centre-about" onClick={(e) => e.stopPropagation()}>
-      <button className="centre-about-button" aria-expanded={open} onClick={onToggle}>About this</button>
-      {open && (
-        <div className="centre-about-text" role="dialog" aria-label="About the economic centre">
-          <div className="belt-card-head">
-            <strong><CentreBadge size={18} />Where wealth balances</strong>
-            <button onClick={onToggle} aria-label="Close">×</button>
-          </div>
           <p>Imagine every country pulling a point towards itself, as hard as its economy is big. The centre is where the pulls balance, so it moves as wealth moves.</p>
           <p>Countries sit around a globe, so the real balance point lies deep inside the Earth. Each dot marks the ground straight above. That is why the line runs so far north, even over empty sea.</p>
           <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Dates before 1950 are rough estimates.</p>
-          <p className="centre-about-source">
+          <p className="centre-source">
             Computed from <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noreferrer">Maddison</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD" target="_blank" rel="noreferrer">World Bank</a> figures
           </p>
-        </div>
+        </>
+      ) : (
+        <>
+          <b className="centre-year">{p === PRESENT ? `Today (${p.year})` : yearLabel(p.year)}</b>
+          {p.rough && <span className="ledger-status">Rough estimate</span>}
+          <p>{p.why}</p>
+          <dl className="ledger-toll">
+            <div className="share-head"><dt>Share of world output</dt></div>
+            {['All Asia', 'China', 'Western Europe', 'United States'].map((k) => (
+              <div key={k}><dt>{k === 'All Asia' ? 'Asia' : k}</dt><dd>{p.share[k] < 1 ? 'Under 1%' : `${p.share[k]}%`}</dd></div>
+            ))}
+          </dl>
+        </>
+      )}
+      {pinned && (
+        <>
+          <div className="centre-steps">
+            <button disabled={i === 0} onClick={() => { setAbout(false); onStep(CENTRE[i - 1].year); }}>‹ {i > 0 && yearLabel(CENTRE[i - 1].year)}</button>
+            <button disabled={i === CENTRE.length - 1} onClick={() => { setAbout(false); onStep(CENTRE[i + 1].year); }}>{i < CENTRE.length - 1 && yearLabel(CENTRE[i + 1].year)} ›</button>
+          </div>
+          <div className="centre-foot">
+            <button className="centre-about-button" aria-pressed={about} onClick={() => setAbout(!about)}>{about ? '‹ Back' : 'About this'}</button>
+            {!about && <a className="landmark-wiki" href={p.source.url} target="_blank" rel="noreferrer">{p.source.name} ›</a>}
+          </div>
+        </>
       )}
     </div>
   );
