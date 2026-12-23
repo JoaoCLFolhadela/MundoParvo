@@ -12,11 +12,11 @@ export interface Rank {
 }
 
 export const RANKS: Rank[] = [
-  { name: 'Voyager', total: 0, quiz: 0 },
-  { name: 'Explorer', total: 100, quiz: 0 },
-  { name: 'Cartographer', total: 500, quiz: 200 },
-  { name: 'Connoisseur of the World', total: 1500, quiz: 1000 },
-  { name: 'God of Olympus', total: 0, quiz: 0, locked: true },
+  { name: 'Parvo', total: 0, quiz: 0 },
+  { name: 'Curious Parvo', total: 100, quiz: 0 },
+  { name: 'Travelled Parvo', total: 500, quiz: 200 },
+  { name: 'Wise Parvo', total: 1500, quiz: 1000 },
+  { name: 'Parvo God', total: 0, quiz: 0, locked: true },
 ];
 
 export interface Progress {

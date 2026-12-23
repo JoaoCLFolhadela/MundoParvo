@@ -36,7 +36,7 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
                 </p>
               </>
             ) : (
-              <p className="rank-next">The highest rank on Earth. God of Olympus waits for the levels beyond it.</p>
+              <p className="rank-next">The highest rank on Earth. Parvo God waits for the levels beyond it.</p>
             )}
             <button className="quiz-start" onClick={() => setPlaying(true)}>Take the quiz</button>
             <p className="rank-hint">{ROUND} questions, {SECONDS} seconds each.</p>
