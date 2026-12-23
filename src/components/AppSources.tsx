@@ -38,6 +38,9 @@ const OTHER: Row[] = [
   ['Local clocks', { name: 'IANA time zone database', url: 'https://www.iana.org/time-zones' }],
   ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }],
   ['Spacecraft, stars and galaxies', WIKIPEDIA],
+  ['Satellite counts', { name: 'azmth, from CelesTrak', url: 'https://azmth.space/stats' }, WIKIPEDIA],
+  ['Space junk', { name: 'ESA Space Environment Report', url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026' }],
+  ['Space incidents, belts and auroras', WIKIPEDIA],
   ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
   ['Rank laurel art', { name: 'Dalovar on Wikimedia Commons, CC0', url: 'https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg' }],
 ];
