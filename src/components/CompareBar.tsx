@@ -20,7 +20,7 @@ export function CompareBar({ names, slot, onSlot, onStop }: {
   );
 }
 
-/** The blend of colours, a plain sentence in each corner: the first layer rises to the right, the second upwards. */
+/** The blend of colours, a plain sentence for each corner: the first layer rises to the right, the second upwards. */
 export function CompareKey({ pair, graph, onGraph }: { pair: Pair; graph: boolean; onGraph: (on: boolean) => void }) {
   const { x, y } = pair.words;
   return (
@@ -30,13 +30,18 @@ export function CompareKey({ pair, graph, onGraph }: { pair: Pair; graph: boolea
         <button role="radio" aria-checked={!graph} className={graph ? '' : 'active'} onClick={() => onGraph(false)}>Map</button>
         <button role="radio" aria-checked={graph} className={graph ? 'active' : ''} onClick={() => onGraph(true)}>Graph</button>
       </div>
-      {/* One gradient left to right along the bottom, another along the top, faded into each other */}
-      <div className="pair-square">
-        <i style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[0].join(', ')})` }} />
-        <i className="upper" style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[1].join(', ')})` }} />
-        {[1, 0].flatMap((hy) => [0, 1].map((hx) => (
-          <span key={`${hx}${hy}`} className={`q${hx}${hy}`}>{sentence(x[hx], y[hy])}</span>
-        )))}
+      {/* A small framed square of the blend, each corner's sentence beside it. The graph's own axes say the same, so
+          a phone showing the graph leaves it out */}
+      <div className={`pair-key${graph ? ' with-graph' : ''}`}>
+        <span className="q01">{sentence(x[0], '')}<br />{y[1]}</span>
+        <span className="q11">{sentence(x[1], '')}<br />{y[1]}</span>
+        <span className="q00">{sentence(x[0], '')}<br />{y[0]}</span>
+        <span className="q10">{sentence(x[1], '')}<br />{y[0]}</span>
+        {/* One gradient left to right along the bottom, another along the top, faded into each other */}
+        <div className="pair-square" aria-hidden="true">
+          <i style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[0].join(', ')})` }} />
+          <i className="upper" style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[1].join(', ')})` }} />
+        </div>
       </div>
       <div className="pair-foot">
         <span className="pair-none"><i style={{ background: NO_DATA }} /> no data</span>
