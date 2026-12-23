@@ -2,6 +2,38 @@
 
 Ideas agreed for later. Move an item into the app when we start on it.
 
+## Main idea: zoom out into space
+One of the project's main ideas (not started). Zooming far enough out asks something like "Hey, you're about to go into
+outer space. Are you sure about that?", then leaves the Earth, one level at a time:
+1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
+2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
+3. Our galaxy.
+4. All the galaxies.
+5. The cosmic microwave background, the furthest anyone can explore.
+
+It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
+the Earth and out into space.
+Tracker (what goes in each level, data sources, status): https://claude.ai/artifact/XAj16jeWJrfDKDm1DuWkjF
+Look and shape (ideas, nothing decided):
+- In space the interface changes colour, from red and gold to space black, blue and cyan.
+- Space probably has to be 3D. The world map stays 2D, because its simplicity is a main selling point.
+- Proposed: Three.js for space only, loaded when someone leaves Earth, with the flat map folding into a globe.
+- Proposed: the ISS and similar objects as small glowing markers that face the viewer, bigger than true scale,
+  moving along a drawn orbit; tapping one opens a card and a close-up 3D model.
+- Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
+- Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
+  you can turn, hovering against a starry background, with a ledger of its statistics beside it.
+
+Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
+a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
+Wright brothers' plane (1903), the German V-2 (flew 1942, reached space 1944) and Saturn V (1967, to the Moon 1969).
+Only a few, so it isn't crowded and people want to keep zooming out. They follow history, not height: weather
+balloons (about 30 km) fly far higher than the first planes.
+
+Order of work: all countries get filled in before any launch. Space comes after.
+
+To check before building: speed on phones, and whether the data may be used if the app ever earns money.
+
 ## History as eras
 A timeline slider (e.g. by century) that changes the map to show that era:
 - borders and empires of the time (e.g. Portugal's empire in 1500, 1750, 1900),
@@ -79,3 +111,18 @@ Clicking the USA, Russia, New Zealand or Fiji flies to the wrong place: part of 
 180° line, so its bounding box spans the whole map (`path.bounds` in the fly-to effect of `WorldMap.tsx`).
 Fix: frame the largest piece of land instead of the whole outline. France also zooms far out, because of French
 Guiana, the Caribbean islands and Réunion; that one is known and can stay as it is.
+
+## Country videos (God mode)
+An idea, not started, and maybe a bit too ambitious: it would take a long time to make.
+Each country gets a video of about two minutes on its whole history and its present, what it looks like and what
+its people are like, as a short summary of its ledger and the layers connected to it. A "play video" button sits
+in the top corner, unlocked only in God mode.
+
+Order: the history part comes first and should be properly animated. How to do that is still open.
+
+Style for the present day: animated, but not a fully animated film. It can be like a slideshow: still pictures that
+zoom in and out so that people seem to move. The reference is the animation in some videos of the YouTube channel
+Veritasium. João may send example videos later.
+
+To consider, not decided: fully AI-generated video for every country would be costly and could get history or
+faces wrong. A narrated piece built from the app's own photos, maps and data would stay accurate.
