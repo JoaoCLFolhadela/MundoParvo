@@ -69,7 +69,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       <div className="rank-body">
         <h2>{score} of {round.length}</h2>
         {now.index > rankBefore && <p className="quiz-rise">You are now {now.rank.name}.</p>}
-        <p className="rank-points">{now.total} points</p>
+        <p className="rank-points">{now.percent}% of the way</p>
         <button className="quiz-start" onClick={() => { setRankBefore(now.index); start(); }} autoFocus>Another round</button>
         <button className="quiz-back" onClick={onDone}>Back to ranks</button>
       </div>

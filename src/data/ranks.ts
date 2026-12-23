@@ -1,22 +1,34 @@
-/** Ranks and points. Exploring counts the first time only; so does each question answered right. */
-export const POINTS = { country: 10, layer: 5, fact: 2, answer: 20 };
+import { countries } from './index';
+import { LANDMARK_LAYERS } from './landmarks';
+import { MAP_MODES } from './mapModes';
+
+/**
+ * Rank comes from how far along the journey you are, in percent. Exploring can give at most 60%
+ * (every charted country, every fact, every layer); the rest has to be won in the quiz.
+ * Shares, not points, so the balance holds as countries and layers are added.
+ */
+export const SHARE = { countries: 30, facts: 15, layers: 15, quiz: 40 };
+/** Different questions answered right for the quiz's full share */
+export const QUIZ_GOAL = 400;
 
 export interface Rank {
   name: string;
-  /** Points needed in all */
-  total: number;
-  /** Of those, points that must come from the quiz */
-  quiz: number;
+  /** Percent of the journey needed */
+  at: number;
   /** Out of reach until the space levels exist */
   locked?: boolean;
 }
 
 export const RANKS: Rank[] = [
-  { name: 'Parvo', total: 0, quiz: 0 },
-  { name: 'Curious Parvo', total: 100, quiz: 0 },
-  { name: 'Travelled Parvo', total: 500, quiz: 200 },
-  { name: 'Wise Parvo', total: 1500, quiz: 1000 },
-  { name: 'Parvo God', total: 0, quiz: 0, locked: true },
+  { name: 'Parvo', at: 0 },
+  { name: 'Curious Parvo', at: 4 },
+  { name: 'Wandering Parvo', at: 10 },
+  { name: 'Travelled Parvo', at: 18 },
+  { name: 'Learned Parvo', at: 28 },
+  { name: 'Worldly Parvo', at: 42 },
+  { name: 'Wise Parvo', at: 65 },
+  { name: 'Enlightened Parvo', at: 90 },
+  { name: 'Parvo God', at: 100, locked: true },
 ];
 
 export interface Progress {
@@ -26,12 +38,28 @@ export interface Progress {
   correct: string[];
 }
 
+/** Every map layer and set of pins that can be tried (the plain political map is free) */
+const LAYERS = new Set<string>([
+  ...MAP_MODES.filter((m) => m.id !== 'political').map((m) => m.id),
+  ...LANDMARK_LAYERS.map((l) => `pins:${l.kind}`),
+  'roads',
+  'wars',
+]);
+
 export function standing(p: Progress) {
-  const quiz = p.correct.length * POINTS.answer;
-  const explored = p.seen.length * POINTS.country + p.layers.length * POINTS.layer + p.facts.length * POINTS.fact;
-  const total = explored + quiz;
+  const charted = (ids: string[]) => ids.filter((id) => id in countries).length;
+  const lands = Object.keys(countries).length;
+  const done = {
+    countries: { have: charted(p.seen), of: lands },
+    facts: { have: charted(p.facts), of: lands },
+    layers: { have: p.layers.filter((l) => LAYERS.has(l)).length, of: LAYERS.size },
+    quiz: { have: Math.min(p.correct.length, QUIZ_GOAL), of: QUIZ_GOAL },
+  };
+  const exact = (Object.keys(SHARE) as (keyof typeof SHARE)[]).reduce((sum, k) => sum + (SHARE[k] * done[k].have) / done[k].of, 0);
+  // Rounded down, so a rank is never shown as reached before it is (the nudge absorbs float error)
+  const percent = Math.floor(exact + 1e-9);
   let index = 0;
-  while (index + 1 < RANKS.length && !RANKS[index + 1].locked && total >= RANKS[index + 1].total && quiz >= RANKS[index + 1].quiz) index++;
+  while (index + 1 < RANKS.length && !RANKS[index + 1].locked && percent >= RANKS[index + 1].at) index++;
   const next = RANKS[index + 1] && !RANKS[index + 1].locked ? RANKS[index + 1] : undefined;
-  return { total, quiz, explored, index, rank: RANKS[index], next };
+  return { percent, done, index, rank: RANKS[index], next };
 }
