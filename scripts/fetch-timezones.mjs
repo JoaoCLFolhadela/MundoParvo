@@ -16,7 +16,7 @@ import { merge } from 'topojson-client';
 const URL_ = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_time_zones.geojson';
 const OUT = new URL('../src/data/generated/timezones.json', import.meta.url);
 // Must match WorldMap.tsx (viewBox 1000 x 520, sphere fitted with an 8-unit margin)
-const projection = geoNaturalEarth1().fitExtent([[8, 8], [992, 512]], { type: 'Sphere' });
+const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8, 8], [992, 512]], { type: 'Sphere' });
 const path = geoPath(projection).digits(1);
 
 const res = await fetch(URL_);
@@ -48,7 +48,8 @@ const zones = [...byOffset.entries()]
     const shape = merge(topo, geoms);
     const d = path(shape) ?? '';
     // Whole-hour zones get a label over their meridian (15° per hour); odd ones are named on hover only
-    const whole = Number.isInteger(offset) && Math.abs(offset) <= 12;
+    // -12 lies past the map's cut at 169°W, next to +12 on the right edge: that one label serves both
+    const whole = Number.isInteger(offset) && offset > -12 && offset <= 12;
     const top = whole ? projection([offset * 15, 84]) : null;
     return { offset, label: label(offset), d, ...(top ? { x: Math.round(top[0] * 10) / 10, y: Math.round(top[1] * 10) / 10 } : {}) };
   })

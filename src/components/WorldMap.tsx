@@ -684,7 +684,9 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
-    const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
+    // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
+    // The layers drawn ahead of time (scripts/fetch-{density,eez,timezones}.mjs) use the same turn.
+    const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
     const p = geoPath(projection);
     const features = fc.features.filter((f) => f.properties.name !== 'Antarctica') as CountryFeature[];
     return {
