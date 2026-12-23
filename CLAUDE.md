@@ -50,6 +50,10 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - Money is written in euros (`€309 bn`); `data/money.ts` converts the text to the visitor's currency.
 - The hover card must show the same figure as the ledger (`data/ledgerStats.ts`, linked by a stat's `indicator`).
 
+## ISS model (`src/space/iss*`)
+
+Our own Three.js model of the station with trend and money charts, on its own dev page (`npm run dev`, `/iss.html`). The app does not import it yet. `iss.ts` is the model, `issViewer.ts` the scene, `issTrends.ts` / `issMoney*.ts` the charts and their sources.
+
 ## Rules that are easy to break
 
 - A new or renamed ledger row goes in `ledger.ts` first and is filled for **every** country.
