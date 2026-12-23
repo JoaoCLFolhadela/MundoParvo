@@ -3,8 +3,8 @@
 Ideas agreed for later. Move an item into the app when we start on it.
 
 ## Main idea: zoom out into space
-One of the project's main ideas (not started). Zooming far enough out asks something like "Hey, you're about to go into
-outer space. Are you sure about that?", then leaves the Earth, one level at a time:
+One of the project's main ideas (not started). Zooming out past the whole map brings in clouds and
+fills a loading bar ("You are about to leave Earth for outer space"). Once it is full you leave the Earth, one level at a time:
 1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
 2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
 3. Our galaxy.
@@ -14,6 +14,7 @@ outer space. Are you sure about that?", then leaves the Earth, one level at a ti
 It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
 the Earth and out into space.
 Tracker (what goes in each level, data sources, status): https://claude.ai/artifact/XAj16jeWJrfDKDm1DuWkjF
+Concept page with illustrations: https://claude.ai/artifact/6uhEaxWAEKp5igZxDFYup6
 Look and shape (ideas, nothing decided):
 - In space the interface changes colour, from red and gold to space black, blue and cyan.
 - Space probably has to be 3D. The world map stays 2D, because its simplicity is a main selling point.
@@ -23,6 +24,8 @@ Look and shape (ideas, nothing decided):
 - Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
 - Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
   you can turn, hovering against a starry background, with a ledger of its statistics beside it.
+- Zoom in on the other planets to see their moons, the spacecraft we sent there and the rovers on the ground. Every
+  planet, moon, spacecraft and rover can be pressed to open its own ledger.
 
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
