@@ -13,7 +13,8 @@ const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
 /** Puts each name right, left, above or below its dot, wherever it covers least. */
 function placeLabels(dots: { x: number; y: number; r: number; ring: number; text: string }[]) {
   const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
-  taken.push({ x: 6, y: SIZE - 19, w: 96, h: 14 }, { x: SIZE - 106, y: SIZE - 19, w: 100, h: 14 });
+  // The two axis names in the bottom left corner
+  taken.push({ x: 4, y: SIZE - 18, w: 100, h: 14 }, { x: 4, y: SIZE - 90, w: 14, h: 72 });
   return dots.map((d) => {
     const r = d.r + d.ring;
     const w = d.text.length * 6.4;
@@ -55,12 +56,15 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
 
   return (
     <div className="quadrant">
-      <p className="quadrant-end">Traditional, authoritarian</p>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label="Parties by left–right and authority">
+      <svg viewBox={`-34 -18 ${SIZE + 68} ${SIZE + 36}`} role="group" aria-label="Parties by left–right and authority">
         <rect x={1} y={1} width={SIZE - 2} height={SIZE - 2} className="quadrant-frame" />
         <path d={`M${mid} 1V${SIZE - 1}M1 ${mid}H${SIZE - 1}`} className="quadrant-axis" />
-        <text x={8} y={SIZE - 8} className="quadrant-side">← Economic left</text>
-        <text x={SIZE - 8} y={SIZE - 8} textAnchor="end" className="quadrant-side">Economic right →</text>
+        <text x={mid} y={-5} textAnchor="middle" className="quadrant-end">Authoritarian</text>
+        <text x={mid} y={SIZE + 13} textAnchor="middle" className="quadrant-end">Libertarian</text>
+        <text x={-5} y={mid + 4} textAnchor="end" className="quadrant-end">Left</text>
+        <text x={SIZE + 5} y={mid + 4} className="quadrant-end">Right</text>
+        <text x={16} y={SIZE - 7} className="quadrant-side">Economic axis</text>
+        <text transform={`translate(13 ${SIZE - 20}) rotate(-90)`} className="quadrant-side">Social axis</text>
         {shown.map((p, i) => (
           <g
             key={p.short}
@@ -80,7 +84,6 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
           </g>
         ))}
       </svg>
-      <p className="quadrant-end">Liberal, libertarian</p>
       <p className="quadrant-pick" aria-live="polite">
         {party && <><b>{party.name}</b>{party.inGovernment ? ' · in government' : ''}{rated[party.short][2] ? ` · ${rated[party.short][2]}` : ''}</>}
       </p>
