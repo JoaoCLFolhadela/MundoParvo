@@ -8,7 +8,7 @@ export const population: StatSection[] = [
 { label: 'Net migration', value: '−9,400', year: '2025', note: '393,829 people arrived and 403,216 left. International models show a much larger outflow, about 258,000.', confidence: 'computed', source: { name: 'TurkStat migration statistics, via Nordic Monitor', url: 'https://nordicmonitor.com/2026/06/official-data-shows-more-people-left-than-entered-turkey-as-population-declines-significantly-in-2025/' } },
 { label: 'Median age', value: '34.9 years', year: '2025', note: 'Half the people are older. From TurkStat.', confidence: 'official', source: { name: 'Wikipedia: Demographics of Turkey', url: 'https://en.wikipedia.org/wiki/Demographics_of_Turkey' } }
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=TR' }, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=TR' }, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 21.0, color: '#7da64a' },
 { label: '15–64', value: 68.4, color: '#c98b3a' },
 { label: '65+', value: 10.6, color: '#8c3b2e' }
@@ -33,7 +33,7 @@ shared['Corruption']
 { label: 'Syrians under protection', value: 2.6, color: '#c98b3a' },
 { label: 'Other foreigners', value: 1.7, color: '#d9b23d' }
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate. Most Muslims are Sunni; a large minority are Alevi.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure. Most Muslims are Sunni; a large minority are Alevi.', segments: [
 { label: 'Muslim', value: 97.1, color: '#2f6b5a', icon: 'muslim' },
 { label: 'Christian', value: 0.1, color: '#8c3b2e', icon: 'christian' },
 { label: 'Buddhist', value: 0.1, color: '#c98b3a', icon: 'buddhist' },
@@ -42,7 +42,7 @@ shared['Corruption']
 ] }
 ], stats: [
 { label: 'Foreign residents', value: '4.3%', year: '2024', note: '1.48 million registered foreigners (2024) and 2.26 million Syrians under temporary protection (2026), out of about 88 million people.', confidence: 'computed', source: { name: 'TurkStat foreign residents, via Türkiye Today', url: 'https://www.turkiyetoday.com/turkiye/turkiyes-population-reaches-85-7m-foreign-residents-in-decline-116056' } },
-{ label: 'Born abroad', value: '7.1 M (8.1%)', year: '2024', note: 'International estimate, which includes refugees.', confidence: 'estimate', source: { name: 'World Bank (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=TR' } },
+{ label: 'Born abroad', value: '7.1 M (8.1%)', year: '2024', note: 'International figure, which includes refugees.', confidence: 'estimate', source: { name: 'World Bank (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=TR' } },
 { label: 'Largest foreign group', value: 'Syria, 2.26 M', year: '2026', note: 'Syrians under temporary protection, June 2026. The number was 3.7 million in 2021.', confidence: 'official', source: { name: 'Wikipedia: Syrians in Turkey', url: 'https://en.wikipedia.org/wiki/Syrians_in_Turkey' } }
 ], items: [
 { name: 'Syria', detail: '2.26 M under protection (2026)' },

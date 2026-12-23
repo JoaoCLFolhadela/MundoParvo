@@ -16,7 +16,7 @@ power: { holders: [
 { name: 'Senate', role: 'Reviews laws', detail: '105 appointed members who can amend bills but rarely block them.' },
 { name: 'Bank of Canada', role: 'Sets interest rates', detail: 'Independent in its day-to-day decisions.' },
 ], source: { name: 'Constitution Acts, 1867 to 1982 (Justice Laws)', url: 'https://laws-lois.justice.gc.ca/eng/const/' } },
-parliament: { name: 'House of Commons', seats: 343, lastElection: '28 April 2025 (by-elections since, latest 7 December 2026)', nextElection: 'Due by October 2029',
+parliament: { name: 'House of Commons', seats: 343, lastElection: '28 April 2025', nextElection: 'Due by October 2029',
 source: { name: 'Wikipedia: 46th Canadian federal election, current seats, December 2026', url: 'https://en.wikipedia.org/wiki/46th_Canadian_federal_election' },
 parties: [
 { short: 'Lib', spectrum: 0, name: 'Liberal Party', seats: 176, color: '#d71920', ideology: 'Centre: markets with social programmes; under Carney, more focus on growth and defence', inGovernment: true },

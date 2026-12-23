@@ -20,7 +20,7 @@ export const facts: string[] = [
 'The Great Wall is not one wall but many, built and rebuilt over some two thousand years.',
 'China counts years in a 12-animal cycle: rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog and pig.',
 'The Spring Festival travel rush is often described as the largest annual movement of people on Earth.',
-'India overtook China as the world’s most populous country in 2023, according to United Nations estimates.',
+'India overtook China as the world’s most populous country in 2023, according to United Nations figures.',
 'China’s population began to shrink in 2022, for the first time since the famine of the early 1960s.',
 'China ended its one-child policy in 2016, after more than three decades.',
 'China landed the first spacecraft on the far side of the Moon, Chang’e 4, in January 2019.',

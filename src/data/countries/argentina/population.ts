@@ -5,10 +5,10 @@ export const population: StatSection[] = [
 { title: "Census", stats: [
 { ...shared['Population'], note: "World Bank mid-year figure. The 2022 census counted about 46 million." },
 { label: "Births minus deaths", value: "+154,000", year: "2024", note: "Births of 11.1 and deaths of 7.7 per 1,000 people. Births have fallen very fast in the last decade.", confidence: "computed", source: { name: "World Bank (SP.DYN.CBRT.IN): birth and death rates", url: "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=AR" } },
-{ label: "Net migration", value: "+3,000", year: "2025", note: "Arrivals minus departures. A modelled international estimate.", confidence: "estimate", source: { name: "World Bank (SM.POP.NETM): net migration", url: "https://data.worldbank.org/indicator/SM.POP.NETM?locations=AR" } },
+{ label: "Net migration", value: "+3,000", year: "2025", note: "Arrivals minus departures. A modelled international figure.", confidence: "estimate", source: { name: "World Bank (SM.POP.NETM): net migration", url: "https://data.worldbank.org/indicator/SM.POP.NETM?locations=AR" } },
 { label: "Median age", value: "34.6 years", year: "2025", note: "Half the people are older.", confidence: "estimate", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 ], bars: [
-{ title: "Age structure", year: "2025", confidence: "estimate", source: { name: "World Bank (SP.POP.65UP.TO.ZS): population by age group", url: "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=AR" }, note: "World Bank estimates from UN projections.", segments: [
+{ title: "Age structure", year: "2025", confidence: "estimate", source: { name: "World Bank (SP.POP.65UP.TO.ZS): population by age group", url: "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=AR" }, note: "World Bank figures from UN projections.", segments: [
 { label: "Under 15", value: 21.0, color: "#7da64a" },
 { label: "15–64", value: 66.4, color: "#c98b3a" },
 { label: "65+", value: 12.6, color: "#8c3b2e" },
@@ -30,7 +30,7 @@ shared['Corruption'],
 { title: "Peoples", intro: "Most Argentines descend from Spanish and Italian immigrants, Indigenous peoples and others who arrived over five centuries. Indigenous and Afro-Argentine communities were long overlooked.", bars: [
 { title: "Residents by citizenship", confidence: "official", note: "The census figures used here count place of birth, not citizenship.", segments: [
 ] },
-{ title: "Religion", year: "2020", confidence: "estimate", pie: true, source: { name: "Pew Research Center, Religious Composition by Country 2010–2020", url: "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/" }, note: "Pew estimate. Most Christians are Catholic, with a growing evangelical minority.", segments: [
+{ title: "Religion", year: "2020", confidence: "estimate", pie: true, source: { name: "Pew Research Center, Religious Composition by Country 2010–2020", url: "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/" }, note: "Pew figure. Most Christians are Catholic, with a growing evangelical minority.", segments: [
 { label: "Christian", value: 88.4, color: "#8c3b2e", icon: "christian" },
 { label: "Muslim", value: 0.9, color: "#2f6b5a", icon: "muslim" },
 { label: "Jewish", value: 0.4, color: "#4f6b7a", icon: "jewish" },

@@ -1372,6 +1372,85 @@
    ]
   }
  },
+ "TUR": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "AKP": [
+    6.71,
+    9.36
+   ],
+   "CHP": [
+    3.5,
+    2.79
+   ],
+   "MHP": [
+    6,
+    9.5
+   ],
+   "İYİ": [
+    5.29,
+    6
+   ],
+   "DEM": [
+    2.67,
+    1.71
+   ],
+   "YRP": [
+    6.17,
+    9.79
+   ],
+   "TİP": [
+    0.64,
+    1.38
+   ],
+   "EMEP": [
+    1,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Labour_Party_(Turkey)"
+   ],
+   "DBP": [
+    2.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Regions_Party"
+   ],
+   "DSP": [
+    3.5,
+    5.75,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Left_Party_(Turkey)"
+   ],
+   "YENİ": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/New_Party_(Turkey,_2026)"
+   ],
+   "DP": [
+    6.5,
+    7.17,
+    null,
+    "https://en.wikipedia.org/wiki/Democrat_Party_(Turkey,_2007)"
+   ],
+   "SP": [
+    8,
+    7.33,
+    null,
+    "https://en.wikipedia.org/wiki/Felicity_Party"
+   ],
+   "HÜDA PAR": [
+    8.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Free_Cause_Party"
+   ]
+  }
+ },
  "GBR": {
   "source": {
    "name": "Chapel Hill Expert Survey",
@@ -1582,6 +1661,560 @@
     7,
     null,
     "https://en.wikipedia.org/wiki/Justice_and_Reconciliation_Party"
+   ]
+  }
+ },
+ "USA": {
+  "parties": {
+   "Rep": [
+    8,
+    6.9,
+    null,
+    "https://en.wikipedia.org/wiki/Republican_Party_(United_States)"
+   ],
+   "Dem": [
+    4.25,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_(United_States)"
+   ]
+  }
+ },
+ "CAN": {
+  "parties": {
+   "Lib": [
+    4.25,
+    2.75,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_of_Canada"
+   ],
+   "Con": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Conservative_Party_of_Canada"
+   ],
+   "BQ": [
+    3.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Bloc_Qu%C3%A9b%C3%A9cois"
+   ],
+   "NDP": [
+    3,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/New_Democratic_Party"
+   ],
+   "Green": [
+    3.5,
+    2.67,
+    null,
+    "https://en.wikipedia.org/wiki/Green_Party_of_Canada"
+   ]
+  }
+ },
+ "MEX": {
+  "parties": {
+   "Morena": [
+    3,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Morena_(political_party)"
+   ],
+   "PAN": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Action_Party_(Mexico)"
+   ],
+   "PVEM": [
+    4.25,
+    4.5,
+    null,
+    "https://en.wikipedia.org/wiki/Ecologist_Green_Party_of_Mexico"
+   ],
+   "PRI": [
+    5.75,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party"
+   ]
+  }
+ },
+ "BRA": {
+  "parties": {
+   "PSOL": [
+    1.75,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Socialism_and_Liberty_Party"
+   ],
+   "PCdoB": [
+    3,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Brazil"
+   ],
+   "PT": [
+    3.5,
+    2.88,
+    null,
+    "https://en.wikipedia.org/wiki/Workers'_Party_(Brazil)"
+   ],
+   "PSB": [
+    4.25,
+    2.88,
+    null,
+    "https://en.wikipedia.org/wiki/Brazilian_Socialist_Party"
+   ],
+   "PDT": [
+    3.5,
+    3.17,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Labour_Party_(Brazil)"
+   ],
+   "PV": [
+    3.75,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Green_Party_(Brazil)"
+   ],
+   "REDE": [
+    3.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Sustainability_Network"
+   ],
+   "SD": [
+    5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Solidarity_(Brazil)"
+   ],
+   "Cid": [
+    5.75,
+    3.17,
+    null,
+    "https://en.wikipedia.org/wiki/Cidadania"
+   ],
+   "PSDB": [
+    5.75,
+    3.25,
+    null,
+    "https://en.wikipedia.org/wiki/Brazilian_Social_Democracy_Party"
+   ],
+   "União": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Brazil_Union"
+   ],
+   "PP": [
+    7.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Progressistas"
+   ],
+   "Rep": [
+    8,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Republicans_(Brazil)"
+   ],
+   "PRD": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Renewal_Party_(Brazil)"
+   ],
+   "NOVO": [
+    8.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/New_Party_(Brazil)"
+   ],
+   "Missão": [
+    8,
+    7.17,
+    null,
+    "https://en.wikipedia.org/wiki/Mission_Party_(Brazil)"
+   ],
+   "PL": [
+    8.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_(Brazil)"
+   ]
+  }
+ },
+ "JPN": {
+  "parties": {
+   "LDP": [
+    7.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Japan)"
+   ],
+   "Ishin": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Japan_Innovation_Party"
+   ],
+   "DPFP": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_For_the_People"
+   ],
+   "Sanseito": [
+    8.5,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Sanseit%C5%8D"
+   ],
+   "Mirai": [
+    5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Team_Mirai"
+   ],
+   "JCP": [
+    1.75,
+    5.25,
+    null,
+    "https://en.wikipedia.org/wiki/Japanese_Communist_Party"
+   ]
+  }
+ },
+ "AUS": {
+  "parties": {
+   "Labor": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Australian_Labor_Party"
+   ],
+   "Liberal": [
+    7,
+    5.88,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia"
+   ],
+   "National": [
+    7.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/National_Party_of_Australia"
+   ],
+   "One Nation": [
+    8,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/One_Nation"
+   ],
+   "Greens": [
+    2.5,
+    2.67,
+    null,
+    "https://en.wikipedia.org/wiki/Australian_Greens"
+   ],
+   "CA": [
+    5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Centre_Alliance"
+   ]
+  }
+ },
+ "ARG": {
+  "parties": {
+   "FP": [
+    3,
+    4.75,
+    null,
+    "https://en.wikipedia.org/wiki/Fuerza_Patria"
+   ],
+   "CC": [
+    5,
+    4.17,
+    null,
+    "https://en.wikipedia.org/wiki/Civic_Coalition_ARI"
+   ],
+   "UCR": [
+    4.25,
+    3.83,
+    null,
+    "https://en.wikipedia.org/wiki/Radical_Civic_Union"
+   ],
+   "PRO": [
+    8,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Republican_Proposal"
+   ],
+   "LLA": [
+    8,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/La_Libertad_Avanza"
+   ]
+  }
+ },
+ "KOR": {
+  "parties": {
+   "Progressive": [
+    1.75,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Progressive_Party_(South_Korea,_2017)"
+   ],
+   "Basic Income": [
+    3.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Basic_Income_Party"
+   ],
+   "Soc Dem": [
+    3.5,
+    3.25,
+    null,
+    "https://en.wikipedia.org/wiki/Social_Democratic_Party_(South_Korea)"
+   ],
+   "DPK": [
+    4.25,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_(South_Korea,_2014)"
+   ],
+   "Rebuilding": [
+    3.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Rebuilding_Korea_Party"
+   ],
+   "Reform": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Reform_Party_(South_Korea)"
+   ],
+   "PPP": [
+    8,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/People_Power_Party"
+   ]
+  }
+ },
+ "IND": {
+  "parties": {
+   "CPM": [
+    2.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_India_(Marxist)"
+   ],
+   "SP": [
+    2.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Samajwadi_Party"
+   ],
+   "RJD": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Rashtriya_Janata_Dal"
+   ],
+   "JMM": [
+    4.25,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Jharkhand_Mukti_Morcha"
+   ],
+   "DMK": [
+    3.5,
+    4.67,
+    null,
+    "https://en.wikipedia.org/wiki/Dravida_Munnetra_Kazhagam"
+   ],
+   "INC": [
+    5,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Indian_National_Congress"
+   ],
+   "SS-UBT": [
+    6.5,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/Shiv_Sena_(UBT)"
+   ],
+   "AITC": [
+    5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Trinamool_Congress"
+   ],
+   "YSRCP": [
+    4.25,
+    5.25,
+    null,
+    "https://en.wikipedia.org/wiki/YSR_Congress_Party"
+   ],
+   "NCPI": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Nationalist_Citizens_Party_of_India"
+   ],
+   "JD(U)": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Janata_Dal_(United)"
+   ],
+   "SHS": [
+    8,
+    8.1,
+    null,
+    "https://en.wikipedia.org/wiki/Shiv_Sena"
+   ],
+   "BJP": [
+    8,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Bharatiya_Janata_Party"
+   ]
+  }
+ },
+ "ZAF": {
+  "parties": {
+   "EFF": [
+    1,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Economic_Freedom_Fighters"
+   ],
+   "ANC": [
+    3.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/African_National_Congress"
+   ],
+   "PAC": [
+    2.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Pan_Africanist_Congress_of_Azania"
+   ],
+   "UDM": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/United_Democratic_Movement"
+   ],
+   "Jamah": [
+    7.5,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/Al_Jama-ah"
+   ],
+   "GOOD": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Good_(political_party)"
+   ],
+   "ATM": [
+    6.5,
+    7.38,
+    null,
+    "https://en.wikipedia.org/wiki/African_Transformation_Movement"
+   ],
+   "BOSA": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Build_One_South_Africa"
+   ],
+   "PA": [
+    8,
+    8.13,
+    null,
+    "https://en.wikipedia.org/wiki/Patriotic_Alliance"
+   ],
+   "IFP": [
+    7.5,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Inkatha_Freedom_Party"
+   ],
+   "ActionSA": [
+    6.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/ActionSA"
+   ],
+   "ACDP": [
+    7,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/African_Christian_Democratic_Party"
+   ],
+   "VF+": [
+    6.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Freedom_Front_Plus"
+   ]
+  }
+ },
+ "IDN": {
+  "parties": {
+   "PDI-P": [
+    4.25,
+    4.67,
+    null,
+    "https://en.wikipedia.org/wiki/Indonesian_Democratic_Party_of_Struggle"
+   ],
+   "NasDem": [
+    3.5,
+    4.13,
+    null,
+    "https://en.wikipedia.org/wiki/NasDem_Party"
+   ],
+   "PKB": [
+    5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Awakening_Party"
+   ],
+   "Demokrat": [
+    5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_(Indonesia)"
+   ],
+   "PAN": [
+    5.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Mandate_Party"
+   ],
+   "Gerindra": [
+    8.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Gerindra_Party"
+   ],
+   "PKS": [
+    7.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Prosperous_Justice_Party"
    ]
   }
  }

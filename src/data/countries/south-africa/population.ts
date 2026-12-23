@@ -5,10 +5,10 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. The 2022 census counted 62 million.' },
 { label: 'Births minus deaths', value: '+598,000', year: '2024', note: 'Births of 18.5 and deaths of 9.2 per 1,000 people.', confidence: 'computed', source: { name: 'World Bank: birth and death rates (SP.DYN.CBRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=ZA' } },
-{ label: 'Net migration', value: '+146,000', year: '2025', note: 'More people arrived than left. A modelled international estimate.', confidence: 'estimate', source: { name: 'World Bank: net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=ZA' } },
+{ label: 'Net migration', value: '+146,000', year: '2025', note: 'More people arrived than left. A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank: net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=ZA' } },
 { label: 'Median age', value: '30.7 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank: population by age group (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ZA' }, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank: population by age group (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ZA' }, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 25.7, color: '#7da64a' },
 { label: '15–64', value: 67.4, color: '#c98b3a' },
 { label: '65+', value: 6.9, color: '#8c3b2e' },
@@ -27,10 +27,10 @@ shared['Rich–poor gap'],
 shared['House price rise'],
 shared['Corruption'],
 ] },
-{ title: 'Peoples', intro: 'By the 2021 estimate about 81% of people are Black African, 9% Coloured (the census term for a distinct community of mixed ancestry), 8% white and 3% Indian or Asian. There are twelve official languages.', bars: [
+{ title: 'Peoples', intro: 'By the 2021 figure about 81% of people are Black African, 9% Coloured (the census term for a distinct community of mixed ancestry), 8% white and 3% Indian or Asian. There are twelve official languages.', bars: [
 { title: 'Residents by citizenship', confidence: 'official', note: 'No comparable figure by citizenship was found.', segments: [
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate. Many Christians also keep traditional African practices.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure. Many Christians also keep traditional African practices.', segments: [
 { label: 'Christian', value: 85.3, color: '#8c3b2e', icon: 'christian' },
 { label: 'Muslim', value: 1.6, color: '#2f6b5a', icon: 'muslim' },
 { label: 'Hindu', value: 1.1, color: '#d9b23d', icon: 'hindu' },
@@ -40,7 +40,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: 'No comparable figure', note: 'The census figure commonly cited counts people born abroad, not foreign citizens.', confidence: 'official' },
-{ label: 'Born abroad', value: '2.6 M (4.1%)', year: '2024', note: 'International estimate. The 2022 census counted fewer, about 2.4 million.', confidence: 'estimate', source: { name: 'World Bank: international migrant stock (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=ZA' } },
+{ label: 'Born abroad', value: '2.6 M (4.1%)', year: '2024', note: 'International figure. The 2022 census counted fewer, about 2.4 million.', confidence: 'estimate', source: { name: 'World Bank: international migrant stock (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=ZA' } },
 { label: 'Largest foreign group', value: 'Zimbabwe, 1,012,000', year: '2022', note: 'People born in Zimbabwe.', confidence: 'official', source: { name: 'Wikipedia: 2022 South African census', url: 'https://en.wikipedia.org/wiki/2022_South_African_census' } },
 ], items: [
 { name: 'Zimbabwe', detail: '1,012,100 (2022)' },

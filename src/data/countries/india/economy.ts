@@ -10,7 +10,7 @@ export const economy: StatSection[] = [
 { ...shared["GDP"], note: "World Bank figure in euros. One of the largest economies in the world, but modest per person." },
 { ...shared["GDP per capita"], note: "GDP divided by population, in euros. The south and west are far richer than states such as Bihar." },
 { ...shared["GDP growth"], note: "Change in output after inflation. Among the fastest of the large economies." },
-{ ...shared["Unemployment"], note: "International estimate. Much work is informal or on family farms." },
+{ ...shared["Unemployment"], note: "International figure. Much work is informal or on family farms." },
 { ...shared["Inflation"], note: "Consumer prices, 2025 average. Prices rose faster in 2026." },
 { ...shared["Exports"], note: "Goods and services, including a large trade in software and business services." },
 { ...shared["Public debt"], note: "General government debt as measured by the IMF, centre and states together." },

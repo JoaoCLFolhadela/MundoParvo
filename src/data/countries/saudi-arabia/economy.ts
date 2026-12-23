@@ -10,7 +10,7 @@ export const economy: StatSection[] = [
 { ...shared["GDP"], note: "World Bank figure in euros. Oil still drives much of the economy. The finance ministry expects output to shrink by 2.1% in 2026, the year of war in the region." },
 { ...shared["GDP per capita"], note: "GDP divided by all residents, including millions of foreign workers." },
 { ...shared["GDP growth"], note: "Change in output after inflation, for 2025. The finance ministry expects a fall of 2.1% in 2026." },
-{ ...shared["Unemployment"], note: "International estimate for everyone in the labour force. Saudi citizens alone have a higher rate than foreign workers, who mostly come with a job." },
+{ ...shared["Unemployment"], note: "International figure for everyone in the labour force. Saudi citizens alone have a higher rate than foreign workers, who mostly come with a job." },
 { ...shared["Inflation"], note: "Consumer prices, annual average." },
 { ...shared["Exports"], note: "Goods and services, mostly crude oil, fuels and chemicals." },
 { ...shared["Public debt"], note: "IMF figure for 2025. The finance ministry expects 34.5% at the end of 2026." },

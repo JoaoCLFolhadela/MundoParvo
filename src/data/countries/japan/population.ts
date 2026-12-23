@@ -5,10 +5,10 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure, all residents. The population peaked around 2008–2010 and has been shrinking since.' },
 { label: 'Births minus deaths', value: '−938,000', year: '2024', note: 'Computed from 2024 birth and death rates for all residents. Births of Japanese nationals fell to a record low of about 671,000 in 2025.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CDRT.IN' } },
-{ label: 'Net migration', value: '+141,000', year: '2025', note: 'Arrivals minus departures (World Bank / UN estimate). Far too few to offset the natural decrease.', confidence: 'estimate', source: { name: 'World Bank, net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM' } },
+{ label: 'Net migration', value: '+141,000', year: '2025', note: 'Arrivals minus departures (World Bank / UN figure). Far too few to offset the natural decrease.', confidence: 'estimate', source: { name: 'World Bank, net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM' } },
 { label: 'Median age', value: '50.2 years', year: '2026', note: 'Half the people are older (UN projection). One of the oldest populations in the world.', confidence: 'estimate', source: { name: 'UN World Population Prospects, via Our World in Data', url: 'https://ourworldindata.org/grapher/median-age' } },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 11.2, color: '#7da64a' },
 { label: '15–64', value: 58.8, color: '#c98b3a' },
 { label: '65+', value: 30.0, color: '#8c3b2e' },
@@ -32,7 +32,7 @@ shared['Corruption'],
 { label: 'Japanese citizens', value: 96.5, color: '#2f6b5a' },
 { label: 'Foreign nationals', value: 3.5, color: '#d9b23d' },
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate of what people say they belong to. Many Japanese take part in both Shinto and Buddhist rites without calling themselves believers, so shrine and temple membership counts are far higher.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure of what people say they belong to. Many Japanese take part in both Shinto and Buddhist rites without calling themselves believers, so shrine and temple membership counts are far higher.', segments: [
 { label: 'Buddhist', value: 37.2, color: '#c98b3a', icon: 'buddhist' },
 { label: 'Christian', value: 2.2, color: '#a8a27a', icon: 'christian' },
 { label: 'Muslim', value: 0.2, color: '#2f6b5a', icon: 'muslim' },
@@ -41,7 +41,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '4.28 M (3.5%)', year: '2026', note: 'Foreign nationals living in Japan at the end of June 2026, a record. The share is computed on the 2025 population.', confidence: 'computed', source: { name: 'Immigration Services Agency, foreign residents at end of June 2026, via Nippon.com (Jiji)', url: 'https://www.nippon.com/en/news/yjj2026101600225/' } },
-{ label: 'Born abroad', value: '3.4 M (2.8%)', year: '2024', note: 'UN and World Bank estimate of residents born in another country.', confidence: 'estimate', source: { name: 'World Bank, international migrant stock (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS' } },
+{ label: 'Born abroad', value: '3.4 M (2.8%)', year: '2024', note: 'UN and World Bank figure of residents born in another country.', confidence: 'estimate', source: { name: 'World Bank, international migrant stock (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS' } },
 { label: 'Largest foreign group', value: 'China, 941,000', year: '2026', note: 'Chinese nationals at the end of June 2026.', confidence: 'official', source: { name: 'Immigration Services Agency, foreign residents at end of June 2026, via Nippon.com (Jiji)', url: 'https://www.nippon.com/en/news/yjj2026101600225/' } },
 ], items: [
 { name: 'China', detail: '941,031 residents (June 2026)' },

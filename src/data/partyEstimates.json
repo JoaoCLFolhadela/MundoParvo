@@ -541,5 +541,1068 @@
    ],
    "url": "https://en.wikipedia.org/wiki/L%C3%ABvizja_Shqip%C3%ABria_B%C3%ABhet"
   }
+ },
+ "USA": {
+  "Rep": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Right-wing populism",
+    "American neo-nationalism",
+    "Conservatism",
+    "Christian right",
+    "Right-libertarianism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Republican_Party_(United_States)"
+  },
+  "Dem": {
+   "position": "Center to center-left",
+   "ideology": [
+    "Liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_(United_States)"
+  }
+ },
+ "CAN": {
+  "Lib": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Liberalism",
+    "Social liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Party_of_Canada"
+  },
+  "Con": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Conservatism",
+    "Economic liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Conservative_Party_of_Canada"
+  },
+  "BQ": {
+   "position": "Centre-left",
+   "ideology": [
+    "Quebec nationalism",
+    "Social democracy",
+    "Quebec sovereigntism",
+    "Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Bloc_Qu%C3%A9b%C3%A9cois"
+  },
+  "NDP": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Social democracy",
+    "Democratic socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/New_Democratic_Party"
+  },
+  "Green": {
+   "position": "Center-left",
+   "ideology": [
+    "Green politics",
+    "Social democracy",
+    "Eco-capitalism",
+    "Eco-socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Green_Party_of_Canada"
+  }
+ },
+ "MEX": {
+  "Morena": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Anti-neoliberalism",
+    "Progressivism",
+    "Left-wing nationalism",
+    "Left-wing populism",
+    "Energy nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Morena_(political_party)"
+  },
+  "PAN": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "National conservatism",
+    "Christian democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Action_Party_(Mexico)"
+  },
+  "PVEM": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Green politics",
+    "Green conservatismCref",
+    "Environmentalism",
+    "Pragmatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Ecologist_Green_Party_of_Mexico"
+  },
+  "PT": {
+   "position": "Left-wing to far-left",
+   "ideology": [
+    "Socialism",
+    "Maoism",
+    "Socialism of the 21st century"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Labor_Party_(Mexico)"
+  },
+  "PRI": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Catch-all politics",
+    "Constitutionalism",
+    "Corporatism",
+    "Revolutionary nationalism",
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party"
+  },
+  "MC": {
+   "position": "Centre-leftCref",
+   "ideology": [
+    "Social democracy",
+    "Social liberalism",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Citizens'_Movement_(Mexico)"
+  }
+ },
+ "BRA": {
+  "PSOL": {
+   "position": "Left-wing to far-left",
+   "ideology": [
+    "Democratic socialism",
+    "Socialism of the 21st century",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Socialism_and_Liberty_Party"
+  },
+  "PCdoB": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Communism",
+    "Developmentalism",
+    "Maoism",
+    "Hoxhaism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Brazil"
+  },
+  "PT": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Social liberalism",
+    "Progressivism",
+    "Populism",
+    "Democratic socialism",
+    "Socialism of the 21st century",
+    "Catholic left",
+    "Liberation theology"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Workers'_Party_(Brazil)"
+  },
+  "PSB": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social liberalism",
+    "Social democracy",
+    "Progressivism",
+    "Democratic socialism",
+    "Christian socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Brazilian_Socialist_Party"
+  },
+  "PDT": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Social liberalism",
+    "Democratic socialism",
+    "Left-wing nationalism",
+    "Left-wing populism",
+    "Labourism",
+    "Getulism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Labour_Party_(Brazil)"
+  },
+  "PV": {
+   "position": "Centre to left-wing",
+   "ideology": [
+    "Green politics"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Green_Party_(Brazil)"
+  },
+  "REDE": {
+   "position": "Centre-left",
+   "ideology": [
+    "Environmentalism",
+    "Progressivism",
+    "Eco-socialism",
+    "Historical, now faction",
+    "Neoliberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Sustainability_Network"
+  },
+  "PSD": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Economic liberalism",
+    "Big tent"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Social_Democratic_Party_(Brazil,_2011)"
+  },
+  "MDB": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Economic liberalism",
+    "Neoliberalism",
+    "Big tent"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Brazilian_Democratic_Movement"
+  },
+  "Avante": {
+   "position": "Centre",
+   "ideology": [
+    "Labourism",
+    "Christian solidarism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Avante_(political_party)"
+  },
+  "SD": {
+   "position": "Centre",
+   "ideology": [
+    "Social democracy",
+    "Third Way",
+    "Labourism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Solidarity_(Brazil)"
+  },
+  "Cid": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Social liberalism",
+    "Parliamentarism",
+    "Federalism",
+    "Social democracy",
+    "Democratic socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Cidadania"
+  },
+  "PSDB": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Third Way",
+    "Social liberalism",
+    "Neoliberalism",
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Brazilian_Social_Democracy_Party"
+  },
+  "PODE": {
+   "position": "Right-wing",
+   "ideology": [
+    "Economic liberalism",
+    "Anti-corruption",
+    "Direct democracy",
+    "Historically",
+    "Labourism",
+    "Janismo"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Podemos_(Brazil)"
+  },
+  "União": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Liberal conservatism",
+    "Economic liberalism",
+    "Social conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Brazil_Union"
+  },
+  "PP": {
+   "position": "Right-wing",
+   "ideology": [
+    "Conservative liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Progressistas"
+  },
+  "Rep": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservatism",
+    "Christian right",
+    "Economic liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Republicans_(Brazil)"
+  },
+  "PRD": {
+   "position": "Right-wing",
+   "ideology": [
+    "National conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Renewal_Party_(Brazil)"
+  },
+  "NOVO": {
+   "position": "Far-right",
+   "ideology": [
+    "Conservative liberalism",
+    "Libertarianism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/New_Party_(Brazil)"
+  },
+  "Missão": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservative liberalism",
+    "Social conservatism",
+    "National liberalism",
+    "Brazilian nationalism",
+    "Technocapitalism",
+    "Bukelism",
+    "Enemy criminal law",
+    "Law and order"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Mission_Party_(Brazil)"
+  },
+  "PL": {
+   "position": "Far-right",
+   "ideology": [
+    "Bolsonarism",
+    "National conservatism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Party_(Brazil)"
+  }
+ },
+ "JPN": {
+  "LDP": {
+   "position": "Right-wing",
+   "ideology": [
+    "Conservatism",
+    "Japanese nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Japan)"
+  },
+  "Ishin": {
+   "position": "Centre-right to Right-wing",
+   "ideology": [
+    "Conservatism",
+    "Japanese nationalism",
+    "Libertarian conservatism",
+    "Neoliberalism",
+    "Economic liberalism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Japan_Innovation_Party"
+  },
+  "DPFP": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Conservatism",
+    "Reformism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_For_the_People"
+  },
+  "Sanseito": {
+   "position": "Far-right",
+   "ideology": [
+    "Japanese nationalism",
+    "Ultraconservatism",
+    "Right-wing populism",
+    "Anti-immigration"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Sanseit%C5%8D"
+  },
+  "Mirai": {
+   "position": "Centre",
+   "ideology": [
+    "E-democracy",
+    "Plurality",
+    "Technocracy",
+    "Social liberalism",
+    "Third Way"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Team_Mirai"
+  },
+  "JCP": {
+   "position": "Left-wing to far-left",
+   "ideology": [
+    "Communism",
+    "Democratic socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Japanese_Communist_Party"
+  }
+ },
+ "AUS": {
+  "Labor": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Labourism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Australian_Labor_Party"
+  },
+  "Liberal": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Liberal conservatism",
+    "Conservatism",
+    "Liberalism",
+    "Right-wing populism",
+    "cite book",
+    "cite news"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Party_of_Australia"
+  },
+  "National": {
+   "position": "Right-wing",
+   "ideology": [
+    "Agrarianism",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Party_of_Australia"
+  },
+  "One Nation": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Hansonism",
+    "Australian nationalism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/One_Nation"
+  },
+  "Greens": {
+   "position": "Left-wing",
+   "ideology": [
+    "Green politics",
+    "Social democracy",
+    "Progressivism",
+    "Left-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Australian_Greens"
+  },
+  "CA": {
+   "position": "Centre",
+   "ideology": [
+    "Social liberalism",
+    "Populism",
+    "South Australian regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Centre_Alliance"
+  }
+ },
+ "ARG": {
+  "FP": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Peronism",
+    "Kirchnerism",
+    "Progressivism",
+    "Anti-neoliberalism",
+    "Left-wing populism",
+    "Left-wing nationalism",
+    "Communism",
+    "Federal Peronism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Fuerza_Patria"
+  },
+  "CC": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism",
+    "Civic humanism",
+    "Anti-corruption",
+    "Developmentalism",
+    "Social liberalism",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Civic_Coalition_ARI"
+  },
+  "UCR": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social liberalism",
+    "Social democracy",
+    "Conservative liberalism",
+    "Historically",
+    "Radicalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Radical_Civic_Union"
+  },
+  "MID": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Developmentalism",
+    "Orthodox Peronism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Integration_and_Development_Movement"
+  },
+  "PRO": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservative liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Republican_Proposal"
+  },
+  "LLA": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Right-libertarianism",
+    "Libertarian conservatism",
+    "Ultraconservatism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/La_Libertad_Avanza"
+  }
+ },
+ "KOR": {
+  "Progressive": {
+   "position": "Left-wing to far-left",
+   "ideology": [
+    "Progressivism",
+    "Anti-imperialism",
+    "Left-wing nationalism",
+    "Left-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Progressive_Party_(South_Korea,_2017)"
+  },
+  "Basic Income": {
+   "position": "Centre-left",
+   "ideology": [
+    "Universal basic income",
+    "Social liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Basic_Income_Party"
+  },
+  "Soc Dem": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Social liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Social_Democratic_Party_(South_Korea)"
+  },
+  "DPK": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_(South_Korea,_2014)"
+  },
+  "Rebuilding": {
+   "position": "Centre-left",
+   "ideology": [
+    "Progressivism",
+    "Liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rebuilding_Korea_Party"
+  },
+  "Reform": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Conservatism",
+    "Libertarian conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Reform_Party_(South_Korea)"
+  },
+  "PPP": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservatism",
+    "South Korean nationalism",
+    "Right-wing populism",
+    "Authoritarian conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/People_Power_Party"
+  }
+ },
+ "IND": {
+  "CPM": {
+   "position": "Left-wing",
+   "ideology": [
+    "Communism",
+    "Marxism–Leninism",
+    "Socialism",
+    "Secularism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_India_(Marxist)"
+  },
+  "SP": {
+   "position": "Left-wing",
+   "ideology": [
+    "Left-wing populism",
+    "Social democracy",
+    "Social justice"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Samajwadi_Party"
+  },
+  "RJD": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Democratic socialism",
+    "Left-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rashtriya_Janata_Dal"
+  },
+  "JMM": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Adivasi nationalism",
+    "Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Jharkhand_Mukti_Morcha"
+  },
+  "DMK": {
+   "position": "Centre-left",
+   "ideology": [
+    "Dravidianism",
+    "Tamil nationalism",
+    "Regionalism",
+    "Social democracy",
+    "Progressivism",
+    "Secularism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Dravida_Munnetra_Kazhagam"
+  },
+  "INC": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism",
+    "Social democracy",
+    "Secularism",
+    "Civic nationalism",
+    "Big tent"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Indian_National_Congress"
+  },
+  "SS-UBT": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Soft Hindutva",
+    "Marathi nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Shiv_Sena_(UBT)"
+  },
+  "AITC": {
+   "position": "Centre",
+   "ideology": [
+    "Bengali nationalism",
+    "Regionalism",
+    "Populism",
+    "Welfarism",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Trinamool_Congress"
+  },
+  "YSRCP": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Telugu nationalism",
+    "Regionalism",
+    "Social liberalism",
+    "Secularism",
+    "Populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/YSR_Congress_Party"
+  },
+  "NCPI": {
+   "position": "Centre-right",
+   "ideology": [
+    "Regionalism",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Nationalist_Citizens_Party_of_India"
+  },
+  "LJP-RV": {
+   "position": "Centre",
+   "ideology": [
+    "Social Justice",
+    "Secularism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Lok_Janshakti_Party_(Ram_Vilas)"
+  },
+  "JD(U)": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Secularism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Janata_Dal_(United)"
+  },
+  "TDP": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Telugu regionalism",
+    "Secularism",
+    "Populism",
+    "Economic liberalism",
+    "Federalism",
+    "Neoliberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Telugu_Desam_Party"
+  },
+  "SHS": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Indian Conservatism",
+    "Social conservatism",
+    "Marathi regionalism",
+    "Marathi nativism",
+    "Hindutva",
+    "Hindu nationalism",
+    "Ultranationalism",
+    "Economic nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Shiv_Sena"
+  },
+  "BJP": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservatism",
+    "Neoliberalism",
+    "Hindutva",
+    "Hindu nationalism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Bharatiya_Janata_Party"
+  }
+ },
+ "ZAF": {
+  "EFF": {
+   "position": "Far-left",
+   "ideology": [
+    "Communism",
+    "Marxism–Leninism",
+    "Sankarism",
+    "Anti-capitalism",
+    "Black nationalism",
+    "Pan-Africanism",
+    "Left-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Economic_Freedom_Fighters"
+  },
+  "ANC": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "African nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/African_National_Congress"
+  },
+  "PAC": {
+   "position": "Left-wing",
+   "ideology": [
+    "Black nationalism",
+    "Pan-Africanism",
+    "African socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Pan_Africanist_Congress_of_Azania"
+  },
+  "UDM": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/United_Democratic_Movement"
+  },
+  "Jamah": {
+   "position": "Right-wing",
+   "ideology": [
+    "Islamic democracy",
+    "Social democracy",
+    "Social conservatism",
+    "Anti-Zionism",
+    "Ubuntu"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Al_Jama-ah"
+  },
+  "GOOD": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Good_(political_party)"
+  },
+  "RISE": {
+   "position": "Centre",
+   "ideology": [
+    "Neoliberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rise_Mzansi"
+  },
+  "UAT": {
+   "position": "Left-wing",
+   "ideology": [
+    "Pan-Africanism",
+    "Socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/United_Africans_Transformation"
+  },
+  "ATM": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism",
+    "Christian democracy",
+    "Right-wing populism",
+    "Anti-immigration"
+   ],
+   "url": "https://en.wikipedia.org/wiki/African_Transformation_Movement"
+  },
+  "BOSA": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism",
+    "Ubuntu"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Build_One_South_Africa"
+  },
+  "PA": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "National conservatism",
+    "South African nationalism",
+    "Coloured interests",
+    "Right-wing populism",
+    "Anti-immigration"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Patriotic_Alliance"
+  },
+  "IFP": {
+   "position": "Right-wing",
+   "ideology": [
+    "Social conservatism",
+    "Economic conservatism",
+    "Anti-communism",
+    "Ubuntu",
+    "Zulu royalism",
+    "Constitutional monarchism",
+    "Faction",
+    "KwaZulu-Natal regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Inkatha_Freedom_Party"
+  },
+  "ActionSA": {
+   "position": "Centre-right",
+   "ideology": [
+    "Non-racialism",
+    "Anti-immigration",
+    "Anti-corruption",
+    "South African nationalism",
+    "Faction",
+    "Libertarianism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/ActionSA"
+  },
+  "ACDP": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Christian right",
+    "Social conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/African_Christian_Democratic_Party"
+  },
+  "VF+": {
+   "position": "Centre-right",
+   "ideology": [
+    "Anti-communism",
+    "Afrikaner nationalism",
+    "Conservatism",
+    "Federalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Freedom_Front_Plus"
+  }
+ },
+ "TUR": {
+  "EMEP": {
+   "position": "Far-left",
+   "ideology": [
+    "Communism",
+    "Marxism–Leninism",
+    "Hoxhaism",
+    "Anti-revisionism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Labour_Party_(Turkey)"
+  },
+  "DBP": {
+   "position": "Left-wing",
+   "ideology": [
+    "Kurdish nationalism",
+    "Secularism",
+    "Social democracy",
+    "Democratic socialism",
+    "Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Regions_Party"
+  },
+  "DSP": {
+   "position": "Centre-left",
+   "ideology": [
+    "Ecevitism",
+    "Kemalism",
+    "Social democracy",
+    "Left-wing nationalism",
+    "Anti-communism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Left_Party_(Turkey)"
+  },
+  "YENİ": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Kemalism",
+    "Progressivism",
+    "Big tent"
+   ],
+   "url": "https://en.wikipedia.org/wiki/New_Party_(Turkey,_2026)"
+  },
+  "DP": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Turkish nationalism",
+    "Kemalism",
+    "Right-wing populism",
+    "Parliamentarism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democrat_Party_(Turkey,_2007)"
+  },
+  "SP": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Islamism",
+    "Conservatism",
+    "Religious conservatism",
+    "Religious nationalism",
+    "Millî Görüş"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Felicity_Party"
+  },
+  "HÜDA PAR": {
+   "position": "Far-right",
+   "ideology": [
+    "Kurdish-Islamic synthesis",
+    "Sunni Islamism",
+    "Pan-Islamism",
+    "Social conservatism",
+    "Kurdish nationalism",
+    "Kurdish minority rights",
+    "Federalism",
+    "Sunni-Shia unity"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Free_Cause_Party"
+  }
+ },
+ "IDN": {
+  "PDI-P": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Pancasila",
+    "Indonesian nationalism",
+    "Sukarnoism",
+    "Marhaenism",
+    "Social democracy",
+    "Populism",
+    "Progressivism",
+    "Secularism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Indonesian_Democratic_Party_of_Struggle"
+  },
+  "NasDem": {
+   "position": "Centre-left",
+   "ideology": [
+    "Pancasila",
+    "Indonesian nationalism",
+    "Secularism",
+    "Social democracy",
+    "Social liberalism",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/NasDem_Party"
+  },
+  "PKB": {
+   "position": "Centre",
+   "ideology": [
+    "Pancasila",
+    "Islamic democracy",
+    "Pluralism",
+    "Liberalism",
+    "Indonesian nationalism",
+    "Centrism",
+    "Anti-neoliberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Awakening_Party"
+  },
+  "Demokrat": {
+   "position": "Centre",
+   "ideology": [
+    "Pancasila",
+    "Indonesian nationalism",
+    "Economic liberalism",
+    "Neoliberalism",
+    "Pluralism",
+    "Secularism",
+    "Constitutionalism",
+    "Populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_(Indonesia)"
+  },
+  "Golkar": {
+   "position": "Catch-all",
+   "ideology": [
+    "Pancasila",
+    "Conservatism",
+    "National conservatism",
+    "Developmentalism",
+    "Pancasila economics",
+    "Economic liberalism",
+    "Indonesian nationalism",
+    "Faction"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Golkar"
+  },
+  "PAN": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Pancasila",
+    "Islamic democracy",
+    "Religious nationalism",
+    "Faction",
+    "Religious conservatism",
+    "Federalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Mandate_Party"
+  },
+  "Gerindra": {
+   "position": "Far-right",
+   "ideology": [
+    "Pancasila",
+    "Indonesian nationalism",
+    "Anti-communism",
+    "National conservatism",
+    "Protectionism",
+    "National liberalism",
+    "Pancasila economics",
+    "State capitalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Gerindra_Party"
+  },
+  "PKS": {
+   "position": "Right-wing",
+   "ideology": [
+    "Pancasila",
+    "Islamism",
+    "Islamic fundamentalism",
+    "Social conservatism",
+    "Islamic nationalism",
+    "Economic policy",
+    "Islamic economics",
+    "Reform era 1998"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Prosperous_Justice_Party"
+  }
  }
 }

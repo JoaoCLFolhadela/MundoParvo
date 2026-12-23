@@ -16,7 +16,7 @@ power: { holders: [
 { name: 'State governors', role: 'Run the states', detail: 'They command the state police forces; São Paulo’s governor is especially prominent.' },
 { name: 'Central Bank', role: 'Sets interest rates', detail: 'Formally autonomous since 2021.' },
 ], source: { name: 'Constitution of Brazil (1988)', url: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' } },
-parliament: { name: 'Chamber of Deputies', seats: 513, lastElection: 'October 2022 (the new chamber elected in October 2026 sits from February 2027)', nextElection: 'October 2030',
+parliament: { name: 'Chamber of Deputies', seats: 513, lastElection: 'October 2022', nextElection: 'New chamber sits February 2027',
 source: { name: 'Wikipedia: Chamber of Deputies (Brazil), current seats', url: 'https://en.wikipedia.org/wiki/Chamber_of_Deputies_(Brazil)' },
 parties: [
 { short: 'PSOL', spectrum: -3, name: 'Socialism and Liberty Party', seats: 13, color: '#e9b400', ideology: 'Left: socialist', inGovernment: true },

@@ -18,7 +18,7 @@ export const population: StatSection[] = [
       { ...shared['Population'], note: 'World Bank mid-year figure for 2025. The statistics office (ABS) counted 27.99 million on 30 June 2026.' },
       { label: 'Births minus deaths', value: '+102,800', year: '2025-26', confidence: 'official', note: 'Year to June 2026. Births rose slightly, deaths rose faster.', source: ABS_POP },
       { label: 'Net migration', value: '+286,400', year: '2025-26', confidence: 'official', note: 'More people moved in than out, year to June 2026; the third fall in a row from the 2022-23 peak. World Bank series use a different method and show a much lower figure.', source: ABS_POP },
-      { label: 'Median age', value: '38.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older than this (CIA estimate).', source: FACTBOOK },
+      { label: 'Median age', value: '38.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older than this (CIA figure).', source: FACTBOOK },
     ],
     bars: [
       {
@@ -61,7 +61,7 @@ export const population: StatSection[] = [
       },
       {
         title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: PEW,
-        note: 'Pew Research estimate for 2020. The 2021 census, where the question is optional, found 44% Christian and 39% with no religion.',
+        note: 'Pew Research figure for 2020. The 2021 census, where the question is optional, found 44% Christian and 39% with no religion.',
         segments: [
           { label: 'Christian', value: 46.8, color: '#a8a27a', icon: 'christian' },
           { label: 'Muslim', value: 3.5, color: '#2f6b5a', icon: 'muslim' },

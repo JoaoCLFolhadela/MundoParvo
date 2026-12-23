@@ -50,6 +50,7 @@ const PARTIES = {
   ESP: ['2024', { PP: 502, PSOE: 501, Vox: 527, ERC: 511, FA: [551, 'Sumar'], 'EH Bildu': 524, Junts: 550, PNV: 506, BNG: 513, CC: 517 }],
   SWE: ['2024', { S: 1602, M: 1605, SD: 1610, V: 1601, C: 1603, KD: 1606, MP: 1607, L: 1604 }],
   CHE: ['2024', { SVP: 3601, SP: 3602, Mitte: 3604, FDP: 3603, Greens: 3605, GLP: 3606, EVP: 3607, EDU: 3608, MCG: 3615, Lega: 3610 }],
+  TUR: ['2024', { AKP: 3401, CHP: 3402, MHP: 3403, İYİ: 3408, DEM: 3415, YRP: 3416, TİP: 3417 }],
   GBR: ['2024', { Labour: 1102, Con: 1101, LD: 1104, SNP: 1105, Reform: 1110, Green: 1107, PC: 1106 }],
 };
 

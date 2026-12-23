@@ -47,17 +47,17 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['GDP'], note: 'World Bank figure in euros: the world’s second-largest economy at market exchange rates and the largest in purchasing-power terms. It covers mainland China, not Hong Kong, Macau or Taiwan. The statistics office reports 140.2 trillion yuan. Some independent economists think official figures overstate output or smooth the swings; the government stands by them.' },
       { ...shared['GDP per capita'], note: 'GDP divided by population, in euros. The average hides large gaps between coastal cities such as Shanghai and Beijing and inland provinces.' },
-      { ...shared['GDP growth'], note: 'The official figure met the government’s target of about 5%. Some independent estimates are much lower: Rhodium Group, for example, put 2025 growth at about 2.5–3%.' },
-      { ...shared['Unemployment'], note: 'International (ILO) model estimate. The official urban surveyed rate averaged 5.2% in 2025. Youth unemployment is far higher, and the statistics office changed how it measures it in 2023.' },
+      { ...shared['GDP growth'], note: 'The official figure met the government’s target of about 5%. Some independent figures are much lower: Rhodium Group, for example, put 2025 growth at about 2.5–3%.' },
+      { ...shared['Unemployment'], note: 'International (ILO) model figure. The official urban surveyed rate averaged 5.2% in 2025. Youth unemployment is far higher, and the statistics office changed how it measures it in 2023.' },
       { ...shared['Inflation'], note: 'Consumer prices, annual average: almost flat. Factory-gate prices fell for more than three years from late 2022, and weak demand and falling property prices raised worries about deflation.' },
       { ...shared['Exports'], note: 'Goods and services. China is the world’s largest exporter of goods, with a record trade surplus in 2025 despite higher United States tariffs.' },
-      { ...shared['Public debt'], note: 'IMF estimate of general government gross debt on its own wider coverage. China’s official government debt ratio is about 68% of GDP; adding local government financing vehicles and other off-budget borrowing, the IMF puts “augmented” debt near 127% of GDP for 2025.', source: shared['Public debt'].source },
+      { ...shared['Public debt'], note: 'IMF figure of general government gross debt on its own wider coverage. China’s official government debt ratio is about 68% of GDP; adding local government financing vehicles and other off-budget borrowing, the IMF puts “augmented” debt near 127% of GDP for 2025.', source: shared['Public debt'].source },
       {
         label: 'Budget balance',
         value: '−4% deficit',
         year: '2025',
         confidence: 'official',
-        note: 'The official headline deficit ratio set for 2025 (about 5.66 trillion yuan), which leaves out much borrowing through special bonds and funds. The IMF estimates a general government deficit of 7.4% of GDP, and 14.3% on its “augmented” measure that includes off-budget local borrowing.',
+        note: 'The official headline deficit ratio set for 2025 (about 5.66 trillion yuan), which leaves out much borrowing through special bonds and funds. The IMF figures a general government deficit of 7.4% of GDP, and 14.3% on its “augmented” measure that includes off-budget local borrowing.',
         source: IMF_AIV,
       },
       {
@@ -74,7 +74,7 @@ export const economy: StatSection[] = [
   {
     title: 'Spending',
     stats: [
-      { ...shared['Military spending'], note: 'This is the estimate of the Stockholm research institute SIPRI, which counts more than the official defence budget of 1.78 trillion yuan for 2025 (about 1.3% of GDP). In money terms China is second only to the United States.' },
+      { ...shared['Military spending'], note: 'This is the figure of the Stockholm research institute SIPRI, which counts more than the official defence budget of 1.78 trillion yuan for 2025 (about 1.3% of GDP). In money terms China is second only to the United States.' },
       { ...shared['Education spending'], note: 'Government spending on education. China has long had a target of at least 4% of GDP from public funds.' },
       { ...shared['Health spending'] },
     ],

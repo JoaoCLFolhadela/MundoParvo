@@ -13,7 +13,7 @@ export const economy: StatSection[] = [
 { ...shared["Inflation"], note: "Consumer prices, annual average." },
 { ...shared["Exports"], note: "Goods and services. China is the largest buyer." },
 { ...shared["Public debt"], note: "General government debt as measured by the IMF." },
-{"label": "Budget balance", "value": "−2.8% deficit", "year": "2025", "note": "Central government, audited. The first estimate was 2.9%. The law caps the deficit at 3%.", "confidence": "official", "source": {"name": "Audit Board figures, via CNBC Indonesia", "url": "https://www.cnbcindonesia.com/news/20260729095543-4-754654/bpk-ungkap-defisit-apbn-2025-capai-281-pdb"}},
+{"label": "Budget balance", "value": "−2.8% deficit", "year": "2025", "note": "Central government, audited. The first figure was 2.9%. The law caps the deficit at 3%.", "confidence": "official", "source": {"name": "Audit Board figures, via CNBC Indonesia", "url": "https://www.cnbcindonesia.com/news/20260729095543-4-754654/bpk-ungkap-defisit-apbn-2025-capai-281-pdb"}},
 {"label": "Credit rating", "value": "BBB (S&P)", "year": "2026", "note": "Investment grade, stable outlook in July 2026. Moody’s and Fitch turned their outlooks negative in 2026.", "confidence": "official", "source": {"name": "Bank Indonesia: S&P affirms BBB", "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/sp_2813626_SnP_Indonesia-Ratings_13-Jul-2026.pdf"}},
 {"label": "Currency", "value": "Rupiah", "note": "Converted at 18,620 rupiah per euro, the 2025 average used across this atlas.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
 ] },

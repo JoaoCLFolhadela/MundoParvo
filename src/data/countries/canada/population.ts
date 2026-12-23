@@ -9,10 +9,10 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. Statistics Canada estimated 41.86 million on 1 October 2026.' },
 { label: 'Births minus deaths', value: '+41,650', year: '2024', note: 'Births of 8.9 and deaths of 7.9 per 1,000 people. The gap is close to closing: deaths outnumbered births in the last quarter of 2025.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=CA' } },
-{ label: 'Net migration', value: 'Net outflow', year: '2025', note: 'The population fell by about 102,000 in 2025 (preliminary) as temporary residents left, with births and deaths nearly level. This follows years of very large inflows. The World Bank still shows a net gain of 326,000, which predates this.', confidence: 'computed', source: { name: 'Statistics Canada, population estimates, fourth quarter 2025', url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/260318/dq260318b-eng.htm' } },
-{ label: 'Median age', value: '40.9 years', year: '2026', note: 'Half the people are older. Estimate for 1 July 2026.', confidence: 'official', source: { name: 'Statistics Canada, weekly review, September 2026', url: 'https://www.statcan.gc.ca/o1/en/plus/9334-weekly-review-september-21-25-2026' } },
+{ label: 'Net migration', value: 'Net outflow', year: '2025', note: 'The population fell by about 102,000 in 2025 (preliminary) as temporary residents left, with births and deaths nearly level. This follows years of very large inflows. The World Bank still shows a net gain of 326,000, which predates this.', confidence: 'computed', source: { name: 'Statistics Canada, population figures, fourth quarter 2025', url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/260318/dq260318b-eng.htm' } },
+{ label: 'Median age', value: '40.9 years', year: '2026', note: 'Half the people are older. Figure for 1 July 2026.', confidence: 'official', source: { name: 'Statistics Canada, weekly review, September 2026', url: 'https://www.statcan.gc.ca/o1/en/plus/9334-weekly-review-september-21-25-2026' } },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 15.0, color: '#7da64a' },
 { label: '15–64', value: 64.7, color: '#c98b3a' },
 { label: '65+', value: 20.3, color: '#8c3b2e' },
@@ -36,7 +36,7 @@ shared['Corruption'],
 { label: 'Canadian citizens', value: 91.2, color: '#2f6b5a' },
 { label: 'Foreign nationals', value: 8.8, color: '#d9b23d' },
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate of what people say they belong to. There is no official church.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure of what people say they belong to. There is no official church.', segments: [
 { label: 'Christian', value: 53.3, color: '#8c3b2e', icon: 'christian' },
 { label: 'Muslim', value: 4.9, color: '#2f6b5a', icon: 'muslim' },
 { label: 'Buddhist', value: 1.7, color: '#c98b3a', icon: 'buddhist' },
@@ -47,7 +47,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '8.8%', year: '2021', note: 'Share of residents without Canadian citizenship, about 3.2 million people. Temporary residents alone numbered 2.7 million in October 2026.', confidence: 'official', source: CENSUS_CIT },
-{ label: 'Born abroad', value: '8.8 M (22.2%)', year: '2024', note: 'International estimate. The 2021 census counted 8.36 million immigrants, 23.0% of residents.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=CA' } },
+{ label: 'Born abroad', value: '8.8 M (22.2%)', year: '2024', note: 'International figure. The 2021 census counted 8.36 million immigrants, 23.0% of residents.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=CA' } },
 { label: 'Largest foreign group', value: 'India, 898,000', year: '2021', note: 'Residents born in India, whether or not they are now citizens.', confidence: 'official', source: CENSUS_BIRTH },
 ], items: [
 { name: 'India', detail: '898,000 born there (2021)' },

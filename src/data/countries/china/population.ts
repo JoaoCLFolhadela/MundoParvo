@@ -30,11 +30,11 @@ const WB_AGE: Source = {
   url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS',
 };
 const WB_MIG: Source = {
-  name: 'World Bank (SM.POP.NETM), from UN estimates',
+  name: 'World Bank (SM.POP.NETM), from UN figures',
   url: 'https://data.worldbank.org/indicator/SM.POP.NETM',
 };
 const WB_BORN: Source = {
-  name: 'World Bank (SM.POP.TOTL), from UN migrant stock estimates',
+  name: 'World Bank (SM.POP.TOTL), from UN migrant stock figures',
   url: 'https://data.worldbank.org/indicator/SM.POP.TOTL',
 };
 const CENSUS_FOREIGN: Source = {
@@ -52,7 +52,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Population'], note: 'World Bank mid-year figure for mainland China. The statistics office counted 1,404.89 million at the end of 2025, 3.39 million fewer than a year before; Hong Kong, Macau and Taiwan are not included. India overtook China as the most populous country around 2023. Some demographers believe the official totals are too high.' },
       { label: 'Births minus deaths', value: '−3.39 million', year: '2025', confidence: 'official', note: '7.92 million births and 11.31 million deaths. The birth rate, 5.63 per 1,000, was the lowest since the People’s Republic was founded.', source: NBS_2025 },
-      { label: 'Net migration', value: '−268,000', year: '2025', confidence: 'estimate', note: 'United Nations estimate of arrivals minus departures, as published by the World Bank. China publishes no full official figure.', source: WB_MIG },
+      { label: 'Net migration', value: '−268,000', year: '2025', confidence: 'estimate', note: 'United Nations figure of arrivals minus departures, as published by the World Bank. China publishes no full official figure.', source: WB_MIG },
       { label: 'Median age', value: '40.8 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. China is ageing very fast after decades of birth limits.', source: FACTBOOK },
     ],
     bars: [
@@ -61,7 +61,7 @@ export const population: StatSection[] = [
         year: '2025',
         confidence: 'estimate',
         source: WB_AGE,
-        note: 'World Bank estimate. The statistics office counts 23.0% aged 60 or over and 15.9% aged 65 or over at the end of 2025.',
+        note: 'World Bank figure. The statistics office counts 23.0% aged 60 or over and 15.9% aged 65 or over at the end of 2025.',
         segments: [
           { label: 'Under 15', value: 15.4, color: '#7da64a' },
           { label: '15–64', value: 69.7, color: '#c98b3a' },
@@ -112,7 +112,7 @@ export const population: StatSection[] = [
         confidence: 'estimate',
         pie: true,
         source: PEW_RELIGION,
-        note: 'Pew Research estimate of religious identity. Many people who say they have no religion still take part in folk customs and ancestor rites; other surveys count about a fifth as folk believers. The Party is officially atheist and allows only registered religious bodies. Government and independent counts of believers differ.',
+        note: 'Pew Research figure of religious identity. Many people who say they have no religion still take part in folk customs and ancestor rites; other surveys count about a fifth as folk believers. The Party is officially atheist and allows only registered religious bodies. Government and independent counts of believers differ.',
         segments: [
           { label: 'Christian', value: 1.8, color: '#a8a27a', icon: 'christian' },
           { label: 'Muslim', value: 1.8, color: '#2f6b5a', icon: 'muslim' },
@@ -124,7 +124,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '846,000 (0.06%)', year: '2020', confidence: 'official', note: 'Foreign nationals on the mainland in the 2020 census. Residents from Hong Kong, Macau and Taiwan are counted separately and not included.', source: CENSUS_FOREIGN },
-      { label: 'Born abroad', value: '1.6 M (0.1%)', year: '2024', confidence: 'estimate', note: 'UN estimate of residents born outside mainland China; it includes many born in Hong Kong, Macau or abroad to Chinese families.', source: WB_BORN },
+      { label: 'Born abroad', value: '1.6 M (0.1%)', year: '2024', confidence: 'estimate', note: 'UN figure of residents born outside mainland China; it includes many born in Hong Kong, Macau or abroad to Chinese families.', source: WB_BORN },
       { label: 'Largest foreign group', value: 'Myanmar citizens', year: '2020', confidence: 'official', note: '351,248 people, many living in Yunnan along the border.', source: CENSUS_FOREIGN },
     ],
     items: [

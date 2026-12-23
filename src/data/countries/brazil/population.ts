@@ -9,10 +9,10 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. The 2022 census counted 203.1 million.' },
 { label: 'Births minus deaths', value: '+1,078,000', year: '2024', note: 'Births of 12.1 and deaths of 7.1 per 1,000 people. The gap is narrowing as families get smaller.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=BR' } },
-{ label: 'Net migration', value: '−217,000', year: '2025', note: 'More people left than arrived. A modelled international estimate.', confidence: 'estimate', source: { name: 'World Bank / UN population estimates', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=BR' } },
+{ label: 'Net migration', value: '−217,000', year: '2025', note: 'More people left than arrived. A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN population figures', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=BR' } },
 { label: 'Median age', value: '35.4 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: Brazil', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json' } },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 19.4, color: '#7da64a' },
 { label: '15–64', value: 69.1, color: '#c98b3a' },
 { label: '65+', value: 11.5, color: '#8c3b2e' },
@@ -36,7 +36,7 @@ shared['Corruption'],
 { label: 'Brazilian citizens', value: 99.6, color: '#2f6b5a' },
 { label: 'Foreign nationals', value: 0.4, color: '#d9b23d' },
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate. The 2022 census found 57% Catholic and 27% evangelical among people aged 10 and over.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure. The 2022 census found 57% Catholic and 27% evangelical among people aged 10 and over.', segments: [
 { label: 'Christian', value: 80.7, color: '#8c3b2e', icon: 'christian' },
 { label: 'Buddhist', value: 0.1, color: '#c98b3a', icon: 'buddhist' },
 { label: 'Other religions', value: 5.7, color: '#9a7f6a', icon: 'other' },

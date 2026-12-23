@@ -2,8 +2,8 @@ import type { StatSection } from '../../types';
 import { shared } from './shared';
 
 export const population: StatSection[] = [
-{ title: 'Census', stats: [{ ...shared['Population'], note: 'World Bank mid-year figure.' }, { label: 'Births minus deaths', value: '+1.22 million', year: '2024', note: 'Births of 15.5 and deaths of 6.2 per 1,000 people.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=MX' } }, { label: 'Net migration', value: '−108,000', year: '2025', note: 'More people left than arrived. An international estimate.', confidence: 'estimate', source: { name: 'World Bank / UN net migration', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=MX' } }, { label: 'Median age', value: '31 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: Mexico', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json' } }], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=MX' }, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Census', stats: [{ ...shared['Population'], note: 'World Bank mid-year figure.' }, { label: 'Births minus deaths', value: '+1.22 million', year: '2024', note: 'Births of 15.5 and deaths of 6.2 per 1,000 people.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=MX' } }, { label: 'Net migration', value: '−108,000', year: '2025', note: 'More people left than arrived. An international figure.', confidence: 'estimate', source: { name: 'World Bank / UN net migration', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=MX' } }, { label: 'Median age', value: '31 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: Mexico', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json' } }], bars: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=MX' }, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 24.1, color: '#7da64a' },
 { label: '15–64', value: 67.4, color: '#c98b3a' },
 { label: '65+', value: 8.5, color: '#8c3b2e' }
@@ -13,14 +13,14 @@ export const population: StatSection[] = [
 { title: 'Safety & fairness', stats: [shared['Murder rate'], shared['Rich–poor gap'], shared['House price rise'], shared['Corruption']] },
 { title: 'Peoples', intro: 'Most Mexicans have mixed Indigenous and European roots. Millions speak an Indigenous language, with Nahuatl and Maya the largest.', bars: [
 { title: 'Residents by citizenship', confidence: 'estimate', source: { name: 'INEGI 2020 census, via Wikipedia: Immigration to Mexico', url: 'https://en.wikipedia.org/wiki/Immigration_to_Mexico' }, note: 'No comparable figure: the 2020 census asked where people were born, not their citizenship.', segments: [] },
-{ title: 'Religion', pie: true, year: '2020', confidence: 'estimate', source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate. The 2020 census counted 77.7% as Catholic. There is no official church.', segments: [
+{ title: 'Religion', pie: true, year: '2020', confidence: 'estimate', source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure. The 2020 census counted 77.7% as Catholic. There is no official church.', segments: [
 { label: 'Christian', value: 89.2, color: '#8c3b2e', icon: 'christian' },
 { label: 'No religion', value: 10.6, color: '#c9b99a', icon: 'none' },
 { label: 'Other religions', value: 0.2, color: '#9a7f6a', icon: 'other' }
 ] }
 ], stats: [
 { label: 'Foreign residents', value: 'No comparable figure', note: 'The census does not ask citizenship. About 1.2 million residents were born abroad (2020), many of them Mexican citizens born in the United States.', confidence: 'official' },
-{ label: 'Born abroad', value: '1.7 M (1.3%)', year: '2024', note: 'International estimate. The 2020 census counted 1,212,252.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=MX' } },
+{ label: 'Born abroad', value: '1.7 M (1.3%)', year: '2024', note: 'International figure. The 2020 census counted 1,212,252.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=MX' } },
 { label: 'Largest foreign group', value: 'USA, 797,000', year: '2020', note: 'Residents born in the United States, many of them children of Mexican parents.', confidence: 'official', source: { name: 'INEGI 2020 census, via Wikipedia: Immigration to Mexico', url: 'https://en.wikipedia.org/wiki/Immigration_to_Mexico' } }
 ], items: [
 { name: 'United States', detail: '797,000 born there (2020)' },

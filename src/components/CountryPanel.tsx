@@ -418,7 +418,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
           <div className="stat system-row"><span aria-hidden /><span className="stat-label">System</span><span className="stat-value">{p.system}</span></div>
         )}
         <div className="ruler">
-          <LeaderCard leader={p.headOfState} />
+          {/* One card when the same person holds both offices */}
+          {p.headOfState.name !== p.headOfGovernment.name && <LeaderCard leader={p.headOfState} />}
           <LeaderCard leader={p.headOfGovernment} detail={p.headOfGovernment.party} />
         </div>
         {p.power && (

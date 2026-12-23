@@ -5,10 +5,10 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. The Census Bureau counted about 342 million on 1 July 2026.' },
 { label: 'Births minus deaths', value: '+556,000', year: '2024', note: '3.63 million births minus 3.07 million deaths.', confidence: 'official', source: { name: 'CDC National Center for Health Statistics, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
-{ label: 'Net migration', value: '−28,000', year: '2026', note: 'Arrivals minus departures in the year to 1 July 2026 (Census Bureau estimate): slightly more people left than came, after +1.3 million the year before.', confidence: 'estimate', source: { name: 'US Census Bureau population estimates, December 2026, via Anadolu', url: 'https://aa.com.tr/en/americas/us-population-growth-slows-to-015-as-net-international-migration-turns-negative/4163208' } },
-{ label: 'Median age', value: '39.4 years', year: '2025', note: 'Half the people are older. Young for a rich country.', confidence: 'official', source: { name: 'US Census Bureau estimates, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
+{ label: 'Net migration', value: '−28,000', year: '2026', note: 'Arrivals minus departures in the year to 1 July 2026 (Census Bureau figure): slightly more people left than came, after +1.3 million the year before.', confidence: 'estimate', source: { name: 'US Census Bureau population figures, December 2026, via Anadolu', url: 'https://aa.com.tr/en/americas/us-population-growth-slows-to-015-as-net-international-migration-turns-negative/4163208' } },
+{ label: 'Median age', value: '39.4 years', year: '2025', note: 'Half the people are older. Young for a rich country.', confidence: 'official', source: { name: 'US Census Bureau figures, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank estimates from UN projections.', segments: [
+{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank figures from UN projections.', segments: [
 { label: 'Under 15', value: 17.1, color: '#7da64a' },
 { label: '15–64', value: 64.5, color: '#c98b3a' },
 { label: '65+', value: 18.4, color: '#8c3b2e' },
@@ -32,7 +32,7 @@ shared['Corruption'],
 { label: 'US citizens', value: 92.8, color: '#2f6b5a' },
 { label: 'Foreign nationals', value: 7.2, color: '#d9b23d' },
 ] },
-{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew estimate of what people say they belong to. The Constitution forbids an official church.', segments: [
+{ title: 'Religion', year: '2020', confidence: 'estimate', pie: true, source: { name: 'Pew Research Center, Religious Composition by Country 2010–2020', url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/' }, note: 'Pew figure of what people say they belong to. The Constitution forbids an official church.', segments: [
 { label: 'Christian', value: 64.0, color: '#8c3b2e', icon: 'christian' },
 { label: 'Jewish', value: 1.7, color: '#4f6b7a', icon: 'jewish' },
 { label: 'Buddhist', value: 1.3, color: '#c98b3a', icon: 'buddhist' },
