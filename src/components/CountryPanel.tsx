@@ -8,7 +8,6 @@ import { useIndicators } from '../hooks/useIndicators';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
-import { Crown } from './Crown';
 import { hasQuadrant, PartyQuadrant } from './PartyQuadrant';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
@@ -395,6 +394,12 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const govSeats = p.parliament.parties.filter((x) => x.inGovernment).reduce((a, x) => a + x.seats, 0);
   const majority = Math.floor(p.parliament.seats / 2) + 1;
   // Party details live on the compass's cards; the list keeps them only where there is no compass
+  // The government's parties in their own box, then the rest, each from the most seats down
+  const bench = (inGovernment: boolean) => p.parliament.parties.filter((x) => !!x.inGovernment === inGovernment).sort((a, b) => b.seats - a.seats);
+  const benches = [
+    { name: govSeats < majority ? 'Minority government' : 'Government', inGovernment: true, parties: bench(true) },
+    { name: 'Other parties', inGovernment: false, parties: bench(false) },
+  ].filter((x) => x.parties.length > 0);
   const compass = hasQuadrant(country.iso3, p.parliament.parties);
   return (
     <>
@@ -429,22 +434,26 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       <Fold title={p.parliament.name} count={p.parliament.parties.length}>
         <Hemicycle parties={p.parliament.parties} total={p.parliament.seats} />
         <p className="intro center">
-          {p.parliament.seats} seats · majority {majority} · government holds <b>{govSeats}</b>
-          {govSeats < majority ? ' (minority)' : ''}
+          {p.parliament.seats} seats · majority {majority}
           <br />Last election {p.parliament.lastElection} · next due {p.parliament.nextElection}
         </p>
-        <ul className="parties">
-          {p.parliament.parties.map((party) => (
-            <li key={party.short}>
-              <i style={{ background: party.color }} />
-              <span className="party-name">
-                <span>{party.name} {party.inGovernment && <em title="In government"><Crown /></em>}</span>
-                {!compass && <small>{party.ideology}</small>}
-              </span>
-              <b>{party.seats}</b>
-            </li>
-          ))}
-        </ul>
+        {benches.map(({ name, inGovernment, parties }) => (
+          <div key={name} className={`bench${inGovernment ? ' gov' : ''}`}>
+            <h4><span>{name}</span>{parties.length > 1 && <span>{parties.reduce((a, x) => a + x.seats, 0)}</span>}</h4>
+            <ul className="parties">
+              {parties.map((party) => (
+                <li key={party.short}>
+                  <i style={{ background: party.color }} />
+                  <span className="party-name">
+                    <span>{party.name}</span>
+                    {!compass && <small>{party.ideology}</small>}
+                  </span>
+                  <b>{party.seats}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </Fold>
 
       {compass && (
