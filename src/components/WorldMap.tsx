@@ -18,7 +18,7 @@ import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compar
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
 import { loadZones, zoneTint, type TimeZone } from '../data/timezones';
-import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
+import { hasPerCapita, isShare, isTrivia, layerKey, type ShareView, TRIVIA, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, MEGAREGIONS, type Megaregion } from '../data/density';
@@ -272,6 +272,9 @@ interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: 
 
 interface PerCapita { on: boolean; set: (on: boolean) => void }
 
+/** The views of a layer measured in % of GDP. */
+const SHARE_VIEWS: [ShareView, string][] = [['share', '% of GDP'], ['total', 'Total'], ['perCapita', 'Per capita']];
+
 /**
  * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
  * any map mode. A category with extras is shown even before it has a map mode of its own.
@@ -291,14 +294,15 @@ interface Comparing {
 }
 
 /** A layer's name in the compare chips. */
-const layerName = (id: MapMode['id'], perCapita: boolean) =>
-  `${MAP_MODES.find((m) => m.id === id)!.label}${perCapita && hasPerCapita(id) ? ' per capita' : ''}`;
+const layerName = (id: MapMode['id'], perCapita: boolean, view: ShareView) =>
+  `${MAP_MODES.find((m) => m.id === id)!.label}${(isShare(id) ? view === 'perCapita' : perCapita && hasPerCapita(id)) ? ' per capita' : ''}`;
 
-function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: {
+function MapModes({ mode, onMode, pick, perCapita, shareView, extras = {}, lit, compare }: {
   mode: MapMode['id'];
   onMode: (m: MapMode['id']) => void;
   pick: BeltPick;
   perCapita: PerCapita;
+  shareView: { value: ShareView; set: (v: ShareView) => void };
   extras?: CategoryExtras;
   /** Categories with pins switched on, which get the same gold pip as the current layer's */
   lit?: Set<LayerCategoryId>;
@@ -307,7 +311,8 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
   const data = useIndicators();
   const money = useMoney();
   const energy = useEnergy();
-  const layer = layerKey(mode, perCapita.on);
+  const layer = layerKey(mode, perCapita.on, shareView.value);
+  const shares = isShare(mode) || (compare.second !== null && isShare(compare.second));
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit ?? TRIVIA[mode].unit : TRIVIA[mode].unit) : layerIndicator(data, layer)?.unit) : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
@@ -335,7 +340,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
       </div>
       {compare.on && (
         <CompareBar
-          names={[layerName(mode, perCapita.on), compare.second && layerName(compare.second, perCapita.on)]}
+          names={[layerName(mode, perCapita.on, shareView.value), compare.second && layerName(compare.second, perCapita.on, shareView.value)]}
           slot={compare.slot}
           onSlot={compare.setSlot}
           onStop={compare.stop}
@@ -379,6 +384,13 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
           {unit === 'perPerson' && <span className="legend-unit">per capita</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+        </div>
+      )}
+      {shares && (
+        <div className="share-views" role="radiogroup" aria-label="Shown as">
+          {SHARE_VIEWS.map(([v, label]) => (
+            <button key={v} role="radio" aria-checked={shareView.value === v} onClick={() => shareView.set(v)}>{label}</button>
+          ))}
         </div>
       )}
       {(snap || hasPerCapita(mode) || (compare.second && hasPerCapita(compare.second))) && (
@@ -528,13 +540,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   const mode = god ? modeChoice : 'political';
   /** Curiosity layers: totals, or per million people (kg a head for chocolate) */
   const [perCapita, setPerCapita] = useState(false);
-  const layer = layerKey(mode, perCapita);
+  /** Layers in % of GDP: the share, or the money behind it */
+  const [shareView, setShareView] = useState<ShareView>('share');
+  const layer = layerKey(mode, perCapita, shareView);
   const data = useIndicators();
   /** Two layers at once (God mode): the second layer, and which of the two the next pick changes */
   const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; perCapitaBefore: boolean } | null>(null);
   const compareOn = god && comparing !== null;
   const second = compareOn ? comparing.second : null;
-  const secondLayer = second ? layerKey(second, perCapita) : null;
+  const secondLayer = second ? layerKey(second, perCapita, shareView) : null;
   const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
   // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
   const [graph, setGraph] = useState(() => window.innerWidth >= 700);
@@ -1206,7 +1220,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             setSlot: (slot) => comparing && setComparing({ ...comparing, slot }),
             showGraph: (on) => setGraph(on),
           }}
-          perCapita={{ on: perCapita, set: setPerCapita }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
+          perCapita={{ on: perCapita, set: setPerCapita }} shareView={{ value: shareView, set: setShareView }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
