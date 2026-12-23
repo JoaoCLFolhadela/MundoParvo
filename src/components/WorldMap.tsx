@@ -264,7 +264,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
           {gdp && <><dt>GDP per capita</dt><dd>{text('gdpPerCapita', gdp.value, 'eur')}</dd></>}
         </dl>
       )}
-      {profile && <em className="glance-cta">{opens ? 'Click to open the ledger' : 'Ledger: Land maps only'}</em>}
+      {profile && opens && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
 }
