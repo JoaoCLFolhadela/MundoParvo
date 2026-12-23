@@ -78,6 +78,7 @@ button { font: inherit; cursor: pointer; }
 .sphere-edge { fill: none; stroke: #1d2b2d; stroke-width: calc(2px / var(--k, 1)); }
 .country { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
 .country:hover { fill: var(--hover); }
+.antarctica { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); }
 .selected-outline { stroke-width: calc(2px / var(--k, 1)); }
 .selected-glow { stroke-width: calc(7px / var(--k, 1)); stroke-opacity: 0.35; stroke-linejoin: round; }
 .city text {

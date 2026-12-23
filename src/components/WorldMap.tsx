@@ -681,7 +681,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
+  const { features, paths, antarctica, path, graticule, outline, projection, borders } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
@@ -692,6 +692,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     return {
       features,
       paths: features.map((f) => p(f) ?? ''),
+      // Drawn as bare land: no nation, so nothing to hover, open or colour by a figure
+      antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
       graticule: p(GRATICULE) ?? '',
       // Every border as one path, redrawn above the density picture so nations stay readable under the ink
@@ -1067,6 +1069,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
+            <path d={antarctica} className="antarctica" pointerEvents="none" fill={density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
