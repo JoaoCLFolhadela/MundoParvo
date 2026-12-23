@@ -399,6 +399,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
     { name: govSeats < majority ? 'Minority government' : 'Government', inGovernment: true, parties: bench(true) },
     { name: 'Other parties', inGovernment: false, parties: bench(false) },
   ].filter((x) => x.parties.length > 0);
+  // Seats no listed party holds, so that the boxes add up to the total in the half-circle
+  const unlisted = p.parliament.seats - p.parliament.parties.reduce((a, x) => a + x.seats, 0);
   // Party details live on the compass's cards; the list keeps them only where there is no compass
   const compass = hasQuadrant(country.iso3, p.parliament.parties);
   return (
@@ -436,7 +438,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
         <Hemicycle parties={p.parliament.parties} total={p.parliament.seats} majority={majority} />
         {benches.map(({ name, inGovernment, parties }) => (
           <div key={name} className={`bench${inGovernment ? ' gov' : ''}`}>
-            <h4><span>{name}</span>{parties.length > 1 && <span>{parties.reduce((a, x) => a + x.seats, 0)}</span>}</h4>
+            {/* With no government (an appointed council), there is nothing to set the rest apart from */}
+            {govSeats > 0 && <h4><span>{name}</span>{parties.length > 1 && <span>{parties.reduce((a, x) => a + x.seats, 0) + (inGovernment ? 0 : unlisted)}</span>}</h4>}
             <ul className="parties">
               {parties.map((party) => (
                 <li key={party.short}>
@@ -448,6 +451,13 @@ function PoliticsView({ country }: { country: CountryProfile }) {
                   <b>{party.seats}</b>
                 </li>
               ))}
+              {!inGovernment && unlisted > 0 && (
+                <li>
+                  <i style={{ background: '#ccc' }} />
+                  <span className="party-name"><span>Other or vacant seats</span></span>
+                  <b>{unlisted}</b>
+                </li>
+              )}
             </ul>
           </div>
         ))}
