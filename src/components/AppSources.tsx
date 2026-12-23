@@ -37,6 +37,8 @@ const OTHER: Row[] = [
   ['Cities', NATURAL_EARTH],
   ['Local clocks', { name: 'IANA time zone database', url: 'https://www.iana.org/time-zones' }],
   ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }],
+  ['Spacecraft, stars and galaxies', WIKIPEDIA],
+  ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
   ['Rank laurel art', { name: 'Dalovar on Wikimedia Commons, CC0', url: 'https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg' }],
 ];
 
