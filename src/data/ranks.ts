@@ -65,6 +65,10 @@ export function standing(p: Progress) {
     tabs: { have: p.tabs.filter((t) => t.split(':')[0] in countries).length, of: lands * TABS_PER_COUNTRY },
     layers: { have: p.layers.filter((l) => LAYERS.has(l)).length, of: LAYERS.size },
   };
+  // Explored: opened, with every tab read. A country on the way there already earns its part of the points.
+  const read = new Map<string, number>();
+  for (const t of p.tabs) read.set(t.split(':')[0], (read.get(t.split(':')[0]) ?? 0) + 1);
+  const explored = Object.keys(countries).filter((id) => p.seen.includes(id) && read.get(id) === TABS_PER_COUNTRY).length;
   const points =
     done.countries.have * POINTS.country +
     done.tabs.have * POINTS.tab +
@@ -80,5 +84,5 @@ export function standing(p: Progress) {
   const next = RANKS[index + 1] && !RANKS[index + 1].locked ? { ...RANKS[index + 1], mark: marks[index + 1] } : undefined;
   /** How far from the last rank's mark to the next one's, 0–1 */
   const progress = next ? Math.max(0, (points - marks[index]) / (next.mark - marks[index])) : 1;
-  return { points, marks, progress, done: { ...done, quiz: p.correct.length }, index, rank: RANKS[index], next };
+  return { points, marks, progress, done: { ...done, explored, quiz: p.correct.length }, index, rank: RANKS[index], next };
 }

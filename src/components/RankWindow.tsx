@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useExplorer } from '../hooks/useExplorer';
-import { POINTS, RANKS, standing } from '../data/ranks';
+import { POINTS, RANKS, standing, TABS_PER_COUNTRY } from '../data/ranks';
 import { ROUND, SECONDS } from '../data/quiz';
 import { Quiz } from './Quiz';
 import { RankMedal } from './RankMedal';
@@ -29,10 +29,9 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
   const [look, setLook] = useState<number | null>(null);
   const seen = look ?? index;
   const earn: [label: string, have: string, each: number][] = [
-    ['Countries opened', `${done.countries.have} of ${done.countries.of}`, POINTS.country],
-    ['Ledger tabs read', `${done.tabs.have} of ${done.tabs.of}`, POINTS.tab],
-    ['Map layers tried', `${done.layers.have} of ${done.layers.of}`, POINTS.layer],
-    ['Questions answered right', number(done.quiz), POINTS.answer],
+    ['Countries explored', `${done.explored} of ${done.countries.of}`, POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
+    ['Maps explored', `${done.layers.have} of ${done.layers.of}`, POINTS.layer],
+    ['Trivia', number(done.quiz), POINTS.answer],
   ];
 
   return (
