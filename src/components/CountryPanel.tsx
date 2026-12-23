@@ -15,6 +15,7 @@ import { useMoney } from '../hooks/useCurrency';
 import { convertText } from '../data/money';
 import { ledgerStats } from '../data/ledgerStats';
 import { RankLaurel } from './RankLaurel';
+import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { ReligionToken } from './ReligionIcons';
@@ -264,10 +265,13 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
           <>
             <p>{detail}</p>
             {extraOpen}
-            <span className="heritage-credit">
-              Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a>
-              {wiki && <> · <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
-            </span>
+            {(mustCredit(imageCredit) || wiki) && (
+              <span className="heritage-credit">
+                {mustCredit(imageCredit) && <>Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a></>}
+                {mustCredit(imageCredit) && wiki && ' · '}
+                {wiki && <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a>}
+              </span>
+            )}
           </>
         )}
       </figcaption>
@@ -373,7 +377,7 @@ function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
         {leader.portrait && (
           <figure>
             <img src={leader.portrait} alt={`Portrait of ${leader.name}`} />
-            {leader.portraitCredit && <figcaption>{leader.portraitCredit}</figcaption>}
+            {mustCredit(leader.portraitCredit) && <figcaption>{leader.portraitCredit}</figcaption>}
           </figure>
         )}
         <div>
@@ -576,7 +580,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
           <small className="course">{p.label}</small>
           <strong>{p.name}</strong>
           <p>{p.detail.replace(/\.?$/, '.')}</p>
-          {p.imageCredit && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
+          {mustCredit(p.imageCredit) && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
         </figcaption>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
       </figure>
