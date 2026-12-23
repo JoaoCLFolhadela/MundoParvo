@@ -8,6 +8,16 @@ Read this before opening source files, then open only what your task needs. Vite
 
 `src/App.tsx` holds the selected country and the open windows. It renders `WorldMap` and `CountryPanel` (the "ledger"), plus Trends, Rank/quiz and Settings windows. Escape closes the top-most one. `src/hooks/useExplorer.ts` holds what the visitor has seen, their rank and Observer/God mode (kept in localStorage).
 
+## Space (`src/space/`)
+
+Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with the map; the rest loads on the way out.
+
+- `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number. `SpaceView.tsx` draws each frame, places the names and shows the cards.
+- `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`.
+- Drawing: `globe.ts` (Earth), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
+- What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`). Shown only at the Earth itself (`atEarth`).
+- Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
+
 ## World map (`components/WorldMap.tsx`)
 
 In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends and `MapModes` (the God mode layer picker), `WorldMap` itself, then one component per map layer and popup card.
@@ -42,10 +52,6 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 `Section` and `StatRow` draw most rows. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
-
-## View from space (`src/space/`)
-
-`SpaceGate` ships with the map and only listens; the rest loads on the first zoom past the whole world. `SpaceView` draws the stops (`levels.ts`, `flight.ts`). What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk, one WebGL point each), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`).
 
 ## Country data (`src/data/`)
 

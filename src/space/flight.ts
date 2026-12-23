@@ -9,7 +9,7 @@ export const FULL = 0.35;
 /** Where the clouds are thickest: the map and space swap places behind them here */
 export const SWAP = 0.43;
 /** As far out as it goes: the oldest light */
-export const FAR = 6;
+export const FAR = 7;
 /** Out of the clouds: from here on the fingers are in charge */
 const CLEAR = 0.52;
 /** Zooming in from space below this heads home */
@@ -50,8 +50,12 @@ export class Flight {
   private aim: number | null = null;
   private pace = 0;
   private outwards = true;
-  /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
+  /** Where on screen the last zoom in was aimed, or null if it came from a button */
+  pointer: { x: number; y: number } | null = null;
+  /** The close-up we can go down to is the Earth, with the map under it. Another planet or a moon has no map */
+  grounded = true;
   private pushed = 0;
+  /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
   private low = 0;
   private high = 1;
 
@@ -60,9 +64,10 @@ export class Flight {
   }
 
   /** Zooming out is positive. */
-  push(d: number) {
+  push(d: number, x: number, y: number) {
     if (this.failed || !d) return;
     this.pushed = performance.now();
+    this.pointer = d < 0 ? { x, y } : null;
     if (this.goal > 1) this.low = 1;
     else if (this.goal < 1) this.high = 1;
     this.idle = 0;
@@ -73,7 +78,7 @@ export class Flight {
       this.wanted = Math.max(0, Math.min(FULL, this.wanted + d));
       return;
     }
-    this.goal = Math.max(this.low, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
+    this.goal = Math.max(this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
     if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
     else if (this.goal < TURN_BACK) this.heading = 'home';
   }
@@ -86,7 +91,11 @@ export class Flight {
   /** On to the next stop out (1) or back in (-1). In from the Earth is home. */
   step(by: 1 | -1) {
     const to = (this.aim ?? Math.round(this.goal)) + by;
-    if (to < 1) return this.home();
+    this.pointer = null;
+    if (to < 1) {
+      if (this.grounded) this.home();
+      return;
+    }
     this.heading = null;
     this.idle = PAUSE_MS;
     this.aim = Math.min(FAR, to);
@@ -107,8 +116,9 @@ export class Flight {
       this.pace = 0;
       return;
     }
-    // Sets off gently and arrives gently
-    this.pace += (left * SETTLE * SETTLE - 2 * SETTLE * this.pace) * dt;
+    // Sets off gently and arrives gently. The last leg shows the most, so it takes its time
+    const settle = this.goal > FAR - 1 ? SETTLE * 0.5 : SETTLE;
+    this.pace += (left * settle * settle - 2 * settle * this.pace) * dt;
     this.goal += this.pace * dt;
   }
 
@@ -129,7 +139,9 @@ export class Flight {
     if (this.heading === 'out') {
       if (!held && this.goal < 1) this.goal = Math.min(1, this.goal + dt / OUT_MS);
     } else if (this.heading === 'home') {
-      if (!held) this.goal = Math.max(0, this.goal - (dt / HOME_MS) * (this.t > 1 ? 3 + 5 * (this.t - 1) : 1));
+      // From another planet the way home first leads out, until the Earth is what lies below (see SpaceView)
+      if (!this.grounded) this.goal = Math.min(3, this.goal + dt / 900);
+      else if (!held) this.goal = Math.max(0, this.goal - (dt / HOME_MS) * (this.t > 1 ? 3 + 5 * (this.t - 1) : 1));
     } else if (this.goal >= 1 && this.t >= FULL) {
       this.settle(dt);
     } else if (this.t >= FULL) {

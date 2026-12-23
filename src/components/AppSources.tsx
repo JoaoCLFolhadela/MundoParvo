@@ -42,6 +42,8 @@ const OTHER: Row[] = [
   ['Space junk', { name: 'ESA Space Environment Report', url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026' }],
   ['Space incidents, belts and auroras', WIKIPEDIA],
   ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
+  ['Planet surfaces', { name: 'Solar System Scope, CC BY 4.0, colours changed', url: 'https://www.solarsystemscope.com/textures/' }],
+  ['Moon surfaces', { name: 'NASA and USGS Astrogeology', url: 'https://svs.gsfc.nasa.gov/4720/' }],
   ['Rank laurel art', { name: 'Dalovar on Wikimedia Commons, CC0', url: 'https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg' }],
 ];
 
