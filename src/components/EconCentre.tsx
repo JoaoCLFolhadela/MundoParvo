@@ -181,26 +181,14 @@ function ShareRows({ rows }: { rows: CentrePoint['top'] }) {
   );
 }
 
-/** The date's three largest economies; hover (or a tap on a phone) lays the whole top ten over the story. */
+/** The date's three largest economies; "More" adds the next seven. */
 function Shares({ p, more }: { p: CentrePoint; more: boolean }) {
   const [open, setOpen] = useState(false);
-  const head = <span className="share-head">Share of world output{p.rough && ', rough estimate'}</span>;
-  if (!more) return <div>{head}<ShareRows rows={p.top.slice(0, 3)} /></div>;
   return (
-    <div
-      className="centre-top"
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(true); }}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOpen(false); }}
-      onClick={(e) => { if ((e.nativeEvent as PointerEvent).pointerType !== 'mouse') setOpen((o) => !o); }}
-    >
-      <div className="share-line">{head}<button aria-expanded={open}>Top 10</button></div>
-      <ShareRows rows={p.top.slice(0, 3)} />
-      {open && (
-        <div className="centre-all">
-          <div className="share-line">{head}<button aria-expanded>Less</button></div>
-          <ShareRows rows={p.top} />
-        </div>
-      )}
+    <div>
+      <span className="share-head">Share of world output{p.rough && ', rough estimate'}</span>
+      <ShareRows rows={open ? p.top : p.top.slice(0, 3)} />
+      {more && <button className="centre-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Less' : 'More'}</button>}
     </div>
   );
 }

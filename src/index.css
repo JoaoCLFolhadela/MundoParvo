@@ -1401,14 +1401,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .centre-shares dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
 .centre-shares i { width: var(--share); height: 7px; background: #7d1a10; transition: width 0.25s ease; }
 .centre-card .share-head { font-size: 0.78rem; color: var(--ink-soft); }
-.share-line { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.15rem; }
-.share-line button { padding: 0; font-family: var(--display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #6b2a1d; background: none; border: 0; }
-.centre-top { position: relative; cursor: pointer; }
-/* The whole list, set tighter, takes the place of the story: title, year and arrows stay in reach */
-.centre-all { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-top: 6px; background: var(--parchment); }
-.centre-all .centre-shares { row-gap: 0; font-size: 0.86rem; line-height: 1.13; }
-.centre-all .centre-shares i { height: 6px; }
-.map-tooltip.centre-card span { font-style: normal; }
+.map-tooltip.centre-card span, .centre-card dt { font-style: normal; }
+.centre-card .share-head { display: block; margin-bottom: 0.15rem; }
+.centre-more { margin-top: 0.3rem; padding: 0 0 1px; font-family: var(--body); font-size: 0.9rem; font-style: italic; color: #6b2a1d; background: none; border: 0; border-bottom: 1px dashed currentColor; }
 .centre-card .centre-source { font-size: 0.8rem !important; }
 .centre-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.5rem; border-top: 1px solid rgba(122,90,34,0.35); }
 .centre-foot button, .centre-foot .landmark-wiki { align-self: auto; padding: 0.15rem 0; font-family: var(--display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #6b2a1d; text-decoration: none; background: none; border: 0; }
@@ -1417,9 +1412,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .map-tooltip.centre-card.docked { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62dvh; }
   .centre-card.docked .centre-body .centre-why { min-height: 5em; }
   .centre-when button { padding: 0.65rem 0.4rem; font-size: 0.82rem; }
+  .centre-more { font-size: 0.95rem; margin-top: 0.45rem; }
   .centre-foot button, .centre-foot .landmark-wiki { padding: 0.45rem 0; font-size: 0.74rem; }
-  .share-line button { font-size: 0.74rem; }
-  .centre-all { padding-top: 0; }
 }
 
 /* ---------- Rank and quiz ---------- */
