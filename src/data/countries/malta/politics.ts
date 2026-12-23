@@ -17,7 +17,7 @@ export const politics: Politics = {
     name: 'Myriam Spiteri Debono',
     since: '4 April 2024',
     portrait: spiteriPortrait,
-    portraitCredit: '© European Union 2024 (European Parliament), via Wikimedia Commons',
+    portraitCredit: '© European Union 2024, reuse with attribution, via Wikimedia Commons',
     bio: 'A lawyer and former Speaker of the House (2022–2024), she was elected President by a unanimous vote of Parliament in March 2024, and is the third woman to hold the office. She sat in Parliament for the Labour Party from 2013 and holds office as President for a five-year term.',
     wiki: 'https://en.wikipedia.org/wiki/Myriam_Spiteri_Debono',
   },

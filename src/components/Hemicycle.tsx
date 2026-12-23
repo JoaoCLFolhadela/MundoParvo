@@ -1,7 +1,7 @@
 import type { Party } from '../data/types';
 
-/** Parliament seat chart: seats laid out in concentric half-rings, filled left to right by party. */
-export function Hemicycle({ parties, total }: { parties: Party[]; total: number }) {
+/** Parliament seat chart: seats laid out in concentric half-rings, filled left to right by party, with the total and the majority in the middle. */
+export function Hemicycle({ parties, total, majority }: { parties: Party[]; total: number; majority: number }) {
   const rows = 8;
   const inner = 40;
   const outer = 100;
@@ -27,10 +27,13 @@ export function Hemicycle({ parties, total }: { parties: Party[]; total: number 
   });
 
   return (
-    <svg className="hemicycle" viewBox="-108 -108 216 114" role="img" aria-label="Seats by party">
+    <svg className="hemicycle" viewBox="-108 -108 216 114" role="img" aria-label={`Seats by party: ${total} seats, ${majority} for a majority`}>
       {seats.map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={3.1} fill={colours[i] ?? '#ccc'} stroke="#3a2a14" strokeWidth={0.4} />
       ))}
+      <text y={-13} textAnchor="middle" className="hemicycle-total">{total}</text>
+      <text y={-4} textAnchor="middle">seats</text>
+      <text y={4.5} textAnchor="middle">{majority} for a majority</text>
     </svg>
   );
 }

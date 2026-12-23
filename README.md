@@ -3,7 +3,7 @@
 A simple, game-styled world map for checking up-to-date country statistics.
 Click a country to open its ledger with five sections: **Economy**, **Politics**, **Population**, **Land** (geography) and **Culture**, plus a **Fact of the day** that changes daily.
 
-Portugal is the first fully charted nation. Other countries open an "uncharted" ledger for now.
+Countries not yet charted open an "uncharted" ledger for now.
 
 ## Simple first, God mode later
 
@@ -47,6 +47,9 @@ projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live i
 
 `npm run energy` downloads electricity and energy series and each country's power mix (Our World in Data,
 CC BY 4.0) and the nuclear reactor list (GeoNuclearData, ODbL) into `src/data/generated/energy.json`.
+
+`npm run parties` downloads the party positions behind the Politics tab's Political compass (Chapel Hill
+Expert Survey) and matches them to the ledger's parties. Run it after adding or renaming a party.
 
 ## Refresh everything
 

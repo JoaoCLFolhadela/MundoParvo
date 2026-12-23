@@ -8,7 +8,10 @@ export interface CentrePoint {
   at: [number, number];
   /** The ten largest economies, by today's borders, with their per cent of world output */
   top: [string, number][];
-  /** Early dates, built from broad regional estimates */
+  /**
+   * Early dates: broad regional estimates, smaller countries getting a slice of their region's output by
+   * population. Kept for the record only; estimates are never labelled in the UI.
+   */
   rough?: boolean;
   why: string;
   source: { name: string; url: string };

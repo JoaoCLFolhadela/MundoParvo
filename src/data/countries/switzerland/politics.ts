@@ -10,7 +10,7 @@ const PARLIAMENT: Source = {
 const parmelin = {
   since: '1 January 2026',
   portrait: parmelinPortrait,
-  portraitCredit: 'Schweizerische Bundeskanzlei, via Wikimedia Commons (File:Guy Parmelin (2026) (cropped).jpg)',
+  portraitCredit: 'Schweizerische Bundeskanzlei, reuse with attribution, via Wikimedia Commons',
   bio: 'Farmer, winemaker and Swiss People’s Party (SVP) politician from Vaud. Federal Councillor since 2016 and head of the economy department; he was also President in 2021. The Federal Assembly elected Ignazio Cassis (FDP) as President for 2027 on 9 December 2026.',
   wiki: 'https://en.wikipedia.org/wiki/Guy_Parmelin',
 };

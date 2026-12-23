@@ -11,6 +11,7 @@
     "refresh": "node scripts/refresh.mjs",
     "data": "node scripts/fetch-indicators.mjs",
     "cities": "node scripts/fetch-cities.mjs",
+    "parties": "node scripts/fetch-parties.mjs",
     "scaffold": "node scripts/scaffold-shared.mjs",
     "gaps": "node scripts/data-gaps.mjs",
     "check": "node scripts/check-ledgers.mjs",

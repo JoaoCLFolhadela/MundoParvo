@@ -8,12 +8,14 @@ import { useIndicators } from '../hooks/useIndicators';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
+import { hasQuadrant, PartyQuadrant } from './PartyQuadrant';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
 import { useMoney } from '../hooks/useCurrency';
 import { convertText } from '../data/money';
 import { ledgerStats } from '../data/ledgerStats';
 import { RankLaurel } from './RankLaurel';
+import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { ReligionToken } from './ReligionIcons';
@@ -22,7 +24,6 @@ import { clockFor } from '../data/clock';
 import { formatKm2, isLandlocked, seaZoneRank, useSeaZones } from '../data/eez';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { useSheetDrag } from '../hooks/useSheetDrag';
-import { sourceTitle } from '../data/sourceTitle';
 import { societySections } from '../data/society';
 import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
@@ -263,10 +264,13 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
           <>
             <p>{detail}</p>
             {extraOpen}
-            <span className="heritage-credit">
-              Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a>
-              {wiki && <> · <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a></>}
-            </span>
+            {(mustCredit(imageCredit) || wiki) && (
+              <span className="heritage-credit">
+                {mustCredit(imageCredit) && <>Photo: <a href={imagePage} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{imageCredit}</a></>}
+                {mustCredit(imageCredit) && wiki && ' · '}
+                {wiki && <a href={wiki} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Wikipedia</a>}
+              </span>
+            )}
           </>
         )}
       </figcaption>
@@ -291,11 +295,11 @@ function VisitorLine({ v }: { v?: Visitors }) {
   );
 }
 
-/** Once the card is open: year and source (notes live in the Sources view) */
+/** Once the card is open: the year (source and notes live in the Sources view) */
 function VisitorDetail({ v }: { v: Visitors }) {
   return (
     <span className="heritage-visitors-detail">
-      {v.year} · <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{sourceTitle(v.source.name)}</a>
+      {v.year}
     </span>
   );
 }
@@ -372,7 +376,7 @@ function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
         {leader.portrait && (
           <figure>
             <img src={leader.portrait} alt={`Portrait of ${leader.name}`} />
-            {leader.portraitCredit && <figcaption>{leader.portraitCredit}</figcaption>}
+            {mustCredit(leader.portraitCredit) && <figcaption>{leader.portraitCredit}</figcaption>}
           </figure>
         )}
         <div>
@@ -389,6 +393,16 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const p = country.politics;
   const govSeats = p.parliament.parties.filter((x) => x.inGovernment).reduce((a, x) => a + x.seats, 0);
   const majority = Math.floor(p.parliament.seats / 2) + 1;
+  // The government's parties in their own box, then the rest, each from the most seats down
+  const bench = (inGovernment: boolean) => p.parliament.parties.filter((x) => !!x.inGovernment === inGovernment).sort((a, b) => b.seats - a.seats);
+  const benches = [
+    { name: 'Government', inGovernment: true, parties: bench(true) },
+    { name: 'Other parties', inGovernment: false, parties: bench(false) },
+  ].filter((x) => x.parties.length > 0);
+  // Seats no listed party holds, so that the boxes add up to the total in the half-circle
+  const unlisted = p.parliament.seats - p.parliament.parties.reduce((a, x) => a + x.seats, 0);
+  // Party details live on the compass's cards; the list keeps them only where there is no compass
+  const compass = hasQuadrant(country.iso3, p.parliament.parties);
   return (
     <>
 
@@ -419,26 +433,45 @@ function PoliticsView({ country }: { country: CountryProfile }) {
         )}
       </Fold>
 
-      <Fold title={p.parliament.name} count={p.parliament.parties.length}>
-        <Hemicycle parties={p.parliament.parties} total={p.parliament.seats} />
-        <p className="intro center">
-          {p.parliament.seats} seats · majority {majority} · government holds <b>{govSeats}</b>
-          {govSeats < majority ? ' (minority)' : ''}
-          <br />Last election {p.parliament.lastElection} · next due {p.parliament.nextElection}
-        </p>
-        <ul className="parties">
-          {p.parliament.parties.map((party) => (
-            <li key={party.short}>
-              <i style={{ background: party.color }} />
-              <span className="party-name">
-                <span>{party.name} {party.inGovernment && <em title="In government">♛</em>}</span>
-                <small>{party.ideology}</small>
-              </span>
-              <b>{party.seats}</b>
-            </li>
-          ))}
-        </ul>
+      <Fold title="Parliament" count={p.parliament.parties.length}>
+        {p.parliament.name !== 'Parliament' && <p className="intro center house">{p.parliament.name}</p>}
+        <Hemicycle parties={p.parliament.parties} total={p.parliament.seats} majority={majority} />
+        {benches.map(({ name, inGovernment, parties }) => (
+          <div key={name} className={`bench${inGovernment ? ' gov' : ''}`}>
+            {/* With no government (an appointed council), there is nothing to set the rest apart from */}
+            {govSeats > 0 && <h4><span>{name}</span>{parties.length > 1 && <span>{parties.reduce((a, x) => a + x.seats, 0) + (inGovernment ? 0 : unlisted)}</span>}</h4>}
+            <ul className="parties">
+              {parties.map((party) => (
+                <li key={party.short}>
+                  <i style={{ background: party.color }} />
+                  <span className="party-name">
+                    <span>{party.name}</span>
+                    {!compass && <small>{party.ideology}</small>}
+                  </span>
+                  <b>{party.seats}</b>
+                </li>
+              ))}
+              {!inGovernment && unlisted > 0 && (
+                <li>
+                  <i style={{ background: '#ccc' }} />
+                  <span className="party-name"><span>Other or vacant seats</span></span>
+                  <b>{unlisted}</b>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+        <dl className="elections">
+          <div><dt>Last election</dt><dd>{p.parliament.lastElection}</dd></div>
+          <div><dt>Next election</dt><dd>{p.parliament.nextElection}</dd></div>
+        </dl>
       </Fold>
+
+      {compass && (
+        <Fold title="Political compass" count={p.parliament.parties.length}>
+          <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={p.parliament.parties} />
+        </Fold>
+      )}
 
       <Fold title="Prevailing ideas" count={p.ideas.length}>
           {p.ideas.map((i) => (
@@ -569,7 +602,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
           <small className="course">{p.label}</small>
           <strong>{p.name}</strong>
           <p>{p.detail.replace(/\.?$/, '.')}</p>
-          {p.imageCredit && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
+          {mustCredit(p.imageCredit) && <span className="heritage-credit">Photo: {p.imageCredit}, Wikimedia Commons</span>}
         </figcaption>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">×</button>
       </figure>
@@ -997,7 +1030,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
         {!country ? (
           <div className="uncharted">
             <p>Our cartographers have not yet charted this land.</p>
-            <p className="intro">Only Portugal and Germany have a full ledger so far. More nations will be added.</p>
+            <p className="intro">More nations will be added.</p>
           </div>
         ) : (
           <>

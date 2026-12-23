@@ -66,7 +66,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'education', label: 'Education spending', category: 'people', icon: 'book' },
   { id: 'murder', label: 'Murder rate', category: 'people', icon: 'dagger' },
 
-  { id: 'gdpPerCapita', label: 'GDP per capita', category: 'economy', icon: 'coins' },
+  { id: 'gdp', label: 'GDP', category: 'economy', icon: 'coins' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
@@ -86,7 +86,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
   { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
-  { id: 'co2', label: 'CO2 per capita', category: 'energy', icon: 'chimney' },
+  { id: 'co2', label: 'CO2 emissions', category: 'energy', icon: 'chimney' },
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },
 
