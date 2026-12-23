@@ -1,4 +1,4 @@
-import { latest, type Indicator, type IndicatorData, type Unit } from './indicators';
+import { latest, valueAt, type Indicator, type IndicatorData, type Point, type Unit } from './indicators';
 import raw from './trivia.json';
 
 /**
@@ -61,9 +61,37 @@ export const triviaSnapshot = (k: TriviaKey) => SNAPSHOTS[k];
 /** The names behind a country's count on a layer that keeps them (patron saints), if any. */
 export const triviaNames = (k: string, iso: string) => (isTrivia(k) ? SNAPSHOTS[k].names?.[iso] : undefined);
 
+/** World indicator layers that switch between a total and a per capita figure: the indicator behind each. */
+const TWINS: Record<string, { total: string; perCapita: string }> = {
+  gdp: { total: 'gdp', perCapita: 'gdpPerCapita' },
+  power: { total: 'power', perCapita: 'powerPerPerson' },
+  // The World Bank gives CO2 a head; the total is made here (see co2Total)
+  co2: { total: 'co2Total', perCapita: 'co2' },
+};
+
 /** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
-export const hasPerCapita = (k: string) => isTrivia(k) && !!TRIVIA[k].perCapitaUnit;
-export const layerKey = (mode: string, perCapita: boolean) => (perCapita && hasPerCapita(mode) ? `${mode}/pc` : mode);
+export const hasPerCapita = (k: string) => k in TWINS || (isTrivia(k) && !!TRIVIA[k].perCapitaUnit);
+export const layerKey = (mode: string, perCapita: boolean) => {
+  const twin = TWINS[mode];
+  if (twin) return perCapita ? twin.perCapita : twin.total;
+  return perCapita && hasPerCapita(mode) ? `${mode}/pc` : mode;
+};
+
+/** CO2 a country emits in all: tonnes a head times that year's population. */
+function co2Total(data: IndicatorData): Indicator | undefined {
+  const perCapita = data.indicators.co2;
+  if (!perCapita) return undefined;
+  const series: Indicator['series'] = {};
+  for (const [iso, s] of Object.entries(perCapita.series)) {
+    const people = data.indicators.population?.series[iso];
+    const points = s.flatMap(([year, v]): Point[] => {
+      const p = valueAt(people, year);
+      return p === undefined ? [] : [[year, v * p]];
+    });
+    if (points.length) series[iso] = points;
+  }
+  return { ...perCapita, label: 'CO2 emissions', unit: 'tonnes', series };
+}
 
 const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 
@@ -71,11 +99,16 @@ const built = new WeakMap<IndicatorData, Map<string, Indicator>>();
 export function layerIndicator(data: IndicatorData, key: string): Indicator | undefined {
   if (data.indicators[key]) return data.indicators[key];
   const [mode, pc] = key.split('/');
-  if (!isTrivia(mode) || (pc && !hasPerCapita(mode))) return undefined;
+  if (key !== 'co2Total' && (!isTrivia(mode) || (pc && !hasPerCapita(mode)))) return undefined;
   let cache = built.get(data);
   if (!cache) built.set(data, (cache = new Map()));
   const hit = cache.get(key);
   if (hit) return hit;
+  if (!isTrivia(mode)) {
+    const total = co2Total(data);
+    if (total) cache.set(key, total);
+    return total;
+  }
 
   const def = TRIVIA[mode];
   const snap = SNAPSHOTS[mode];

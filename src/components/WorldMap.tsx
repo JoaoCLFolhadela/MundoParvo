@@ -181,7 +181,6 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
   const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3) : null;
   const m2 = data && iso3 && second ? glance(data, second.layer, iso3) : null;
   const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
-  const perPerson = data && iso3 && mode === 'power' ? glance(data, 'powerPerPerson', iso3) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
   const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
   // Charted lands: show the ledger's own figures, so the card always matches the panel
@@ -232,13 +231,6 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
           <span>{layerIndicator(data, second.layer)?.label}</span>
           <b>{!m2 ? 'No data' : m2.value === 0 && isTrivia(second.mode) ? 'None' : text(second.layer, m2.value, m2.unit)}</b>
           {m2?.rank && <small>{ordinal(m2.rank.rank)} of {m2.rank.of} · {m2.year}</small>}
-        </div>
-      )}
-      {perPerson && (
-        <div className="glance-mode">
-          <span>Per capita</span>
-          <b>{formatValue(perPerson.value, perPerson.unit)}</b>
-          {perPerson.rank && <small>{ordinal(perPerson.rank.rank)} of {perPerson.rank.of}</small>}
         </div>
       )}
       {isSociety(mode) && <SocietyGlance k={mode} iso3={iso3} />}
@@ -317,7 +309,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
   const energy = useEnergy();
   const layer = layerKey(mode, perCapita.on);
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
-  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit ?? TRIVIA[mode].unit : TRIVIA[mode].unit) : data.indicators[mode]?.unit) : undefined;
+  const unit = scale && data ? (isTrivia(mode) ? (perCapita.on ? TRIVIA[mode].perCapitaUnit ?? TRIVIA[mode].unit : TRIVIA[mode].unit) : layerIndicator(data, layer)?.unit) : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The open category: the current layer's, until another is picked. Empty categories stay hidden.
@@ -389,7 +381,7 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
         </div>
       )}
-      {(snap || (compare.second && hasPerCapita(compare.second))) && (
+      {(snap || hasPerCapita(mode) || (compare.second && hasPerCapita(compare.second))) && (
         <div className="mode-extra">
           {(hasPerCapita(mode) || (compare.second && hasPerCapita(compare.second))) && (
             <label className="per-capita">
