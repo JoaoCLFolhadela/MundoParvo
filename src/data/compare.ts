@@ -65,8 +65,10 @@ const BACKWARDS = new Set(['cleanGovernment']);
 const signOf = (key: string) => (BACKWARDS.has(key) ? -1 : 1);
 const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0]] ?? ['low', 'high'];
 
+export const capital = (s: string) => `${s[0].toUpperCase()}${s.slice(1)}`;
+
 /** "Happy, lots of beer" */
-export const sentence = (x: string, y: string) => `${x[0].toUpperCase()}${x.slice(1)}, ${y}`;
+export const sentence = (x: string, y: string) => `${capital(x)}, ${y}`;
 
 export interface PairPoint {
   iso: string;

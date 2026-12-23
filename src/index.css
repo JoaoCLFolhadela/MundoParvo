@@ -1281,16 +1281,18 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .compare-bar .side1 i { background: #c05540; }
 .compare-bar .stop { margin-left: auto; font-size: 0.95rem; line-height: 1; }
 .compare-key { display: flex; align-items: flex-end; gap: 0.25rem 1.4rem; color: var(--parchment-dark); font-size: 0.74rem; }
-.pair-key { display: grid; grid-template-columns: auto 68px auto; grid-template-rows: 1fr 1fr; gap: 0.3rem 0.7rem; padding: 0.25rem 0.2rem; }
+/* The square in the middle, one label beside it and one below; the equal sides keep the lower label centred on it */
+.pair-key { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0.3rem 0.7rem; padding: 0.25rem 0.2rem 0; }
 .pair-key span { font-size: 0.84rem; line-height: 1.15; color: var(--parchment); }
-.pair-key .q01, .pair-key .q00 { grid-column: 1; text-align: right; }
-.pair-key .q11, .pair-key .q10 { grid-column: 3; }
-.pair-key .q01, .pair-key .q11 { grid-row: 1; }
-.pair-key .q00, .pair-key .q10 { grid-row: 2; align-self: end; }
-.pair-square { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: center; height: 68px; border: 1px solid var(--bronze); box-shadow: 0 0 0 2px var(--wood-dark), 0 0 0 3px var(--bronze-dark); }
+.pair-key .up { text-align: right; }
+.pair-key .across { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+.pair-key .pair-none { grid-column: 3; grid-row: 1; font-size: 0.74rem; font-style: italic; color: var(--parchment-dark); }
+.pair-key b { font-size: 1.05rem; line-height: 1; }
+.pair-key .up b { color: #e07a62; }
+.pair-key .across b { color: #7fb0d6; }
+.pair-square { position: relative; grid-column: 2; grid-row: 1; height: 48px; border: 1px solid var(--bronze); box-shadow: 0 0 0 2px var(--wood-dark), 0 0 0 3px var(--bronze-dark); }
 .pair-square i { position: absolute; inset: 0; }
 .pair-square i.upper { -webkit-mask-image: linear-gradient(to top, transparent, #000); mask-image: linear-gradient(to top, transparent, #000); }
-.pair-foot { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; font-style: italic; }
 .pair-none { display: flex; align-items: center; gap: 0.3rem; }
 .pair-none i { width: 9px; height: 9px; }
 .glance-says { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; }
@@ -1332,9 +1334,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .compare-graph { left: 8px; right: 8px; top: 8px; width: auto; max-width: 340px; margin: 0 auto; }
   .compare-bar button { font-size: 0.62rem; }
   .compare-key { flex-direction: column; align-items: stretch; }
-  .pair-key { grid-template-columns: 1fr 68px 1fr; }
-  .pair-foot { justify-content: center; }
-  .pair-key.with-graph, .pair-key.with-graph + .pair-foot { display: none; }
+  .pair-key.with-graph { display: none; }
 }
 .compare-read i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; }
 
