@@ -3,7 +3,7 @@
 A simple, game-styled world map for checking up-to-date country statistics.
 Click a country to open its ledger with five sections: **Economy**, **Politics**, **Population**, **Land** (geography) and **Culture**, plus a **Fact of the day** that changes daily.
 
-Portugal is the first fully charted nation. Other countries open an "uncharted" ledger for now.
+Countries not yet charted open an "uncharted" ledger for now.
 
 ## Simple first, God mode later
 
