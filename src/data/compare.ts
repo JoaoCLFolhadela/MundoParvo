@@ -35,7 +35,7 @@ const WORDS: Partial<Record<MapMode['id'], [string, string]>> = {
   gap: ['more equal', 'wide rich–poor gap'],
   housePrices: ['slow house prices', 'soaring house prices'],
   military: ['little on the army', 'much on the army'],
-  cleanGovernment: ['more corrupt', 'clean government'],
+  cleanGovernment: ['less corrupt', 'more corrupt'],
   co2: ['little CO2', 'much CO2'],
   power: ['little power', 'much power'],
   nobel: ['few Nobels', 'many Nobels'],
@@ -54,6 +54,9 @@ const WORDS: Partial<Record<MapMode['id'], [string, string]>> = {
   religiosity: ['less religious', 'religious'],
   saints: ['few saints', 'many saints'],
 };
+/** Scores that count the opposite of their name (Corruption's 100 is the cleanest): "high" is the low number. */
+const BACKWARDS = new Set(['cleanGovernment']);
+const signOf = (key: string) => (BACKWARDS.has(key) ? -1 : 1);
 const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0] as MapMode['id']] ?? ['low', 'high'];
 
 /** "Happy, lots of beer" */
@@ -87,6 +90,8 @@ export interface Pair {
   line: [number, number] | null;
   /** True where an axis is stretched at its low end, so a few giants don't squash everyone else */
   stretched: { x: boolean; y: boolean };
+  /** True where the axis runs from the high number to the low one (see BACKWARDS) */
+  flipped: { x: boolean; y: boolean };
 }
 
 const MIN_FOR_LINK = 10;
@@ -119,17 +124,19 @@ export function buildPair(data: IndicatorData, aKey: string, bKey: string): Pair
     return p && q ? [{ iso, name: data.countries[iso], x: p[1], y: q[1], xYear: p[0], yYear: q[0] }] : [];
   });
   if (!both.length) return null;
-  const xs = both.map((d) => d.x);
-  const ys = both.map((d) => d.y);
+  const sx = signOf(aKey);
+  const sy = signOf(bKey);
+  const xs = both.map((d) => sx * d.x);
+  const ys = both.map((d) => sy * d.y);
   const xMid = middle(xs);
   const yMid = middle(ys);
   const words = { x: wordsFor(aKey), y: wordsFor(bKey) };
   const xAxis = axis(xs);
   const yAxis = axis(ys);
   const points = both.map((d) => {
-    const hx = d.x > xMid ? 1 : 0;
-    const hy = d.y > yMid ? 1 : 0;
-    return { ...d, px: xAxis.at(d.x), py: yAxis.at(d.y), colour: PAIR_COLOURS[hy][hx], says: sentence(words.x[hx], words.y[hy]) };
+    const hx = sx * d.x > xMid ? 1 : 0;
+    const hy = sy * d.y > yMid ? 1 : 0;
+    return { ...d, px: xAxis.at(sx * d.x), py: yAxis.at(sy * d.y), colour: PAIR_COLOURS[hy][hx], says: sentence(words.x[hx], words.y[hy]) };
   });
 
   const n = points.length;
@@ -154,6 +161,7 @@ export function buildPair(data: IndicatorData, aKey: string, bKey: string): Pair
     r,
     line: r !== null && Math.abs(r) >= NO_LINK ? [my - slope * mx, my + slope * (1 - mx)] : null,
     stretched: { x: xAxis.stretched, y: yAxis.stretched },
+    flipped: { x: sx < 0, y: sy < 0 },
   };
 }
 

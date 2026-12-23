@@ -148,7 +148,7 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'per100k': return short ? v.toFixed(1) : `${v.toFixed(1)} per 100,000`;
     case 'times': return short ? `${v.toFixed(1)}×` : `${v.toFixed(1)} times`;
     case 'co2': return short ? `${v.toFixed(1)} t` : `${v.toFixed(1)} tonnes`;
-    case 'score100': return short ? v.toFixed(0) : `${v.toFixed(0)} out of 100`;
+    case 'score100': return short ? `${v.toFixed(0)} clean` : `${v.toFixed(0)}/100 clean`;
     case 'rise': { const t = `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}%`; return short ? t : `${t} since 2015`; }
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);

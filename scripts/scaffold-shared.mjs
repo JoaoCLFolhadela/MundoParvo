@@ -29,7 +29,7 @@ const ROWS = [
   ['Murder rate', 'murder', (v) => `${v.toFixed(1)} per 100,000`, 'People killed on purpose in a year, for every 100,000.'],
   ['Rich–poor gap', 'gap', (v) => `${v.toFixed(1)} times`, 'The richest fifth of people get this many times more than the poorest fifth.'],
   ['House price rise', 'housePrices', (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}% since 2015`, 'How much dearer a home has become. Rises in other prices are not taken out.'],
-  ['Clean government', 'cleanGovernment', (v) => `${v.toFixed(0)} out of 100`, 'How free of corruption the public sector is seen to be. 100 is the cleanest.'],
+  ['Corruption', 'cleanGovernment', (v) => `${v.toFixed(0)}/100 clean`, 'How free of corruption the public sector is seen to be. 100 is the cleanest.'],
 ];
 const NEEDED = new Set(['military', 'education', 'health', 'co2', 'murder', 'gap', 'housePrices', 'cleanGovernment']);
 /** A figure older than this says little about the country today. */

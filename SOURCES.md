@@ -172,7 +172,7 @@ use the `rest_v1` route and keep a fallback.
 | Murder rate | World Bank `VC.IHR.PSRC.P5` (from UNODC) | none |
 | Rich–poor gap | World Bank income shares, richest fifth ÷ poorest fifth | none |
 | House price rise | Eurostat house price index, `prc_hpi_a` and `tipsho20` | 11 countries outside the EU, Iceland and Norway |
-| Clean government | Transparency International via Our World in Data | none |
+| Corruption | Transparency International via Our World in Data | none |
 
 No free source gives house prices per square metre across Europe.
 

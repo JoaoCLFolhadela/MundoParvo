@@ -46,6 +46,8 @@ export interface MapMode {
   icon?: LayerIconId;
   /** Its own colour scale, parchment to dark (oxblood RAMP if left out) */
   ramp?: string[];
+  /** Words for the legend's two ends, where the bare numbers would read backwards */
+  ends?: [string, string];
 }
 
 export const MAP_MODES: MapMode[] = [
@@ -69,6 +71,8 @@ export const MAP_MODES: MapMode[] = [
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
+  // The score counts cleanliness (100 = cleanest), so the ink runs the other way: darker = more corrupt
+  { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'seal', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
   { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'purses' },
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
 
@@ -85,7 +89,6 @@ export const MAP_MODES: MapMode[] = [
   { id: 'co2', label: 'CO2 per capita', category: 'energy', icon: 'chimney' },
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },
-  { id: 'cleanGovernment', label: 'Clean government', category: 'military', icon: 'seal', ramp: ['#efe8d2', '#d6dcc2', '#b3c6ab', '#8bab93', '#648e7b', '#427062', '#25503f'] },
 
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 

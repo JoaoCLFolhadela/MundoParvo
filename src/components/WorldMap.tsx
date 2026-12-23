@@ -378,9 +378,9 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
             <span className="no-data"><i style={{ background: rampOf(layer).at(-1) }} /> {formatValue(scale.max, unit, true, money)}</span>
           ) : (
             <>
-              <span>{formatValue(scale.min, unit, true, money)}</span>
+              <span>{current.ends?.[0] ?? formatValue(scale.min, unit, true, money)}</span>
               <div className="ramp">{rampOf(layer).map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
-              <span>{formatValue(scale.max, unit, true, money)}</span>
+              <span>{current.ends?.[1] ?? formatValue(scale.max, unit, true, money)}</span>
             </>
           )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
