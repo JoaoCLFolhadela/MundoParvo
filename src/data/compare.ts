@@ -90,8 +90,8 @@ export interface Pair {
   line: [number, number] | null;
   /** True where an axis is stretched at its low end, so a few giants don't squash everyone else */
   stretched: { x: boolean; y: boolean };
-  /** True where the axis runs from the high number to the low one (see BACKWARDS) */
-  flipped: { x: boolean; y: boolean };
+  /** Where any value falls along each axis, 0 to 1 */
+  at: { x: (v: number) => number; y: (v: number) => number };
 }
 
 const MIN_FOR_LINK = 10;
@@ -161,7 +161,7 @@ export function buildPair(data: IndicatorData, aKey: string, bKey: string): Pair
     r,
     line: r !== null && Math.abs(r) >= NO_LINK ? [my - slope * mx, my + slope * (1 - mx)] : null,
     stretched: { x: xAxis.stretched, y: yAxis.stretched },
-    flipped: { x: sx < 0, y: sy < 0 },
+    at: { x: (v) => xAxis.at(sx * v), y: (v) => yAxis.at(sy * v) },
   };
 }
 

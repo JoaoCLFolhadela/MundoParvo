@@ -1298,18 +1298,25 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .compare-head { display: flex; align-items: baseline; gap: 0.5rem; }
 .compare-head strong { font-family: var(--display); font-size: 0.95rem; white-space: nowrap; }
-.compare-says { color: var(--ink-soft); font-style: italic; margin-bottom: 0.2rem !important; }
+.compare-says { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); font-size: 0.9rem; font-weight: 600; }
 .compare-head button { margin-left: auto; padding: 0 0.2rem; font-size: 1.1rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
-.compare-graph svg { display: block; width: 100%; height: auto; border: 1px solid rgba(90,70,50,0.45); background: rgba(255,250,235,0.55); touch-action: manipulation; }
+/* The y title stands on its side left of the plot, the x title lies under it */
+.compare-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.15rem; }
+.compare-graph svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.compare-graph svg text { font-family: var(--body); font-size: 10.5px; fill: var(--ink-soft); }
+.compare-graph .ground { fill: rgba(255,250,235,0.55); }
+.compare-graph .grid { stroke: rgba(90,70,50,0.16); stroke-width: 1; }
+.compare-graph .axis { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .compare-graph circle { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 0.6; }
 .compare-graph circle.lit { stroke-opacity: 1; stroke-width: 1.8; }
-.compare-graph line { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 3; pointer-events: none; }
-.compare-axis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.35rem; line-height: 1.2; }
-.compare-axis i { width: 9px; height: 9px; flex: none; align-self: center; }
+.compare-graph .fit { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 3; pointer-events: none; }
+.compare-says small { font-size: 0.76rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.compare-axis { display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-weight: 600; line-height: 1.15; text-align: center; }
+.compare-axis i { width: 9px; height: 9px; flex: none; }
+.compare-axis.x { grid-column: 2; padding-left: 36px; }
+.compare-axis.y { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 100%; padding-top: 14px; }
 .compare-axis.x i { background: #4f82aa; }
 .compare-axis.y i { background: #c05540; }
-.compare-axis span { font-weight: 600; }
-.compare-axis small { margin-left: auto; color: var(--ink-soft); }
 .compare-graph p { margin: 0; }
 .compare-read { min-height: 1.3em; color: var(--ink-soft); }
 .compare-read b { color: var(--ink); }
@@ -1338,7 +1345,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 /* Short laptop screens: a smaller graph, so it stays clear of the layer box under it */
 @media (min-width: 701px) and (max-height: 820px) {
-  .compare-graph { width: 250px; }
+  .compare-graph { width: 270px; }
+  .compare-axis { font-size: 0.74rem; }
   .compare-note { display: none; }
 }
 
