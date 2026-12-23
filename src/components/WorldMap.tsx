@@ -23,6 +23,7 @@ import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite }
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
+import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
@@ -620,6 +621,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       return !on;
     });
   }, []);
+  // Trying a layer or a set of pins counts towards the explorer's rank
+  useEffect(() => {
+    if (!god) return;
+    if (mode !== 'political') explorer.recordLayer(mode);
+    if (second) explorer.recordLayer(second);
+    for (const k of layersOn) explorer.recordLayer(`pins:${k}`);
+    if (roadsOn) explorer.recordLayer('roads');
+    if (warsOn) explorer.recordLayer('wars');
+  }, [god, mode, second, layersOn, roadsOn, warsOn]);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
       [...new Set(LANDMARK_LAYERS.map((l) => l.category))].map((c) => [

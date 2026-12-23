@@ -181,7 +181,7 @@ add('farmland', 'Agricultural land', 'pctLand', 'Geography', wb('AG.LND.AGRI.ZS'
 add('protected', 'Protected land', 'pctLand', 'Geography', wb('ER.LND.PTLD.ZS'), await worldBank('ER.LND.PTLD.ZS'));
 
 // --- OWID energy dataset: power imports, plus the EU lines the energy snapshot leaves out ---
-const EU_ENERGY = { power: 'electricity_generation', powerPerPerson: 'per_capita_electricity', renewableShare: 'renewables_share_elec', energyPerPerson: 'energy_per_capita' };
+const EU_ENERGY = { power: 'electricity_generation', powerPerPerson: 'per_capita_electricity', renewableShare: 'renewables_share_elec' };
 const energyRows = (await csvRows('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv'))
   .map((r) => ({ ...r, iso: r.country === 'European Union (27)' ? 'EUU' : r.iso_code, year: Number(r.year) }))
   .filter((r) => r.year >= 1985);
@@ -189,6 +189,13 @@ const imports = yearly(energyRows, 'net_elec_imports_share_demand');
 add('powerImports', 'Net power imports', 'pct', 'Energy', { name: 'Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0', url: 'https://github.com/owid/energy-data' }, imports);
 const eu = {};
 for (const [key, column] of Object.entries(EU_ENERGY)) eu[key] = yearly(energyRows.filter((r) => r.iso === 'EUU'), column).EUU;
+
+// Energy use per person comes from OWID's current chart, as in fetch-energy.mjs (the dataset above counts it the old way)
+const use = (await csvRows('https://ourworldindata.org/grapher/energy-mix.csv?metric=per_capita&source=total&csvType=full'))
+  .map((r) => ({ ...r, iso: r.Entity === 'European Union (27)' ? 'EUU' : r.Code, year: Number(r.Year) }))
+  .filter((r) => r.iso === 'EUU' && r.year >= 1985);
+eu.energyPerPerson = yearly(use, 'Total energy supply').EUU;
+if (!eu.energyPerPerson) throw new Error('energyPerPerson: no EU line');
 
 await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), indicators, eu }));
 console.log(`Wrote ${OUT.pathname}`);

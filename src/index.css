@@ -1377,3 +1377,62 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) {
   .trends-window.panel-inner { height: 100dvh; max-height: 100%; }
 }
+
+/* ---------- Rank and quiz ---------- */
+.rank-btn { display: flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.8rem; color: var(--parchment); font-family: var(--display); font-size: inherit; white-space: nowrap; background: linear-gradient(180deg, #3b2b1f, #20160f); border: 1px solid var(--bronze); border-radius: 2px; box-shadow: inset 0 1px 0 rgba(243,210,122,0.25); }
+.rank-btn:hover { color: #fff3cf; border-color: var(--bronze-light); }
+.rank-btn .layer-icon { width: 15px; height: 15px; color: var(--bronze-light); }
+.rank-backdrop { z-index: 30; }
+.rank-window { width: min(440px, calc(100vw - 24px)); height: auto; max-height: calc(100% - 24px); border: 2px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 18px 50px rgba(0,0,0,0.7); background-color: var(--parchment); }
+.rank-body { overflow-y: auto; min-height: 0; padding: 1.2rem 1.25rem 1rem; display: flex; flex-direction: column; text-align: center; }
+.rank-body h2 { margin: 0 2rem; font-family: var(--display); font-size: 1.45rem; letter-spacing: 0.06em; color: #6b2a1d; }
+.rank-body h3 { margin: 0 0 0.7rem; font-size: 1.25rem; line-height: 1.25; }
+.rank-points, .rank-next, .rank-hint, .quiz-count, .quiz-rise { margin: 0.25rem 0; }
+.rank-points { font-weight: 600; }
+.rank-hint { font-size: 0.9rem; color: var(--ink-soft); }
+.rank-progress, .quiz-clock { flex: none; height: 8px; margin: 0.4rem 0; background: rgba(122,90,34,0.2); border: 1px solid var(--bronze-dark); overflow: hidden; }
+.rank-progress i, .quiz-clock i { display: block; height: 100%; background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+.quiz-start, .quiz-next, .quiz-back { flex: none; min-height: 40px; padding: 0.45rem 1rem; font-family: var(--display); font-weight: 700; letter-spacing: 0.06em; border: 1px solid var(--bronze-dark); color: var(--ink); }
+.quiz-start, .quiz-next { background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+.quiz-start { margin-top: 0.7rem; }
+.quiz-back { margin-top: 0.5rem; background: transparent; }
+.rank-ladder { list-style: none; margin: 0.8rem 0 0.5rem; padding: 0; text-align: left; border-top: 1px solid rgba(122,90,34,0.4); }
+.rank-ladder li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0.5rem; border-bottom: 1px solid rgba(122,90,34,0.4); font-family: var(--display); font-size: 0.9rem; }
+.rank-ladder li small { font-family: var(--body); font-size: 0.88rem; color: var(--ink-soft); white-space: nowrap; }
+.rank-ladder li.current { background: rgba(201,162,74,0.35); font-weight: 700; }
+.rank-ladder li.done span::after { content: ' ✓'; color: var(--official); }
+.quiz-count { font-size: 0.9rem; color: var(--ink-soft); }
+.quiz-clock i.running { animation: drain linear forwards; }
+.quiz-clock i.stopped { display: none; }
+@keyframes drain { from { width: 100%; } to { width: 0; } }
+.quiz-options { display: grid; gap: 0.45rem; }
+.quiz-options button { min-height: 44px; padding: 0.4rem 0.8rem; font-size: 1.1rem; color: var(--ink); background: rgba(255,250,230,0.6); border: 1px solid var(--bronze-dark); }
+.quiz-options button:enabled:hover { background: rgba(201,162,74,0.3); }
+.quiz-options button:disabled { cursor: default; }
+.quiz-options button.right { color: #fff; background: var(--official); font-weight: 700; }
+.quiz-options button.wrong { color: #fff; background: #8c2a1c; }
+.quiz-options button.other { opacity: 0.55; }
+.quiz-picture { margin: 0 0 0.6rem; }
+.quiz-picture img { display: block; width: 100%; height: min(200px, 24vh); object-fit: cover; border: 1px solid var(--bronze-dark); background: var(--parchment-dark); }
+.quiz-picture figcaption { font-style: italic; margin-top: 0.2rem; }
+.quiz-picture small { display: block; font-size: 0.72rem; color: var(--ink-soft); }
+.quiz-map { flex: none; display: block; width: 100%; height: auto; max-height: 55vh; background: #1d2b2d; border: 1px solid var(--bronze-dark); touch-action: manipulation; }
+.quiz-map path { fill: #d6c59c; stroke: #3a2a1a; stroke-width: 0.8; cursor: pointer; }
+@media (hover: hover) { .quiz-map path:hover { fill: #c9a24a; } }
+.quiz-map path.right { fill: var(--official); }
+.quiz-map path.wrong { fill: #8c2a1c; }
+.quiz-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 40px; margin-top: 0.7rem; font-weight: 700; font-size: 1.1rem; }
+.quiz-foot .right { color: var(--official); }
+.quiz-foot .wrong { color: #8c2a1c; }
+@media (max-width: 700px) {
+  .topbar-stats .rank-btn { height: 30px; justify-content: center; gap: 0.25rem; padding: 0 0.55rem; font-size: 0.8rem; line-height: 1; }
+  .rank-name { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1100px) { .rank-name { display: none; } }
+/* The narrowest phones: the compass alone, so the God switch still fits */
+@media (max-width: 389px) { .rank-quiz { display: none; } .topbar-stats .rank-btn { width: 30px; padding: 0; } }
+@media (max-width: 389px) { .rank-body h2 { font-size: 1.25rem; margin: 0 1.6rem; letter-spacing: 0.04em; } }
+.rank-tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; margin: 0.6rem 0 0; }
+.rank-tally div { border: 1px solid rgba(122,90,34,0.4); padding: 0.25rem 0.1rem; }
+.rank-tally dt { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.15; }
+.rank-tally dd { margin: 0; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
