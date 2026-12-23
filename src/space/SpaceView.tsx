@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { makeClouds, ramp, seeded } from './clouds';
 import { DEBRIS, FAMOUS, STARLINK } from './craft';
-import { FULL, SWAP, type Flight } from './flight';
+import { FAR, FULL, SWAP, type Flight } from './flight';
 import { makeGlobe } from './globe';
 import { drawStars, makeOrbits } from './orbits';
 import './space.css';
@@ -68,6 +68,8 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
     /** How far the Earth has moved up to make room for a card (phones) */
     let lift = 0;
     let gone = false;
+    const atlas = mapRef.current?.closest<HTMLElement>('.map-box');
+    let flat = { x: 0, y: 0, half: 0 };
     /** What was last told to the app */
     let away = false;
     let there = false;
@@ -92,11 +94,9 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       orbits.resize(w, h);
       globe?.resize(w, h);
       drawStars(starsAt, w, h, seeded(17));
+      if (atlas) atlas.style.transform = '';
+      flat = flatMap();
     };
-    const sizes = new ResizeObserver(resize);
-    sizes.observe(box);
-    resize();
-
     makeGlobe(globeAt, radius * Math.min(2, window.devicePixelRatio || 1) * 2 * Math.PI > 2300, (p) => { flight.loaded = p; }).then((made) => {
       if (gone) return made.dispose();
       globe = made;
@@ -116,6 +116,10 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       const at = box.getBoundingClientRect();
       return { x: m.a * 500 + m.e - at.left - w / 2, y: m.d * 260 + m.f - at.top - h / 2, half: m.a * 460 };
     };
+
+    const sizes = new ResizeObserver(resize);
+    sizes.observe(box);
+    resize();
 
     const frame = (now: number) => {
       const dt = Math.min(50, last ? now - last : 16);
@@ -143,7 +147,10 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       midY = middle - lift;
 
       globeAt.style.visibility = orbitsAt.style.visibility = away ? 'visible' : 'hidden';
-      box.style.backgroundColor = away ? skyAt(ramp(0.47, 0.64, t)) : 'transparent';
+      box.style.backgroundColor = away ? skyAt(ramp(0.48, 0.68, t)) : 'transparent';
+      // Everything draws back the whole way: the map under the clouds, then the Earth and the stars
+      if (atlas && !away) atlas.style.transform = `scale(${1 - 0.14 * ramp(0, SWAP, t)})`;
+      starsAt.style.transform = `scale(${1.45 - 0.3 * ramp(SWAP, 1, t) - 0.15 * ramp(1, FAR, t)})`;
       starsAt.style.opacity = String(ramp(0.54, 0.74, t));
       clouds.draw(t, wind);
       if (bar.current) {
@@ -157,13 +164,13 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       if (globe && away) {
         // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
-        const flat = flatMap();
-        const shrink = 1 - 0.12 * ramp(SWAP, 0.7, t);
+        // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
+        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * (1 - 0.55 * smooth(ramp(1, FAR, t)));
         globe.draw({
           fold,
           cold: smooth(ramp(0.5, 0.8, t)),
-          radius,
-          halfWidth: flat.half * shrink,
+          radius: radius * size,
+          halfWidth: flat.half * 0.86 * size,
           x: flat.x * (1 - fold),
           y: flat.y * (1 - fold) + (midY - h / 2) * fold,
           lon: turn - spin,
@@ -172,7 +179,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
         const swarms = [];
         if (live.current.debris) swarms.push({ orbits: DEBRIS, colour: DEBRIS_COLOUR, size: 1.5 });
         if (live.current.starlink) swarms.push({ orbits: STARLINK, colour: STARLINK_COLOUR, size: 1.8 });
-        const spots = orbits.draw({ w, h, x: w / 2, y: midY, radius, turn, tilt, seconds, shown: ramp(0.86, 0.95, t) }, swarms, live.current.picked);
+        const spots = orbits.draw({ w, h, x: w / 2, y: midY, radius: radius * size, turn, tilt, seconds, shown: ramp(0.86, 0.95, t) }, swarms, live.current.picked);
         // Names turn inwards at the screen's edge and beside an open card, and step apart when two craft meet
         const edge = w - 96 - (live.current.picked && w > 700 ? 300 : 0);
         const near = (a: typeof spots[number], b: typeof a) => a !== b && !b.hidden && Math.abs(a.x - b.x) < 90 && Math.abs(a.y - b.y) < 20;
@@ -221,6 +228,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       gone = true;
       cancelAnimationFrame(raf);
       sizes.disconnect();
+      if (atlas) atlas.style.transform = '';
       globe?.dispose();
       for (const c of [cloudsAt, orbitsAt, globeAt, starsAt]) c.remove();
       box.removeEventListener('pointerdown', down);

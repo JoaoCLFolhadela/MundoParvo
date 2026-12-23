@@ -1,11 +1,17 @@
 /**
- * The trip between the map and space, as one number: 0 is the whole map, 1 is the Earth in space.
- * Zooming (pinch or scroll) moves it. Until the bar is full nothing is decided: let go and it drains back.
- * Once full the trip finishes on its own, in either direction, so nobody is left hanging halfway.
+ * The trip between the map and space, as one number: 0 is the whole map, 1 is the Earth in space, and
+ * up to FAR the Earth keeps shrinking. Zooming (pinch or scroll) moves it.
+ * Until the bar is full nothing is decided: let go and it drains back. Inside the clouds the trip carries itself.
+ * Past them the fingers hold it, folding and unfolding the map; let go and it finishes in the direction it was going,
+ * so nobody is left hanging halfway.
  */
 export const FULL = 0.35;
 /** Where the clouds are thickest: the map and space swap places behind them here */
 export const SWAP = 0.43;
+/** As far out as this level goes */
+export const FAR = 1.5;
+/** Out of the clouds: from here on the fingers are in charge */
+const CLEAR = 0.52;
 /** Zooming in from space below this heads home */
 const TURN_BACK = 0.86;
 
@@ -45,7 +51,7 @@ export class Flight {
       this.wanted = Math.max(0, Math.min(FULL, this.wanted + d));
       return;
     }
-    this.goal = Math.max(0, Math.min(1, this.goal + d));
+    this.goal = Math.max(0, Math.min(FAR, this.goal + d));
     if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
     else if (this.goal < TURN_BACK) this.heading = 'home';
   }
@@ -63,10 +69,14 @@ export class Flight {
 
   tick(dt: number) {
     this.idle += dt;
-    if (this.heading === 'out') this.goal = Math.min(1, this.goal + dt / OUT_MS);
-    else if (this.heading === 'home') this.goal = Math.max(0, this.goal - dt / HOME_MS);
+    const held = this.t > CLEAR && (this.touching || this.idle < 160);
+    if (this.heading === 'out') {
+      if (!held && this.goal < 1) this.goal = Math.min(1, this.goal + dt / OUT_MS);
+    } else if (this.heading === 'home') {
+      if (!held) this.goal = Math.max(0, this.goal - (dt / HOME_MS) * (this.t > 1 ? 2 : 1));
+    }
     else if (this.t >= FULL) {
-      if (!this.touching && this.idle > 300) this.goal = Math.min(1, this.goal + dt / HOME_MS);
+      if (this.goal < 1 && !this.touching && this.idle > 300) this.goal = Math.min(1, this.goal + dt / HOME_MS);
     } else {
       // Zoomed all the way: the bar fills to the end even if the fingers have left
       const committed = this.wanted >= FULL;
@@ -84,7 +94,7 @@ export class Flight {
       this.heading = 'out';
     }
     if (!this.ready) this.t = Math.min(this.t, FULL - 0.002);
-    if (this.t === 1 && this.heading === 'out') this.heading = null;
+    if (this.t >= 1 && this.heading === 'out') this.heading = null;
     if (this.t === 0 && this.goal === 0 && this.heading === 'home') {
       this.heading = null;
       this.wanted = 0;

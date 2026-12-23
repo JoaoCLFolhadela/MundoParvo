@@ -1,8 +1,11 @@
-import { FULL, SWAP } from './flight';
+import { SWAP } from './flight';
 
 /*
  * The clouds between the map and space. Clouds are soft, so they are drawn at one pixel per point
  * even on sharp screens: a quarter of the work on a phone, with no visible difference.
+ *
+ * You are rising backwards, looking down. Each cloud comes into view as you rise past its height: huge and misty from
+ * beyond the edges, then smaller and closer to the middle the further below it falls. Near ones move fast, far ones slowly.
  */
 const TAU = Math.PI * 2;
 export const ramp = (a: number, b: number, v: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -43,20 +46,23 @@ export function makeClouds(canvas: HTMLCanvasElement) {
       for (const [x, y, q] of lumps) blob(p, x, y + dy, q * 0.3, q, rgb, 0.85);
     }
   }));
-  const shade = sprite(128, (p) => blob(p, 64, 64, 8, 64, '10,18,16', 1));
-
   const r = seeded(7177);
-  /** Close in from the edges while the bar fills */
-  const gather = Array.from({ length: 30 }, (_, i) => {
-    const a = i * 2.4;
-    const q = Math.sqrt((i + 0.5) / 30);
-    return { x: Math.cos(a) * q * 0.62, y: Math.sin(a) * q * 0.68, q, s: 0.2 + r() * 0.14, puff: puffs[i % 4], flip: i % 2 ? 1 : -1 };
-  }).sort((a, b) => a.q - b.q);
-  /** The last wisps on the way out. None in the middle, so the Earth folds in plain sight */
-  const parting = Array.from({ length: 22 }, (_, i) => {
-    const a = i * 2.4;
-    return { x: Math.cos(a), y: Math.sin(a), q: 0.34 + (i / 22) * 0.4, s: 0.2 + r() * 0.16, puff: puffs[(i * 5) % 4], flip: r() < 0.5 ? -1 : 1 };
-  });
+  /** How fast you rise: the height doubles every 0.19 of the trip */
+  const RISE = 3.6;
+  const LAST = SWAP - 0.05;
+  const deck = Array.from({ length: 92 }, (_, i) => {
+    // The trip's moment at which you pass this cloud
+    const at = i < 78 ? -0.08 + (LAST + 0.08) * (i / 77) ** 0.85 : LAST - 0.05 + ((i - 77) / 14) * 0.14;
+    const a = i * 2.4 + r() * 0.5;
+    // The first ones keep to the sides, so the map is covered from its edges inwards
+    // The last ones too: they frame the Earth as it folds
+    const frame = i >= 78;
+    const wide = frame ? 0.95 + 0.4 * r() : 0.35 + 0.75 * r() + 0.6 * (1 - ramp(0, 0.16, at));
+    return { at, frame, x: Math.cos(a) * wide, y: Math.sin(a) * wide, s: 0.42 + r() * 0.3, puff: puffs[i % 4], flip: r() < 0.5 ? -1 : 1, sway: r() * TAU };
+  }).reverse();
+  const wisp = sprite(128, (p) => blob(p, 64, 64, 4, 64, '150,182,226', 0.8));
+  /** Wisps that race past inside the cloud */
+  const wisps = Array.from({ length: 16 }, (_, i) => ({ at: SWAP - 0.1 + (i / 15) * 0.1, a: i * 2.4, q: 0.2 + r() * 0.3, s: 0.14 + r() * 0.12 }));
 
   const puff = (img: HTMLCanvasElement, x: number, y: number, size: number, flip: number, alpha: number) => {
     if (alpha <= 0 || x + size < 0 || x - size > w || y + size < 0 || y - size > h) return;
@@ -75,52 +81,45 @@ export function makeClouds(canvas: HTMLCanvasElement) {
     draw(t: number, drift: number) {
       g.globalAlpha = 1;
       g.clearRect(0, 0, w, h);
-      if (t <= 0 || t > 0.78) return;
-      // Puffs are sized by the longer side on tall phones, or they would leave gaps above and below
+      if (t <= 0 || t > 0.72) return;
+      // Clouds are sized by the longer side on tall phones, or they would leave gaps above and below
       const u = Math.max(w, h * 0.72);
+      const thin = 1 - ramp(0.56, 0.72, t);
 
-      if (t < SWAP + 0.03) {
-        const lag = ramp(FULL, SWAP, t);
-        const rush = 1 + lag * lag * 5;
-        for (const shadows of [true, false]) {
-          if (shadows && rush > 1.6) continue;
-          for (const c of gather) {
-            const a = ramp(0.01 + (1 - c.q) * 0.19, 0.14 + (1 - c.q) * 0.2, t);
-            if (!a) continue;
-            const m = (1 + (1 - a) * 0.7) * rush;
-            const size = c.s * u * (0.8 + 0.4 * a) * Math.sqrt(rush) * 1.15;
-            const x = w / 2 + c.x * w * m + Math.sin(drift / 5200 + c.q * 9) * u * 0.035 + c.flip * Math.sin(drift / 9000) * u * 0.02;
-            const y = h / 2 + c.y * h * m + Math.cos(drift / 6100 + c.x * 8) * u * 0.02;
-            if (shadows) {
-              g.globalAlpha = a * 0.3;
-              g.drawImage(shade, x - size * 0.8 + u * 0.05, y - size * 0.6 + u * 0.07, size * 1.6, size * 1.2);
-            } else puff(c.puff, x, y, size, c.flip, a * 0.95 * (1 - ramp(3.5, 6, rush)));
-          }
-        }
-      }
-
-      // Out the other side: the clouds keep moving the same way, outwards, and open around the Earth
-      if (t > SWAP - 0.01) {
-        const out = ramp(SWAP, 0.78, t);
-        const thin = 1 - ramp(0.6, 0.78, t);
-        for (const c of parting) {
-          const m = 1 + out * 2.4;
-          puff(c.puff, w / 2 + c.x * c.q * w * m, h / 2 + c.y * c.q * h * m, c.s * u * (1 + out * 1.3), c.flip, thin * 0.95);
-        }
+      // Furthest below first, so near clouds slide over far ones
+      const seen = deck.filter((c) => c.at < t).reverse();
+      for (const c of seen) {
+        const below = Math.exp(RISE * (t - c.at)) - 1;
+        // Misty when right in front of you, solid a moment later. On the way out they melt before they reach the Earth
+        const alpha = ramp(0.1, 0.42, below) * (1 - (c.frame ? ramp(0.9, 1.8, below) : ramp(SWAP, SWAP + 0.09, t))) * thin;
+        const x = w / 2 + (c.x * w * 0.62) / below + Math.sin(drift / 5200 + c.sway) * u * 0.02;
+        const y = h / 2 + (c.y * h * 0.62) / below + Math.cos(drift / 6100 + c.sway) * u * 0.012;
+        puff(c.puff, x, y, (c.s * u) / (below + 0.12), c.flip, alpha * 0.96);
       }
 
       // Inside the cloud: white all round with the sun behind it. Everything swaps behind this.
-      const white = Math.min(ramp(FULL - 0.01, SWAP - 0.02, t), 1 - ramp(SWAP + 0.02, SWAP + 0.1, t));
-      if (white > 0) {
-        g.globalAlpha = white;
-        g.fillStyle = '#e9f1fa';
-        g.fillRect(0, 0, w, h);
-        const glow = g.createRadialGradient(w / 2, h * 0.4, 0, w / 2, h * 0.4, u * (0.35 + white * 0.6));
-        glow.addColorStop(0, '#fffdf2');
-        glow.addColorStop(0.35, '#fffbeacc');
-        glow.addColorStop(1, '#fffbea00');
-        g.fillStyle = glow;
-        g.fillRect(0, 0, w, h);
+      const white = Math.min(ramp(SWAP - 0.07, SWAP - 0.015, t), 1 - ramp(SWAP + 0.01, SWAP + 0.06, t));
+      if (white <= 0) return;
+      g.globalAlpha = white;
+      g.fillStyle = '#e9f1fa';
+      g.fillRect(0, 0, w, h);
+      const glow = g.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, u * (0.35 + white * 0.5));
+      glow.addColorStop(0, '#fffdf2');
+      glow.addColorStop(0.35, '#fffbeacc');
+      glow.addColorStop(1, '#fffbea00');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
+      for (const c of wisps) {
+        const below = Math.exp(RISE * 3 * (t - c.at)) - 1;
+        if (below <= 0) continue;
+        const d = c.q / below;
+        const size = (c.s * u) / (below + 0.15);
+        g.globalAlpha = white * ramp(0.1, 0.4, below) * (1 - ramp(1.5, 3.5, below)) * 0.6;
+        // Stretched along the way it moves
+        const [cos, sin] = [Math.cos(c.a), Math.sin(c.a)];
+        g.setTransform(cos * 2.4, sin * 2.4, -sin * 0.8, cos * 0.8, w / 2 + cos * d * w, h / 2 + sin * d * h);
+        g.drawImage(wisp, -size, -size, size * 2, size * 2);
+        g.setTransform(1, 0, 0, 1, 0, 0);
       }
       g.globalAlpha = 1;
     },
