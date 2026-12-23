@@ -4,10 +4,11 @@ import { MAP_MODES } from './mapModes';
 
 /**
  * Rank comes from how far along the journey you are, in percent. Exploring can give at most 60%
- * (every charted country, every fact, every layer); the rest has to be won in the quiz.
+ * (every charted country and every layer, plus a small hidden bonus for facts of the day, which take only a tap);
+ * the rest has to be won in the quiz.
  * Shares, not points, so the balance holds as countries and layers are added.
  */
-export const SHARE = { countries: 30, facts: 15, layers: 15, quiz: 40 };
+export const SHARE = { countries: 40, facts: 3, layers: 17, quiz: 40 };
 /** Different questions answered right for the quiz's full share */
 export const QUIZ_GOAL = 400;
 

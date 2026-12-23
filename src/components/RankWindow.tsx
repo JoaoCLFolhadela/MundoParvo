@@ -4,7 +4,7 @@ import { RANKS, SHARE, standing } from '../data/ranks';
 import { ROUND, SECONDS } from '../data/quiz';
 import { Quiz } from './Quiz';
 
-const TALLY = { countries: 'Countries', facts: 'Facts', layers: 'Layers', quiz: 'Quiz answers' };
+const TALLY = { countries: 'Countries', layers: 'Layers', quiz: 'Quiz answers' };
 
 /** Your rank, how to climb, and the quiz. Everything is kept on this device. */
 export function RankWindow({ onClose }: { onClose: () => void }) {
@@ -31,7 +31,7 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
               {next ? `${next.at - percent}% more to ${next.name}.` : 'The highest rank on Earth. Parvo God waits for the levels beyond it.'}
             </p>
             <dl className="rank-tally">
-              {(['countries', 'facts', 'layers', 'quiz'] as const).map((k) => (
+              {(['countries', 'layers', 'quiz'] as const).map((k) => (
                 <div key={k}>
                   <dt>{TALLY[k]}</dt>
                   <dd>{done[k].have} of {done[k].of}</dd>
