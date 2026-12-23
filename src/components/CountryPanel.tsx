@@ -442,7 +442,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       </Fold>
 
       {hasQuadrant(country.iso3, p.parliament.parties) && (
-        <Fold title="Political quadrant" count={p.parliament.parties.length}>
+        <Fold title="Political compass" count={p.parliament.parties.length}>
           <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={p.parliament.parties} />
         </Fold>
       )}

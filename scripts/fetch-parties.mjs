@@ -1,4 +1,4 @@
-// Party positions for the Political quadrant, from the Chapel Hill Expert Survey (chesdata.eu).
+// Party positions for the Political compass, from the Chapel Hill Expert Survey (chesdata.eu).
 // Economy: lrecon, 0 (left) to 10 (right). Society: galtan, 0 (liberal, libertarian) to 10 (traditional, authoritarian).
 // The survey publishes no licence; it asks to be cited. Run: npm run parties
 import { writeFileSync } from 'node:fs';

@@ -48,7 +48,7 @@ projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live i
 `npm run energy` downloads electricity and energy series and each country's power mix (Our World in Data,
 CC BY 4.0) and the nuclear reactor list (GeoNuclearData, ODbL) into `src/data/generated/energy.json`.
 
-`npm run parties` downloads the party positions behind the Politics tab's Political quadrant (Chapel Hill
+`npm run parties` downloads the party positions behind the Politics tab's Political compass (Chapel Hill
 Expert Survey) and matches them to the ledger's parties. Run it after adding or renaming a party.
 
 ## Refresh everything
