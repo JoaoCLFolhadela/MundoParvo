@@ -24,7 +24,7 @@ export interface ExplorerState {
   /** How many times the trends window was opened */
   trends: number;
   mode: Mode;
-  /** Set once God mode has been earned; the top-bar toggle appears from then on */
+  /** Set once God mode has been earned; Settings offers the choice from then on */
   unlockedBy: UnlockReason | null;
   /** True while the ascension prompt should be shown */
   prompt: boolean;
