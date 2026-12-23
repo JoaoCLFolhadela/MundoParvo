@@ -520,7 +520,6 @@ a.src-name:hover { color: #a33b25; }
 .trend-table th { font-family: var(--display); font-size: 0.75rem; text-align: right; border-bottom: 2px solid var(--bronze-dark); padding: 0.2rem 0.4rem; position: sticky; top: 0; background: var(--parchment); }
 .trend-table td { text-align: right; padding: 0.15rem 0.4rem; border-bottom: 1px dotted rgba(90,70,50,0.35); }
 .trend-table th:first-child, .trend-table td:first-child { text-align: left; }
-.trend-source { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
 code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); padding: 0 0.25rem; }
 
 @media (max-width: 800px) {
@@ -1388,7 +1387,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .map-tooltip.centre-card span, .centre-card dt { font-style: normal; }
 .centre-card .share-head { display: block; margin-bottom: 0.15rem; }
 .centre-more { margin-top: 0.3rem; padding: 0 0 1px; font-family: var(--body); font-size: 0.9rem; font-style: italic; color: #6b2a1d; background: none; border: 0; border-bottom: 1px dashed currentColor; }
-.centre-card .centre-source { font-size: 0.8rem !important; }
 .centre-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.5rem; border-top: 1px solid rgba(122,90,34,0.35); }
 .centre-foot button, .centre-foot .landmark-wiki { align-self: auto; padding: 0.15rem 0; font-family: var(--display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #6b2a1d; text-decoration: none; background: none; border: 0; }
 .centre-foot button:hover, .centre-foot .landmark-wiki:hover { text-decoration: underline; }
@@ -1576,8 +1574,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* ---------- Settings ---------- */
 .settings-window { max-height: calc(100dvh - 20px); }
 .settings-window.tall { height: min(620px, calc(100dvh - 20px)); }
-.settings-head { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 3rem 0.6rem 1.2rem; border-bottom: 2px double var(--bronze-dark); }
+.settings-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.4rem 3rem; border-bottom: 2px double var(--bronze-dark); }
 .settings-head h2 { margin: 0; font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b2a1d; }
+/* Mirrors the close button on the other side */
+.settings-back { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; color: #6b2a1d; background: transparent; border: 2px solid var(--bronze-dark); border-radius: 50%; cursor: pointer; }
+.settings-back:hover { background: rgba(122,90,34,0.14); }
+.settings-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .settings-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0.4rem 1.2rem 1rem; }
 .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; width: 100%; min-height: 56px; padding: 0.4rem 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px dotted rgba(90,70,50,0.45); cursor: pointer; }
 .settings-row > span:first-child { display: flex; flex-direction: column; font-family: var(--display); font-weight: 700; letter-spacing: 0.05em; }

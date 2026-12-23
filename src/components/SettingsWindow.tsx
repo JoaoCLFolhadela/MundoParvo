@@ -11,8 +11,12 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
       <div className={`rank-window settings-window panel-inner${sources ? ' tall' : ''}`} role="dialog" aria-modal="true" aria-label={sources ? 'Sources' : 'Settings'}>
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <div className="settings-head">
+          {sources && (
+            <button className="settings-back" onClick={() => setSources(false)} aria-label="Back to settings">
+              <svg viewBox="0 0 24 24" aria-hidden><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            </button>
+          )}
           <h2>{sources ? 'Sources' : 'Settings'}</h2>
-          {sources && <button className="sources-back" onClick={() => setSources(false)}>Back</button>}
         </div>
         <div className="settings-body" key={sources ? 'sources' : 'settings'}>
           {sources ? (
