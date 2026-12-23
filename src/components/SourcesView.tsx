@@ -65,11 +65,10 @@ function groupsFor(c: CountryProfile): Group[] {
   const cu = c.culture;
   const charted = hasQuadrant(c.iso3, p.parliament.parties);
   const ratings = charted ? quadrantSource(c.iso3) : undefined;
-  const { estimates, stoodIn } = charted ? compassDetails(c.iso3) : { estimates: [], stoodIn: [] };
+  const { articles, stoodIn } = charted ? compassDetails(c.iso3) : { articles: [], stoodIn: [] };
   const compass = [
-    ratings && 'Filled dots are expert ratings.',
     stoodIn.length && `${stoodIn.join('; ')}.`,
-    estimates.length && "Hollow dots are estimates from the party's political position and ideology on Wikipedia.",
+    articles.length && "Parties linked by name below are placed from Wikipedia's political position and ideology.",
     'Parties without enough information are left off.',
   ].filter(Boolean).join(' ');
   const politics: Entry[] = [
@@ -79,7 +78,7 @@ function groupsFor(c: CountryProfile): Group[] {
       year: ratings?.year,
       note: compass,
       source: ratings,
-      more: estimates.map((e) => ({ name: e.short, url: e.url })),
+      more: articles.map((e) => ({ name: e.short, url: e.url })),
     }] : []),
     ...(p.power?.source ? [{ label: 'Who holds power', source: p.power.source }] : []),
     ...p.lawSources.map((s) => ({ label: 'Laws of the realm', source: s })),

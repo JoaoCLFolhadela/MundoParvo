@@ -393,6 +393,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   const p = country.politics;
   const govSeats = p.parliament.parties.filter((x) => x.inGovernment).reduce((a, x) => a + x.seats, 0);
   const majority = Math.floor(p.parliament.seats / 2) + 1;
+  // Party details live on the compass's cards; the list keeps them only where there is no compass
+  const compass = hasQuadrant(country.iso3, p.parliament.parties);
   return (
     <>
 
@@ -436,7 +438,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
               <i style={{ background: party.color }} />
               <span className="party-name">
                 <span>{party.name} {party.inGovernment && <em title="In government">♛</em>}</span>
-                <small>{party.ideology}</small>
+                {!compass && <small>{party.ideology}</small>}
               </span>
               <b>{party.seats}</b>
             </li>
@@ -444,7 +446,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
         </ul>
       </Fold>
 
-      {hasQuadrant(country.iso3, p.parliament.parties) && (
+      {compass && (
         <Fold title="Political compass" count={p.parliament.parties.length}>
           <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={p.parliament.parties} />
         </Fold>

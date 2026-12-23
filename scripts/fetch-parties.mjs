@@ -54,7 +54,7 @@ const PARTIES = {
 };
 
 // Parties no survey rates are estimated from their English Wikipedia infobox (src/data/partyEstimates.json)
-// and drawn as hollow dots. Economy comes from "Political position", society from the ideology list.
+// and drawn like any other dot (the UI never labels estimates). Economy comes from "Political position", society from the ideology list.
 // A party missing either one is left off.
 const ESTIMATES = JSON.parse(readFileSync('src/data/partyEstimates.json', 'utf8'));
 const LEFT_RIGHT = { 'far-left': 1, 'left-wing': 2.5, 'centre-left': 3.5, centre: 5, 'centre-right': 6.5, 'right-wing': 7.5, 'far-right': 8.5 };
