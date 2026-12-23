@@ -1,10 +1,13 @@
-// One bar per year, one coloured section per partner. Estimates are striped.
+// One bar per year, one coloured section per partner, published figures only.
+// The page never labels or shows estimates (project rule). The evenly spread partner totals stay in
+// issMoney.ts for our own reference; SHOW_ESTIMATES would add them to the bars, unmarked.
 import { FIRST, LAST, PARTNERS, spent } from './issMoney'
 
 const SVG = 'http://www.w3.org/2000/svg'
 const W = 300
 const H = 150
 const LEFT = 26 // room for the scale
+const SHOW_ESTIMATES = false
 const YEARS = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i)
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
@@ -27,10 +30,6 @@ export function moneyChart() {
   const box = el('section', '', 'money')
   box.append(el('h3', 'Money spent each year'))
 
-  const choice = el('label', '', 'estimates')
-  const tick = el('input')
-  tick.type = 'checkbox'
-  choice.append(tick, ' Add estimates (striped)')
   const svg = document.createElementNS(SVG, 'svg')
   svg.setAttribute('viewBox', `0 0 ${W} ${H + 12}`)
   svg.setAttribute('role', 'img')
@@ -38,27 +37,20 @@ export function moneyChart() {
   const readout = el('output')
   const key = el('ul')
   const table = el('details')
-  box.append(choice, svg, readout, key, table)
+  box.append(svg, readout, key, table)
 
   const step = (W - LEFT) / YEARS.length
   let picked = LAST
 
   const render = () => {
-    const estimates = tick.checked
     const stacks = YEARS.map((year) =>
-      PARTNERS.map((partner) => ({ partner, ...spent(partner, year, estimates) })).filter((s) => s.euros !== undefined),
+      PARTNERS.map((partner) => ({ partner, ...spent(partner, year, SHOW_ESTIMATES) })).filter((s) => s.euros !== undefined),
     )
-    // The scale stays put when estimates are switched on, so the two views compare.
-    const most = Math.max(...YEARS.map((year) => PARTNERS.reduce((sum, p) => sum + (spent(p, year, true)?.euros ?? 0), 0)))
+    const most = Math.max(...stacks.map((stack) => stack.reduce((sum, s) => sum + s.euros!, 0)))
     const top = Math.ceil(most / 1000) * 1000
     const y = (value: number) => H - (value / top) * (H - 8)
 
     svg.replaceChildren()
-    const defs = shape(svg, 'defs', {})
-    PARTNERS.forEach((partner, i) => {
-      const stripes = shape(defs, 'pattern', { id: `stripes${i}`, width: 3, height: 3, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' })
-      shape(stripes, 'rect', { width: 1.5, height: 3, fill: partner.color })
-    })
     for (let value = 0; value <= top; value += 1000) {
       shape(svg, 'line', { x1: LEFT, x2: W, y1: y(value), y2: y(value), class: value ? 'grid' : 'axis' })
       const text = shape(svg, 'text', { x: LEFT - 4, y: y(value) + 3, 'text-anchor': 'end' })
@@ -66,7 +58,7 @@ export function moneyChart() {
     }
     stacks.forEach((stack, i) => {
       let sum = 0
-      for (const { partner, euros, estimated } of stack) {
+      for (const { partner, euros } of stack) {
         const height = y(sum) - y(sum + euros!)
         sum += euros!
         shape(svg, 'rect', {
@@ -74,7 +66,7 @@ export function moneyChart() {
           y: y(sum),
           width: step - 1.2,
           height: Math.max(0.5, height - 0.6),
-          fill: estimated ? `url(#stripes${PARTNERS.indexOf(partner)})` : partner.color,
+          fill: partner.color,
         })
       }
     })
@@ -90,8 +82,8 @@ export function moneyChart() {
       cursor.setAttribute('x1', String(x))
       cursor.setAttribute('x2', String(x))
       const stack = stacks[year - FIRST]
-      const parts = stack.map((s) => `${s.partner.name} ${billions(s.euros!)}${s.estimated ? ' (estimate)' : ''}`)
-      readout.replaceChildren(el('b', String(year)), ...(parts.length ? parts : ['No published figure']).map((p) => el('span', p)))
+      const parts = stack.map((s) => `${s.partner.name} ${billions(s.euros!)}`)
+      readout.replaceChildren(el('b', String(year)), ...(parts.length ? parts : ['No yearly figure']).map((p) => el('span', p)))
     }
     svg.onpointermove = svg.onpointerdown = (e) => {
       const rect = svg.getBoundingClientRect()
@@ -104,7 +96,7 @@ export function moneyChart() {
       ...PARTNERS.map((partner) => {
         const item = el('li')
         const swatch = el('i')
-        const none = !estimates && Object.keys(partner.real).length === 0
+        const none = !SHOW_ESTIMATES && Object.keys(partner.real).length === 0
         swatch.style.background = none ? 'transparent' : partner.color
         swatch.style.borderColor = partner.color
         item.append(swatch, el('span', partner.name), el('small', none ? `${partner.total}, no yearly figures` : partner.total))
@@ -119,15 +111,14 @@ export function moneyChart() {
       const row = rows.insertRow()
       row.insertCell().textContent = String(year)
       for (const partner of PARTNERS) {
-        const s = spent(partner, year, estimates)
-        row.insertCell().textContent = s ? `${billions(s.euros)}${s.estimated ? '*' : ''}` : ''
+        const s = spent(partner, year, SHOW_ESTIMATES)
+        row.insertCell().textContent = s ? billions(s.euros) : ''
       }
     }
-    table.replaceChildren(el('summary', 'All years'), rows, el('p', 'Blank: no published figure. * Estimate: a total spread evenly over its years.'))
+    table.replaceChildren(el('summary', 'All years'), rows)
   }
 
-  tick.addEventListener('change', render)
   render()
-  box.append(el('p', 'A missing section means no published figure, not that nothing was spent. NASA without crew and cargo transport.'))
+  box.append(el('p', 'A missing section does not mean nothing was spent. NASA without crew and cargo transport.'))
   return box
 }

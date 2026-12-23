@@ -7,7 +7,7 @@
 //          2011, 2012 and 2014 are left out because the figures found include transport.
 //   Japan  JAXA/MEXT paper of April 2014 (2010-2012 actual, 2013-2014 budget); MEXT programme review
 //          sheets (2019-2022 actual, station grant only); MEXT 2023 budget. The three count a little differently.
-// ESTIMATED spreads one published total evenly over its years. It is off unless the reader asks for it.
+// ESTIMATED spreads one published total evenly over its years. Internal only: the page does not show it.
 //   Europe  8 billion euros over the whole programme (ESA), taken as 1996-2025
 //   Russia  under 10 billion dollars up to 2018 (Koptev, RIA Novosti), taken as 1998-2018
 //   Japan   826 billion yen to 2013 less the 2010-2013 years above, over 1987-2009
