@@ -215,6 +215,8 @@ export interface Culture {
       image?: string;
       /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
       imageCredit?: string;
+      /** Set when a centred 4:3 crop cuts the dish: keep the top, or show the photo whole */
+      frame?: 'top' | 'whole';
     }[];
     /** Known drinks, three or more: a mix of spirits, wine or beer and something soft or hot */
     drinks?: Drink[];
