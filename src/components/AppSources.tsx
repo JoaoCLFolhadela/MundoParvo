@@ -3,52 +3,57 @@ import { DENSITY_SOURCE } from '../data/density';
 import { DIET_SOURCE } from '../data/diet';
 import { ZONES_SOURCE } from '../data/timezones';
 import { loadReligion, type ReligionData } from '../data/religion';
-import { SOCIETY, societySnapshot, type SocietyKey } from '../data/society';
-import { TRIVIA, triviaSnapshot, type TriviaKey } from '../data/trivia';
+import { isSociety, societySnapshot } from '../data/society';
+import { isTrivia, triviaSnapshot } from '../data/trivia';
+import { LAYER_CATEGORIES, MAP_MODES, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { LANDMARK_LAYERS } from '../data/landmarks';
 import { sourceTitle } from '../data/sourceTitle';
 import { useTrendData } from '../data/trends';
 import { useEnergy } from '../hooks/useEnergy';
 import type { Source } from '../data/types';
 
 /** One thing the app shows and where it comes from. */
-type Use = [what: string, source: Source];
+type Row = [what: string, ...sources: Source[]];
 
-/** Sources of what is drawn or charted without a data file that carries them. */
-const FIXED: Use[] = [
-  ['Country borders and cities', { name: 'Natural Earth', url: 'https://www.naturalearthdata.com' }],
-  ['Time zones map', ZONES_SOURCE],
+const NATURAL_EARTH: Source = { name: 'Natural Earth', url: 'https://www.naturalearthdata.com' };
+const WIKIPEDIA: Source = { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org' };
+
+/** The Economy tab's line of the world's economic centre. */
+const CENTRE_SOURCES: Source[] = [
+  { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org/wiki/List_of_regions_by_past_GDP_(PPP)' },
+  { name: 'Maddison Project Database, CC BY 4.0', url: 'https://www.rug.nl/ggdc/historicaldevelopment/maddison/' },
+  { name: 'World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD' },
+];
+
+/** What a layer tab draws over its colours, besides the landmark pins. */
+const OVERLAYS: Partial<Record<LayerCategoryId, Row[]>> = {
+  faith: [['Pilgrim roads', WIKIPEDIA]],
+  economy: [['Economic centre', ...CENTRE_SOURCES]],
+  military: [['Wars today', WIKIPEDIA]],
+};
+
+/** Shown around the map rather than on a layer of it. */
+const OTHER: Row[] = [
+  ['Cities', NATURAL_EARTH],
   ['Local clocks', { name: 'IANA time zone database', url: 'https://www.iana.org/time-zones' }],
-  ['Where people live', { ...DENSITY_SOURCE, name: `${DENSITY_SOURCE.name}, CC BY 4.0` }],
-  ['Calories by food', DIET_SOURCE],
-  ['Landmarks, roads, battles and wars', { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org' }],
-  ['Economic centre to 1913', { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org/wiki/List_of_regions_by_past_GDP_(PPP)' }],
-  ['Economic centre from 1950', { name: 'Maddison Project Database, CC BY 4.0', url: 'https://www.rug.nl/ggdc/historicaldevelopment/maddison/' }],
   ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }],
   ['Rank laurel art', { name: 'Dalovar on Wikimedia Commons, CC0', url: 'https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg' }],
 ];
 
-/** Who a source is, so that one provider gets one entry. */
-const ALIASES: [start: string, as: string][] = [['Our World in Data', 'Our World in Data'], ['Eurostat house', 'Eurostat'], ['UN FAO', 'FAO']];
+/** Who a source is, under one name per provider. */
+const ALIASES: [start: string, as: string][] = [['Our World in Data', 'Our World in Data'], ['Eurostat house', 'Eurostat'], ['UN FAO', 'FAO'], ['Transparency International', 'Transparency International']];
 const provider = (name: string) => ALIASES.find(([start]) => name.startsWith(start))?.[1] ?? sourceTitle(name);
 const licenceOf = (name: string) => name.match(/CC BY(?:-SA)?(?: \d\.\d)?|ODbL/)?.[0];
 
-function byProvider(uses: Use[]) {
-  const out = new Map<string, { licence?: string; links: Map<string, string> }>();
-  for (const [what, source] of uses) {
-    const name = provider(source.name);
-    const entry = out.get(name) ?? { links: new Map<string, string>() };
-    entry.licence ??= licenceOf(source.name);
-    if (!entry.links.has(what)) entry.links.set(what, source.url);
-    out.set(name, entry);
-  }
-  return [...out].sort(([a], [b]) => a.localeCompare(b));
-}
+/** Lower case without accents, so "poverty" or "religion" is found however it is typed. */
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-/** Every source behind the map, the rankings and the charts; a country's own sit in its ledger. */
+/** Every source behind the map, the rankings and the charts, under the map's layer tabs; a country's own sit in its ledger. */
 export function AppSources() {
   const data = useTrendData();
   const energy = useEnergy();
   const [religion, setReligion] = useState<ReligionData | null>(null);
+  const [query, setQuery] = useState('');
   useEffect(() => {
     let live = true;
     loadReligion().then((r) => live && setReligion(r));
@@ -57,36 +62,85 @@ export function AppSources() {
     };
   }, []);
 
-  const uses: Use[] = [
-    ...Object.values(data?.indicators ?? {}).map((i): Use => [i.label, i.source]),
-    ...(data ? [['Exchange rates', data.fx.source] as Use] : []),
-    ...(energy ? [['Nuclear reactors', energy.nuclear.source] as Use] : []),
-    ...(religion ? [['Religion', religion.source] as Use] : []),
-    ...(Object.keys(SOCIETY) as SocietyKey[]).map((k): Use => [SOCIETY[k].label, societySnapshot(k).source]),
-    ...(Object.keys(TRIVIA) as TriviaKey[]).map((k): Use => [TRIVIA[k].label, triviaSnapshot(k).source]),
-    ...FIXED,
+  /** A layer's source, wherever its figures are kept. Undefined while they load. */
+  const sourceOf = (id: MapMode['id']): Source | undefined => {
+    if (id === 'political') return NATURAL_EARTH;
+    if (id === 'zones') return ZONES_SOURCE;
+    if (id === 'density') return { ...DENSITY_SOURCE, name: `${DENSITY_SOURCE.name}, CC BY 4.0` };
+    if (id === 'religion') return religion?.source;
+    if (id === 'powerMix') return energy?.mix.source;
+    if (id === 'reactors') return energy?.nuclear.source;
+    if (isSociety(id)) return societySnapshot(id).source;
+    if (isTrivia(id)) return triviaSnapshot(id).source;
+    return data?.indicators[id]?.source;
+  };
+
+  const layers = LAYER_CATEGORIES.map((c) => ({
+    title: c.label,
+    rows: [
+      ...MAP_MODES.filter((m) => m.category === c.id).flatMap((m): Row[] => {
+        const source = sourceOf(m.id);
+        return source ? [[m.label, source]] : [];
+      }),
+      ...LANDMARK_LAYERS.filter((l) => l.category === c.id).map((l): Row => [l.label, WIKIPEDIA]),
+      ...(OVERLAYS[c.id] ?? []),
+    ],
+  }));
+  const mapped = new Set<string>(MAP_MODES.map((m) => m.id));
+  const sections = [
+    ...layers,
+    {
+      title: 'Rankings and charts',
+      rows: [
+        ...Object.entries(data?.indicators ?? {}).filter(([key]) => !mapped.has(key)).map(([, i]): Row => [i.label, i.source]),
+        ['Calories by food', DIET_SOURCE] as Row,
+        ...(data ? [['Exchange rates', data.fx.source] as Row] : []),
+      ],
+    },
+    { title: 'Elsewhere', rows: OTHER },
   ];
+
+  // A section's name finds all of it; otherwise each row is matched on what it shows and who it is from
+  const q = plain(query.trim());
+  const found = sections
+    .map(({ title, rows }) => ({
+      title,
+      rows: plain(title).includes(q) ? rows : rows.filter(([what, ...from]) => plain([what, ...from.map((f) => f.name)].join(' ')).includes(q)),
+    }))
+    .filter((s) => s.rows.length);
 
   return (
     <>
-      <p className="src-note">Each country's own sources are under Sources in its ledger.</p>
-      <section className="sources-group">
-        <ul>
-          {byProvider(uses).map(([name, { licence, links }]) => (
-            <li key={name}>
-              <div className="src-line">
-                <strong>{name}</strong>
-                {licence && <span className="year">{licence}</span>}
-              </div>
-              <div className="src-links">
-                {[...links].map(([what, url]) => (
-                  <a key={what} className="src-name" href={url} target="_blank" rel="noreferrer">{what}</a>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <input
+        className="src-search"
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search a layer or provider"
+        aria-label="Search sources"
+      />
+      {!q && <p className="src-note">Each country's own sources are under Sources in its ledger.</p>}
+      {found.map(({ title, rows }) => (
+        <section className="sources-group" key={title}>
+          <h3>{title}</h3>
+          <ul>
+            {rows.map(([what, ...from]) => (
+              <li key={what}>
+                <span>{what}</span>
+                <div className="src-links">
+                  {from.map((f) => (
+                    <span key={f.url}>
+                      <a className="src-name" href={f.url} target="_blank" rel="noreferrer">{provider(f.name)}</a>
+                      {licenceOf(f.name) && <span className="year">{licenceOf(f.name)}</span>}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {!found.length && <p className="src-note">Nothing found.</p>}
     </>
   );
 }
