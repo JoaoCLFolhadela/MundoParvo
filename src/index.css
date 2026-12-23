@@ -1301,7 +1301,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .compare-says { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); font-size: 0.9rem; font-weight: 600; }
 .compare-head button { margin-left: auto; padding: 0 0.2rem; font-size: 1.1rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
 /* The y title stands on its side left of the plot, the x title lies under it */
-.compare-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.15rem; }
+.compare-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0; }
 .compare-graph svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
 .compare-graph svg text { font-family: var(--body); font-size: 10.5px; fill: var(--ink-soft); }
 .compare-graph .ground { fill: rgba(255,250,235,0.55); }
@@ -1313,7 +1313,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .compare-says small { font-size: 0.76rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
 .compare-axis { display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-weight: 600; line-height: 1.15; text-align: center; }
 .compare-axis i { width: 9px; height: 9px; flex: none; }
-.compare-axis.x { grid-column: 2; padding-left: 36px; }
+.compare-axis.x { grid-column: 2; }
 .compare-axis.y { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 100%; padding-top: 14px; }
 .compare-axis.x i { background: #4f82aa; }
 .compare-axis.y i { background: #c05540; }

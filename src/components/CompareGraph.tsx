@@ -6,10 +6,9 @@ import { useMoney } from '../hooks/useCurrency';
 
 const W = 284;
 const H = 218;
-/** The plot inside the picture: room on the left and underneath for the axis numbers */
-const PLOT = { left: 40, top: 8, right: 276, bottom: 200 };
+/** The plot inside the picture: room underneath for the axis numbers; on the left only what they need */
+const PLOT = { top: 8, right: 276, bottom: 200 };
 const PAD = 7;
-const sx = (v: number) => PLOT.left + PAD + v * (PLOT.right - PLOT.left - 2 * PAD);
 const sy = (v: number) => PLOT.bottom - PAD - v * (PLOT.bottom - PLOT.top - 2 * PAD);
 /** How near (graph units) the pointer must come to a dot to pick it */
 const REACH = 14;
@@ -69,6 +68,10 @@ export function CompareGraph({ pair, lit, onPick, onClose }: {
   const xTicks = ticksFor(pair.points.map((p) => p.x), pair.a.unit, money, pair.stretched.x, pair.at.x);
   const yTicks = ticksFor(pair.points.map((p) => p.y), pair.b.unit, money, pair.stretched.y, pair.at.y);
 
+  // As wide as the longest number (about 5.5 units a character), so the title sits right beside them
+  const left = Math.max(...yTicks.map((t) => t.label.length), 1) * 5.5 + 7;
+  const sx = (v: number) => left + PAD + v * (PLOT.right - left - 2 * PAD);
+
   const nearest = (e: PointerEvent<SVGSVGElement>): PairPoint | undefined => {
     const box = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - box.left) / box.width) * W;
@@ -105,9 +108,9 @@ export function CompareGraph({ pair, lit, onPick, onClose }: {
             if (p) onPick(p.iso);
           }}
         >
-          <rect className="ground" x={PLOT.left} y={PLOT.top} width={PLOT.right - PLOT.left} height={PLOT.bottom - PLOT.top} />
+          <rect className="ground" x={left} y={PLOT.top} width={PLOT.right - left} height={PLOT.bottom - PLOT.top} />
           <clipPath id={clip}>
-            <rect x={PLOT.left} y={PLOT.top} width={PLOT.right - PLOT.left} height={PLOT.bottom - PLOT.top} />
+            <rect x={left} y={PLOT.top} width={PLOT.right - left} height={PLOT.bottom - PLOT.top} />
           </clipPath>
           {xTicks.map((t) => (
             <g key={t.label}>
@@ -118,17 +121,17 @@ export function CompareGraph({ pair, lit, onPick, onClose }: {
           ))}
           {yTicks.map((t) => (
             <g key={t.label}>
-              <line className="grid" x1={PLOT.left} x2={PLOT.right} y1={sy(t.pos)} y2={sy(t.pos)} />
-              <line className="axis" x1={PLOT.left - 3} x2={PLOT.left} y1={sy(t.pos)} y2={sy(t.pos)} />
-              <text x={PLOT.left - 5} y={sy(t.pos) + 3.5} textAnchor="end">{t.label}</text>
+              <line className="grid" x1={left} x2={PLOT.right} y1={sy(t.pos)} y2={sy(t.pos)} />
+              <line className="axis" x1={left - 3} x2={left} y1={sy(t.pos)} y2={sy(t.pos)} />
+              <text x={left - 5} y={sy(t.pos) + 3.5} textAnchor="end">{t.label}</text>
             </g>
           ))}
-          <path className="axis" d={`M${PLOT.left} ${PLOT.top}V${PLOT.bottom}H${PLOT.right}`} />
+          <path className="axis" d={`M${left} ${PLOT.top}V${PLOT.bottom}H${PLOT.right}`} />
           {pair.points.map((p) => <circle key={p.iso} cx={sx(p.px)} cy={sy(p.py)} r={3.4} fill={p.colour} />)}
           {pair.line && <line className="fit" clipPath={`url(#${clip})`} x1={sx(0)} y1={sy(pair.line[0])} x2={sx(1)} y2={sy(pair.line[1])} />}
           {shown && <circle className="lit" cx={sx(shown.px)} cy={sy(shown.py)} r={6} fill={shown.colour} />}
         </svg>
-        <div className="compare-axis x">
+        <div className="compare-axis x" style={{ paddingLeft: `${(left / W) * 100}%` }}>
           <i />
           <span>{pair.a.label}{SCALE_NOTE[pair.a.unit]}</span>
         </div>
