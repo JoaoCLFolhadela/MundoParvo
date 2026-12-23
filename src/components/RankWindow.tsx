@@ -36,6 +36,10 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
                 <dd>{done.countries.have} of {done.countries.of}</dd>
               </div>
               <div>
+                <dt>Tabs</dt>
+                <dd>{done.tabs.have} of {done.tabs.of}</dd>
+              </div>
+              <div>
                 <dt>Layers</dt>
                 <dd>{done.layers.have} of {done.layers.of}</dd>
               </div>
@@ -55,7 +59,7 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
               ))}
             </ol>
             <p className="rank-hint">
-              Open a country {POINTS.country}, try a layer {POINTS.layer}, answer a new question {POINTS.answer}. Kept on this device.
+              Open a country {POINTS.country}, read each of its tabs {POINTS.tab}, try a layer {POINTS.layer}, answer a new question {POINTS.answer}. Kept on this device.
             </p>
           </div>
         )}

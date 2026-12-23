@@ -940,6 +940,11 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
   const drag = useSheetDrag(panelRef);
   const ledgerRef = useRef<HTMLDivElement>(null);
   const place = useLedgerPlace(ledgerRef, id, sources ? 'sources' : tab ?? 'overview');
+  // Each tab read counts towards rank, also when the panel stays on a tab while you move between countries
+  const charted = country?.id;
+  useEffect(() => {
+    if (charted && tab && !sources) explorer.recordTab(charted, tab);
+  }, [charted, tab, sources]);
 
   return (
     <aside ref={panelRef} className={`panel${god ? ' god' : ''}`} aria-label={`${country?.name ?? fallbackName} ledger`}>

@@ -6,7 +6,9 @@ import { MAP_MODES } from './mapModes';
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
  * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const POINTS = { country: 100, layer: 30, fact: 8, day: 10, answer: 10 };
+export const POINTS = { country: 20, tab: 16, layer: 30, fact: 8, day: 10, answer: 10 };
+/** Tabs in a ledger: opening a country and reading all of them is worth 100 */
+export const TABS_PER_COUNTRY = 5;
 /**
  * Everything there is to explore is worth this share of the whole journey; the rest has to be won
  * in the quiz. The marks for each rank follow from it, so they rise as countries and layers are added.
@@ -35,6 +37,7 @@ export const RANKS: Rank[] = [
 
 export interface Progress {
   seen: string[];
+  tabs: string[];
   layers: string[];
   facts: string[];
   factDays: string[];
@@ -54,15 +57,17 @@ export function standing(p: Progress) {
   const lands = Object.keys(countries).length;
   const done = {
     countries: { have: charted(p.seen), of: lands },
+    tabs: { have: p.tabs.filter((t) => t.split(':')[0] in countries).length, of: lands * TABS_PER_COUNTRY },
     layers: { have: p.layers.filter((l) => LAYERS.has(l)).length, of: LAYERS.size },
   };
   const points =
     done.countries.have * POINTS.country +
+    done.tabs.have * POINTS.tab +
     done.layers.have * POINTS.layer +
     charted(p.facts) * POINTS.fact +
     p.factDays.length * POINTS.day +
     p.correct.length * POINTS.answer;
-  const whole = (lands * (POINTS.country + POINTS.fact) + LAYERS.size * POINTS.layer) / EXPLORE_SHARE;
+  const whole = (lands * (POINTS.country + TABS_PER_COUNTRY * POINTS.tab + POINTS.fact) + LAYERS.size * POINTS.layer) / EXPLORE_SHARE;
   // Round hundreds read better than exact shares
   const marks = RANKS.map((r) => Math.round((r.at * whole) / 10_000) * 100);
   let index = 0;

@@ -6,6 +6,7 @@ import { AscensionPrompt } from './components/AscensionPrompt';
 import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
 import { RankWindow } from './components/RankWindow';
+import { RankToast } from './components/RankToast';
 import { standing } from './data/ranks';
 import { countries } from './data';
 import { useCountry } from './hooks/useCountry';
@@ -32,7 +33,7 @@ export default function App() {
   const ex = useExplorer();
   const god = ex.mode === 'god';
   const [rankOpen, setRankOpen] = useState(false);
-  const { rank } = standing(ex);
+  const { rank, index: rankIndex } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
   useEffect(() => {
@@ -109,6 +110,7 @@ export default function App() {
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
+        <RankToast index={rankIndex} hidden={rankOpen} onOpen={() => setRankOpen(true)} />
         {rankOpen && <RankWindow onClose={() => setRankOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
