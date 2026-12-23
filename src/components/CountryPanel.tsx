@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
 import { useIndicators } from '../hooks/useIndicators';
-import { useGodMode } from '../hooks/useExplorer';
+import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
 import { TemperamentIcon } from './TemperamentIcons';
@@ -969,7 +969,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
               </button>
             )}
             {fact && (
-              <button className={`fact-btn${factOpen ? ' open' : ''}`} onClick={() => setFactOpen(!factOpen)} aria-expanded={factOpen} title="A new fact every day">
+              <button className={`fact-btn${factOpen ? ' open' : ''}`} onClick={() => { setFactOpen(!factOpen); if (!factOpen) explorer.recordFact(id); }} aria-expanded={factOpen} title="A new fact every day">
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4zM6 4a2 2 0 0 0-2 2v2h2M10 9h6M10 13h6" /></svg>
                 Fact<span className="fact-long"> of the day</span>
               </button>

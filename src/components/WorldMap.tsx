@@ -23,6 +23,7 @@ import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite }
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
+import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useSeaZones } from '../data/eez';
@@ -632,6 +633,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   }, []);
   /** The date whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [centre, setCentre] = useState<(CentreSpot & { pinned: boolean }) | null>(null);
+  // Trying a layer or a set of pins counts towards the explorer's rank
+  useEffect(() => {
+    if (!god) return;
+    if (mode !== 'political') explorer.recordLayer(mode);
+    if (second) explorer.recordLayer(second);
+    for (const k of layersOn) explorer.recordLayer(`pins:${k}`);
+    if (roadsOn) explorer.recordLayer('roads');
+    if (warsOn) explorer.recordLayer('wars');
+    if (centreOn) explorer.recordLayer('centre');
+  }, [god, mode, second, layersOn, roadsOn, warsOn, centreOn]);
   const landmarkExtras = useMemo(
     () => Object.fromEntries(
       [...new Set<LayerCategoryId>([...LANDMARK_LAYERS.map((l) => l.category), 'economy'])].map((c) => [
@@ -926,6 +937,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
     const fixed: Box[] = [
       ...belts.flatMap((l) => beltBoxes(l, k)),
+      ...(god && centreOn ? CENTRE.map((p) => { const [x, y] = projection(p.at)!; return { x0: x - 10 / k, y0: y - 10 / k, x1: x + 10 / k, y1: y + 10 / k }; }) : []),
       ...landmarkPins.map(({ l, x, y }) => ({ x0: x - 10 / k, y0: y - 10 / k, x1: x + (k >= PIN_NAMES_AT ? 14 + l.name.length * 6.4 : 10) / k, y1: y + 10 / k })),
     ];
     const roomy = [...fixed];
@@ -969,7 +981,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       if (side) place(p, side);
     }
     return out;
-  }, [projected, kStep, belts, landmarkPins]);
+  }, [projected, kStep, belts, landmarkPins, god, centreOn, projection]);
 
   // Nuclear sites, biggest drawn first so small ones sit on top and stay hoverable
   const sites = useMemo(
@@ -1132,7 +1144,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             {god && centreOn && (
               <EconCentreLayer
                 projection={projection}
-                path={path}
                 k={kStep}
                 active={centre?.p.year ?? null}
                 onHover={(s) => { if (!narrow && !centre?.pinned) setCentre({ ...s, pinned: false }); }}

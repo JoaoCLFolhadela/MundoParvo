@@ -5,6 +5,8 @@ import { TrendsWindow } from './components/TrendsWindow';
 import { AscensionPrompt } from './components/AscensionPrompt';
 import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
+import { RankWindow } from './components/RankWindow';
+import { standing } from './data/ranks';
 import { countries } from './data';
 import { useCountry } from './hooks/useCountry';
 import type { CountryProfile } from './data/types';
@@ -29,6 +31,8 @@ export default function App() {
   }, [selected, profile]);
   const ex = useExplorer();
   const god = ex.mode === 'god';
+  const [rankOpen, setRankOpen] = useState(false);
+  const { rank } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
   useEffect(() => {
@@ -56,13 +60,14 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || ex.prompt) return;
-      // Close the top-most layer only: the trends window first, then the ledger
-      if (trendsOpen) setTrendsOpen(false);
+      // Close the top-most layer only: the rank or trends window first, then the ledger
+      if (rankOpen) setRankOpen(false);
+      else if (trendsOpen) setTrendsOpen(false);
       else setSelected(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [trendsOpen, ex.prompt]);
+  }, [rankOpen, trendsOpen, ex.prompt]);
 
   return (
     <div className={`app${god ? ' god' : ''}`}>
@@ -82,7 +87,9 @@ export default function App() {
               </button>
             </div>
           )}
-          <span className="surveyed" title="Lands you have opened"><LayerIcon id="compass" /> {ex.seen.length} surveyed</span>
+          <button className="rank-btn" onClick={() => setRankOpen(true)} aria-label={`Your rank: ${rank.name}. Open ranks and the quiz`} title="Your rank and the quiz">
+            <LayerIcon id="compass" /><span className="rank-name">{rank.name} ·</span><span className="rank-quiz">Quiz</span>
+          </button>
           <span className="charted" title="Countries with a full ledger">⚑ {Object.keys(countries).length}<span className="charted-word"> charted</span></span>
           <CurrencyPicker />
           <span className="date">{today}</span>
@@ -102,6 +109,7 @@ export default function App() {
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
+        {rankOpen && <RankWindow onClose={() => setRankOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
     </div>
