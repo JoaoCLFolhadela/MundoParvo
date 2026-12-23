@@ -1,0 +1,72 @@
+import type { Politics, Leader } from '../../types';
+// Portrait from Wikimedia Commons
+import lula from './portraits/lula.jpg';
+
+const LULA: Omit<Leader, 'title'> = { name: 'Luiz Inácio Lula da Silva', since: '1 January 2023', portrait: lula, portraitCredit: 'Palácio do Planalto from Brasilia, Brasil, CC BY 2.0', bio: 'Born in Pernambuco in 1945, he was a metalworker and union leader and helped found the Workers’ Party. He was president from 2003 to 2010, returned in 2023, and in October 2026 won a fourth term, which starts in January 2027.', wiki: 'https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva' };
+
+export const politics: Politics = {
+system: 'Federal presidential republic',
+systemDefinition: 'The President is elected by the people and is both head of state and head of government. Congress has two houses, the Chamber of Deputies and the Senate. The 26 states and the Federal District have their own governors and legislatures.',
+headOfState: { title: 'President', ...LULA },
+headOfGovernment: { title: 'President', party: 'Workers’ Party', ...LULA },
+power: { holders: [
+{ name: 'President', role: 'Heads state and government', detail: 'Appoints ministers, can veto bills and issue temporary decrees with the force of law.' },
+{ name: 'National Congress', role: 'Makes the laws', detail: 'Many parties mean every government must build coalitions. It controls a large slice of the budget.' },
+{ name: 'Supreme Federal Court', role: 'Guards the constitution', detail: 'Eleven justices with great political weight.' },
+{ name: 'State governors', role: 'Run the states', detail: 'They command the state police forces; São Paulo’s governor is especially prominent.' },
+{ name: 'Central Bank', role: 'Sets interest rates', detail: 'Formally autonomous since 2021.' },
+], source: { name: 'Constitution of Brazil (1988)', url: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' } },
+parliament: { name: 'Chamber of Deputies', seats: 513, lastElection: 'October 2022 (the new chamber elected in October 2026 sits from February 2027)', nextElection: 'October 2030',
+source: { name: 'Wikipedia: Chamber of Deputies (Brazil), current seats', url: 'https://en.wikipedia.org/wiki/Chamber_of_Deputies_(Brazil)' },
+parties: [
+{ short: 'PSOL', spectrum: -3, name: 'Socialism and Liberty Party', seats: 13, color: '#e9b400', ideology: 'Left: socialist', inGovernment: true },
+{ short: 'PCdoB', spectrum: -2, name: 'Communist Party of Brazil', seats: 11, color: '#8b0000', ideology: 'Left, allied with the Workers’ Party', inGovernment: true },
+{ short: 'PT', spectrum: -2, name: 'Workers’ Party', seats: 64, color: '#cc0000', ideology: 'Centre-left to left: social programmes and labour', inGovernment: true },
+{ short: 'PSB', spectrum: -1, name: 'Brazilian Socialist Party', seats: 17, color: '#f26522', ideology: 'Centre-left; the party of Vice President Alckmin', inGovernment: true },
+{ short: 'PDT', spectrum: -1, name: 'Democratic Labour Party', seats: 10, color: '#1f4e8c', ideology: 'Centre-left, labour tradition' },
+{ short: 'PV', spectrum: -1, name: 'Green Party', seats: 6, color: '#3d9b35', ideology: 'Environment', inGovernment: true },
+{ short: 'REDE', spectrum: -1, name: 'Sustainability Network', seats: 3, color: '#2a9d8f', ideology: 'Environment and sustainability', inGovernment: true },
+{ short: 'PSD', spectrum: 0, name: 'Social Democratic Party', seats: 48, color: '#f2c14e', ideology: 'Centre to centre-right, pragmatic', inGovernment: true },
+{ short: 'MDB', spectrum: 0, name: 'Brazilian Democratic Movement', seats: 38, color: '#3a8f3a', ideology: 'Centre, broad and pragmatic', inGovernment: true },
+{ short: 'Avante', spectrum: 0, name: 'Avante', seats: 5, color: '#2eacb2', ideology: 'Centre' },
+{ short: 'SD', spectrum: 0, name: 'Solidarity', seats: 4, color: '#e86e25', ideology: 'Centre, union roots' },
+{ short: 'Cid', spectrum: 0, name: 'Cidadania', seats: 2, color: '#d14d8c', ideology: 'Centre' },
+{ short: 'PSDB', spectrum: 1, name: 'Brazilian Social Democracy Party', seats: 18, color: '#0080ff', ideology: 'Centre to centre-right' },
+{ short: 'PODE', spectrum: 1, name: 'Podemos', seats: 27, color: '#6cbf4b', ideology: 'Centre-right' },
+{ short: 'União', spectrum: 1, name: 'Brazil Union', seats: 52, color: '#254aa5', ideology: 'Centre-right to right' },
+{ short: 'PP', spectrum: 1, name: 'Progressistas', seats: 46, color: '#5aa0d8', ideology: 'Centre-right to right' },
+{ short: 'Rep', spectrum: 2, name: 'Republicans', seats: 42, color: '#005da4', ideology: 'Right, close to evangelical churches' },
+{ short: 'PRD', spectrum: 2, name: 'Democratic Renewal Party', seats: 3, color: '#4b6b4b', ideology: 'Conservative' },
+{ short: 'NOVO', spectrum: 2, name: 'New Party', seats: 5, color: '#f37021', ideology: 'Free-market liberal' },
+{ short: 'Missão', spectrum: 2, name: 'Mission Party', seats: 1, color: '#d9b23d', ideology: 'New right-wing party' },
+{ short: 'PL', spectrum: 2, name: 'Liberal Party', seats: 98, color: '#1c2e6e', ideology: 'Right: the party of the Bolsonaro family, main opposition' },
+] },
+ideas: [
+{ title: 'A divided country', text: 'Lula beat Senator Flávio Bolsonaro in October 2026 with 51.8% in the runoff. Bolsonaro refused to accept the result.' },
+{ title: 'A Congress to the right', text: 'The Liberal Party won the most seats in 2026, so the government must bargain for every major vote.' },
+{ title: 'Public finances', text: 'High interest rates and rising debt press the government to limit spending.' },
+{ title: 'Crime and violence', text: 'Armed gangs and police violence are among voters’ main worries.' },
+{ title: 'Corruption', text: 'Fresh scandals reaching politicians and judges marked the 2026 campaign.' },
+{ title: 'The Amazon', text: 'Curbing illegal clearing while farming, mining and oil press on the forest is a constant struggle.' },
+],
+laws: [
+{ topic: 'Same-sex marriage', status: 'legal', since: '2013', summary: 'Legal nationwide after a ruling of the National Council of Justice, following a 2011 Supreme Court decision on civil unions.', confidence: 'official' },
+{ topic: 'Abortion', status: 'restricted', since: '1940', summary: 'A crime except after rape, to save the woman’s life, or when the foetus lacks a brain. A case to decriminalise early abortion is before the Supreme Court.', confidence: 'official' },
+{ topic: "Women's rights", status: 'legal', since: '1988', summary: 'The constitution guarantees equality. The 2006 Maria da Penha law targets domestic violence, and a 2023 law requires equal pay.', confidence: 'official' },
+{ topic: 'Gender self-identification', status: 'legal', since: '2018', summary: 'Adults may change name and sex on records without surgery or a court, following a Supreme Court ruling.', confidence: 'official' },
+{ topic: 'Assisted dying', status: 'banned', summary: 'Euthanasia and assisted suicide are crimes. Patients with terminal illness may refuse treatment that only prolongs dying.', confidence: 'official' },
+{ topic: 'Drug possession', status: 'restricted', since: '2024', summary: 'The Supreme Court ruled that holding up to 40 g of cannabis for own use is not a crime, though still unlawful. Other drugs remain an offence without prison for users.', confidence: 'official' },
+{ topic: 'Face coverings', status: 'legal', summary: 'No national ban on religious face veils.', confidence: 'estimate' },
+{ topic: 'Citizenship', status: 'legal', summary: 'Anyone born in Brazil is a citizen, except children of foreigners serving their own government. Naturalisation usually takes four years of residence, one for people from Portuguese-speaking countries.', confidence: 'official' },
+{ topic: 'Family reunification', status: 'legal', since: '2017', summary: 'The Migration Law gives residents’ partners and close relatives a right to a family visa or residence.', confidence: 'official' },
+{ topic: 'Death penalty', status: 'banned', since: '1988', summary: 'Banned by the constitution except for crimes in a declared war.', confidence: 'official' },
+],
+lawSources: [
+{ name: 'Constitution of Brazil (1988)', url: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' },
+{ name: 'Wikipedia: Same-sex marriage in Brazil', url: 'https://en.wikipedia.org/wiki/Same-sex_marriage_in_Brazil' },
+{ name: 'Wikipedia: Abortion in Brazil', url: 'https://en.wikipedia.org/wiki/Abortion_in_Brazil' },
+{ name: 'Wikipedia: LGBTQ rights in Brazil', url: 'https://en.wikipedia.org/wiki/LGBTQ_rights_in_Brazil' },
+{ name: 'Wikipedia: Cannabis in Brazil', url: 'https://en.wikipedia.org/wiki/Cannabis_in_Brazil' },
+{ name: 'Wikipedia: Brazilian nationality law', url: 'https://en.wikipedia.org/wiki/Brazilian_nationality_law' },
+],
+};
