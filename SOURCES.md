@@ -172,6 +172,20 @@ use the `rest_v1` route and keep a fallback.
 | Murder rate | World Bank `VC.IHR.PSRC.P5` (from UNODC) | none |
 | Rich–poor gap | World Bank income shares, richest fifth ÷ poorest fifth | none |
 | House price rise | Eurostat house price index, `prc_hpi_a` and `tipsho20` | 11 countries outside the EU, Iceland and Norway |
-| Clean government | Transparency International via Our World in Data | none |
+| Corruption | Transparency International via Our World in Data | none |
 
 No free source gives house prices per square metre across Europe.
+
+## World's economic centre (`npm run econcentre`)
+
+| Data | Used for | Licence |
+|---|---|---|
+| Angus Maddison, *Contours of the World Economy* (2007), table A.4, as tabled on [Wikipedia](https://en.wikipedia.org/wiki/List_of_regions_by_past_GDP_(PPP)) | World output by region, AD 1 to 1913 | Figures from a printed book, via a CC BY-SA page **(check before commercial use)** |
+| [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/), via Our World in Data | GDP by country, 1950 to 2022 | CC BY 4.0 |
+| [World Bank](https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD) | Growth since the Project database ends | CC BY 4.0 |
+| Our World in Data population | Splitting Maddison's regions into countries | CC BY 4.0 |
+| Natural Earth populated places | Where in each country its output sits | Public domain |
+
+Method: each country pulls on a point inside the globe (the population-weighted middle of its large
+cities today) with the weight of its GDP; the average is projected up to the surface. The two Maddison
+sources land 52 km apart in 1950.

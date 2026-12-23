@@ -39,7 +39,7 @@ const OWID = [
     source: { name: 'World Happiness Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/happiness-cantril-ladder' } },
   { key: 'co2', slug: 'co-emissions-per-capita', column: 'emissions_total_per_capita', label: 'CO2 per capita', unit: 'co2', group: 'Energy',
     source: { name: 'Global Carbon Project (fossil fuels and industry), via Our World in Data', url: 'https://ourworldindata.org/grapher/co-emissions-per-capita' } },
-  { key: 'cleanGovernment', slug: 'corruption-perceptions-index', column: 'cpi_score', label: 'Clean government', unit: 'score100', group: 'Population',
+  { key: 'cleanGovernment', slug: 'corruption-perceptions-index', column: 'cpi_score', label: 'Corruption', unit: 'score100', group: 'Population',
     source: { name: 'Transparency International Corruption Perceptions Index, via Our World in Data', url: 'https://ourworldindata.org/grapher/corruption-perceptions-index' } },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];

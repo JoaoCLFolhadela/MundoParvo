@@ -59,7 +59,7 @@ export const culture: Culture = {
     dishes: [
       { course: 'starter', name: 'Pita (burek, sirnica, zeljanica)', detail: 'Thin filo dough rolled around minced beef (burek), cheese (sirnica), spinach (zeljanica) or potato and baked in a coil; here the big spiral and the small rolls. In Bosnia only the meat version is called burek. Eaten for breakfast with sour yoghurt', image: burek, imageCredit: 'BosnianGourmet, CC BY-SA 4.0' },
       { course: 'main', name: 'Ćevapi', detail: 'Small grilled sausages of minced beef (sometimes mixed with lamb), served in fresh somun flatbread with chopped raw onion, kajmak cream and ajvar. The Sarajevo style is the best known, Banja Luka and Travnik have their own', image: cevapi, imageCredit: 'BiHVolim, CC BY-SA 4.0' },
-      { course: 'dessert', name: 'Tufahija', detail: 'A whole apple, poached in sugar syrup, stuffed with walnuts and topped with whipped cream, an Ottoman-era dessert of Sarajevo and Mostar, often served after a meal with Bosnian coffee', image: tufahija, imageCredit: 'Pavouk, CC BY-SA 3.0' },
+      { course: 'dessert', name: 'Tufahija', detail: 'A whole apple, poached in sugar syrup, stuffed with walnuts and topped with whipped cream, an Ottoman-era dessert of Sarajevo and Mostar, often served after a meal with Bosnian coffee', image: tufahija, frame: 'top', imageCredit: 'Pavouk, CC BY-SA 3.0' },
     ],
     drinks: [
       { name: 'Bosnian coffee', kind: 'Hot drink', detail: 'Boiled in a copper džezva and sipped slowly with sugar cubes and rahat lokum', image: drinkBosnianCoffee, imageCredit: 'Eaeeae, CC BY-SA 3.0' },
