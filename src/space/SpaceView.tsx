@@ -94,6 +94,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     /** The stop we last came to rest at. Only from there does a zoom choose where it goes: passing by, it is always towards the Earth */
     let rested: number | null = null;
     let quiet = 0;
+    /** How far out we were when the zoom chose a planet or moon, until we rest there */
+    let chosen: number | null = null;
     let spots = new Map<string, { x: number; y: number; hidden: boolean; gap?: number }>();
     /** Seconds that the planets have been turning, which waits while a card is open */
     let turning = 0;
@@ -205,10 +207,12 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       let { planet, moon } = at;
       const home = flight.heading === 'home';
       // Resting at a stop, or only just setting off from it
-      const from = (stop: number) => !home && rested === stop && Math.abs(deep - stop) < 0.06;
-      if (deep >= 1.995) planet = 'earth';
+      const from = (stop: number) => !home && chosen === null && rested === stop && Math.abs(deep - stop) < 0.06;
+      // Changed our mind and going back out
+      if (chosen !== null && (home || deep > chosen + 0.03)) chosen = null;
+      if (deep >= 1.995 && chosen === null) planet = 'earth';
       if (from(2)) planet = aimedAt(PLANETS.map((p) => p.id)) ?? 'earth';
-      if (deep >= 0.995 && (planet === 'earth' || !home)) moon = null;
+      if (deep >= 0.995 && chosen === null && (planet === 'earth' || !home)) moon = null;
       if (from(1)) {
         const own = WORLDS[planet];
         const edge = box.getBoundingClientRect();
@@ -219,6 +223,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (planet !== at.planet || moon !== at.moon) {
         const left = at.moon;
         at = { planet, moon };
+        // The picture turns under the fingers from here, so the choice stands until we rest again
+        chosen = isEarth(at) ? null : deep;
+        quiet = 0;
         flight.grounded = isEarth(at);
         setFocus(at);
         // To the Moon we come round to the side it always turns to us, where people landed
@@ -270,7 +277,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (Math.abs(deep - (rested ?? deep)) > 0.5) rested = null;
       const nowRests = Math.abs(deep - stop) < 0.05;
       quiet = nowRests ? quiet + dt : 0;
-      if (quiet > 200) rested = stop;
+      if (quiet > 200) {
+        rested = stop;
+        chosen = null;
+      }
       if (nowRests !== rests) setResting((rests = nowRests));
 
       const unit = disc + (ball - disc) * smooth(ramp(4, 5, deep));
