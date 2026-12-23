@@ -15,23 +15,23 @@ const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
 const MID = SIZE / 2;
 /** Room taken by the two axis names, each beside its dotted line. No rated party sits on the left end of the economic one. */
 const ECONOMIC = { x: 4, y: MID - 16, w: 68, h: 14 };
-const social = (side: 1 | -1) => ({ x: side > 0 ? MID + 2 : MID - 16, y: SIZE - 60, w: 14, h: 56 });
+/** Left of the vertical line, so the letters rest on it, at height `y`. */
+const social = (y: number) => ({ x: MID - 15, y, w: 13, h: 56 });
 
-/** The social axis is named right of its line, or left of it where a party's dot is in the way. */
-function socialSide(dots: { x: number; y: number; r: number; ring: number }[]): 1 | -1 {
-  const b = social(1);
-  const covered = dots.some((d) => {
+/** The social axis is named at the bottom of its line, or higher up where a party's dot is in the way. */
+function socialSpot(dots: { x: number; y: number; r: number; ring: number }[]) {
+  const spots = [SIZE - 60, SIZE - 90, SIZE - 120, 6, 36].map(social);
+  return spots.find((b) => dots.every((d) => {
     const dx = Math.max(b.x - d.x, 0, d.x - b.x - b.w);
     const dy = Math.max(b.y - d.y, 0, d.y - b.y - b.h);
-    return Math.hypot(dx, dy) < d.r + d.ring;
-  });
-  return covered ? -1 : 1;
+    return Math.hypot(dx, dy) >= d.r + d.ring;
+  })) ?? spots[0];
 }
 
 /** Puts each name diagonally up and right of its dot, or in the next spot round it that covers least. */
 function placeLabels(dots: { x: number; y: number; r: number; ring: number; bold: boolean; text: string }[]) {
   const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
-  taken.push(ECONOMIC, social(socialSide(dots)));
+  taken.push(ECONOMIC, socialSpot(dots));
   return dots.map((d, i) => {
     const w = d.text.length * (d.bold ? 6 : 5.4) + 3; // a little air between names
     const h = 9;
@@ -82,7 +82,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
   const labels = placeLabels(dots);
   const party = shown.find((p) => p.short === picked);
   const dot = dots[party ? shown.indexOf(party) : 0];
-  const side = socialSide(dots);
+  const axisName = socialSpot(dots);
 
   return (
     <div className="quadrant">
@@ -95,7 +95,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
         <text x={-5} y={MID + 4} textAnchor="end" className="quadrant-end">Left</text>
         <text x={SIZE + 5} y={MID + 4} className="quadrant-end">Right</text>
         <text x={6} y={MID - 5} className="quadrant-side">Economic axis</text>
-        <text transform={`translate(${side > 0 ? MID + 12 : MID - 5} ${SIZE - 6}) rotate(-90)`} className="quadrant-side">Social axis</text>
+        <text transform={`translate(${MID - 4} ${axisName.y + axisName.h - 2}) rotate(-90)`} className="quadrant-side">Social axis</text>
         {shown.map((p, i) => (
           <g
             key={p.short}
