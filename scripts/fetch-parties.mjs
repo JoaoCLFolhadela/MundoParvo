@@ -1,0 +1,135 @@
+// Party positions for the Political compass, from the Chapel Hill Expert Survey (chesdata.eu).
+// Economy: lrecon, 0 (left) to 10 (right). Society: galtan, 0 (liberal, libertarian) to 10 (traditional, authoritarian).
+// The survey publishes no licence; it asks to be cited. Run: npm run parties
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+
+const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
+const EDITIONS = {
+  2024: { file: 'ches-europe/CHES_2024_final_v2.csv', name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' },
+  // Luxembourg is not in the 2024 wave
+  trend2019: { file: 'ches-trend/1999-2024_CHES_dataset_meansV2.csv', year: '2019', name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' },
+  // The Western Balkans were last surveyed in 2019
+  balkans: { file: 'ches-europe/Mean_Candidate_2019.csv', year: '2019', name: 'Chapel Hill Candidate Survey', url: 'https://www.chesdata.eu/ches-europe/' },
+};
+
+// ledger `short` → CHES party_id. A list or alliance is shown as its largest member ([id, 'Name']);
+// two partners of similar size are averaged ([[id, id], 'Name and Name']). Parties CHES did not rate are absent.
+const PARTIES = {
+  ALB: ['balkans', { PS: 4101, PD: [4105, 'PD'], PSD: 4108 }],
+  AUT: ['2024', { FPÖ: 1303, ÖVP: 1302, SPÖ: 1301, NEOS: 1306, Grüne: 1304 }],
+  BEL: ['2024', { 'N-VA': 110, VB: 112, MR: 106, PS: 102, 'PVDA-PTB': 119, Engagés: 108, Vooruit: 103, 'CD&V': 109, Anders: 107, Groen: 105, Ecolo: 104, DéFI: 111 }],
+  BIH: ['balkans', { SDA: 3001, SNSD: 3006, SDP: 3003, HDZ: 3004 }],
+  BGR: ['2024', { 'GERB–SDS': [2010, 'GERB'], 'PP–DB': [[2021, 2018], 'PP and DB'], DPS: 2022, Revival: 2020 }],
+  HRV: ['2024', { HDZ: [3101, 'HDZ'], SDP: [3102, 'SDP'], DP: 3122, Most: 3115, Možemo: 3120, 'IDS-PGS': [3106, 'IDS'] }],
+  CYP: ['2024', { DISY: 4001, AKEL: 4003, ELAM: 4009, DIKO: 4004 }],
+  CZE: ['2024', { ANO: 2111, ODS: 2102, STAN: 2116, Piráti: 2114, 'KDU-ČSL': 2104, SPD: 2115, 'TOP 09': 2109, Motoristé: 2118 }],
+  DNK: ['2024', { A: 201, F: 206, V: 211, I: 218, O: 215, M: 221, C: 203, Ø: 213, B: 202, Æ: 222, Å: 219 }],
+  EST: ['2024', { Reform: 2203, EKRE: 2209, Centre: 2202, 'Estonia 200': 2210, SDE: 2204, Isamaa: 2201 }],
+  FIN: ['2024', { NCP: 1402, PS: 1405, SDP: 1401, Kesk: 1403, Greens: 1408, Left: 1404, SFP: 1406, KD: 1409 }],
+  FRA: ['2024', { RN: 610, EPR: [626, 'Renaissance'], LFI: 627, PS: [602, 'PS'], DR: 609, Eco: [605, 'the Ecologists'], MoDem: 613, HOR: 631, GDR: [601, 'PCF'] }],
+  DEU: ['2024', { 'CDU/CSU': [301, 'CDU'], AfD: 310, SPD: 302, Grüne: 304, Linke: 306 }],
+  GRC: ['2024', { ND: 402, PASOK: 401, KKE: 404, EL: 416, SYRIZA: 403, Niki: 419, PE: 420 }],
+  HUN: ['2024', { Tisza: 2318, 'Fidesz-KDNP': 2302, 'Mi Hazánk': 2316, DK: 2311 }],
+  ISL: ['2024', { 'Samf.': 4505, D: 4501, 'Viðr.': 4507, 'Flokkur fólksins': 4508, 'Miðfl.': 4504, Framsókn: 4503 }],
+  IRL: ['2024', { FF: 701, SF: 707, FG: 702, SD: 710, Lab: 703, PBP: 709, Aontú: 713, Grn: 705 }],
+  ITA: ['2024', { FdI: 844, PD: 837, Lega: 811, M5S: 845, FI: 815, 'A–IV': [849, 'Azione'], AVS: [[850, 838], 'Europa Verde and Sinistra Italiana'] }],
+  LVA: ['2024', { AS: 2414, LPV: 2419, NA: 2406, P: 2420, JV: 2412 }],
+  LTU: ['2024', { LSDP: 2501, 'TS-LKD': 2506, NA: 2525, DSVL: 2526, LS: 2518, LVŽS: 2507, 'LLRA-KŠS': 2511 }],
+  LUX: ['trend2019', { CSV: 3801, DP: 3803, LSAP: 3804, ADR: 3805, Gréng: 3802, Piraten: 3807, Lénk: 3806 }],
+  MLT: ['2024', { PL: 3701, PN: 3702 }],
+  MNE: ['balkans', { DPS: [4301, 'DPS'], ZBCG: [4304, 'Nova'], 'Dem–URA': [[4311, 4310], 'Democrats and URA'], BS: 4308, 'SNP–DEMOS': [4306, 'SNP'], AA: [4313, 'FORCA'], HGI: 4314 }],
+  NLD: ['2024', { D66: 1004, VVD: 1003, CDA: 1001, PRO: [[1005, 1002], 'GroenLinks and PvdA'], PVV: 1017, FvD: 1051, SP: 1014, PvdD: 1018, DENK: 1050, CU: 1016, SGP: 1006, BBB: 1054 }],
+  MKD: ['balkans', { 'VMRO-DPMNE': 3201, DUI: [3204, 'DUI'], SDSM: [3202, 'SDSM'], Levica: 3212 }],
+  NOR: ['2024', { Ap: 3501, FrP: 3502, H: 3503, SV: 3504, Sp: 3505, R: 3509, MDG: 3508, KrF: 3506, V: 3507 }],
+  POL: ['2024', { PiS: 2605, KO: [2603, 'PO'], PSL: [2606, 'PSL'], Lewica: [2601, 'Nowa Lewica'], Konfederacja: 2619, PL2050: 2623 }],
+  PRT: ['2024', { AD: [1206, 'PSD'], CH: 1253, PS: 1205, IL: 1252, L: 1251, CDU: 1201, BE: 1208, PAN: 1250 }],
+  ROU: ['2024', { PSD: 2701, AUR: 2715, PNL: 2705, USR: 2713, SOS: 2716, POT: 2717, UDMR: 2706 }],
+  SVK: ['2024', { 'Smer-SD': 2803, PS: 2819, 'Hlas-SD': 2823, OĽaNO: 2814, KDH: 2805, SaS: 2812, SNS: 2809 }],
+  SVN: ['2024', { GS: 2916, SDS: 2902, SvA: [2905, 'NSi'], SD: 2903, Levica: [2912, 'Levica'], 'Resni.ca': 2918 }],
+  ESP: ['2024', { PP: 502, PSOE: 501, Vox: 527, ERC: 511, FA: [551, 'Sumar'], 'EH Bildu': 524, Junts: 550, PNV: 506, BNG: 513, CC: 517 }],
+  SWE: ['2024', { S: 1602, M: 1605, SD: 1610, V: 1601, C: 1603, KD: 1606, MP: 1607, L: 1604 }],
+  CHE: ['2024', { SVP: 3601, SP: 3602, Mitte: 3604, FDP: 3603, Greens: 3605, GLP: 3606, EVP: 3607, EDU: 3608, MCG: 3615, Lega: 3610 }],
+  GBR: ['2024', { Labour: 1102, Con: 1101, LD: 1104, SNP: 1105, Reform: 1110, Green: 1107, PC: 1106 }],
+};
+
+// Parties no survey rates are estimated from their English Wikipedia infobox (src/data/partyEstimates.json)
+// and drawn as hollow dots. Economy comes from "Political position", society from the ideology list.
+// A party missing either one is left off.
+const ESTIMATES = JSON.parse(readFileSync('src/data/partyEstimates.json', 'utf8'));
+const LEFT_RIGHT = { 'far-left': 1, 'left-wing': 2.5, 'centre-left': 3.5, centre: 5, 'centre-right': 6.5, 'right-wing': 7.5, 'far-right': 8.5 };
+const AUTHORITY = [
+  [/neo-nazi|ultranationalism/, 9],
+  [/social conservatism|national conservatism|christian right|putinism|pro-lukashenko/, 8.5],
+  // Nationalism on the left or of the civic or regional kind says nothing about authority
+  [/left-wing nationalism|civic nationalism|andalusian nationalism|fiscal conservatism/, undefined],
+  [/nationalism|right-wing populism|anti-immigration/, 8],
+  [/left-conservatism|communism|marxism|statism|pan-slavism/, 7.5],
+  [/liberal conservatism/, 5.5],
+  [/conservative liberalism/, 5],
+  [/christian democracy/, 6.5],
+  [/conservatism/, 7],
+  [/social democracy/, 4],
+  [/democratic socialism|classical liberalism|right-libertarianism|^liberalism/, 3],
+  [/social liberalism/, 2.5],
+  [/progressivism|green politics|eco-socialism|feminism/, 2],
+];
+const average = (list) => (list.length ? Math.round((list.reduce((a, n) => a + n, 0) / list.length) * 100) / 100 : null);
+function estimate({ position, ideology }) {
+  const economy = average(position.toLowerCase().replace(/center/g, 'centre').split(/;| to /).map((w) => LEFT_RIGHT[w.trim()]).filter((n) => n !== undefined));
+  const society = average(ideology.map((i) => AUTHORITY.find(([re]) => re.test(i.toLowerCase()))?.[1]).filter((n) => n !== undefined));
+  return economy === null || society === null ? null : [economy, society];
+}
+
+/** CSV rows as objects; handles quoted fields. */
+function parse(text) {
+  const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map((line) =>
+    [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"')));
+  const [head, ...body] = rows;
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const data = {};
+for (const [key, e] of Object.entries(EDITIONS)) {
+  const res = await fetch(`${RELEASES}/${e.file}`);
+  if (!res.ok) throw new Error(`${e.file}: HTTP ${res.status}`);
+  data[key] = parse(await res.text()).filter((r) => !e.year || r.year === undefined || r.year === e.year);
+}
+
+const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false } });
+const out = {};
+try {
+  const { loadAllCountries } = await server.ssrLoadModule('/src/data/index.ts');
+  const countries = new Map((await loadAllCountries()).map((c) => [c.iso3, c]));
+  for (const iso3 of new Set([...Object.keys(PARTIES), ...Object.keys(ESTIMATES)])) {
+    const [key, map] = PARTIES[iso3] ?? [undefined, {}];
+    const edition = EDITIONS[key];
+    const shorts = new Set(countries.get(iso3).politics.parliament.parties.map((p) => p.short));
+    const parties = {};
+    for (const [short, value] of Object.entries(map)) {
+      if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
+      const [ids, as] = Array.isArray(value) ? value : [value, undefined];
+      const rows = [ids].flat().map((id) => {
+        const row = data[key].find((r) => Number(r.party_id) === id);
+        if (!row) throw new Error(`${iso3} ${short}: no CHES party ${id} in ${edition.file}`);
+        return row;
+      });
+      const mean = (col) => Math.round((rows.reduce((a, r) => a + Number.parseFloat(r[col]), 0) / rows.length) * 100) / 100;
+      const [economy, society] = [mean('lrecon'), mean('galtan')];
+      if (!Number.isFinite(economy) || !Number.isFinite(society)) continue;
+      // Say so when the dot is not this exact list: a member stands for it, or two are averaged
+      const note = as && as !== short ? (rows.length > 1 ? `average of ${as}` : `rated as ${as}`) : undefined;
+      parties[short] = note ? [economy, society, note] : [economy, society];
+    }
+    for (const [short, wiki] of Object.entries(ESTIMATES[iso3] ?? {})) {
+      if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
+      const at = !parties[short] && estimate(wiki);
+      if (at) parties[short] = [...at, null, wiki.url];
+    }
+    out[iso3] = { ...(edition && { source: { name: edition.name, url: edition.url, year: edition.year ?? key } }), parties };
+  }
+} finally {
+  await server.close();
+}
+writeFileSync('src/data/generated/party-positions.json', `${JSON.stringify(out, null, 1)}\n`);
+console.log(`${Object.keys(out).length} countries, ${Object.values(out).reduce((a, c) => a + Object.keys(c.parties).length, 0)} parties`);

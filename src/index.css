@@ -285,6 +285,29 @@ button { font: inherit; cursor: pointer; }
 .ruler > div > span { font-size: 0.85rem; color: var(--ink-soft); }
 
 .hemicycle { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.quadrant { max-width: 380px; margin: 0 auto; }
+.quadrant svg { display: block; width: 100%; overflow: visible; }
+.quadrant-frame { fill: rgba(122,90,34,0.07); stroke: var(--wood); }
+.quadrant-axis { stroke: rgba(90,70,50,0.45); stroke-dasharray: 3 3; fill: none; }
+.quadrant-party { cursor: pointer; }
+.quadrant-party text { font-size: 11px; fill: var(--ink); }
+.quadrant-party.gov text, .quadrant-party.on text { font-weight: 700; }
+.quadrant-dot { stroke: var(--wood); stroke-width: 1; }
+.quadrant-party.on .quadrant-dot:not(.hollow), .quadrant-party:focus-visible .quadrant-dot:not(.hollow) { stroke: var(--ink); stroke-width: 2.5; }
+.quadrant-dot.hollow { fill: var(--parchment); stroke-width: 2.5; }
+.quadrant-party.on .quadrant-dot.hollow, .quadrant-party:focus-visible .quadrant-dot.hollow { stroke-width: 4; }
+.quadrant-ring { fill: none; stroke: #b8860b; stroke-width: 2.5; }
+.quadrant p { margin: 0.2rem 0; font-size: 0.82rem; color: var(--ink-soft); }
+.quadrant-end { font-size: 13px; fill: var(--ink); }
+.quadrant-plot { position: relative; }
+.quadrant-tag {
+  position: absolute; z-index: 2; width: max-content; max-width: 190px; padding: 0.3rem 0.5rem; pointer-events: none;
+  display: flex; flex-direction: column; font-size: 0.82rem; line-height: 1.25;
+  background: var(--parchment); color: var(--ink); border: 1px solid var(--wood); border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.quadrant-tag span { font-size: 0.76rem; color: var(--ink-soft); }
+.quadrant .quadrant-note { margin: 0.5rem 0 0.2rem; text-align: center; font-size: 0.9rem; color: var(--ink); }
+.quadrant-side { font-size: 11px; font-style: italic; fill: var(--ink-soft); }
 .parties { list-style: none; margin: 0.3rem 0 0.4rem; padding: 0; }
 .parties li { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; border-bottom: 1px dotted rgba(90,70,50,0.35); }
 .parties i { width: 14px; height: 14px; flex: none; border: 1px solid var(--wood); transform: rotate(45deg); }

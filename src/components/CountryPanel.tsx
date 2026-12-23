@@ -8,6 +8,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
+import { hasQuadrant, PartyQuadrant } from './PartyQuadrant';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
 import { useMoney } from '../hooks/useCurrency';
@@ -439,6 +440,12 @@ function PoliticsView({ country }: { country: CountryProfile }) {
           ))}
         </ul>
       </Fold>
+
+      {hasQuadrant(country.iso3, p.parliament.parties) && (
+        <Fold title="Political compass" count={p.parliament.parties.length}>
+          <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={p.parliament.parties} />
+        </Fold>
+      )}
 
       <Fold title="Prevailing ideas" count={p.ideas.length}>
           {p.ideas.map((i) => (

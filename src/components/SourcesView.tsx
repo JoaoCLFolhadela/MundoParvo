@@ -4,6 +4,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
 import { societySections } from '../data/society';
+import { compassDetails, hasQuadrant, quadrantSource } from './PartyQuadrant';
 import { SourceDot } from './SourceDot';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
@@ -53,8 +54,24 @@ function groupsFor(c: CountryProfile): Group[] {
   const p = c.politics;
   const g = c.geography;
   const cu = c.culture;
+  const charted = hasQuadrant(c.iso3, p.parliament.parties);
+  const ratings = charted ? quadrantSource(c.iso3) : undefined;
+  const { estimates, stoodIn } = charted ? compassDetails(c.iso3) : { estimates: [], stoodIn: [] };
+  const compass = [
+    ratings && 'Filled dots are expert ratings.',
+    stoodIn.length && `${stoodIn.join('; ')}.`,
+    estimates.length && "Hollow dots are estimates from the party's political position and ideology on Wikipedia.",
+    'Parties without enough information are left off.',
+  ].filter(Boolean).join(' ');
   const politics: Entry[] = [
     { label: p.parliament.name, year: p.parliament.lastElection, source: p.parliament.source },
+    ...(charted ? [{
+      label: 'Political compass',
+      year: ratings?.year,
+      note: compass,
+      source: ratings,
+      more: estimates.map((e) => ({ name: e.short, url: e.url })),
+    }] : []),
     ...(p.power?.source ? [{ label: 'Who holds power', source: p.power.source }] : []),
     ...p.lawSources.map((s) => ({ label: 'Laws of the realm', source: s })),
     ...[p.headOfState, p.headOfGovernment].filter((l) => l.wiki).map((l) => ({ label: l.name, source: { name: 'Wikipedia', url: l.wiki! } })),

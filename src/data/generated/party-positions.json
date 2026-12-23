@@ -1,0 +1,1588 @@
+{
+ "ALB": {
+  "source": {
+   "name": "Chapel Hill Candidate Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2019"
+  },
+  "parties": {
+   "PS": [
+    4.73,
+    3.8
+   ],
+   "PD": [
+    6.13,
+    5.47
+   ],
+   "PSD": [
+    3.42,
+    4.91
+   ],
+   "PM": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Opportunity_Party_(Albania)"
+   ],
+   "LB": [
+    2.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/L%C3%ABvizja_Bashk%C3%AB"
+   ]
+  }
+ },
+ "AUT": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "FPÖ": [
+    6.58,
+    9.5
+   ],
+   "ÖVP": [
+    7,
+    7.25
+   ],
+   "SPÖ": [
+    2.75,
+    4.08
+   ],
+   "NEOS": [
+    7.5,
+    2.25
+   ],
+   "Grüne": [
+    2.67,
+    1.58
+   ]
+  }
+ },
+ "BEL": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "N-VA": [
+    7.5,
+    7.1
+   ],
+   "VB": [
+    7,
+    8.9
+   ],
+   "MR": [
+    8,
+    5.22
+   ],
+   "PS": [
+    2.44,
+    2.78
+   ],
+   "PVDA-PTB": [
+    0.8,
+    3.2
+   ],
+   "Engagés": [
+    5.33,
+    5.75
+   ],
+   "Vooruit": [
+    4.1,
+    3.1
+   ],
+   "CD&V": [
+    5.6,
+    6.8
+   ],
+   "Anders": [
+    7,
+    3
+   ],
+   "Groen": [
+    2.7,
+    1.6
+   ],
+   "Ecolo": [
+    2.44,
+    1.56
+   ],
+   "DéFI": [
+    5.5,
+    3.75
+   ]
+  }
+ },
+ "BIH": {
+  "source": {
+   "name": "Chapel Hill Candidate Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2019"
+  },
+  "parties": {
+   "SDA": [
+    5.38,
+    7.85
+   ],
+   "SNSD": [
+    4.83,
+    7.62
+   ],
+   "SDP": [
+    3.67,
+    4.69
+   ],
+   "HDZ": [
+    5.58,
+    7.69
+   ]
+  }
+ },
+ "BGR": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "GERB–SDS": [
+    6.64,
+    6.42,
+    "rated as GERB"
+   ],
+   "PP–DB": [
+    5.95,
+    3.31,
+    "average of PP and DB"
+   ],
+   "DPS": [
+    5.46,
+    5.96
+   ],
+   "Revival": [
+    3.84,
+    9.69
+   ],
+   "PB": [
+    3,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/Progressive_Bulgaria"
+   ]
+  }
+ },
+ "HRV": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "HDZ": [
+    4.6,
+    6.41
+   ],
+   "SDP": [
+    3.6,
+    3.24
+   ],
+   "DP": [
+    6.3,
+    9.12
+   ],
+   "Most": [
+    6.05,
+    8.12
+   ],
+   "Možemo": [
+    2.35,
+    1.24
+   ],
+   "IDS-PGS": [
+    5.17,
+    3,
+    "rated as IDS"
+   ],
+   "Fokus": [
+    5.75,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Focus_(Croatian_political_party)"
+   ]
+  }
+ },
+ "CYP": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "DISY": [
+    8,
+    5.8
+   ],
+   "AKEL": [
+    2.2,
+    2.4
+   ],
+   "ELAM": [
+    4.6,
+    9.2
+   ],
+   "DIKO": [
+    5.2,
+    6.8
+   ],
+   "ALMA": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/ALMA_%E2%80%93_Citizens_for_Cyprus"
+   ]
+  }
+ },
+ "CZE": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "ANO": [
+    3.8,
+    6.95
+   ],
+   "ODS": [
+    7.24,
+    6.51
+   ],
+   "STAN": [
+    5.85,
+    4.05
+   ],
+   "Piráti": [
+    4.44,
+    1.59
+   ],
+   "KDU-ČSL": [
+    5.37,
+    7.85
+   ],
+   "SPD": [
+    4.1,
+    9.44
+   ],
+   "TOP 09": [
+    7.29,
+    4.24
+   ],
+   "Motoristé": [
+    7.42,
+    8.25
+   ]
+  }
+ },
+ "DNK": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "A": [
+    4.09,
+    4
+   ],
+   "F": [
+    2.73,
+    3
+   ],
+   "V": [
+    6.55,
+    4.64
+   ],
+   "I": [
+    8.36,
+    4.55
+   ],
+   "O": [
+    5.55,
+    7.64
+   ],
+   "M": [
+    5.64,
+    3.82
+   ],
+   "C": [
+    7,
+    5.91
+   ],
+   "Ø": [
+    1.36,
+    1.91
+   ],
+   "B": [
+    5.55,
+    1.73
+   ],
+   "Æ": [
+    6.73,
+    6.55
+   ],
+   "Å": [
+    2.36,
+    1.73
+   ],
+   "H": [
+    8.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Citizens%27_Party_(Denmark)"
+   ]
+  }
+ },
+ "EST": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Reform": [
+    7.37,
+    2.47
+   ],
+   "EKRE": [
+    5.84,
+    9.26
+   ],
+   "Centre": [
+    3.67,
+    5.61
+   ],
+   "Estonia 200": [
+    7.11,
+    2
+   ],
+   "SDE": [
+    3.26,
+    1.84
+   ],
+   "Isamaa": [
+    7,
+    7.58
+   ]
+  }
+ },
+ "FIN": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "NCP": [
+    8,
+    5.27
+   ],
+   "PS": [
+    8.18,
+    8.91
+   ],
+   "SDP": [
+    3.18,
+    2.91
+   ],
+   "Kesk": [
+    5.82,
+    6.45
+   ],
+   "Greens": [
+    4.09,
+    0.82
+   ],
+   "Left": [
+    1.64,
+    1.36
+   ],
+   "SFP": [
+    7,
+    3.09
+   ],
+   "KD": [
+    7,
+    8.82
+   ]
+  }
+ },
+ "FRA": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "RN": [
+    6,
+    8.36
+   ],
+   "EPR": [
+    6.18,
+    4.09,
+    "rated as Renaissance"
+   ],
+   "LFI": [
+    0.91,
+    1.82
+   ],
+   "PS": [
+    3.36,
+    2.73
+   ],
+   "DR": [
+    7.82,
+    7.18
+   ],
+   "Eco": [
+    2.3,
+    1.7,
+    "rated as the Ecologists"
+   ],
+   "MoDem": [
+    5.7,
+    4.5
+   ],
+   "HOR": [
+    6.8,
+    5.3
+   ],
+   "GDR": [
+    1.27,
+    3.55,
+    "rated as PCF"
+   ],
+   "UDR": [
+    8.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Union_of_the_Right_for_the_Republic"
+   ]
+  }
+ },
+ "DEU": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "CDU/CSU": [
+    6.58,
+    6.56,
+    "rated as CDU"
+   ],
+   "AfD": [
+    7.63,
+    9.39
+   ],
+   "SPD": [
+    3.47,
+    3.61
+   ],
+   "Grüne": [
+    3.37,
+    1.61
+   ],
+   "Linke": [
+    1.37,
+    2.29
+   ]
+  }
+ },
+ "GRC": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "ND": [
+    7.4,
+    5.4
+   ],
+   "PASOK": [
+    4.3,
+    3.8
+   ],
+   "KKE": [
+    0.4,
+    7.22
+   ],
+   "EL": [
+    6.5,
+    9.2
+   ],
+   "SYRIZA": [
+    3.2,
+    1.5
+   ],
+   "Niki": [
+    5.67,
+    9.5
+   ],
+   "PE": [
+    2.56,
+    3.44
+   ]
+  }
+ },
+ "HUN": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Tisza": [
+    5.47,
+    5.25
+   ],
+   "Fidesz-KDNP": [
+    3.71,
+    9.28
+   ],
+   "Mi Hazánk": [
+    4.63,
+    9.53
+   ],
+   "DK": [
+    4,
+    3.33
+   ]
+  }
+ },
+ "ISL": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Samf.": [
+    3.67,
+    1.67
+   ],
+   "D": [
+    7.5,
+    5.17
+   ],
+   "Viðr.": [
+    6,
+    1.33
+   ],
+   "Flokkur fólksins": [
+    2.83,
+    6.5
+   ],
+   "Miðfl.": [
+    8.33,
+    8.83
+   ],
+   "Framsókn": [
+    5.17,
+    5.17
+   ]
+  }
+ },
+ "IRL": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "FF": [
+    5.23,
+    5.23
+   ],
+   "SF": [
+    2.46,
+    4.08
+   ],
+   "FG": [
+    6.15,
+    3.92
+   ],
+   "SD": [
+    2.85,
+    2.23
+   ],
+   "Lab": [
+    3.46,
+    2.38
+   ],
+   "PBP": [
+    0.92,
+    1.77
+   ],
+   "Aontú": [
+    4.83,
+    8.23
+   ],
+   "Grn": [
+    3.77,
+    2
+   ],
+   "II": [
+    7.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Independent_Ireland"
+   ]
+  }
+ },
+ "ITA": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "FdI": [
+    6.4,
+    9.13
+   ],
+   "PD": [
+    2.93,
+    2.33
+   ],
+   "Lega": [
+    6.8,
+    8.87
+   ],
+   "M5S": [
+    2.87,
+    3.27
+   ],
+   "FI": [
+    7.4,
+    6.07
+   ],
+   "A–IV": [
+    5.21,
+    3.46,
+    "rated as Azione"
+   ],
+   "AVS": [
+    1.8,
+    1.7,
+    "average of Europa Verde and Sinistra Italiana"
+   ],
+   "NM": [
+    5.75,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Us_Moderates"
+   ]
+  }
+ },
+ "LVA": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "AS": [
+    5.92,
+    6.81
+   ],
+   "LPV": [
+    6.09,
+    8.64
+   ],
+   "NA": [
+    5.75,
+    9.05
+   ],
+   "P": [
+    2.72,
+    1.17
+   ],
+   "JV": [
+    6.12,
+    3.63
+   ],
+   "SV/AJ": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Sovereign_Power_(Latvia)"
+   ]
+  }
+ },
+ "LTU": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "LSDP": [
+    3.61,
+    5.18
+   ],
+   "TS-LKD": [
+    5.83,
+    5
+   ],
+   "NA": [
+    4.14,
+    8.5
+   ],
+   "DSVL": [
+    4.67,
+    5.06
+   ],
+   "LS": [
+    7.67,
+    2.71
+   ],
+   "LVŽS": [
+    3.88,
+    8.47
+   ],
+   "LLRA-KŠS": [
+    3.47,
+    9.06
+   ]
+  }
+ },
+ "LUX": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2019"
+  },
+  "parties": {
+   "CSV": [
+    5.5,
+    6
+   ],
+   "DP": [
+    5.5,
+    4
+   ],
+   "LSAP": [
+    4,
+    4
+   ],
+   "ADR": [
+    7,
+    8
+   ],
+   "Gréng": [
+    4.5,
+    3
+   ],
+   "Piraten": [
+    5.5,
+    5
+   ],
+   "Lénk": [
+    1.5,
+    2.5
+   ]
+  }
+ },
+ "MLT": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "PL": [
+    5.67,
+    3.33
+   ],
+   "PN": [
+    4,
+    6.33
+   ]
+  }
+ },
+ "MNE": {
+  "source": {
+   "name": "Chapel Hill Candidate Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2019"
+  },
+  "parties": {
+   "DPS": [
+    5.19,
+    4.31
+   ],
+   "ZBCG": [
+    6.44,
+    9.13,
+    "rated as Nova"
+   ],
+   "Dem–URA": [
+    4.35,
+    4.08,
+    "average of Democrats and URA"
+   ],
+   "BS": [
+    5.43,
+    8.2
+   ],
+   "SNP–DEMOS": [
+    3.94,
+    7.13,
+    "rated as SNP"
+   ],
+   "AA": [
+    5.36,
+    8.07,
+    "rated as FORCA"
+   ],
+   "HGI": [
+    5.69,
+    6.93
+   ],
+   "AF": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Albanian_Forum"
+   ]
+  }
+ },
+ "NLD": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "D66": [
+    5.5,
+    1.33
+   ],
+   "VVD": [
+    7.67,
+    5.92
+   ],
+   "CDA": [
+    5.75,
+    6.5
+   ],
+   "PRO": [
+    2.71,
+    1.75,
+    "average of GroenLinks and PvdA"
+   ],
+   "PVV": [
+    6.33,
+    8.09
+   ],
+   "FvD": [
+    8.8,
+    9.83
+   ],
+   "SP": [
+    1.33,
+    4.67
+   ],
+   "PvdD": [
+    2.27,
+    2.25
+   ],
+   "DENK": [
+    3.6,
+    6.29
+   ],
+   "CU": [
+    4.33,
+    6.92
+   ],
+   "SGP": [
+    7.2,
+    9.42
+   ],
+   "BBB": [
+    7,
+    7.67
+   ],
+   "JA21": [
+    8,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/JA21"
+   ],
+   "DNA": [
+    7.5,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/De_Nederlandse_Alliantie"
+   ]
+  }
+ },
+ "MKD": {
+  "source": {
+   "name": "Chapel Hill Candidate Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2019"
+  },
+  "parties": {
+   "VMRO-DPMNE": [
+    6.25,
+    8.65
+   ],
+   "DUI": [
+    4.53,
+    7.5
+   ],
+   "SDSM": [
+    3.9,
+    3.7
+   ],
+   "Levica": [
+    1,
+    9.33
+   ],
+   "ZNAM": [
+    3,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/For_Our_Macedonia"
+   ]
+  }
+ },
+ "NOR": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Ap": [
+    3.69,
+    3.77
+   ],
+   "FrP": [
+    7.69,
+    7.38
+   ],
+   "H": [
+    6.85,
+    4.77
+   ],
+   "SV": [
+    1.92,
+    1.92
+   ],
+   "Sp": [
+    4.54,
+    6.54
+   ],
+   "R": [
+    0.46,
+    3
+   ],
+   "MDG": [
+    4.38,
+    1.83
+   ],
+   "KrF": [
+    5.31,
+    7.5
+   ],
+   "V": [
+    6.23,
+    1.92
+   ]
+  }
+ },
+ "POL": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "PiS": [
+    2.52,
+    8.45
+   ],
+   "KO": [
+    6.17,
+    3.66,
+    "rated as PO"
+   ],
+   "PSL": [
+    4.17,
+    6.97
+   ],
+   "Lewica": [
+    2.32,
+    1.75,
+    "rated as Nowa Lewica"
+   ],
+   "Konfederacja": [
+    8.96,
+    8.41
+   ],
+   "PL2050": [
+    6.32,
+    4.89
+   ],
+   "R+": [
+    7,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/Development_Plus"
+   ],
+   "Centrum": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Centre_Union_(Poland)"
+   ]
+  }
+ },
+ "PRT": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "AD": [
+    6.73,
+    6.73,
+    "rated as PSD"
+   ],
+   "CH": [
+    8.09,
+    9.64
+   ],
+   "PS": [
+    4.18,
+    2.82
+   ],
+   "IL": [
+    8.09,
+    3.36
+   ],
+   "L": [
+    3.4,
+    1.33
+   ],
+   "CDU": [
+    0.6,
+    3.5
+   ],
+   "BE": [
+    1.27,
+    0.73
+   ],
+   "PAN": [
+    3.4,
+    1.67
+   ],
+   "JPP": [
+    4.25,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Together_for_the_People"
+   ]
+  }
+ },
+ "ROU": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "PSD": [
+    4.05,
+    6.64
+   ],
+   "AUR": [
+    4.65,
+    9.41
+   ],
+   "PNL": [
+    6.82,
+    5.5
+   ],
+   "USR": [
+    7.05,
+    2.91
+   ],
+   "SOS": [
+    3.76,
+    9.67
+   ],
+   "POT": [
+    4.22,
+    9.86
+   ],
+   "UDMR": [
+    5.43,
+    6
+   ]
+  }
+ },
+ "SVK": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Smer-SD": [
+    2.43,
+    8.95
+   ],
+   "PS": [
+    5.05,
+    1.75
+   ],
+   "Hlas-SD": [
+    3.57,
+    6.1
+   ],
+   "OĽaNO": [
+    5.1,
+    7.35
+   ],
+   "KDH": [
+    5.67,
+    8.1
+   ],
+   "SaS": [
+    8,
+    2.2
+   ],
+   "SNS": [
+    4.4,
+    9.55
+   ]
+  }
+ },
+ "SVN": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "GS": [
+    3.38,
+    3.14
+   ],
+   "SDS": [
+    8.06,
+    8.56
+   ],
+   "SvA": [
+    7.59,
+    7.88,
+    "rated as NSi"
+   ],
+   "SD": [
+    2.82,
+    2.6
+   ],
+   "Levica": [
+    0.88,
+    1.56
+   ],
+   "Resni.ca": [
+    7.7,
+    8.38
+   ],
+   "Demokrati": [
+    6.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Democrats_(Slovenia)"
+   ]
+  }
+ },
+ "ESP": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "PP": [
+    7.25,
+    7
+   ],
+   "PSOE": [
+    3.94,
+    2.94
+   ],
+   "Vox": [
+    9,
+    9.5
+   ],
+   "ERC": [
+    2.86,
+    2.57
+   ],
+   "FA": [
+    2.27,
+    1.2,
+    "rated as Sumar"
+   ],
+   "EH Bildu": [
+    2.5,
+    2.2
+   ],
+   "Junts": [
+    6.33,
+    5.93
+   ],
+   "PNV": [
+    6.2,
+    6.2
+   ],
+   "BNG": [
+    2.73,
+    2.53
+   ],
+   "CC": [
+    5.87,
+    6.17
+   ],
+   "AA": [
+    1.75,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Adelante_Andaluc%C3%ADa_(2021)"
+   ],
+   "FV": [
+    2.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Valencian_Front"
+   ]
+  }
+ },
+ "SWE": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "S": [
+    3.68,
+    4.74
+   ],
+   "M": [
+    7.89,
+    6.47
+   ],
+   "SD": [
+    6.32,
+    9
+   ],
+   "V": [
+    1.89,
+    2.42
+   ],
+   "C": [
+    7.84,
+    2.95
+   ],
+   "KD": [
+    7.26,
+    7.79
+   ],
+   "MP": [
+    3.16,
+    1.95
+   ],
+   "L": [
+    7.32,
+    4.47
+   ]
+  }
+ },
+ "CHE": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "SVP": [
+    8.33,
+    9.07
+   ],
+   "SP": [
+    1.6,
+    1.2
+   ],
+   "Mitte": [
+    5.2,
+    5.87
+   ],
+   "FDP": [
+    8.13,
+    5.13
+   ],
+   "Greens": [
+    1.27,
+    1
+   ],
+   "GLP": [
+    6.27,
+    2.2
+   ],
+   "EVP": [
+    5.09,
+    7.25
+   ],
+   "EDU": [
+    7.22,
+    9.25
+   ],
+   "MCG": [
+    6,
+    7.75
+   ],
+   "Lega": [
+    6.82,
+    8.6
+   ]
+  }
+ },
+ "GBR": {
+  "source": {
+   "name": "Chapel Hill Expert Survey",
+   "url": "https://www.chesdata.eu/ches-europe/",
+   "year": "2024"
+  },
+  "parties": {
+   "Labour": [
+    3.62,
+    3.33
+   ],
+   "Con": [
+    7.43,
+    7.14
+   ],
+   "LD": [
+    4.29,
+    1.76
+   ],
+   "SNP": [
+    3.11,
+    2.82
+   ],
+   "Reform": [
+    8.39,
+    9.1
+   ],
+   "Green": [
+    2.1,
+    1.45
+   ],
+   "PC": [
+    2.92,
+    3.45
+   ],
+   "SF": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Sinn_F%C3%A9in"
+   ],
+   "DUP": [
+    7.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Unionist_Party"
+   ]
+  }
+ },
+ "BLR": {
+  "parties": {
+   "BR": [
+    5,
+    7.88,
+    null,
+    "https://en.wikipedia.org/wiki/Belaya_Rus"
+   ],
+   "RPTS": [
+    3.5,
+    5.17,
+    null,
+    "https://en.wikipedia.org/wiki/Republican_Party_of_Labour_and_Justice"
+   ],
+   "KPB": [
+    1,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Belarus"
+   ],
+   "LDPB": [
+    7.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Belarus)"
+   ]
+  }
+ },
+ "MDA": {
+  "parties": {
+   "PAS": [
+    6.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Action_and_Solidarity"
+   ],
+   "Alternativa": [
+    4.25,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Alternative_(political_bloc)"
+   ],
+   "PN": [
+    2.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Our_Party_(Moldova)"
+   ],
+   "PPDA": [
+    7.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Democracy_at_Home_Party"
+   ]
+  }
+ },
+ "RUS": {
+  "parties": {
+   "ER": [
+    6.25,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/United_Russia"
+   ],
+   "SR": [
+    3.5,
+    5.17,
+    null,
+    "https://en.wikipedia.org/wiki/A_Just_Russia"
+   ],
+   "New People": [
+    5.75,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/New_People_(political_party)"
+   ],
+   "Rodina": [
+    8.5,
+    8.19,
+    null,
+    "https://en.wikipedia.org/wiki/Rodina_(political_party)"
+   ],
+   "KPRF": [
+    1,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_the_Russian_Federation"
+   ],
+   "LDPR": [
+    8,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_of_Russia"
+   ]
+  }
+ },
+ "UKR": {
+  "parties": {
+   "SN": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Servant_of_the_People"
+   ],
+   "ES": [
+    6.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/European_Solidarity"
+   ],
+   "Batk.": [
+    5,
+    6.33,
+    null,
+    "https://en.wikipedia.org/wiki/Batkivshchyna"
+   ],
+   "PLP": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Platform_for_Life_and_Peace"
+   ],
+   "Holos": [
+    6.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Holos_(political_party)"
+   ],
+   "FtF": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/For_the_Future_(political_party)"
+   ]
+  }
+ },
+ "SRB": {
+  "parties": {
+   "SNS-US": [
+    7.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Serbian_Progress"
+   ],
+   "SVM": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Alliance_of_Vojvodina_Hungarians"
+   ],
+   "SDA Sandžak": [
+    7,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Democratic_Action_of_Sand%C5%BEak"
+   ],
+   "SPP": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Justice_and_Reconciliation_Party"
+   ]
+  }
+ }
+}

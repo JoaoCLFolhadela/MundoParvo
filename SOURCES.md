@@ -77,6 +77,8 @@ show it as an indicative ratio, marked as computed.
 | CIA Factbook mirrors (e.g. [factbook.json](https://github.com/factbook/factbook.json)) | Government type, legal system | JSON | No | Public domain; frozen early 2026 |
 | [Wikidata](https://query.wikidata.org) | Heads of state and government, legislature | SPARQL | No | CC0 |
 
+Political compass (`npm run parties`): [Chapel Hill Expert Survey](https://www.chesdata.eu/ches-europe/), 2024 wave (Rovny, Polk, Bakker, Hooghe, Jolly, Marks, Steenbergen and Vachudova, "The 2024 Chapel Hill Expert Survey on political party positioning in Europe", Electoral Studies 97, 2025); Luxembourg from its 1999–2024 trend file (2019) and the Western Balkans from the 2019 Candidate Survey. Economy is `lrecon`, the authority axis is `galtan`. No licence is published, so ask the authors before any commercial use. Parties no survey rates, where Wikipedia gives both a political position and an ideology, are hollow dots estimated from them (`src/data/partyEstimates.json`, rubric in `scripts/fetch-parties.mjs`).
+
 ### Population
 
 | Source | Data | Access | Key | Licence |
