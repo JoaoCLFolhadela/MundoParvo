@@ -1323,7 +1323,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .compare-graph p { margin: 0; }
 .compare-read { color: var(--ink-soft); }
 .compare-read b { color: var(--ink); }
-.compare-warn { font-family: var(--display); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b2a1d; }
+.compare-warn { font-family: var(--display); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; color: #6b2a1d; }
 
 @media (max-width: 700px) {
   .compare-graph { left: 8px; right: 8px; top: 8px; width: auto; max-width: 340px; margin: 0 auto; }
