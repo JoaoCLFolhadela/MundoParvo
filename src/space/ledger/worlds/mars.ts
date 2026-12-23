@@ -26,9 +26,7 @@ const mars: WorldLedger = {
     ['Distance from Earth', '54 to 401 million km'],
     // Worked out from the distances above at the speed of light
     ['Signal from Earth', '3 to 22 minutes, one way'],
-    ['Air', 'Thin, mostly carbon dioxide'],
-    ['Air pressure', 'Less than 1% of Earth’s'],
-    ['Named after', 'The Roman god of war'],
+    ['Air', 'Under 1% as thick as Earth’s'],
   ],
   // General physiology of near-vacuum exposure
   unprotected:
@@ -46,15 +44,6 @@ const mars: WorldLedger = {
           { name: 'Hellas Planitia', value: 'About 2,300 km across', text: 'A huge bowl left by a giant impact around 4 billion years ago. Its floor lies about 7 km below the average ground level.', photo: { alt: 'The Hellas impact basin' } },
           { name: 'Korolev Crater', value: '2,200 km³ of ice', text: 'A crater holding a great store of frozen water.' },
           { name: 'Ma’adim Vallis', value: 'About 700 km long', text: 'A broad channel carved by water long ago.' },
-        ],
-      },
-      {
-        type: 'bars',
-        title: 'Tallest mountain',
-        unit: 'km',
-        bars: [
-          { label: 'Olympus Mons, Mars', value: 21.3, here: true },
-          { label: 'Everest, Earth', value: 8.8 },
         ],
       },
       {
@@ -191,29 +180,12 @@ const mars: WorldLedger = {
           { year: 2016, name: 'Schiaparelli', who: 'Europe', outcome: 'failed', text: 'The test lander let go of its parachute too early and crashed.' },
           { year: 2018, name: 'InSight', who: 'United States', outcome: 'worked', text: 'It listened to the inside of the planet until 2022.' },
           { year: 2021, name: 'Hope', who: 'United Arab Emirates', outcome: 'worked', text: 'The first Arab mission to reach another planet’s orbit.' },
-          { year: 2021, name: 'Tianwen-1 and Zhurong', who: 'China', outcome: 'worked', text: 'China orbited and landed a rover in its first Mars mission.' },
-          { year: 2021, name: 'Perseverance and Ingenuity', who: 'United States', outcome: 'worked', text: 'A rover collecting rock samples, and the first helicopter to fly there.' },
+          { year: 2021, name: 'Tianwen-1 and Zhurong', who: 'China', outcome: 'worked', text: 'China orbited and landed a rover in its first Mars mission. The rover went to sleep in 2022 and did not wake.' },
+          { year: 2021, name: 'Perseverance and Ingenuity', who: 'United States', outcome: 'worked', text: 'A rover collecting rock samples, and the first helicopter to fly there, grounded for good since 2024.' },
           { year: 2027, name: 'ESCAPADE', who: 'United States', outcome: 'coming', text: 'Launched in 2025.' },
           { year: 2027, name: 'MMX', who: 'Japan', outcome: 'coming', text: 'Launched in October 2026. It carries a small German and French rover for Phobos.' },
           { year: 2028, name: 'Rosalind Franklin', who: 'Europe', outcome: 'coming', text: 'A European rover planned to set off in 2028.' },
           { year: 2028, name: 'Tianwen-3', who: 'China', outcome: 'coming', text: 'Planned to set off around the end of 2028 and bring rock back to Earth by 2031.' },
-        ],
-      },
-      {
-        type: 'items',
-        title: 'What we left on the ground',
-        items: [
-          { name: 'Mars 3 lander', value: '1971', text: 'The first soft landing on Mars.' },
-          { name: 'Viking 1 and 2', value: '1976', text: 'Two landers, not made to move.' },
-          { name: 'Sojourner', value: '1997', text: 'A small rover, resting near its lander.', photo: { alt: 'Sojourner beside a rock' } },
-          { name: 'Beagle 2', value: '2003', text: 'A small British lander with some of its panels still closed.' },
-          { name: 'Spirit and Opportunity', value: '2004', text: 'Twin solar-powered rovers. Spirit fell silent in 2010.' },
-          { name: 'Phoenix', value: 'Far north, 2008', text: 'A lander with a digging arm.' },
-          { name: 'Curiosity', value: 'Gale Crater, 2012', text: 'Still driving and drilling.' },
-          { name: 'InSight', value: '2018', text: 'A quiet lander with its instruments set on the ground.' },
-          { name: 'Zhurong', value: 'Utopia Planitia, 2021', text: 'It went to sleep in 2022 and did not wake, probably because of dust on its solar panels.' },
-          { name: 'Perseverance', value: 'Jezero Crater, 2021', text: 'Still working. Its sealed samples have no firm ride home.', photo: { alt: 'Perseverance in Jezero Crater' } },
-          { name: 'Ingenuity', value: 'Jezero Crater, 2021', text: 'The little helicopter, grounded for good since 2024.', photo: { alt: 'The Ingenuity helicopter on the ground' } },
         ],
       },
     ],

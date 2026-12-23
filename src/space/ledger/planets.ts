@@ -1,5 +1,5 @@
 /*
- * The same six figures for all eight planets, so each ledger's overview can compare with the Earth and rank among them.
+ * The same six figures for all eight planets, for the overview tiles, their rank, and the comparison in the trends window.
  * NASA planetary fact sheets, as in ../levels.ts (same diameters, temperatures and moon counts). `day` is sunrise to
  * sunrise, not one spin. Gravity of the giant planets is where their air is as thick as ours.
  */
@@ -41,23 +41,19 @@ export interface Tile {
   key: Key;
   label: string;
   value: (f: PlanetFigures) => string;
-  /** Beside the Earth, in words */
-  versus: (f: PlanetFigures, earth: PlanetFigures) => string;
   /** What being first in rank means: 'largest', 'warmest'… */
   most: string;
 }
 
-/** "0.53 × Earth" under one, "11 × Earth" over */
-const ratio = (a: number, b: number) => (Math.abs(a / b - 1) < 0.03 ? 'Like Earth’s' : `${a < b ? num(Number((a / b).toFixed(2))) : times(a / b)} × Earth’s`);
 const hours = (h: number) => (h >= 72 ? `${num(Math.round(h / 24))} days` : `${Math.floor(h)} h ${Math.round((h % 1) * 60)} min`);
 
 export const TILES: Tile[] = [
-  { key: 'across', label: 'Size', value: (f) => `${num(f.across)} km`, versus: (f, e) => ratio(f.across, e.across), most: 'largest' },
-  { key: 'gravity', label: 'Gravity', value: (f) => `${num(f.gravity)} g`, versus: (f, e) => ratio(f.gravity, e.gravity), most: 'strongest' },
-  { key: 'day', label: 'Day', value: (f) => hours(f.day), versus: (f, e) => ratio(f.day, e.day), most: 'longest' },
-  { key: 'year', label: 'Year', value: (f) => (f.year > 1000 ? `${times(f.year / e365)} years` : `${num(Math.round(f.year))} days`), versus: (f, e) => ratio(f.year, e.year), most: 'longest' },
-  { key: 'warm', label: 'Temperature', value: (f) => minus(`${f.warm} °C`), versus: (f, e) => (f === e ? 'Home' : minus(`${Math.abs(e.warm - f.warm)} °C ${f.warm < e.warm ? 'colder' : 'hotter'}`)), most: 'warmest' },
-  { key: 'moons', label: 'Moons', value: (f) => num(f.moons), versus: (f) => (f.moons === 0 ? 'Earth has one' : f.moons === 1 ? 'Just the one' : `${num(f.moons)} to Earth’s one`), most: 'most' },
+  { key: 'across', label: 'Size', value: (f) => `${num(f.across)} km`, most: 'largest' },
+  { key: 'gravity', label: 'Gravity', value: (f) => `${num(f.gravity)} g`, most: 'strongest' },
+  { key: 'day', label: 'Day', value: (f) => hours(f.day), most: 'longest' },
+  { key: 'year', label: 'Year', value: (f) => (f.year > 1000 ? `${times(f.year / e365)} years` : `${num(Math.round(f.year))} days`), most: 'longest' },
+  { key: 'warm', label: 'Temperature', value: (f) => minus(`${f.warm} °C`), most: 'warmest' },
+  { key: 'moons', label: 'Moons', value: (f) => num(f.moons), most: 'most' },
 ];
 const e365 = 365.25;
 
