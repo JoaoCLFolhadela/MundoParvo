@@ -10,7 +10,8 @@ export function CurrencyPicker() {
   const rate = current.code === 'EUR' ? '' : ` at the ${current.year} average rate (€1 = ${formatMoney(current.rate, current.code)})`;
   return (
     <label className="purse" title={`Money is shown in ${currencyName(current.code)}${rate}. ${sourceTitle(current.source.name)}.`}>
-      <span aria-hidden>{symbolOf(current.code)} <small className="purse-caret">▾</small></span>
+      <span aria-hidden>{symbolOf(current.code)}</span>
+      <svg className="purse-caret" viewBox="0 0 10 6" aria-hidden><path d="M1 1l4 4 4-4" /></svg>
       <select value={current.code} onChange={(e) => setCurrency(e.target.value)} aria-label="Show money in">
         <option value="EUR">{label('EUR')}</option>
         {detected !== 'EUR' && <option value={detected}>{label(detected)}</option>}

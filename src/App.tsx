@@ -5,7 +5,9 @@ import { TrendsWindow } from './components/TrendsWindow';
 import { AscensionPrompt } from './components/AscensionPrompt';
 import { CurrencyPicker } from './components/CurrencyPicker';
 import { LayerIcon } from './components/LayerIcons';
+import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
+import { RankToast } from './components/RankToast';
 import { standing } from './data/ranks';
 import { countries } from './data';
 import { useCountry } from './hooks/useCountry';
@@ -32,7 +34,7 @@ export default function App() {
   const ex = useExplorer();
   const god = ex.mode === 'god';
   const [rankOpen, setRankOpen] = useState(false);
-  const { rank } = standing(ex);
+  const { rank, index: rankIndex, progress } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
   useEffect(() => {
@@ -74,25 +76,31 @@ export default function App() {
       <header className="topbar">
         <div className="title">
           <h1><img className="wordmark" src={wordmark} alt="Mundo Parvo" /></h1>
-          <span className="tagline">{god ? 'Seen from Olympus' : 'Atlas of Nations'}</span>
+          <p className="tagline">
+            <span>{god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
+            <small>{today}</small>
+          </p>
         </div>
-        <div className="topbar-stats">
+        <div className="controls">
+          <button className="rank-btn" onClick={() => setRankOpen(true)} aria-label={`Your rank: ${rank.name}. Open ranks and the quiz`} title="Your rank and the quiz">
+            <RankMedal index={rankIndex} />
+            <span className="rank-btn-text">
+              {rank.name}
+              <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
+            </span>
+            <span className="rank-btn-quiz">Quiz</span>
+          </button>
           {ex.unlockedBy && (
             <div className="mode-switch" role="radiogroup" aria-label="Viewing mode">
-              <button role="radio" aria-checked={!god} className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')} title="Simple view: the essentials first">
-                ◉<span className="mode-label"> Observer</span>
+              <button role="radio" aria-checked={!god} aria-label="Observer" className={!god ? 'active' : ''} onClick={() => explorer.setMode('observer')} title="Simple view: the essentials first">
+                <LayerIcon id="eye" /><span className="mode-label">Observer</span>
               </button>
-              <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes and more">
-                ♛<span className="mode-label"> God</span>
+              <button role="radio" aria-checked={god} aria-label="God" className={god ? 'active' : ''} onClick={() => explorer.setMode('god')} title="Everything at once: map modes and more">
+                <LayerIcon id="crown" /><span className="mode-label">God</span>
               </button>
             </div>
           )}
-          <button className="rank-btn" onClick={() => setRankOpen(true)} aria-label={`Your rank: ${rank.name}. Open ranks and the quiz`} title="Your rank and the quiz">
-            <LayerIcon id="compass" /><span className="rank-name">{rank.name} ·</span><span className="rank-quiz">Quiz</span>
-          </button>
-          <span className="charted" title="Countries with a full ledger">⚑ {Object.keys(countries).length}<span className="charted-word"> charted</span></span>
           <CurrencyPicker />
-          <span className="date">{today}</span>
         </div>
       </header>
       <main className="stage">
@@ -109,6 +117,7 @@ export default function App() {
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
+        <RankToast index={rankIndex} hidden={rankOpen} onOpen={() => setRankOpen(true)} />
         {rankOpen && <RankWindow onClose={() => setRankOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>

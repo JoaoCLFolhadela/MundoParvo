@@ -11,6 +11,8 @@ export type UnlockReason = 'countries' | 'trends' | 'secret';
 export interface ExplorerState {
   /** Map ids of the lands opened so far */
   seen: string[];
+  /** Ledger tabs read, as "<country id>:<tab>" */
+  tabs: string[];
   /** Map layers and pin sets tried, and lands whose fact was read: both earn rank points */
   layers: string[];
   facts: string[];
@@ -32,7 +34,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], layers: [], facts: [], factDays: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -68,6 +70,10 @@ export const explorer = {
   recordCountry(id: string) {
     if (!state.seen.includes(id)) set({ seen: [...state.seen, id] });
     checkUnlock();
+  },
+  recordTab(id: string, tab: string) {
+    const key = `${id}:${tab}`;
+    if (!state.tabs.includes(key)) set({ tabs: [...state.tabs, key] });
   },
   recordLayer(layer: string) {
     if (!state.layers.includes(layer)) set({ layers: [...state.layers, layer] });
