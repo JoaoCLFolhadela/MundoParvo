@@ -35,13 +35,19 @@
       .cursor { stroke: #dff7fb; stroke-opacity: 0.45; }
       .money svg text { fill: #7fa9bd; font-size: 8px; }
       .grid { stroke: #17324a; }
-      .money output { display: flex; flex-wrap: wrap; gap: 2px 10px; min-height: 34px; align-content: flex-start;
-        margin: 4px 0 8px; font-size: 12px; color: #dff7fb; }
-      .money output b { color: #5ee7f5; }
-      .money ul { list-style: none; margin: 0 0 8px; padding: 0; font-size: 13px; }
-      .money li { display: grid; grid-template-columns: 10px 1fr; gap: 0 8px; align-items: center; margin-bottom: 4px; }
-      .money li i { width: 10px; height: 10px; box-sizing: border-box; border: 1px solid; border-radius: 2px; }
-      .money li small { grid-column: 2; font-size: 12px; color: #7fa9bd; }
+      .plot { position: relative; }
+      .card { position: absolute; top: 0; left: 30px; min-width: 150px; max-width: 200px; padding: 8px 10px; pointer-events: none;
+        background: #06101e; border: 1px solid #1fd6e8; border-radius: 6px; font-size: 12px; }
+      .card.right { left: auto; right: 4px; }
+      .card[hidden] { display: none; }
+      .card h4 { margin: 0 0 4px; font-size: 13px; color: #5ee7f5; }
+      .card small { display: block; font-size: 12px; line-height: 1.5; }
+      #trends .card p { display: grid; grid-template-columns: 8px 1fr auto; gap: 0 6px; align-items: center;
+        margin: 2px 0; color: #dff7fb; }
+      .card i, .money button i { width: 8px; height: 8px; border-radius: 2px; }
+      .money ul { display: flex; flex-wrap: wrap; gap: 2px 12px; list-style: none; margin: 8px 0; padding: 0; }
+      .money button { display: flex; align-items: center; gap: 6px; padding: 4px 0; font: inherit; font-size: 13px;
+        color: #dff7fb; background: none; border: 0; cursor: pointer; }
       .money details { overflow-x: auto; }
       .money th { text-align: left; font-weight: 600; padding: 1px 10px 1px 0; }
       details.sources { margin-top: 18px; font-size: 13px; }
