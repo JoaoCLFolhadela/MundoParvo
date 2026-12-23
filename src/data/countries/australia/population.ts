@@ -45,7 +45,7 @@ export const population: StatSection[] = [
   },
   {
     title: 'Safety & fairness',
-    stats: [shared['Murder rate'], shared['Rich–poor gap'], shared['House price rise'], shared['Clean government']],
+    stats: [shared['Murder rate'], shared['Rich–poor gap'], shared['House price rise'], shared['Corruption']],
   },
   {
     title: 'Peoples',

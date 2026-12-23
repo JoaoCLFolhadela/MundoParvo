@@ -29,7 +29,7 @@ shared['Human Development Index'],
 shared['Murder rate'],
 shared['Rich–poor gap'],
 shared['House price rise'],
-shared['Clean government'],
+shared['Corruption'],
 ] },
 { title: 'Peoples', intro: 'The First Nations, the Inuit and the Métis are the three Indigenous peoples recognised in the constitution, about 5% of the population in the 2021 census. Later arrivals came from France and Britain, then from all over the world.', bars: [
 { title: 'Residents by citizenship', year: '2021', confidence: 'official', source: CENSUS_CIT, note: 'Census 2021. Temporary residents have grown in number since then and began to fall in 2025.', segments: [

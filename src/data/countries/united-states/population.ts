@@ -5,7 +5,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. The Census Bureau counted about 342 million on 1 July 2026.' },
 { label: 'Births minus deaths', value: '+556,000', year: '2024', note: '3.63 million births minus 3.07 million deaths.', confidence: 'official', source: { name: 'CDC National Center for Health Statistics, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
-{ label: 'Net migration', value: '+1.23 million', year: '2025', note: 'Arrivals minus departures (UN estimate). The Census Bureau reports a sharp fall since 2025 as borders tightened, so the true figure may be much lower.', confidence: 'estimate', source: { name: 'World Bank, net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM' } },
+{ label: 'Net migration', value: '−28,000', year: '2026', note: 'Arrivals minus departures in the year to 1 July 2026 (Census Bureau estimate): slightly more people left than came, after +1.3 million the year before.', confidence: 'estimate', source: { name: 'US Census Bureau population estimates, December 2026, via Anadolu', url: 'https://aa.com.tr/en/americas/us-population-growth-slows-to-015-as-net-international-migration-turns-negative/4163208' } },
 { label: 'Median age', value: '39.4 years', year: '2025', note: 'Half the people are older. Young for a rich country.', confidence: 'official', source: { name: 'US Census Bureau estimates, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
 ], bars: [
 { title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank estimates from UN projections.', segments: [
@@ -25,7 +25,7 @@ shared['Human Development Index'],
 shared['Murder rate'],
 shared['Rich–poor gap'],
 shared['House price rise'],
-shared['Clean government'],
+shared['Corruption'],
 ] },
 { title: 'Peoples', intro: 'The census asks about race and, separately, Hispanic origin. In 2020: White 61.6%, Black 12.4%, Asian 6%, Native American and Alaska Native 1.1%, two or more races 10.2%; 19% were Hispanic of any race. 574 tribal nations are recognised.', bars: [
 { title: 'Residents by citizenship', year: '2024', confidence: 'computed', source: { name: 'Congressional Research Service IF11806 (ACS 2024)', url: 'https://www.everycrsreport.com/files/2026-09-22_IF11806_2b429d2e6a40f9f4a4127028843cbe681dc04dc1.html' }, note: '50.2 million born abroad, of whom 25.8 million are US citizens; the remaining 24.4 million are counted as non-citizens, against about 340 million residents.', segments: [

@@ -87,7 +87,7 @@ export const population: StatSection[] = [
       { ...shared['Murder rate'], note: 'People killed on purpose in a year, for every 100,000. The figure comes from official police data and cannot be independently checked.' },
       { ...shared['Rich–poor gap'], note: 'The richest fifth get this many times more than the poorest fifth (World Bank, from household surveys). Official Gini figures are about 0.47, and some academics find the gap wider.' },
       { ...shared['House price rise'], note: 'Prices have been falling since 2021–22 in a property slump. In December 2025 new-home prices were higher than a year before in only 5 of 70 large cities, and second-hand prices fell in all 70.', source: HOUSE },
-      { ...shared['Clean government'], note: 'How free of corruption the public sector is seen to be. 100 is the cleanest.' },
+      { ...shared['Corruption'], note: 'How free of corruption the public sector is seen to be. 100 is the cleanest.' },
     ],
   },
   {

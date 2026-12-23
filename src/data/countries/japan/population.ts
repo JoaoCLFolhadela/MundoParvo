@@ -25,7 +25,7 @@ shared['Human Development Index'],
 shared['Murder rate'],
 shared['Rich–poor gap'],
 shared['House price rise'],
-shared['Clean government'],
+shared['Corruption'],
 ] },
 { title: 'Peoples', intro: 'Japan’s census records nationality, not ethnicity, so there is no official count of ethnic groups. The Ainu of Hokkaido are recognised in law as an indigenous people (2019); Ryukyuans in Okinawa have their own history and languages.', bars: [
 { title: 'Residents by citizenship', year: '2026', confidence: 'computed', source: { name: 'Immigration Services Agency, foreign residents at end of June 2026, via Nippon.com (Jiji)', url: 'https://www.nippon.com/en/news/yjj2026101600225/' }, note: '4.28 million foreign residents (end of June 2026) divided by the 2025 population of 123.4 million; the rest are taken as Japanese citizens.', segments: [

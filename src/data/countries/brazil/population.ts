@@ -29,7 +29,7 @@ shared['Human Development Index'],
 shared['Murder rate'],
 shared['Rich–poor gap'],
 shared['House price rise'],
-shared['Clean government'],
+shared['Corruption'],
 ] },
 { title: 'Peoples', intro: 'Brazilians descend from Indigenous peoples, Portuguese settlers, enslaved Africans and later arrivals from Europe, the Middle East and Japan. In the 2022 census most called themselves mixed (45%) or white (43%), 10% Black and under 1% Indigenous or Asian.', bars: [
 { title: 'Residents by citizenship', year: '2022', confidence: 'computed', source: CENSUS, note: 'Census 2022: about 793,000 foreigners among 203 million residents.', segments: [

@@ -82,7 +82,7 @@ export const shared: Record<string, Stat> = {
   "Population": {
     "label": "Population",
     "indicator": "population",
-    "value": "1407.00 million",
+    "value": "1.41 billion",
     "year": "2025",
     "confidence": "official",
     "source": {
@@ -209,10 +209,10 @@ export const shared: Record<string, Stat> = {
     "value": "No comparable figure",
     "confidence": "official"
   },
-  "Clean government": {
-    "label": "Clean government",
+  "Corruption": {
+    "label": "Corruption",
     "indicator": "cleanGovernment",
-    "value": "43 out of 100",
+    "value": "43/100 clean",
     "year": "2024",
     "confidence": "official",
     "note": "How free of corruption the public sector is seen to be. 100 is the cleanest.",

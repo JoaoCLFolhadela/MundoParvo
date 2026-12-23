@@ -209,10 +209,10 @@ export const shared: Record<string, Stat> = {
     "value": "No comparable figure",
     "confidence": "official"
   },
-  "Clean government": {
-    "label": "Clean government",
+  "Corruption": {
+    "label": "Corruption",
     "indicator": "cleanGovernment",
-    "value": "26 out of 100",
+    "value": "26/100 clean",
     "year": "2024",
     "confidence": "official",
     "note": "How free of corruption the public sector is seen to be. 100 is the cleanest.",

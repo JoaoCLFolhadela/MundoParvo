@@ -124,7 +124,7 @@ function compare(data: IndicatorData, done: Set<string>, n: number): Question[] 
 }
 
 /** Names that give the answer away ("Irish stew") are never asked */
-const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales/i;
+const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales|americ|united states|canad|mexic|brazil|brasil|chin(a|ese)|peking|japan|austral/i;
 
 type Pictured = { name: string; image: string; credit?: string };
 const PICTURES: { tag: string; text: string; of: (c: CountryProfile) => Pictured[] }[] = [
