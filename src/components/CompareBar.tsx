@@ -1,5 +1,9 @@
-import { capital, PAIR_COLOURS, type Pair } from '../data/compare';
+import { blend, capital, lean, type Pair } from '../data/compare';
 import { NO_DATA } from '../data/mapModes';
+
+/** The key follows the same uneven blend as the map, sampled along each side */
+const STOPS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => i / 8);
+const FADE = `linear-gradient(to top, ${STOPS.map((t) => `rgba(0,0,0,${lean(t)})`).join(', ')})`;
 
 /** The two layers being paired, and which of them the next pick changes. */
 export function CompareBar({ names, slot, onSlot, onStop }: {
@@ -38,8 +42,8 @@ export function CompareKey({ pair, graph, onGraph }: { pair: Pair; graph: boolea
         <span className="pair-none"><i style={{ background: NO_DATA }} /> no data</span>
         {/* One gradient left to right along the bottom, another along the top, faded into each other */}
         <div className="pair-square" aria-hidden="true">
-          <i style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[0].join(', ')})` }} />
-          <i className="upper" style={{ background: `linear-gradient(to right, ${PAIR_COLOURS[1].join(', ')})` }} />
+          <i style={{ background: `linear-gradient(to right, ${STOPS.map((t) => blend(t, 0)).join(', ')})` }} />
+          <i style={{ background: `linear-gradient(to right, ${STOPS.map((t) => blend(t, 1)).join(', ')})`, maskImage: FADE, WebkitMaskImage: FADE }} />
         </div>
       </div>
       {!graph && <button className="compare-open" onClick={() => onGraph(true)}>Show graph</button>}
