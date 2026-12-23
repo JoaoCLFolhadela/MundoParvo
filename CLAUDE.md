@@ -15,6 +15,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 - `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number. `SpaceView.tsx` draws each frame, places the names and shows the cards.
 - `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`.
 - Drawing: `globe.ts` (Earth), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
+- What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`). Shown only at the Earth itself (`atEarth`).
 - Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
 
 ## World map (`components/WorldMap.tsx`)

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
 import { makeClouds, ramp, seeded } from './clouds';
-import { DEBRIS, FAMOUS, STARLINK } from './craft';
+import { FAMOUS } from './craft';
+import { Layers, type LayersHandle } from './layers/Layers';
 import { OPENS, makeCosmos, sizeAt } from './cosmos';
 import { FAR, FULL, SWAP, type Flight } from './flight';
 import { makeGlobe } from './globe';
@@ -25,8 +26,6 @@ export interface SpaceViewProps {
 const THERE = 0.94;
 const DEG = Math.PI / 180;
 const HOME_TILT = 20 * DEG;
-const STARLINK_COLOUR = '#7db4ff';
-const DEBRIS_COLOUR = '#a3a9b8';
 const smooth = (t: number) => t * t * (3 - 2 * t);
 /** What can be pressed at each stop; the Earth's own are the spacecraft around it */
 const PLACES: Card[][] = LEVELS.map((l, i) => (i === 0 ? FAMOUS : i === 2 ? [...PLANETS, ...l.places] : l.places));
@@ -59,14 +58,14 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   const [resting, setResting] = useState(true);
   /** The planet or moon the first two stops are at */
   const [focus, setFocus] = useState(EARTH);
-  const [starlink, setStarlink] = useState(false);
-  const [debris, setDebris] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
 
+  const layers = useRef<LayersHandle>(null);
+
   // The drawing loop reads these without restarting
-  const live = useRef({ starlink, debris, picked, onAway, onHome });
+  const live = useRef({ picked, onAway, onHome });
   useEffect(() => {
-    live.current = { starlink, debris, picked, onAway, onHome };
+    live.current = { picked, onAway, onHome };
   });
 
   useEffect(() => {
@@ -285,7 +284,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
 
       const unit = disc + (ball - disc) * smooth(ramp(4, 5, deep));
       const tall = deep < 0.5 ? radius * 1.42 : deep > 5.5 ? unit * 0.6 : unit * 0.9;
-      const room = live.current.picked && w <= 700 ? Math.max(0, middle - 70 - tall) : 0;
+      const room = (live.current.picked || layers.current?.open) && w <= 700 ? Math.max(0, middle - 70 - tall) : 0;
       lift += (room - lift) * (flight.still ? 1 : 1 - Math.exp(-dt / 160));
       midY = middle - lift;
 
@@ -313,6 +312,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
 
       spots = new Map();
       let earth = { x: w / 2, y: midY, size: 1, shown: 1, under: false };
+      // The camera draws back for wide layers, and only while we are by the Earth
+      const byEarth = flight.grounded && deep < 0.4;
+      const fit = 1 + ((byEarth ? layers.current?.fit(dt, w, h, radius, flight.still) ?? 1 : 1) - 1) * (1 - ramp(0, 0.3, deep));
       if (balls === undefined && t >= 1) {
         balls = makeBalls(ballsAt);
         balls?.resize(w, h);
@@ -343,7 +345,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
-        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size;
+        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit;
         globe.draw({
           fold,
           cold: smooth(ramp(0.5, 0.8, t)),
@@ -354,11 +356,12 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
           lon: turn - spin,
           lat: tilt,
         });
-        const swarms = [];
-        if (live.current.debris) swarms.push({ orbits: DEBRIS, colour: DEBRIS_COLOUR, size: 1.5 });
-        if (live.current.starlink) swarms.push({ orbits: STARLINK, colour: STARLINK_COLOUR, size: 1.8 });
-        const craft = orbits.draw({ w, h, x: earth.x, y: earth.y, radius: radius * size, turn, tilt, seconds, shown: at.moon ? 0 : ramp(0.86, 0.95, t) * (1 - ramp(0.08, 0.35, deep)) }, swarms, live.current.picked);
-        if (!stop && flight.grounded) craft.forEach((s, i) => spots.set(FAMOUS[i].id, s));
+        const shown = byEarth ? ramp(0.86, 0.95, t) * (1 - ramp(0.08, 0.35, deep)) : 0;
+        // The spacecraft bow out when the Earth gets too small for their names
+        const near = ramp(0.3, 0.45, fit);
+        const craft = orbits.draw({ w, h, x: earth.x, y: earth.y, radius: radius * size, turn, tilt, seconds, shown: shown * near }, live.current.picked);
+        layers.current?.draw({ w, h, x: earth.x, y: earth.y, radius: radius * size, turn, lon: turn - spin, tilt, seconds, shown });
+        if (!stop && byEarth && near > 0.5) craft.forEach((s, i) => spots.set(FAMOUS[i].id, s));
       }
       if (t > 0.8) {
         // Each name goes where it is clear of the other names and places, the screen's edge and an open card,
@@ -401,7 +404,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     // Drag to turn the Earth. Two fingers are a zoom, which SpaceGate handles.
     const down = (e: PointerEvent) => {
       if (!e.isPrimary) { drag = null; return; }
-      if (flight.t < THERE || (e.target as Element).closest('button, .space-card')) return;
+      if (flight.t < THERE || (e.target as Element).closest('button, .space-card, .space-panel')) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
       box.setPointerCapture(e.pointerId);
     };
@@ -475,6 +478,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
       </div>
+      <Layers ref={layers} atEarth={home} arrived={arrived} busy={picked !== null} onOpen={() => setPicked(null)} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (
@@ -500,12 +504,6 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
             <dl>{card.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             {closer && <button className="space-btn" onClick={() => flight.step(-1)}>Go closer</button>}
           </section>
-        )}
-        {home && (
-          <div className="space-toggles" role="group" aria-label="Also show">
-            <button className="space-btn" aria-pressed={starlink} onClick={() => setStarlink(!starlink)}><i style={{ background: STARLINK_COLOUR }} />Starlink</button>
-            <button className="space-btn" aria-pressed={debris} onClick={() => setDebris(!debris)}><i style={{ background: DEBRIS_COLOUR }} />Debris</button>
-          </div>
         )}
         <nav className="space-nav" aria-label="Zoom">
           <button onClick={() => flight.step(-1)} disabled={!level && !home} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
