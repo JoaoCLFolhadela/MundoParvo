@@ -1,0 +1,271 @@
+{
+ "BLR": {
+  "BR": {
+   "position": "Centre",
+   "ideology": [
+    "State nationalism",
+    "Left-conservatism",
+    "Pro-Lukashenko",
+    "Russophilia",
+    "Pan-Slavism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Belaya_Rus"
+  },
+  "RPTS": {
+   "position": "Centre-left",
+   "ideology": [
+    "Democratic socialism",
+    "Social democracy",
+    "Pro-Lukashenko",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Republican_Party_of_Labour_and_Justice"
+  },
+  "KPB": {
+   "position": "Far-left",
+   "ideology": [
+    "Communism",
+    "Marxism–Leninism",
+    "Soviet patriotism",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Belarus"
+  },
+  "LDPB": {
+   "position": "Right-wing",
+   "ideology": [
+    "Right-wing populism",
+    "Russian-Belarusian unionism",
+    "Euroscepticism",
+    "Pro-Lukashenko (de facto)"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Belarus)"
+  }
+ },
+ "MDA": {
+  "PAS": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberalism (Moldovan)",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Party_of_Action_and_Solidarity"
+  },
+  "BEP": {
+   "position": "Left-wing",
+   "ideology": [
+    "Russophilia",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Patriotic_Electoral_Bloc"
+  },
+  "Alternativa": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social democracy",
+    "Anti-corruption",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Alternative_(political_bloc)"
+  },
+  "PN": {
+   "position": "Left-wing",
+   "ideology": [
+    "Left-wing populism",
+    "Social conservatism",
+    "Moldovenism",
+    "Soft Euroscepticism",
+    "Soft Russophilia"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Our_Party_(Moldova)"
+  },
+  "PPDA": {
+   "position": "Right-wing",
+   "ideology": [
+    "Right-wing populism",
+    "Moldovan–Romanian unionism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democracy_at_Home_Party"
+  }
+ },
+ "RUS": {
+  "ER": {
+   "position": "Centre to right-wing",
+   "ideology": [
+    "Putinism",
+    "Conservatism",
+    "Statism",
+    "Russian nationalism",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/United_Russia"
+  },
+  "SR": {
+   "position": "Centre-left",
+   "ideology": [
+    "Democratic socialism",
+    "Social democracy",
+    "Social conservatism",
+    "Left-wing nationalism",
+    "Eurasianism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/A_Just_Russia"
+  },
+  "New People": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Liberalism (Russian)",
+    "Communitarianism",
+    "Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/New_People_(political_party)"
+  },
+  "Rodina": {
+   "position": "Far-right",
+   "ideology": [
+    "Managed nationalism",
+    "Russian ultranationalism",
+    "Conservatism (Russian)",
+    "National conservatism",
+    "Social conservatism",
+    "Right-wing populism",
+    "Anti-communism",
+    "Anti-Zionism",
+    "Antisemitism",
+    "Neo-Nazism (Russian)"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rodina_(political_party)"
+  },
+  "KPRF": {
+   "position": "Far-left",
+   "ideology": [
+    "Communism",
+    "Marxism–Leninism",
+    "Left-conservatism",
+    "Soviet patriotism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_the_Russian_Federation"
+  },
+  "LDPR": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Russian ultranationalism",
+    "Right-wing populism",
+    "Social conservatism",
+    "Pan-Slavism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_of_Russia"
+  }
+ },
+ "UKR": {
+  "SN": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism (Ukrainian)",
+    "Valence populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Servant_of_the_People"
+  },
+  "ES": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Christian democracy",
+    "National Democracy",
+    "Anti-corruption",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/European_Solidarity"
+  },
+  "Batk.": {
+   "position": "Centre-left; Centre to centre-right",
+   "ideology": [
+    "Populism",
+    "Social democracy",
+    "National Democracy",
+    "Ukrainian nationalism",
+    "Pro-Europeanism",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Batkivshchyna"
+  },
+  "PLP": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Pro-Europeanism",
+    "Russophilia"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Platform_for_Life_and_Peace"
+  },
+  "Holos": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberalism (Ukrainian)",
+    "Anti-corruption",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Holos_(political_party)"
+  },
+  "Dovira": {
+   "position": "Big tent",
+   "ideology": [
+    "Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Dovira"
+  },
+  "FtF": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberalism",
+    "Economic nationalism",
+    "Populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/For_the_Future_(political_party)"
+  }
+ },
+ "SRB": {
+  "SL": {
+   "position": "Big tent",
+   "ideology": [
+    "Reformism",
+    "Anti-corruption"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Student_List"
+  },
+  "SNS-US": {
+   "position": "Right-wing",
+   "ideology": [
+    "Serbian nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Party_of_Serbian_Progress"
+  },
+  "SVM": {
+   "position": "Centre-right",
+   "ideology": [
+    "Hungarian minority interests",
+    "Regionalism",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Alliance_of_Vojvodina_Hungarians"
+  },
+  "SDA Sandžak": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Bosniak minority interests",
+    "Bosniak nationalism",
+    "Autonomism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Party_of_Democratic_Action_of_Sand%C5%BEak"
+  },
+  "SPP": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Bosniak minority interests",
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Justice_and_Reconciliation_Party"
+  }
+ }
+}

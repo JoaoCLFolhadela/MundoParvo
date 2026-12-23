@@ -3,8 +3,9 @@ import positions from '../data/generated/party-positions.json';
 import type { Party } from '../data/types';
 
 /** Expert scores, 0–10: economy (left to right) and society (liberal at 0 to authoritarian at 10). */
-type Position = [economy: number, society: number, note?: string];
-const POSITIONS = positions as unknown as Record<string, { source: { name: string; url: string; year: string }; parties: Record<string, Position> }>;
+/** `wiki` is set on an estimate: the article it was read from. Those are drawn hollow. */
+type Position = [economy: number, society: number, note?: string, wiki?: string];
+const POSITIONS = positions as unknown as Record<string, { source?: { name: string; url: string; year: string }; parties: Record<string, Position> }>;
 
 const SIZE = 320;
 const PAD = 22;
@@ -57,8 +58,11 @@ export function hasQuadrant(iso3: string, parties: Party[]) {
 
 /** Who rated the parties, for the Sources view. */
 export const quadrantSource = (iso3: string) => POSITIONS[iso3]?.source;
+/** The parties estimated from Wikipedia, with the article for each. */
+export const estimatedParties = (iso3: string) =>
+  Object.entries(POSITIONS[iso3]?.parties ?? {}).flatMap(([short, p]) => (p[3] ? [{ short, url: p[3] }] : []));
 
-/** Parties on two axes, the ones in government ringed in gold. Unrated parties are left out, never guessed. */
+/** Parties on two axes, the ones in government ringed in gold. Unrated parties are hollow estimates, or left out. */
 export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[] }) {
   const [picked, setPicked] = useState<string | null>(null);
   const { parties: rated } = POSITIONS[iso3];
@@ -86,7 +90,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             className={`quadrant-party${p.inGovernment ? ' gov' : ''}${picked === p.short ? ' on' : ''}`}
             role="button"
             tabIndex={0}
-            aria-label={`${p.name}${p.inGovernment ? ', in government' : ''}`}
+            aria-label={`${p.name}${p.inGovernment ? ', in government' : ''}${rated[p.short][3] ? ', estimated' : ''}`}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setPicked(p.short)}
             onClick={() => setPicked(p.short)}
             onFocus={() => setPicked(p.short)}
@@ -94,7 +98,11 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             {/* A wider target, so small dots can be tapped */}
             <circle cx={dots[i].x} cy={dots[i].y} r={14} fill="transparent" />
             {p.inGovernment && <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r + 3} className="quadrant-ring" />}
-            <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
+            {rated[p.short][3] ? (
+              <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r - 1.25} style={{ stroke: p.color }} className="quadrant-dot hollow" />
+            ) : (
+              <circle cx={dots[i].x} cy={dots[i].y} r={dots[i].r} fill={p.color} className="quadrant-dot" />
+            )}
             <text x={labels[i].x} y={labels[i].y}>{p.short}</text>
           </g>
         ))}

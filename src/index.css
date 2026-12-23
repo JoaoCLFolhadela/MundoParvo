@@ -294,7 +294,9 @@ button { font: inherit; cursor: pointer; }
 .quadrant-party text { font-size: 11px; fill: var(--ink); }
 .quadrant-party.gov text, .quadrant-party.on text { font-weight: 700; }
 .quadrant-dot { stroke: var(--wood); stroke-width: 1; }
-.quadrant-party.on .quadrant-dot, .quadrant-party:focus-visible .quadrant-dot { stroke: var(--ink); stroke-width: 2.5; }
+.quadrant-party.on .quadrant-dot:not(.hollow), .quadrant-party:focus-visible .quadrant-dot:not(.hollow) { stroke: var(--ink); stroke-width: 2.5; }
+.quadrant-dot.hollow { fill: var(--parchment); stroke-width: 2.5; }
+.quadrant-party.on .quadrant-dot.hollow, .quadrant-party:focus-visible .quadrant-dot.hollow { stroke-width: 4; }
 .quadrant-ring { fill: none; stroke: #b8860b; stroke-width: 2.5; }
 .quadrant p { margin: 0.2rem 0; font-size: 0.82rem; color: var(--ink-soft); }
 .quadrant-end { font-size: 13px; fill: var(--ink); }

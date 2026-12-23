@@ -1,7 +1,7 @@
 // Party positions for the Political compass, from the Chapel Hill Expert Survey (chesdata.eu).
 // Economy: lrecon, 0 (left) to 10 (right). Society: galtan, 0 (liberal, libertarian) to 10 (traditional, authoritarian).
 // The survey publishes no licence; it asks to be cited. Run: npm run parties
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
@@ -53,6 +53,29 @@ const PARTIES = {
   GBR: ['2024', { Labour: 1102, Con: 1101, LD: 1104, SNP: 1105, Reform: 1110, Green: 1107, PC: 1106 }],
 };
 
+// Parties no survey rates are estimated from their English Wikipedia infobox (src/data/partyEstimates.json)
+// and drawn as hollow dots. Economy comes from "Political position", society from the ideology list.
+// A party missing either one is left off.
+const ESTIMATES = JSON.parse(readFileSync('src/data/partyEstimates.json', 'utf8'));
+const LEFT_RIGHT = { 'far-left': 1, 'left-wing': 2.5, 'centre-left': 3.5, centre: 5, 'centre-right': 6.5, 'right-wing': 7.5, 'far-right': 8.5 };
+const AUTHORITY = [
+  [/neo-nazi|ultranationalism/, 9],
+  [/social conservatism|national conservatism|putinism|pro-lukashenko/, 8.5],
+  [/nationalism|right-wing populism/, 8],
+  [/left-conservatism|communism|marxism|statism|pan-slavism/, 7.5],
+  [/liberal conservatism/, 5.5],
+  [/christian democracy/, 6.5],
+  [/conservatism/, 7],
+  [/social democracy/, 4],
+  [/democratic socialism|^liberalism/, 3],
+];
+const average = (list) => (list.length ? Math.round((list.reduce((a, n) => a + n, 0) / list.length) * 100) / 100 : null);
+function estimate({ position, ideology }) {
+  const economy = average(position.toLowerCase().split(/;| to /).map((w) => LEFT_RIGHT[w.trim()]).filter((n) => n !== undefined));
+  const society = average(ideology.map((i) => AUTHORITY.find(([re]) => re.test(i.toLowerCase()))?.[1]).filter((n) => n !== undefined));
+  return economy === null || society === null ? null : [economy, society];
+}
+
 /** CSV rows as objects; handles quoted fields. */
 function parse(text) {
   const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map((line) =>
@@ -73,7 +96,8 @@ const out = {};
 try {
   const { loadAllCountries } = await server.ssrLoadModule('/src/data/index.ts');
   const countries = new Map((await loadAllCountries()).map((c) => [c.iso3, c]));
-  for (const [iso3, [key, map]] of Object.entries(PARTIES)) {
+  for (const iso3 of new Set([...Object.keys(PARTIES), ...Object.keys(ESTIMATES)])) {
+    const [key, map] = PARTIES[iso3] ?? [undefined, {}];
     const edition = EDITIONS[key];
     const shorts = new Set(countries.get(iso3).politics.parliament.parties.map((p) => p.short));
     const parties = {};
@@ -92,7 +116,12 @@ try {
       const note = as && as !== short ? (rows.length > 1 ? `average of ${as}` : `rated as ${as}`) : undefined;
       parties[short] = note ? [economy, society, note] : [economy, society];
     }
-    out[iso3] = { source: { name: edition.name, url: edition.url, year: edition.year ?? key }, parties };
+    for (const [short, wiki] of Object.entries(ESTIMATES[iso3] ?? {})) {
+      if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
+      const at = !parties[short] && estimate(wiki);
+      if (at) parties[short] = [...at, `estimate from Wikipedia, not an expert rating (${wiki.position.toLowerCase()})`, wiki.url];
+    }
+    out[iso3] = { ...(edition && { source: { name: edition.name, url: edition.url, year: edition.year ?? key } }), parties };
   }
 } finally {
   await server.close();

@@ -1288,5 +1288,169 @@
     3.45
    ]
   }
+ },
+ "BLR": {
+  "parties": {
+   "BR": [
+    5,
+    7.88,
+    "estimate from Wikipedia, not an expert rating (centre)",
+    "https://en.wikipedia.org/wiki/Belaya_Rus"
+   ],
+   "RPTS": [
+    3.5,
+    5.17,
+    "estimate from Wikipedia, not an expert rating (centre-left)",
+    "https://en.wikipedia.org/wiki/Republican_Party_of_Labour_and_Justice"
+   ],
+   "KPB": [
+    1,
+    7.5,
+    "estimate from Wikipedia, not an expert rating (far-left)",
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Belarus"
+   ],
+   "LDPB": [
+    7.5,
+    8.25,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Belarus)"
+   ]
+  }
+ },
+ "MDA": {
+  "parties": {
+   "PAS": [
+    6.5,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/Party_of_Action_and_Solidarity"
+   ],
+   "Alternativa": [
+    4.25,
+    4,
+    "estimate from Wikipedia, not an expert rating (centre to centre-left)",
+    "https://en.wikipedia.org/wiki/Alternative_(political_bloc)"
+   ],
+   "PN": [
+    2.5,
+    8.5,
+    "estimate from Wikipedia, not an expert rating (left-wing)",
+    "https://en.wikipedia.org/wiki/Our_Party_(Moldova)"
+   ],
+   "PPDA": [
+    7.5,
+    8,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Democracy_at_Home_Party"
+   ]
+  }
+ },
+ "RUS": {
+  "parties": {
+   "ER": [
+    6.25,
+    7.75,
+    "estimate from Wikipedia, not an expert rating (centre to right-wing)",
+    "https://en.wikipedia.org/wiki/United_Russia"
+   ],
+   "SR": [
+    3.5,
+    5.88,
+    "estimate from Wikipedia, not an expert rating (centre-left)",
+    "https://en.wikipedia.org/wiki/A_Just_Russia"
+   ],
+   "New People": [
+    5.75,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    "https://en.wikipedia.org/wiki/New_People_(political_party)"
+   ],
+   "Rodina": [
+    8.5,
+    8.19,
+    "estimate from Wikipedia, not an expert rating (far-right)",
+    "https://en.wikipedia.org/wiki/Rodina_(political_party)"
+   ],
+   "KPRF": [
+    1,
+    7.5,
+    "estimate from Wikipedia, not an expert rating (far-left)",
+    "https://en.wikipedia.org/wiki/Communist_Party_of_the_Russian_Federation"
+   ],
+   "LDPR": [
+    8,
+    8.25,
+    "estimate from Wikipedia, not an expert rating (right-wing to far-right)",
+    "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_of_Russia"
+   ]
+  }
+ },
+ "UKR": {
+  "parties": {
+   "SN": [
+    5,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre)",
+    "https://en.wikipedia.org/wiki/Servant_of_the_People"
+   ],
+   "ES": [
+    6.5,
+    6,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/European_Solidarity"
+   ],
+   "Batk.": [
+    5,
+    6.33,
+    "estimate from Wikipedia, not an expert rating (centre-left; centre to centre-right)",
+    "https://en.wikipedia.org/wiki/Batkivshchyna"
+   ],
+   "PLP": [
+    3.5,
+    4,
+    "estimate from Wikipedia, not an expert rating (centre-left)",
+    "https://en.wikipedia.org/wiki/Platform_for_Life_and_Peace"
+   ],
+   "Holos": [
+    6.5,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/Holos_(political_party)"
+   ],
+   "FtF": [
+    6.5,
+    5.5,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/For_the_Future_(political_party)"
+   ]
+  }
+ },
+ "SRB": {
+  "parties": {
+   "SNS-US": [
+    7.5,
+    8,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Party_of_Serbian_Progress"
+   ],
+   "SVM": [
+    6.5,
+    7,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/Alliance_of_Vojvodina_Hungarians"
+   ],
+   "SDA Sandžak": [
+    7,
+    8,
+    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    "https://en.wikipedia.org/wiki/Party_of_Democratic_Action_of_Sand%C5%BEak"
+   ],
+   "SPP": [
+    7,
+    7,
+    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    "https://en.wikipedia.org/wiki/Justice_and_Reconciliation_Party"
+   ]
+  }
  }
 }
