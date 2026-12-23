@@ -10,11 +10,26 @@ const SIZE = 320;
 const PAD = 22;
 const at = (v: number) => PAD + (v / 10) * (SIZE - 2 * PAD);
 
+const MID = SIZE / 2;
+/** Room taken by the two axis names, each beside its dotted line. No rated party sits on the left end of the economic one. */
+const ECONOMIC = { x: 4, y: MID - 16, w: 68, h: 14 };
+const social = (side: 1 | -1) => ({ x: side > 0 ? MID + 2 : MID - 16, y: SIZE - 60, w: 14, h: 56 });
+
+/** The social axis is named right of its line, or left of it where a party's dot is in the way. */
+function socialSide(dots: { x: number; y: number; r: number; ring: number }[]): 1 | -1 {
+  const b = social(1);
+  const covered = dots.some((d) => {
+    const dx = Math.max(b.x - d.x, 0, d.x - b.x - b.w);
+    const dy = Math.max(b.y - d.y, 0, d.y - b.y - b.h);
+    return Math.hypot(dx, dy) < d.r + d.ring;
+  });
+  return covered ? -1 : 1;
+}
+
 /** Puts each name right, left, above or below its dot, wherever it covers least. */
 function placeLabels(dots: { x: number; y: number; r: number; ring: number; text: string }[]) {
   const taken = dots.map((d) => ({ x: d.x - d.r - d.ring, y: d.y - d.r - d.ring, w: 2 * (d.r + d.ring), h: 2 * (d.r + d.ring) }));
-  // The two axis names in the bottom right corner
-  taken.push({ x: SIZE - 104, y: SIZE - 18, w: 100, h: 14 }, { x: SIZE - 18, y: SIZE - 90, w: 14, h: 72 });
+  taken.push(ECONOMIC, social(socialSide(dots)));
   return dots.map((d) => {
     const r = d.r + d.ring;
     const w = d.text.length * 6.4;
@@ -52,19 +67,19 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
   const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), r: 5 + Math.min(4, p.seats / 40), ring: p.inGovernment ? 3 : 0, text: p.short }));
   const labels = placeLabels(dots);
   const party = shown.find((p) => p.short === picked);
-  const mid = SIZE / 2;
+  const side = socialSide(dots);
 
   return (
     <div className="quadrant">
       <svg viewBox={`-34 -18 ${SIZE + 68} ${SIZE + 36}`} role="group" aria-label="Parties by left–right and authority">
         <rect x={1} y={1} width={SIZE - 2} height={SIZE - 2} className="quadrant-frame" />
-        <path d={`M${mid} 1V${SIZE - 1}M1 ${mid}H${SIZE - 1}`} className="quadrant-axis" />
-        <text x={mid} y={-5} textAnchor="middle" className="quadrant-end">Authoritarian</text>
-        <text x={mid} y={SIZE + 13} textAnchor="middle" className="quadrant-end">Libertarian</text>
-        <text x={-5} y={mid + 4} textAnchor="end" className="quadrant-end">Left</text>
-        <text x={SIZE + 5} y={mid + 4} className="quadrant-end">Right</text>
-        <text x={SIZE - 16} y={SIZE - 7} textAnchor="end" className="quadrant-side">Economic axis</text>
-        <text transform={`translate(${SIZE - 7} ${SIZE - 20}) rotate(-90)`} className="quadrant-side">Social axis</text>
+        <path d={`M${MID} 1V${SIZE - 1}M1 ${MID}H${SIZE - 1}`} className="quadrant-axis" />
+        <text x={MID} y={-5} textAnchor="middle" className="quadrant-end">Authoritarian</text>
+        <text x={MID} y={SIZE + 13} textAnchor="middle" className="quadrant-end">Libertarian</text>
+        <text x={-5} y={MID + 4} textAnchor="end" className="quadrant-end">Left</text>
+        <text x={SIZE + 5} y={MID + 4} className="quadrant-end">Right</text>
+        <text x={6} y={MID - 5} className="quadrant-side">Economic axis</text>
+        <text transform={`translate(${side > 0 ? MID + 12 : MID - 5} ${SIZE - 6}) rotate(-90)`} className="quadrant-side">Social axis</text>
         {shown.map((p, i) => (
           <g
             key={p.short}
