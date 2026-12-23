@@ -1,0 +1,43 @@
+/* The layers around the Earth: their button, list and pins. Colours come from .space-view. */
+.space-layers-btn b { min-width: 1.35em; padding: 0 0.3em; font-size: 0.85rem; line-height: 1.35em; color: #04121f; background: var(--sp-cyan); border-radius: 0.7em; }
+.space-panel { position: absolute; left: 16px; bottom: 70px; width: 320px; max-height: calc(100% - 140px); overflow-y: auto; padding: 0.6rem 0.8rem 0.8rem; cursor: auto; background: rgba(7,14,30,0.97); border: 1px solid var(--sp-line); border-radius: 6px; }
+.space-panel h3 { margin: 0.5rem 0 0.35rem; font-family: var(--body); font-size: 0.88rem; font-weight: 400; color: var(--sp-soft); }
+.space-panel > div:first-of-type h3 { margin-top: 0; }
+.space-panel h3 button { padding: 0; font-size: inherit; color: inherit; background: none; border: 0; }
+.space-grid, .space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.4rem; }
+.space-grid .space-btn { height: 38px; padding: 0 0.6rem; font-size: 0.95rem; white-space: nowrap; }
+.space-fleets button { display: flex; align-items: center; gap: 0.45rem; min-height: 30px; padding: 0 0.3rem; font-size: 0.92rem; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; }
+.space-fleets button[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
+.space-fleets i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.space-reads { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.6rem 0 0; }
+.space-reads button { padding: 0.3rem 0; font-size: 0.92rem; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.space-panel > .space-close { width: 36px; height: 30px; }
+
+/* Above the names of the spacecraft, letting presses elsewhere through */
+.space-layers-ui { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.space-layers-ui > * { pointer-events: auto; }
+
+/* A pin on the Earth: a small dot, a full fingertip to press */
+.space-pin { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; padding: 0; visibility: hidden; background: none; border: 0; border-radius: 16px; }
+.space-pin i { position: absolute; left: 11px; top: 11px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: currentColor; border: 2px solid #04060d; box-shadow: 0 0 0 1px currentColor; }
+.space-pin span { position: absolute; left: 28px; top: 5px; font-family: var(--body); font-size: 0.92rem; font-weight: 600; line-height: 22px; white-space: nowrap; color: #e6f0ff; pointer-events: none; text-shadow: 0 0 2px #04060d, 0 0 3px #04060d, 0 0 5px #04060d, 0 0 8px #04060d; }
+.space-pin:focus-visible { outline: 2px solid var(--sp-cyan); }
+.space-pin:hover span { opacity: 1 !important; }
+
+@media (max-width: 700px) {
+  .space-panel { left: 12px; right: 12px; bottom: 80px; width: auto; max-height: calc(100% - 92px); }
+  .space-grid .space-btn { height: 36px; }
+  .space-ui.with-menu .space-card { display: none; }
+  .space-layers-ui:has(.space-card, .space-panel) .space-toggles { visibility: hidden; }
+}
+@media (min-width: 701px) and (max-width: 1000px) { .space-panel { bottom: 140px; } }
+/* A phone on its side: wider and tighter, so it all fits without scrolling */
+@media (max-height: 510px) {
+  .space-panel { left: 12px; right: auto; bottom: 8px; width: min(540px, calc(100% - 24px)); max-height: calc(100% - 16px); padding: 0.4rem 0.7rem; }
+  .space-panel h3 { margin: 0.25rem 0 0.2rem; }
+  .space-grid, .space-fleets { grid-template-columns: repeat(4, 1fr); gap: 0.2rem 0.3rem; }
+  .space-grid .space-btn { height: 32px; gap: 0.35rem; font-size: 0.85rem; }
+  .space-fleets button { min-height: 24px; gap: 0.3rem; font-size: 0.82rem; line-height: 1.1; white-space: nowrap; }
+  .space-layers-ui:has(.space-panel) .space-toggles { visibility: hidden; }
+  .space-ui.with-menu .space-card { display: none; }
+}
