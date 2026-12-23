@@ -75,9 +75,10 @@ export function compassDetails(iso3: string) {
 export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[] }) {
   const [picked, setPicked] = useState<string | null>(null);
   const { parties: rated } = POSITIONS[iso3];
-  // Government last, so it is drawn on top
-  const shown = parties.filter((p) => rated[p.short]).sort((a, b) => Number(!!a.inGovernment) - Number(!!b.inGovernment));
-  const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), r: 5 + Math.min(4, p.seats / 40), ring: p.inGovernment ? 3 : 0, bold: !!p.inGovernment, text: p.short }));
+  const total = parties.reduce((n, p) => n + p.seats, 0);
+  // A dot's area follows its share of seats; the biggest are drawn first, so small ones stay on top
+  const shown = parties.filter((p) => rated[p.short]).sort((a, b) => b.seats - a.seats);
+  const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), r: 3.5 + 16 * Math.sqrt(p.seats / total), ring: p.inGovernment ? 3 : 0, bold: !!p.inGovernment, text: p.short }));
   const labels = placeLabels(dots);
   const party = shown.find((p) => p.short === picked);
   const dot = dots[party ? shown.indexOf(party) : 0];
