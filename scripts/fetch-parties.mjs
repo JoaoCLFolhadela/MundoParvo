@@ -124,7 +124,7 @@ try {
     for (const [short, wiki] of Object.entries(ESTIMATES[iso3] ?? {})) {
       if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
       const at = !parties[short] && estimate(wiki);
-      if (at) parties[short] = [...at, `estimate from Wikipedia, not an expert rating (${wiki.position.toLowerCase()})`, wiki.url];
+      if (at) parties[short] = [...at, null, wiki.url];
     }
     out[iso3] = { ...(edition && { source: { name: edition.name, url: edition.url, year: edition.year ?? key } }), parties };
   }

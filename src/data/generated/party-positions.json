@@ -21,13 +21,13 @@
    "PM": [
     7,
     7,
-    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Opportunity_Party_(Albania)"
    ],
    "LB": [
     2.5,
     3,
-    "estimate from Wikipedia, not an expert rating (left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/L%C3%ABvizja_Bashk%C3%AB"
    ]
   }
@@ -171,7 +171,7 @@
    "PB": [
     3,
     6.25,
-    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Progressive_Bulgaria"
    ]
   }
@@ -211,7 +211,7 @@
    "Fokus": [
     5.75,
     3,
-    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Focus_(Croatian_political_party)"
    ]
   }
@@ -242,7 +242,7 @@
    "ALMA": [
     5,
     3,
-    "estimate from Wikipedia, not an expert rating (centre)",
+    null,
     "https://en.wikipedia.org/wiki/ALMA_%E2%80%93_Citizens_for_Cyprus"
    ]
   }
@@ -342,7 +342,7 @@
    "H": [
     8.5,
     8,
-    "estimate from Wikipedia, not an expert rating (far-right)",
+    null,
     "https://en.wikipedia.org/wiki/Citizens%27_Party_(Denmark)"
    ]
   }
@@ -470,7 +470,7 @@
    "UDR": [
     8.5,
     5.5,
-    "estimate from Wikipedia, not an expert rating (far-right)",
+    null,
     "https://en.wikipedia.org/wiki/Union_of_the_Right_for_the_Republic"
    ]
   }
@@ -642,7 +642,7 @@
    "II": [
     7.5,
     7.5,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Independent_Ireland"
    ]
   }
@@ -687,7 +687,7 @@
    "NM": [
     5.75,
     6,
-    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Us_Moderates"
    ]
   }
@@ -722,7 +722,7 @@
    "SV/AJ": [
     7.5,
     8.5,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Sovereign_Power_(Latvia)"
    ]
   }
@@ -860,7 +860,7 @@
    "AF": [
     6.5,
     7,
-    "estimate from Wikipedia, not an expert rating (center-right)",
+    null,
     "https://en.wikipedia.org/wiki/Albanian_Forum"
    ]
   }
@@ -924,13 +924,13 @@
    "JA21": [
     8,
     6.5,
-    "estimate from Wikipedia, not an expert rating (right-wing to far-right)",
+    null,
     "https://en.wikipedia.org/wiki/JA21"
    ],
    "DNA": [
     7.5,
     6.5,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/De_Nederlandse_Alliantie"
    ]
   }
@@ -961,7 +961,7 @@
    "ZNAM": [
     3,
     8,
-    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/For_Our_Macedonia"
    ]
   }
@@ -1047,13 +1047,13 @@
    "R+": [
     7,
     6.75,
-    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Development_Plus"
    ],
    "Centrum": [
     5,
     3,
-    "estimate from Wikipedia, not an expert rating (centre)",
+    null,
     "https://en.wikipedia.org/wiki/Centre_Union_(Poland)"
    ]
   }
@@ -1101,7 +1101,7 @@
    "JPP": [
     4.25,
     2.5,
-    "estimate from Wikipedia, not an expert rating (centre to centre-left)",
+    null,
     "https://en.wikipedia.org/wiki/Together_for_the_People"
    ]
   }
@@ -1215,7 +1215,7 @@
    "Demokrati": [
     6.5,
     5,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Democrats_(Slovenia)"
    ]
   }
@@ -1271,13 +1271,13 @@
    "AA": [
     1.75,
     2,
-    "estimate from Wikipedia, not an expert rating (left-wing to far-left)",
+    null,
     "https://en.wikipedia.org/wiki/Adelante_Andaluc%C3%ADa_(2021)"
    ],
    "FV": [
     2.5,
     2,
-    "estimate from Wikipedia, not an expert rating (left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Valencian_Front"
    ]
   }
@@ -1410,13 +1410,13 @@
    "SF": [
     3,
     3,
-    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Sinn_F%C3%A9in"
    ],
    "DUP": [
     7.5,
     8.25,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Democratic_Unionist_Party"
    ]
   }
@@ -1426,25 +1426,25 @@
    "BR": [
     5,
     7.88,
-    "estimate from Wikipedia, not an expert rating (centre)",
+    null,
     "https://en.wikipedia.org/wiki/Belaya_Rus"
    ],
    "RPTS": [
     3.5,
     5.17,
-    "estimate from Wikipedia, not an expert rating (centre-left)",
+    null,
     "https://en.wikipedia.org/wiki/Republican_Party_of_Labour_and_Justice"
    ],
    "KPB": [
     1,
     7.5,
-    "estimate from Wikipedia, not an expert rating (far-left)",
+    null,
     "https://en.wikipedia.org/wiki/Communist_Party_of_Belarus"
    ],
    "LDPB": [
     7.5,
     8.25,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_(Belarus)"
    ]
   }
@@ -1454,25 +1454,25 @@
    "PAS": [
     6.5,
     3,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Party_of_Action_and_Solidarity"
    ],
    "Alternativa": [
     4.25,
     4,
-    "estimate from Wikipedia, not an expert rating (centre to centre-left)",
+    null,
     "https://en.wikipedia.org/wiki/Alternative_(political_bloc)"
    ],
    "PN": [
     2.5,
     8.5,
-    "estimate from Wikipedia, not an expert rating (left-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Our_Party_(Moldova)"
    ],
    "PPDA": [
     7.5,
     8,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Democracy_at_Home_Party"
    ]
   }
@@ -1482,37 +1482,37 @@
    "ER": [
     6.25,
     7.75,
-    "estimate from Wikipedia, not an expert rating (centre to right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/United_Russia"
    ],
    "SR": [
     3.5,
     5.17,
-    "estimate from Wikipedia, not an expert rating (centre-left)",
+    null,
     "https://en.wikipedia.org/wiki/A_Just_Russia"
    ],
    "New People": [
     5.75,
     3,
-    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/New_People_(political_party)"
    ],
    "Rodina": [
     8.5,
     8.19,
-    "estimate from Wikipedia, not an expert rating (far-right)",
+    null,
     "https://en.wikipedia.org/wiki/Rodina_(political_party)"
    ],
    "KPRF": [
     1,
     7.5,
-    "estimate from Wikipedia, not an expert rating (far-left)",
+    null,
     "https://en.wikipedia.org/wiki/Communist_Party_of_the_Russian_Federation"
    ],
    "LDPR": [
     8,
     8.25,
-    "estimate from Wikipedia, not an expert rating (right-wing to far-right)",
+    null,
     "https://en.wikipedia.org/wiki/Liberal_Democratic_Party_of_Russia"
    ]
   }
@@ -1522,37 +1522,37 @@
    "SN": [
     5,
     3,
-    "estimate from Wikipedia, not an expert rating (centre)",
+    null,
     "https://en.wikipedia.org/wiki/Servant_of_the_People"
    ],
    "ES": [
     6.5,
     6,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/European_Solidarity"
    ],
    "Batk.": [
     5,
     6.33,
-    "estimate from Wikipedia, not an expert rating (centre-left; centre to centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Batkivshchyna"
    ],
    "PLP": [
     3.5,
     4,
-    "estimate from Wikipedia, not an expert rating (centre-left)",
+    null,
     "https://en.wikipedia.org/wiki/Platform_for_Life_and_Peace"
    ],
    "Holos": [
     6.5,
     3,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Holos_(political_party)"
    ],
    "FtF": [
     6.5,
     5.5,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/For_the_Future_(political_party)"
    ]
   }
@@ -1562,25 +1562,25 @@
    "SNS-US": [
     7.5,
     8,
-    "estimate from Wikipedia, not an expert rating (right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Party_of_Serbian_Progress"
    ],
    "SVM": [
     6.5,
     7,
-    "estimate from Wikipedia, not an expert rating (centre-right)",
+    null,
     "https://en.wikipedia.org/wiki/Alliance_of_Vojvodina_Hungarians"
    ],
    "SDA Sandžak": [
     7,
     8,
-    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Party_of_Democratic_Action_of_Sand%C5%BEak"
    ],
    "SPP": [
     7,
     7,
-    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    null,
     "https://en.wikipedia.org/wiki/Justice_and_Reconciliation_Party"
    ]
   }
