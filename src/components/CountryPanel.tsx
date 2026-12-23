@@ -15,6 +15,7 @@ import { useMoney } from '../hooks/useCurrency';
 import { convertText } from '../data/money';
 import { ledgerStats } from '../data/ledgerStats';
 import { RankLaurel } from './RankLaurel';
+import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { ReligionToken } from './ReligionIcons';
@@ -249,9 +250,6 @@ interface PictureCardProps {
   /** Shown after `detail` once the card is open */
   extraOpen?: ReactNode;
 }
-
-/** A credit is shown only when the licence demands one: public domain, CC0 and "free use" photos do not. */
-const mustCredit = (credit?: string) => !!credit && !/public domain|CC0|copyrighted free use/i.test(credit);
 
 /** Picture card (World Heritage, traditional dress); a click shows the story in place. */
 function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen }: PictureCardProps) {

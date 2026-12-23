@@ -3,6 +3,7 @@ import type { CountryProfile, Confidence, Source, StatSection } from '../data/ty
 import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
+import { mustCredit } from '../data/photoCredit';
 import { societySections } from '../data/society';
 import { compassDetails, hasQuadrant, quadrantSource } from './PartyQuadrant';
 import { SourceDot } from './SourceDot';
@@ -49,6 +50,14 @@ function sectionEntries(s: StatSection): Entry[] {
   return out;
 }
 
+/** Credits left off the photos themselves because their licence does not require one. */
+function photoEntries(photos: { name: string; credit?: string; page?: string }[]): Entry[] {
+  return photos.filter((f) => f.credit && !mustCredit(f.credit)).map((f) => ({
+    label: `Photo: ${f.name}`, note: f.credit,
+    source: f.page ? { name: 'Wikimedia Commons', url: f.page } : undefined,
+  }));
+}
+
 /** Every source behind a country's ledger, tab by tab, with the notes on how figures were counted. */
 function groupsFor(c: CountryProfile): Group[] {
   const p = c.politics;
@@ -75,6 +84,7 @@ function groupsFor(c: CountryProfile): Group[] {
     ...(p.power?.source ? [{ label: 'Who holds power', source: p.power.source }] : []),
     ...p.lawSources.map((s) => ({ label: 'Laws of the realm', source: s })),
     ...[p.headOfState, p.headOfGovernment].filter((l) => l.wiki).map((l) => ({ label: l.name, source: { name: 'Wikipedia', url: l.wiki! } })),
+    ...photoEntries([p.headOfState, p.headOfGovernment].map((l) => ({ name: l.name, credit: l.portraitCredit }))),
   ];
   const land: Entry[] = [
     ...g.sections.flatMap(sectionEntries),
@@ -90,6 +100,10 @@ function groupsFor(c: CountryProfile): Group[] {
     ...(cu.heritage?.sites ?? []).flatMap((h) =>
       h.visitors ? [{ label: `${h.name}: visitors`, year: h.visitors.year, note: [h.visitors.covers && `Counts the ${h.visitors.covers} only.`, h.visitors.note].filter(Boolean).join(' ') || undefined, confidence: h.visitors.confidence, source: h.visitors.source }] : [],
     ),
+    ...photoEntries([
+      ...[...(cu.heritage?.sites ?? []), ...(cu.dress ?? [])].map((x) => ({ name: x.name, credit: x.imageCredit, page: x.imagePage })),
+      ...[...cu.gastronomy.dishes, ...(cu.gastronomy.drinks ?? [])].map((x) => ({ name: x.name, credit: x.imageCredit })),
+    ]),
   ];
   return [
     { id: 'economy' as const, title: 'Economy', entries: c.economy.flatMap(sectionEntries) },
