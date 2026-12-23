@@ -1,17 +1,9 @@
 // Charts of the ISS through time. Numbers: issTrends.json (to 23 December 2026).
 // People, countries, modules and flights are counted from Wikipedia's ISS lists (CC BY-SA 4.0).
-// Money is shown in euros, turned from each currency at the European Central Bank's average rate
-// (Eurostat ert_bil_eur_a) of the year the figure was given; 2026 is January to November.
-// Partner totals are not alike (other years, other costs), so they are never added together:
-//   US      $118 billion to 2022: NASA Inspector General IG-24-020
-//   Japan   826 billion yen to 2013: JAXA, in a Japanese science ministry (MEXT) paper of April 2014
-//   Canada  C$2.2 billion to 2017: Canadian Space Agency evaluation er-1718-0201
-//   Europe  8 billion euros over the whole programme: ESA's page on the station (undated)
-//   Russia  under $10 billion: Yuri Koptev of Roscosmos to RIA Novosti, 21 November 2018
-// The yearly chart is NASA's "International Space Station" budget line (US Congressional Research
-// Service R43419), which leaves out crew and cargo transport.
+// Money has its own chart and sources: issMoney.ts.
 // There is no yearly series of payload mass or experiments, so cargo flights stand in for payloads.
 import data from './issTrends.json'
+import { moneyChart } from './issMoneyChart'
 
 type Points = [number, number][]
 
@@ -33,13 +25,6 @@ const CHARTS: Chart[] = [
   { title: 'Modules', note: 'Pressurised modules attached', points: series.pressurisedModules, kind: 'line' },
   { title: 'Crew ships arriving', note: 'Flights per year', points: series.crewedFlights, kind: 'bars' },
   { title: 'Cargo ships arriving', note: 'Flights per year', points: series.cargoFlights, kind: 'bars' },
-  {
-    title: "NASA's yearly station budget",
-    note: 'Without crew and cargo transport',
-    points: series.nasaBudget,
-    kind: 'bars',
-    format: (v) => `€${(v / 1000).toFixed(2)} billion`,
-  },
 ]
 
 const W = 300
@@ -122,34 +107,9 @@ function draw(chart: Chart) {
   return box
 }
 
-/** What each partner has put in, in billions of euros. */
-const PAID = [
-  { who: 'United States', euros: 112, shown: '€112 billion', detail: 'NASA, to 2022. With Space Shuttle flights' },
-  { who: 'Europe', euros: 8, shown: '€8 billion', detail: 'ESA, its share of the whole programme' },
-  { who: 'Russia', euros: 8.5, shown: 'Under €8.5 billion', detail: 'A Roscosmos adviser’s rough figure, 2018', limit: true },
-  { who: 'Japan', euros: 6.4, shown: '€6.4 billion', detail: 'JAXA, to 2013' },
-  { who: 'Canada', euros: 1.5, shown: '€1.5 billion', detail: 'Canadian Space Agency, to 2017' },
-]
-
-function paid() {
-  const box = el('section')
-  box.append(el('h3', 'Money put in'), el('p', 'Each figure covers different years and costs, so there is no total'))
-  const most = Math.max(...PAID.map((p) => p.euros))
-  for (const partner of PAID) {
-    const row = el('div', '', 'paid')
-    const head = el('h4', partner.who)
-    head.append(el('output', partner.shown))
-    const bar = el('i', '', partner.limit ? 'limit' : '')
-    bar.style.width = `${(partner.euros / most) * 100}%`
-    row.append(head, bar, el('p', partner.detail))
-    box.append(row)
-  }
-  return box
-}
-
 export function fillTrends(panel: HTMLElement) {
-  panel.append(...CHARTS.slice(0, -1).map(draw), paid(), ...CHARTS.slice(-1).map(draw))
+  panel.append(...CHARTS.map(draw), moneyChart())
   panel.append(
-    el('p', 'Sources: Wikipedia lists of ISS flights and modules (CC BY-SA 4.0); NASA Inspector General; US Congressional Research Service; ESA; JAXA; Canadian Space Agency; RIA Novosti. Euros at the average European Central Bank rate of the year each figure was given. 2026 runs to 23 December.', 'sources'),
+    el('p', 'Sources: Wikipedia lists of ISS flights and modules (CC BY-SA 4.0). Money: NASA; US Congressional Research Service; ESA; JAXA and Japan’s science ministry; Canadian Space Agency; RIA Novosti. Euros at each year’s average European Central Bank rate. 2026 runs to 23 December.', 'sources'),
   )
 }
