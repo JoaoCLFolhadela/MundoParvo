@@ -1,0 +1,74 @@
+/* Out in space the wood, gold and red give way to black, blue and cyan. Loaded only on leaving the Earth. */
+.space-view {
+  --sp-ink: #e6f0ff; --sp-soft: #a9bddb; --sp-cyan: #55e6e6; --sp-line: rgba(85,230,230,0.32); --sp-panel: rgba(7,14,30,0.88);
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; color: var(--sp-ink);
+}
+.space-view.arrived { cursor: grab; }
+.space-view.arrived:active { cursor: grabbing; }
+.space-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.space-bar { position: absolute; left: 50%; bottom: 14%; width: min(380px, calc(100% - 48px)); transform: translateX(-50%); padding: 0.8rem 1rem 1rem; opacity: 0; text-align: center; pointer-events: none; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
+.space-bar p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.3; }
+.space-bar span { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(169,189,219,0.22); }
+.space-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4b86ff, var(--sp-cyan)); transform: scaleX(var(--full, 0)); transform-origin: left; }
+
+.space-ui { opacity: 0; transition: opacity 400ms; }
+.space-view.arrived .space-ui { opacity: 1; }
+.space-ui button { font-family: var(--body); color: var(--sp-ink); }
+.space-ui button:focus-visible { outline: 2px solid var(--sp-cyan); outline-offset: 2px; }
+
+/* A craft: a glowing dot with its name; the button around it is a full fingertip wide */
+.space-craft { position: absolute; left: -22px; top: -22px; display: flex; align-items: center; height: 44px; padding: 0 6px 0 15px; background: none; border: 0; border-radius: 22px; }
+.space-craft i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 28%, var(--sp-cyan) 46%, transparent 72%); box-shadow: 0 0 12px 3px rgba(85,230,230,0.45); }
+.space-craft span { margin-left: 5px; font-size: 1rem; font-weight: 600; line-height: 1; transition: transform 200ms; text-shadow: 0 0 4px #04060d, 0 0 8px #04060d, 0 0 2px #04060d; }
+.space-craft.left span { position: absolute; right: calc(100% - 12px); }
+.space-craft.up span { transform: translateY(-11px); }
+.space-craft.down span { transform: translateY(11px); }
+.space-craft.behind { visibility: hidden; }
+.space-craft:hover span, .space-craft.picked span { color: var(--sp-cyan); }
+
+.space-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 1rem; font-size: 1rem; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
+.space-btn:hover { border-color: var(--sp-cyan); }
+.space-btn i { width: 8px; height: 8px; border-radius: 50%; opacity: 0.45; }
+.space-btn[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
+.space-btn[aria-pressed='true'] i { opacity: 1; }
+.space-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.space-home { position: absolute; left: 16px; top: 16px; }
+.space-toggles { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 0.6rem; pointer-events: none; }
+.space-toggles button { pointer-events: auto; }
+
+.space-card { position: absolute; right: 20px; bottom: 20px; width: 290px; padding: 1rem 1.1rem; cursor: auto; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
+.space-card h2 { margin: 0 2rem 0.35rem 0; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; color: var(--sp-ink); }
+.space-card p { margin: 0 0 0.7rem; line-height: 1.35; color: var(--sp-soft); }
+.space-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; margin: 0; }
+.space-card dt { font-size: 0.88rem; color: var(--sp-soft); }
+.space-card dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.space-close { position: absolute; right: 0; top: 0; width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; background: none; border: 0; }
+
+@media (max-width: 700px) {
+  .space-home { left: 12px; top: 12px; }
+  .space-card { left: 12px; right: 12px; bottom: 76px; width: auto; }
+  .space-toggles { bottom: 16px; }
+}
+@media (min-width: 701px) and (max-width: 1000px) { .space-card { bottom: 80px; } }
+/* A phone on its side */
+@media (max-height: 510px) {
+  .space-toggles { justify-content: flex-start; left: 16px; bottom: 16px; }
+  .space-card { left: auto; right: 16px; bottom: 16px; width: 290px; }
+}
+
+/* The map rests, unpainted, while it is out of sight */
+.map-frame.away > :not(.space-slot) { visibility: hidden; }
+
+/* ---------- The top bar in space ---------- */
+.topbar { transition: border-color 600ms; }
+.app.in-space .topbar { background: linear-gradient(180deg, #0c1a33, #070d1c 60%, #04060d); border-bottom-color: #1b4fa8; box-shadow: inset 0 -1px 0 #55e6e6, 0 4px 18px rgba(40,120,220,0.25); }
+.app.in-space .wordmark { filter: grayscale(1) sepia(1) hue-rotate(165deg) saturate(1.6) brightness(1.15); }
+.app.in-space .tagline { border-left-color: #1b4fa8; }
+.app.in-space .tagline span { color: #e6f0ff; }
+.app.in-space .tagline small { color: #a9bddb; }
+.app.in-space :is(.rank-btn, .settings-btn) { color: #e6f0ff; background: linear-gradient(180deg, #0f2342, #081226); border-color: #2a5ea8; box-shadow: inset 0 1px 0 rgba(85,230,230,0.18); }
+.app.in-space :is(.rank-btn, .settings-btn):hover { border-color: #55e6e6; }
+.app.in-space .rank-btn-quiz { color: #04121f; background: linear-gradient(180deg, #8df3f0, #45c4d8); }
+.app.in-space .meter i { background: #55e6e6; }
+.app.in-space .topbar button:focus-visible { outline-color: #55e6e6; }

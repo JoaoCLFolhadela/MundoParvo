@@ -35,6 +35,7 @@ import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimag
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
+import { SpaceGate } from '../space/SpaceGate';
 import { isSociety, SOCIETY, societyOf, societySnapshot, type SocietyKey } from '../data/society';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
@@ -163,6 +164,9 @@ interface Props {
   onClose: () => void;
   /** God mode: map modes and fuller glance cards */
   god: boolean;
+  /** Out past the map, in space (src/space) */
+  inSpace: boolean;
+  onSpace: (inSpace: boolean) => void;
 }
 
 type Hover = { id: string; name: string; x: number; y: number };
@@ -520,7 +524,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
   );
 }
 
-export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
+export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -767,6 +771,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     behaviour.scaleExtent([min, MAX_ZOOM]);
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
   }, [narrow, fitScale]);
+
+  const atEdge = useCallback(() => svgRef.current !== null && transformRef.current.k <= minZoomFor(svgRef.current) * 1.001, []);
+  const onAway = useCallback((away: boolean) => {
+    if (away) onClose();
+    onSpace(away);
+  }, [onClose, onSpace]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
@@ -1044,7 +1054,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   );
 
   return (
-    <div className="map-frame">
+    <div className={`map-frame${inSpace ? ' away' : ''}`}>
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} atEdge={atEdge} onAway={onAway} />
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">

@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
+import { Flight } from './flight';
+import type { SpaceViewProps } from './SpaceView';
+
+/** A scroll that was zooming the map must pause this long before it can start leaving the Earth */
+const PAUSE_MS = 250;
+
+interface Props {
+  svgRef: RefObject<SVGSVGElement | null>;
+  viewRef: RefObject<SVGGElement | null>;
+  /** The map is as far out as it goes */
+  atEdge: () => boolean;
+  /** The map is out of sight, behind the clouds or in space */
+  onAway: (away: boolean) => void;
+}
+
+/**
+ * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
+ * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
+ */
+export function SpaceGate({ svgRef, viewRef, atEdge, onAway }: Props) {
+  const slot = useRef<HTMLDivElement>(null);
+  const flight = useRef<Flight | null>(null);
+  /** This device can't draw space, so the map simply stops at its farthest */
+  const broken = useRef(false);
+  /** The same trip, for drawing */
+  const [trip, setTrip] = useState<Flight | null>(null);
+  const [View, setView] = useState<ComponentType<SpaceViewProps> | null>(null);
+
+  useEffect(() => {
+    const frame = slot.current?.parentElement;
+    if (!frame) return;
+    let lastWheel = 0;
+    let gap = 0;
+    const onMap = (e: Event) => svgRef.current?.contains(e.target as Node) ?? false;
+
+    const push = (d: number) => {
+      if (broken.current) return;
+      if (!flight.current) {
+        const f = new Flight();
+        flight.current = f;
+        setTrip(f);
+        import('./SpaceView').then((m) => setView(() => m.default), () => {
+          // No connection, or the app was updated since: the map simply stays
+          if (flight.current === f) flight.current = null;
+          setTrip(null);
+        });
+      }
+      flight.current.push(d);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const away = flight.current;
+      if (!away) {
+        if (!onMap(e)) return;
+        const waited = e.timeStamp - lastWheel > PAUSE_MS;
+        if (!atEdge() || !waited) { lastWheel = e.timeStamp; return; }
+        if (e.deltaY <= 0) return;
+      } else if (!onMap(e) && !slot.current!.contains(e.target as Node)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const px = e.deltaMode ? e.deltaY * 30 : e.deltaY;
+      push(e.ctrlKey ? px * 0.006 : Math.max(-80, Math.min(80, px)) * 0.0005);
+    };
+
+    const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+    const onTouchStart = (e: TouchEvent) => {
+      gap = e.touches.length === 2 && (flight.current || (onMap(e) && atEdge())) ? spread(e) : 0;
+      if (!flight.current) return;
+      flight.current.touching = gap > 0;
+      if (onMap(e)) e.stopPropagation();
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!gap || e.touches.length !== 2) return;
+      const now = spread(e);
+      const d = Math.log(gap / now) * 0.28;
+      if (!flight.current) {
+        // Fingers apart is an ordinary zoom in: that is the map's own business
+        if (d <= 0 || !atEdge()) { gap = now; return; }
+        // A few pixels of wobble while resting two fingers doesn't count
+        if (gap - now < 8) return;
+      }
+      gap = now;
+      push(d);
+      if (flight.current) flight.current.touching = true;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length > 1) return;
+      gap = 0;
+      if (flight.current) flight.current.touching = false;
+    };
+
+    const opts = { capture: true, passive: false };
+    frame.addEventListener('wheel', onWheel, opts);
+    frame.addEventListener('touchstart', onTouchStart, opts);
+    frame.addEventListener('touchmove', onTouchMove, opts);
+    frame.addEventListener('touchend', onTouchEnd, true);
+    frame.addEventListener('touchcancel', onTouchEnd, true);
+    return () => {
+      frame.removeEventListener('wheel', onWheel, true);
+      frame.removeEventListener('touchstart', onTouchStart, true);
+      frame.removeEventListener('touchmove', onTouchMove, true);
+      frame.removeEventListener('touchend', onTouchEnd, true);
+      frame.removeEventListener('touchcancel', onTouchEnd, true);
+    };
+  }, [svgRef, atEdge]);
+
+  return (
+    <div ref={slot} className="space-slot">
+      {trip && View && (
+        <View
+          flight={trip}
+          mapRef={viewRef}
+          onAway={onAway}
+          onHome={() => {
+            broken.current = trip.failed;
+            flight.current = null;
+            setTrip(null);
+            onAway(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}
