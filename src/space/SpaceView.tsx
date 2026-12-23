@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
 import { makeClouds, ramp, seeded } from './clouds';
@@ -11,6 +11,11 @@ import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
 import { drawStars, makeOrbits } from './orbits';
 import './space.css';
+
+// The long ledgers come only when one is opened
+const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
+/** The worlds that have a ledger so far */
+const LEDGERS = new Set(['mars']);
 
 export interface SpaceViewProps {
   flight: Flight;
@@ -59,13 +64,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   /** The planet or moon the first two stops are at */
   const [focus, setFocus] = useState(EARTH);
   const [picked, setPicked] = useState<string | null>(null);
+  /** The world whose ledger is open */
+  const [ledger, setLedger] = useState<string | null>(null);
+  const closeLedger = useCallback(() => setLedger(null), []);
 
   const layers = useRef<LayersHandle>(null);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, onAway, onHome });
+  const live = useRef({ picked, ledger, onAway, onHome });
   useEffect(() => {
-    live.current = { picked, onAway, onHome };
+    live.current = { picked, ledger, onAway, onHome };
   });
 
   useEffect(() => {
@@ -247,7 +255,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > THERE && !drag && !live.current.picked) {
+        if (t > THERE && !drag && !live.current.picked && !live.current.ledger) {
           if (t < 3) spin += dt * 0.00004;
           turning += dt / 1000;
           if (t > 1.5 || !flight.grounded) yaw += dt * 0.00002;
@@ -264,7 +272,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (nowThere !== there) {
         there = nowThere;
         setArrived(there);
-        if (!there) setPicked(null);
+        if (!there) { setPicked(null); setLedger(null); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -272,6 +280,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         stop = Math.round(deep);
         setLevel(stop);
         setPicked(null);
+        setLedger(null);
       }
       if (Math.abs(deep - (rested ?? deep)) > 0.5) rested = null;
       const nowRests = Math.abs(deep - stop) < 0.05;
@@ -473,7 +482,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   const closer = card && card !== about && drawn(card) && level < 3 && card.id !== 'sun';
   const pick = (id: string) => setPicked(picked === id ? null : id);
   return (
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}`}>
+    <>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
@@ -502,6 +512,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
             <h2>{card.full}</h2>
             <p>{card.about}</p>
             <dl>{card.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            {LEDGERS.has(card.id) && <button className="space-btn space-open" onClick={() => setLedger(card.id)}>Open ledger</button>}
             {closer && <button className="space-btn" onClick={() => flight.step(-1)}>Go closer</button>}
           </section>
         )}
@@ -512,5 +523,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         </nav>
       </div>
     </div>
+    {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
+    </>
   );
 }

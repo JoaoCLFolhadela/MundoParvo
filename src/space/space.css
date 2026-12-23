@@ -55,6 +55,7 @@
 .space-card dt { font-size: 0.88rem; color: var(--sp-soft); }
 .space-card dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
 .space-card .space-btn { justify-content: center; width: 100%; margin-top: 0.8rem; }
+.space-card .space-open { border-color: var(--sp-cyan); background: #0f2a4d; }
 .space-close { position: absolute; right: 0; top: 0; width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; background: none; border: 0; }
 
 @media (max-width: 700px) {
