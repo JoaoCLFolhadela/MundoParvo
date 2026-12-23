@@ -30,6 +30,13 @@ Look and shape (ideas, nothing decided):
   you can turn, hovering against a starry background, with a ledger of its statistics beside it.
 - Every planet, moon, spacecraft and rover can be pressed. They open a small card for now, a ledger later.
 
+The ISS ledger (idea): charts through time, like the country trends. Countries taking part, people
+who have visited, people on board at any moment, money spent, modules added and cargo delivered.
+Every series needs a source.
+
+The ISS 3D model exists (`src/space/`, preview with `npm run dev` at `/iss.html`). It is our own,
+not wired into the app yet.
+
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
 Wright brothers' plane (1903), the German V-2 (flew 1942, reached space 1944) and Saturn V (1967, to the Moon 1969).
