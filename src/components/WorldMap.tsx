@@ -7,6 +7,7 @@ import { feature, mesh } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
+import { ANTARCTICA_ID } from '../data/antarctica';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { ledgerStat } from '../data/ledgerStats';
 import { convertText } from '../data/money';
@@ -125,6 +126,8 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
 
 /** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
 const MAX_ZOOM = 512;
+/** Height of the phone's layer menu, in screen pixels */
+const PHONE_MENU = 210;
 
 /**
  * Farthest zoom: 1 where the whole world already fits (wide screens), lower on a cropped phone view so
@@ -214,7 +217,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
         {profile && <img className="glance-flag" src={profile.flag} alt="" />}
         <div>
           <strong>{hover.name}</strong>
-          <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
+          <span>{profile ? `Capital: ${profile.capital}` : hover.id === ANTARCTICA_ID ? 'No nation · set aside for science' : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
       {says && <b className="glance-says"><i style={{ background: says.colour }} />{says.says}</b>}
@@ -692,7 +695,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     return {
       features,
       paths: features.map((f) => p(f) ?? ''),
-      // Drawn as bare land: no nation, so nothing to hover, open or colour by a figure
+      // Drawn as bare land: no nation, so no figure colours it. It opens its own ledger.
       antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
       graticule: p(GRATICULE) ?? '',
@@ -775,28 +778,33 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     if (!svg || !behaviour) return;
     const min = minZoomFor(svg);
     behaviour.scaleExtent([min, MAX_ZOOM]);
+    // On a phone the layer menu lies over the bottom of the map: let a drag lift the south clear of it
+    behaviour.translateExtent([[0, 0], [WIDTH, HEIGHT + (narrow && god ? PHONE_MENU / fitScale : 0)]]);
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
-  }, [narrow, fitScale]);
+  }, [narrow, fitScale, god]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
     if (!svgRef.current || !zoomRef.current || !selectedId) return;
     const f = features.find((x) => String(x.id) === selectedId);
-    if (!f) return;
-    const [[x0, y0], [x1, y1]] = path.bounds(f);
-    const k = Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT));
+    // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
+    const south = selectedId === ANTARCTICA_ID;
+    if (!f && !south) return;
+    const [[x0, y0], [x1, y1]] = f ? path.bounds(f) : [projection([11, -78])!, projection([11, -78])!];
+    const k = f ? Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)) : transformRef.current.k;
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
     const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
-    const screenY = narrow ? rect.height * 0.16 : rect.height / 2;
+    // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
+    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-  }, [selectedId, features, path, narrow]);
+  }, [selectedId, features, path, projection, narrow]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
   useEffect(() => {
@@ -996,6 +1004,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
 
   const marked = !ledgerOpens && picked ? picked.id : selectedId;
   const selectedIndex = features.findIndex((f) => String(f.id) === marked);
+  const selectedPath = marked === ANTARCTICA_ID ? antarctica : paths[selectedIndex];
   const seaZones = useSeaZones(selectedId !== null);
   const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
@@ -1069,16 +1078,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <path d={antarctica} className="antarctica" pointerEvents="none" fill={density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <DensityLayer borders={borders} tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
-            {selectedIndex >= 0 && (
+            {selectedPath && (
               <>
                 {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
-                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
-                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
+                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
+                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
               </>
             )}
             {wars.length > 0 && (
