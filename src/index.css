@@ -19,6 +19,9 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
+/* The page never scrolls or bounces, only the lists inside it (src/lockPage.ts does the rest on iOS) */
+html, body { overflow: hidden; overscroll-behavior: none; }
+#root * { overscroll-behavior: contain; }
 body {
   font-family: var(--body);
   color: var(--ink);
