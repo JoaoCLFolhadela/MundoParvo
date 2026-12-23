@@ -3,7 +3,6 @@ import { RankLaurel } from './RankLaurel';
 import { formatValue, latest, latestRank, medianSeries, ordinal, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
-import { sourceTitle } from '../data/sourceTitle';
 import { isFixed, TREND_GROUPS, useTrendData } from '../data/trends';
 import { WorldLadder } from './WorldLadder';
 
@@ -191,9 +190,6 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
         ) : (
           <TrendChart lines={lines} unit={ind.unit} money={money} />
         )}
-        <p className="trend-source">
-          Source: <a className="source" href={ind.source.url} target="_blank" rel="noreferrer">{sourceTitle(ind.source.name)}</a>
-        </p>
       </section>
     </div>
   );

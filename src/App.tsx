@@ -3,7 +3,7 @@ import { WorldMap } from './components/WorldMap';
 import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
 import { AscensionPrompt } from './components/AscensionPrompt';
-import { CurrencyPicker } from './components/CurrencyPicker';
+import { SettingsWindow } from './components/SettingsWindow';
 import { LayerIcon } from './components/LayerIcons';
 import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
@@ -34,6 +34,7 @@ export default function App() {
   const ex = useExplorer();
   const god = ex.mode === 'god';
   const [rankOpen, setRankOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const { rank, index: rankIndex, progress } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
@@ -62,14 +63,15 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || ex.prompt) return;
-      // Close the top-most layer only: the rank or trends window first, then the ledger
-      if (rankOpen) setRankOpen(false);
+      // Close the top-most layer only: the settings, rank or trends window first, then the ledger
+      if (settingsOpen) setSettingsOpen(false);
+      else if (rankOpen) setRankOpen(false);
       else if (trendsOpen) setTrendsOpen(false);
       else setSelected(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [rankOpen, trendsOpen, ex.prompt]);
+  }, [settingsOpen, rankOpen, trendsOpen, ex.prompt]);
 
   return (
     <div className={`app${god ? ' god' : ''}`}>
@@ -100,7 +102,12 @@ export default function App() {
               </button>
             </div>
           )}
-          <CurrencyPicker />
+          <button className="settings-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M10.3 2h3.4l.5 2.7 1.7.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.6 2.3-2.4 2.4-2.3-1.6-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.6-2.4-2.4 1.6-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.6-2.3 2.4-2.4 2.3 1.6 1.7-.7z" />
+              <circle cx="12" cy="12" r="3.4" />
+            </svg>
+          </button>
         </div>
       </header>
       <main className="stage">
@@ -119,6 +126,7 @@ export default function App() {
         )}
         <RankToast index={rankIndex} hidden={rankOpen} onOpen={() => setRankOpen(true)} />
         {rankOpen && <RankWindow onClose={() => setRankOpen(false)} />}
+        {settingsOpen && <SettingsWindow onClose={() => setSettingsOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
     </div>

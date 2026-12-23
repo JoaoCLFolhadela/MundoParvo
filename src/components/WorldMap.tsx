@@ -17,11 +17,11 @@ import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
-import { loadZones, zoneTint, ZONES_SOURCE, type TimeZone } from '../data/timezones';
+import { loadZones, zoneTint, type TimeZone } from '../data/timezones';
 import { hasPerCapita, isTrivia, layerKey, TRIVIA, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
-import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, DENSITY_SOURCE, MEGAREGIONS, type Megaregion } from '../data/density';
+import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
 import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
@@ -398,14 +398,11 @@ function MapModes({ mode, onMode, pick, perCapita, extras = {}, lit, compare }: 
             </label>
           )}
           {snap && !compare.pair && (
-            <a className="layer-source" href={snap.source.url} target="_blank" rel="noreferrer">
-              {sourceTitle(snap.source.name)} · {snap.year}{snap.confidence !== 'official' ? ` · ${snap.confidence}` : ''}
-            </a>
+            <span className="layer-source">{snap.year}</span>
           )}
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
-      {mode === 'power' && energy && <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{sourceTitle(energy.mix.source.name)}</a>}
       {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
@@ -459,7 +456,6 @@ function FaithLegend() {
           ))}
         </div>
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
-        <span className="layer-source inline">Pew Research Center</span>
       </div>
     </div>
   );
@@ -484,7 +480,7 @@ function SocietyLegend({ k }: { k: SocietyKey }) {
     <div className="mode-legend society-legend">
       {SOCIETY[k].classes.map((c) => <span key={c.id} className="no-data"><i style={{ background: c.colour }} /> {c.label}</span>)}
       <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
-      <a className="layer-source inline" href={snap.source.url} target="_blank" rel="noreferrer">{sourceTitle(snap.source.name)} · {snap.asOf.slice(0, 4)}</a>
+      <span className="layer-source inline">{snap.asOf.slice(0, 4)}</span>
     </div>
   );
 }
@@ -495,7 +491,6 @@ function ZonesLegend() {
       <span className="zone-key"><i style={{ background: 'var(--zone-even)' }} /><i style={{ background: 'var(--zone-odd)' }} /> one band per hour</span>
       <span className="zone-key"><i style={{ background: 'var(--zone-odd-hour)' }} /> off the hour</span>
       <span className="legend-unit">top: hours from UTC</span>
-      <a className="layer-source inline" href={ZONES_SOURCE.url} target="_blank" rel="noreferrer">{sourceTitle(ZONES_SOURCE.name)}</a>
     </div>
   );
 }
@@ -523,7 +518,6 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
         ))}
         {region && <button className="region-close" onClick={() => onPick(null)} aria-label="Clear the highlight">×</button>}
       </p>
-      <a className="layer-source" href={DENSITY_SOURCE.url} target="_blank" rel="noreferrer">{sourceTitle(DENSITY_SOURCE.name)}</a>
     </div>
   );
 }
@@ -1676,7 +1670,7 @@ function WarCard({ c, x, y, pinned, onClose }: { c: Conflict; x: number; y: numb
         ))}
       </dl>
       <p>{c.note}</p>
-      <span className="ledger-foot">{c.where} · Source: Wikipedia, Dec 2026</span>
+      <span className="ledger-foot">{c.where} · as of Dec 2026</span>
       {pinned && <a className="landmark-wiki" href={wikiLink(c.wiki)} target="_blank" rel="noreferrer">Wikipedia ›</a>}
     </div>
   );
@@ -1878,7 +1872,6 @@ function MixLegend({ energy }: { energy: EnergyData }) {
         ))}
         <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
       </div>
-      <a className="layer-source" href={energy.mix.source.url} target="_blank" rel="noreferrer">{sourceTitle(energy.mix.source.name)}</a>
     </>
   );
 }

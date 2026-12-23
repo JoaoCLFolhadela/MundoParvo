@@ -24,7 +24,6 @@ import { clockFor } from '../data/clock';
 import { formatKm2, isLandlocked, seaZoneRank, useSeaZones } from '../data/eez';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { useSheetDrag } from '../hooks/useSheetDrag';
-import { sourceTitle } from '../data/sourceTitle';
 import { societySections } from '../data/society';
 import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
@@ -296,11 +295,11 @@ function VisitorLine({ v }: { v?: Visitors }) {
   );
 }
 
-/** Once the card is open: year and source (notes live in the Sources view) */
+/** Once the card is open: the year (source and notes live in the Sources view) */
 function VisitorDetail({ v }: { v: Visitors }) {
   return (
     <span className="heritage-visitors-detail">
-      {v.year} · <a href={v.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{sourceTitle(v.source.name)}</a>
+      {v.year}
     </span>
   );
 }
