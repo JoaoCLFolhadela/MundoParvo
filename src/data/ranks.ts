@@ -3,7 +3,9 @@ import { LANDMARK_LAYERS } from './landmarks';
 import { MAP_MODES } from './mapModes';
 
 /**
- * Rank comes from how far along the journey you are, in percent. Exploring can give at most 60%
+ * Rank comes from how far along the journey you are, in percent. 100% is the whole Earth, but it
+ * has no ceiling: more questions than the goal, and a fact read each day, carry on past it.
+ * Exploring can give at most 60%
  * (every charted country and every layer, plus a small hidden bonus for facts of the day, which take only a tap);
  * the rest has to be won in the quiz.
  * Shares, not points, so the balance holds as countries and layers are added.
@@ -11,6 +13,8 @@ import { MAP_MODES } from './mapModes';
 export const SHARE = { countries: 40, facts: 3, layers: 17, quiz: 40 };
 /** Different questions answered right for the quiz's full share */
 export const QUIZ_GOAL = 400;
+/** Percent for each day a fact of the day is read: slow on purpose, and hidden */
+export const DAY_BONUS = 0.1;
 
 export interface Rank {
   name: string;
@@ -36,6 +40,7 @@ export interface Progress {
   seen: string[];
   layers: string[];
   facts: string[];
+  factDays: string[];
   correct: string[];
 }
 
@@ -54,9 +59,10 @@ export function standing(p: Progress) {
     countries: { have: charted(p.seen), of: lands },
     facts: { have: charted(p.facts), of: lands },
     layers: { have: p.layers.filter((l) => LAYERS.has(l)).length, of: LAYERS.size },
-    quiz: { have: Math.min(p.correct.length, QUIZ_GOAL), of: QUIZ_GOAL },
+    quiz: { have: p.correct.length, of: QUIZ_GOAL },
   };
-  const exact = (Object.keys(SHARE) as (keyof typeof SHARE)[]).reduce((sum, k) => sum + (SHARE[k] * done[k].have) / done[k].of, 0);
+  const shares = (Object.keys(SHARE) as (keyof typeof SHARE)[]).reduce((sum, k) => sum + (SHARE[k] * done[k].have) / done[k].of, 0);
+  const exact = shares + p.factDays.length * DAY_BONUS;
   // Rounded down, so a rank is never shown as reached before it is (the nudge absorbs float error)
   const percent = Math.floor(exact + 1e-9);
   let index = 0;

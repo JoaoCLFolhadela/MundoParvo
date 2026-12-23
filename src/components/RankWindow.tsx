@@ -22,10 +22,10 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
           <div className="rank-body">
             <h2>{rank.name}</h2>
             <p className="rank-points">
-              {percent}% of the way{ex.best > 0 && <> · best round {ex.best} of {ROUND}</>}
+              {percent}%{percent <= 100 ? ' of the way' : ' and counting'}{ex.best > 0 && <> · best round {ex.best} of {ROUND}</>}
             </p>
             <div className="rank-progress" aria-hidden>
-              <i style={{ width: `${percent}%` }} />
+              <i style={{ width: `${Math.min(100, percent)}%` }} />
             </div>
             <p className="rank-next">
               {next ? `${next.at - percent}% more to ${next.name}.` : 'The highest rank on Earth. Parvo God waits for the levels beyond it.'}
@@ -34,7 +34,7 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
               {(['countries', 'layers', 'quiz'] as const).map((k) => (
                 <div key={k}>
                   <dt>{TALLY[k]}</dt>
-                  <dd>{done[k].have} of {done[k].of}</dd>
+                  <dd>{done[k].have > done[k].of ? done[k].have : `${done[k].have} of ${done[k].of}`}</dd>
                 </div>
               ))}
             </dl>
@@ -49,7 +49,7 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
               ))}
             </ol>
             <p className="rank-hint">
-              Exploring takes you {100 - SHARE.quiz}% of the way at most. The rest comes from the quiz. Kept on this device.
+              Exploring takes you to {100 - SHARE.quiz}% at most. The quiz takes you further, even past 100%. Kept on this device.
             </p>
           </div>
         )}

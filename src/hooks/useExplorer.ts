@@ -14,6 +14,8 @@ export interface ExplorerState {
   /** Map layers and pin sets tried, and lands whose fact was read: both earn rank points */
   layers: string[];
   facts: string[];
+  /** Days (YYYY-MM-DD) on which a fact of the day was read */
+  factDays: string[];
   /** Ids of quiz questions answered right at least once, and the best round */
   correct: string[];
   best: number;
@@ -30,7 +32,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], layers: [], facts: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], layers: [], facts: [], factDays: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -72,6 +74,9 @@ export const explorer = {
   },
   recordFact(id: string) {
     if (!state.facts.includes(id)) set({ facts: [...state.facts, id] });
+    // The local calendar day, as the fact itself changes at local midnight
+    const day = new Date().toLocaleDateString('en-CA');
+    if (!state.factDays.includes(day)) set({ factDays: [...state.factDays, day] });
   },
   recordAnswer(question: string) {
     if (!state.correct.includes(question)) set({ correct: [...state.correct, question] });
