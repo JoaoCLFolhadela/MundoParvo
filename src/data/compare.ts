@@ -13,9 +13,9 @@ export const canCompare = (mode: MapMode['id']) => !CUSTOM_MODES.has(mode);
  * The four corners of the blend, [second layer low, high][first layer low, high]; countries in between get the colours
  * in between. Both low has a colour of its own, so it never reads as "nothing".
  */
-export const PAIR_COLOURS = [
-  ['#dcc27a', '#5a8db5'],
-  ['#c8604a', '#56306a'],
+const PAIR_COLOURS = [
+  ['#ecca5c', '#2b86cf'],
+  ['#dd4527', '#461b69'],
 ];
 
 /** How a country reads on each layer: [low, high], in everyday words. */
@@ -106,8 +106,13 @@ const MIN_FOR_LINK = 10;
 /** Below this the two are not related in any way worth a line */
 const NO_LINK = 0.2;
 
+/** Pulls the middle of the blend towards its ends, so a country leaning one way shows it instead of turning grey-brown. */
+export const lean = (t: number) => (t < 0.5 ? (2 * t) ** 2 / 2 : 1 - (2 - 2 * t) ** 2 / 2);
+
 /** A country's shade: the four corner colours mixed by how far up each layer it stands (0 to 1). */
-function blend(tx: number, ty: number) {
+export function blend(x: number, y: number) {
+  const tx = lean(x);
+  const ty = lean(y);
   const channel = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
   const [[ll, hl], [lh, hh]] = PAIR_COLOURS;
   const mix = [0, 1, 2].map((i) => Math.round(
