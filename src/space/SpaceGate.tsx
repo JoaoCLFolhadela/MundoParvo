@@ -36,7 +36,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
     let gap = 0;
     const onMap = (e: Event) => svgRef.current?.contains(e.target as Node) ?? false;
 
-    const push = (d: number) => {
+    const push = (d: number, x: number, y: number) => {
       if (broken.current) return;
       if (!flight.current) {
         const f = new Flight();
@@ -48,7 +48,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
           setTrip(null);
         });
       }
-      flight.current.push(d);
+      flight.current.push(d, x, y);
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -62,7 +62,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
       e.preventDefault();
       e.stopPropagation();
       const px = e.deltaMode ? e.deltaY * 30 : e.deltaY;
-      push(e.ctrlKey ? px * 0.006 : Math.max(-80, Math.min(80, px)) * 0.0005);
+      push(e.ctrlKey ? px * 0.006 : Math.max(-80, Math.min(80, px)) * 0.0005, e.clientX, e.clientY);
     };
 
     const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
@@ -85,7 +85,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
         if (gap - now < 8) return;
       }
       gap = now;
-      push(d);
+      push(d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
       if (flight.current) flight.current.touching = true;
       e.preventDefault();
       e.stopPropagation();

@@ -28,8 +28,10 @@ float noise(vec3 p) {
   return mix(mix(mix(G(vec3(0,0,0)), G(vec3(1,0,0)), u.x), mix(G(vec3(0,1,0)), G(vec3(1,1,0)), u.x), u.y),
              mix(mix(G(vec3(0,0,1)), G(vec3(1,0,1)), u.x), mix(G(vec3(0,1,1)), G(vec3(1,1,1)), u.x), u.y), u.z);
 }
+uniform float flat_;
 void main() {
-  vec3 p = normalize(side + at.x * right + at.y * up);
+  // On the ball, or on a sheet as wide as the whole sky
+  vec3 p = flat_ > .5 ? vec3(at.x * 2., at.y, .37) : normalize(side + at.x * right + at.y * up);
   float v = .3 * noise(p * 3. + 7.) + .35 * noise(p * 7. + 3.) + .5 * noise(p * 15. + 11.)
     + .8 * noise(p * 29. + 5.) + 1. * noise(p * 47. + 2.) + .6 * noise(p * 78. + 9.);
   gl_FragColor = vec4(vec3(.5 + v * .52), 1.);
@@ -43,7 +45,9 @@ uniform highp float open;
 uniform float radius, spread, tilt, turn;
 varying vec3 way;
 varying float facing;
+varying vec2 sheet;
 void main() {
+  sheet = vec2(flatAt.x * .5 + .5, flatAt.y + .5);
   float l = place.x, p = place.y;
   vec3 a = vec3(cos(p) * sin(l), sin(p), cos(p) * cos(l));
   vec3 s = vec3(a.x, a.y * cos(tilt) - a.z * sin(tilt), a.y * sin(tilt) + a.z * cos(tilt));
@@ -53,23 +57,27 @@ void main() {
   gl_Position = vec4((centre + at.xy) / half_, -at.z / (radius * 2.), 1.);
 }`;
 
-// Cool specks in the blues of space, warm ones in pale gold. From inside only the rim shows, then the ball closes over everything
+// Cool specks in the blues of space, warm ones in pale gold. At first it is a faint glow behind the last galaxies, then the ball closes over everything
 const PAINT = `
 precision highp float;
 uniform samplerCube picture;
+uniform sampler2D open_;
+varying vec2 sheet;
 uniform highp float open;
 uniform float solid, shown;
 varying vec3 way;
 varying float facing;
 void main() {
-  float v = textureCube(picture, way).r;
+  // Laying a ball flat squeezes the specks at the poles and edges, so the open map changes over to one where they are even
+  float even = smoothstep(.35, .95, open);
+  float v = .5 + ((textureCube(picture, way).r - .5) * (1. - even) + (texture2D(open_, sheet).r - .5) * even) / sqrt(1. - 2. * even + 2. * even * even);
   vec3 c = mix(vec3(.02, .07, .3), vec3(.07, .3, .74), smoothstep(.2, .46, v));
   c = mix(c, vec3(.33, .8, .9), smoothstep(.44, .6, v));
   c = mix(c, vec3(.98, .94, .78), smoothstep(.6, .73, v));
   c = mix(c, vec3(.95, .62, .28), smoothstep(.74, .88, v));
   float rim = pow(1. - clamp(facing, 0., 1.), 2.5);
   c = mix(c * (1. - .45 * rim) + vec3(.2, .5, .7) * rim * .5, c, open);
-  float a = shown * mix(rim * .8, 1., solid);
+  float a = shown * mix(.16 + rim * .7, 1., solid);
   if (facing < 0. && open < .02) a = 0.;
   gl_FragColor = vec4(c * a, a);
 }`;
@@ -132,6 +140,17 @@ export function makeLight(canvas: HTMLCanvasElement, sharp: boolean) {
     ['side', 'right', 'up'].forEach((name, k) => gl.uniform3fv(gl.getUniformLocation(cover, name), box[k]));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  const sheet = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, sheet);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size * 2, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sheet, 0);
+  gl.viewport(0, 0, size * 2, size);
+  gl.uniform1f(gl.getUniformLocation(cover, 'flat_'), 1);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.deleteFramebuffer(frame);
   gl.generateMipmap(gl.TEXTURE_CUBE_MAP);
@@ -162,6 +181,7 @@ export function makeLight(canvas: HTMLCanvasElement, sharp: boolean) {
     gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 16, offset);
   }
   gl.enable(gl.DEPTH_TEST);
+  gl.uniform1i(gl.getUniformLocation(program, 'open_'), 1);
   const u = Object.fromEntries(['half_', 'centre', 'open', 'radius', 'spread', 'tilt', 'solid', 'shown', 'turn'].map((n) => [n, gl.getUniformLocation(program, n)]));
 
   let w = 1;

@@ -1,3 +1,4 @@
+import { WORLDS } from './bodies';
 import type { Vec } from './craft';
 
 /** Anything out here that can be pressed to read about it */
@@ -46,14 +47,14 @@ const planet = (name: string, about: string, [across, spin, year, warm, moons]: 
   r, size, colour, e, l, rate, peri,
 });
 export const PLANETS: Planet[] = [
-  planet('Mercury', 'The smallest planet, and the closest to the Sun.', ['4,879 km', '59 days', '88 days', '167 °C', 'None'], 0.17, 2.6, '#b8b0a4', 0.2056, 252.2503, 149472.6741, 77.4578),
-  planet('Venus', 'The hottest planet, under thick clouds. It spins backwards.', ['12,104 km', '243 days', '225 days', '464 °C', 'None'], 0.26, 4, '#e3c58a', 0.0068, 181.9791, 58517.8154, 131.6025),
+  planet('Mercury', 'The smallest planet, and the closest to the Sun.', ['4,879 km', '59 days', '88 days', '167 °C', 'None'], 0.17, 2.6, '#a39a8d', 0.2056, 252.2503, 149472.6741, 77.4578),
+  planet('Venus', 'The hottest planet, under thick clouds. It spins backwards.', ['12,104 km', '243 days', '225 days', '464 °C', 'None'], 0.26, 4, '#e6d9ae', 0.0068, 181.9791, 58517.8154, 131.6025),
   planet('Earth', 'You are here, along with everyone you have ever heard of.', ['12,756 km', '23.9 hours', '365 days', '15 °C', '1'], 0.35, 4.2, '#55a8e6', 0.0167, 100.4646, 35999.3724, 102.9377),
-  planet('Mars', 'A cold desert, explored by rovers.', ['6,792 km', '24.6 hours', '687 days', '−65 °C', '2'], 0.44, 3.3, '#d9693f', 0.0934, -4.5534, 19140.3027, -23.9436),
-  planet('Jupiter', 'The largest planet, more than twice as heavy as all the others together.', ['142,984 km', '9.9 hours', '11.9 years', '−110 °C', '115'], 0.63, 9.5, '#d8b08a', 0.0484, 34.3964, 3034.7461, 14.7285),
-  planet('Saturn', 'Its rings are mostly pieces of ice.', ['120,536 km', '10.7 hours', '29.4 years', '−140 °C', '293'], 0.76, 8, '#e6d29a', 0.0539, 49.9542, 1222.4936, 92.5989),
-  planet('Uranus', 'It rolls around the Sun lying on its side.', ['51,118 km', '17.2 hours', '84 years', '−195 °C', '29'], 0.88, 6, '#9fe3e3', 0.0473, 313.2381, 428.482, 170.9543),
-  planet('Neptune', 'The farthest planet. Sunlight takes four hours to get there.', ['49,528 km', '16.1 hours', '164 years', '−200 °C', '16'], 1, 6, '#4b7bff', 0.0086, -55.12, 218.4595, 44.9648),
+  planet('Mars', 'A cold desert, explored by rovers.', ['6,792 km', '24.6 hours', '687 days', '−65 °C', '2'], 0.44, 3.3, '#c1744f', 0.0934, -4.5534, 19140.3027, -23.9436),
+  planet('Jupiter', 'The largest planet, more than twice as heavy as all the others together.', ['142,984 km', '9.9 hours', '11.9 years', '−110 °C', '115'], 0.63, 9.5, '#cbb59b', 0.0484, 34.3964, 3034.7461, 14.7285),
+  planet('Saturn', 'Its rings are mostly pieces of ice.', ['120,536 km', '10.7 hours', '29.4 years', '−140 °C', '293'], 0.76, 8, '#dcc79c', 0.0539, 49.9542, 1222.4936, 92.5989),
+  planet('Uranus', 'It rolls around the Sun lying on its side.', ['51,118 km', '17.2 hours', '84 years', '−195 °C', '29'], 0.88, 6, '#a9dcdf', 0.0473, 313.2381, 428.482, 170.9543),
+  planet('Neptune', 'The farthest planet. Sunlight takes four hours to get there.', ['49,528 km', '16.1 hours', '164 years', '−200 °C', '16'], 1, 6, '#8fcadf', 0.0086, -55.12, 218.4595, 44.9648),
 ];
 /** The asteroid belt, between Mars and Jupiter */
 export const BELT: [number, number] = [0.5, 0.57];
@@ -86,6 +87,8 @@ export const SUN_AT: Vec = [-0.5, 0.36, 0];
 const TO_ANDROMEDA = sky(10.68, 41.27, 1.36);
 const TO_TRIANGULUM = sky(23.46, 30.66, 1.53);
 export const MILKY_WAY_AT = TO_ANDROMEDA.map((v) => -v / 2) as Vec;
+/** Our two small companions, seen from the south as pale clouds. Really five times closer, which is inside the drawn disc */
+export const MAGELLANIC = [sky(80.9, -69.8, 0.21), sky(13.2, -72.8, 0.27)];
 const beside = (v: Vec) => v.map((c, i) => c + MILKY_WAY_AT[i]) as Vec;
 
 /** Great clusters, in their real directions. Distances are squeezed (square root), or Virgo would sit on top of us */
@@ -102,9 +105,17 @@ const MILKY_WAY: Card = {
 export const LEVELS: Level[] = [
   { title: 'Earth', line: 'There is more further out', card: { ...earth, id: 'home' }, places: [] },
   {
+    title: 'Earth and Moon', line: WORLDS.earth.line,
+    card: {
+      id: 'pair', name: '', full: 'Earth and Moon', about: 'The farthest people have ever been from home. Distances are squeezed here: the real gap would fit 30 Earths side by side.',
+      facts: [['Distance', '384,000 km'], ['Light takes', '1.3 seconds'], ['People who walked there', '12'], ['The Moon’s weight', '1.2% of the Earth’s']],
+    },
+    places: [],
+  },
+  {
     title: 'The Solar System', line: 'The planets, where they are today',
     card: {
-      id: 'solar', name: '', full: 'The Solar System', about: 'One star and everything it holds on to: eight planets, hundreds of moons and a belt of asteroids.',
+      id: 'solar', name: '', full: 'The Solar System', about: 'One star and everything it holds on to: eight planets, hundreds of moons and a belt of asteroids. Sizes and distances are squeezed so that it all fits.',
       facts: [['Age', '4.6 billion years'], ['Planets', '8'], ['The Sun’s share', '99.9% of the weight'], ['Sunlight to Neptune', '4 hours']],
     },
     places: [
@@ -114,7 +125,7 @@ export const LEVELS: Level[] = [
       },
       {
         id: 'voyager', name: 'Voyager 1', full: 'Voyager 1', about: 'The farthest thing people have ever sent. It has left the planets behind and still flies on.',
-        // Really five times as far as Neptune and well above the planets' plane
+        // Really almost six times as far as Neptune and well above the planets' plane
         at: [Math.cos(255 * DEG) * 1.12, Math.sin(255 * DEG) * 1.12, 0.1],
         facts: [['From', 'United States'], ['Launched', '1977'], ['Distance', '26 billion km']],
       },
@@ -136,11 +147,15 @@ export const LEVELS: Level[] = [
   {
     title: 'The Local Group', line: 'Our galaxy and its nearest neighbours',
     card: {
-      id: 'local', name: '', full: 'The Local Group', about: 'A few big galaxies and dozens of small ones, held together by their own pull.',
+      id: 'local', name: '', full: 'The Local Group', about: 'A few big galaxies and dozens of small ones, held together by their own pull. Galaxies are drawn larger than they are for the space between them.',
       facts: [['Biggest', 'Andromeda'], ['Second', 'The Milky Way'], ['Third', 'Triangulum']],
     },
     places: [
       { ...MILKY_WAY, at: MILKY_WAY_AT },
+      {
+        id: 'magellanic', name: 'Magellanic Clouds', full: 'Magellanic Clouds', about: 'Two small galaxies beside ours. From the southern half of the Earth you can see them without a telescope.', at: beside(MAGELLANIC[0]),
+        facts: [['Distance', '163,000 and 206,000 light years']],
+      },
       {
         id: 'andromeda', name: 'Andromeda', full: 'Andromeda Galaxy', about: 'The nearest big galaxy, and the farthest thing most people can see with their own eyes.', at: beside(TO_ANDROMEDA),
         facts: [['Distance', '2.5 million light years'], ['Across', '152,000 light years'], ['Stars', '1 trillion']],
@@ -152,9 +167,9 @@ export const LEVELS: Level[] = [
     ],
   },
   {
-    title: 'All the galaxies', line: 'Every speck is a whole galaxy',
+    title: 'The web of galaxies', line: 'Every speck is a whole galaxy',
     card: {
-      id: 'web', name: '', full: 'All the galaxies', about: 'Galaxies gather in threads and clusters, with great empty spaces in between.',
+      id: 'web', name: '', full: 'The web of galaxies', about: 'Galaxies gather in threads and clusters, with great empty spaces in between.',
       facts: [['Across, all we can see', '93 billion light years']],
     },
     places: [
@@ -180,8 +195,8 @@ export const LEVELS: Level[] = [
   {
     title: 'The oldest light', line: 'Nobody can see further than this',
     card: {
-      id: 'light', name: '', full: 'The oldest light', about: 'The afterglow of the Big Bang, coming from every direction. The specks are tiny differences in warmth that grew into all the galaxies. The Planck telescope mapped it from 2009 to 2013.',
-      facts: [['Set out', '13.8 billion years ago'], ['The universe was', '380,000 years old'], ['Temperature now', '−270 °C']],
+      id: 'light', name: '', full: 'The oldest light', about: 'The afterglow of the Big Bang, coming from every direction. Our eyes can’t see it, so its colours are chosen: the specks are tiny differences in warmth that grew into all the galaxies.',
+      facts: [['Set out', '13.8 billion years ago'], ['The universe was', '380,000 years old'], ['Temperature now', '−270 °C'], ['Best mapped by', 'Planck, 2009 to 2013']],
     },
     places: [],
   },

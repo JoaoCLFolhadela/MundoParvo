@@ -3,14 +3,16 @@
 Ideas agreed for later. Move an item into the app when we start on it.
 
 ## Main idea: zoom out into space
-One of the project's main ideas. Started in December 2026: all five levels below can be reached by zooming out, in
-`src/space/` (levels.ts holds what is at each stop, cosmos.ts draws them). Zooming out past the whole map brings in clouds and
+One of the project's main ideas. Started in December 2026: all the levels below can be reached by zooming out, in
+`src/space/` (levels.ts holds what is at each stop, bodies.ts what is around each planet, cosmos.ts and ball.ts draw them). Zooming out past the whole map brings in clouds and
 fills a loading bar ("You are about to leave Earth for outer space"). Once it is full you leave the Earth, one level at a time:
 1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
-2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
-3. Our galaxy.
-4. All the galaxies.
-5. The cosmic microwave background, the furthest anyone can explore.
+2. The Earth with the Moon, and from there down to the Moon and its landing places.
+3. The planets and the whole solar system with what surrounds it, such as the asteroid belt. Zoom in on any planet to see
+   its moons and spacecraft, and on to a moon or the ground, with the rovers.
+4. Our galaxy, then its neighbours.
+5. The web of galaxies.
+6. The cosmic microwave background, the furthest anyone can explore.
 
 It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
 the Earth and out into space.
@@ -26,8 +28,7 @@ Look and shape (ideas, nothing decided):
 - Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
 - Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
   you can turn, hovering against a starry background, with a ledger of its statistics beside it.
-- Zoom in on the other planets to see their moons, the spacecraft we sent there and the rovers on the ground. Every
-  planet, moon, spacecraft and rover can be pressed to open its own ledger.
+- Every planet, moon, spacecraft and rover can be pressed. They open a small card for now, a ledger later.
 
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
@@ -36,7 +37,7 @@ Only a few, so it isn't crowded and people want to keep zooming out. They follow
 balloons (about 30 km) fly far higher than the first planes.
 
 Order of work: João started space on 23 December 2026, alongside the countries. All countries still get filled in
-before any launch. Next for space: zoom in on each planet (moons, spacecraft, rovers), ledgers
+before any launch. Next for space: ledgers
 instead of cards starting with the ISS and its 3D model, live positions, and the god rank for reaching the oldest light.
 
 The oldest light is our own drawing with specks of the typical real size: ESA's Planck data may not be used

@@ -8,6 +8,15 @@ Read this before opening source files, then open only what your task needs. Vite
 
 `src/App.tsx` holds the selected country and the open windows. It renders `WorldMap` and `CountryPanel` (the "ledger"), plus Trends, Rank/quiz and Settings windows. Escape closes the top-most one. `src/hooks/useExplorer.ts` holds what the visitor has seen, their rank and Observer/God mode (kept in localStorage).
 
+## Space (`src/space/`)
+
+Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with the map; the rest loads on the way out.
+
+- `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number. `SpaceView.tsx` draws each frame, places the names and shows the cards.
+- `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`.
+- Drawing: `globe.ts` (Earth), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
+- Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
+
 ## World map (`components/WorldMap.tsx`)
 
 In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends and `MapModes` (the God mode layer picker), `WorldMap` itself, then one component per map layer and popup card.
