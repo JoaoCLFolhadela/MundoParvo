@@ -17,6 +17,18 @@
    "PSD": [
     3.42,
     4.91
+   ],
+   "PM": [
+    7,
+    7,
+    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    "https://en.wikipedia.org/wiki/Opportunity_Party_(Albania)"
+   ],
+   "LB": [
+    2.5,
+    3,
+    "estimate from Wikipedia, not an expert rating (left-wing)",
+    "https://en.wikipedia.org/wiki/L%C3%ABvizja_Bashk%C3%AB"
    ]
   }
  },
@@ -155,6 +167,12 @@
    "Revival": [
     3.84,
     9.69
+   ],
+   "PB": [
+    3,
+    6.25,
+    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    "https://en.wikipedia.org/wiki/Progressive_Bulgaria"
    ]
   }
  },
@@ -189,6 +207,12 @@
     5.17,
     3,
     "rated as IDS"
+   ],
+   "Fokus": [
+    5.75,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    "https://en.wikipedia.org/wiki/Focus_(Croatian_political_party)"
    ]
   }
  },
@@ -214,6 +238,12 @@
    "DIKO": [
     5.2,
     6.8
+   ],
+   "ALMA": [
+    5,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre)",
+    "https://en.wikipedia.org/wiki/ALMA_%E2%80%93_Citizens_for_Cyprus"
    ]
   }
  },
@@ -308,6 +338,12 @@
    "Å": [
     2.36,
     1.73
+   ],
+   "H": [
+    8.5,
+    8,
+    "estimate from Wikipedia, not an expert rating (far-right)",
+    "https://en.wikipedia.org/wiki/Citizens%27_Party_(Denmark)"
    ]
   }
  },
@@ -430,6 +466,12 @@
     1.27,
     3.55,
     "rated as PCF"
+   ],
+   "UDR": [
+    8.5,
+    5.5,
+    "estimate from Wikipedia, not an expert rating (far-right)",
+    "https://en.wikipedia.org/wiki/Union_of_the_Right_for_the_Republic"
    ]
   }
  },
@@ -596,6 +638,12 @@
    "Grn": [
     3.77,
     2
+   ],
+   "II": [
+    7.5,
+    7.5,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Independent_Ireland"
    ]
   }
  },
@@ -635,6 +683,12 @@
     1.8,
     1.7,
     "average of Europa Verde and Sinistra Italiana"
+   ],
+   "NM": [
+    5.75,
+    6,
+    "estimate from Wikipedia, not an expert rating (centre to centre-right)",
+    "https://en.wikipedia.org/wiki/Us_Moderates"
    ]
   }
  },
@@ -664,6 +718,12 @@
    "JV": [
     6.12,
     3.63
+   ],
+   "SV/AJ": [
+    7.5,
+    8.5,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Sovereign_Power_(Latvia)"
    ]
   }
  },
@@ -796,6 +856,12 @@
    "HGI": [
     5.69,
     6.93
+   ],
+   "AF": [
+    6.5,
+    7,
+    "estimate from Wikipedia, not an expert rating (center-right)",
+    "https://en.wikipedia.org/wiki/Albanian_Forum"
    ]
   }
  },
@@ -854,6 +920,18 @@
    "BBB": [
     7,
     7.67
+   ],
+   "JA21": [
+    8,
+    6.5,
+    "estimate from Wikipedia, not an expert rating (right-wing to far-right)",
+    "https://en.wikipedia.org/wiki/JA21"
+   ],
+   "DNA": [
+    7.5,
+    6.5,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/De_Nederlandse_Alliantie"
    ]
   }
  },
@@ -879,6 +957,12 @@
    "Levica": [
     1,
     9.33
+   ],
+   "ZNAM": [
+    3,
+    8,
+    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    "https://en.wikipedia.org/wiki/For_Our_Macedonia"
    ]
   }
  },
@@ -959,6 +1043,18 @@
    "PL2050": [
     6.32,
     4.89
+   ],
+   "R+": [
+    7,
+    6.75,
+    "estimate from Wikipedia, not an expert rating (centre-right to right-wing)",
+    "https://en.wikipedia.org/wiki/Development_Plus"
+   ],
+   "Centrum": [
+    5,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre)",
+    "https://en.wikipedia.org/wiki/Centre_Union_(Poland)"
    ]
   }
  },
@@ -1001,6 +1097,12 @@
    "PAN": [
     3.4,
     1.67
+   ],
+   "JPP": [
+    4.25,
+    2.5,
+    "estimate from Wikipedia, not an expert rating (centre to centre-left)",
+    "https://en.wikipedia.org/wiki/Together_for_the_People"
    ]
   }
  },
@@ -1109,6 +1211,12 @@
    "Resni.ca": [
     7.7,
     8.38
+   ],
+   "Demokrati": [
+    6.5,
+    5,
+    "estimate from Wikipedia, not an expert rating (centre-right)",
+    "https://en.wikipedia.org/wiki/Democrats_(Slovenia)"
    ]
   }
  },
@@ -1159,6 +1267,18 @@
    "CC": [
     5.87,
     6.17
+   ],
+   "AA": [
+    1.75,
+    2,
+    "estimate from Wikipedia, not an expert rating (left-wing to far-left)",
+    "https://en.wikipedia.org/wiki/Adelante_Andaluc%C3%ADa_(2021)"
+   ],
+   "FV": [
+    2.5,
+    2,
+    "estimate from Wikipedia, not an expert rating (left-wing)",
+    "https://en.wikipedia.org/wiki/Valencian_Front"
    ]
   }
  },
@@ -1286,6 +1406,18 @@
    "PC": [
     2.92,
     3.45
+   ],
+   "SF": [
+    3,
+    3,
+    "estimate from Wikipedia, not an expert rating (centre-left to left-wing)",
+    "https://en.wikipedia.org/wiki/Sinn_F%C3%A9in"
+   ],
+   "DUP": [
+    7.5,
+    8.25,
+    "estimate from Wikipedia, not an expert rating (right-wing)",
+    "https://en.wikipedia.org/wiki/Democratic_Unionist_Party"
    ]
   }
  },
@@ -1355,7 +1487,7 @@
    ],
    "SR": [
     3.5,
-    5.88,
+    5.17,
     "estimate from Wikipedia, not an expert rating (centre-left)",
     "https://en.wikipedia.org/wiki/A_Just_Russia"
    ],

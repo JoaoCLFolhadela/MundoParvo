@@ -60,18 +60,23 @@ const ESTIMATES = JSON.parse(readFileSync('src/data/partyEstimates.json', 'utf8'
 const LEFT_RIGHT = { 'far-left': 1, 'left-wing': 2.5, 'centre-left': 3.5, centre: 5, 'centre-right': 6.5, 'right-wing': 7.5, 'far-right': 8.5 };
 const AUTHORITY = [
   [/neo-nazi|ultranationalism/, 9],
-  [/social conservatism|national conservatism|putinism|pro-lukashenko/, 8.5],
-  [/nationalism|right-wing populism/, 8],
+  [/social conservatism|national conservatism|christian right|putinism|pro-lukashenko/, 8.5],
+  // Nationalism on the left or of the civic or regional kind says nothing about authority
+  [/left-wing nationalism|civic nationalism|andalusian nationalism|fiscal conservatism/, undefined],
+  [/nationalism|right-wing populism|anti-immigration/, 8],
   [/left-conservatism|communism|marxism|statism|pan-slavism/, 7.5],
   [/liberal conservatism/, 5.5],
+  [/conservative liberalism/, 5],
   [/christian democracy/, 6.5],
   [/conservatism/, 7],
   [/social democracy/, 4],
-  [/democratic socialism|^liberalism/, 3],
+  [/democratic socialism|classical liberalism|right-libertarianism|^liberalism/, 3],
+  [/social liberalism/, 2.5],
+  [/progressivism|green politics|eco-socialism|feminism/, 2],
 ];
 const average = (list) => (list.length ? Math.round((list.reduce((a, n) => a + n, 0) / list.length) * 100) / 100 : null);
 function estimate({ position, ideology }) {
-  const economy = average(position.toLowerCase().split(/;| to /).map((w) => LEFT_RIGHT[w.trim()]).filter((n) => n !== undefined));
+  const economy = average(position.toLowerCase().replace(/center/g, 'centre').split(/;| to /).map((w) => LEFT_RIGHT[w.trim()]).filter((n) => n !== undefined));
   const society = average(ideology.map((i) => AUTHORITY.find(([re]) => re.test(i.toLowerCase()))?.[1]).filter((n) => n !== undefined));
   return economy === null || society === null ? null : [economy, society];
 }
