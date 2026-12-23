@@ -89,13 +89,16 @@ const BLOCKS = {
   Africa: list('DZA AGO BEN BWA BFA BDI CPV CMR CAF TCD COM COG COD CIV DJI EGY GNQ ERI SWZ ETH GAB GMB GHA GIN GNB KEN LSO LBR LBY MDG MWI MLI MRT MUS MAR MOZ NAM NER NGA RWA STP SEN SYC SLE SOM ZAF SSD SDN TZA TGO TUN UGA ZMB ZWE'),
 };
 
-/** Shares of world output told on the cards */
-const GROUPS = {
-  'China': ['CHN'],
-  'India and neighbours': BLOCKS['India (Subcontinent)'],
-  'All Asia': ['China', 'India (Subcontinent)', 'Japan', 'Other east Asia', 'West Asia'].flatMap((k) => BLOCKS[k]),
-  'Western Europe': [...Object.values(WEST_EUROPE_NAMED), ...BLOCKS.Other],
-  'United States': ['USA'],
+/** Largest economies told on the cards, by today's borders */
+const TOP = 10;
+const NAMES = {
+  BGD: 'Bangladesh', BRA: 'Brazil', CHN: 'China', DEU: 'Germany', EGY: 'Egypt', ESP: 'Spain', FRA: 'France',
+  GBR: 'United Kingdom', IDN: 'Indonesia', IND: 'India', IRN: 'Iran', ITA: 'Italy', JPN: 'Japan', NGA: 'Nigeria',
+  RUS: 'Russia', TUR: 'Turkey', UKR: 'Ukraine', USA: 'United States',
+};
+const nameOf = (iso) => {
+  if (!NAMES[iso]) throw new Error(`${iso} is now among the largest economies: add its name to NAMES`);
+  return NAMES[iso];
 };
 
 /** Maddison's table: year → row name → GDP */
@@ -201,7 +204,7 @@ function point(year, weights, extra) {
     city: nearest.c.n,
     cityKm: Math.round(nearest.km / 10) * 10,
     on: country?.properties.name ?? null,
-    share: Object.fromEntries(Object.entries(GROUPS).map(([k, members]) => [k, Math.round((members.reduce((t, iso) => t + (weights.get(iso) ?? 0), 0) / total) * 100)])),
+    top: [...weights].sort((a, b) => b[1] - a[1]).slice(0, TOP).map(([iso, w]) => [nameOf(iso), Number(((w / total) * 100).toFixed(1))]),
     ...extra,
   };
 }
@@ -215,7 +218,7 @@ const points = [
 // The sources change over between 1913 and 1950; say how far apart they sit
 const km = (a, b) => Math.round(geoDistance(a.at, b.at) * EARTH_KM);
 console.log(`Check: Maddison table vs Project database in 1950: ${km(point(1950, earlyWeights(1950)), point(1950, mpdWeights(1950)))} km apart`);
-for (const p of points) console.log(p.year, p.at.join(', '), `${p.depthKm} km down`, `${p.cityKm} km from ${p.city}`, p.on ?? 'sea', JSON.stringify(p.share));
+for (const p of points) console.log(p.year, p.at.join(', '), `${p.depthKm} km down`, `${p.cityKm} km from ${p.city}`, p.on ?? 'sea', p.top.map(([iso, v]) => `${iso} ${v}`).join(' '));
 
-await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), points }, null, 1) + '\n');
+await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), points: points.map(({ year, at, rough, top }) => ({ year, at, rough, top })) }) + '\n');
 console.log(`Wrote ${points.length} points to ${OUT.pathname}`);

@@ -10,8 +10,8 @@ const ALL_DOTS_AT = 2;
 /** Dates a hair apart in Central Asia: from afar the line passes them by, or it would only show as a scribble */
 const HUDDLED = new Set([1000, 1500, 1600, 1700]);
 
-/** Old gold for the distant past to dark ink for today */
-const inkAt = (t: number) => `rgb(${[[0xa8, 0x3a], [0x78, 0x22], [0x32, 0x12]].map(([a, b]) => Math.round(a + (b - a) * t)).join(' ')})`;
+/** Dark ink for the distant past to bright gold for today */
+const inkAt = (t: number) => `rgb(${[[0x4a, 0xf0], [0x2e, 0xb4], [0x1c, 0x2e]].map(([a, b]) => Math.round(a + (b - a) * t)).join(' ')})`;
 
 type Pt = [number, number];
 /** Pieces per leg, so ink and width can change along the way */
@@ -118,8 +118,13 @@ export function EconCentreLayer({ projection, k, active, onHover, onLeave, onPic
   const { line, pieces } = useMemo(() => {
     const via = dots.filter(({ p }) => !far || !HUDDLED.has(p.year) || p.year === active);
     const line = curve(via.map(({ x, y }): Pt => [x, y]));
-    const n = (via.length - 1) * PIECES;
-    return { line, pieces: Array.from({ length: n }, (_, i) => ({ d: draw(line.slice(i * 3, i * 3 + 4)), t: i / (n - 1) })) };
+    // Coloured by date, like the dots, also where the line skips some
+    const age = via.map(({ p }) => CENTRE.indexOf(p) / (CENTRE.length - 1));
+    const pieces = Array.from({ length: (via.length - 1) * PIECES }, (_, i) => {
+      const leg = Math.floor(i / PIECES);
+      return { d: draw(line.slice(i * 3, i * 3 + 4)), t: age[leg] + ((age[leg + 1] - age[leg]) * (i % PIECES)) / PIECES };
+    });
+    return { line, pieces };
   }, [dots, far, active]);
   const labels = useMemo(() => placeYears(shown, line, k), [shown, line, k]);
   const spotOf = (p: CentrePoint, el: Element) => {
@@ -129,9 +134,10 @@ export function EconCentreLayer({ projection, k, active, onHover, onLeave, onPic
   return (
     <g className="econ-centre">
       <path d={draw(line)} className="centre-casing" />
-      {/* Thin and golden at the start, bold and dark towards today */}
+      {pieces.map(({ d, t }, i) => <path key={i} d={d} className="centre-edge" style={{ '--w': `${2.6 + t * 2}px` } as CSSProperties} />)}
+      {/* Thin and dark at the start, bold and golden towards today */}
       {pieces.map(({ d, t }, i) => (
-        <path key={i} d={d} className="centre-line" style={{ stroke: inkAt(t), '--w': `${1.5 + t * 1.5}px` } as CSSProperties} />
+        <path key={i} d={d} className="centre-line" style={{ stroke: inkAt(t), '--w': `${1.4 + t * 1.6}px` } as CSSProperties} />
       ))}
       {/* Today is drawn last, so it is never buried */}
       {shown.map(({ p, x, y }) => {
@@ -160,8 +166,44 @@ export function EconCentreLayer({ projection, k, active, onHover, onLeave, onPic
   );
 }
 
-/** Share key, name on the card, and whether it is part of the row above */
-const SHARES: [string, string, boolean?][] = [['All Asia', 'Asia'], ['China', 'China', true], ['Western Europe', 'Western Europe'], ['United States', 'United States']];
+function ShareRows({ rows }: { rows: CentrePoint['top'] }) {
+  return (
+    <dl className="centre-shares">
+      {rows.map(([name, share]) => (
+        <Fragment key={name}>
+          <dt>{name}</dt>
+          {/* Bars are drawn against the year's largest economy, which always comes first */}
+          <i style={{ '--share': `${(share / rows[0][1]) * 100}%` } as CSSProperties} />
+          <dd>{Math.round(share)}%</dd>
+        </Fragment>
+      ))}
+    </dl>
+  );
+}
+
+/** The date's three largest economies; hover (or a tap on a phone) lays the whole top ten over the story. */
+function Shares({ p, more }: { p: CentrePoint; more: boolean }) {
+  const [open, setOpen] = useState(false);
+  const head = <span className="share-head">Share of world output{p.rough && ', rough estimate'}</span>;
+  if (!more) return <div>{head}<ShareRows rows={p.top.slice(0, 3)} /></div>;
+  return (
+    <div
+      className="centre-top"
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOpen(false); }}
+      onClick={(e) => { if ((e.nativeEvent as PointerEvent).pointerType !== 'mouse') setOpen((o) => !o); }}
+    >
+      <div className="share-line">{head}<button aria-expanded={open}>Top 10</button></div>
+      <ShareRows rows={p.top.slice(0, 3)} />
+      {open && (
+        <div className="centre-all">
+          <div className="share-line">{head}<button aria-expanded>Less</button></div>
+          <ShareRows rows={p.top} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** One date's story. The arrows walk through time, which also reaches dots that sit on top of each other. */
 export function EconCentreCard({ spot, pinned, onStep, onClose }: {
@@ -197,7 +239,7 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
           <>
             <p>Imagine every country pulling a point towards itself, as hard as its economy is big. The centre is where the pulls balance, so it moves as wealth moves.</p>
             <p>Countries sit around a globe, so the real balance point lies deep inside the Earth. Each dot marks the ground straight above. That is why the line runs so far north, even over empty sea.</p>
-            <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Dates before 1950 are rough estimates.</p>
+            <p>The big dot is today. Tap any dot for its story, and zoom in for more dates. Countries are by today's borders. Dates before 1950 are rough estimates, and there smaller countries get a slice of their region's output by population.</p>
             <p className="centre-source">
               Computed from <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" rel="noreferrer">Maddison</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD" target="_blank" rel="noreferrer">World Bank</a> figures
             </p>
@@ -210,16 +252,7 @@ export function EconCentreCard({ spot, pinned, onStep, onClose }: {
               {pinned && <button disabled={!after} onClick={() => after && onStep(after.year)}>{after && yearLabel(after.year)} ›</button>}
             </div>
             <p className="centre-why">{p.why}</p>
-            <dl className="centre-shares">
-              <dt className="share-head">Share of world output{p.rough && ', rough estimate'}</dt>
-              {SHARES.map(([key, name, part]) => (
-                <Fragment key={key}>
-                  <dt className={part ? 'part' : undefined}>{name}</dt>
-                  <i style={{ '--share': `${p.share[key]}%` } as CSSProperties} />
-                  <dd>{p.share[key] < 1 ? '<1%' : `${p.share[key]}%`}</dd>
-                </Fragment>
-              ))}
-            </dl>
+            <Shares p={p} more={pinned} />
           </>
         )}
         {pinned && (

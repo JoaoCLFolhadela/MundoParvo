@@ -1366,13 +1366,14 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 /* God mode: the world's economic centre through time (Economy) */
 .econ-centre path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.econ-centre .centre-casing { stroke: #fbf4e2; stroke-opacity: 0.55; stroke-width: calc(4.6px / var(--k, 1)); }
+.econ-centre .centre-casing { stroke: #fbf4e2; stroke-opacity: 0.5; stroke-width: calc(5.8px / var(--k, 1)); }
+.econ-centre .centre-edge { stroke: #2b1d12; stroke-width: calc(var(--w) / var(--k, 1)); }
 .econ-centre .centre-line { stroke-width: calc(var(--w) / var(--k, 1)); }
 .centre-dot { cursor: pointer; }
 .centre-dot .centre-hit { fill: transparent; }
-.centre-dot .centre-mark { stroke: #fbf4e2; stroke-width: 1.4; }
+.centre-dot .centre-mark { stroke: #fbf4e2; stroke-width: 1.6; }
 .centre-dot .centre-ring { fill: none; stroke: transparent; stroke-width: 1.6; }
-.centre-dot.now .centre-mark { fill: var(--bronze); stroke: #3a2614; stroke-width: 1.6; }
+.centre-dot.now .centre-mark { fill: #f0b42e; stroke: #3a2614; stroke-width: 1.6; }
 .centre-dot.now .centre-core { fill: #fff3cf; }
 .centre-dot.now .centre-ring { stroke: #fbf4e2; stroke-opacity: 0.8; }
 .centre-dot:hover .centre-mark, .centre-dot.active .centre-mark { fill: #7d1a10; stroke: #fff3cf; }
@@ -1388,30 +1389,37 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .centre-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.6rem 0.8rem 0.7rem; }
 .centre-card .centre-body p { color: var(--ink); font-size: 0.95rem; }
 /* Room for the longest story, so the card (and its arrows) stays put while stepping through time */
-.centre-card.docked .centre-body .centre-why { min-height: 5.2em; }
+.centre-card.docked .centre-body .centre-why { min-height: 5.8em; }
 .centre-when { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .centre-when b { font-family: var(--display); font-size: 1.45rem; line-height: 1.1; text-align: center; }
 .centre-when button { justify-self: start; padding: 0.4rem 0.1rem; font-family: var(--display); font-size: 0.76rem; font-weight: 600; color: #6b2a1d; background: none; border: 0; }
 .centre-when button:last-child { justify-self: end; }
 .centre-when button:hover { color: var(--ink); }
 .centre-when button:disabled { visibility: hidden; }
-.centre-shares { margin: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.2rem 0.6rem; font-size: 0.88rem; line-height: 1.25; }
+.centre-shares { margin: 0; display: grid; grid-template-columns: 7rem 1fr 2.2rem; align-items: center; gap: 0.22rem 0.6rem; font-size: 0.9rem; line-height: 1.25; }
 .centre-shares dt { color: var(--ink); }
 .centre-shares dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-.centre-shares .share-head { grid-column: 1 / -1; font-size: 0.78rem; color: var(--ink-soft); }
-.centre-shares .part { padding-left: 0.7rem; color: var(--ink-soft); }
-.centre-shares i { height: 7px; background: rgba(122,90,34,0.18); }
-.centre-shares i::before { content: ''; display: block; height: 100%; width: var(--share); background: #7d1a10; transition: width 0.25s ease; }
-.centre-shares .part + i::before { opacity: 0.55; }
+.centre-shares i { width: var(--share); height: 7px; background: #7d1a10; transition: width 0.25s ease; }
+.centre-card .share-head { font-size: 0.78rem; color: var(--ink-soft); }
+.share-line { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.15rem; }
+.share-line button { padding: 0; font-family: var(--display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #6b2a1d; background: none; border: 0; }
+.centre-top { position: relative; cursor: pointer; }
+/* The whole list, set tighter, takes the place of the story: title, year and arrows stay in reach */
+.centre-all { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-top: 6px; background: var(--parchment); }
+.centre-all .centre-shares { row-gap: 0; font-size: 0.86rem; line-height: 1.13; }
+.centre-all .centre-shares i { height: 6px; }
+.map-tooltip.centre-card span { font-style: normal; }
 .centre-card .centre-source { font-size: 0.8rem !important; }
 .centre-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.5rem; border-top: 1px solid rgba(122,90,34,0.35); }
 .centre-foot button, .centre-foot .landmark-wiki { align-self: auto; padding: 0.15rem 0; font-family: var(--display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: #6b2a1d; text-decoration: none; background: none; border: 0; }
 .centre-foot button:hover, .centre-foot .landmark-wiki:hover { text-decoration: underline; }
 @media (max-width: 700px) {
   .map-tooltip.centre-card.docked { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62dvh; }
-  .centre-card.docked .centre-body .centre-why { min-height: 3.9em; }
+  .centre-card.docked .centre-body .centre-why { min-height: 5em; }
   .centre-when button { padding: 0.65rem 0.4rem; font-size: 0.82rem; }
   .centre-foot button, .centre-foot .landmark-wiki { padding: 0.45rem 0; font-size: 0.74rem; }
+  .share-line button { font-size: 0.74rem; }
+  .centre-all { padding-top: 0; }
 }
 
 /* ---------- Rank and quiz ---------- */

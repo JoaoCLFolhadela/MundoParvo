@@ -6,15 +6,8 @@ export interface CentrePoint {
   year: number;
   /** Longitude and latitude of the spot straight above the true centre */
   at: [number, number];
-  /** How far under the ground the true centre lies */
-  depthKm: number;
-  /** Nearest large city of today, and how far it is */
-  city: string;
-  cityKm: number;
-  /** Country of today under the spot; null at sea */
-  on: string | null;
-  /** Per cent of world output */
-  share: Record<string, number>;
+  /** The ten largest economies, by today's borders, with their per cent of world output */
+  top: [string, number][];
   /** Early dates, built from broad regional estimates */
   rough?: boolean;
   why: string;
@@ -24,6 +17,7 @@ export interface CentrePoint {
 export const CENTRE: CentrePoint[] = data.points.map((p) => ({
   ...p,
   at: p.at as [number, number],
+  top: p.top as [string, number][],
   ...(notes as Record<string, Pick<CentrePoint, 'why' | 'source'>>)[p.year],
 }));
 
