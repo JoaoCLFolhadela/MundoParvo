@@ -52,15 +52,11 @@ export function makeClouds(canvas: HTMLCanvasElement) {
     const q = Math.sqrt((i + 0.5) / 30);
     return { x: Math.cos(a) * q * 0.62, y: Math.sin(a) * q * 0.68, q, s: 0.2 + r() * 0.14, puff: puffs[i % 4], flip: i % 2 ? 1 : -1 };
   }).sort((a, b) => a.q - b.q);
-  /** Left behind below as you climb out, at depth z */
-  const below = Array.from({ length: 49 }, (_, i) => ({
-    x: (i % 7 - 3 + (r() - 0.5) * 0.9) * 0.5,
-    y: (Math.floor(i / 7) - 3 + (r() - 0.5) * 0.9) * 0.56,
-    z: 0.15 + r() * 0.24,
-    s: 0.13 + r() * 0.17,
-    puff: puffs[(i * 5) % 4],
-    flip: r() < 0.5 ? -1 : 1,
-  })).sort((a, b) => a.z - b.z);
+  /** The last wisps on the way out. None in the middle, so the Earth folds in plain sight */
+  const parting = Array.from({ length: 22 }, (_, i) => {
+    const a = i * 2.4;
+    return { x: Math.cos(a), y: Math.sin(a), q: 0.34 + (i / 22) * 0.4, s: 0.2 + r() * 0.16, puff: puffs[(i * 5) % 4], flip: r() < 0.5 ? -1 : 1 };
+  });
 
   const puff = (img: HTMLCanvasElement, x: number, y: number, size: number, flip: number, alpha: number) => {
     if (alpha <= 0 || x + size < 0 || x - size > w || y + size < 0 || y - size > h) return;
@@ -79,12 +75,12 @@ export function makeClouds(canvas: HTMLCanvasElement) {
     draw(t: number, drift: number) {
       g.globalAlpha = 1;
       g.clearRect(0, 0, w, h);
-      if (t <= 0 || t > 0.76) return;
+      if (t <= 0 || t > 0.78) return;
       // Puffs are sized by the longer side on tall phones, or they would leave gaps above and below
       const u = Math.max(w, h * 0.72);
 
       if (t < SWAP + 0.03) {
-        const lag = ramp(FULL - 0.05, SWAP, t);
+        const lag = ramp(FULL, SWAP, t);
         const rush = 1 + lag * lag * 5;
         for (const shadows of [true, false]) {
           if (shadows && rush > 1.6) continue;
@@ -103,15 +99,13 @@ export function makeClouds(canvas: HTMLCanvasElement) {
         }
       }
 
+      // Out the other side: the clouds keep moving the same way, outwards, and open around the Earth
       if (t > SWAP - 0.01) {
-        const climb = 0.37 + (t - SWAP) * 1.5;
-        const height = 0.13 * Math.exp(3.2 * climb);
-        const thin = 1 - ramp(0.58, 0.76, t);
-        for (const c of below) {
-          const d = height - c.z;
-          if (d <= 0.015) continue;
-          const scale = (u * 0.55) / d;
-          puff(c.puff, w / 2 + c.x * scale * 0.6 + Math.sin(drift / 6000 + c.z * 40) * u * 0.02, h / 2 + c.y * scale * 0.6, c.s * scale * 1.25, c.flip, ramp(0.015, 0.1, d) * thin);
+        const out = ramp(SWAP, 0.78, t);
+        const thin = 1 - ramp(0.6, 0.78, t);
+        for (const c of parting) {
+          const m = 1 + out * 2.4;
+          puff(c.puff, w / 2 + c.x * c.q * w * m, h / 2 + c.y * c.q * h * m, c.s * u * (1 + out * 1.3), c.flip, thin * 0.95);
         }
       }
 

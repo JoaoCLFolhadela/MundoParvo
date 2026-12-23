@@ -14,6 +14,8 @@ export interface SpaceViewProps {
   onHome: () => void;
 }
 
+/** From here on the craft and buttons are up */
+const THERE = 0.94;
 const DEG = Math.PI / 180;
 const HOME_TILT = 20 * DEG;
 const STARLINK_COLOUR = '#7db4ff';
@@ -124,12 +126,12 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > 0.98 && !drag && !live.current.picked) spin += dt * 0.00004;
+        if (t > THERE && !drag && !live.current.picked) spin += dt * 0.00004;
       }
 
       const nowAway = t > SWAP;
       if (nowAway !== away) live.current.onAway((away = nowAway));
-      const nowThere = t > 0.97;
+      const nowThere = t > THERE;
       if (nowThere !== there) {
         there = nowThere;
         setArrived(there);
@@ -141,8 +143,8 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       midY = middle - lift;
 
       globeAt.style.visibility = orbitsAt.style.visibility = away ? 'visible' : 'hidden';
-      box.style.backgroundColor = away ? skyAt(ramp(0.54, 0.7, t)) : 'transparent';
-      starsAt.style.opacity = String(ramp(0.6, 0.8, t));
+      box.style.backgroundColor = away ? skyAt(ramp(0.47, 0.64, t)) : 'transparent';
+      starsAt.style.opacity = String(ramp(0.54, 0.74, t));
       clouds.draw(t, wind);
       if (bar.current) {
         const show = t < FULL + 0.05 && flight.heading !== 'home';
@@ -153,12 +155,13 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
       }
 
       if (globe && away) {
-        const fold = smooth(ramp(0.64, 0.96, t));
+        // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
+        const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         const flat = flatMap();
         const shrink = 1 - 0.12 * ramp(SWAP, 0.7, t);
         globe.draw({
           fold,
-          cold: smooth(ramp(0.62, 0.92, t)),
+          cold: smooth(ramp(0.5, 0.8, t)),
           radius,
           halfWidth: flat.half * shrink,
           x: flat.x * (1 - fold),
@@ -169,7 +172,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
         const swarms = [];
         if (live.current.debris) swarms.push({ orbits: DEBRIS, colour: DEBRIS_COLOUR, size: 1.5 });
         if (live.current.starlink) swarms.push({ orbits: STARLINK, colour: STARLINK_COLOUR, size: 1.8 });
-        const spots = orbits.draw({ w, h, x: w / 2, y: midY, radius, turn, tilt, seconds, shown: ramp(0.95, 1, t) }, swarms, live.current.picked);
+        const spots = orbits.draw({ w, h, x: w / 2, y: midY, radius, turn, tilt, seconds, shown: ramp(0.86, 0.95, t) }, swarms, live.current.picked);
         // Names turn inwards at the screen's edge and beside an open card, and step apart when two craft meet
         const edge = w - 96 - (live.current.picked && w > 700 ? 300 : 0);
         const near = (a: typeof spots[number], b: typeof a) => a !== b && !b.hidden && Math.abs(a.x - b.x) < 90 && Math.abs(a.y - b.y) < 20;
@@ -191,7 +194,7 @@ export default function SpaceView({ flight, mapRef, onAway, onHome }: SpaceViewP
     // Drag to turn the Earth. Two fingers are a zoom, which SpaceGate handles.
     const down = (e: PointerEvent) => {
       if (!e.isPrimary) { drag = null; return; }
-      if (flight.t < 0.97 || (e.target as Element).closest('button, .space-card')) return;
+      if (flight.t < THERE || (e.target as Element).closest('button, .space-card')) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
       box.setPointerCapture(e.pointerId);
     };
