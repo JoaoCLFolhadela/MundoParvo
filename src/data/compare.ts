@@ -9,7 +9,10 @@ import { layerIndicator } from './trivia';
 
 export const canCompare = (mode: MapMode['id']) => !CUSTOM_MODES.has(mode);
 
-/** [second layer low, high][first layer low, high]. Both low has a colour of its own, so it never reads as "nothing". */
+/**
+ * The four corners of the blend, [second layer low, high][first layer low, high]; countries in between get the colours
+ * in between. Both low has a colour of its own, so it never reads as "nothing".
+ */
 export const PAIR_COLOURS = [
   ['#dcc27a', '#5a8db5'],
   ['#c8604a', '#56306a'],
@@ -98,6 +101,26 @@ const MIN_FOR_LINK = 10;
 /** Below this the two are not related in any way worth a line */
 const NO_LINK = 0.2;
 
+/** A country's shade: the four corner colours mixed by how far up each layer it stands (0 to 1). */
+function blend(tx: number, ty: number) {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
+  const [[ll, hl], [lh, hh]] = PAIR_COLOURS;
+  const mix = [0, 1, 2].map((i) => Math.round(
+    (channel(ll, i) * (1 - tx) + channel(hl, i) * tx) * (1 - ty) + (channel(lh, i) * (1 - tx) + channel(hh, i) * tx) * ty,
+  ));
+  return `rgb(${mix.join(',')})`;
+}
+
+/**
+ * Where a value stands among the others, 0 (lowest) to 1 (highest), by its place in the queue rather than its size,
+ * so a few giants don't leave everyone else the same shade. Equal values share a shade.
+ */
+function standing(values: number[]) {
+  const s = [...values].sort((a, b) => a - b);
+  const top = s.indexOf(s[s.length - 1]);
+  return (v: number) => (top ? s.indexOf(v) / top : 0.5);
+}
+
 /** The middle country's value: "high" is anything above it. */
 const middle = (values: number[]) => [...values].sort((a, b) => a - b)[Math.ceil(values.length / 2) - 1];
 
@@ -131,12 +154,14 @@ export function buildPair(data: IndicatorData, aKey: string, bKey: string): Pair
   const xMid = middle(xs);
   const yMid = middle(ys);
   const words = { x: wordsFor(aKey), y: wordsFor(bKey) };
+  const xStanding = standing(xs);
+  const yStanding = standing(ys);
   const xAxis = axis(xs);
   const yAxis = axis(ys);
   const points = both.map((d) => {
     const hx = sx * d.x > xMid ? 1 : 0;
     const hy = sy * d.y > yMid ? 1 : 0;
-    return { ...d, px: xAxis.at(sx * d.x), py: yAxis.at(sy * d.y), colour: PAIR_COLOURS[hy][hx], says: sentence(words.x[hx], words.y[hy]) };
+    return { ...d, px: xAxis.at(sx * d.x), py: yAxis.at(sy * d.y), colour: blend(xStanding(sx * d.x), yStanding(sy * d.y)), says: sentence(words.x[hx], words.y[hy]) };
   });
 
   const n = points.length;

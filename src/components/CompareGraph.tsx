@@ -145,13 +145,12 @@ export function CompareGraph({ pair, lit, onPick, onClose }: {
         {/* For the curious: taken on the graph's own scale, so it matches the line drawn */}
         {pair.r !== null && <small title="How closely the dots follow a straight line: 0 not at all, 1 exactly">R² {(pair.r ** 2).toFixed(2)}</small>}
       </p>
-      <p className="compare-read" aria-live="polite">
-        {shown
-          ? <><i style={{ background: shown.colour }} /><b>{shown.name}</b>: {shown.says}</>
-          : 'Each dot is a country'}
-      </p>
+      {shown && (
+        <p className="compare-read" aria-live="polite">
+          <i style={{ background: shown.colour }} /><b>{shown.name}</b>: {shown.says}
+        </p>
+      )}
       {pair.line && <p className="compare-warn">Correlation is not causation</p>}
-      {(pair.stretched.x || pair.stretched.y) && <p className="compare-note">Low values are spread out to be readable</p>}
     </div>
   );
 }
