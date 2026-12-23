@@ -1,11 +1,9 @@
-import { seeded } from './clouds';
 import type { Card } from './levels';
 
 /*
  * What circles the Earth. Tilts and lap times are the real ones; heights keep their real order but are drawn many
  * times higher, or everything would hug the ground (the ISS flies at 420 km, 7% of the way out from the centre).
- * Where each one is along its orbit is not live, and the Starlink and debris dots are a sample
- * (Dec 2026: about 11,100 Starlink satellites, about 40,000 tracked objects).
+ * Where each one is along its orbit is not live. Every other satellite is in layers/.
  * Figures: Wikipedia, Dec 2026; Hubble has been sinking and was at 470-475 km in 2026.
  */
 const DEG = Math.PI / 180;
@@ -52,17 +50,3 @@ export const FAMOUS: Craft[] = [
     orbit: orbit(1.42, 28.5 * DEG, 4.4, 2.6, 94),
   },
 ];
-
-const r = seeded(97);
-const TAU = Math.PI * 2;
-/** Starlink flies in shells, most of it tilted 43 or 53 degrees, so it bunches up north and south */
-export const STARLINK = Array.from({ length: 700 }, () => {
-  const s = r();
-  const tilt = s < 0.42 ? 53 : s < 0.85 ? 43 : s < 0.95 ? 70 : 97.6;
-  return orbit(1.4 + r() * 0.03, tilt * DEG, r() * TAU, r() * TAU, 94);
-});
-/** Debris sits at every height, much of it on orbits over the poles */
-export const DEBRIS = Array.from({ length: 450 }, () => {
-  const tilt = r() < 0.6 ? 74 + r() * 28 : 25 + r() * 50;
-  return orbit(1.12 + r() ** 1.4 * 0.5, tilt * DEG, r() * TAU, r() * TAU, 90 + r() * 25);
-});

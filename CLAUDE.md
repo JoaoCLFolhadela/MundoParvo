@@ -43,6 +43,10 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
 
+## View from space (`src/space/`)
+
+`SpaceGate` ships with the map and only listens; the rest loads on the first zoom past the whole world. `SpaceView` draws the stops (`levels.ts`, `flight.ts`). What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk, one WebGL point each), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`).
+
 ## Country data (`src/data/`)
 
 - `countries/<slug>/meta.ts` loads with the map (keep it small). `index.ts` and the section files load only on hover or click. `data/index.ts` finds folders by itself.

@@ -1,4 +1,4 @@
-import { FAMOUS, type Orbit, type Vec } from './craft';
+import { FAMOUS, type Vec } from './craft';
 
 export interface Look {
   w: number;
@@ -27,7 +27,7 @@ export function makeOrbits(canvas: HTMLCanvasElement) {
       canvas.height = Math.round(h * dpr);
     },
     /** Draws a frame and says where each famous craft now is, in FAMOUS order. */
-    draw(look: Look, swarms: { orbits: Orbit[]; colour: string; size: number }[], picked: string | null): Spot[] {
+    draw(look: Look, picked: string | null): Spot[] {
       const { w, h, x, y, radius, turn, tilt, seconds, shown } = look;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
@@ -49,18 +49,6 @@ export function makeOrbits(canvas: HTMLCanvasElement) {
       g.arc(x, y, radius * 1.22, 0, Math.PI * 2);
       g.arc(x, y, radius * 0.995, 0, Math.PI * 2, true);
       g.fill();
-
-      for (const { orbits, colour, size } of swarms) {
-        g.fillStyle = colour;
-        for (const o of orbits) {
-          const a = o.start + seconds * o.speed;
-          const [c, s] = [Math.cos(a) * o.r, Math.sin(a) * o.r];
-          const [px, py, pz] = view([o.p[0] * c + o.q[0] * s, o.p[1] * c + o.q[1] * s, o.p[2] * c + o.q[2] * s]);
-          if (pz < 0 && px * px + py * py < 1) continue;
-          g.globalAlpha = shown * (pz < 0 ? 0.4 : 0.9);
-          g.fillRect(x + px * radius - size / 2, y - py * radius - size / 2, size, size);
-        }
-      }
 
       const spots = FAMOUS.map(({ id, orbit: o }) => {
         const p = view(o.p);
