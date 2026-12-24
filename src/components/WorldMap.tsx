@@ -144,7 +144,10 @@ function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number
   const { s } = viewBoxFit(rect, true);
   const key = svg.closest('.stage')?.querySelector('.mode-key')?.getBoundingClientRect();
   const top = key?.height ? Math.max(0, key.bottom - rect.top + LEGEND_GAP) : 0;
-  return [[0, -top / s], [WIDTH, HEIGHT + PHONE_MENU / s]];
+  // The Atlas and Original menus stand taller than the dock and its list, so they are measured too
+  const menu = svg.closest('.stage')?.querySelector('.menu-atlas, .menu-classic')?.getBoundingClientRect();
+  const bottom = menu?.height ? rect.bottom - menu.top + LEGEND_GAP : PHONE_MENU;
+  return [[0, -top / s], [WIDTH, HEIGHT + bottom / s]];
 }
 
 /**
@@ -465,7 +468,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
     </button>
   ));
   const list = layers.length > 0 && (
-    <LayerList key={browsed} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+    <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
   );
   const extra = browsed ? extras[browsed] : null;
   /** A category's state in any menu: the one on show, or one with something on the map */
