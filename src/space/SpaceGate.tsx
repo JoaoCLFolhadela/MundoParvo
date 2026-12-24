@@ -10,6 +10,8 @@ interface Props {
   viewRef: RefObject<SVGGElement | null>;
   /** The longitude in the middle of the map */
   mapCentre: number;
+  /** The map is showing its night lights */
+  night: boolean;
   /** The map is as far out as it goes */
   atEdge: () => boolean;
   /** The map is out of sight, behind the clouds or in space */
@@ -20,7 +22,7 @@ interface Props {
  * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
  * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
  */
-export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props) {
+export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   /** This device can't draw space, so the map simply stops at its farthest */
@@ -128,6 +130,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
           flight={trip}
           mapRef={viewRef}
           mapCentre={mapCentre}
+          night={night}
           onAway={onAway}
           onHome={() => {
             broken.current = trip.failed;

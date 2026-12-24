@@ -28,6 +28,8 @@ export interface SpaceViewProps {
   mapRef: RefObject<SVGGElement | null>;
   /** The longitude in the middle of the flat map */
   mapCentre: number;
+  /** The flat map is showing its night lights */
+  night: boolean;
   onAway: (away: boolean) => void;
   onHome: () => void;
 }
@@ -58,7 +60,7 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -144,6 +146,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     let wind = 0;
     let seconds = 0;
     let spin = 0;
+    /** How far the night lights have come on, 0–1 */
+    let dusk = mapNight ? 1 : 0;
     let turn = 10 * DEG;
     let tilt = HOME_TILT;
     /** Half the width of a level drawn as a disc, and as a ball */
@@ -392,8 +396,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
         const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit * lens;
+        const lamps = layers.current?.night ?? mapNight;
+        dusk += ((lamps ? 1 : 0) - dusk) * (flight.still ? 1 : 1 - Math.exp(-dt / 220));
+        if (Math.abs((lamps ? 1 : 0) - dusk) < 0.005) dusk = lamps ? 1 : 0;
         globe.draw({
           fold,
+          // The flat sheet matches the map below it, whatever was switched out here: dark if that is dark, else day
+          night: mapNight ? Math.max(dusk, 1 - ramp(0.5, 0.8, t)) : dusk * ramp(0.5, 0.8, t),
           cold: smooth(ramp(0.5, 0.8, t)),
           radius: radius * size,
           halfWidth: flat.half * 0.86 * size,
@@ -507,7 +516,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       box.removeEventListener('pointerup', up);
       box.removeEventListener('pointercancel', up);
     };
-  }, [flight, mapRef, mapCentre]);
+  }, [flight, mapRef, mapCentre, mapNight]);
 
   useEffect(() => {
     if (!picked) return;
@@ -563,7 +572,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
       </div>
-      <Layers ref={layers} atEarth={home} arrived={arrived} busy={picked !== null} onOpen={() => setPicked(null)} />
+      <Layers ref={layers} atEarth={home} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (
