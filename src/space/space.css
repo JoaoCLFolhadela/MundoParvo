@@ -30,6 +30,8 @@
 
 .space-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 1rem; font-size: 1rem; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; }
 .space-btn:hover { border-color: var(--sp-cyan); }
+/* The same engraved capitals as the buttons on Earth. The layer switches (aria-pressed) keep plain text, to fit their menu */
+.space-view .space-btn:not([aria-pressed]) { font-family: var(--display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .space-btn i { flex: none; width: 8px; height: 8px; border-radius: 50%; opacity: 0.45; }
 .space-btn[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-btn[aria-pressed='true'] i { opacity: 1; }

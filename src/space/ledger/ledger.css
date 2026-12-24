@@ -56,7 +56,8 @@
 .sl-tiles > div { display: flex; flex-direction: column; padding: 0.45rem 0.5rem; border: 1px solid var(--sp-line); border-radius: 4px; background: rgba(20,40,80,0.35); }
 .sl-tiles span { font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-soft); }
 .sl-tiles b { font-size: 1.2rem; line-height: 1.2; }
-.sl-tiles small { font-size: 0.82rem; font-style: italic; color: var(--sp-cyan); }
+.sl-tiles .laurel { align-self: flex-start; margin-top: 0.2rem; }
+.sl-tiles .laurel.podium { margin-top: 0.6rem; }
 
 .sl-window { position: relative; display: flex; flex-direction: column; overflow: hidden; width: min(640px, 94vw); height: min(680px, 90vh); color: var(--sp-ink); font-family: var(--body); line-height: 1.35; background: linear-gradient(180deg, #0a1530, #050a18 40%); border: 1px solid var(--sp-cyan); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
 .sl-window .window-head { border-bottom: 0; padding-right: 3rem; }
@@ -156,9 +157,10 @@
 .sl-sources li { padding: 0.35rem 0; border-bottom: 1px dotted rgba(169,189,219,0.28); }
 .sl-sources a { display: block; color: var(--sp-cyan); }
 .sl-sources span { font-size: 0.9rem; color: var(--sp-soft); }
-.space-ledger footer { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 1rem; border-top: 1px solid var(--sp-line); font-size: 0.9rem; font-style: italic; color: var(--sp-soft); }
-.space-ledger footer button { min-height: 40px; padding: 0 0.4rem; font-size: 1rem; }
-.space-ledger footer button[aria-pressed='true'] { color: var(--sp-cyan); }
+.space-ledger footer { display: flex; justify-content: center; padding: 0.35rem 1rem; border-top: 1px solid var(--sp-line); }
+.space-ledger footer button { display: flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0 0.9rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-ink); border: 1px solid var(--sp-line); border-radius: 4px; }
+.space-ledger footer button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.space-ledger footer button[aria-pressed='true'] { color: var(--sp-cyan); border-color: var(--sp-cyan); }
 
 @media (max-width: 700px) {
   .space-view.with-ledger { right: 0; }

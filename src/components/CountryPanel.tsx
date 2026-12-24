@@ -1072,7 +1072,6 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
                 Sources
               </button>
-              <span className="updated"><span className="updated-word">Reviewed </span>{country.updated}</span>
             </footer>
           </>
         )}

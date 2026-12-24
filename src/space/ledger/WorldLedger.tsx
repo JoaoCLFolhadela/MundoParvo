@@ -4,6 +4,7 @@ import { Blocks, Picture } from './Blocks';
 import { Score } from './Life';
 import { PlanetWindow } from './PlanetWindow';
 import { FIGURES, TILES, rankOf } from './planets';
+import { RankLaurel } from '../../components/RankLaurel';
 import type { TabId, WorldLedger as Ledger } from './types';
 import './ledger.css';
 
@@ -46,7 +47,7 @@ function Overview({ world }: { world: Ledger }) {
             <div key={t.key}>
               <span>{t.label}</span>
               <b>{t.value(f)}</b>
-              <small>{rankOf(f, t)}</small>
+              <RankLaurel {...rankOf(f, t)} />
             </div>
           ))}
         </div>
@@ -118,6 +119,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               {sources ? (
                 <section className="sl-block">
                   <h3>Sources</h3>
+                  <p className="sl-small sl-reviewed">Reviewed {world.updated}</p>
                   <p className="sl-small">The habitability score is our own judgement, out of 100, of how well a place suits life as we know it. It is not a measurement, nor the chance that anything lives there.</p>
                   <ul className="sl-sources">{world.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a><span>{s.for}</span></li>)}</ul>
                 </section>
@@ -136,8 +138,10 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               )}
             </div>
             <footer>
-              <button aria-pressed={sources} onClick={() => setSources(!sources)}>Sources</button>
-              <span>Reviewed {world.updated}</span>
+              <button aria-pressed={sources} onClick={() => setSources(!sources)}>
+                <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
+                Sources
+              </button>
             </footer>
           </>
         )}
