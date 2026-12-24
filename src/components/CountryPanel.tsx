@@ -53,15 +53,20 @@ function RankTag({ indicator }: { indicator: string }) {
 /** A ledger line: name, value and world rank. Year, notes and source live in the Sources view. */
 function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number } }) {
   const value = convertText(stat.value, useMoney());
-  // Grid: seal | name (rank beneath it) | value
+  const iso3 = useContext(CountryCode);
+  const data = useIndicators();
+  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3) : null);
+  // The medal follows the name's last word, and wraps with it rather than alone
+  const cut = stat.label.lastIndexOf(' ') + 1;
+  // Grid: seal | name and rank | value
   return (
     <div className="stat">
       {/* A row with no figure has no source to grade */}
       {stat.value === 'No comparable figure' ? <span aria-hidden /> : <SourceDot c={stat.confidence} label={stat.label} />}
-      <span className="stat-label">{stat.label}</span>
+      <span className="stat-label">
+        {ranked ? <>{stat.label.slice(0, cut)}<span className="stat-end">{stat.label.slice(cut)}<RankLaurel rank={ranked.rank} of={ranked.of} /></span></> : stat.label}
+      </span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
-      {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>
-        : stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
     </div>
   );
 }
