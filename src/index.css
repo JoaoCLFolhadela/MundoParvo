@@ -147,8 +147,8 @@ button { font: inherit; cursor: pointer; }
 .close:hover { filter: brightness(1.25); }
 
 .panel-head {
-  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  padding: 0.8rem 2.8rem 0.6rem; text-align: center;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.8rem 2.8rem 0.7rem 1rem;
   border-bottom: 2px double var(--bronze-dark);
 }
 .crest {
@@ -158,13 +158,9 @@ button { font: inherit; cursor: pointer; }
   border: 3px solid var(--bronze); border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
   box-shadow: 0 0 0 2px var(--wood), 0 3px 6px rgba(0,0,0,0.35);
 }
-/* A thin rule fading out on each side of the medallion */
-.crest { position: relative; }
-.crest::before, .crest::after { content: ''; position: absolute; top: 50%; width: 84px; height: 1px; background: linear-gradient(90deg, transparent, var(--bronze-dark)); }
-.crest::before { right: calc(100% + 14px); }
-.crest::after { left: calc(100% + 14px); transform: scaleX(-1); }
 .crest img { width: 34px; height: 25px; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.06em; line-height: 1.15; color: var(--ink); }
+.native-name { margin: 0.1rem 0 0; font-style: italic; line-height: 1.25; color: var(--ink-soft); }
 
 .tabs { display: flex; gap: 3px; padding: 0.6rem 0.6rem 0; }
 .tabs button { flex: 1 1 0; min-width: 0; }
@@ -573,7 +569,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .tabs button { font-size: 0.6rem; letter-spacing: 0; padding-inline: 0.1rem; overflow: hidden; text-overflow: ellipsis; }
   .tabs { gap: 2px; padding-inline: 0.4rem; }
   .tabs button svg { display: none; }
-  .panel-head { gap: 0.25rem; padding: 0.55rem 2.6rem 0.45rem; }
+  .panel-head { padding: 0.6rem 2.8rem 0.5rem 0.7rem; }
   .crest { width: 44px; height: 44px; font-size: 1.5rem; }
   .panel-head h2 { font-size: 1.3rem; }
   .stat-line { flex-wrap: wrap; }

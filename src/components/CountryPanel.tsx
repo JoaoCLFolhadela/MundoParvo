@@ -832,7 +832,6 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
   const byLabel = (l: string) => all.find((s) => s.label === l);
   const p = country.politics;
   const facts: [string, string][] = [
-    ...(country.nativeName !== country.name ? [['Native name', country.nativeName] as [string, string]] : []),
     ['Capital', country.capital],
     [p.headOfGovernment.title, p.headOfGovernment.name],
     ['System', p.system],
@@ -855,7 +854,7 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
       </div>
       <dl className="overview-facts">
         {facts.map(([k, v]) => (
-          <div key={k}><dt>{k}</dt><dd>{k === 'Native name' ? v : brief(v)}</dd></div>
+          <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
         ))}
         <div><dt>Local time</dt><dd><ClockTag id={id} name={country.name} capital={country.capital} /></dd></div>
       </dl>
@@ -1001,7 +1000,10 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head" {...drag}>
           <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
-          <h2>{country?.name ?? fallbackName}</h2>
+          <div>
+            <h2>{country?.name ?? fallbackName}</h2>
+            {country && country.nativeName !== country.name && <p className="native-name">{country.nativeName}</p>}
+          </div>
         </header>
         {(country || fact) && (
           <div className="head-actions">
