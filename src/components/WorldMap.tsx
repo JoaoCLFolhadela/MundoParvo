@@ -129,6 +129,22 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
 const MAX_ZOOM = 512;
 /** Height of the phone's layer menu, in screen pixels */
 const PHONE_MENU = 210;
+/** Clear sea left between the phone's legend box and the north edge of the world, in screen pixels */
+const LEGEND_GAP = 8;
+
+/**
+ * How far a drag may go. On a phone the legend box lies over the top of the map and the layer menu over
+ * the bottom, so the world's edges can be pulled clear of both. The box is measured each time: its
+ * height changes with the layer.
+ */
+function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number, number]] {
+  const rect = svg.getBoundingClientRect();
+  if (window.innerWidth >= 700 || !god || !rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
+  const { s } = viewBoxFit(rect, true);
+  const key = svg.closest('.stage')?.querySelector('.mode-key')?.getBoundingClientRect();
+  const top = key?.height ? Math.max(0, key.bottom - rect.top + LEGEND_GAP) : 0;
+  return [[0, -top / s], [WIDTH, HEIGHT + PHONE_MENU / s]];
+}
 
 /**
  * Farthest zoom: 1 where the whole world already fits (wide screens), lower on a cropped phone view so
@@ -695,6 +711,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
   const [tiles, setTiles] = useState('');
   const densityRef = useRef(density);
   const narrowRef = useRef(narrow);
+  const godRef = useRef(god);
+  useEffect(() => {
+    godRef.current = god;
+  }, [god]);
   const transformRef = useRef(zoomIdentity);
   const refreshTiles = useCallback(() => {
     const svg = svgRef.current;
@@ -875,6 +895,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
+        if (e.sourceEvent) behaviour.translateExtent(panExtent(svgRef.current!, godRef.current));
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
         if (e.sourceEvent) {
           setBeltCard(null);
@@ -906,8 +927,9 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     if (!svg || !behaviour) return;
     const min = minZoomFor(svg);
     behaviour.scaleExtent([min, MAX_ZOOM]);
-    // On a phone the layer menu lies over the bottom of the map: let a drag lift the south clear of it
-    behaviour.translateExtent([[0, 0], [WIDTH, HEIGHT + (narrow && god ? PHONE_MENU / fitScale : 0)]]);
+    behaviour.translateExtent(panExtent(svg, god));
+    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them
+    if (!god) select(svg).call(behaviour.translateBy, 0, 0);
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
   }, [narrow, fitScale, god]);
 
