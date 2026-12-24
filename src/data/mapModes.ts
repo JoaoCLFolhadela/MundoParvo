@@ -35,11 +35,11 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
   /**
-   * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
+   * 'density' and 'night' are picture layers rather than a colour per country (see density.ts, scripts/fetch-night.mjs); 'religion' colours by faith (religion.ts);
    * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts);
    * 'zones' lays the world's time zone bands over the map (see timezones.ts); society maps paint one group per country (society.ts).
    */
-  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey | SocietyKey;
+  id: 'political' | 'density' | 'night' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey | SocietyKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -58,6 +58,7 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
   { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
+  { id: 'night', label: 'Night lights', category: 'people', icon: 'lamps' },
   { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
   { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
   { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
@@ -108,7 +109,7 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty', 'religiousFreedom']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'night', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty', 'religiousFreedom']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
