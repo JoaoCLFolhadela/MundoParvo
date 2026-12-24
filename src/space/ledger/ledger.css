@@ -19,7 +19,7 @@
 .sl-window .sl-close, .sl-close { position: absolute; right: 4px; top: 4px; z-index: 1; width: 44px; height: 44px; font-size: 1.6rem; line-height: 1; }
 .sl-wait { margin: 3rem 1rem; text-align: center; color: var(--sp-soft); }
 
-.space-ledger .panel-head { display: block; text-align: left; margin: 0; padding: 0.9rem 3rem 0.6rem 1.1rem; border: 0; background: none; }
+.space-ledger .panel-head { display: block; margin: 0; padding: 0.9rem 3rem 0.6rem 1.1rem; border: 0; background: none; }
 .space-ledger .panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-ink); text-shadow: 0 0 14px rgba(85,230,230,0.45); }
 .space-ledger .panel-head p { margin: 0; font-style: italic; color: var(--sp-soft); }
 
