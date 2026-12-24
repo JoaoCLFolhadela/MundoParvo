@@ -1,4 +1,5 @@
 // Stand-alone page for looking at the model (iss.html). Not part of the app.
+import './issCharts.css'
 import { fillTrends } from './issTrends'
 import { showIss } from './issViewer'
 

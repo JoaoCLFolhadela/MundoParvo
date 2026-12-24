@@ -9,15 +9,16 @@ import { FAR, FULL, SWAP, type Flight } from './flight';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
+import { onPhone } from './onPhone';
 import { drawStars, makeOrbits } from './orbits';
 import './space.css';
 
 // The long ledgers come only when one is opened
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
+// The station's model and its 3D library come only when it is visited
+const IssStation = lazy(() => import('./IssStation'));
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
-/** On a phone a ledger covers the whole view, so it waits to be asked for */
-const onPhone = () => window.matchMedia('(max-width: 700px), (max-height: 510px) and (pointer: coarse)').matches;
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
 const CLOSEST = [2.5, 2.5, 4].map(Math.log);
 
@@ -73,6 +74,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   /** The world whose ledger is open */
   const [ledger, setLedger] = useState<string | null>(null);
   const closeLedger = useCallback(() => setLedger(null), []);
+  /** Up close at the space station */
+  const [station, setStation] = useState(false);
+  const leaveStation = useCallback(() => setStation(false), []);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
   /** The planet or moon that was pressed, on the way there */
@@ -85,9 +89,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const layers = useRef<LayersHandle>(null);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, ledger, onAway, onHome });
+  const live = useRef({ picked, ledger, station, onAway, onHome });
   useEffect(() => {
-    live.current = { picked, ledger, onAway, onHome };
+    live.current = { picked, ledger, station, onAway, onHome };
   });
 
   useEffect(() => {
@@ -289,7 +293,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > THERE && !drag && !live.current.picked && !live.current.ledger) {
+        if (t > THERE && !drag && !live.current.picked && !live.current.ledger && !live.current.station) {
           if (t < 3) spin += dt * 0.00004;
           turning += dt / 1000;
           if (t > 1.5 || !flight.grounded) yaw += dt * 0.00002;
@@ -306,7 +310,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (nowThere !== there) {
         there = nowThere;
         setArrived(there);
-        if (!there) { setPicked(null); setLedger(null); }
+        if (!there) { setPicked(null); setLedger(null); setStation(false); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -315,6 +319,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         setLevel(stop);
         setPicked(null);
         setLedger(null);
+        setStation(false);
       }
       if (Math.abs(deep - (rested ?? deep)) > 0.5) rested = null;
       const nowRests = Math.abs(deep - stop) < 0.05;
@@ -547,7 +552,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const drawn = (c: Card) => (level === 1 && 'days' in c) || (level === 2 && c.id !== 'voyager') || level === 4;
   /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card */
   const pick = (id: string) => {
-    if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
+    if (!level && id === 'iss') { setPicked(null); setStation(true); }
+    else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level === 1 && LEDGERS.has(id)) fly(id, null);
     else if (!level && LEDGERS.has(id)) setLedger(id);
@@ -561,7 +567,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   });
   return (
     <>
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}`}>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
@@ -600,6 +606,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       </div>
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
+    {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}
     </>
   );
 }
