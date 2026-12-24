@@ -40,7 +40,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 ## Country ledger (`components/CountryPanel.tsx`)
 
-`CountryPanel` (end of file) has a header (flag, clock and sea-zone pills, trends button, fact of the day), five tabs and a Sources button. With no tab open it shows `OverviewView` (six tiles).
+`CountryPanel` (end of file) has a header (flag, clock pill, trends button, fact of the day), five tabs and a Sources button. With no tab open it shows `OverviewView` (six tiles; `RealmCard` is land plus sea zone, `realmOf` in `data/eez.ts`).
 
 | Tab | View | Data |
 |-----|------|------|
