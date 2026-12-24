@@ -15,6 +15,7 @@ import type { Source } from '../data/types';
 /** One thing the app shows and where it comes from. */
 type Row = [what: string, ...sources: Source[]];
 
+const NIGHT_SOURCE = { name: 'NASA Earth Observatory, Black Marble 2016', url: 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/' };
 const NATURAL_EARTH: Source = { name: 'Natural Earth', url: 'https://www.naturalearthdata.com' };
 const WIKIPEDIA: Source = { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org' };
 
@@ -81,6 +82,7 @@ export function AppSources() {
     if (id === 'political') return NATURAL_EARTH;
     if (id === 'zones') return ZONES_SOURCE;
     if (id === 'density') return { ...DENSITY_SOURCE, name: `${DENSITY_SOURCE.name}, CC BY 4.0` };
+    if (id === 'night') return NIGHT_SOURCE;
     if (id === 'religion') return religion?.source;
     if (id === 'powerMix') return energy?.mix.source;
     if (id === 'reactors') return energy?.nuclear.source;

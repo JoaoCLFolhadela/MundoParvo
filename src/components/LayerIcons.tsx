@@ -182,6 +182,14 @@ const ICONS = {
     </>
   ),
   // Settlements thick in the middle, thinning outwards
+  lamps: (
+    <>
+      {/* A crescent moon over three towers with their windows lit */}
+      <path d="M17.6 2.6a5.2 5.2 0 1 0 3.9 7.9 4.4 4.4 0 0 1-3.9-7.9z" />
+      <path d="M2.5 21V11h5v10zm6.5 0V7.6L11.5 5 14 7.6V21zm6.5 0v-7.5h6V21z" />
+      <path d="M4 13h2v1.6H4zm0 3.4h2V18H4zm6.5-6.8h2v1.7h-2zm0 4h2v1.7h-2zm0 4h2v1.7h-2zm6.3-2h3.4v1.7h-3.4z" fill="var(--icon-cut)" stroke="none" />
+    </>
+  ),
   dots: (
     <>
       <circle cx="12" cy="12" r="2.4" />

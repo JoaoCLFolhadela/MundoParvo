@@ -24,7 +24,8 @@
     "diet": "node scripts/fetch-diet.mjs",
     "trends": "node scripts/fetch-trends.mjs",
     "econcentre": "node scripts/fetch-econ-centre.mjs",
-    "stars": "node scripts/fetch-stars.mjs"
+    "stars": "node scripts/fetch-stars.mjs",
+    "night": "node scripts/fetch-night.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",

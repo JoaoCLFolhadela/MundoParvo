@@ -14,20 +14,20 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 - `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number; the first three stops can also be looked at closer (a magnification, `room` in `SpaceView`) before the zoom moves on. `SpaceView.tsx` draws each frame, places the names and shows the cards.
 - `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`; pressing a planet or moon flies straight to its close-up.
-- Drawing: `globe.ts` (Earth), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
+- Drawing: `globe.ts` (Earth, and its night lights), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
 - What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`). Shown only at the Earth itself (`atEarth`).
 - **World ledgers** (`ledger/`): a planet's or the Moon's counterpart of the country ledger, opened by pressing the planet, and by zooming in on it except on phones; only Mars so far. Overview plus Geography, Life, Satellites, Exploration, Stories. `WorldLedger.tsx` is the panel, `Blocks.tsx` the block kinds of `types.ts`, `planets.ts` the six figures and ranks for all eight, `habitability.ts` our own score (`Life.tsx` draws it; that it is ours is said only in Sources). As with countries, charts and comparisons with other worlds live in `PlanetWindow.tsx`, never in the ledger, and sentences open on a press, `worlds/<id>.ts` the content, `photos/<id>/` public domain photos (a `Photo` without `src` is a placeholder). To add one: its `worlds/` file and its id in `LEDGERS` in `SpaceView.tsx`; the Moon also needs overview tiles of its own.
 - Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
 
 ## World map (`components/WorldMap.tsx`)
 
-In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's legend box) with `LayerDock` (its category seals and pop-up layer list; a seal is just the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
+In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu in three looks picked in Settings, `hooks/useLayersMenu.ts`: `LayerDock` seals, the default, Atlas and Original, for João to compare; one `LayerList` and one set of legend pieces serve all; a category's icon is the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
 
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
-- **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,eez,timezones,stars}.mjs` draw layers ahead of time and must use the same turn.
+- **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,night,eez,timezones,stars}.mjs` draw layers ahead of time and must use the same turn.
 - **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
 - **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
-- **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts).
+- **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts). `night` is the other picture layer (`scripts/fetch-night.mjs`), also a switch among the space layers.
 - **Compare two layers**: `data/compare.ts`, `components/CompareBar.tsx`, `CompareGraph.tsx`.
 - **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
 
@@ -64,9 +64,9 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - Money is written in euros (`€309 bn`); `data/money.ts` converts the text to the visitor's currency.
 - The hover card must show the same figure as the ledger (`data/ledgerStats.ts`, linked by a stat's `indicator`).
 
-## ISS model (`src/space/iss*`)
+## ISS (`src/space/iss*`)
 
-Our own Three.js model of the station with trend and money charts, on its own dev page (`npm run dev`, `/iss.html`). The app does not import it yet. `iss.ts` is the model, `issViewer.ts` the scene, `issTrends.ts` / `issMoney*.ts` the charts and their sources.
+Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Three.js): the model with its ledger beside it, on phones behind a button. The model is NASA's, slimmed by `scripts/blender-iss.py` into `public/space/iss.glb`; `issModel.ts` names its parts from our own simple model (`iss.ts`, also the fallback) and docks that model's visiting ships to it. Charts live in the Trends window (`issTrends.ts`, `issMoney*.ts`, `issCharts.css`); sources in the ledger's Sources tab. `npm run dev` + `/iss.html` shows the model alone.
 
 ## Rules that are easy to break
 

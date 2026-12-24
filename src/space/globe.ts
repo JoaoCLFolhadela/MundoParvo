@@ -41,7 +41,8 @@ void main() {
 const FRAGMENT = `
 precision highp float;
 uniform sampler2D picture, northCap, southCap;
-uniform float fold, cold;
+uniform float fold, cold, night;
+uniform sampler2D lamps;
 varying vec2 uv, cap;
 varying float facing, north;
 void main() {
@@ -56,6 +57,14 @@ void main() {
   blue = mix(blue, vec3(.25, .62, .8), m.b * .4);
   blue = mix(blue, vec3(.33, .9, .9), m.g);
   vec3 c = mix(warm, blue, cold);
+  if (night > 0.) {
+    // The sun down: dark land and sea, faint coasts and borders, and the lamps
+    vec3 dark = mix(vec3(.012, .022, .05), vec3(.07, .1, .17), m.r);
+    dark = mix(dark, vec3(.3, .42, .65), max(m.g * .45, m.b * .3));
+    float l = texture2D(lamps, uv).r;
+    dark = mix(dark, mix(vec3(.84, .5, .2), vec3(1., .95, .8), l), min(1., pow(l, .7) * 1.15));
+    c = mix(c, dark, night);
+  }
   float edge = 1. - clamp(facing, 0., 1.);
   c *= 1. - fold * .35 * edge;
   c += vec3(.33, .8, 1.) * pow(edge, 4.) * .7 * fold * cold;
@@ -67,6 +76,8 @@ export interface Pose {
   fold: number;
   /** 0 the map's colours, 1 the colours of space */
   cold: number;
+  /** 0–1: the sun goes down and the lamps come on */
+  night: number;
   /** All in screen points, the centre measured from the middle of the screen */
   radius: number;
   halfWidth: number;
@@ -246,12 +257,37 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
     // The picture now lives on the graphics chip: give its memory back
     from.width = from.height = 0;
   }
+  // The lamps' picture is only fetched if they are ever switched on; a single black dot stands in until then
+  const lamps = gl.createTexture();
+  const hang = (from: TexImageSource | Uint8Array) => {
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, lamps);
+    if (from instanceof Uint8Array) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, from);
+    else {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, from);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, from instanceof Uint8Array ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (crisp && !(from instanceof Uint8Array)) gl.texParameterf(gl.TEXTURE_2D, crisp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(crisp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  };
+  hang(new Uint8Array(3));
+  gl.uniform1i(gl.getUniformLocation(program, 'lamps'), 3);
+  let asked = false;
+  const light = () => {
+    if (asked) return;
+    asked = true;
+    const image = new Image();
+    image.onload = () => hang(image);
+    image.src = `${import.meta.env.BASE_URL}night/globe${size === 4096 ? '' : '-small'}.jpg`;
+  };
   gl.enable(gl.DEPTH_TEST);
   progress(0.95);
   await wait();
 
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
+  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), night: u('night'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
   let w = 1;
   let h = 1;
   return {
@@ -269,6 +305,8 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
       gl.uniform2f(at.centre, p.x, -p.y);
       gl.uniform1f(at.fold, p.fold);
       gl.uniform1f(at.cold, p.cold);
+      gl.uniform1f(at.night, p.night);
+      if (p.night > 0) light();
       gl.uniform1f(at.radius, p.radius);
       gl.uniform1f(at.spread, p.halfWidth);
       gl.uniform1f(at.lon, p.lon);

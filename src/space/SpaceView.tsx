@@ -9,15 +9,16 @@ import { FAR, FULL, SWAP, type Flight } from './flight';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
+import { onPhone } from './onPhone';
 import { drawStars, makeOrbits } from './orbits';
 import './space.css';
 
 // The long ledgers come only when one is opened
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
+// The station's model and its 3D library come only when it is visited
+const IssStation = lazy(() => import('./IssStation'));
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
-/** On a phone a ledger covers the whole view, so it waits to be asked for */
-const onPhone = () => window.matchMedia('(max-width: 700px), (max-height: 510px) and (pointer: coarse)').matches;
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
 const CLOSEST = [2.5, 2.5, 4].map(Math.log);
 
@@ -27,6 +28,8 @@ export interface SpaceViewProps {
   mapRef: RefObject<SVGGElement | null>;
   /** The longitude in the middle of the flat map */
   mapCentre: number;
+  /** The flat map is showing its night lights */
+  night: boolean;
   onAway: (away: boolean) => void;
   onHome: () => void;
 }
@@ -57,7 +60,7 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -71,6 +74,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   /** The world whose ledger is open */
   const [ledger, setLedger] = useState<string | null>(null);
   const closeLedger = useCallback(() => setLedger(null), []);
+  /** Up close at the space station */
+  const [station, setStation] = useState(false);
+  const leaveStation = useCallback(() => setStation(false), []);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
   /** The planet or moon that was pressed, on the way there */
@@ -83,9 +89,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   const layers = useRef<LayersHandle>(null);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, ledger, onAway, onHome });
+  const live = useRef({ picked, ledger, station, onAway, onHome });
   useEffect(() => {
-    live.current = { picked, ledger, onAway, onHome };
+    live.current = { picked, ledger, station, onAway, onHome };
   });
 
   useEffect(() => {
@@ -140,6 +146,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     let wind = 0;
     let seconds = 0;
     let spin = 0;
+    /** How far the night lights have come on, 0–1 */
+    let dusk = mapNight ? 1 : 0;
     let turn = 10 * DEG;
     let tilt = HOME_TILT;
     /** Half the width of a level drawn as a disc, and as a ball */
@@ -285,7 +293,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > THERE && !drag && !live.current.picked && !live.current.ledger) {
+        if (t > THERE && !drag && !live.current.picked && !live.current.ledger && !live.current.station) {
           if (t < 3) spin += dt * 0.00004;
           turning += dt / 1000;
           if (t > 1.5 || !flight.grounded) yaw += dt * 0.00002;
@@ -302,7 +310,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (nowThere !== there) {
         there = nowThere;
         setArrived(there);
-        if (!there) { setPicked(null); setLedger(null); }
+        if (!there) { setPicked(null); setLedger(null); setStation(false); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -311,6 +319,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         setLevel(stop);
         setPicked(null);
         setLedger(null);
+        setStation(false);
       }
       if (Math.abs(deep - (rested ?? deep)) > 0.5) rested = null;
       const nowRests = Math.abs(deep - stop) < 0.05;
@@ -387,8 +396,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
         const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit * lens;
+        const lamps = layers.current?.night ?? mapNight;
+        dusk += ((lamps ? 1 : 0) - dusk) * (flight.still ? 1 : 1 - Math.exp(-dt / 220));
+        if (Math.abs((lamps ? 1 : 0) - dusk) < 0.005) dusk = lamps ? 1 : 0;
         globe.draw({
           fold,
+          // The flat sheet matches the map below it, whatever was switched out here: dark if that is dark, else day
+          night: mapNight ? Math.max(dusk, 1 - ramp(0.5, 0.8, t)) : dusk * ramp(0.5, 0.8, t),
           cold: smooth(ramp(0.5, 0.8, t)),
           radius: radius * size,
           halfWidth: flat.half * 0.86 * size,
@@ -502,7 +516,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       box.removeEventListener('pointerup', up);
       box.removeEventListener('pointercancel', up);
     };
-  }, [flight, mapRef, mapCentre]);
+  }, [flight, mapRef, mapCentre, mapNight]);
 
   useEffect(() => {
     if (!picked) return;
@@ -538,7 +552,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   const drawn = (c: Card) => (level === 1 && 'days' in c) || (level === 2 && c.id !== 'voyager') || level === 4;
   /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card */
   const pick = (id: string) => {
-    if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
+    if (!level && id === 'iss') { setPicked(null); setStation(true); }
+    else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level === 1 && LEDGERS.has(id)) fly(id, null);
     else if (!level && LEDGERS.has(id)) setLedger(id);
@@ -552,12 +567,12 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   });
   return (
     <>
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}`}>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
       </div>
-      <Layers ref={layers} atEarth={home} arrived={arrived} busy={picked !== null} onOpen={() => setPicked(null)} />
+      <Layers ref={layers} atEarth={home} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (
@@ -591,6 +606,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       </div>
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
+    {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}
     </>
   );
 }
