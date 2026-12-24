@@ -1,7 +1,8 @@
 // A starry scene that shows the ISS model: drag to turn, pinch or scroll to zoom, tap a part for its name.
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { buildIss, type IssPart } from './iss'
+import type { IssPart } from './iss'
+import { loadIss } from './issModel'
 
 function stars(count: number) {
   const positions = new Float32Array(count * 3)
@@ -20,7 +21,11 @@ function stars(count: number) {
   return new THREE.Points(geometry, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true }))
 }
 
-export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null) => void) {
+export function showIss(
+  canvas: HTMLCanvasElement,
+  onPick: (part: IssPart | null) => void,
+  onReady?: (parts: IssPart[]) => void,
+) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -34,9 +39,7 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
   earthshine.position.set(-20, -80, 10)
   scene.add(sun, earthshine, new THREE.AmbientLight(0x8a93a8, 1))
 
-  const station = buildIss()
-  const centre = new THREE.Box3().setFromObject(station).getCenter(new THREE.Vector3())
-  station.position.sub(centre)
+  const station = new THREE.Group() // empty until the model has come
   const pivot = new THREE.Group() // turns the station about its own middle
   pivot.add(station)
   scene.add(pivot)
@@ -88,7 +91,7 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    if (held) return
+    if (held || !station.children.length) return
     // On a tall screen the long girder is stood up, so the station isn't a thin strip.
     pivot.quaternion.setFromAxisAngle(view, camera.aspect < 0.85 ? -1.05 : 0)
     // Far enough that the whole station fits, on a tall phone too.
@@ -102,6 +105,22 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
   resize()
+
+  let shipsOn = true
+  let gone = false
+  loadIss().then((model) => {
+    if (gone) return
+    model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()))
+    station.add(model)
+    model.getObjectByName('ships')!.visible = shipsOn
+    resize()
+    const parts = new Map<string, IssPart>()
+    model.traverse((object) => {
+      const part = object.userData.part as IssPart | undefined
+      if (part) parts.set(part.name, part)
+    })
+    onReady?.([...parts.values()])
+  })
 
   // A tap (not a drag) picks a part and lights it up.
   const ray = new THREE.Raycaster()
@@ -154,20 +173,23 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
     renderer.render(scene, camera)
   })
 
-  const parts = new Map<string, IssPart>()
-  station.traverse((object) => {
-    const part = object.userData.part as IssPart | undefined
-    if (part) parts.set(part.name, part)
-  })
-
   return {
-    station,
-    parts: [...parts.values()],
     light,
     showShips(on: boolean) {
-      station.getObjectByName('ships')!.visible = on
+      shipsOn = on
+      const ships = station.getObjectByName('ships')
+      if (ships) ships.visible = on
     },
     dispose() {
+      gone = true
+      station.traverse((object) => {
+        if (!(object instanceof THREE.Mesh)) return
+        object.geometry.dispose()
+        for (const material of [object.material].flat() as THREE.MeshStandardMaterial[]) {
+          material.map?.dispose()
+          material.dispose()
+        }
+      })
       renderer.setAnimationLoop(null)
       observer.disconnect()
       controls.dispose()

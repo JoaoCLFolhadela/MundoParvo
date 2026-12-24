@@ -66,7 +66,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 ## ISS (`src/space/iss*`)
 
-Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Three.js): our own model (`iss.ts`, scene in `issViewer.ts`) with its ledger beside it, on phones behind a button. Charts live in its Trends window (`issTrends.ts`, `issMoney*.ts`, `issCharts.css`); sources in the ledger's Sources tab. `npm run dev` + `/iss.html` shows the model alone.
+Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Three.js): the model with its ledger beside it, on phones behind a button. The model is NASA's, slimmed by `scripts/blender-iss.py` into `public/space/iss.glb`; `issModel.ts` names its parts from our own simple model (`iss.ts`, also the fallback) and docks that model's visiting ships to it. Charts live in the Trends window (`issTrends.ts`, `issMoney*.ts`, `issCharts.css`); sources in the ledger's Sources tab. `npm run dev` + `/iss.html` shows the model alone.
 
 ## Rules that are easy to break
 

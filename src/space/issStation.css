@@ -6,6 +6,7 @@
 .iss-box.with-ledger .iss-stage { right: var(--sl-width, 500px); }
 .iss-stage canvas { display: block; position: absolute; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .iss-stage canvas:active { cursor: grabbing; }
+.iss-wait { position: absolute; inset: 45% 0 auto; margin: 0; text-align: center; color: var(--sp-soft); pointer-events: none; }
 .iss-failed { position: absolute; inset: 45% 1rem auto; text-align: center; }
 .iss-btn { position: absolute; display: flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0 0.8rem; font-family: var(--display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-ink); background: rgba(7,14,30,0.88); border: 1px solid var(--sp-line); border-radius: 6px; cursor: pointer; }
 .iss-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

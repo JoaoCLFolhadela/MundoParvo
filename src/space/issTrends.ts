@@ -142,6 +142,7 @@ function draw(chart: Chart, signal: AbortSignal) {
 
 /** None of these asks for its credit beside the chart, so they all sit in one closed menu. */
 export const SOURCES = [
+  ['NASA 3D Resources: station model, simplified', 'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)%20(D)%20(IGOAL)'],
   ['Wikipedia: ISS flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_human_spaceflights_to_the_International_Space_Station'],
   ['Wikipedia: ISS cargo flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/Uncrewed_spaceflights_to_the_International_Space_Station'],
   ['Wikipedia: ISS expeditions (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_International_Space_Station_expeditions'],

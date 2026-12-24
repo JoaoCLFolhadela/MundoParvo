@@ -79,12 +79,11 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     try {
-      const v = showIss(canvas.current!, setPart);
+      const v = showIss(canvas.current!, setPart, setParts);
       viewer.current = v;
-      setParts(v.parts);
       return () => { viewer.current = null; v.dispose(); };
     } catch {
-      setFailed(true);
+      queueMicrotask(() => setFailed(true));
     }
   }, []);
   useEffect(() => viewer.current?.showShips(ships), [ships]);
@@ -114,6 +113,7 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
         <button className="iss-btn iss-back" onClick={onClose}>
           <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back to Earth
         </button>
+        {!failed && !parts.length && <p className="iss-wait">Fetching…</p>}
         {!open && <button className="iss-btn iss-open" onClick={() => setOpen(true)}>Ledger</button>}
         {part && (
           <section className="iss-part" aria-live="polite">
