@@ -16,6 +16,10 @@ import './space.css';
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
+/** On a phone a ledger covers the whole view, so it waits to be asked for */
+const onPhone = () => window.matchMedia('(max-width: 700px), (max-height: 510px) and (pointer: coarse)').matches;
+/** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
+const CLOSEST = [2.5, 2.5, 4].map(Math.log);
 
 export interface SpaceViewProps {
   flight: Flight;
@@ -67,6 +71,14 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
   /** The world whose ledger is open */
   const [ledger, setLedger] = useState<string | null>(null);
   const closeLedger = useCallback(() => setLedger(null), []);
+  /** Nothing closer to see here */
+  const [closest, setClosest] = useState(false);
+  /** The planet or moon that was pressed, on the way there */
+  const wish = useRef<Focus | null>(null);
+  /** And its name, to open what it has once we arrive */
+  const asked = useRef<string | null>(null);
+  /** A tap on the planet in the middle */
+  const tapBall = useRef(() => {});
 
   const layers = useRef<LayersHandle>(null);
 
@@ -141,6 +153,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     let swing = 0;
     let stop = 0;
     let rests = true;
+    let full = false;
     /** Each name's width, and the side of its place it is on */
     const widths: Record<string, number> = {};
     const sides: Record<string, number> = {};
@@ -193,13 +206,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     resize();
 
     /** Which of the places on screen the zoom is aimed at: the one with its card open, or the one under the fingers */
-    const aimedAt = (ids: string[]) => {
+    const aimedAt = (ids: string[], reach = 70) => {
       const open = live.current.picked;
       if (open && ids.includes(open)) return open;
       if (!flight.pointer) return null;
       const edge = box.getBoundingClientRect();
       let best: string | null = null;
-      let least = 70;
+      let least = reach;
       for (const id of ids) {
         const s = spots.get(id);
         if (!s || s.hidden) continue;
@@ -208,9 +221,43 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       }
       return best;
     };
+    /** Whether a point of the screen lies on the planet in the middle, seen with its moons */
+    const onPlanet = (p: { x: number; y: number }) => {
+      const edge = box.getBoundingClientRect();
+      return Math.hypot(p.x - edge.left - w / 2, p.y - edge.top - midY) < Math.max(22, WORLDS[at.planet].r * disc * flight.magnified);
+    };
+    flight.room = (stop) => {
+      // Zooming at another planet or a moon goes there; anywhere else looks closer first
+      if (stop === 2 && aimedAt(PLANETS.map((p) => p.id), 16)) return 0;
+      if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
+      return CLOSEST[stop];
+    };
+    const turnTo = ({ planet, moon }: Focus, deep: number) => {
+      if (planet === at.planet && moon === at.moon) return;
+      const left = at.moon;
+      at = { planet, moon };
+      // The picture turns under the fingers from here, so the choice stands until we rest again
+      chosen = isEarth(at) ? null : deep;
+      quiet = 0;
+      flight.grounded = isEarth(at);
+      setFocus(at);
+      // To the Moon we come round to the side it always turns to us, where people landed
+      if (moon === 'moon' || left === 'moon') {
+        // And back out, to where the Moon stands beside the Earth and not behind it
+        swing = ((moon ? 65 : 155) * DEG - moonAngle(Date.now()) - yaw) % (2 * Math.PI);
+        if (Math.abs(swing) > Math.PI) swing -= Math.sign(swing) * 2 * Math.PI;
+      }
+      balls?.load(moonOf(at) ?? WORLDS[planet]);
+    };
     /** Decides what lies below, while we are far enough out for it not to show */
     const choose = () => {
       const deep = flight.t - 1;
+      // Pressed: that settles it
+      if (wish.current) {
+        turnTo(wish.current, deep);
+        wish.current = null;
+        return;
+      }
       let { planet, moon } = at;
       const home = flight.heading === 'home';
       // Resting at a stop, or only just setting off from it
@@ -221,28 +268,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       if (from(2)) planet = aimedAt(PLANETS.map((p) => p.id)) ?? 'earth';
       if (deep >= 0.995 && chosen === null && (planet === 'earth' || !home)) moon = null;
       if (from(1)) {
-        const own = WORLDS[planet];
-        const edge = box.getBoundingClientRect();
         // Aimed at the planet itself, even if a moon is passing by
-        const onPlanet = flight.pointer && !live.current.picked && Math.hypot(flight.pointer.x - edge.left - w / 2, flight.pointer.y - edge.top - midY) < own.r * disc;
-        moon = onPlanet ? null : aimedAt(own.moons.map((m) => m.id));
+        const middle = flight.pointer && !live.current.picked && onPlanet(flight.pointer);
+        moon = middle ? null : aimedAt(WORLDS[planet].moons.map((m) => m.id));
       }
-      if (planet !== at.planet || moon !== at.moon) {
-        const left = at.moon;
-        at = { planet, moon };
-        // The picture turns under the fingers from here, so the choice stands until we rest again
-        chosen = isEarth(at) ? null : deep;
-        quiet = 0;
-        flight.grounded = isEarth(at);
-        setFocus(at);
-        // To the Moon we come round to the side it always turns to us, where people landed
-        if (moon === 'moon' || left === 'moon') {
-          // And back out, to where the Moon stands beside the Earth and not behind it
-          swing = ((moon ? 65 : 155) * DEG - moonAngle(Date.now()) - yaw) % (2 * Math.PI);
-          if (Math.abs(swing) > Math.PI) swing -= Math.sign(swing) * 2 * Math.PI;
-        }
-        balls?.load(moonOf(at) ?? WORLDS[planet]);
-      }
+      turnTo({ planet, moon }, deep);
     };
 
     const frame = (now: number) => {
@@ -290,6 +320,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         chosen = null;
       }
       if (nowRests !== rests) setResting((rests = nowRests));
+      if (flight.closest !== full) setClosest((full = flight.closest));
+      const lens = flight.magnified;
 
       const unit = disc + (ball - disc) * smooth(ramp(4, 5, deep));
       const tall = deep < 0.5 ? radius * 1.42 : deep > 5.5 ? unit * 0.6 : unit * 0.9;
@@ -331,7 +363,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
       }
       if (beyond) {
         const drawn = cosmos.draw({
-          w, h, x: w / 2, y: midY, unit, earth: radius, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
+          w, h, x: w / 2, y: midY, unit: unit * lens, earth: radius * lens, lens, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
         });
         ({ spots, earth } = drawn);
         if (deep < 2) balls?.draw(drawn.shapes);
@@ -354,7 +386,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
         // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
-        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit;
+        const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit * lens;
         globe.draw({
           fold,
           cold: smooth(ramp(0.5, 0.8, t)),
@@ -420,7 +452,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     const move = (e: PointerEvent) => {
       if (drag?.id !== e.pointerId || flight.touching) return;
       const near = flight.t < 2.5;
-      const by = flight.t < 1.5 ? radius : disc;
+      const by = (flight.t < 1.5 ? radius : disc) * flight.magnified;
       const [dx, dy] = [(e.clientX - drag.x) / by, (e.clientY - drag.y) / by];
       const upTo = (v: number) => Math.max(-1.4, Math.min(1.4, v));
       if (near) {
@@ -441,7 +473,14 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     const up = (e: PointerEvent) => {
       if (drag?.id !== e.pointerId) return;
       // A tap on empty sky or on the Earth puts the card away
-      if (drag.moved < 6 && e.type === 'pointerup') setPicked(null);
+      if (drag.moved < 6 && e.type === 'pointerup') {
+        if (!live.current.picked && stop === 1 && onPlanet({ x: e.clientX, y: e.clientY })) tapBall.current();
+        else if (!live.current.picked && !stop && !flight.grounded) {
+          const edge = box.getBoundingClientRect();
+          if (Math.hypot(e.clientX - edge.left - w / 2, e.clientY - edge.top - midY) < radius * flight.magnified) tapBall.current();
+        }
+        setPicked(null);
+      }
       drag = null;
     };
     box.addEventListener('pointerdown', down);
@@ -472,15 +511,45 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
     return () => window.removeEventListener('keydown', onKey);
   }, [picked]);
 
+  // At a planet its ledger opens by itself, except on a phone. Whatever was pressed shows what it has on arrival
+  useEffect(() => {
+    if (level || !resting || !arrived) return;
+    const id = focus.moon ?? focus.planet;
+    const pressed = asked.current === id;
+    if (pressed) asked.current = null;
+    if (LEDGERS.has(id)) {
+      if (pressed || !onPhone()) setLedger(id);
+    } else if (pressed && id !== 'earth') setPicked(id);
+  }, [level, resting, arrived, focus]);
+
+  /** Down to a planet or one of its moons, up close */
+  const fly = (planet: string, moon: string | null) => {
+    wish.current = { planet, moon };
+    asked.current = moon ?? planet;
+    setPicked(null);
+    flight.go(0);
+  };
+
   const { title, line, card: about } = stopAt(level, focus);
   const places = placesAt(level, focus);
   const home = !level && isEarth(focus);
   const card = [about, ...places].find((c) => c.id === picked);
   /** Places that can be seen by themselves need no dot */
   const drawn = (c: Card) => (level === 1 && 'days' in c) || (level === 2 && c.id !== 'voyager') || level === 4;
-  /** Planets and moons can be flown to */
-  const closer = card && card !== about && drawn(card) && level < 3 && card.id !== 'sun';
-  const pick = (id: string) => setPicked(picked === id ? null : id);
+  /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card */
+  const pick = (id: string) => {
+    if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
+    else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
+    else if (level === 1 && LEDGERS.has(id)) fly(id, null);
+    else if (!level && LEDGERS.has(id)) setLedger(id);
+    else setPicked(picked === id ? null : id);
+  };
+  useEffect(() => {
+    tapBall.current = () => {
+      if (level === 1) fly(focus.planet, null);
+      else if (!focus.moon && LEDGERS.has(focus.planet)) setLedger(focus.planet);
+    };
+  });
   return (
     <>
     <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}`}>
@@ -512,12 +581,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, onAway, onHome }:
             <h2>{card.full}</h2>
             <p>{card.about}</p>
             <dl>{card.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            {LEDGERS.has(card.id) && <button className="space-btn space-open" onClick={() => setLedger(card.id)}>Open ledger</button>}
-            {closer && <button className="space-btn" onClick={() => flight.step(-1)}>Go closer</button>}
           </section>
         )}
         <nav className="space-nav" aria-label="Zoom">
-          <button onClick={() => flight.step(-1)} disabled={!level && !home} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
+          <button onClick={() => flight.step(-1)} disabled={!level && !home && closest} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
           <button className="space-title" aria-pressed={picked === about.id} onClick={() => pick(about.id)}><b>{title}</b>{line && <small>{line}</small>}</button>
           <button onClick={() => flight.step(1)} disabled={level === FAR - 1} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>

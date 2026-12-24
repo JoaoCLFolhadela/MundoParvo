@@ -29,6 +29,8 @@ export interface Outlook {
   /** Half the width of a level's picture, and the Earth's radius as it leaves its own level */
   unit: number;
   earth: number;
+  /** How many times closer than usual we are looking. Already in `unit` and `earth` */
+  lens: number;
   /** How far out: 0 the Earth, 1 the Solar System and so on */
   deep: number;
   focus: Focus;
@@ -424,7 +426,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         const at = place(2);
         const u = unit * at.k;
         const shown = ramp(1.2, 1.55, deep) * (1 - ramp(2.3, 2.62, deep));
-        const scale = Math.max(0.8, Math.min(1.35, unit / 240)) * (at.k > 1 ? Math.min(3, at.k ** 0.35) : at.k ** 0.7);
+        const scale = Math.max(0.8, Math.min(1.35, unit / o.lens / 240)) * o.lens ** 0.4 * (at.k > 1 ? Math.min(3, at.k ** 0.35) : at.k ** 0.7);
         if (shown > 0) {
           g.strokeStyle = '#55e6e6';
           g.lineWidth = 1;
