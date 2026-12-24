@@ -1,4 +1,5 @@
 // One bar per year with a section per partner. Pointing at (or tapping) a bar or a name shows more.
+import { EURO, convertText, type Money } from '../data/money'
 import { FIRST, LAST, PARTNERS, spent } from './issMoney'
 
 const SVG = 'http://www.w3.org/2000/svg'
@@ -21,15 +22,14 @@ function shape(parent: Element, tag: string, attributes: Record<string, string |
   return node
 }
 
-const billions = (millions: number) => `€${(millions / 1000).toFixed(2)} bn`
-
 const dot = (color: string) => {
   const swatch = el('i')
   swatch.style.background = color
   return swatch
 }
 
-export function moneyChart() {
+export function moneyChart(money: Money = EURO, signal?: AbortSignal) {
+  const billions = (millions: number) => convertText(`€${(millions / 1000).toFixed(2)} bn`, money)
   const box = el('section', '', 'money')
   box.append(el('h3', 'Money spent each year'))
 
@@ -58,7 +58,7 @@ export function moneyChart() {
   for (let value = 0; value <= top; value += 1000) {
     shape(svg, 'line', { x1: LEFT, x2: W, y1: y(value), y2: y(value), class: value ? 'grid' : 'axis' })
     const text = shape(svg, 'text', { x: LEFT - 4, y: y(value) + 3, 'text-anchor': 'end' })
-    text.textContent = value ? `€${value / 1000}bn` : '0'
+    text.textContent = value ? convertText(`€${value / 1000} bn`, money).replace(/\.\d+/, '').replace(' bn', 'bn') : '0'
   }
   stacks.forEach((stack, i) => {
     let sum = 0
@@ -124,7 +124,7 @@ export function moneyChart() {
   }
   document.addEventListener('pointerdown', (e) => {
     if (!plot.contains(e.target as Node) && !key.contains(e.target as Node)) close()
-  })
+  }, { signal })
 
   const rows = el('table')
   const head = rows.insertRow()

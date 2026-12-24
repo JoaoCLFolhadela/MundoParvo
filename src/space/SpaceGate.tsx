@@ -54,8 +54,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }:
     };
 
     const onWheel = (e: WheelEvent) => {
-      // The ledger scrolls; it doesn't fly
-      if ((e.target as Element).closest?.('.space-ledger')) return;
+      // The ledger scrolls and the station zooms; neither flies
+      if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) return;
       const away = flight.current;
       if (!away) {
         if (!onMap(e)) return;
@@ -71,7 +71,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }:
 
     const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
     const onTouchStart = (e: TouchEvent) => {
-      if ((e.target as Element).closest?.('.space-ledger')) { gap = 0; return; }
+      if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) { gap = 0; return; }
       gap = e.touches.length === 2 && (flight.current || (onMap(e) && atEdge())) ? spread(e) : 0;
       if (!flight.current) return;
       const on = e.target as Node;

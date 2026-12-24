@@ -2,6 +2,7 @@
 // People, countries, modules and flights are counted from Wikipedia's ISS lists (CC BY-SA 4.0).
 // Money has its own chart and sources: issMoney.ts.
 // There is no yearly series of payload mass or experiments, so cargo flights stand in for payloads.
+import type { Money } from '../data/money'
 import data from './issTrends.json'
 import { CARGO_SHIPS, CREW_SHIPS, MODULES_ADDED, NEW_COUNTRIES } from './issDetails'
 import { moneyChart } from './issMoneyChart'
@@ -69,7 +70,7 @@ function shape(parent: SVGElement, tag: string, attributes: Record<string, strin
   return node
 }
 
-function draw(chart: Chart) {
+function draw(chart: Chart, signal: AbortSignal) {
   const { points, kind, format = String } = chart
   const box = el('section')
   box.append(el('h3', chart.title), el('p', chart.note))
@@ -120,7 +121,7 @@ function draw(chart: Chart) {
   svg.addEventListener('pointermove', show)
   svg.addEventListener('pointerdown', show)
   svg.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && close())
-  document.addEventListener('pointerdown', (e) => !plot.contains(e.target as Node) && close())
+  document.addEventListener('pointerdown', (e) => !plot.contains(e.target as Node) && close(), { signal })
 
   const years = el('div', '', 'years')
   years.append(el('span', String(points[0][0])), el('span', String(points[points.length - 1][0])))
@@ -140,7 +141,8 @@ function draw(chart: Chart) {
 }
 
 /** None of these asks for its credit beside the chart, so they all sit in one closed menu. */
-const SOURCES = [
+export const SOURCES = [
+  ['NASA 3D Resources: station model, simplified', 'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)%20(D)%20(IGOAL)'],
   ['Wikipedia: ISS flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_human_spaceflights_to_the_International_Space_Station'],
   ['Wikipedia: ISS cargo flights (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/Uncrewed_spaceflights_to_the_International_Space_Station'],
   ['Wikipedia: ISS expeditions (CC BY-SA 4.0)', 'https://en.wikipedia.org/wiki/List_of_International_Space_Station_expeditions'],
@@ -170,7 +172,13 @@ function sources() {
   return menu
 }
 
-export function fillTrends(panel: HTMLElement) {
-  panel.append(...CHARTS.map(draw), moneyChart())
-  panel.append(sources())
+/** Returns what takes the charts' listeners away again. The app lists the sources in the ledger instead */
+export function fillTrends(panel: HTMLElement, { money, withSources = true }: { money?: Money; withSources?: boolean } = {}) {
+  const off = new AbortController()
+  panel.append(...CHARTS.map((c) => draw(c, off.signal)), moneyChart(money, off.signal))
+  if (withSources) panel.append(sources())
+  return () => {
+    off.abort()
+    panel.replaceChildren()
+  }
 }
