@@ -13,7 +13,7 @@ import { ledgerStat } from '../data/ledgerStats';
 import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
@@ -439,6 +439,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
+      {mode === 'stars' && <StarsLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
   );
@@ -730,6 +731,17 @@ function ZonesLegend() {
   );
 }
 
+function StarsLegend() {
+  return (
+    <div className="mode-legend">
+      <span>Poor</span>
+      <div className="ramp">{STARS_RAMP.map((c) => <i key={c} style={{ background: c }} />)}</div>
+      <span>Great</span>
+      <span className="legend-unit">dark skies, clear nights</span>
+    </div>
+  );
+}
+
 /** Legend for the density layer: the ink ramp, then the story of whichever named belt is picked. */
 /** Lists only the famous belts (the rest are named on the map as you zoom), so the legend stays short. */
 function DensityLegend({ region, belts, onPick }: BeltPick) {
@@ -819,6 +831,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
   }, [faithsMode, religion]);
   const faithFill = useMemo(() => (religion ? faithColours(religion) : null), [religion]);
   const zonesMode = mode === 'zones';
+  const starsMode = mode === 'stars';
   const societyMode = isSociety(mode);
   const [zones, setZones] = useState<TimeZone[] | null>(null);
   useEffect(() => {
@@ -1297,12 +1310,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
-      if (zonesMode) return DENSITY_LAND;
+      if (zonesMode || starsMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
+    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, starsMode, societyMode],
   );
 
   return (
@@ -1310,7 +1323,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onAway={onAway} />
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -1322,11 +1335,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
             {night && <PictureLayer name="night" tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
+            {starsMode && <StarsLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedPath && (
               <>
@@ -1535,6 +1549,16 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
           />
         );
       })}
+    </g>
+  );
+});
+
+/** The stargazing picture (scripts/fetch-stars.mjs), laid over the countries like the density one. */
+const StarsLayer = memo(function StarsLayer({ borders }: { borders: string }) {
+  return (
+    <g pointerEvents="none">
+      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} />
+      <path d={borders} className="density-borders" />
     </g>
   );
 });
