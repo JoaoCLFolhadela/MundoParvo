@@ -45,6 +45,10 @@ budget balance, migration, median age and temperature.
 and draws `public/density/` (a half-size base plus full-size tiles), the "Where people live" layer in God mode, already in the map's
 projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live in `src/data/density.ts`.
 
+`npm run stars` draws `public/stars/sky.png`, the Stargazing layer: ten years of night cloud from ERA5
+(contains modified Copernicus Climate Change Service information, about 7 GB read, only the average kept in
+`.cache/`) combined with sky glow worked out from NASA's Black Marble 2016 lights.
+
 `npm run energy` downloads electricity and energy series and each country's power mix (Our World in Data,
 CC BY 4.0) and the nuclear reactor list (GeoNuclearData, ODbL) into `src/data/generated/energy.json`.
 

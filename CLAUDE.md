@@ -24,7 +24,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's legend box) with `LayerDock` (its category seals and pop-up layer list; a seal is just the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
 
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
-- **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,eez,timezones}.mjs` draw layers ahead of time and must use the same turn.
+- **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,eez,timezones,stars}.mjs` draw layers ahead of time and must use the same turn.
 - **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
 - **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
 - **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts).

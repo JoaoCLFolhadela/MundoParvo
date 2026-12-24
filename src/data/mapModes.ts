@@ -37,9 +37,9 @@ export interface MapMode {
   /**
    * 'density' is a picture layer rather than a colour per country (see density.ts); 'religion' colours by faith (religion.ts);
    * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts);
-   * 'zones' lays the world's time zone bands over the map (see timezones.ts); society maps paint one group per country (society.ts).
+   * 'zones' lays the world's time zone bands over the map (see timezones.ts); 'stars' is a picture of where the night sky is good; society maps paint one group per country (society.ts).
    */
-  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | IndicatorKey | TriviaKey | SocietyKey;
+  id: 'political' | 'density' | 'religion' | 'powerMix' | 'reactors' | 'zones' | 'stars' | IndicatorKey | TriviaKey | SocietyKey;
   label: string;
   category: LayerCategoryId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
@@ -90,6 +90,7 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },
 
+  { id: 'stars', label: 'Stargazing', category: 'science', icon: 'stars' },
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
@@ -108,13 +109,20 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'samesex', 'deathPenalty', 'religiousFreedom']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'religion', 'powerMix', 'reactors', 'zones', 'stars', 'samesex', 'deathPenalty', 'religiousFreedom']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
 
 /** One hue (oxblood), parchment-light to dark: more = darker. */
 export const RAMP = ['#efe3c4', '#e3c99a', '#d6ab74', '#c48957', '#a8653f', '#86432c', '#5e2518'];
+/** The stargazing picture's colours, poor to great. Mirrors RAMP in scripts/fetch-stars.mjs. */
+export const STARS_RAMP = ['#efe6cc', '#d8cdb4', '#aeb2ae', '#7f93a4', '#56739a', '#35548a', '#1f3670', '#111d4a'];
+/** ERA5's licence asks for this credit */
+export const STARS_SOURCES = [
+  { name: 'Contains modified Copernicus Climate Change Service information 2026', url: 'https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels' },
+  { name: 'NASA Black Marble 2016', url: 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/' },
+];
 export const NO_DATA = '#8b8478';
 /** Curiosity layers: a nation with none at all (no medals, no wins), in plain stone grey outside the warm scale */
 export const NONE = '#d3cdbf';

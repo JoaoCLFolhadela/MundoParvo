@@ -5,7 +5,7 @@ import { ZONES_SOURCE } from '../data/timezones';
 import { loadReligion, type ReligionData } from '../data/religion';
 import { isSociety, societySnapshot } from '../data/society';
 import { isTrivia, triviaSnapshot } from '../data/trivia';
-import { LAYER_CATEGORIES, MAP_MODES, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { LAYER_CATEGORIES, MAP_MODES, STARS_SOURCES, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LANDMARK_LAYERS } from '../data/landmarks';
 import { sourceTitle } from '../data/sourceTitle';
 import { useTrendData } from '../data/trends';
@@ -93,6 +93,7 @@ export function AppSources() {
     title: c.label,
     rows: [
       ...MAP_MODES.filter((m) => m.category === c.id).flatMap((m): Row[] => {
+        if (m.id === 'stars') return [[m.label, ...STARS_SOURCES]];
         const source = sourceOf(m.id);
         return source ? [[m.label, source]] : [];
       }),
