@@ -460,7 +460,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     // Drag to turn the Earth. Two fingers are a zoom, which SpaceGate handles.
     const down = (e: PointerEvent) => {
       if (!e.isPrimary) { drag = null; return; }
-      if (flight.t < THERE || (e.target as Element).closest('button, .space-card, .space-panel')) return;
+      if (flight.t < THERE || (e.target as Element).closest('button, .space-card, .space-pop, .space-seals')) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
       box.setPointerCapture(e.pointerId);
     };

@@ -696,25 +696,40 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   color: var(--parchment-dark); background: none; border: 0; cursor: pointer;
 }
 /* The seals carry no colour of their own: on this map colour means data. Only the open one is gilded */
-.layer-dock .seal {
-  display: grid; place-items: center; width: 44px; height: 44px; max-width: 100%; border-radius: 50%; color: var(--parchment);
+.layer-dock .dock-seal {
+  display: grid; place-items: center; position: relative; width: 44px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; color: var(--parchment);
   background: radial-gradient(circle at 40% 28%, #4a3526, #1c130d 75%);
   border: 2px solid #b08a38; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.35), 0 3px 5px rgba(0,0,0,0.65);
 }
-.layer-dock .seal .layer-icon { width: 24px; height: 24px; --icon-cut: #2a1d14; }
+.layer-dock .dock-seal .layer-icon { width: 24px; height: 24px; --icon-cut: #2a1d14; }
 .layer-dock button:hover { color: var(--bronze-light); }
-.layer-dock button:hover .seal { border-color: var(--bronze-light); }
+.layer-dock button:hover .dock-seal { border-color: var(--bronze-light); }
 .layer-dock button.open { color: var(--bronze-light); }
-.layer-dock button.open .seal {
+.layer-dock button.open .dock-seal {
   color: var(--ink); background: radial-gradient(circle at 40% 28%, #fff0bd, #e2bc5c 45%, #a07c2e);
   border-color: #ffe9a8; box-shadow: 0 0 0 3px #c9a24a, 0 0 18px rgba(243,210,122,0.7);
 }
-.layer-dock button.open .seal .layer-icon { --icon-cut: #d9b155; }
+.layer-dock button.open .dock-seal .layer-icon { --icon-cut: #d9b155; }
 /* A gold pip marks another category with something on the map */
 .layer-dock button.holds::after {
   content: ''; position: absolute; top: 0; right: 7px; width: 7px; height: 7px; transform: rotate(45deg);
   background: var(--bronze-light); box-shadow: 0 0 4px rgba(243,210,122,0.8);
 }
+
+/* The Pins seal adds to the map rather than recolouring it, so it stands a little apart */
+.layer-dock button[data-cat='pins'] { margin-left: 9px; }
+.layer-dock button[data-cat='pins']::before { content: ''; position: absolute; left: -8px; top: 8px; height: 28px; border-left: 1px solid rgba(201,162,74,0.55); }
+.pin-count { position: absolute; right: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-family: var(--body); font-size: 0.75rem; line-height: 15px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border: 1px solid #1a120d; border-radius: 9px; }
+.layer-cats .pin-count, .atlas-cats .pin-count { top: 1px; right: 1px; }
+/* Headings of the pin list; the lists that run sideways go without */
+.mode-buttons h6 { display: none; margin: 6px 8px 1px; font-family: var(--body); font-size: 0.8rem; font-weight: 400; font-style: italic; letter-spacing: 0; color: var(--parchment-dark); }
+.layer-pop .mode-buttons h6, .menu-atlas .mode-buttons h6 { display: block; }
+.menu-atlas .mode-buttons h6 { color: #5a4632; }
+.mode-buttons .landmark-badge { flex: none; }
+.mode-buttons button.pin-row:not(.active) .landmark-badge { opacity: 0.6; filter: grayscale(0.7); }
+/* A light at the end of each row in the dock's list: several can be on */
+.layer-pop .pin-row::after { content: ''; flex: none; width: 11px; height: 11px; margin-left: auto; box-sizing: border-box; border: 2px solid #b08a38; border-radius: 50%; }
+.layer-pop .pin-row.active::after { background: var(--bronze-light); border-color: var(--bronze-light); box-shadow: 0 0 8px var(--bronze-light); }
 
 .layer-pop { position: absolute; bottom: calc(100% + 12px); width: 244px; padding: 7px; border-radius: 8px; }
 .layer-pop::after {
@@ -735,8 +750,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 :where(.layer-pop) .mode-buttons button.active { color: #f9e3a4; }
 :where(.layer-pop) .mode-buttons button.active span { border-bottom-color: var(--bronze-light); box-shadow: 0 5px 8px -5px rgba(243,210,122,0.8); }
-.layer-pop .landmark-toggles { justify-content: center; padding-top: 6px; }
-.layer-pop .mode-buttons + .landmark-toggles { margin-top: 4px; border-top: 1px solid rgba(201,162,74,0.3); }
 
 .mode-key {
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
@@ -1096,19 +1109,21 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (min-width: 701px) and (max-width: 1279px) {
   .stage:not(:has(> .panel)) .layer-dock-area { justify-content: flex-end; }
 }
-@media (min-width: 701px) and (max-width: 999px) {
+@media (min-width: 701px) and (max-width: 1099px) {
   .mode-key { bottom: 110px; }
 }
 
 /* Phones: the dock spans the bottom and the legend the top (this sits after the desktop rules above so it wins) */
 @media (max-width: 700px) {
   .layer-dock-area { left: 8px; right: 8px; bottom: 8px; }
-  .layer-dock { width: 100%; gap: 0; justify-content: space-between; padding: 7px 5px 5px; border-radius: 26px; }
+  .layer-dock { width: 100%; gap: 0; justify-content: space-between; padding: 7px 4px 5px; border-radius: 26px; }
   /* All nine seals share the width; only the open one shows its name */
   .layer-dock button { flex: 1 1 0; width: auto; height: 50px; justify-content: flex-start; font-size: 0.5rem; letter-spacing: 0.02em; }
-  .layer-dock .seal { width: 34px; height: 34px; border-width: 1.5px; }
-  .layer-dock .seal .layer-icon { width: 19px; height: 19px; }
-  .layer-dock button.open .seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
+  .layer-dock .dock-seal { width: 34px; border-width: 1.5px; }
+  .layer-dock button[data-cat='pins'] { margin-left: 5px; }
+  .layer-dock button[data-cat='pins']::before { left: -3px; top: 4px; height: 26px; }
+  .layer-dock .dock-seal .layer-icon { width: 19px; height: 19px; }
+  .layer-dock button.open .dock-seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
   .layer-dock button:not(.open) .cat-label { visibility: hidden; }
   .layer-dock button.holds::after { right: 2px; }
   .mode-key { left: 14px; right: 14px; top: 14px; bottom: auto; width: auto; max-height: 45%; padding: 8px 12px; gap: 6px; }
@@ -1197,12 +1212,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .atlas-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding-top: 6px; border-top: 1px solid rgba(90,70,50,0.45); }
 .atlas-foot:empty { display: none; }
-.atlas-page .landmark-toggles { justify-content: center; }
-.atlas-page .landmark-toggles button { color: var(--ink); background: transparent; border-color: #7a5a22; }
-.atlas-page .landmark-toggles button.active { color: var(--ink); border-color: #6b2a1d; background: rgba(140,47,31,0.14); }
 .atlas-page .compare-start { color: #6b2a1d; border-color: #7a5a22; }
-.atlas-page .compare-bar button, .atlas-page .view-switch button { color: var(--ink); background: transparent; border-color: #7a5a22; }
-.atlas-page .compare-bar button.picking { color: #6b2a1d; border-color: #6b2a1d; box-shadow: inset 0 0 0 1px #6b2a1d; }
+.atlas-page .compare-side > button, .atlas-page .compare-bar > .stop, .atlas-page .view-switch button { color: var(--ink); background: transparent; border-color: #7a5a22; }
+.atlas-page .compare-side > button.picking { color: #6b2a1d; border-color: #6b2a1d; box-shadow: inset 0 0 0 1px #6b2a1d; }
 .atlas-page .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
 .atlas-page .mode-legend, .atlas-page .mode-extra, .atlas-page .faith-legend, .atlas-page .region-note { padding: 0; }
 .atlas-page .mode-legend { flex-wrap: wrap; }
@@ -1244,6 +1256,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   :where(.menu-atlas) .mode-buttons button { flex: none; width: auto; height: 38px; padding: 0 11px; border-right: 1px dotted rgba(90,70,50,0.55); }
   :where(.menu-atlas) .mode-buttons button::after, :where(.menu-atlas) .mode-buttons button.active::after { display: none; }
   :where(.menu-atlas) .mode-buttons button.active { background: rgba(107,42,29,0.13); box-shadow: inset 0 -2px 0 #8c2f1f; }
+  .menu-atlas .mode-buttons h6 { display: none; }
   /* These two menus sit at the foot, so the graph opens at the top */
   .stage:has(.menu-classic, .menu-atlas) .compare-graph { top: 8px; bottom: auto; }
 }
@@ -1391,17 +1404,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .faith-legend { display: flex; flex-wrap: wrap; gap: 0.15rem 0.7rem; font-size: 0.8rem; color: var(--parchment); padding: 0 0.2rem; }
 .faith-legend span { display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
 .map-tooltip .glance-faith b { display: flex; align-items: center; gap: 0.3rem; margin-right: 0.5rem; font-size: 0.85rem; }
-.landmark-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; font-size: 0.8rem; }
-.landmark-toggles .hint { font-style: italic; color: var(--parchment-dark); padding: 0 0.2rem; }
-.landmark-toggles button {
-  display: flex; align-items: center; gap: 0.3rem; padding: 0.12rem 0.5rem 0.12rem 0.25rem;
-  font-family: var(--display); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em;
-  color: var(--parchment-dark); background: rgba(0,0,0,0.25); border: 1px dashed var(--bronze-dark); border-radius: 999px; cursor: pointer;
-}
-.landmark-toggles button .landmark-badge { opacity: 0.55; filter: grayscale(0.7); }
-.landmark-toggles button:hover { color: var(--bronze-light); }
-.landmark-toggles button.active { color: #fff3cf; border-style: solid; border-color: var(--bronze-light); background: rgba(243,210,122,0.14); }
-.landmark-toggles button.active .landmark-badge { opacity: 1; filter: none; }
 .landmark { cursor: pointer; }
 .landmark-hit { fill: transparent; }
 .landmark:hover .pin-rim { stroke: #fff3cf; }
@@ -1410,9 +1412,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .landmark-card .landmark-meta { font-size: 0.78rem; }
 .landmark-wiki { align-self: flex-end; font-family: var(--display); font-size: 0.68rem; letter-spacing: 0.08em; color: #6b2a1d; }
 @media (max-width: 700px) {
-  /* Faith holds four pin switches: wrap to a second row rather than hide some off the edge */
-  .landmark-toggles { gap: 4px; }
-  .landmark-toggles button { flex: none; white-space: nowrap; }
   .faith-legend { font-size: 0.74rem; gap: 0.1rem 0.5rem; }
 }
 .landmark-name {
@@ -1504,17 +1503,21 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   color: var(--bronze-light); background: transparent; border: 1px dashed var(--bronze-dark);
 }
 .compare-open { margin-left: auto; font-style: normal; }
-.compare-bar { display: flex; gap: 3px; }
-.compare-bar button {
+.compare-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px 3px; }
+/* A layer's name, and its own switch beside it or under it */
+.compare-side { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.compare-side .amount-switch { margin: 0; align-self: auto; }
+.compare-bar > .stop { grid-column: 2; grid-row: 1; }
+.compare-side > button, .compare-bar > .stop {
   display: flex; align-items: center; gap: 0.35rem; min-width: 0; padding: 0.25rem 0.55rem;
   font-family: var(--display); font-size: 0.68rem; font-weight: 600; text-align: left;
   color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
 }
-.compare-bar button.picking { border-color: var(--bronze-light); box-shadow: inset 0 0 0 1px var(--bronze-light); color: var(--bronze-light); }
+.compare-side > button.picking { border-color: var(--bronze-light); box-shadow: inset 0 0 0 1px var(--bronze-light); color: var(--bronze-light); }
 .compare-bar i { width: 10px; height: 10px; flex: none; }
 .compare-bar .side0 i { background: #2b86cf; }
 .compare-bar .side1 i { background: #dd4527; }
-.compare-bar .stop { margin-left: auto; font-size: 0.95rem; line-height: 1; }
+.compare-bar > .stop { font-size: 0.95rem; line-height: 1; }
 .compare-key { display: flex; align-items: flex-end; gap: 0.25rem 1.4rem; color: var(--parchment-dark); font-size: 0.74rem; }
 /* The square in the middle, one label beside it and one below; the equal sides keep the lower label centred on it */
 .pair-key { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0.3rem 0.7rem; padding: 0.25rem 0.2rem 0; }
@@ -1566,7 +1569,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 @media (max-width: 700px) {
   .compare-graph { left: 8px; right: 8px; top: auto; bottom: 76px; width: auto; max-width: 340px; margin: 0 auto; }
-  .compare-bar button { font-size: 0.62rem; }
+  .compare-side > button, .compare-bar > .stop { font-size: 0.62rem; }
   .compare-key { flex-direction: column; align-items: stretch; }
   .pair-key.with-graph { display: none; }
 }

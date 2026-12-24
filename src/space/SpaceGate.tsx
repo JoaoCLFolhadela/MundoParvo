@@ -54,8 +54,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }:
     };
 
     const onWheel = (e: WheelEvent) => {
-      // The ledger scrolls and the station zooms; neither flies
-      if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) return;
+      // The ledger and the layer list scroll and the station zooms; none of them flies
+      if ((e.target as Element).closest?.('.space-ledger, .space-pop, .iss-stage')) return;
       const away = flight.current;
       if (!away) {
         if (!onMap(e)) return;
