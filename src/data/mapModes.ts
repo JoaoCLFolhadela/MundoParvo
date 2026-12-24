@@ -29,7 +29,7 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
   { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
   // "Estatísticas parvas": true, sourced and gloriously pointless
-  { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'parvo' },
+  { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'laurel' },
 ];
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */

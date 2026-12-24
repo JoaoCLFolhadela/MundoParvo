@@ -86,11 +86,26 @@ const ICONS = {
   // A lyre on its foot
   culture: (
     <>
-      <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-        <path d="M7 3.5C4.6 7 5 12 9 15.5M17 3.5c2.4 3.5 2 8.5-2 12M6.4 7h11.2" />
-        <path d="M10 7v8.5M12 7v9M14 7v8.5" strokeWidth="1" />
-        <path d="M8 17.5h8M12 17.5v3M7.5 21h9" />
-      </g>
+      {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
+        <path key={m ?? 'left'} transform={m} d="M6.4 1.8c1.4-.4 2.6.8 2.2 2-.3.8-1.2 1-1.8.7C5.2 7.6 5.4 11.8 9.6 15l-1.4 1.6C3.4 13.4 2.6 8 4.6 3.8c.4-1 1-1.7 1.8-2z" />
+      ))}
+      <path d="M5.6 7h12.8v1.6H5.6z" />
+      <path d="M10 8.6V16M12 8.6V16M14 8.6V16" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M7.4 15.4h9.2l-1 3.6H8.4zM6 20h12v2.2H6z" />
+    </>
+  ),
+
+  // A full laurel tied at the foot, round a star: Parvo's seal
+  laurel: (
+    <>
+      {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
+        <g key={m ?? 'left'} transform={m}>
+          <path d="M11.36 19.57A8 8 0 0 1 7.54 4.96" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M8.74 18.9Q5.72 17.16 3.54 20.37Q7.08 21.97 8.74 18.9zM8.74 18.9Q9.99 16.12 6.93 14.69Q5.86 17.9 8.74 18.9zM5.48 16.24Q3.86 13.37 0.55 14.94Q2.66 17.94 5.48 16.24zM5.48 16.24Q7.84 14.57 6.03 11.93Q3.62 14.03 5.48 16.24zM4.03 12.29Q4.09 9.18 0.65 8.87Q0.93 12.32 4.03 12.29zM4.03 12.29Q6.74 12.06 6.53 9.06Q3.57 9.61 4.03 12.29zM4.78 8.14Q6.31 5.66 3.68 3.77Q2.26 6.69 4.78 8.14zM4.78 8.14Q7.08 9.25 8.35 6.73Q5.69 5.76 4.78 8.14zM7.54 4.96Q9.94 3.69 8.72 0.92Q6.2 2.59 7.54 4.96zM7.54 4.96Q8.86 6.94 11.08 5.51Q9.4 3.47 7.54 4.96zM7.81 4.79Q10.6 5.49 11.79 2.5Q8.6 2.02 7.81 4.79z" />
+        </g>
+      ))}
+      <path d="M12 18.6l-3.2 4h2.3L12 20.9l.9 1.7h2.3z" />
+      <path d="M12 7.6L12.85 9.83L15.23 9.95L13.38 11.45L14 13.75L12 12.45L10 13.75L10.62 11.45L8.77 9.95L11.15 9.83z" />
     </>
   ),
 
