@@ -2,6 +2,7 @@ import { geoNaturalEarth1Raw } from 'd3-geo';
 import { merge, mesh } from 'topojson-client';
 import type { MultiPolygon, Position } from 'geojson';
 import { world } from '../data/worldShapes';
+import { CLOSE_LIGHT, type Triple } from './ball';
 
 /*
  * The Earth as one sheet: laid flat it is the app's own map (Natural Earth projection), folded it is a globe.
@@ -22,6 +23,7 @@ uniform vec2 half_, centre;
 uniform float fold, radius, spread, lon, lat;
 varying vec2 uv, cap;
 varying float facing, north;
+varying vec3 out_;   // which way the ground faces: right, up, towards us
 void main() {
   float l = place.x - lon, p = place.y;
   vec3 a = vec3(cos(p) * sin(l), sin(p), cos(p) * cos(l));
@@ -33,6 +35,7 @@ void main() {
   float away = (1.5707963 - abs(p)) / CAP;
   cap = vec2(sin(place.x), cos(place.x)) * away;
   facing = s.z;
+  out_ = s;
   gl_Position = vec4((centre + at.xy) / half_, -at.z / (radius * 2.), 1.);
 }`;
 
@@ -41,9 +44,11 @@ void main() {
 const FRAGMENT = `
 precision highp float;
 uniform sampler2D picture, northCap, southCap;
-uniform float fold, cold;
+uniform float fold, cold, tiny;
 varying vec2 uv, cap;
 varying float facing, north;
+varying vec3 out_;
+uniform vec3 light;
 void main() {
   vec3 m = texture2D(picture, uv).rgb;
   // A flat picture of the world is stretched thin at the poles and turns blurry there once it is round
@@ -59,6 +64,10 @@ void main() {
   float edge = 1. - clamp(facing, 0., 1.);
   c *= 1. - fold * .35 * edge;
   c += vec3(.33, .8, 1.) * pow(edge, 4.) * .7 * fold * cold;
+  // Shrunk to a dot it would be lost against the dark, so it brightens on the way
+  c = mix(c, c * 1.9 + vec3(.03, .08, .12), tiny);
+  // and, out among the other planets, it has a day and a night like them
+  c *= mix(1., .2 + .95 * smoothstep(-.06, .55, dot(out_, light)), tiny);
   gl_FragColor = vec4(c, 1.);
 }`;
 
@@ -75,6 +84,8 @@ export interface Pose {
   /** The spot on Earth facing us, in radians */
   lon: number;
   lat: number;
+  /** Where the sunlight comes from, which only shows once it is small among the planets */
+  light?: Triple;
 }
 
 /** Half the width of the flat Natural Earth map, in its own units */
@@ -251,7 +262,7 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
   await wait();
 
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
+  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), tiny: u('tiny'), light: u('light'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
   let w = 1;
   let h = 1;
   return {
@@ -270,9 +281,11 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
       gl.uniform1f(at.fold, p.fold);
       gl.uniform1f(at.cold, p.cold);
       gl.uniform1f(at.radius, p.radius);
+      gl.uniform1f(at.tiny, p.fold * Math.max(0, Math.min(1, (36 - p.radius) / 26)));
       gl.uniform1f(at.spread, p.halfWidth);
       gl.uniform1f(at.lon, p.lon);
       gl.uniform1f(at.lat, p.lat);
+      gl.uniform3fv(at.light, p.light ?? CLOSE_LIGHT);
       gl.drawElements(gl.TRIANGLES, faces.length, gl.UNSIGNED_SHORT, 0);
     },
     dispose() {
