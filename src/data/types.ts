@@ -269,7 +269,7 @@ export interface CountryMeta {
   name: string;
   nativeName: string;
   capital: string;
-  /** Bundled flag image (SVG from the MIT-licensed flag-icons set); emoji flags show as letters on Windows */
+  /** Bundled flag image: the public domain SVG from Wikimedia Commons, in the flag's true shape and with its own width and height; emoji flags show as letters on Windows */
   flag: string;
   /** Date the profile was last reviewed (YYYY-MM-DD) */
   updated: string;

@@ -971,6 +971,9 @@ function useLedgerPlace(ref: RefObject<HTMLDivElement | null>, id: string, view:
   };
 }
 
+/** The one flag that is not a rectangle: it takes a gold outline in place of the frame */
+const NEPAL = '524';
+
 export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends }: Props) {
   // No tab selected = the overview. Clicking the open tab again goes back to it.
   const [tab, setTab] = useState<Tab | null>(null);
@@ -999,7 +1002,13 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
       <div className="panel-inner">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head" {...drag}>
-          <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
+          {country ? (
+            <div className="flag-slot">
+              <img className={id === NEPAL ? 'flag-cut' : 'flag-frame'} src={country.flag} alt={`Flag of ${country.name}`} />
+            </div>
+          ) : (
+            <div className="crest">⚑</div>
+          )}
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
             {country && country.nativeName !== country.name && <p className="native-name">{country.nativeName}</p>}
