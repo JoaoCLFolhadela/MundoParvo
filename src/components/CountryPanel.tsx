@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
-import { formatValue, latest, latestRank, ordinal, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -21,8 +21,7 @@ import { SourceDot } from './SourceDot';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
-import { formatKm2, isLandlocked, seaZoneRank, useSeaZones } from '../data/eez';
-import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
+import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 import { societySections } from '../data/society';
 import { dietPie, loadDiet, type DietEntry } from '../data/diet';
@@ -53,15 +52,18 @@ function RankTag({ indicator }: { indicator: string }) {
 /** A ledger line: name, value and world rank. Year, notes and source live in the Sources view. */
 function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number } }) {
   const value = convertText(stat.value, useMoney());
-  // Grid: seal | name (rank beneath it) | value
+  const iso3 = useContext(CountryCode);
+  const data = useIndicators();
+  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3) : null);
+  // Grid: rank medal, or the dot where nothing is ranked | name | value
   return (
-    <div className="stat">
-      {/* A row with no figure has no source to grade */}
-      {stat.value === 'No comparable figure' ? <span aria-hidden /> : <SourceDot c={stat.confidence} label={stat.label} />}
+    <div className="stat ranked">
+      {ranked ? <RankLaurel rank={ranked.rank} of={ranked.of} />
+        /* A row with no figure has no source to grade */
+        : stat.value === 'No comparable figure' ? <span aria-hidden />
+        : <SourceDot c={stat.confidence} label={stat.label} />}
       <span className="stat-label">{stat.label}</span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
-      {rank ? <div className="stat-rank"><RankLaurel rank={rank.rank} of={rank.of} /></div>
-        : stat.indicator && <div className="stat-rank"><RankTag indicator={stat.indicator} /></div>}
     </div>
   );
 }
@@ -721,6 +723,46 @@ function GeographyView({ country }: { country: CountryProfile }) {
   );
 }
 
+const km2 = (n: number) => `${Math.round(n).toLocaleString('en')} km²`;
+
+/** Overview card for land and sea zone together; opening it shows each part with its own rank. The parts add up to the total. */
+function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?: Stat; name: string; open: boolean; onToggle: () => void }) {
+  const iso3 = useContext(CountryCode);
+  const data = useIndicators();
+  const zones = useSeaZones();
+  const landOf = (id: string) => latest(data?.indicators.area?.series[id])?.[1];
+  // The ledger's own land figure where it is a plain number, else the world series
+  const own = stat && /^[\d,]+ km²$/.test(stat.value) ? Number(stat.value.replace(/\D/g, '')) : undefined;
+  const land = own ?? landOf(iso3);
+  const realm = data && zones ? realmOf(zones, landOf, iso3) : null;
+  const sea = zones ? seaZoneRank(zones, iso3) : null;
+  const value = realm && land !== undefined ? km2(land + realm.overseas + realm.sea) : '–';
+  return (
+    <div className={`tile${open ? ' active' : ''}`}>
+      <button className="tile-main" onClick={onToggle} aria-expanded={open}>
+        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{value}</span>
+        {realm && land !== undefined && (
+          <span className="realm-rank">
+            <RankLaurel rank={realm.rank} of={realm.of} />
+            {!open && <span className="realm-land">{km2(land)} land</span>}
+          </span>
+        )}
+      </button>
+      {open && realm && land !== undefined && (
+        <dl className="realm-parts">
+          <div><dt>Land</dt><dd>{km2(land)}</dd><RankTag indicator="area" /></div>
+          {realm.overseas > 0 && <div><dt>Territories</dt><dd>{km2(realm.overseas)}</dd></div>}
+          <div title={isLandlocked(iso3) ? undefined : `The sea up to 200 nautical miles off its coasts, where ${name} alone may fish, drill and mine`}>
+            <dt>Sea zone</dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
+            {sea && <RankLaurel rank={sea.rank} of={sea.of} />}
+          </div>
+        </dl>
+      )}
+    </div>
+  );
+}
+
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
 /** Change on the previous year: % for money and counts, plain points for rates and indexes. */
 function changeText(points: Point[], unit: Unit) {
@@ -742,7 +784,7 @@ function changeText(points: Point[], unit: Unit) {
 const OVERVIEW: { key: IndicatorKey; label: string }[] = [
   { key: 'population', label: 'Population' },
   { key: 'gdpPerCapita', label: 'GDP per capita' },
-  { key: 'area', label: 'Area' },
+  { key: 'area', label: 'Realm' },
   { key: 'lifeExpectancy', label: 'Life expectancy' },
   { key: 'hdi', label: 'Human development' },
   { key: 'happiness', label: 'Happiness' },
@@ -760,8 +802,7 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const last = series[series.length - 1];
   const money = useMoney();
   const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
-  const change = ind && k !== 'area' ? changeText(series, ind.unit) : null;
-  const density = k === 'area' && data ? latest(data.indicators.population?.series[iso3]) : undefined;
+  const change = ind ? changeText(series, ind.unit) : null;
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
@@ -771,17 +812,11 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
       </button>
       {open && ind && (
         <div className="tile-more">
-          {k === 'area' ? (
-            <span>{density && last ? `${Math.round(density[1] / last[1])} people per km²` : 'Borders rarely move.'}</span>
-          ) : (
-            <>
-              <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
-              {change && (
-                <span className={`tile-change ${change.up ? 'up' : 'down'}`}>
-                  {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
-                </span>
-              )}
-            </>
+          <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
+          {change && (
+            <span className={`tile-change ${change.up ? 'up' : 'down'}`}>
+              {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
+            </span>
           )}
           {last && <small className="tile-src">{last[0]}</small>}
         </div>
@@ -806,16 +841,15 @@ function OverviewView({ country }: { country: CountryProfile }) {
     <>
       <div className="headlines">
         <div className="tiles">
-          {OVERVIEW.map((o) => (
-            <OverviewCard
-              key={o.key}
-              k={o.key}
-              label={o.label}
-              stat={all.find((s) => s.indicator === o.key)}
-              open={open === o.key}
-              onToggle={() => setOpen(open === o.key ? null : o.key)}
-            />
-          ))}
+          {OVERVIEW.map((o) => {
+            const card = {
+              label: o.label, stat: all.find((s) => s.indicator === o.key),
+              open: open === o.key, onToggle: () => setOpen(open === o.key ? null : o.key),
+            };
+            return o.key === 'area'
+              ? <RealmCard key={o.key} name={country.name} {...card} />
+              : <OverviewCard key={o.key} k={o.key} {...card} />;
+          })}
         </div>
       </div>
       <dl className="overview-facts">
@@ -837,8 +871,6 @@ interface Props {
 }
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
-const WAVES_ICON = 'M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2';
-const MOUNTAIN_ICON = 'M2 20l7-12 4 6 3-4 6 10zM7.5 10.5l1.5 1 1.5-1';
 
 /** A small pill under the land's name: icon, value, a quiet word; one or two sentences on hover/tap. */
 function HeadTag({ icon, value, word, detail, label }: { icon: string; value: string; word?: string; detail: string; label: string }) {
@@ -890,32 +922,6 @@ function ClockTag({ id, name, capital }: { id: string; name: string; capital?: s
   const clock = clockFor(id, name, capital, now);
   if (!clock) return null;
   return <HeadTag icon={CLOCK_ICON} value={clock.time} word={clock.offset} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
-}
-
-/** The land's sea zone (EEZ): its area, and on hover/tap what it is, how it compares with the land and its world rank. */
-function SeaTag({ iso3, name }: { iso3: string; name: string }) {
-  const zones = useSeaZones();
-  const data = useIndicators();
-  if (!iso3) return null;
-  if (isLandlocked(iso3)) {
-    return <HeadTag icon={MOUNTAIN_ICON} value="Landlocked" detail={`${name} has no coast, so no sea zone of its own.`} label="Landlocked: no sea zone" />;
-  }
-  const zone = zones?.[iso3];
-  if (!zone) return null;
-  const area = data ? latest(data.indicators.area?.series[iso3])?.[1] : undefined;
-  const times = area ? zone.km2 / area : 0;
-  const ratio = times >= 1.5 ? ` ${Math.round(times)} times the size of its land.` : times >= 0.95 ? ' About the size of its land.' : '';
-  const r = seaZoneRank(zones, iso3);
-  const rank = r ? ` ${ordinal(r.rank)} largest of ${r.of} nations.` : '';
-  return (
-    <HeadTag
-      icon={WAVES_ICON}
-      value={formatKm2(zone.km2)}
-      word="sea zone"
-      label={`Sea zone ${formatKm2(zone.km2)}`}
-      detail={`Exclusive economic zone: the sea up to 200 nautical miles off its coasts, where ${name} alone may fish, drill and mine.${ratio}${rank}`}
-    />
-  );
 }
 
 /** Where the reader is in the ledger: the section at the top of the view and how far into it. */
@@ -998,10 +1004,9 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
           <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
           <div>
             <h2>{country?.name ?? fallbackName}</h2>
-            {country && <p className="subtitle">{country.nativeName} · Capital: {country.capital}</p>}
+            {country && <p className="subtitle">{country.nativeName}</p>}
             <div className="head-tags">
               <ClockTag id={id} name={country?.name ?? fallbackName} capital={country?.capital} />
-              <SeaTag iso3={country?.iso3 ?? NUMERIC_TO_ISO3[id] ?? ''} name={country?.name ?? fallbackName} />
             </div>
           </div>
         </header>
@@ -1067,7 +1072,6 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
                 Sources
               </button>
-              <span className="updated"><span className="updated-word">Reviewed </span>{country.updated}</span>
             </footer>
           </>
         )}

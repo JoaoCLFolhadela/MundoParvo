@@ -48,13 +48,13 @@ const STAR = (() => {
   return `M${pts.join('L')}Z`;
 })();
 
-export function RankLaurel({ rank, of, quiet }: { rank: number; of: number; quiet?: boolean }) {
+export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number; quiet?: boolean; note?: string }) {
   const [open, setOpen] = useState(false);
   const id = useId().replace(/:/g, '');
   const tier = tierOf(rank, of);
   const n = LEAF_COUNT[tier];
   const golden = tier === 'gold' || tier === 'first';
-  const label = `${ordinal(rank)} of ${of}`;
+  const label = note ?? `${ordinal(rank)} of ${of}`;
   const long = String(rank).length >= 3;
   const cls = `laurel t-${tier}${rank <= 3 ? ' podium' : ''}${open ? ' open' : ''}${quiet ? ' quiet' : ''}`;
   const props = quiet

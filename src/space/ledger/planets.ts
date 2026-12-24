@@ -58,8 +58,8 @@ export const TILES: Tile[] = [
 const e365 = 365.25;
 
 const ORDINAL = ['', '2nd ', '3rd ', '4th ', '5th ', '6th ', '7th ', '8th '];
-/** "7th largest of 8". Equal figures share the better place */
+/** Where a planet stands, with its wording: "7th largest of 8". Equal figures share the better place */
 export function rankOf(f: PlanetFigures, t: Tile) {
-  const place = FIGURES.filter((o) => o[t.key] > f[t.key]).length;
-  return `${ORDINAL[place]}${t.most} of ${FIGURES.length}`;
+  const above = FIGURES.filter((o) => o[t.key] > f[t.key]).length;
+  return { rank: above + 1, of: FIGURES.length, note: `${above ? ORDINAL[above] : ''}${t.most} of ${FIGURES.length}` };
 }

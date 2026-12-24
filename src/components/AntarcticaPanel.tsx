@@ -4,6 +4,7 @@ import {
   STATIONS, TIMELINE, TREATY, type Photo, type Row,
 } from '../data/antarctica';
 import { factOfTheDay } from '../data/factOfTheDay';
+import { monthYear } from '../data/reviewed';
 import { mustCredit } from '../data/photoCredit';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { useSheetDrag } from '../hooks/useSheetDrag';
@@ -158,6 +159,7 @@ export function AntarcticaPanel({ onClose }: { onClose: () => void }) {
                 <h3>Sources · {TABS.find((t) => t.id === tab)?.label ?? 'Overview'}</h3>
                 <button className="sources-back" onClick={() => setSources(false)}>Back to ledger</button>
               </div>
+              <p className="src-note">Reviewed {monthYear(REVIEWED)}</p>
               <section className="sources-group">
                 <ul>
                   {view.sources.map((s) => (
@@ -219,7 +221,6 @@ export function AntarcticaPanel({ onClose }: { onClose: () => void }) {
             <svg viewBox="0 0 24 24" aria-hidden><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5" /></svg>
             Sources
           </button>
-          <span className="updated"><span className="updated-word">Reviewed </span>{REVIEWED}</span>
         </footer>
       </div>
     </aside>

@@ -3,6 +3,7 @@ import type { CountryProfile, Confidence, Source, StatSection } from '../data/ty
 import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
+import { monthYear } from '../data/reviewed';
 import { mustCredit } from '../data/photoCredit';
 import { societySections } from '../data/society';
 import { compassDetails, hasQuadrant, quadrantSource } from './PartyQuadrant';
@@ -147,6 +148,7 @@ export function SourcesView({ country, tab, onClose }: { country: CountryProfile
         <h3>Sources · {group?.title ?? 'Overview'}</h3>
         <button className="sources-back" onClick={onClose}>Back to ledger</button>
       </div>
+      <p className="src-note">Reviewed {monthYear(country.updated)}</p>
       {group && (
         <section className="sources-group">
           <ul>
