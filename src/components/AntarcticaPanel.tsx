@@ -132,10 +132,7 @@ export function AntarcticaPanel({ onClose }: { onClose: () => void }) {
           <div className="crest">
             <svg className="polar-crest" viewBox="0 0 24 24" aria-hidden><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" /></svg>
           </div>
-          <div>
-            <h2>Antarctica</h2>
-            <p className="subtitle">No nation · No capital</p>
-          </div>
+          <h2>Antarctica</h2>
         </header>
         <div className="head-actions">
           <button className={`fact-btn${factOpen ? ' open' : ''}`} onClick={() => { setFactOpen(!factOpen); if (!factOpen) explorer.recordFact(ANTARCTICA_ID); }} aria-expanded={factOpen} title="A new fact every day">
