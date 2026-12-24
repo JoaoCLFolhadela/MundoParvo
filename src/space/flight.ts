@@ -29,6 +29,8 @@ const PAUSE_MS = 250;
 const SETTLE = 0.0034;
 /** Let go past this much of the way and it goes on to the next stop, otherwise back */
 const CARRY_ON = 0.12;
+/** How fast the same zoom looks closer at a stop: two fingers keep pace with the picture */
+const LENS_GAIN = 3.5;
 
 export class Flight {
   /** Where the zoom wants to be, and where the picture is: it eases after the zoom */
@@ -58,6 +60,41 @@ export class Flight {
   /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
   private low = 0;
   private high = 1;
+  /**
+   * The first three stops can be looked at closer before the zoom moves on. `room` says how much closer (the log of
+   * how many times bigger) a zoom in may go at a stop, or 0 when it is aimed at something to fly to instead
+   */
+  room: (stop: number) => number = () => 0;
+  private close = 0;
+  private lens = 0;
+  private closeAt = 0;
+
+  /** How many times bigger than usual the picture is */
+  get magnified() {
+    return Math.exp(this.lens * Math.max(0, 1 - Math.abs(this.t - 1 - this.closeAt)));
+  }
+
+  /** Nothing closer to see at this stop */
+  get closest() {
+    return this.closeAt === Math.round(this.goal) - 1 && this.close > this.room(this.closeAt) - 0.001;
+  }
+
+  /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
+  private look(by: number) {
+    // All but arrived counts as resting there
+    const stop = Math.round(this.goal) - 1;
+    if (stop < 0 || stop > 2 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
+    const here = this.closeAt === stop ? this.close : 0;
+    const max = by > 0 ? this.room(stop) : here;
+    if (by > 0 ? here > max - 0.001 : here <= 0) return false;
+    if (this.closeAt !== stop) this.lens = 0;
+    this.closeAt = stop;
+    this.close = Math.max(0, Math.min(max, here + by));
+    this.goal = stop + 1;
+    this.aim = null;
+    this.pace = 0;
+    return true;
+  }
 
   get active() {
     return this.goal > 0 || this.t > 0 || this.wanted > 0;
@@ -68,6 +105,10 @@ export class Flight {
     if (this.failed || !d) return;
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
+    if (this.look(-d * LENS_GAIN)) {
+      this.idle = 0;
+      return;
+    }
     if (this.goal > 1) this.low = 1;
     else if (this.goal < 1) this.high = 1;
     this.idle = 0;
@@ -85,13 +126,25 @@ export class Flight {
 
   home() {
     this.aim = null;
+    this.close = 0;
     this.heading = 'home';
   }
 
-  /** On to the next stop out (1) or back in (-1). In from the Earth is home. */
-  step(by: 1 | -1) {
-    const to = (this.aim ?? Math.round(this.goal)) + by;
+  /** Straight to a stop, however far (0 is the close-up) */
+  go(stop: number) {
     this.pointer = null;
+    this.heading = null;
+    this.idle = PAUSE_MS;
+    this.aim = 1 + stop;
+  }
+
+  /** A button's step: out (1) or in (-1), through the closer views of a stop first. In from the Earth is home. */
+  step(by: 1 | -1) {
+    this.pointer = null;
+    // Two presses from the usual view to the closest
+    const stop = Math.max(0, Math.min(2, Math.round(this.goal) - 1));
+    if (this.look((-by * this.room(stop)) / 2)) return;
+    const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
       if (this.grounded) this.home();
       return;
@@ -153,6 +206,9 @@ export class Flight {
       const step = FILL_PER_MS * dt;
       this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
     }
+
+    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / 90));
+    if (Math.abs(this.t - 1 - this.closeAt) >= 1) this.close = this.lens = 0;
 
     if (this.still && this.heading) this.goal = this.t = this.heading === 'out' ? 1 : 0;
     this.t += (this.goal - this.t) * (1 - Math.exp(-dt / 90));
