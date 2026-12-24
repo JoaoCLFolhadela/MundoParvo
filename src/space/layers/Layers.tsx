@@ -18,13 +18,15 @@ export interface LayersHandle {
   draw(look: LayerLook): void;
   /** A card of ours is up */
   readonly open: boolean;
+  /** The night lights are switched on (the globe itself draws them) */
+  readonly night: boolean;
 }
 
-type Id = 'sats' | 'junk' | 'belts' | 'shield' | 'aurora' | 'spaceports' | 'telescopes' | 'incidents';
+type Id = 'night' | 'sats' | 'junk' | 'belts' | 'shield' | 'aurora' | 'spaceports' | 'telescopes' | 'incidents';
 const GROUPS: [string, [Id, string, string][]][] = [
   ['In orbit', [['sats', 'Satellites', '#7db4ff'], ['junk', 'Space junk', '#b9a58c']]],
   ['Unseen', [['belts', 'Radiation belts', '#be78ff'], ['shield', 'Magnetic shield', '#55e6e6'], ['aurora', 'Auroras', '#5aff96']]],
-  ['Places', [['spaceports', 'Spaceports', '#ffe27a'], ['telescopes', 'Telescopes', '#ffffff'], ['incidents', 'Incidents', '#ff6f5e']]],
+  ['Places', [['spaceports', 'Spaceports', '#ffe27a'], ['telescopes', 'Telescopes', '#ffffff'], ['incidents', 'Incidents', '#ff6f5e'], ['night', 'Night lights', '#ffc46b']]],
 ];
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
@@ -54,14 +56,16 @@ interface Props {
   /** We are resting by the Earth, where these belong */
   atEarth: boolean;
   arrived: boolean;
+  /** The flat map was showing its night lights as we left, so they stay on */
+  night: boolean;
   /** Something else's card is up, so ours makes way */
   busy: boolean;
   /** One of our cards opened */
   onOpen: () => void;
 }
 
-export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
-  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({});
+export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
+  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({ night });
   const [menu, setMenu] = useState(false);
   /** The one fleet picked out, by its place in FLEETS */
   const [only, setOnly] = useState(-1);
@@ -87,6 +91,9 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
   useImperativeHandle(ref, () => ({
     get open() {
       return live.current.open;
+    },
+    get night() {
+      return !!live.current.on.night;
     },
     fit(dt, w, h, radius, still) {
       const { on } = live.current;
