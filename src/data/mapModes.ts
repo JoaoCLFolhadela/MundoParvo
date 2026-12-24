@@ -58,7 +58,6 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
   { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
-  { id: 'night', label: 'Night lights', category: 'people', icon: 'lamps' },
   { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
   { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
   { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
@@ -85,6 +84,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
 
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
+  { id: 'night', label: 'Night lights', category: 'energy', icon: 'lamps' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
   { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'cooling' },
   { id: 'co2', label: 'CO2 emissions', category: 'energy', icon: 'chimney' },
