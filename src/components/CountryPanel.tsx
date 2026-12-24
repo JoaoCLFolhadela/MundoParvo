@@ -872,8 +872,8 @@ interface Props {
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
 
-/** A small pill under the land's name: icon, value, a quiet word; one or two sentences on hover/tap. */
-function HeadTag({ icon, value, word, detail, label }: { icon: string; value: string; word?: string; detail: string; label: string }) {
+/** A small pill under the land's name: icon and value; one or two sentences on hover/tap. */
+function HeadTag({ icon, value, detail, label }: { icon: string; value: string; detail: string; label: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   // A tap anywhere else closes the card
@@ -899,13 +899,12 @@ function HeadTag({ icon, value, word, detail, label }: { icon: string; value: st
     >
       <svg viewBox="0 0 24 24" aria-hidden><path d={icon} /></svg>
       <b>{value}</b>
-      {word && <span className="head-tag-word">{word}</span>}
       <span className="head-tag-pop" role="tooltip">{detail}</span>
     </span>
   );
 }
 
-/** Local time and UTC offset, ticking each minute; capital, summer time and spread on hover/tap. */
+/** Local time, ticking each minute; capital, UTC offset, summer time and spread on hover/tap. */
 function ClockTag({ id, name, capital }: { id: string; name: string; capital?: string }) {
   const [now, setNow] = useState(() => new Date());
   // Tick on the minute
@@ -921,7 +920,7 @@ function ClockTag({ id, name, capital }: { id: string; name: string; capital?: s
   }, []);
   const clock = clockFor(id, name, capital, now);
   if (!clock) return null;
-  return <HeadTag icon={CLOCK_ICON} value={clock.time} word={clock.offset} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
+  return <HeadTag icon={CLOCK_ICON} value={clock.time} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
 }
 
 /** Where the reader is in the ledger: the section at the top of the view and how far into it. */

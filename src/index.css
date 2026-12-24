@@ -1077,7 +1077,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .sources-back { white-space: nowrap; font-size: 0.62rem; }
 }
 
-/* Small pills under the country's name: local time, sea zone */
+/* Small pill under the country's name: local time */
 .head-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin-top: 0.3rem; }
 .head-tag {
   position: relative; display: inline-flex; align-items: center; gap: 0.35rem;
@@ -1087,7 +1087,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   border: 1px solid currentColor; border-radius: 999px;
 }
 .head-tag b { font-size: 0.86rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.head-tag-word { white-space: nowrap; }
 .head-tag svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .head-tag-pop {
   display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 6; width: min(300px, 70vw);
