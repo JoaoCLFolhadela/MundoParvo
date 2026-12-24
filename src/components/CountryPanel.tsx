@@ -826,12 +826,13 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
-function OverviewView({ country }: { country: CountryProfile }) {
+function OverviewView({ country, id }: { country: CountryProfile; id: string }) {
   const [open, setOpen] = useState<IndicatorKey | null>(null);
   const all = ledgerStats(country);
   const byLabel = (l: string) => all.find((s) => s.label === l);
   const p = country.politics;
   const facts: [string, string][] = [
+    ...(country.nativeName !== country.name ? [['Native name', country.nativeName] as [string, string]] : []),
     ['Capital', country.capital],
     [p.headOfGovernment.title, p.headOfGovernment.name],
     ['System', p.system],
@@ -854,8 +855,9 @@ function OverviewView({ country }: { country: CountryProfile }) {
       </div>
       <dl className="overview-facts">
         {facts.map(([k, v]) => (
-          <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
+          <div key={k}><dt>{k}</dt><dd>{k === 'Native name' ? v : brief(v)}</dd></div>
         ))}
+        <div><dt>Local time</dt><dd><ClockTag id={id} name={country.name} capital={country.capital} /></dd></div>
       </dl>
     </>
   );
@@ -872,8 +874,8 @@ interface Props {
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
 
-/** A small pill under the land's name: icon, value, a quiet word; one or two sentences on hover/tap. */
-function HeadTag({ icon, value, word, detail, label }: { icon: string; value: string; word?: string; detail: string; label: string }) {
+/** A small value with an icon; one or two sentences on hover/tap. */
+function NoteTag({ icon, value, detail, label }: { icon: string; value: string; detail: string; label: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   // A tap anywhere else closes the card
@@ -886,26 +888,23 @@ function HeadTag({ icon, value, word, detail, label }: { icon: string; value: st
   return (
     <span
       ref={ref}
-      className={`head-tag${open ? ' open' : ''}`}
+      className={`note-tag${open ? ' open' : ''}`}
       tabIndex={0}
       role="button"
       aria-expanded={open}
       aria-label={label}
-      // Not a grip for the phone sheet's drag
-      onPointerDown={(e) => e.stopPropagation()}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
     >
       <svg viewBox="0 0 24 24" aria-hidden><path d={icon} /></svg>
       <b>{value}</b>
-      {word && <span className="head-tag-word">{word}</span>}
-      <span className="head-tag-pop" role="tooltip">{detail}</span>
+      <span className="note-tag-pop" role="tooltip">{detail}</span>
     </span>
   );
 }
 
-/** Local time and UTC offset, ticking each minute; capital, summer time and spread on hover/tap. */
+/** Local time, ticking each minute; capital, UTC offset, summer time and spread on hover/tap. */
 function ClockTag({ id, name, capital }: { id: string; name: string; capital?: string }) {
   const [now, setNow] = useState(() => new Date());
   // Tick on the minute
@@ -921,7 +920,7 @@ function ClockTag({ id, name, capital }: { id: string; name: string; capital?: s
   }, []);
   const clock = clockFor(id, name, capital, now);
   if (!clock) return null;
-  return <HeadTag icon={CLOCK_ICON} value={clock.time} word={clock.offset} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
+  return <NoteTag icon={CLOCK_ICON} value={clock.time} detail={clock.detail} label={`Local time ${clock.time}, ${clock.offset}`} />;
 }
 
 /** Where the reader is in the ledger: the section at the top of the view and how far into it. */
@@ -1002,13 +1001,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head" {...drag}>
           <div className="crest">{country ? <img src={country.flag} alt={`Flag of ${country.name}`} /> : '⚑'}</div>
-          <div>
-            <h2>{country?.name ?? fallbackName}</h2>
-            {country && <p className="subtitle">{country.nativeName}</p>}
-            <div className="head-tags">
-              <ClockTag id={id} name={country?.name ?? fallbackName} capital={country?.capital} />
-            </div>
-          </div>
+          <h2>{country?.name ?? fallbackName}</h2>
         </header>
         {(country || fact) && (
           <div className="head-actions">
@@ -1036,6 +1029,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
           <div className="uncharted">
             <p>Our cartographers have not yet charted this land.</p>
             <p className="intro">More nations will be added.</p>
+            <ClockTag id={id} name={fallbackName} />
           </div>
         ) : (
           <>
@@ -1050,7 +1044,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
             <CountryCode.Provider value={country.iso3}>
               <div className="ledger" ref={ledgerRef} onScroll={place} key={(sources ? 'sources' : tab ?? 'overview') + modeKey + id}>
                 {sources && <SourcesView country={country} tab={tab} onClose={() => setSources(false)} />}
-                {!sources && tab === null && <OverviewView country={country} />}
+                {!sources && tab === null && <OverviewView country={country} id={id} />}
                 {!sources && tab === 'economy' && (
                   <>
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}

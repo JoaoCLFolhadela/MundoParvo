@@ -147,8 +147,8 @@ button { font: inherit; cursor: pointer; }
 .close:hover { filter: brightness(1.25); }
 
 .panel-head {
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 1rem 2.8rem 0.8rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  padding: 0.8rem 2.8rem 0.6rem; text-align: center;
   border-bottom: 2px double var(--bronze-dark);
 }
 .crest {
@@ -158,9 +158,13 @@ button { font: inherit; cursor: pointer; }
   border: 3px solid var(--bronze); border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
   box-shadow: 0 0 0 2px var(--wood), 0 3px 6px rgba(0,0,0,0.35);
 }
+/* A thin rule fading out on each side of the medallion */
+.crest { position: relative; }
+.crest::before, .crest::after { content: ''; position: absolute; top: 50%; width: 84px; height: 1px; background: linear-gradient(90deg, transparent, var(--bronze-dark)); }
+.crest::before { right: calc(100% + 14px); }
+.crest::after { left: calc(100% + 14px); transform: scaleX(-1); }
 .crest img { width: 34px; height: 25px; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
-.panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.06em; color: var(--ink); }
-.subtitle { margin: 0.1rem 0 0; font-style: italic; color: var(--ink-soft); }
+.panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.06em; line-height: 1.15; color: var(--ink); }
 
 .tabs { display: flex; gap: 3px; padding: 0.6rem 0.6rem 0; }
 .tabs button { flex: 1 1 0; min-width: 0; }
@@ -569,7 +573,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .tabs button { font-size: 0.6rem; letter-spacing: 0; padding-inline: 0.1rem; overflow: hidden; text-overflow: ellipsis; }
   .tabs { gap: 2px; padding-inline: 0.4rem; }
   .tabs button svg { display: none; }
-  .panel-head { padding: 0.6rem 2.6rem 0.5rem 0.7rem; }
+  .panel-head { gap: 0.25rem; padding: 0.55rem 2.6rem 0.45rem; }
   .crest { width: 44px; height: 44px; font-size: 1.5rem; }
   .panel-head h2 { font-size: 1.3rem; }
   .stat-line { flex-wrap: wrap; }
@@ -1077,28 +1081,22 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .sources-back { white-space: nowrap; font-size: 0.62rem; }
 }
 
-/* Small pills under the country's name: local time, sea zone */
-.head-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin-top: 0.3rem; }
-.head-tag {
-  position: relative; display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.05rem 0.6rem 0.05rem 0.4rem; cursor: help; outline: none;
-  font-family: var(--display); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.05em;
-  color: var(--bronze-dark); background: rgba(246,236,210,0.7);
-  border: 1px solid currentColor; border-radius: 999px;
-}
-.head-tag b { font-size: 0.86rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.head-tag-word { white-space: nowrap; }
-.head-tag svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.head-tag-pop {
-  display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 6; width: min(300px, 70vw);
-  padding: 0.45rem 0.65rem; font-family: var(--body); font-size: 0.92rem; font-weight: 400; letter-spacing: normal;
-  line-height: 1.3; color: var(--ink);
+/* A value with a note on hover or tap: local time. It sits at the end of a list, so the note opens upwards */
+.note-tag { display: inline-flex; align-items: center; gap: 0.35rem; cursor: help; outline: none; }
+.note-tag b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.note-tag svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--bronze-dark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.note-tag:focus-visible { outline: 1px solid var(--bronze-dark); outline-offset: 3px; }
+.overview-facts > div:has(.note-tag), .uncharted { position: relative; }
+.note-tag-pop {
+  display: none; position: absolute; right: 0; bottom: calc(100% + 2px); z-index: 6; width: min(300px, 70vw);
+  padding: 0.45rem 0.65rem; font-size: 0.92rem; font-weight: 400; text-align: left; line-height: 1.3; color: var(--ink);
   background: linear-gradient(180deg, #fbf3dd, #eadfc3);
   border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
   animation: fade 120ms ease-out;
 }
-.head-tag.open > .head-tag-pop, .head-tag:focus-visible > .head-tag-pop { display: block; }
-@media (hover: hover) { .head-tag:hover > .head-tag-pop { display: block; } }
+.uncharted .note-tag-pop { right: auto; left: 50%; bottom: auto; top: calc(100% - 1.2rem); translate: -50% 0; }
+.note-tag.open > .note-tag-pop, .note-tag:focus-visible > .note-tag-pop { display: block; }
+@media (hover: hover) { .note-tag:hover > .note-tag-pop { display: block; } }
 
 /* The opened nation's sea zone on the map: a paler wash of sea inside a dashed gold line */
 .eez-zone { fill: #9cc3bd; fill-opacity: 0.32; stroke: #f3d27a; stroke-opacity: 0.85; stroke-width: calc(1.1px / var(--k, 1)); stroke-dasharray: calc(4px / var(--k, 1)) calc(3px / var(--k, 1)); stroke-linejoin: round; pointer-events: none; }
