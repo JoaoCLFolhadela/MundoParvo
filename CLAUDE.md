@@ -21,7 +21,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 ## World map (`components/WorldMap.tsx`)
 
-In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's legend box) with `LayerDock` (its category seals and pop-up layer list; a seal is just the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
+In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu in three looks picked in Settings, `hooks/useLayersMenu.ts`: `LayerDock` seals, the default, Atlas and Original, for João to compare; one `LayerList` and one set of legend pieces serve all; a category's icon is the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
 
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
 - **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,eez,timezones}.mjs` draw layers ahead of time and must use the same turn.

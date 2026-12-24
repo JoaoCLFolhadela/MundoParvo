@@ -677,7 +677,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 /* God mode's layer menu: a dock of seals along the foot of the map, the open category's list rising from it,
    and the legend in a box of its own. The wrapper takes no room, so each places itself on the map. */
-.map-modes { display: contents; }
+.menu-dock { display: contents; }
 .layer-dock, .layer-pop, .mode-key {
   background: linear-gradient(180deg, #34251a, #1a120d); border: 1.5px solid #b08a38;
   box-shadow: inset 0 0 0 3px #1a120d, inset 0 0 0 4px #6e5220, 0 10px 26px rgba(0,0,0,0.55);
@@ -721,19 +721,20 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   content: ''; position: absolute; bottom: -8px; left: calc(var(--tip, 50%) - 8px); width: 13px; height: 13px;
   background: #1a120d; border: solid #b08a38; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-.mode-buttons { position: relative; max-height: min(var(--rows), 40vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a5843a transparent; overscroll-behavior: contain; }
+.mode-buttons { position: relative; overscroll-behavior: contain; }
+:where(.layer-pop) .mode-buttons { position: relative; max-height: min(var(--rows), 40vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a5843a transparent; overscroll-behavior: contain; }
 /* The last row fades out while there is more below */
-.mode-buttons.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
-.mode-buttons button {
+:where(.layer-pop) .mode-buttons.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
+:where(.layer-pop) .mode-buttons button {
   display: flex; align-items: center; gap: 10px; width: 100%; height: var(--row); padding: 0 8px; text-align: left;
   font-family: var(--display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
   color: #eadfc3; background: none; border: 0; border-radius: 4px; cursor: pointer;
 }
-.mode-buttons button span { padding: 4px 0 2px; border-bottom: 2px solid transparent; }
-.mode-buttons button .layer-icon { width: 18px; height: 18px; color: var(--bronze); --icon-cut: #2a1d14; }
-.mode-buttons button:hover, .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
-.mode-buttons button.active { color: #f9e3a4; }
-.mode-buttons button.active span { border-bottom-color: var(--bronze-light); box-shadow: 0 5px 8px -5px rgba(243,210,122,0.8); }
+:where(.layer-pop) .mode-buttons button span { padding: 4px 0 2px; border-bottom: 2px solid transparent; }
+:where(.layer-pop) .mode-buttons button .layer-icon { width: 18px; height: 18px; color: var(--bronze); --icon-cut: #2a1d14; }
+:where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
+:where(.layer-pop) .mode-buttons button.active { color: #f9e3a4; }
+:where(.layer-pop) .mode-buttons button.active span { border-bottom-color: var(--bronze-light); box-shadow: 0 5px 8px -5px rgba(243,210,122,0.8); }
 .layer-pop .landmark-toggles { justify-content: center; padding-top: 6px; }
 .layer-pop .mode-buttons + .landmark-toggles { margin-top: 4px; border-top: 1px solid rgba(201,162,74,0.3); }
 
@@ -1112,6 +1113,135 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .mode-legend { flex-wrap: wrap; }
   .mode-legend .ramp.labelled i { width: 30px; }
   .region-note { font-size: 0.8rem; max-width: none; }
+}
+
+/* The other two menus, picked in Settings. "Original" is one box of tabs, layers and legend, centred at the foot */
+.menu-classic {
+  position: absolute; left: 28px; right: 28px; bottom: 26px; z-index: 1; margin-inline: auto; width: fit-content; max-width: min(640px, calc(100% - 56px));
+  padding: 0.4rem; display: flex; flex-direction: column; gap: 0.35rem;
+  background: rgba(30,21,16,0.9); border: 1px solid var(--bronze-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+}
+.menu-classic .layer-cats { display: flex; gap: 2px; border-bottom: 1px solid var(--bronze-dark); }
+.menu-classic .layer-cats button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  min-width: 3.7rem; padding: 0.35rem 0.4rem 0.3rem; margin-bottom: -1px; white-space: nowrap;
+  font-family: var(--display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--parchment-dark); background: transparent; border: 1px solid transparent; border-bottom: none; cursor: pointer;
+}
+.menu-classic .layer-cats button .layer-icon { width: 1.4rem; height: 1.4rem; }
+.menu-classic .layer-cats button:hover { color: var(--bronze-light); }
+.menu-classic .layer-cats button.open {
+  color: var(--bronze-light); background: linear-gradient(180deg, var(--wood-light), rgba(30,21,16,0.9)); border-color: var(--bronze-dark);
+}
+.menu-classic .layer-cats button.open .layer-icon { --icon-cut: var(--wood-light); }
+/* A gold pip marks the category whose layer is on the map */
+.menu-classic .layer-cats button.holds::after, .menu-atlas .atlas-cats button.holds::after {
+  content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; transform: rotate(45deg);
+  background: var(--bronze-light); box-shadow: 0 0 4px rgba(243,210,122,0.8);
+}
+:where(.menu-classic) .mode-buttons { display: flex; flex-wrap: wrap; gap: 3px; }
+:where(.menu-classic) .mode-buttons button {
+  display: flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.55rem 0.22rem 0.4rem;
+  font-family: var(--display); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
+  color: var(--parchment-dark); background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+  border: 1px solid var(--bronze-dark); cursor: pointer;
+}
+:where(.menu-classic) .mode-buttons button .layer-icon { width: 1rem; height: 1rem; color: var(--bronze); --icon-cut: var(--wood); }
+:where(.menu-classic) .mode-buttons button:hover, :where(.menu-classic) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
+:where(.menu-classic) .mode-buttons button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+:where(.menu-classic) .mode-buttons button.active .layer-icon { color: var(--ink); --icon-cut: var(--bronze); }
+
+/* "Atlas": an index page of parchment, categories down its spine */
+.menu-atlas {
+  position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 400px; max-height: calc(100% - 52px);
+  display: grid; grid-template-columns: 122px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); color: var(--ink);
+  background: linear-gradient(160deg, #f6ecd1, #ddcda4); border: 1px solid #7a5a22; box-shadow: 0 0 0 3px #2e2119, 0 0 0 4px #c9a24a, 0 12px 30px rgba(0,0,0,0.6);
+}
+.atlas-cats { display: flex; flex-direction: column; padding: 8px 0; overflow-y: auto; background: linear-gradient(90deg, #1e1510, #382619); border-right: 2px solid #c9a24a; }
+.atlas-cats button {
+  position: relative; display: flex; flex: none; align-items: center; gap: 9px; height: 30px; padding: 0 10px; white-space: nowrap;
+  font-family: var(--display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--parchment-dark); background: none; border: 0; cursor: pointer;
+}
+.atlas-cats .layer-icon { width: 18px; height: 18px; --icon-cut: #2a1d14; }
+.atlas-cats button:hover { color: var(--bronze-light); }
+.atlas-cats button.open { color: #6b2a1d; background: #f1e6c9; }
+.atlas-cats button.open .layer-icon { --icon-cut: #f1e6c9; }
+/* The legends are drawn for dark wood: on the page their inks are turned over */
+.atlas-page {
+  --parchment: #2b1d12; --parchment-dark: #5a4632; --bronze-light: #6b2a1d;
+  position: relative; display: flex; flex-direction: column; gap: 7px; min-width: 0; overflow-y: auto; padding: 11px 14px;
+}
+.atlas-page > * { flex: none; }
+.atlas-page h4 {
+  margin: 0; padding-bottom: 5px; font-family: var(--display); font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #6b2a1d; border-bottom: 3px double #9a7a3c;
+}
+:where(.menu-atlas) .mode-buttons { max-height: min(var(--rows), 34vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #9a7a3c transparent; }
+:where(.menu-atlas) .mode-buttons.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
+:where(.menu-atlas) .mode-buttons button {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: var(--row); padding: 0 6px 0 2px; text-align: left; white-space: nowrap;
+  font-family: var(--display); font-size: 0.74rem; font-weight: 700; color: var(--ink); background: none; border: 0; cursor: pointer;
+}
+:where(.menu-atlas) .mode-buttons button .layer-icon { width: 18px; height: 18px; color: #6b4a1e; --icon-cut: #eadfc3; }
+/* Dot leaders, ending in a wax mark on the layer shown */
+:where(.menu-atlas) .mode-buttons button::after { content: ''; flex: 1; min-width: 8px; border-bottom: 2px dotted rgba(90,70,50,0.45); }
+:where(.menu-atlas) .mode-buttons button:hover, :where(.menu-atlas) .mode-buttons button:hover .layer-icon { color: #6b2a1d; }
+:where(.menu-atlas) .mode-buttons button.active { color: #6b2a1d; }
+:where(.menu-atlas) .mode-buttons button.active::after {
+  flex: none; min-width: 0; width: 11px; height: 11px; margin: 0 4px 0 auto; border: 0; border-radius: 50%; background: #8c2f1f; box-shadow: 0 0 0 2px #eadfc3, 0 0 0 3px #8c2f1f;
+}
+.atlas-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding-top: 6px; border-top: 1px solid rgba(90,70,50,0.45); }
+.atlas-foot:empty { display: none; }
+.atlas-page .landmark-toggles { justify-content: center; }
+.atlas-page .landmark-toggles button { color: var(--ink); background: transparent; border-color: #7a5a22; }
+.atlas-page .landmark-toggles button.active { color: var(--ink); border-color: #6b2a1d; background: rgba(140,47,31,0.14); }
+.atlas-page .compare-start { color: #6b2a1d; border-color: #7a5a22; }
+.atlas-page .compare-bar button, .atlas-page .view-switch button { color: var(--ink); background: transparent; border-color: #7a5a22; }
+.atlas-page .compare-bar button.picking { color: #6b2a1d; border-color: #6b2a1d; box-shadow: inset 0 0 0 1px #6b2a1d; }
+.atlas-page .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
+.atlas-page .mode-legend, .atlas-page .mode-extra, .atlas-page .faith-legend, .atlas-page .region-note { padding: 0; }
+.atlas-page .mode-legend { flex-wrap: wrap; }
+.atlas-page .mode-legend .ramp:not(.labelled) i { width: 12px; }
+.atlas-page .amount-switch { margin: 0; }
+.atlas-page .amount-switch button[aria-checked='true'] { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
+
+/* Beside a ledger: the Original box centres in what is left; a tablet has no room for either menu */
+@media (min-width: 1001px) {
+  .stage:has(> .panel) .menu-classic { right: 582px; max-width: calc(100% - 610px); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .stage:has(> .panel) .menu-classic, .stage:has(> .panel) .menu-atlas { display: none; }
+}
+/* The atlas keeps the left of the map, so the graph of two layers takes the right */
+@media (min-width: 701px) {
+  .stage:has(.menu-atlas) .compare-graph { left: auto; right: 28px; }
+}
+
+@media (max-width: 700px) {
+  .menu-classic { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
+  /* One swipeable row of layers, so the box doesn't cover the map */
+  :where(.menu-classic) .mode-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  :where(.menu-classic) .mode-buttons button { flex: none; white-space: nowrap; padding-top: 0.32rem; padding-bottom: 0.32rem; }
+  .menu-classic .layer-cats button { flex: 1 1 0; min-width: 0; padding: 0.35rem 0.1rem 0.3rem; font-size: 0.52rem; letter-spacing: 0.03em; }
+  .menu-classic .layer-cats button:not(.open) .cat-label { visibility: hidden; }
+  .menu-classic .layer-cats button.open { flex-grow: 1.6; }
+
+  /* The atlas turns: its spine becomes a row of tabs and its index one sideways row */
+  .menu-atlas { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 62%; display: flex; flex-direction: column; }
+  .atlas-cats { flex: none; flex-direction: row; padding: 0; overflow: visible; border-right: 0; border-bottom: 2px solid #c9a24a; }
+  .atlas-cats button { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; height: 46px; padding: 0; font-size: 0.5rem; letter-spacing: 0; }
+  .atlas-cats button.open { flex-grow: 1.6; }
+  .atlas-cats button:not(.open) .cat-label { display: none; }
+  .atlas-page { gap: 6px; padding: 6px 10px 8px; }
+  .atlas-page h4 { display: none; }
+  :where(.menu-atlas) .mode-buttons { display: flex; max-height: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  :where(.menu-atlas) .mode-buttons.more { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  :where(.menu-atlas) .mode-buttons button { flex: none; width: auto; height: 38px; padding: 0 11px; border-right: 1px dotted rgba(90,70,50,0.55); }
+  :where(.menu-atlas) .mode-buttons button::after, :where(.menu-atlas) .mode-buttons button.active::after { display: none; }
+  :where(.menu-atlas) .mode-buttons button.active { background: rgba(107,42,29,0.13); box-shadow: inset 0 -2px 0 #8c2f1f; }
+  /* These two menus sit at the foot, so the graph opens at the top */
+  .stage:has(.menu-classic, .menu-atlas) .compare-graph { top: 8px; bottom: auto; }
 }
 
 /* A belt's story card, opened from its name on the map or the legend */
@@ -1696,6 +1826,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .settings-control { flex: none; box-sizing: border-box; width: min(230px, 64%); height: 40px; font-family: var(--body); font-size: 16px; color: var(--ink); background: rgba(255,250,232,0.7); border: 1px solid var(--bronze-dark); border-radius: 3px; }
 select.settings-control { padding: 0 0.4rem; cursor: pointer; }
 /* Two halves of one parchment box, the chosen one struck in gold */
+.settings-menus.settings-view { grid-template-columns: 1fr 1fr 1.2fr; }
 .settings-view { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2px; padding: 2px; }
 .settings-view button { display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0; font: inherit; font-weight: 600; color: var(--ink-soft); background: none; border: 0; border-radius: 2px; cursor: pointer; }
 .settings-view button:not(.active):hover { color: var(--ink); background: rgba(122,90,34,0.12); }
