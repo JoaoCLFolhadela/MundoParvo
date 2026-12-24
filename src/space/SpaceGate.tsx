@@ -52,8 +52,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, atEdge, onAway }: Props)
     };
 
     const onWheel = (e: WheelEvent) => {
-      // The ledger scrolls; it doesn't fly
-      if ((e.target as Element).closest?.('.space-ledger')) return;
+      // The ledger and the layer list scroll; they don't fly
+      if ((e.target as Element).closest?.('.space-ledger, .space-pop')) return;
       const away = flight.current;
       if (!away) {
         if (!onMap(e)) return;

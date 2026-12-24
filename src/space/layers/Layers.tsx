@@ -1,4 +1,5 @@
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react';
+import { LayerIcon, type LayerIconId } from '../../components/LayerIcons';
 import { LANDMARKS } from '../../data/landmarks';
 import { AURORA, BELTS, FLEETS, INCIDENTS, JUNK, SATELLITES, SHIELD, type Info } from './data';
 import { makeDots } from './dots';
@@ -26,6 +27,8 @@ const GROUPS: [string, [Id, string, string][]][] = [
   ['Unseen', [['belts', 'Radiation belts', '#be78ff'], ['shield', 'Magnetic shield', '#55e6e6'], ['aurora', 'Auroras', '#5aff96']]],
   ['Places', [['spaceports', 'Spaceports', '#ffe27a'], ['telescopes', 'Telescopes', '#ffffff'], ['incidents', 'Incidents', '#ff6f5e']]],
 ];
+/** Each group is a seal on the dock */
+const SEALS: Record<string, LayerIconId> = { 'In orbit': 'orbit', Unseen: 'field', Places: 'pin' };
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
 interface Pin extends Info {
@@ -62,7 +65,11 @@ interface Props {
 
 export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
   const [on, setOn] = useState<Partial<Record<Id, boolean>>>({});
-  const [menu, setMenu] = useState(false);
+  /** The group whose list is up */
+  const [open, setOpen] = useState<string | null>(null);
+  const dock = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
   /** The one fleet picked out, by its place in FLEETS */
   const [only, setOnly] = useState(-1);
   const [card, setCard] = useState<Info | null>(null);
@@ -146,15 +153,33 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
   }), []);
 
   useEffect(() => {
-    if (!menu && !card) return;
+    if (!open && !card) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (card) setCard(null);
-      else setMenu(false);
+      else setOpen(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [menu, card]);
+  }, [open, card]);
+
+  // A press anywhere else puts the list away, as on the map; its own card doesn't count as elsewhere
+  useEffect(() => {
+    if (!open) return;
+    const press = (e: PointerEvent) => {
+      const at = e.target as Element;
+      if (!dock.current?.contains(at) && !at.closest('.space-layers-ui .space-card')) setOpen(null);
+    };
+    window.addEventListener('pointerdown', press, true);
+    return () => window.removeEventListener('pointerdown', press, true);
+  }, [open]);
+
+  const checkMore = () => {
+    const l = list.current;
+    setMore(!!l && l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+  };
+  // The list's length changes with the group, and with the satellites' owners
+  useEffect(checkMore, [open, on.sats]);
 
   const show = (info: Info | null) => {
     setCard(info);
@@ -165,22 +190,23 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
     setOn({ ...on, [id]: next });
     if (id === 'sats') setOnly(-1);
     const about = ABOUT[id];
-    const phone = small();
-    // A phone's list covers the sky, so it gets out of the way; satellites stay, to choose whose
-    if (phone && next && id !== 'sats') setMenu(false);
-    // A phone has no room for the card beside the list: the name on the list opens it
+    // A phone has no room for the card beside the list: the ⓘ on its row opens it
     if (!next && card === about) show(null);
-    else if (next && about && !phone) show(about);
+    else if (next && about && !small()) show(about);
+  };
+  /** A card asked for from the list, which makes way for it on a phone */
+  const read = (info: Info) => {
+    show(info);
+    if (small()) setOpen(null);
   };
   const pickFleet = (i: number) => {
     const next = only === i ? -1 : i;
     setOnly(next);
-    show(next < 0 ? SATELLITES : FLEETS[i]);
-    if (small()) setMenu(false);
+    read(next < 0 ? SATELLITES : FLEETS[i]);
   };
-  const count = Object.values(on).filter(Boolean).length;
   const up = atEarth && arrived;
   const about = card && !busy && atEarth ? card : null;
+  const group = GROUPS.findIndex(([title]) => title === open);
 
   return (
     <>
@@ -188,52 +214,52 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
       <canvas ref={linesAt} className="space-layer" />
       <div className="space-pins" inert={!up}>
         {PINS.map((p, i) => on[p.layer] && (
-          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className="space-pin" style={{ color: p.colour }} aria-label={p.title} onClick={() => { show(p); setMenu(false); }}>
+          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className="space-pin" style={{ color: p.colour }} aria-label={p.title} onClick={() => { show(p); setOpen(null); }}>
             <i /><span>{p.title}</span>
           </button>
         ))}
       </div>
-      <div className={`space-ui space-layers-ui${menu ? ' with-menu' : ''}`} inert={!up}>
+      <div className={`space-ui space-layers-ui${open ? ' with-menu' : ''}${busy ? ' busy' : ''}`} inert={!up}>
         {atEarth && (
           <div className="space-toggles">
-            <button className="space-btn space-layers-btn" aria-expanded={menu} onClick={() => { setMenu(!menu); if (small()) show(null); }}>
-              <svg viewBox="0 0 16 16" aria-hidden><path d="M8 2 2 5l6 3 6-3zM2 8l6 3 6-3M2 11l6 3 6-3" /></svg>Layers{count > 0 && <b>{count}</b>}
-            </button>
-          </div>
-        )}
-        {atEarth && menu && (
-          <section className="space-panel" aria-label="Layers">
-            <button className="space-close" onClick={() => setMenu(false)} aria-label="Close">×</button>
-            {GROUPS.map(([title, items]) => (
-              <div key={title} role="group" aria-label={title}>
-                <h3>{title}</h3>
-                <div className="space-grid">
-                  {items.map(([id, name, colour]) => (
-                    <button key={id} className="space-btn" aria-pressed={!!on[id]} onClick={() => toggle(id)}><i style={{ background: colour }} />{name}</button>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {on.sats && (
-              <div role="group" aria-label="Whose satellites">
-                <h3><button onClick={() => { setOnly(-1); show(SATELLITES); if (small()) setMenu(false); }}>Whose satellites ⓘ</button></h3>
-                <div className="space-fleets">
-                  {FLEETS.map((f, i) => (
-                    <button key={f.id} aria-pressed={only === i} onClick={() => pickFleet(i)}>
-                      <i style={{ background: f.colour }} />{f.name}
+            <div className="space-dock" ref={dock}>
+              {group >= 0 && (
+                <section className="space-pop" aria-label={open!} style={{ '--at': group } as CSSProperties}>
+                  <div key={open} ref={list} className={`space-list${more ? ' more' : ''}`} onScroll={checkMore}>
+                    {GROUPS[group][1].map(([id, name, colour]) => (
+                      <div key={id} className="space-row">
+                        <button role="switch" aria-checked={!!on[id]} onClick={() => toggle(id)}><i style={{ color: colour }} />{name}</button>
+                        {on[id] && ABOUT[id] && <button className="space-info" aria-label={`About ${name}`} onClick={() => read(ABOUT[id]!)}>ⓘ</button>}
+                      </div>
+                    ))}
+                    {open === 'In orbit' && on.sats && (
+                      <div role="group" aria-label="Whose satellites">
+                        <h3>Whose satellites</h3>
+                        <div className="space-fleets">
+                          {FLEETS.map((f, i) => (
+                            <button key={f.id} aria-pressed={only === i} onClick={() => pickFleet(i)}>
+                              <i style={{ background: f.colour }} />{f.name}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+              <div className="space-seals" role="toolbar" aria-label="Layers around the Earth">
+                {GROUPS.map(([title, items]) => {
+                  const lit = items.filter(([id]) => on[id]).length;
+                  return (
+                    <button key={title} aria-expanded={open === title} onClick={() => { setOpen(open === title ? null : title); if (small()) show(null); }}>
+                      <span className="seal"><LayerIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
+                      <span>{title}</span>
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
-            )}
-            {(on.junk || on.belts || on.shield || on.aurora) && (
-              <p className="space-reads">
-                {(['junk', 'belts', 'shield', 'aurora'] as const).filter((id) => on[id]).map((id) => (
-                  <button key={id} onClick={() => { show(ABOUT[id]!); if (small()) setMenu(false); }}>{ABOUT[id]!.title} ⓘ</button>
-                ))}
-              </p>
-            )}
-          </section>
+            </div>
+          </div>
         )}
         {about && (
           <section className="space-card" aria-label={about.title}>
