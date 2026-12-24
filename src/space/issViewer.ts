@@ -43,12 +43,13 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
 
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000)
   const view = new THREE.Vector3(0.62, 0.55, 0.62).normalize()
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true
   controls.enablePan = false
   controls.minDistance = 25
   controls.maxDistance = 600
-  controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  controls.autoRotate = !still
   controls.autoRotateSpeed = 0.4
   controls.addEventListener('start', () => (controls.autoRotate = false))
 
@@ -74,19 +75,29 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
     return distance
   }
 
-  let framed = false
+  // The station is kept whole in view until the visitor takes hold of it
+  let held = false
+  controls.addEventListener('start', () => (held = true))
+  /** Seconds left of the arrival, during which the station grows from far off */
+  let coming = still ? 0 : 1.1
+  let distance = 0
+  const place = () => camera.position.copy(view).multiplyScalar(Math.min(590, distance * (1 + 3 * (coming / 1.1) ** 3)))
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas
+    if (!w || !h) return
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    if (framed) return
-    framed = true
-    // Far enough that the whole station fits, on a tall phone too.
+    if (held) return
     // On a tall screen the long girder is stood up, so the station isn't a thin strip.
-    if (camera.aspect < 0.85) pivot.quaternion.setFromAxisAngle(view, -1.05)
-    camera.position.copy(view).multiplyScalar(Math.min(590, fitDistance()))
+    pivot.quaternion.setFromAxisAngle(view, camera.aspect < 0.85 ? -1.05 : 0)
+    // Far enough that the whole station fits, on a tall phone too.
+    distance = fitDistance()
+    controls.autoRotate = false
+    camera.position.copy(view)
     controls.update()
+    place()
+    controls.autoRotate = !still
   }
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
@@ -96,20 +107,15 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
   const ray = new THREE.Raycaster()
   let down: [number, number] = [0, 0]
   let lit: { mesh: THREE.Mesh; was: THREE.Material | THREE.Material[] }[] = []
-  const pick = (x: number, y: number) => {
-    const box = canvas.getBoundingClientRect()
-    ray.setFromCamera(new THREE.Vector2(((x - box.left) / box.width) * 2 - 1, 1 - ((y - box.top) / box.height) * 2), camera)
+  const light = (name: string | null) => {
     for (const { mesh, was } of lit) {
       ;(mesh.material as THREE.Material).dispose()
       mesh.material = was
     }
     lit = []
-    let hit: THREE.Object3D | null = ray.intersectObject(station)[0]?.object ?? null
-    while (hit && !hit.userData.part) hit = hit.parent
-    if (!hit) return onPick(null)
-    const part = hit.userData.part as IssPart
+    if (!name) return
     station.traverse((object) => {
-      if ((object.userData.part as IssPart | undefined)?.name !== part.name) return
+      if ((object.userData.part as IssPart | undefined)?.name !== name) return
       object.traverse((child) => {
         if (!(child instanceof THREE.Mesh) || lit.some((l) => l.mesh === child)) return
         lit.push({ mesh: child, was: child.material })
@@ -120,6 +126,14 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
         child.material = glow
       })
     })
+  }
+  const pick = (x: number, y: number) => {
+    const box = canvas.getBoundingClientRect()
+    ray.setFromCamera(new THREE.Vector2(((x - box.left) / box.width) * 2 - 1, 1 - ((y - box.top) / box.height) * 2), camera)
+    let hit: THREE.Object3D | null = ray.intersectObject(station)[0]?.object ?? null
+    while (hit && !hit.userData.part) hit = hit.parent
+    const part = (hit?.userData.part as IssPart | undefined) ?? null
+    light(part?.name ?? null)
     onPick(part)
   }
   const onDown = (e: PointerEvent) => (down = [e.clientX, e.clientY])
@@ -129,13 +143,27 @@ export function showIss(canvas: HTMLCanvasElement, onPick: (part: IssPart | null
   canvas.addEventListener('pointerdown', onDown)
   canvas.addEventListener('pointerup', onUp)
 
-  renderer.setAnimationLoop(() => {
+  let last = 0
+  renderer.setAnimationLoop((now: number) => {
+    if (coming > 0 && !held) {
+      coming = Math.max(0, coming - Math.min(0.05, last ? (now - last) / 1000 : 0))
+      place()
+    }
+    last = now
     controls.update()
     renderer.render(scene, camera)
   })
 
+  const parts = new Map<string, IssPart>()
+  station.traverse((object) => {
+    const part = object.userData.part as IssPart | undefined
+    if (part) parts.set(part.name, part)
+  })
+
   return {
     station,
+    parts: [...parts.values()],
+    light,
     showShips(on: boolean) {
       station.getObjectByName('ships')!.visible = on
     },

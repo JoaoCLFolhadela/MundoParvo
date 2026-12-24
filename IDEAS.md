@@ -39,8 +39,8 @@ The ISS ledger (idea): charts through time, like the country trends. Countries t
 who have visited, people on board at any moment, money spent, modules added and cargo delivered.
 Every series needs a source.
 
-The ISS 3D model exists (`src/space/`, preview with `npm run dev` at `/iss.html`). It is our own,
-not wired into the app yet.
+The station opens from the space view with its ledger, charts and our own 3D model. Next: a more
+realistic model from NASA's free one, then going inside each module.
 
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
