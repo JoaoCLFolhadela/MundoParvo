@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { blend, capital, lean, type Pair } from '../data/compare';
 import { NO_DATA } from '../data/mapModes';
 
@@ -5,9 +6,10 @@ import { NO_DATA } from '../data/mapModes';
 const STOPS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => i / 8);
 const FADE = `linear-gradient(to top, ${STOPS.map((t) => `rgba(0,0,0,${lean(t)})`).join(', ')})`;
 
-/** The two layers being paired, and which of them the next pick changes. */
-export function CompareBar({ names, slot, onSlot, onStop }: {
+/** The two layers being paired, each with its own switch, and which of them the next pick changes. */
+export function CompareBar({ names, switches, slot, onSlot, onStop }: {
   names: [string, string | null];
+  switches: [ReactNode, ReactNode];
   slot: 0 | 1;
   onSlot: (s: 0 | 1) => void;
   onStop: () => void;
@@ -15,9 +17,12 @@ export function CompareBar({ names, slot, onSlot, onStop }: {
   return (
     <div className="compare-bar" role="group" aria-label="Layers being compared">
       {names.map((name, i) => (
-        <button key={i} className={`side${i}${slot === i ? ' picking' : ''}`} aria-pressed={slot === i} onClick={() => onSlot(i as 0 | 1)}>
-          <i />{name ?? 'Pick a second layer'}
-        </button>
+        <div key={i} className="compare-side">
+          <button className={`side${i}${slot === i ? ' picking' : ''}`} aria-pressed={slot === i} onClick={() => onSlot(i as 0 | 1)}>
+            <i />{name ?? 'Pick a second layer'}
+          </button>
+          {switches[i]}
+        </div>
       ))}
       <button className="stop" onClick={onStop} aria-label="Back to one layer">×</button>
     </div>

@@ -4,6 +4,7 @@ import { LANDMARKS } from '../../data/landmarks';
 import { AURORA, BELTS, FLEETS, INCIDENTS, JUNK, SATELLITES, SHIELD, type Info } from './data';
 import { makeDots } from './dots';
 import { drawAurora, drawShields, see, sunAbove, type View } from './fields';
+import { useHoverOpen } from '../../hooks/useHoverOpen';
 import './layers.css';
 
 export interface LayerLook extends View {
@@ -152,6 +153,7 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
     },
   }), []);
 
+  const hover = useHoverOpen<string>(open, setOpen);
   useEffect(() => {
     if (!open && !card) return;
     const onKey = (e: KeyboardEvent) => {
@@ -204,6 +206,11 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
     setOnly(next);
     read(next < 0 ? SATELLITES : FLEETS[i]);
   };
+  /** The dock's own press, and on a phone the card makes way for the list */
+  const press = (title: string) => {
+    const seal = hover.seal(title);
+    return { ...seal, onClick: () => { seal.onClick(); if (small()) show(null); } };
+  };
   const up = atEarth && arrived;
   const about = card && !busy && atEarth ? card : null;
   const group = GROUPS.findIndex(([title]) => title === open);
@@ -222,9 +229,9 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
       <div className={`space-ui space-layers-ui${open ? ' with-menu' : ''}${busy ? ' busy' : ''}`} inert={!up}>
         {atEarth && (
           <div className="space-toggles">
-            <div className="space-dock" ref={dock}>
+            <div className="space-dock" ref={dock} {...hover.area}>
               {group >= 0 && (
-                <section className="space-pop" aria-label={open!} style={{ '--at': group } as CSSProperties}>
+                <section className="space-pop" aria-label={open!} style={{ '--at': group } as CSSProperties} {...hover.list}>
                   <div key={open} ref={list} className={`space-list${more ? ' more' : ''}`} onScroll={checkMore}>
                     {GROUPS[group][1].map(([id, name, colour]) => (
                       <div key={id} className="space-row">
@@ -251,8 +258,8 @@ export function Layers({ ref, atEarth, arrived, busy, onOpen }: Props) {
                 {GROUPS.map(([title, items]) => {
                   const lit = items.filter(([id]) => on[id]).length;
                   return (
-                    <button key={title} aria-expanded={open === title} onClick={() => { setOpen(open === title ? null : title); if (small()) show(null); }}>
-                      <span className="seal"><LayerIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
+                    <button key={title} aria-expanded={open === title} {...press(title)}>
+                      <span className="dock-seal"><LayerIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
                       <span>{title}</span>
                     </button>
                   );

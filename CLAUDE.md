@@ -21,14 +21,14 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 ## World map (`components/WorldMap.tsx`)
 
-In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu in three looks picked in Settings, `hooks/useLayersMenu.ts`: `LayerDock` seals, the default, Atlas and Original, for João to compare; one `LayerList` and one set of legend pieces serve all; a category's icon is the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
+In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu in three looks picked in Settings, `hooks/useLayersMenu.ts`: `LayerDock` seals, the default, Atlas and Original, for João to compare; one `LayerList` and one set of legend pieces serve all; a category's icon is the `icon` named in `LAYER_CATEGORIES`; the last seal, Pins, holds every switch drawn over the map modes (`pinSwitches`); seals open on mouse hover, `hooks/useHoverOpen.ts`, shared with space), `WorldMap` itself, then one component per map layer and popup card.
 
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
 - **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,eez,timezones}.mjs` draw layers ahead of time and must use the same turn.
 - **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
 - **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
 - **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts).
-- **Compare two layers**: `data/compare.ts`, `components/CompareBar.tsx`, `CompareGraph.tsx`.
+- **Compare two layers**: `data/compare.ts`, `components/CompareBar.tsx`, `CompareGraph.tsx`. Each compared layer keeps its own Total / Per capita / % of GDP (`comparing.views`).
 - **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
 
 **Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:

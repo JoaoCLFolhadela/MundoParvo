@@ -14,7 +14,7 @@ import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
-import { LayerIcon } from './LayerIcons';
+import { LayerIcon, type LayerIconId } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
@@ -28,6 +28,7 @@ import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useLayersMenu } from '../hooks/useLayersMenu';
+import { useHoverOpen } from '../hooks/useHoverOpen';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
 import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
@@ -305,11 +306,19 @@ interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
 const VIEWS: [View, string][] = [['total', 'Total'], ['perCapita', 'Per capita'], ['share', '% of GDP']];
 
-/**
- * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
- * any map mode. A category with extras is shown even before it has a map mode of its own.
- */
-type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
+/** A switch of the Pins seal: a kind of pin, or lines or an area drawn over any map mode. */
+interface PinSwitch {
+  category: LayerCategoryId;
+  label: string;
+  badge: ReactNode;
+  on: boolean;
+  toggle: () => void;
+}
+
+/** The last seal is no category of map modes: it holds what is added on top of them. */
+type Tab = LayerCategoryId | 'pins';
+type TabInfo = { id: Tab; label: string; short?: string; icon: LayerIconId };
+const PINS_TAB: TabInfo = { id: 'pins', label: 'Pins', icon: 'pin' };
 
 interface Comparing {
   on: boolean;
@@ -327,24 +336,21 @@ interface Comparing {
 const layerName = (id: MapMode['id'], view: View) =>
   `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? ' per capita' : ''}`;
 
-function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
+function MapModes({ mode, onMode, pick, view, pins, compare }: {
   mode: MapMode['id'];
   onMode: (m: MapMode['id']) => void;
   pick: BeltPick;
-  view: { picked: View | null; set: (v: View) => void };
-  extras?: CategoryExtras;
-  /** Categories with pins switched on, which get the same gold pip as the current layer's */
-  lit?: Set<LayerCategoryId>;
+  /** The view each layer is on (the second only while comparing), and a switch for either */
+  view: { shown: [View, View | null]; set: (slot: 0 | 1, v: View) => void };
+  pins: PinSwitch[];
   compare: Comparing;
 }) {
   const data = useIndicators();
   const money = useMoney();
   const energy = useEnergy();
-  const shown = viewFor(mode, view.picked, compare.on);
-  const secondShown = compare.second && viewFor(compare.second, view.picked, true);
+  const [shown, secondShown] = view.shown;
   const layer = layerKey(mode, shown);
-  // Comparing, the switch serves both layers: lit are the views on show, open those either one has
-  const views = [...viewsOf(mode), ...(compare.second ? viewsOf(compare.second) : [])];
+  const views = viewsOf(mode);
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? layerIndicator(data, layer)?.unit : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
@@ -352,10 +358,11 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
   const menu = useLayersMenu();
   // The category picked to browse, if any. In the dock it is the one whose list is up, and a picked layer
   // or a press anywhere else puts it away; the other two menus always show a list, the layer's own at first.
-  const [open, setOpen] = useState<LayerCategoryId | null>(null);
+  const [open, setOpen] = useState<Tab | null>(null);
   const browsed = menu === 'dock' ? open : open ?? current.category;
   const dock = useRef<HTMLDivElement>(null);
-  const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
+  const cats: TabInfo[] = [...LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id)), PINS_TAB];
+  const pinsOn = pins.filter((p) => p.on).length;
   const layers = MAP_MODES.filter((m) => m.category === browsed);
   const openCat = cats.find((c) => c.id === browsed);
   // The legend box names what the map shows; the plain political map with nothing to compare needs none
@@ -381,9 +388,20 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
     };
   }, [menu, open]);
   // The pieces every menu is made of, each laid out its own way below
+  /** One layer's Total / Per capita / % of GDP switch; comparing, only the views it has */
+  const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
+    <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
+      {VIEWS.filter(([v]) => !compare.on || viewsOf(id).includes(v)).map(([v, label]) => (
+        <button key={v} role="radio" aria-checked={on === v} disabled={!viewsOf(id).includes(v)} onClick={() => view.set(slot, v)}>{label}</button>
+      ))}
+    </div>
+  );
+  const chipName = (id: MapMode['id'], on: View) => (viewsOf(id).length > 1 ? MAP_MODES.find((m) => m.id === id)!.label : layerName(id, on));
   const compareBar = compare.on && (
     <CompareBar
-      names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
+      // A layer with a switch beside it needn't say the view in its name too
+      names={[chipName(mode, shown), compare.second && chipName(compare.second, secondShown!)]}
+      switches={[viewsOf(mode).length > 1 && amounts(0, mode, shown), compare.second && viewsOf(compare.second).length > 1 && amounts(1, compare.second, secondShown!)]}
       slot={compare.slot}
       // A chip asks which layer to change, so its list comes up with it
       onSlot={(slot) => {
@@ -436,13 +454,8 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
   );
-  const amountSwitch = views.length > 0 && (
-    <div className="amount-switch" role="radiogroup" aria-label="Shown as">
-      {VIEWS.map(([v, label]) => (
-        <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
-      ))}
-    </div>
-  );
+  // Comparing, the switches sit with their layers' names instead
+  const amountSwitch = !compare.on && views.length > 0 && amounts(0, mode, shown);
   // Atlas and Original print the year of a hand-collected layer beside the switch
   const extraRow = (amountSwitch || (snap && !compare.pair)) && (
     <div className="mode-extra">
@@ -467,18 +480,34 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
     </button>
   ));
-  const list = layers.length > 0 && (
+  // Several pins can be on at once, so their list stays up while they are switched
+  const pinRows = LAYER_CATEGORIES.map((c) => {
+    const own = pins.filter((p) => p.category === c.id);
+    return own.length > 0 && (
+      <Fragment key={c.id}>
+        <h6>{c.short ?? c.label}</h6>
+        {own.map((p) => (
+          <button key={p.label} role="switch" aria-checked={p.on} className={`pin-row${p.on ? ' active' : ''}`} onClick={p.toggle}>
+            {p.badge}<span>{p.label}</span>
+          </button>
+        ))}
+      </Fragment>
+    );
+  });
+  const list = browsed === 'pins' ? (
+    <LayerList key="pins" label="Pins" role="group">{pinRows}</LayerList>
+  ) : layers.length > 0 && (
     <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
   );
-  const extra = browsed ? extras[browsed] : null;
-  /** A category's state in any menu: the one on show, or one with something on the map */
-  const catState = (id: LayerCategoryId, on: LayerCategoryId) =>
-    id === on ? 'open' : current.category === id || lit?.has(id) ? 'holds' : '';
-  const catTitle = (c: (typeof cats)[number]) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
+  /** A seal's or tab's state in any menu: the one on show, or the one holding the layer on the map */
+  const catState = (id: Tab, on: Tab) => (id === on ? 'open' : current.category === id ? 'holds' : '');
+  const catTitle = (c: TabInfo) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
+  const count = (id: Tab) => id === 'pins' && pinsOn > 0 && <b className="pin-count">{pinsOn}</b>;
   const tabs = cats.map((c) => (
     <button key={c.id} data-cat={c.id} role="tab" aria-selected={browsed === c.id} className={catState(c.id, browsed!)} onClick={() => setOpen(c.id)} title={catTitle(c)}>
       <LayerIcon id={c.icon} />
       <span className="cat-label">{c.short ?? c.label}</span>
+      {count(c.id)}
     </button>
   ));
 
@@ -489,7 +518,6 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
         {compareBar}
         {list}
         {compareStart('+ Compare with a second layer')}
-        {extra}
         {compareKey}
         {scaleLegend(false)}
         {extraRow}
@@ -504,10 +532,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
         <div className="atlas-page">
           <h4>{openCat?.short ?? openCat?.label}</h4>
           {list}
-          <div className="atlas-foot">
-            {extra}
-            {compareStart('+ Compare')}
-          </div>
+          <div className="atlas-foot">{compareStart('+ Compare')}</div>
           {compareBar}
           {compareKey}
           {scaleLegend(false)}
@@ -526,7 +551,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
           {compareKey}
           {scaleLegend(true)}
           {special}
-          {(views.length > 0 || (!compare.on && canCompare(mode))) && (
+          {!compare.on && (views.length > 0 || canCompare(mode)) && (
             <div className="key-actions">
               {amountSwitch}
               {compareStart('+ Compare')}
@@ -534,7 +559,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
           )}
         </div>
       )}
-      <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} catTitle={catTitle} extras={extra}>
+      <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} count={count}>
         {list}
       </LayerDock>
     </div>
@@ -546,7 +571,7 @@ const ROW = 36;
 const ROWS = 5.5;
 
 /** One category's layers, scrolling down (or sideways, in the atlas on a phone) and fading where there is more. */
-function LayerList({ label, children }: { label: string; children: ReactNode }) {
+function LayerList({ label, role = 'radiogroup', children }: { label: string; role?: 'radiogroup' | 'group'; children: ReactNode }) {
   const list = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   const checkMore = useCallback(() => {
@@ -557,7 +582,7 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
     const l = list.current;
     if (!l) return;
     // The picked layer is in sight as the list appears
-    const on = l.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)');
+    const on = l.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]:not(:disabled)');
     if (on) {
       l.scrollTop = Math.max(0, on.offsetTop + on.offsetHeight + ROW / 2 - l.clientHeight);
       l.scrollLeft = Math.max(0, on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2);
@@ -572,7 +597,7 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
       ref={list}
       className={`mode-buttons${more ? ' more' : ''}`}
       style={{ '--rows': `${ROW * ROWS}px`, '--row': `${ROW}px` } as CSSProperties}
-      role="radiogroup"
+      role={role}
       aria-label={label}
       onScroll={checkMore}
     >
@@ -581,18 +606,18 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
   );
 }
 
-/** The seals along the foot of the map, one per category, and the list that rises from the open one. */
-function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extras, children }: {
+/** The seals along the foot of the map, one per category and one for pins, and the list that rises from the open one. */
+function LayerDock({ ref, cats, open, onOpen, current, catState, count, children }: {
   ref: RefObject<HTMLDivElement | null>;
-  cats: typeof LAYER_CATEGORIES;
-  open?: (typeof LAYER_CATEGORIES)[number];
-  onOpen: (c: LayerCategoryId | null) => void;
+  cats: TabInfo[];
+  open?: TabInfo;
+  onOpen: (c: Tab | null) => void;
   current: (typeof MAP_MODES)[number];
-  catState: (id: LayerCategoryId, on: LayerCategoryId) => string;
-  catTitle: (c: (typeof LAYER_CATEGORIES)[number]) => string;
-  extras: ReactNode;
+  catState: (id: Tab, on: Tab) => string;
+  count: (id: Tab) => ReactNode;
   children: ReactNode;
 }) {
+  const hover = useHoverOpen<Tab>(open?.id ?? null, onOpen);
   const pop = useRef<HTMLDivElement>(null);
   // The list stands over its seal, as near as the edges of the map allow; its tail points at the seal
   useLayoutEffect(() => {
@@ -615,11 +640,10 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extra
     return () => watch.disconnect();
   }, [open, ref]);
   return (
-    <div className="layer-dock-area" ref={ref}>
+    <div className="layer-dock-area" ref={ref} {...hover.area}>
       {open && (
-        <div className="layer-pop" ref={pop}>
+        <div className="layer-pop" ref={pop} {...hover.list}>
           {children}
-          {extras}
         </div>
       )}
       <div className="layer-dock" role="toolbar" aria-label="Map layer categories">
@@ -629,41 +653,13 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extra
             data-cat={c.id}
             aria-expanded={open?.id === c.id}
             className={catState(c.id, open?.id ?? current.category)}
-            onClick={() => onOpen(open?.id === c.id ? null : c.id)}
-            title={catTitle(c)}
+            {...hover.seal(c.id)}
           >
-            <span className="seal"><LayerIcon id={c.icon} /></span>
+            <span className="dock-seal"><LayerIcon id={c.icon} />{count(c.id)}</span>
             <span className="cat-label">{c.short ?? c.label}</span>
           </button>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** Pin switches for one category's landmarks (they sit over any map mode). */
-function LandmarkToggles({ category, on, onToggle, extra }: {
-  category: LayerCategoryId;
-  on: Set<LandmarkKind>;
-  onToggle: (k: LandmarkKind) => void;
-  /** A switch for lines or areas beside the pins (Faith: pilgrim roads; Military: wars of today), listed first */
-  extra?: { label: string; badge: ReactNode; on: boolean; toggle: () => void; first?: boolean };
-}) {
-  const button = extra && (
-    <button key="extra" aria-pressed={extra.on} className={extra.on ? 'active' : ''} onClick={extra.toggle}>
-      {extra.badge}{extra.label}
-    </button>
-  );
-  return (
-    <div className="landmark-toggles" role="group" aria-label="On the map">
-      <span className="hint">{extra ? 'Show:' : 'Pins:'}</span>
-      {extra?.first && button}
-      {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
-        <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
-          <LandmarkBadge kind={l.kind} />{l.label}
-        </button>
-      ))}
-      {!extra?.first && button}
     </div>
   );
 }
@@ -767,11 +763,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
   const [pickedView, setPickedView] = useState<View | null>(null);
   const data = useIndicators();
   /** Two layers at once (God mode): the second layer, and which of the two the next pick changes */
-  const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; viewBefore: View | null } | null>(null);
+  const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; views: [View | null, View | null] } | null>(null);
   const compareOn = god && comparing !== null;
-  const layer = layerKey(mode, viewFor(mode, pickedView, compareOn));
+  // Comparing, each layer keeps its own view; one layer alone keeps the switch's
+  const firstView = viewFor(mode, compareOn ? comparing.views[0] : pickedView, compareOn);
+  const layer = layerKey(mode, firstView);
   const second = compareOn ? comparing.second : null;
-  const secondLayer = second ? layerKey(second, viewFor(second, pickedView, true)) : null;
+  const secondView = second ? viewFor(second, comparing!.views[1], true) : null;
+  const secondLayer = second ? layerKey(second, secondView!) : null;
   const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
   // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
   const [graph, setGraph] = useState(() => window.innerWidth >= 700);
@@ -870,33 +869,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     if (warsOn) explorer.recordLayer('wars');
     if (centreOn) explorer.recordLayer('centre');
   }, [god, mode, second, layersOn, roadsOn, warsOn, centreOn]);
-  const landmarkExtras = useMemo(
-    () => Object.fromEntries(
-      [...new Set<LayerCategoryId>([...LANDMARK_LAYERS.map((l) => l.category), 'economy'])].map((c) => [
-        c,
-        <LandmarkToggles
-          key={c}
-          category={c}
-          on={layersOn}
-          onToggle={toggleLayer}
-          extra={
-            c === 'faith' ? { label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads }
-            : c === 'military' ? { label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars, first: true }
-            : c === 'economy' ? { label: 'Economic centre', badge: <CentreBadge />, on: centreOn, toggle: toggleCentre }
-            : undefined
-          }
-        />,
-      ]),
-    ),
-    [layersOn, toggleLayer, roadsOn, toggleRoads, warsOn, toggleWars, centreOn, toggleCentre],
-  );
-  const litCategories = useMemo(() => {
-    const lit = new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category));
-    if (roadsOn) lit.add('faith');
-    if (warsOn) lit.add('military');
-    if (centreOn) lit.add('economy');
-    return lit;
-  }, [layersOn, roadsOn, warsOn, centreOn]);
+  const pinSwitches: PinSwitch[] = [
+    { category: 'faith', label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads },
+    { category: 'economy', label: 'Economic centre', badge: <CentreBadge />, on: centreOn, toggle: toggleCentre },
+    { category: 'military', label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars },
+    ...LANDMARK_LAYERS.map((l) => ({ category: l.category, label: l.label, badge: <LandmarkBadge kind={l.kind} />, on: layersOn.has(l.kind), toggle: () => toggleLayer(l.kind) })),
+  ];
   /** The war whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [war, setWar] = useState<{ c: Conflict; x: number; y: number; pinned: boolean } | null>(null);
   /** The pilgrim road whose card is showing: on hover (desktop) or pinned by a click or tap */
@@ -1462,12 +1440,18 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
             pair,
             graph,
             // Totals mostly track a country's size, so pairs start per capita
-            start: () => { setComparing({ second: null, slot: 1, viewBefore: pickedView }); setPickedView(null); },
-            stop: () => { setPickedView(comparing?.viewBefore ?? null); setComparing(null); },
+            start: () => setComparing({ second: null, slot: 1, views: [null, null] }),
+            stop: () => setComparing(null),
             setSlot: (slot) => comparing && setComparing({ ...comparing, slot }),
             showGraph: (on) => setGraph(on),
           }}
-          view={{ picked: pickedView, set: setPickedView }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
+          view={{
+            shown: [firstView, secondView],
+            set: (slot, v) => {
+              if (!comparing) setPickedView(v);
+              else setComparing({ ...comparing, views: slot === 0 ? [v, comparing.views[1]] : [comparing.views[0], v] });
+            },
+          }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} pins={pinSwitches} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
