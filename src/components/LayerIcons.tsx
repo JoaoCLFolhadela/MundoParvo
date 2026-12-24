@@ -15,22 +15,23 @@ const ICONS = {
       <path d="M3.6 9.2h16.8M3.6 14.8h16.8" />
     </g>
   ),
-  // Two busts, one before the other
+  // Three busts, one before the other two
   people: (
     <>
-      <circle cx="15.6" cy="7.4" r="2.6" opacity="0.6" />
-      <path d="M10.4 18.5c.4-3.4 2.4-5.6 5.2-5.6s4.8 2.2 5.2 5.6z" opacity="0.6" />
-      <circle cx="9" cy="8.6" r="3.1" />
-      <path d="M2.6 20.5c.5-4 3-6.6 6.4-6.6s5.9 2.6 6.4 6.6z" />
+      <circle cx="12" cy="7" r="3.2" />
+      <circle cx="4.9" cy="9.2" r="2.3" />
+      <circle cx="19.1" cy="9.2" r="2.3" />
+      <path d="M6.6 19.6c0-4.4 2.3-7.6 5.4-7.6s5.4 3.2 5.4 7.6zM1 18.4c0-3.2 1.6-5.4 3.9-5.4 1 0 1.8.3 2.4 1-1.1 1.3-1.8 2.8-2 4.4zM23 18.4c0-3.2-1.6-5.4-3.9-5.4-1 0-1.8.3-2.4 1 1.1 1.3 1.8 2.8 2 4.4z" />
     </>
   ),
-  // A tied purse of coin
+  // A stack of coin and one struck coin standing beside it
   economy: (
     <>
-      <path d="M9.2 3.2h5.6l-1.6 3.2h-2.4z" />
-      <path d="M10.4 7.6C6.2 9 4.4 12.6 4.4 15.8c0 3.2 3 4.9 7.6 4.9s7.6-1.7 7.6-4.9c0-3.2-1.8-6.8-6-8.2z" />
-      <path d="M9.4 7h5.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M6.6 12.6c3.4.9 7.4.9 10.8 0" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M2.2 13.2c0-1.2 2.3-2.1 5.1-2.1s5.1.9 5.1 2.1v6.5c0 1.2-2.3 2.1-5.1 2.1s-5.1-.9-5.1-2.1z" />
+      <path d="M2.2 13.4c0 1.2 2.3 2.1 5.1 2.1s5.1-.9 5.1-2.1M2.2 16.6c0 1.2 2.3 2.1 5.1 2.1s5.1-.9 5.1-2.1" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" />
+      <circle cx="15.6" cy="8.6" r="6.9" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.2" />
+      <circle cx="15.6" cy="8.6" r="4.4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+      <path d="m15.6 5.7.85 1.8 1.95.25-1.43 1.35.37 1.95-1.74-.95-1.74.95.37-1.95-1.43-1.35 1.95-.25z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
   // A candle and its flame: belief and the bonds of society, no single creed
@@ -52,32 +53,59 @@ const ICONS = {
       <path d="M11.3 19.6h1.4l1.1 3.4h-3.6z" />
     </>
   ),
-  // Two swords crossed
+  // Two swords crossed, points up
   military: (
     <>
-      <path d="M4.2 3l10.4 10.4-1.2 1.2L3 4.2V3zM19.8 3 9.4 13.4l1.2 1.2L21 4.2V3z" />
-      <path d="M8.6 14.8l1.2-1.2 1.6 1.6-1.2 1.2zM15.4 14.8l-1.2-1.2-1.6 1.6 1.2 1.2z" />
-      <path d="M7.4 14.4l2.2 2.2-1.6 1.6-2.2-2.2zM16.6 14.4l-2.2 2.2 1.6 1.6 2.2-2.2z" />
-      <path d="M5.8 18.4l-2 2M18.2 18.4l2 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <g>
+        <path d="M2.6 2.6 6.1 3.4l10.3 10.3-2.4 2.4L3.4 6.1z" />
+        <path d="m12.2 18.4 6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path d="m15.9 15.6 3.6 3.6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="20.4" cy="20.1" r="1.5" />
+      </g>
+      <g transform="matrix(-1 0 0 1 24 0)">
+        <path d="M2.6 2.6 6.1 3.4l10.3 10.3-2.4 2.4L3.4 6.1z" />
+        <path d="m12.2 18.4 6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path d="m15.9 15.6 3.6 3.6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="20.4" cy="20.1" r="1.5" />
+      </g>
     </>
   ),
   // A thunderbolt
   energy: <path d="M14 2.2 4.6 13.6h6.2l-1.6 8.2 10.2-12.4h-6.4z" />,
-  // A ringed planet with a star
+  // An atom: three orbits round a nucleus
   science: (
     <>
-      <circle cx="11" cy="13" r="5" />
-      <ellipse cx="11" cy="13" rx="9.2" ry="2.8" transform="rotate(-22 11 13)" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M19 2.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.4">
+        <ellipse cx="12" cy="12" rx="10" ry="3.9" />
+        <ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)" />
+      </g>
+      <circle cx="12" cy="12" r="2.1" />
     </>
   ),
-  // A lyre
+  // A lyre on its foot
   culture: (
     <>
-      <path d="M7.4 3.4C5 6.4 5.2 10.6 8 13.6M16.6 3.4c2.4 3 2.2 7.2-.6 10.2M6.6 6.6h10.8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <path d="M10 6.6v7M12 6.6v7M14 6.6v7" fill="none" stroke="currentColor" strokeWidth="0.9" />
-      <path d="M7.6 13.4h8.8l-1.2 5.4H8.8z" />
-      <path d="M7.4 20h9.2v1.4H7.4z" />
+      {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
+        <path key={m ?? 'left'} transform={m} d="M6.4 1.8c1.4-.4 2.6.8 2.2 2-.3.8-1.2 1-1.8.7C5.2 7.6 5.4 11.8 9.6 15l-1.4 1.6C3.4 13.4 2.6 8 4.6 3.8c.4-1 1-1.7 1.8-2z" />
+      ))}
+      <path d="M5.6 7h12.8v1.6H5.6z" />
+      <path d="M10 8.6V16M12 8.6V16M14 8.6V16" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M7.4 15.4h9.2l-1 3.6H8.4zM6 20h12v2.2H6z" />
+    </>
+  ),
+
+  // A full laurel, open at the top and tied at the foot, round a star: Parvo's seal
+  laurel: (
+    <>
+      {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
+        <g key={m ?? 'left'} transform={m}>
+          <path d="M11.33 19.97A8.4 8.4 0 0 1 4.75 7.36" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M8.57 19.27Q5.56 17.52 3.38 20.74Q6.91 22.34 8.57 19.27zM8.57 19.27Q9.83 16.48 6.76 15.05Q5.69 18.26 8.57 19.27zM5.02 16.28Q3.51 13.42 0.22 14.87Q2.21 17.87 5.02 16.28zM5.02 16.28Q7.38 14.71 5.68 12.08Q3.26 14.07 5.02 16.28zM3.6 11.86Q3.82 8.89 0.55 8.41Q0.63 11.72 3.6 11.86zM3.6 11.86Q6.21 11.78 6.17 8.9Q3.31 9.27 3.6 11.86zM4.75 7.36Q6.36 5.17 4.05 3.21Q2.51 5.81 4.75 7.36zM4.75 7.36Q6.8 8.57 8.17 6.31Q5.78 5.21 4.75 7.36zM4.92 7.07Q7.74 6.5 7.51 3.28Q4.44 4.24 4.92 7.07z" />
+        </g>
+      ))}
+      <path d="M12 19l-3.2 4h2.3L12 21.3l.9 1.7h2.3z" />
+      <path d="M12 7.4L12.91 9.75L15.42 9.89L13.47 11.48L14.12 13.91L12 12.55L9.88 13.91L10.53 11.48L8.58 9.89L11.09 9.75z" />
     </>
   ),
 
@@ -127,22 +155,20 @@ const ICONS = {
       <path d="M3.8 21h4.8v1.2H3.8z" />
     </>
   ),
-  // A stack of coins
+  // Coins in a short stack
   coins: (
-    <g fill="none" stroke="currentColor" strokeWidth="1.5">
-      <ellipse cx="12" cy="6.4" rx="6.6" ry="2.4" fill="currentColor" />
-      <path d="M5.4 6.4v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4V6.4" />
-      <path d="M5.4 10v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4V10" />
-      <path d="M5.4 13.6v3.6c0 1.3 3 2.4 6.6 2.4s6.6-1.1 6.6-2.4v-3.6" />
-    </g>
+    <>
+      <path d="M4 8c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z" />
+      <path d="M4 10.6c1.4 1.4 4.4 2.3 8 2.3s6.6-.9 8-2.3V13c0 1.7-3.6 3-8 3s-8-1.3-8-3zM4 15.6c1.4 1.4 4.4 2.3 8 2.3s6.6-.9 8-2.3V18c0 1.7-3.6 3-8 3s-8-1.3-8-3z" />
+    </>
   ),
-  // Rising bars and an arrow
+  // A line climbing to its arrowhead
   growth: (
     <>
-      <path d="M4.6 20.4v-4h3.2v4zM10.4 20.4v-6.8h3.2v6.8zM16.2 20.4v-9.6h3.2v9.6z" />
-      <path d="M3 21.4h18" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M3.6 11.4 10 6.8l3.2 2.2 6.2-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M15.6 3.4h4.8v4.8z" />
+      <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2.5 18 9 11.5l4 3.5 8-9" />
+        <path d="M15.5 5.5H21V11" />
+      </g>
     </>
   ),
   // A crowd of three
@@ -206,13 +232,6 @@ const ICONS = {
       <path d="M7 16.6l-.8 3M17 16.6l.8 3" stroke="currentColor" strokeWidth="1.4" />
     </>
   ),
-  // A hammer laid down
-  hammer: (
-    <g transform="rotate(-40 12 12)">
-      <path d="M6 3.4h10.4l1.6 1.6v2.4H6z" />
-      <path d="M10.8 7.4h2.4v14h-2.4z" />
-    </g>
-  ),
   // Merchant's scales
   scales: (
     <>
@@ -237,13 +256,6 @@ const ICONS = {
       <path d="M8 16.2l-1.4 3.4M12.4 16.2 11 19.6M16.8 16.2l-1.4 3.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </>
   ),
-  // Two chain links
-  chain: (
-    <g fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2.4" y="8.2" width="11" height="6" rx="3" transform="rotate(-35 7.9 11.2)" />
-      <rect x="10.6" y="9.8" width="11" height="6" rx="3" transform="rotate(-35 16.1 12.8)" />
-    </g>
-  ),
   // A compass rose, for the lands you have surveyed
   compass: (
     <>
@@ -267,17 +279,6 @@ const ICONS = {
       <path d="M12 3a9 9 0 0 1 8.4 5.8L12 12z" />
       <path d="M20.4 8.8A9 9 0 0 1 7 19.5L12 12z" opacity="0.55" />
       <path d="M12 3v9L7 19.5A9 9 0 0 1 12 3z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </>
-  ),
-  // An atom: three orbits round a nucleus
-  atom: (
-    <>
-      <g fill="none" stroke="currentColor" strokeWidth="1.3">
-        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" />
-        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="9.4" ry="3.5" transform="rotate(120 12 12)" />
-      </g>
-      <circle cx="12" cy="12" r="2.1" />
     </>
   ),
 
@@ -431,13 +432,6 @@ const ICONS = {
       <path d="M11 5h2v4h-2zM6.6 8.6h10.8v2.2H6.6zM9.6 10.8h4.8L13.4 18 12 22l-1.4-4z" />
     </>
   ),
-  // A great purse beside a tiny one
-  purses: (
-    <>
-      <path d="M6.4 4.2h4.4L9.6 7H7.6zM7.6 8c-3.2 1.200-5 4.6-5 7.800 0 3 2.2 4.800 6 4.800s6-1.800 6-4.800c0-3.200-1.800-6.6-5-7.800z" />
-      <path d="M17.2 14h2.6l-.6 1.6h-1.4zM17.8 16.2c-1.6.7-2.4 1.900-2.4 3 0 1 1.1 1.600 3.100 1.600s3.100-.6 3.100-1.600c0-1.100-.8-2.300-2.4-3z" />
-    </>
-  ),
   // A house with its door
   house: (
     <>
@@ -481,6 +475,28 @@ const ICONS = {
       <path d="m7.400 13.800-2.6 7.400 3.200-.8 2 2.400 2-6.400zM16.600 13.800l2.600 7.400-3.200-.8-2 2.400-2-6.400z" />
       <circle cx="12" cy="9.400" r="7.200" />
       <path d="m8.800 9.400 2.200 2.300 4.200-4.400" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.800" strokeLinecap="round" />
+    </>
+  ),
+  // Three bars of different heights
+  bars: (
+    <>
+      <path d="M3.5 13h4v7h-4zM10 8h4v12h-4zM16.5 3.5h4V20h-4zM2 21h20v1.3H2z" />
+    </>
+  ),
+  // A treasury front, a coin in its gable
+  bank: (
+    <>
+      <path d="M12 1.8 22 8H2z" />
+      <circle cx="12" cy="5.7" r="1.4" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M4 9h16v1.5H4zM5 11.5h2.6V18H5zM10.7 11.5h2.6V18h-2.6zM16.4 11.5H19V18h-2.6zM4 19h16v1.5H4zM2.5 21h19v1.4h-19z" />
+    </>
+  ),
+  // A cooling tower and its steam
+  cooling: (
+    <>
+      <path d="M7 10h10c-1.6 3.6-.9 7.4 1.6 11.6H5.4C7.9 17.4 8.6 13.6 7 10z" />
+      <path d="M8.4 16.2h7.2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" />
+      <circle cx="10" cy="6.6" r="2" /><circle cx="13.6" cy="4.6" r="2.6" /><circle cx="16.8" cy="6.8" r="1.6" />
     </>
   ),
 } satisfies Record<string, React.ReactNode>;

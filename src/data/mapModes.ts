@@ -29,7 +29,7 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'science', label: 'Science and space', short: 'Science', icon: 'science' },
   { id: 'culture', label: 'Culture and sport', short: 'Culture', icon: 'culture' },
   // "Estatísticas parvas": true, sourced and gloriously pointless
-  { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'parvo' },
+  { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'laurel' },
 ];
 
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
@@ -66,14 +66,14 @@ export const MAP_MODES: MapMode[] = [
   { id: 'education', label: 'Education spending', category: 'people', icon: 'book' },
   { id: 'murder', label: 'Murder rate', category: 'people', icon: 'dagger' },
 
-  { id: 'gdp', label: 'GDP', category: 'economy', icon: 'coins' },
+  { id: 'gdp', label: 'GDP', category: 'economy', icon: 'bars' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
-  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'hammer' },
-  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'scales' },
-  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'chain' },
+  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'crowd' },
+  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'coins' },
+  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'bank' },
   // The score counts cleanliness (100 = cleanest), so the ink runs the other way: darker = more corrupt
   { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'seal', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
-  { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'purses' },
+  { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'scales' },
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
@@ -85,7 +85,7 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'power', label: 'Power produced', category: 'energy', icon: 'pylon' },
   { id: 'powerMix', label: 'Main power source', category: 'energy', icon: 'mix' },
-  { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'atom' },
+  { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'cooling' },
   { id: 'co2', label: 'CO2 emissions', category: 'energy', icon: 'chimney' },
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },

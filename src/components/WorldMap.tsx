@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Children, Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
@@ -280,7 +280,6 @@ function listNames(names: string[], most = 4) {
   return `${names.slice(0, most - 1).join(', ')} and ${names.length - most + 1} more`;
 }
 
-/** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
@@ -330,57 +329,54 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
   const unit = scale && data ? layerIndicator(data, layer)?.unit : undefined;
   const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
-  // The open category: the current layer's, until another is picked. Empty categories stay hidden.
-  const [open, setOpen] = useState<LayerCategoryId>(current.category);
+  // The category whose list is up, if any. A picked layer or a press anywhere else puts the list away.
+  const [open, setOpen] = useState<LayerCategoryId | null>(null);
+  const dock = useRef<HTMLDivElement>(null);
   const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
   const layers = MAP_MODES.filter((m) => m.category === open);
+  const openCat = cats.find((c) => c.id === open);
+  // The legend box names what the map shows; the plain political map with nothing to compare needs none
+  const boxed = mode !== 'political' || compare.on;
+  const title = `${layerName(mode, shown)}${shown === 'share' ? ', % of GDP' : ''}`;
+  useEffect(() => {
+    if (!open) return;
+    // Captured, as the map's zoom behaviour swallows the events that follow
+    const press = (e: PointerEvent) => {
+      if (!dock.current?.contains(e.target as Node)) setOpen(null);
+    };
+    // Escape closes the list first, and only the list
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setOpen(null);
+    };
+    window.addEventListener('pointerdown', press, true);
+    window.addEventListener('keydown', key, true);
+    return () => {
+      window.removeEventListener('pointerdown', press, true);
+      window.removeEventListener('keydown', key, true);
+    };
+  }, [open]);
   return (
     <div className="map-modes">
-      <div className="layer-cats" role="tablist" aria-label="Map layer categories">
-        {cats.map((c) => (
-          <button
-            key={c.id}
-            role="tab"
-            aria-selected={open === c.id}
-            className={`${open === c.id ? 'open' : ''}${current.category === c.id || lit?.has(c.id) ? ' holds' : ''}`}
-            onClick={() => setOpen(c.id)}
-            title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
-          >
-            <LayerIcon id={c.icon} />
-            <span className="cat-label">{c.short ?? c.label}</span>
-          </button>
-        ))}
-      </div>
-      {compare.on && (
-        <CompareBar
-          names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
-          slot={compare.slot}
-          onSlot={compare.setSlot}
-          onStop={compare.stop}
-        />
-      )}
-      {layers.length > 0 && (
-        <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
-          {layers.map((m) => (
-            <button
-              key={m.id}
-              role="radio"
-              aria-checked={mode === m.id || compare.second === m.id}
-              className={mode === m.id ? (compare.on ? 'side0' : 'active') : compare.second === m.id ? 'side1' : ''}
-              // Comparing needs a number per country, and two different layers
-              disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
-              onClick={() => onMode(m.id)}
-              title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
-            >
-              <LayerIcon id={modeIcon(m)} />{m.label}
-            </button>
-          ))}
-        </div>
-      )}
-      {!compare.on && canCompare(mode) && (
-        <button className="compare-start" onClick={compare.start}>+ Compare with a second layer</button>
-      )}
-      {extras[open]}
+      {boxed && (
+        // The press that works a control in the box must not be read as a press on the map
+        <div className="mode-key">
+          {compare.on ? (
+            <CompareBar
+              names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
+              slot={compare.slot}
+              // A chip asks which layer to change, so its list comes up with it
+              onSlot={(slot) => {
+                compare.setSlot(slot);
+                const id = slot === 0 ? mode : compare.second;
+                setOpen(MAP_MODES.find((m) => m.id === id)?.category ?? current.category);
+              }}
+              onStop={compare.stop}
+            />
+          ) : (
+            <h5>{title}{snap && <small>{snap.year}</small>}</h5>
+          )}
       {compare.pair && <CompareKey pair={compare.pair} graph={compare.graph} onGraph={compare.showGraph} />}
       {scale && unit && (
         <div className="mode-legend">
@@ -394,23 +390,9 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
             </>
           )}
           {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
-          {unit === 'perPerson' && <span className="legend-unit">per capita</span>}
+          {unit === 'perPerson' && shown !== 'perCapita' && <span className="legend-unit">per capita</span>}
           {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
           <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
-        </div>
-      )}
-      {(views.length > 0 || (snap && !compare.pair)) && (
-        <div className="mode-extra">
-          {views.length > 0 && (
-            <div className="amount-switch" role="radiogroup" aria-label="Shown as">
-              {VIEWS.map(([v, label]) => (
-                <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
-              ))}
-            </div>
-          )}
-          {snap && !compare.pair && (
-            <span className="layer-source">{snap.year}</span>
-          )}
         </div>
       )}
       {mode === 'density' && <DensityLegend {...pick} />}
@@ -419,6 +401,148 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
+          {(views.length > 0 || (!compare.on && canCompare(mode))) && (
+            <div className="key-actions">
+              {views.length > 0 && (
+                <div className="amount-switch" role="radiogroup" aria-label="Shown as">
+                  {VIEWS.map(([v, label]) => (
+                    <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
+                  ))}
+                </div>
+              )}
+              {!compare.on && canCompare(mode) && (
+                <button
+                  className="compare-start"
+                  aria-label="Compare with a second layer"
+                  title="Compare with a second layer"
+                  onClick={() => {
+                    compare.start();
+                    setOpen(current.category);
+                  }}
+                >
+                  + Compare
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+      <LayerDock
+        ref={dock}
+        cats={cats}
+        open={openCat}
+        onOpen={setOpen}
+        // Which seal is gilded: the open one, or else the layer on the map
+        lit={lit}
+        current={current}
+        extras={open ? extras[open] : null}
+      >
+        {layers.map((m) => (
+          <button
+            key={m.id}
+            role="radio"
+            aria-checked={mode === m.id || compare.second === m.id}
+            className={mode === m.id ? (compare.on ? 'side0' : 'active') : compare.second === m.id ? 'side1' : ''}
+            // Comparing needs a number per country, and two different layers
+            disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
+            onClick={() => {
+              onMode(m.id);
+              setOpen(null);
+            }}
+            title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
+          >
+            <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
+          </button>
+        ))}
+      </LayerDock>
+    </div>
+  );
+}
+
+/** Height of one row of the layer list, and how many show before it scrolls: the half row says there is more. */
+const ROW = 36;
+const ROWS = 5.5;
+
+/** The seals along the foot of the map, one per category, and the list that rises from the open one. */
+function LayerDock({ ref, cats, open, onOpen, lit, current, extras, children }: {
+  ref: RefObject<HTMLDivElement | null>;
+  cats: typeof LAYER_CATEGORIES;
+  open?: (typeof LAYER_CATEGORIES)[number];
+  onOpen: (c: LayerCategoryId | null) => void;
+  lit?: Set<LayerCategoryId>;
+  current: (typeof MAP_MODES)[number];
+  extras: ReactNode;
+  children: ReactNode;
+}) {
+  const pop = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  const checkMore = () => {
+    const l = list.current;
+    setMore(!!l && l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+  };
+  // The list stands over its seal, as near as the edges of the map allow; its tail points at the seal
+  useLayoutEffect(() => {
+    const area = ref.current;
+    if (!open || !area) return;
+    const place = () => {
+      const p = pop.current;
+      const seal = area.querySelector<HTMLElement>(`[data-cat="${open.id}"]`);
+      if (!p || !seal) return;
+      const a = area.getBoundingClientRect();
+      const s = seal.getBoundingClientRect();
+      const centre = s.left + s.width / 2 - a.left;
+      const left = Math.max(0, Math.min(a.width - p.offsetWidth, centre - p.offsetWidth / 2));
+      p.style.left = `${left}px`;
+      p.style.setProperty('--tip', `${centre - left}px`);
+      checkMore();
+    };
+    place();
+    // The picked layer is in sight as the list opens
+    const l = list.current;
+    const on = l?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)');
+    if (l && on) l.scrollTop = Math.max(0, on.offsetTop + on.offsetHeight + ROW / 2 - l.clientHeight);
+    checkMore();
+    const watch = new ResizeObserver(place);
+    watch.observe(area);
+    return () => watch.disconnect();
+  }, [open, ref]);
+  const shownCat = open?.id ?? current.category;
+  return (
+    <div className="layer-dock-area" ref={ref}>
+      {open && (
+        <div className="layer-pop" ref={pop}>
+          {Children.count(children) > 0 && (
+            <div
+              key={`list-${open.id}`}
+              ref={list}
+              className={`mode-buttons${more ? ' more' : ''}`}
+              style={{ '--rows': `${ROW * ROWS}px`, '--row': `${ROW}px` } as CSSProperties}
+              role="radiogroup"
+              aria-label={`${open.label} layers`}
+              onScroll={checkMore}
+            >
+              {children}
+            </div>
+          )}
+          {extras}
+        </div>
+      )}
+      <div className="layer-dock" role="toolbar" aria-label="Map layer categories">
+        {cats.map((c) => (
+          <button
+            key={c.id}
+            data-cat={c.id}
+            aria-expanded={open?.id === c.id}
+            className={`${shownCat === c.id ? 'open' : ''}${shownCat !== c.id && (current.category === c.id || lit?.has(c.id)) ? ' holds' : ''}`}
+            onClick={() => onOpen(open?.id === c.id ? null : c.id)}
+            title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
+          >
+            <span className="seal"><LayerIcon id={c.icon} /></span>
+            <span className="cat-label">{c.short ?? c.label}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
