@@ -655,46 +655,87 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .app.god .world-map { box-shadow: 0 0 40px rgba(243,210,122,0.12); }
 .panel.god .panel-inner { box-shadow: inset 0 0 40px rgba(110,75,30,0.45), 0 0 0 1px var(--bronze-light), 0 0 24px rgba(243,210,122,0.35); }
 
-.map-modes {
-  position: absolute; left: 28px; bottom: 26px; max-width: min(640px, calc(100% - 600px));
-  padding: 0.4rem; display: flex; flex-direction: column; gap: 0.35rem;
-  background: rgba(30,21,16,0.9); border: 1px solid var(--bronze-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-}
 /* Layer icons: engraved drawings inked in the button's colour; --icon-cut is the colour of cut-out details */
 .layer-icon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; --icon-cut: var(--wood-dark); }
 
-/* Category tabs: a row of engraved tiles, icon over a small name, above the layers of the open one */
-.layer-cats { display: flex; gap: 2px; border-bottom: 1px solid var(--bronze-dark); }
-.layer-cats button {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
-  min-width: 3.7rem; padding: 0.35rem 0.4rem 0.3rem; margin-bottom: -1px; white-space: nowrap;
-  font-family: var(--display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--parchment-dark); background: transparent; border: 1px solid transparent; border-bottom: none; cursor: pointer;
+/* God mode's layer menu: a dock of seals along the foot of the map, the open category's list rising from it,
+   and the legend in a box of its own. The wrapper takes no room, so each places itself on the map. */
+.map-modes { display: contents; }
+.layer-dock, .layer-pop, .mode-key {
+  background: linear-gradient(180deg, #34251a, #1a120d); border: 1.5px solid #b08a38;
+  box-shadow: inset 0 0 0 3px #1a120d, inset 0 0 0 4px #6e5220, 0 10px 26px rgba(0,0,0,0.55);
 }
-.layer-cats button .layer-icon { width: 1.4rem; height: 1.4rem; --icon-cut: var(--wood-dark); }
-.layer-cats button:hover { color: var(--bronze-light); }
-.layer-cats button.open {
-  color: var(--bronze-light); background: linear-gradient(180deg, var(--wood-light), rgba(30,21,16,0.9));
-  border-color: var(--bronze-dark);
+.layer-dock-area {
+  position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 2;
+  display: flex; justify-content: center; pointer-events: none;
 }
-.layer-cats button.open .layer-icon { --icon-cut: var(--wood-light); }
-/* A gold pip marks the category whose layer is on the map */
-.layer-cats button.holds::after {
-  content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; transform: rotate(45deg);
+.layer-dock, .layer-pop { pointer-events: auto; }
+/* An open list stands over any card left pinned on the map */
+.layer-dock-area:has(.layer-pop) { z-index: 11; }
+.layer-dock { display: flex; gap: 8px; padding: 8px 18px 6px; border-radius: 40px; max-width: 100%; }
+.layer-dock button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 58px; min-width: 0; padding: 0;
+  font-family: var(--display); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
+  color: var(--parchment-dark); background: none; border: 0; cursor: pointer;
+}
+/* The seals carry no colour of their own: on this map colour means data. Only the open one is gilded */
+.layer-dock .seal {
+  display: grid; place-items: center; width: 44px; height: 44px; max-width: 100%; border-radius: 50%; color: var(--parchment);
+  background: radial-gradient(circle at 40% 28%, #4a3526, #1c130d 75%);
+  border: 2px solid #b08a38; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.35), 0 3px 5px rgba(0,0,0,0.65);
+}
+.layer-dock .seal .layer-icon { width: 24px; height: 24px; --icon-cut: #2a1d14; }
+.layer-dock button:hover { color: var(--bronze-light); }
+.layer-dock button:hover .seal { border-color: var(--bronze-light); }
+.layer-dock button.open { color: var(--bronze-light); }
+.layer-dock button.open .seal {
+  color: var(--ink); background: radial-gradient(circle at 40% 28%, #fff0bd, #e2bc5c 45%, #a07c2e);
+  border-color: #ffe9a8; box-shadow: 0 0 0 3px #c9a24a, 0 0 18px rgba(243,210,122,0.7);
+}
+.layer-dock button.open .seal .layer-icon { --icon-cut: #d9b155; }
+/* A gold pip marks another category with something on the map */
+.layer-dock button.holds::after {
+  content: ''; position: absolute; top: 0; right: 7px; width: 7px; height: 7px; transform: rotate(45deg);
   background: var(--bronze-light); box-shadow: 0 0 4px rgba(243,210,122,0.8);
 }
 
-.mode-buttons { display: flex; flex-wrap: wrap; gap: 3px; }
-.mode-buttons button {
-  display: flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.55rem 0.22rem 0.4rem;
-  font-family: var(--display); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
-  color: var(--parchment-dark); background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
-  border: 1px solid var(--bronze-dark); cursor: pointer;
+.layer-pop { position: absolute; bottom: calc(100% + 12px); width: 244px; padding: 7px; border-radius: 8px; }
+.layer-pop::after {
+  content: ''; position: absolute; bottom: -8px; left: calc(var(--tip, 50%) - 8px); width: 13px; height: 13px;
+  background: #1a120d; border: solid #b08a38; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-.mode-buttons button .layer-icon { width: 1rem; height: 1rem; color: var(--bronze); --icon-cut: var(--wood); }
+.mode-buttons { position: relative; max-height: min(var(--rows), 40vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a5843a transparent; overscroll-behavior: contain; }
+/* The last row fades out while there is more below */
+.mode-buttons.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
+.mode-buttons button {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: var(--row); padding: 0 8px; text-align: left;
+  font-family: var(--display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
+  color: #eadfc3; background: none; border: 0; border-radius: 4px; cursor: pointer;
+}
+.mode-buttons button span { padding: 4px 0 2px; border-bottom: 2px solid transparent; }
+.mode-buttons button .layer-icon { width: 18px; height: 18px; color: var(--bronze); --icon-cut: #2a1d14; }
 .mode-buttons button:hover, .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
-.mode-buttons button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
-.mode-buttons button.active .layer-icon { color: var(--ink); --icon-cut: var(--bronze); }
+.mode-buttons button.active { color: #f9e3a4; }
+.mode-buttons button.active span { border-bottom-color: var(--bronze-light); box-shadow: 0 5px 8px -5px rgba(243,210,122,0.8); }
+.layer-pop .landmark-toggles { justify-content: center; padding-top: 6px; }
+.layer-pop .mode-buttons + .landmark-toggles { margin-top: 4px; border-top: 1px solid rgba(201,162,74,0.3); }
+
+.mode-key {
+  position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 7px; padding: 10px 13px; border-radius: 8px;
+}
+.mode-key > * { flex: none; }
+.mode-key h5 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin: 0;
+  font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze-light);
+}
+.mode-key h5 small { font-family: var(--body); font-size: 0.74rem; font-weight: 400; letter-spacing: 0; color: var(--parchment-dark); }
+.mode-key .mode-legend { flex-wrap: wrap; padding: 0; }
+.mode-key .mode-legend .ramp:not(.labelled) i { width: 17px; }
+.mode-key .region-note, .mode-key .faith-legend { padding: 0; }
+/* The switch and "+ Compare" share one line */
+.key-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
 .mode-legend { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--parchment-dark); padding: 0 0.2rem; }
 .mode-legend .ramp { display: flex; gap: 2px; }
 .mode-legend .ramp i { width: 22px; height: 10px; }
@@ -1014,21 +1055,43 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .region-note b { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--bronze-light); }
 .layer-source { align-self: flex-end; font-size: 0.68rem; color: var(--parchment-dark); opacity: 0.8; }
 
-/* Tablets: no ledger beside the map to make room for, so the mode box may use the width */
-@media (max-width: 1100px) {
-  .map-modes { max-width: min(640px, calc(100% - 56px)); }
+/* A ledger beside the map: the dock moves into what is left, and the legend goes up out of its way */
+@media (min-width: 1001px) {
+  .stage:has(> .panel) .layer-dock-area { right: 582px; }
+  .stage:has(> .panel) .mode-key { top: 26px; bottom: auto; }
+  .stage:has(> .panel) .layer-dock { gap: 0; padding-inline: 10px; }
+  .stage:has(> .panel) .layer-dock button { flex: 0 1 58px; }
+}
+/* Too tight for nine names: as on phones, only the open seal keeps its own */
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .stage:has(> .panel) .layer-dock button:not(.open) .cat-label { visibility: hidden; }
+}
+/* A tablet's ledger leaves no room for the dock, so it steps out until the ledger is closed */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .stage:has(> .panel) .layer-dock-area { display: none; }
+}
+/* Narrower screens: the dock leaves the corner to the legend, or the legend sits above the dock */
+@media (min-width: 701px) and (max-width: 1279px) {
+  .stage:not(:has(> .panel)) .layer-dock-area { justify-content: flex-end; }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .mode-key { bottom: 110px; }
 }
 
-/* Phones: the map-mode box spans the bottom (this sits after the desktop rules above so it wins) */
+/* Phones: the dock spans the bottom and the legend the top (this sits after the desktop rules above so it wins) */
 @media (max-width: 700px) {
-  .map-modes { left: 8px; right: 8px; bottom: 8px; max-width: none; }
-  /* One swipeable row of modes, so the picker doesn't cover the map */
-  .mode-buttons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .mode-buttons button { flex: none; white-space: nowrap; padding-top: 0.32rem; padding-bottom: 0.32rem; }
-  /* Category tabs share the width; only the open one keeps its name under the icon */
-  .layer-cats button { flex: 1 1 0; min-width: 0; padding: 0.35rem 0.1rem 0.3rem; font-size: 0.52rem; letter-spacing: 0.03em; }
-  .layer-cats button:not(.open) .cat-label { visibility: hidden; }
-  .layer-cats button.open { flex-grow: 1.6; }
+  .layer-dock-area { left: 8px; right: 8px; bottom: 8px; }
+  .layer-dock { width: 100%; gap: 0; justify-content: space-between; padding: 7px 5px 5px; border-radius: 26px; }
+  /* All nine seals share the width; only the open one shows its name */
+  .layer-dock button { flex: 1 1 0; width: auto; height: 50px; justify-content: flex-start; font-size: 0.5rem; letter-spacing: 0.02em; }
+  .layer-dock .seal { width: 34px; height: 34px; border-width: 1.5px; }
+  .layer-dock .seal .layer-icon { width: 19px; height: 19px; }
+  .layer-dock button.open .seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
+  .layer-dock button:not(.open) .cat-label { visibility: hidden; }
+  .layer-dock button.holds::after { right: 2px; }
+  .mode-key { left: 14px; right: 14px; top: 14px; bottom: auto; width: auto; max-height: 45%; padding: 8px 12px; gap: 6px; }
+  .key-actions .amount-switch { margin: 0; }
+  .mode-key .faith-legend { flex-wrap: wrap; }
   .mode-legend { flex-wrap: wrap; }
   .mode-legend .ramp.labelled i { width: 30px; }
   .region-note { font-size: 0.8rem; max-width: none; }
@@ -1290,7 +1353,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .mode-buttons button.side1 .layer-icon { --icon-cut: #a4432f; }
 .mode-buttons button:disabled { opacity: 0.35; cursor: default; }
 .mode-buttons button.side0:disabled, .mode-buttons button.side1:disabled { opacity: 0.8; }
-.mode-buttons button:disabled:not(.side0, .side1):hover, .mode-buttons button:disabled:not(.side0, .side1):hover .layer-icon { color: var(--parchment-dark); }
+.mode-buttons button:disabled:not(.side0, .side1):hover, .mode-buttons button:disabled:not(.side0, .side1):hover .layer-icon { color: #eadfc3; }
 .compare-start, .compare-open {
   align-self: flex-start; padding: 0.22rem 0.55rem; font-family: var(--display); font-size: 0.68rem; font-weight: 600;
   color: var(--bronze-light); background: transparent; border: 1px dashed var(--bronze-dark);
@@ -1357,7 +1420,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .compare-warn { font-family: var(--display); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; color: #6b2a1d; }
 
 @media (max-width: 700px) {
-  .compare-graph { left: 8px; right: 8px; top: 8px; width: auto; max-width: 340px; margin: 0 auto; }
+  .compare-graph { left: 8px; right: 8px; top: auto; bottom: 76px; width: auto; max-width: 340px; margin: 0 auto; }
   .compare-bar button { font-size: 0.62rem; }
   .compare-key { flex-direction: column; align-items: stretch; }
   .pair-key.with-graph { display: none; }
