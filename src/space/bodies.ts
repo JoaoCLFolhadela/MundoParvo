@@ -4,15 +4,22 @@ import europa from './maps/europa.webp';
 import ganymede from './maps/ganymede.webp';
 import io from './maps/io.webp';
 import jupiter from './maps/jupiter.webp';
+import jupiterSmall from './maps/far/jupiter.webp';
 import mars from './maps/mars.webp';
+import marsSmall from './maps/far/mars.webp';
 import mercury from './maps/mercury.webp';
+import mercurySmall from './maps/far/mercury.webp';
 import moon from './maps/moon.webp';
 import neptune from './maps/neptune.webp';
+import neptuneSmall from './maps/far/neptune.webp';
 import saturn from './maps/saturn.webp';
+import saturnSmall from './maps/far/saturn.webp';
 import titan from './maps/titan.webp';
 import triton from './maps/triton.webp';
 import uranus from './maps/uranus.webp';
+import uranusSmall from './maps/far/uranus.webp';
 import venus from './maps/venus.webp';
+import venusSmall from './maps/far/venus.webp';
 
 /*
  * What there is to see around each planet: how it looks up close, its big moons, the spacecraft sent there and where
@@ -30,6 +37,8 @@ type Facts = [string, string][];
 export interface Look {
   /** The surface, or undefined for a plain ball of its colour */
   map?: string;
+  /** A tiny copy of it, for seeing the planet from across the Solar System */
+  small?: string;
   colour: string;
   /** Haze at its edge, red green blue from 0 to 1 */
   air?: [number, number, number];
@@ -72,14 +81,14 @@ const card = (id: string, name: string, about: string, facts: Facts, full = name
 
 export const WORLDS: Record<string, World> = {
   mercury: {
-    map: mercury, colour: '#a39a8d', r: 0.25, lean: 0, hours: 1407.6, face: 0, line: 'No air, no moons, many craters', moons: [], sites: [],
+    map: mercury, small: mercurySmall, colour: '#a39a8d', r: 0.25, lean: 0, hours: 1407.6, face: 0, line: 'No air, no moons, many craters', moons: [], sites: [],
     probes: [
       { ...card('bepi', 'BepiColombo', 'Two orbiters that travelled together for eight years.', [['From', 'Europe and Japan'], ['Launched', '2018'], ['Reached Mercury', 'November 2026']]), far: 1.9, start: 5.5 },
       { ...card('messenger', 'MESSENGER', 'The first to map all of Mercury. It ended by crashing there, as planned.', [['From', 'United States'], ['In orbit', '2011 to 2015']]), far: 2.7, start: 2.5 },
     ],
   },
   venus: {
-    map: venus, colour: '#e6d9ae', air: [1, 0.93, 0.75], cloudy: true, r: 0.25, lean: 2.6, hours: -5832.5, face: -30, line: 'Clouds that never open', moons: [],
+    map: venus, small: venusSmall, colour: '#e6d9ae', air: [1, 0.93, 0.75], cloudy: true, r: 0.25, lean: 2.6, hours: -5832.5, face: -30, line: 'Clouds that never open', moons: [],
     probes: [{ ...card('akatsuki', 'Akatsuki', 'Watched the clouds and winds of Venus. Contact was lost in 2024.', [['From', 'Japan'], ['In orbit from', '2015']]), far: 2.3, start: 5.6 }],
     sites: [
       { ...card('venera7', 'Venera 7', 'The first to send data from the surface of another planet.', [['From', 'Soviet Union'], ['Landed', '1970']]), lat: -5, lon: -9 },
@@ -101,7 +110,7 @@ export const WORLDS: Record<string, World> = {
     }],
   },
   mars: {
-    map: mars, colour: '#c1744f', air: [0.95, 0.72, 0.55], r: 0.24, lean: 25.2, hours: 24.6, face: 95, line: 'Home to our rovers',
+    map: mars, small: marsSmall, colour: '#c1744f', air: [0.95, 0.72, 0.55], r: 0.24, lean: 25.2, hours: 24.6, face: 95, line: 'Home to our rovers',
     moons: [
       { ...card('phobos', 'Phobos', 'A lumpy little moon that goes round three times a day.', [['Across', '22 km'], ['One lap', '7.7 hours'], ['Found', '1877']]), colour: '#8f7f72', size: 0.1, far: 1.75, start: 5.75, days: 0.32 },
       { ...card('deimos', 'Deimos', 'So small that you could jump off it.', [['Across', '12 km'], ['One lap', '30 hours'], ['Found', '1877']]), colour: '#a39384', size: 0.08, far: 3, start: 3.5, days: 1.26 },
@@ -119,7 +128,7 @@ export const WORLDS: Record<string, World> = {
     ],
   },
   jupiter: {
-    map: jupiter, colour: '#cbb59b', cloudy: true, r: 0.27, lean: 3.1, hours: 9.9, face: -45, line: 'Its four big moons, found by Galileo', sites: [],
+    map: jupiter, small: jupiterSmall, colour: '#cbb59b', cloudy: true, r: 0.27, lean: 3.1, hours: 9.9, face: -45, line: 'Its four big moons, found by Galileo', sites: [],
     moons: [
       { ...card('io', 'Io', 'The most volcanoes anywhere.', [['Across', '3,640 km'], ['One lap', '1.8 days'], ['Found', '1610']]), map: io, colour: '#cbb45c', size: 0.13, far: 1.55, start: 3.75, days: 1.77 },
       { ...card('europa', 'Europa', 'An ocean lies under its ice.', [['Across', '3,120 km'], ['One lap', '3.6 days'], ['Found', '1610']]), map: europa, colour: '#cfc7b4', size: 0.115, far: 2.05, start: 5.55, days: 3.55 },
@@ -133,7 +142,7 @@ export const WORLDS: Record<string, World> = {
     ],
   },
   saturn: {
-    map: saturn, colour: '#dcc79c', cloudy: true, rings: 'saturn', r: 0.2, lean: 26.7, hours: 10.7, face: 0, line: 'Rings of ice, with two moons to watch', sites: [],
+    map: saturn, small: saturnSmall, colour: '#dcc79c', cloudy: true, rings: 'saturn', r: 0.2, lean: 26.7, hours: 10.7, face: 0, line: 'Rings of ice, with two moons to watch', sites: [],
     moons: [
       { ...card('enceladus', 'Enceladus', 'Jets of water shoot into space through cracks in its ice.', [['Across', '504 km'], ['One lap', '1.4 days'], ['Found', '1789']]), colour: '#d5dde2', size: 0.09, far: 2.9, start: 3.65, days: 1.37 },
       { ...card('titan', 'Titan', 'Thick orange haze hides lakes of liquid gas.', [['Across', '5,150 km'], ['One lap', '15.9 days'], ['Found', '1655'], ['Visited by', 'Huygens, 2005']]), map: titan, colour: '#dba045', air: [0.95, 0.7, 0.35], cloudy: true, size: 0.23, far: 4, start: 0.75, days: 15.95 },
@@ -141,7 +150,7 @@ export const WORLDS: Record<string, World> = {
     probes: [{ ...card('cassini', 'Cassini', 'Thirteen years among the rings and moons, then it dived into Saturn on purpose.', [['From', 'United States and Europe'], ['In orbit', '2004 to 2017']]), far: 3.5, start: 5.3 }],
   },
   uranus: {
-    map: uranus, colour: '#a9dcdf', air: [0.75, 0.95, 0.97], cloudy: true, rings: 'uranus', r: 0.23, lean: 97.8, hours: -17.2, face: 0, line: 'Lying on its side, moons and all', sites: [],
+    map: uranus, small: uranusSmall, colour: '#a9dcdf', air: [0.75, 0.95, 0.97], cloudy: true, rings: 'uranus', r: 0.23, lean: 97.8, hours: -17.2, face: 0, line: 'Lying on its side, moons and all', sites: [],
     moons: [
       { ...card('miranda', 'Miranda', 'Its cliffs are among the tallest known.', [['Across', '472 km'], ['One lap', '1.4 days'], ['Found', '1948']]), colour: '#b9bec2', size: 0.09, far: 2.4, start: 3.8, days: 1.41 },
       { ...card('titania', 'Titania', 'The largest moon of Uranus.', [['Across', '1,577 km'], ['One lap', '8.7 days'], ['Found', '1787']]), colour: '#a89c92', size: 0.12, far: 3.5, start: 0.7, days: 8.71 },
@@ -149,7 +158,7 @@ export const WORLDS: Record<string, World> = {
     probes: [{ ...card('voyager2u', 'Voyager 2', 'Flew past in 1986. Nothing else has been here.', [['From', 'United States'], ['Flew past', '1986']]), far: 3, start: 5.2 }],
   },
   neptune: {
-    map: neptune, colour: '#86bfdf', air: [0.6, 0.85, 1], cloudy: true, r: 0.23, lean: 28.3, hours: 16.1, face: 0, line: 'The fastest winds of any planet', sites: [],
+    map: neptune, small: neptuneSmall, colour: '#86bfdf', air: [0.6, 0.85, 1], cloudy: true, r: 0.23, lean: 28.3, hours: 16.1, face: 0, line: 'The fastest winds of any planet', sites: [],
     moons: [{ ...card('triton', 'Triton', 'It goes round backwards, and is so cold that its ground is frozen nitrogen.', [['Across', '2,707 km'], ['One lap', '5.9 days'], ['Found', '1846']]), map: triton, colour: '#cdbdb2', size: 0.15, far: 2.8, start: 0.7, days: -5.88 }],
     probes: [{ ...card('voyager2n', 'Voyager 2', 'Flew past in 1989. Nothing else has been here.', [['From', 'United States'], ['Flew past', '1989']]), far: 3.5, start: 5.2 }],
   },

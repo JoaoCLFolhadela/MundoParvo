@@ -369,6 +369,15 @@ const ICONS = {
       <path d="M8 7.2h.01M12 6.2h.01M15.6 7.4h.01" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.3" strokeLinecap="round" />
     </>
   ),
+  // A bright star and two small ones over a dark hill
+  stars: (
+    <>
+      <path d="M9 2.6c.7 4 2 5.3 5.6 6-3.6.7-4.9 2-5.6 6-.7-4-2-5.3-5.6-6 3.6-.7 4.9-2 5.6-6Z" />
+      <path d="M18 3c.3 1.8.9 2.4 2.6 2.8-1.7.4-2.3 1-2.6 2.8-.3-1.8-.9-2.4-2.6-2.8 1.7-.4 2.3-1 2.6-2.8Z" />
+      <circle cx="17.6" cy="12.8" r="1.2" />
+      <path d="M2.4 21.4c2.800-3.6 6-4.6 9.600-3 3.200-2.4 6.600-1.800 9.600 3Z" />
+    </>
+  ),
   // A clock face
   clock: (
     <>

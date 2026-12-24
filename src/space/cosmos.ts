@@ -1,6 +1,6 @@
 import { blob, ramp, seeded, sprite } from './clouds';
 import type { Vec } from './craft';
-import type { Shape, Triple } from './ball';
+import { CLOSE_LIGHT, type Shape, type Triple } from './ball';
 import { WORLDS, moonOf, type Focus, type Moon } from './bodies';
 import { BELT, LEVELS, MAGELLANIC, MILKY_WAY_AT, PLANETS, SUN_AT, moonAngle, planetAngle } from './levels';
 
@@ -210,6 +210,12 @@ function* makeWeb(): Generator<void, Speck[]> {
 
 const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /** How fast a planet turns here: quick ones faster than slow ones, though not by as much as in reality */
+/** How much bigger planets are drawn in the Solar System than their listed size, all alike, so their surfaces can be made out */
+const DOTS = 1.3;
+/** The same angle, told the short way round */
+/** Seen from far off, Saturn leans aside instead of towards us, so its rings don't look like a target */
+const aside = (id: string) => (WORLDS[id].rings === 'saturn' ? 1.9 : 0);
+const wrap = (a: number) => a - TAU * Math.round(a / TAU);
 const spinOf = (hours: number) => Math.sign(hours) * 0.035 * Math.sqrt(10 / Math.abs(hours));
 
 const COLOURS = ['#ffe1bd', '#ffffff', '#cfe0ff', '#8fb6ff', '#ffc48a', '#ff9160', '#d9553d'];
@@ -228,6 +234,8 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
   let spun = 0;
   /** Which way round its axis leans */
   let leans: [number, number] = [1, 0];
+  /** How each planet stood when last drawn: its turn about its axis, and which way it leaned */
+  const stood = new Map<string, [number, number]>();
   let lastCourse = 'earth null';
   const slack: Vec[] = [[0, 0, 0], [0, 0, 0]];
   let slackSize = 1;
@@ -275,7 +283,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       if (!web) work.next();
     },
     /** The middle of a level's picture on screen, measured from the middle of the view, and its size */
-    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean }; shapes: Shape[] } {
+    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean; light?: Triple }; shapes: Shape[] } {
       const { w, h, unit, deep } = o;
       const spots = new Map<string, Spot>();
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -286,19 +294,33 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         const back = x * sy + y * cy;
         return [x * cy - y * sy, -(back * sp + z * cp), z * sp - back * cp];
       };
-      /** The planet's own directions: its axis, and two at right angles to it that its moons go round in */
-      const lean = WORLDS[o.focus.planet].lean * DEG;
-      if (shownPlanet !== o.focus.planet) {
-        shownPlanet = o.focus.planet;
-        spun = Math.atan2(-cy, -sy) - WORLDS[shownPlanet].face * DEG - o.seconds * spinOf(WORLDS[shownPlanet].hours);
-        // Arriving, we see it leaning towards us and a little to the side, which opens Saturn's rings.
-        // The Earth's plane stays as it is, since its Moon stands where it really is today
-        leans = lean ? [0.5 * cy - 0.87 * sy, -0.5 * sy - 0.87 * cy] : [1, 0];
-        spun -= Math.atan2(leans[1], leans[0]);
+      /** Arriving, we see a planet's best side, leaning towards us and a little aside, which opens Saturn's rings.
+       * The Earth's plane stays as it is, since its Moon stands where it really is today */
+      const arrival = (id: string) => {
+        const leaning: [number, number] = WORLDS[id].lean ? [0.5 * cy - 0.87 * sy, -0.5 * sy - 0.87 * cy] : [1, 0];
+        const about = Math.atan2(leaning[1], leaning[0]);
+        return { about, turn: Math.atan2(-cy, -sy) - WORLDS[id].face * DEG - about };
+      };
+      /** A planet's own directions: its axis, and two at right angles to it that its moons go round in */
+      const axes = (id: string, [c, s]: [number, number]) => {
+        const lean = WORLDS[id].lean * DEG;
+        return {
+          pole: [Math.sin(lean) * c, Math.sin(lean) * s, Math.cos(lean)] as Vec,
+          across: [Math.cos(lean) * c, Math.cos(lean) * s, -Math.sin(lean)] as Vec,
+          side: [-s, c, 0] as Vec,
+        };
+      };
+      const here = o.focus.planet;
+      if (shownPlanet !== here) {
+        shownPlanet = here;
+        const { about, turn } = arrival(here);
+        leans = [Math.cos(about), Math.sin(about)];
+        spun = turn - o.seconds * spinOf(WORLDS[here].hours);
       }
-      const poleOf: Vec = [Math.sin(lean) * leans[0], Math.sin(lean) * leans[1], Math.cos(lean)];
-      const across: Vec = [Math.cos(lean) * leans[0], Math.cos(lean) * leans[1], -Math.sin(lean)];
-      const side: Vec = [-leans[1], leans[0], 0];
+      // It comes round to the way it stands up close as we get near
+      const off = aside(here) * ramp(1.15, 1.9, deep);
+      const about = Math.atan2(leans[1], leans[0]) + off;
+      const { pole: poleOf, across, side } = axes(here, [Math.cos(about), Math.sin(about)]);
       const moonAt = (m: Moon) => turned(across, side, m.id === 'moon' ? lunar : m.start + (o.seconds * 0.16) / m.days).map((v) => v * m.far * WORLDS[o.focus.planet].r) as Vec;
       const up = (v: Vec): Triple => { const [x, y, z] = view(v); return [x, -y, z]; };
       const facing = (pole: Vec, x: Vec, y: Vec, spin: number) => ({ pole: up(pole), east: up(turned(x, y, spin)), side: up(turned(y, x.map((v) => -v) as Vec, spin)) });
@@ -418,9 +440,19 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         specks(nearStars, middle, ramp(2.12, 2.4, deep) * (1 - ramp(2.7, 3, deep)), 0.2);
       }
 
+      /** The sunlight on a planet: from the usual place up close, from where the Sun really is out among the others.
+       * It is tipped our way a little, so that no planet is all night */
+      const lightOn = (id: string): Triple => {
+        const [x, y, z] = up(planets.find((p) => p.id === id)!.at.map((v) => -v) as Vec);
+        const from = Math.hypot(x, y, z);
+        const k = ramp(1.2, 1.9, deep);
+        const mixed = [x / from, y / from, z / from + 1.1].map((v, i) => CLOSE_LIGHT[i] * (1 - k) + v * k);
+        const length = Math.hypot(...mixed) || 1;
+        return mixed.map((v) => v / length) as Triple;
+      };
       const shapes: Shape[] = [];
       const world = WORLDS[o.focus.planet];
-      const earth = { x: o.x, y: o.y, size: 1, shown: 1, under: false };
+      const earth = { x: o.x, y: o.y, size: 1, shown: o.focus.planet === 'earth' ? 1 : 0, under: false, light: undefined as Triple | undefined };
       let size = 0;
       if (deep < 3) {
         const at = place(2);
@@ -456,12 +488,21 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         for (const { p, v } of things) {
           if (!lit && v[2] > 0) { drawSun(); lit = true; }
           const [x, y] = [at.x + v[0] * u, at.y + v[1] * u];
-          const dot = p.size * scale;
+          const dot = p.size * scale * DOTS;
           if (p.id === o.focus.planet) size = dot;
-          spots.set(p.id, { x, y, hidden: false, gap: dot * (p.id === 'saturn' ? 1.9 : 1) + 4 });
-          // The one we are flying to takes on its real surface (see ball.ts)
-          const own = p.id === o.focus.planet ? ramp(1.8, 1.9, deep) : 1;
-          if (shown * own > 0 && x > -40 && x < w + 40 && y > -40 && y < h + 40) ball(g, x, y, dot, p, Math.atan2(at.y - y, at.x - x), shown * own);
+          spots.set(p.id, { x, y, hidden: false, gap: dot * (p.id === 'saturn' ? 2.1 : 1) + 4 });
+          // The one we are at is drawn below, with its moons, until it has shrunk to its place among the others
+          if (p.id === here && deep < 2) continue;
+          // The Earth is always the same globe (see globe.ts), so it never changes on the way
+          if (p.id === 'earth') Object.assign(earth, { x, y, size: dot / o.earth, shown, light: lightOn('earth') });
+          else if (shown > 0) {
+            // It turns smoothly from how we left it to how we would find it
+            const to = arrival(p.id);
+            const [turn, about] = [to.turn - aside(p.id), to.about + aside(p.id)].map((v, i) => v + wrap((stood.get(p.id)?.[i] ?? v) - v) * 0.9);
+            stood.set(p.id, [turn, about]);
+            const at3 = axes(p.id, [Math.cos(about), Math.sin(about)]);
+            shapes.push({ look: WORLDS[p.id], x: x - w / 2, y: y - h / 2, radius: dot, shown, light: lightOn(p.id), ...facing(at3.pole, at3.across, at3.side, turn) });
+          }
         }
         if (!lit) drawSun();
         spots.set('sun', { x: at.x, y: at.y, hidden: false, gap: 21 * scale });
@@ -476,12 +517,14 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         const radius = Math.cbrt((world.r * u) ** 3 + (deep > 1 ? size : 0) ** 3);
         // Close to a moon that is behind its planet, the planet steps aside
         const inWay = close && view(moonAt(close))[2] < 0 ? ramp(0.3, 0.8, deep) : 1;
-        const solid = (1 - ramp(1.82, 1.97, deep)) * inWay;
         const isEarth = o.focus.planet === 'earth';
         // At the Earth itself the spacecraft are close by, and the Moon is not
         const near = (1 - ramp(1.25, 1.55, deep)) * (isEarth && !close ? ramp(0.05, 0.3, deep) : 1);
-        if (isEarth) Object.assign(earth, { x: at.x, y: at.y, size: radius / o.earth, shown: solid });
-        else shapes.push({ look: world, x: at.x - w / 2, y: at.y - h / 2, radius, shown: solid, ...facing(poleOf, across, side, spun + o.seconds * spinOf(world.hours)) });
+        const turn = spun + o.seconds * spinOf(world.hours) - off;
+        stood.set(here, [turn, about]);
+        const light = lightOn(here);
+        if (isEarth) Object.assign(earth, { x: at.x, y: at.y, size: radius / o.earth, shown: inWay, light });
+        else shapes.push({ look: world, x: at.x - w / 2, y: at.y - h / 2, radius, shown: inWay, light, ...facing(poleOf, across, side, turn) });
         for (const m of world.moons) {
           const to = moonAt(m);
           const [x, y, z] = view(to);
@@ -502,7 +545,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
           spots.set(m.id, { x: px, y: py, hidden: behind, gap: q + 5 });
           // A moon always turns the same side to its planet
           const inward = to.map((v) => -v / (m.far * world.r)) as Vec;
-          const shape = { look: m, x: px - w / 2, y: py - h / 2, radius: Math.max(0.8, q), shown: near, ...facing(poleOf, inward, cross(poleOf, inward), 0) };
+          const shape = { look: m, x: px - w / 2, y: py - h / 2, radius: Math.max(0.8, q), shown: near, light, ...facing(poleOf, inward, cross(poleOf, inward), 0) };
           // Behind the planet, or in front of it. The Earth is drawn on its own, over or under its Moon
           if (z < 0) shapes.unshift(shape);
           else shapes.push(shape);
@@ -537,37 +580,4 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       return { spots, earth, shapes };
     },
   };
-}
-
-/** A small planet, lit from where the Sun is */
-function ball(g: CanvasRenderingContext2D, x: number, y: number, size: number, p: { id: string; colour: string }, sun: number, alpha: number) {
-  g.globalAlpha = alpha;
-  const ring = (from: number, to: number) => {
-    g.strokeStyle = '#cdbb8c';
-    g.lineWidth = size * 0.42;
-    g.beginPath();
-    g.ellipse(x, y, size * 1.85, size * 0.62, -0.32, from, to);
-    g.stroke();
-  };
-  if (p.id === 'saturn') ring(Math.PI, TAU);
-  g.fillStyle = p.colour;
-  g.beginPath();
-  g.arc(x, y, size, 0, TAU);
-  g.fill();
-  if (p.id === 'jupiter' && size > 4) {
-    g.save();
-    g.clip();
-    g.fillStyle = '#a9714c';
-    for (const [at, thick] of [[-0.42, 0.24], [0.2, 0.26], [0.66, 0.14]]) g.fillRect(x - size, y + at * size, size * 2, thick * size);
-    g.restore();
-  }
-  const shade = g.createRadialGradient(x + Math.cos(sun) * size * 0.7, y + Math.sin(sun) * size * 0.7, size * 0.3, x, y, size * 1.5);
-  shade.addColorStop(0, 'rgba(255,255,255,.25)');
-  shade.addColorStop(0.4, 'rgba(4,6,13,0)');
-  shade.addColorStop(1, 'rgba(4,6,13,.85)');
-  g.fillStyle = shade;
-  g.beginPath();
-  g.arc(x, y, size, 0, TAU);
-  g.fill();
-  if (p.id === 'saturn') ring(0, Math.PI);
 }
