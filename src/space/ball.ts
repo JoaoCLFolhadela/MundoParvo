@@ -1,7 +1,7 @@
 import type { Look } from './bodies';
 
 /*
- * Planets and moons as round, lit balls with their real surface. Each is a flat square facing us on which the graphics
+ * Planets and moons, near or far, as round, lit balls with their real surface. Each is a flat square facing us on which the graphics
  * chip works out, for every point, which spot of the ball is behind it: perfectly round at any size, with no 3D library.
  */
 const VERTEX = `
@@ -16,8 +16,8 @@ precision highp float;
 uniform sampler2D map;
 uniform float radius, shown, mapped, cloudy, rings, bare;
 uniform vec3 colour, air, east, side, pole;   // the ball's own directions: longitude 0, longitude 90 east, north
+uniform vec3 light;   // where the sunlight comes from: right, up, towards us
 varying vec2 at;
-const vec3 SUN = vec3(-.56, .42, .714);
 
 float grain(float x) { float i = floor(x), f = x - i; f = f * f * (3. - 2. * f);
   return mix(fract(sin(i * 91.7) * 4371.3), fract(sin((i + 1.) * 91.7) * 4371.3), f); }
@@ -45,7 +45,7 @@ float ringAt(float d, float blur) {
 
 void main() {
   vec2 p = at / radius;
-  float q = dot(p, p), px = 1.5 / radius;
+  float q = dot(p, p), px = 1.1 / radius;
   float ball = smoothstep(1. + px, 1. - px, sqrt(q));
   vec3 n = vec3(p, sqrt(max(0., 1. - q)));
   vec4 c = vec4(0.);
@@ -55,22 +55,22 @@ void main() {
     if (mapped > 0.) skin = mix(colour, texture2D(map, vec2(atan(b.y, b.x) / 6.2831853 + .5, .5 - asin(clamp(b.z, -1., 1.)) / 3.14159265)).rgb, mapped);
     // Small moons without a map get plain, uneven ground
     if (bare > .5) skin *= .62 + .3 * rough(b * 3.) + .25 * rough(b * 9. + 5.) + .16 * rough(b * 26. + 9.);
-    float sun = dot(n, SUN);
+    float sun = dot(n, light);
     float lit = mix(smoothstep(-.06, .55, sun), smoothstep(-.35, .8, sun), cloudy);
     // Night is kept faintly visible, so there is something to look at on that side too
     skin *= .09 + 1.05 * lit;
     skin *= mix(1., .5 + .5 * pow(n.z, .45), cloudy);
     if (rings > .5 && rings < 1.5) {
       // The rings' shadow on the clouds
-      float up = dot(n, pole), rise = dot(SUN, pole);
+      float up = dot(n, pole), rise = dot(light, pole);
       float s = -up / rise;
-      if (s > 0.) skin *= 1. - .6 * ringAt(length(n + SUN * s), .02);
+      if (s > 0.) skin *= 1. - .6 * ringAt(length(n + light * s), .02);
     }
     skin += air * pow(1. - n.z, 3.) * .55 * smoothstep(-.3, .6, sun);
     c = vec4(skin, 1.) * ball;
   }
   // A thin veil of air just outside the edge
-  float veil = exp(-max(0., sqrt(q) - 1.) * 26.) * (1. - ball) * step(.01, air.r) * smoothstep(-.4, .7, dot(normalize(vec3(p, .15)), SUN));
+  float veil = exp(-max(0., sqrt(q) - 1.) * 26.) * (1. - ball) * step(.01, air.r) * smoothstep(-.4, .7, dot(normalize(vec3(p, .15)), light));
   c += vec4(air, .6) * veil * .32;
   if (rings > .5 && abs(pole.z) > .001) {
     vec3 on = vec3(p, -dot(p, pole.xy) / pole.z);
@@ -80,8 +80,8 @@ void main() {
     float dense = d < 2.4 ? ringAt(d, blur) : 0.;
     if (dense > 0. && (on.z > n.z || q > 1.)) {
       // Dark where the planet stands between the ring and the Sun
-      float along = dot(on, SUN);
-      float dark = along < 0. ? smoothstep(1.03, .97, length(on - SUN * along)) : 0.;
+      float along = dot(on, light);
+      float dark = along < 0. ? smoothstep(1.03, .97, length(on - light * along)) : 0.;
       vec3 ice = mix(vec3(.72, .64, .52), vec3(.93, .86, .74), grain(d * 31.)) * (1. - .88 * dark);
       if (rings > 1.5) ice = vec3(.62, .68, .7);
       c = mix(c, vec4(ice, 1.), dense);
@@ -102,10 +102,15 @@ export interface Shape {
   east: Triple;
   side: Triple;
   pole: Triple;
+  /** Where the sunlight comes from, if not from the usual place for a close look */
+  light?: Triple;
 }
 
+/** Up close the Sun always stands over our left shoulder */
+export const CLOSE_LIGHT: Triple = [-0.56, 0.42, 0.714];
+
 /** Smaller copies of a map, so a far-off ball doesn't sparkle */
-const WIDTHS = [2048, 512, 128];
+const WIDTHS = [2048, 512, 128, 32];
 
 export function makeBalls(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
@@ -130,7 +135,7 @@ export function makeBalls(canvas: HTMLCanvasElement) {
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const u = Object.fromEntries(['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'colour', 'air', 'east', 'side', 'pole'].map((n) => [n, gl.getUniformLocation(program, n)]));
+  const u = Object.fromEntries(['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'colour', 'air', 'east', 'side', 'pole', 'light'].map((n) => [n, gl.getUniformLocation(program, n)]));
 
   /** Maps by address: asked for, then here, then faded in */
   const maps = new Map<string, { sizes: WebGLTexture[]; since: number }>();
@@ -163,6 +168,12 @@ export function makeBalls(canvas: HTMLCanvasElement) {
     };
     img.src = url;
   };
+  /** A map that has arrived, asking for it if need be */
+  const fetched = (url: string) => {
+    load(url);
+    const m = maps.get(url);
+    return m?.since ? m : undefined;
+  };
   const rgb = (hex: string): Triple => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Triple;
 
   let w = 1;
@@ -185,15 +196,16 @@ export function makeBalls(canvas: HTMLCanvasElement) {
       for (const s of all) {
         const reach = s.radius * (s.look.rings ? 2.4 : 1.2) + 2;
         if (s.shown <= 0 || Math.abs(s.x) - reach > w / 2 || Math.abs(s.y) - reach > h / 2) continue;
+        const need = s.radius * dpr * 2.6;
+        // From far off the tiny copy shows all there is to see; it also stands in while the full one is on its way
+        const far = s.look.small ? fetched(s.look.small) : undefined;
+        const near = s.look.map && !(far && need <= 128) ? fetched(s.look.map) : undefined;
+        const m = near ?? far;
         let mapped = 0;
-        if (s.look.map) {
-          load(s.look.map);
-          const m = maps.get(s.look.map);
-          if (m?.since) {
-            mapped = Math.min(1, (performance.now() - m.since) / 400);
-            const need = s.radius * dpr * 2.6;
-            gl.bindTexture(gl.TEXTURE_2D, m.sizes[need > 512 ? 0 : need > 128 ? 1 : 2]);
-          }
+        if (m) {
+          // The full map takes over from the tiny one at once; a ball with neither fades in from its plain colour
+          mapped = near && far ? 1 : Math.min(1, (performance.now() - m.since) / 400);
+          gl.bindTexture(gl.TEXTURE_2D, m.sizes[need > 512 ? 0 : need > 128 ? 1 : need > 40 ? 2 : 3] ?? m.sizes[0]);
         }
         gl.uniform2f(u.half_, (w / 2) * dpr, (h / 2) * dpr);
         gl.uniform2f(u.centre, s.x * dpr, -s.y * dpr);
@@ -209,6 +221,7 @@ export function makeBalls(canvas: HTMLCanvasElement) {
         gl.uniform3fv(u.east, s.east);
         gl.uniform3fv(u.side, s.side);
         gl.uniform3fv(u.pole, s.pole);
+        gl.uniform3fv(u.light, s.light ?? CLOSE_LIGHT);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     },

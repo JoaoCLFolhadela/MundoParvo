@@ -339,11 +339,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       midY = middle - lift;
 
       orbitsAt.style.visibility = away && deep < 0.4 && flight.grounded ? 'visible' : 'hidden';
-      const globeOn = away && deep < 2 && at.planet === 'earth';
+      const globeOn = away && deep < 2.62;
       const beyond = deep > 0 || !flight.grounded;
       globeAt.style.visibility = globeOn ? 'visible' : 'hidden';
       cosmosAt.style.visibility = beyond ? 'visible' : 'hidden';
-      ballsAt.style.visibility = beyond && deep < 2 ? 'visible' : 'hidden';
+      ballsAt.style.visibility = beyond && deep < 2.62 ? 'visible' : 'hidden';
       lightAt.style.visibility = deep > 5.1 ? 'visible' : 'hidden';
       box.style.backgroundColor = away ? skyAt(ramp(0.48, 0.68, t)) : 'transparent';
       // Everything draws back the whole way: the map under the clouds, then the Earth and the stars
@@ -361,7 +361,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       }
 
       spots = new Map();
-      let earth = { x: w / 2, y: midY, size: 1, shown: 1, under: false };
+      let earth: ReturnType<typeof cosmos.draw>['earth'] = { x: w / 2, y: midY, size: 1, shown: 1, under: false };
       // The camera draws back for wide layers, and only while we are by the Earth
       const byEarth = flight.grounded && deep < 0.4;
       const fit = 1 + ((byEarth ? layers.current?.fit(dt, w, h, radius, flight.still) ?? 1 : 1) - 1) * (1 - ramp(0, 0.3, deep));
@@ -375,7 +375,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
           w, h, x: w / 2, y: midY, unit: unit * lens, earth: radius * lens, lens, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
         });
         ({ spots, earth } = drawn);
-        if (deep < 2) balls?.draw(drawn.shapes);
+        if (deep < 2.62) balls?.draw(drawn.shapes);
       }
       globeAt.style.opacity = String(earth.shown);
       ballsAt.style.zIndex = earth.under ? '1' : '';
@@ -391,7 +391,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         });
       }
 
-      if (globe && globeOn) {
+      if (globe && globeOn && earth.shown > 0) {
         // The map is already bending when the white lifts, so the sky never clears on a map that just sits there
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
@@ -410,6 +410,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
           y: flat.y * (1 - fold) + (earth.y - h / 2) * fold,
           lon: turn - spin,
           lat: tilt,
+          light: earth.light,
         });
         const shown = byEarth ? ramp(0.86, 0.95, t) * (1 - ramp(0.08, 0.35, deep)) : 0;
         // The spacecraft bow out when the Earth gets too small for their names
