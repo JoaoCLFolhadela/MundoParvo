@@ -9,7 +9,7 @@ const ZONES = zones as Record<string, string[]>;
 export interface Clock {
   /** "14:05" in the capital */
   time: string;
-  /** "UTC+1", "UTC+5:30", "UTC−3" */
+  /** "UTC+1", "UTC+5:30", "UTC−3"; shown only in the detail, never beside the time */
   offset: string;
   /** One or two plain sentences for hover/tap */
   detail: string;
@@ -63,6 +63,6 @@ export function clockFor(id: string, name: string, capital?: string, at = new Da
   return {
     time,
     offset: formatOffset(now),
-    detail: `Time in ${capital ?? 'the capital'}.${summer}${spread}`,
+    detail: `Time in ${capital ?? 'the capital'}, ${formatOffset(now)}.${summer}${spread}`,
   };
 }

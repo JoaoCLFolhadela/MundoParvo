@@ -1,5 +1,5 @@
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
@@ -7,6 +7,7 @@ import { feature, mesh } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
+import { ANTARCTICA_ID } from '../data/antarctica';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { ledgerStat } from '../data/ledgerStats';
 import { convertText } from '../data/money';
@@ -26,6 +27,7 @@ import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, 
 import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
+import { useLayersMenu } from '../hooks/useLayersMenu';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
 import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
@@ -35,6 +37,7 @@ import { pilgrimageLabel, PILGRIMAGES, type Pilgrimage } from '../data/pilgrimag
 import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
+import { SpaceGate } from '../space/SpaceGate';
 import { isSociety, SOCIETY, societyOf, societySnapshot, type SocietyKey } from '../data/society';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
@@ -91,7 +94,13 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 const WIDTH = 1000;
 const HEIGHT = 520;
 
-/** The density picture: a half-size base for the whole world, then full-size tiles (see scripts/fetch-density.mjs). */
+/**
+ * The 10° grid, every meridian run right to the top and bottom edges (d3's own takes only every
+ * fourth one that far, which leaves ragged stubs there).
+ */
+const GRATICULE = geoGraticule().extent([[-180, -90], [180, 90]]).step([10, 10])();
+
+/** A picture layer: a half-size base for the whole world, then full-size tiles (see scripts/fetch-{density,night}.mjs). */
 const TILE_COLS = 8;
 const TILE_ROWS = 4;
 const BASE_PX_PER_UNIT = 3;
@@ -119,6 +128,27 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
 
 /** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
 const MAX_ZOOM = 512;
+/** Height of the phone's layer menu, in screen pixels */
+const PHONE_MENU = 210;
+/** Clear sea left between the phone's legend box and the north edge of the world, in screen pixels */
+const LEGEND_GAP = 8;
+
+/**
+ * How far a drag may go. On a phone the legend box lies over the top of the map and the layer menu over
+ * the bottom, so the world's edges can be pulled clear of both. The box is measured each time: its
+ * height changes with the layer.
+ */
+function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number, number]] {
+  const rect = svg.getBoundingClientRect();
+  if (window.innerWidth >= 700 || !god || !rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
+  const { s } = viewBoxFit(rect, true);
+  const key = svg.closest('.stage')?.querySelector('.mode-key')?.getBoundingClientRect();
+  const top = key?.height ? Math.max(0, key.bottom - rect.top + LEGEND_GAP) : 0;
+  // The Atlas and Original menus stand taller than the dock and its list, so they are measured too
+  const menu = svg.closest('.stage')?.querySelector('.menu-atlas, .menu-classic')?.getBoundingClientRect();
+  const bottom = menu?.height ? rect.bottom - menu.top + LEGEND_GAP : PHONE_MENU;
+  return [[0, -top / s], [WIDTH, HEIGHT + bottom / s]];
+}
 
 /**
  * Farthest zoom: 1 where the whole world already fits (wide screens), lower on a cropped phone view so
@@ -153,6 +183,11 @@ type CountryFeature = Feature<Geometry, { name: string }>;
 // Muted "old atlas" political colours. Each country gets a stable one from its id.
 const PALETTE = ['#b9a57a', '#a7b07f', '#c4a27f', '#9fae96', '#c9b48a', '#b49a86', '#a3a988', '#bfae95', '#9db0a2', '#c2a98e'];
 const colourFor = (id: string) => PALETTE[(Number(id) * 7 + id.length) % PALETTE.length] ?? PALETTE[0];
+/** The year of NASA's night picture (scripts/fetch-night.mjs) */
+const NIGHT_YEAR = 2016;
+/** The world with the sun down, under the night lights picture */
+const NIGHT_SEA = '#070b16';
+const NIGHT_LAND = '#151e31';
 /** Nations without a ledger yet stay blank, like unpainted land on an old chart. */
 const UNCHARTED = '#efe8da';
 
@@ -163,6 +198,9 @@ interface Props {
   onClose: () => void;
   /** God mode: map modes and fuller glance cards */
   god: boolean;
+  /** Out past the map, in space (src/space) */
+  inSpace: boolean;
+  onSpace: (inSpace: boolean) => void;
 }
 
 type Hover = { id: string; name: string; x: number; y: number };
@@ -208,7 +246,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
         {profile && <img className="glance-flag" src={profile.flag} alt="" />}
         <div>
           <strong>{hover.name}</strong>
-          <span>{profile ? `Capital: ${profile.capital}` : 'Uncharted · no ledger yet'}</span>
+          <span>{profile ? `Capital: ${profile.capital}` : hover.id === ANTARCTICA_ID ? 'No nation · set aside for science' : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
       {says && <b className="glance-says"><i style={{ background: says.colour }} />{says.says}</b>}
@@ -267,7 +305,6 @@ function listNames(names: string[], most = 4) {
   return `${names.slice(0, most - 1).join(', ')} and ${names.length - most + 1} more`;
 }
 
-/** Map-mode picker and its legend, shown in God mode instead of the plain legend. */
 interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: Megaregion | null) => void }
 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
@@ -315,97 +352,297 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
   const views = [...viewsOf(mode), ...(compare.second ? viewsOf(compare.second) : [])];
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? layerIndicator(data, layer)?.unit : undefined;
-  const snap = isTrivia(mode) ? triviaSnapshot(mode) : undefined;
+  /** The year of a layer that is a snapshot of one */
+  const year = mode === 'night' ? NIGHT_YEAR : isTrivia(mode) ? triviaSnapshot(mode).year : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
-  // The open category: the current layer's, until another is picked. Empty categories stay hidden.
-  const [open, setOpen] = useState<LayerCategoryId>(current.category);
+  const menu = useLayersMenu();
+  // The category picked to browse, if any. In the dock it is the one whose list is up, and a picked layer
+  // or a press anywhere else puts it away; the other two menus always show a list, the layer's own at first.
+  const [open, setOpen] = useState<LayerCategoryId | null>(null);
+  const browsed = menu === 'dock' ? open : open ?? current.category;
+  const dock = useRef<HTMLDivElement>(null);
   const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
-  const layers = MAP_MODES.filter((m) => m.category === open);
-  return (
-    <div className="map-modes">
-      <div className="layer-cats" role="tablist" aria-label="Map layer categories">
-        {cats.map((c) => (
-          <button
-            key={c.id}
-            role="tab"
-            aria-selected={open === c.id}
-            className={`${open === c.id ? 'open' : ''}${current.category === c.id || lit?.has(c.id) ? ' holds' : ''}`}
-            onClick={() => setOpen(c.id)}
-            title={current.category === c.id ? `${c.label}: showing ${current.label}` : c.label}
-          >
-            <LayerIcon id={c.icon} />
-            <span className="cat-label">{c.short ?? c.label}</span>
-          </button>
-        ))}
-      </div>
-      {compare.on && (
-        <CompareBar
-          names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
-          slot={compare.slot}
-          onSlot={compare.setSlot}
-          onStop={compare.stop}
-        />
+  const layers = MAP_MODES.filter((m) => m.category === browsed);
+  const openCat = cats.find((c) => c.id === browsed);
+  // The legend box names what the map shows; the plain political map with nothing to compare needs none
+  const boxed = mode !== 'political' || compare.on;
+  const title = `${layerName(mode, shown)}${shown === 'share' ? ', % of GDP' : ''}`;
+  useEffect(() => {
+    if (menu !== 'dock' || !open) return;
+    // Captured, as the map's zoom behaviour swallows the events that follow
+    const press = (e: PointerEvent) => {
+      if (!dock.current?.contains(e.target as Node)) setOpen(null);
+    };
+    // Escape closes the list first, and only the list
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setOpen(null);
+    };
+    window.addEventListener('pointerdown', press, true);
+    window.addEventListener('keydown', key, true);
+    return () => {
+      window.removeEventListener('pointerdown', press, true);
+      window.removeEventListener('keydown', key, true);
+    };
+  }, [menu, open]);
+  // The pieces every menu is made of, each laid out its own way below
+  const compareBar = compare.on && (
+    <CompareBar
+      names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
+      slot={compare.slot}
+      // A chip asks which layer to change, so its list comes up with it
+      onSlot={(slot) => {
+        compare.setSlot(slot);
+        const id = slot === 0 ? mode : compare.second;
+        setOpen(MAP_MODES.find((m) => m.id === id)?.category ?? current.category);
+      }}
+      onStop={compare.stop}
+    />
+  );
+  const compareStart = (label: string) => !compare.on && canCompare(mode) && (
+    <button
+      className="compare-start"
+      aria-label="Compare with a second layer"
+      title="Compare with a second layer"
+      onClick={() => {
+        compare.start();
+        setOpen(current.category);
+      }}
+    >
+      {label}
+    </button>
+  );
+  const compareKey = compare.pair && <CompareKey pair={compare.pair} graph={compare.graph} onGraph={compare.showGraph} />;
+  const scaleLegend = (titled: boolean) => scale && unit && (
+    <div className="mode-legend">
+      {scale.min === scale.max ? (
+        <span className="no-data"><i style={{ background: rampOf(layer).at(-1) }} /> {formatValue(scale.max, unit, true, money)}</span>
+      ) : (
+        <>
+          <span>{current.ends?.[0] ?? formatValue(scale.min, unit, true, money)}</span>
+          <div className="ramp">{rampOf(layer).map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+          <span>{current.ends?.[1] ?? formatValue(scale.max, unit, true, money)}</span>
+        </>
       )}
-      {layers.length > 0 && (
-        <div className="mode-buttons" role="radiogroup" aria-label={`${cats.find((c) => c.id === open)?.label} layers`}>
-          {layers.map((m) => (
-            <button
-              key={m.id}
-              role="radio"
-              aria-checked={mode === m.id || compare.second === m.id}
-              className={mode === m.id ? (compare.on ? 'side0' : 'active') : compare.second === m.id ? 'side1' : ''}
-              // Comparing needs a number per country, and two different layers
-              disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
-              onClick={() => onMode(m.id)}
-              title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
-            >
-              <LayerIcon id={modeIcon(m)} />{m.label}
-            </button>
-          ))}
-        </div>
-      )}
-      {!compare.on && canCompare(mode) && (
-        <button className="compare-start" onClick={compare.start}>+ Compare with a second layer</button>
-      )}
-      {extras[open]}
-      {compare.pair && <CompareKey pair={compare.pair} graph={compare.graph} onGraph={compare.showGraph} />}
-      {scale && unit && (
-        <div className="mode-legend">
-          {scale.min === scale.max ? (
-            <span className="no-data"><i style={{ background: rampOf(layer).at(-1) }} /> {formatValue(scale.max, unit, true, money)}</span>
-          ) : (
-            <>
-              <span>{current.ends?.[0] ?? formatValue(scale.min, unit, true, money)}</span>
-              <div className="ramp">{rampOf(layer).map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
-              <span>{current.ends?.[1] ?? formatValue(scale.max, unit, true, money)}</span>
-            </>
-          )}
-          {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
-          {unit === 'perPerson' && <span className="legend-unit">per capita</span>}
-          {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
-          <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
-        </div>
-      )}
-      {(views.length > 0 || (snap && !compare.pair)) && (
-        <div className="mode-extra">
-          {views.length > 0 && (
-            <div className="amount-switch" role="radiogroup" aria-label="Shown as">
-              {VIEWS.map(([v, label]) => (
-                <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
-              ))}
-            </div>
-          )}
-          {snap && !compare.pair && (
-            <span className="layer-source">{snap.year}</span>
-          )}
-        </div>
-      )}
+      {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
+      {/* A box titled with the view has said it already */}
+      {unit === 'perPerson' && !(titled && shown === 'perCapita') && <span className="legend-unit">per capita</span>}
+      {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
+      <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+    </div>
+  );
+  const special = (
+    <>
       {mode === 'density' && <DensityLegend {...pick} />}
       {mode === 'powerMix' && energy && <MixLegend energy={energy} />}
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
+    </>
+  );
+  const amountSwitch = views.length > 0 && (
+    <div className="amount-switch" role="radiogroup" aria-label="Shown as">
+      {VIEWS.map(([v, label]) => (
+        <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
+      ))}
+    </div>
+  );
+  // Atlas and Original print the year of a hand-collected layer beside the switch
+  const extraRow = (amountSwitch || (year && !compare.pair)) && (
+    <div className="mode-extra">
+      {amountSwitch}
+      {year && !compare.pair && <span className="layer-source">{year}</span>}
+    </div>
+  );
+  const layerButtons = layers.map((m) => (
+    <button
+      key={m.id}
+      role="radio"
+      aria-checked={mode === m.id || compare.second === m.id}
+      className={mode === m.id ? (compare.on ? 'side0' : 'active') : compare.second === m.id ? 'side1' : ''}
+      // Comparing needs a number per country, and two different layers
+      disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
+      onClick={() => {
+        onMode(m.id);
+        if (menu === 'dock') setOpen(null);
+      }}
+      title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
+    >
+      <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
+    </button>
+  ));
+  const list = layers.length > 0 && (
+    <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+  );
+  const extra = browsed ? extras[browsed] : null;
+  /** A category's state in any menu: the one on show, or one with something on the map */
+  const catState = (id: LayerCategoryId, on: LayerCategoryId) =>
+    id === on ? 'open' : current.category === id || lit?.has(id) ? 'holds' : '';
+  const catTitle = (c: (typeof cats)[number]) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
+  const tabs = cats.map((c) => (
+    <button key={c.id} data-cat={c.id} role="tab" aria-selected={browsed === c.id} className={catState(c.id, browsed!)} onClick={() => setOpen(c.id)} title={catTitle(c)}>
+      <LayerIcon id={c.icon} />
+      <span className="cat-label">{c.short ?? c.label}</span>
+    </button>
+  ));
+
+  if (menu === 'classic') {
+    return (
+      <div className="map-modes menu-classic">
+        <div className="layer-cats" role="tablist" aria-label="Map layer categories">{tabs}</div>
+        {compareBar}
+        {list}
+        {compareStart('+ Compare with a second layer')}
+        {extra}
+        {compareKey}
+        {scaleLegend(false)}
+        {extraRow}
+        {special}
+      </div>
+    );
+  }
+  if (menu === 'atlas') {
+    return (
+      <div className="map-modes menu-atlas">
+        <div className="atlas-cats" role="tablist" aria-label="Map layer categories">{tabs}</div>
+        <div className="atlas-page">
+          <h4>{openCat?.short ?? openCat?.label}</h4>
+          {list}
+          <div className="atlas-foot">
+            {extra}
+            {compareStart('+ Compare')}
+          </div>
+          {compareBar}
+          {compareKey}
+          {scaleLegend(false)}
+          {special}
+          {extraRow}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="map-modes menu-dock">
+      {boxed && (
+        // The press that works a control in the box must not be read as a press on the map
+        <div className="mode-key">
+          {compare.on ? compareBar : <h5>{title}{year && <small>{year}</small>}</h5>}
+          {compareKey}
+          {scaleLegend(true)}
+          {special}
+          {(views.length > 0 || (!compare.on && canCompare(mode))) && (
+            <div className="key-actions">
+              {amountSwitch}
+              {compareStart('+ Compare')}
+            </div>
+          )}
+        </div>
+      )}
+      <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} catTitle={catTitle} extras={extra}>
+        {list}
+      </LayerDock>
+    </div>
+  );
+}
+
+/** Height of one row of the layer list, and how many show before it scrolls: the half row says there is more. */
+const ROW = 36;
+const ROWS = 5.5;
+
+/** One category's layers, scrolling down (or sideways, in the atlas on a phone) and fading where there is more. */
+function LayerList({ label, children }: { label: string; children: ReactNode }) {
+  const list = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  const checkMore = useCallback(() => {
+    const l = list.current;
+    setMore(!!l && (l.scrollTop + l.clientHeight < l.scrollHeight - 2 || l.scrollLeft + l.clientWidth < l.scrollWidth - 2));
+  }, []);
+  useLayoutEffect(() => {
+    const l = list.current;
+    if (!l) return;
+    // The picked layer is in sight as the list appears
+    const on = l.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)');
+    if (on) {
+      l.scrollTop = Math.max(0, on.offsetTop + on.offsetHeight + ROW / 2 - l.clientHeight);
+      l.scrollLeft = Math.max(0, on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2);
+    }
+    checkMore();
+    const watch = new ResizeObserver(checkMore);
+    watch.observe(l);
+    return () => watch.disconnect();
+  }, [checkMore]);
+  return (
+    <div
+      ref={list}
+      className={`mode-buttons${more ? ' more' : ''}`}
+      style={{ '--rows': `${ROW * ROWS}px`, '--row': `${ROW}px` } as CSSProperties}
+      role="radiogroup"
+      aria-label={label}
+      onScroll={checkMore}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** The seals along the foot of the map, one per category, and the list that rises from the open one. */
+function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extras, children }: {
+  ref: RefObject<HTMLDivElement | null>;
+  cats: typeof LAYER_CATEGORIES;
+  open?: (typeof LAYER_CATEGORIES)[number];
+  onOpen: (c: LayerCategoryId | null) => void;
+  current: (typeof MAP_MODES)[number];
+  catState: (id: LayerCategoryId, on: LayerCategoryId) => string;
+  catTitle: (c: (typeof LAYER_CATEGORIES)[number]) => string;
+  extras: ReactNode;
+  children: ReactNode;
+}) {
+  const pop = useRef<HTMLDivElement>(null);
+  // The list stands over its seal, as near as the edges of the map allow; its tail points at the seal
+  useLayoutEffect(() => {
+    const area = ref.current;
+    if (!open || !area) return;
+    const place = () => {
+      const p = pop.current;
+      const seal = area.querySelector<HTMLElement>(`[data-cat="${open.id}"]`);
+      if (!p || !seal) return;
+      const a = area.getBoundingClientRect();
+      const s = seal.getBoundingClientRect();
+      const centre = s.left + s.width / 2 - a.left;
+      const left = Math.max(0, Math.min(a.width - p.offsetWidth, centre - p.offsetWidth / 2));
+      p.style.left = `${left}px`;
+      p.style.setProperty('--tip', `${centre - left}px`);
+    };
+    place();
+    const watch = new ResizeObserver(place);
+    watch.observe(area);
+    return () => watch.disconnect();
+  }, [open, ref]);
+  return (
+    <div className="layer-dock-area" ref={ref}>
+      {open && (
+        <div className="layer-pop" ref={pop}>
+          {children}
+          {extras}
+        </div>
+      )}
+      <div className="layer-dock" role="toolbar" aria-label="Map layer categories">
+        {cats.map((c) => (
+          <button
+            key={c.id}
+            data-cat={c.id}
+            aria-expanded={open?.id === c.id}
+            className={catState(c.id, open?.id ?? current.category)}
+            onClick={() => onOpen(open?.id === c.id ? null : c.id)}
+            title={catTitle(c)}
+          >
+            <span className="seal"><LayerIcon id={c.icon} /></span>
+            <span className="cat-label">{c.short ?? c.label}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -520,7 +757,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
   );
 }
 
-export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
+export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -550,25 +787,31 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   const [picked, setPicked] = useState<(Hover & { card: boolean }) | null>(null);
   const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
+  /** The night lights picture: a dark world with the lamps on it */
+  const night = mode === 'night';
   const energy = useEnergy();
   const energyFill = mode === 'powerMix' || mode === 'reactors';
   const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
   /** Full-size density tiles on screen ("col-row" keys), kept up to date while the density layer is on */
   const [tiles, setTiles] = useState('');
-  const densityRef = useRef(density);
+  const pictureRef = useRef(density || night);
   const narrowRef = useRef(narrow);
+  const godRef = useRef(god);
+  useEffect(() => {
+    godRef.current = god;
+  }, [god]);
   const transformRef = useRef(zoomIdentity);
   const refreshTiles = useCallback(() => {
     const svg = svgRef.current;
-    if (!svg || !densityRef.current) return;
+    if (!svg || !pictureRef.current) return;
     setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current));
   }, []);
   useEffect(() => {
-    densityRef.current = density;
+    pictureRef.current = density || night;
     narrowRef.current = narrow;
     refreshTiles();
-  }, [density, narrow, refreshTiles]);
+  }, [density, night, narrow, refreshTiles]);
   const faithsMode = mode === 'religion';
   const [religion, setReligion] = useState<ReligionData | null>(null);
   useEffect(() => {
@@ -675,17 +918,21 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, path, graticule, outline, projection, borders } = useMemo(() => {
+  const { features, paths, antarctica, path, graticule, outline, projection, borders } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
-    const projection = geoNaturalEarth1().fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
+    // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
+    // The layers drawn ahead of time (scripts/fetch-{density,eez,timezones}.mjs) use the same turn.
+    const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8, 8], [WIDTH - 8, HEIGHT - 8]], { type: 'Sphere' });
     const p = geoPath(projection);
     const features = fc.features.filter((f) => f.properties.name !== 'Antarctica') as CountryFeature[];
     return {
       features,
       paths: features.map((f) => p(f) ?? ''),
+      // Drawn as bare land: no nation, so no figure colours it. It opens its own ledger.
+      antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
-      graticule: p(geoGraticule10()) ?? '',
+      graticule: p(GRATICULE) ?? '',
       // Every border as one path, redrawn above the density picture so nations stay readable under the ink
       borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
@@ -734,6 +981,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
       .on('start', (e) => {
+        if (e.sourceEvent) behaviour.translateExtent(panExtent(svgRef.current!, godRef.current));
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
         if (e.sourceEvent) {
           setBeltCard(null);
@@ -765,35 +1013,47 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
     if (!svg || !behaviour) return;
     const min = minZoomFor(svg);
     behaviour.scaleExtent([min, MAX_ZOOM]);
+    behaviour.translateExtent(panExtent(svg, god));
+    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them
+    if (!god) select(svg).call(behaviour.translateBy, 0, 0);
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
-  }, [narrow, fitScale]);
+  }, [narrow, fitScale, god]);
+
+  const atEdge = useCallback(() => svgRef.current !== null && transformRef.current.k <= minZoomFor(svgRef.current) * 1.001, []);
+  const onAway = useCallback((away: boolean) => {
+    if (away) onClose();
+    onSpace(away);
+  }, [onClose, onSpace]);
 
   // Fly the camera to the selected country, leaving room on the right for the ledger panel.
   useEffect(() => {
     if (!svgRef.current || !zoomRef.current || !selectedId) return;
     const f = features.find((x) => String(x.id) === selectedId);
-    if (!f) return;
-    let [[x0, y0], [x1, y1]] = path.bounds(f);
+    // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
+    const south = selectedId === ANTARCTICA_ID;
+    if (!f && !south) return;
+    let [[x0, y0], [x1, y1]] = f ? path.bounds(f) : [projection([11, -78])!, projection([11, -78])!];
     // Lands cut by the map's edge (the United States' Aleutians, Russia's far east) would span the
     // whole world: fly to their largest piece instead.
-    if (x1 - x0 > WIDTH / 2 && f.geometry.type === 'MultiPolygon') {
+    if (!south && f && x1 - x0 > WIDTH / 2 && f.geometry.type === 'MultiPolygon') {
       const pieces = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }));
       const main = pieces.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
       [[x0, y0], [x1, y1]] = path.bounds(main);
     }
-    const k = Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT));
+    const k = f ? Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)) : transformRef.current.k;
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
     const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
-    const screenY = narrow ? rect.height * 0.16 : rect.height / 2;
+    // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
+    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-  }, [selectedId, features, path, narrow]);
+  }, [selectedId, features, path, projection, narrow]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
   useEffect(() => {
@@ -993,6 +1253,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
 
   const marked = !ledgerOpens && picked ? picked.id : selectedId;
   const selectedIndex = features.findIndex((f) => String(f.id) === marked);
+  const selectedPath = marked === ANTARCTICA_ID ? antarctica : paths[selectedIndex];
   const seaZones = useSeaZones(selectedId !== null);
   const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
@@ -1040,6 +1301,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
       if (density) return DENSITY_LAND;
+      if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
       if (zonesMode) return DENSITY_LAND;
@@ -1047,14 +1309,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, pair, scale, density, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
+    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
   );
 
   return (
-    <div className="map-frame">
+    <div className={`map-frame${inSpace ? ' away' : ''}`}>
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onAway={onAway} />
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -1062,19 +1325,21 @@ export function WorldMap({ selectedId, onSelect, onClose, god }: Props) {
             </radialGradient>
           </defs>
           <g ref={viewRef} className="map-view">
-            <path d={outline} fill="url(#sea)" />
+            <path d={outline} fill={night ? NIGHT_SEA : 'url(#sea)'} />
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            {density && <DensityLayer borders={borders} tiles={tiles} />}
+            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
+            {night && <PictureLayer name="night" tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
-            {selectedIndex >= 0 && (
+            {selectedPath && (
               <>
                 {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
-                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
-                <path d={paths[selectedIndex]} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
+                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
+                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
               </>
             )}
             {wars.length > 0 && (
@@ -1282,22 +1547,24 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
 });
 
 /**
- * The density picture, made by `npm run density` already in this map's projection and frame, so it
- * lies exactly over the countries. It ignores the pointer, so hovering and clicking nations still work.
+ * A picture layer: where people live (`npm run density`) or the night lights (`npm run night`), made
+ * ahead of time in this map's projection and frame, so it lies exactly over the countries. It ignores
+ * the pointer, so hovering and clicking nations still work.
  */
-const DensityLayer = memo(function DensityLayer({ borders, tiles }: { borders: string; tiles: string }) {
-  const dir = `${import.meta.env.BASE_URL}density/`;
+const PictureLayer = memo(function PictureLayer({ name, borders, tiles }: { name: 'density' | 'night'; borders?: string; tiles: string }) {
+  const dir = `${import.meta.env.BASE_URL}${name}/`;
   const tw = WIDTH / TILE_COLS;
   const th = HEIGHT / TILE_ROWS;
   return (
     <g pointerEvents="none">
-      <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />
+      {/* The lamps are see-through, so their soft base must go once the sharp tiles cover the view */}
+      {(name === 'density' || !tiles) && <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />}
       {/* Sharp tiles over the base, only where you look; each overlaps its neighbours a hair to hide seams */}
       {tiles && tiles.split(',').map((key) => {
         const [c, r] = key.split('-').map(Number);
         return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
       })}
-      <path d={borders} className="density-borders" />
+      {borders && <path d={borders} className="density-borders" />}
     </g>
   );
 });

@@ -1,0 +1,91 @@
+# Mundo Parvo: where things are
+
+Read this before opening source files, then open only what your task needs. Vite + React + TypeScript, plain SVG map (d3-geo, d3-zoom), no backend. Run, data refresh, deploy and seals are described in [README.md](README.md).
+
+`src/components/WorldMap.tsx` (~2000 lines), `CountryPanel.tsx` (~1100) and `src/index.css` (~1600) are large: grep for the name below and read that part only.
+
+## The shell
+
+`src/App.tsx` holds the selected country and the open windows. It renders `WorldMap` and `CountryPanel` (the "ledger"), plus Trends, Rank/quiz and Settings windows. Escape closes the top-most one. `src/hooks/useExplorer.ts` holds what the visitor has seen, their rank and Observer/God mode (kept in localStorage).
+
+## Space (`src/space/`)
+
+Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with the map; the rest loads on the way out.
+
+- `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number; the first three stops can also be looked at closer (a magnification, `room` in `SpaceView`) before the zoom moves on. `SpaceView.tsx` draws each frame, places the names and shows the cards.
+- `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`; pressing a planet or moon flies straight to its close-up.
+- Drawing: `globe.ts` (Earth, and its night lights), `ball.ts` (other planets and moons, surfaces in `maps/`), `cosmos.ts` (everything between), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
+- What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (menu and pins; spaceports and telescopes come from `landmarks.ts`). Shown only at the Earth itself (`atEarth`).
+- **World ledgers** (`ledger/`): a planet's or the Moon's counterpart of the country ledger, opened by pressing the planet, and by zooming in on it except on phones; only Mars so far. Overview plus Geography, Life, Satellites, Exploration, Stories. `WorldLedger.tsx` is the panel, `Blocks.tsx` the block kinds of `types.ts`, `planets.ts` the six figures and ranks for all eight, `habitability.ts` our own score (`Life.tsx` draws it; that it is ours is said only in Sources). As with countries, charts and comparisons with other worlds live in `PlanetWindow.tsx`, never in the ledger, and sentences open on a press, `worlds/<id>.ts` the content, `photos/<id>/` public domain photos (a `Photo` without `src` is a placeholder). To add one: its `worlds/` file and its id in `LEDGERS` in `SpaceView.tsx`; the Moon also needs overview tiles of its own.
+- Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
+
+## World map (`components/WorldMap.tsx`)
+
+In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu in three looks picked in Settings, `hooks/useLayersMenu.ts`: `LayerDock` seals, the default, Atlas and Original, for João to compare; one `LayerList` and one set of legend pieces serve all; a category's icon is the `icon` named in `LAYER_CATEGORIES`), `WorldMap` itself, then one component per map layer and popup card.
+
+- **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
+- **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,night,eez,timezones}.mjs` draw layers ahead of time and must use the same turn.
+- **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
+- **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
+- **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts). `night` is the other picture layer (`scripts/fetch-night.mjs`), also a switch among the space layers.
+- **Compare two layers**: `data/compare.ts`, `components/CompareBar.tsx`, `CompareGraph.tsx`.
+- **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
+
+**Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:
+- World Bank/IMF series: `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest.
+- Hand-collected totals: `data/trivia.ts` + `trivia.json`.
+- One group per country (e.g. death penalty): `data/society.ts` + `society.json`. These also appear in the ledger's Society tab under Rights.
+
+**Performance rules** (the map was once laggy): keep SVG; build path strings once; the zoom transform is written to the DOM per animation frame, never into React state (only the stepped `kStep` is state); markers and strokes stay screen-sized through the CSS `--k` variable; keep `Countries` memoised; no CSS filters on map paths (they blur while zooming).
+
+## Country ledger (`components/CountryPanel.tsx`)
+
+`CountryPanel` (end of file) has a header (flag, name and native name, then the trends button and fact of the day), five tabs and a Sources button. With no tab open it shows `OverviewView` (six tiles, then facts from the capital to the local time; `RealmCard` is land plus sea zone, `realmOf` in `data/eez.ts`).
+
+| Tab | View | Data |
+|-----|------|------|
+| Economy | `SectionFold` per section | `economy.ts` |
+| Politics | `PoliticsView` (`Hemicycle`, `PartyQuadrant`) | `politics.ts` |
+| Society (`population`) | `SectionFold`, plus Rights from `data/society.ts` | `population.ts` |
+| Land (`geography`) | `GeographyView` (`ClimateChart`) | `geography.ts` |
+| Culture | `CultureView` | `culture.ts`, `heritage.ts`, `dress.ts` |
+
+`Section` and `StatRow` draw most rows. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
+
+**Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
+
+## Country data (`src/data/`)
+
+- `countries/<slug>/meta.ts` loads with the map (keep it small). `index.ts` and the section files load only on hover or click. `data/index.ts` finds folders by itself.
+- `types.ts` has every shape. `ledger.ts` is the template: the rows each country must have, and the rank checks.
+- `flag.svg` is the Wikimedia Commons flag in its true shape (Switzerland is square), run through svgo, keeping `width`, `height` and `viewBox`. The ledger header frames it (`.flag-frame`); never crop it to one shape.
+- `shared.ts` in each folder is generated by `npm run scaffold -- ISO3:slug`. Do not edit it; spread it: `{ ...shared['GDP'], note: '…' }`.
+- `generated/*.json` is written by `scripts/fetch-*.mjs`. Never hand-edit or read whole (some are megabytes).
+- Money is written in euros (`€309 bn`); `data/money.ts` converts the text to the visitor's currency.
+- The hover card must show the same figure as the ledger (`data/ledgerStats.ts`, linked by a stat's `indicator`).
+
+## ISS (`src/space/iss*`)
+
+Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Three.js): the model with its ledger beside it, on phones behind a button. The model is NASA's, slimmed by `scripts/blender-iss.py` into `public/space/iss.glb`; `issModel.ts` names its parts from our own simple model (`iss.ts`, also the fallback) and docks that model's visiting ships to it. Charts live in the Trends window (`issTrends.ts`, `issMoney*.ts`, `issCharts.css`); sources in the ledger's Sources tab. `npm run dev` + `/iss.html` shows the model alone.
+
+## Rules that are easy to break
+
+- A new or renamed ledger row goes in `ledger.ts` first and is filled for **every** country.
+- A ranked number must earn the rank shown beside it, or the build fails.
+- Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
+- Sources show in the Sources view or Settings, not inline, unless the data licence requires it.
+- Unverified rankings are hidden (`ranking.hidden`), not shown.
+- Don't repeat a figure or phrase that is already nearby. Keep it simple: extra depth is opt-in.
+- Original art only; grand-strategy atlas look, not a tech site. It must work on a phone.
+
+## Checking a change
+
+```bash
+npm run check    # every ledger against the template and ranks
+npm run build    # check + types + production build
+npm run lint
+```
+
+For UI changes, also run `npm run dev` and look at screenshots at desktop and phone widths.
+
+Keep this file short, and update it when a change makes a line here wrong.

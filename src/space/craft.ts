@@ -1,0 +1,52 @@
+import type { Card } from './levels';
+
+/*
+ * What circles the Earth. Tilts and lap times are the real ones; heights keep their real order but are drawn many
+ * times higher, or everything would hug the ground (the ISS flies at 420 km, 7% of the way out from the centre).
+ * Where each one is along its orbit is not live. Every other satellite is in layers/.
+ * Figures: Wikipedia, Dec 2026; Hubble has been sinking and was at 470-475 km in 2026.
+ */
+const DEG = Math.PI / 180;
+export type Vec = [number, number, number];
+
+export interface Orbit {
+  /** Drawn distance from the Earth's centre, 1 = the ground */
+  r: number;
+  /** Laps, in radians per second of animation */
+  speed: number;
+  start: number;
+  /** Where it is at the start of its lap and a quarter of a lap later */
+  p: Vec;
+  q: Vec;
+}
+
+function orbit(r: number, tilt: number, node: number, start: number, lap: number): Orbit {
+  const turn = ([x, y, z]: Vec): Vec => [x * Math.cos(node) + z * Math.sin(node), y, z * Math.cos(node) - x * Math.sin(node)];
+  // A lap of 93 minutes takes about a minute here
+  return { r, start, speed: 9.7 / lap, p: turn([0, 0, 1]), q: turn([Math.cos(tilt), Math.sin(tilt), 0]) };
+}
+
+export interface Craft extends Card {
+  orbit: Orbit;
+}
+
+export const FAMOUS: Craft[] = [
+  {
+    id: 'iss', name: 'ISS', full: 'International Space Station',
+    about: 'A laboratory as long as a football pitch, run by the United States, Russia, Europe, Japan and Canada.',
+    facts: [['In orbit since', '1998'], ['Height', '420 km'], ['One lap', '93 minutes'], ['Crew', '7']],
+    orbit: orbit(1.3, 51.6 * DEG, 0.5, 0.5, 92.9),
+  },
+  {
+    id: 'tiangong', name: 'Tiangong', full: 'Tiangong space station',
+    about: 'China’s own space station. The name means “heavenly palace”.',
+    facts: [['In orbit since', '2021'], ['Height', '390 km'], ['One lap', '92 minutes'], ['Crew', '3']],
+    orbit: orbit(1.2, 41.5 * DEG, 2.5, 4.1, 92.3),
+  },
+  {
+    id: 'hubble', name: 'Hubble', full: 'Hubble Space Telescope',
+    about: 'The telescope that showed us distant galaxies from above the air.',
+    facts: [['In orbit since', '1990'], ['Height', '470 km'], ['One lap', '94 minutes'], ['Length', '13 m']],
+    orbit: orbit(1.42, 28.5 * DEG, 4.4, 2.6, 94),
+  },
+];

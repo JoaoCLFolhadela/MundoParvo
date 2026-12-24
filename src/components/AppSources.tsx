@@ -15,6 +15,7 @@ import type { Source } from '../data/types';
 /** One thing the app shows and where it comes from. */
 type Row = [what: string, ...sources: Source[]];
 
+const NIGHT_SOURCE = { name: 'NASA Earth Observatory, Black Marble 2016', url: 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/' };
 const NATURAL_EARTH: Source = { name: 'Natural Earth', url: 'https://www.naturalearthdata.com' };
 const WIKIPEDIA: Source = { name: 'Wikipedia, CC BY-SA 4.0', url: 'https://en.wikipedia.org' };
 
@@ -37,6 +38,13 @@ const OTHER: Row[] = [
   ['Cities', NATURAL_EARTH],
   ['Local clocks', { name: 'IANA time zone database', url: 'https://www.iana.org/time-zones' }],
   ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }],
+  ['Spacecraft, stars and galaxies', WIKIPEDIA],
+  ['Satellite counts', { name: 'azmth, from CelesTrak', url: 'https://azmth.space/stats' }, WIKIPEDIA],
+  ['Space junk', { name: 'ESA Space Environment Report', url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026' }],
+  ['Space incidents, belts and auroras', WIKIPEDIA],
+  ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
+  ['Planet surfaces', { name: 'Solar System Scope, CC BY 4.0, colours changed', url: 'https://www.solarsystemscope.com/textures/' }],
+  ['Moon surfaces', { name: 'NASA and USGS Astrogeology', url: 'https://svs.gsfc.nasa.gov/4720/' }],
   ['Rank laurel art', { name: 'Dalovar on Wikimedia Commons, CC0', url: 'https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_vector.svg' }],
 ];
 
@@ -74,6 +82,7 @@ export function AppSources() {
     if (id === 'political') return NATURAL_EARTH;
     if (id === 'zones') return ZONES_SOURCE;
     if (id === 'density') return { ...DENSITY_SOURCE, name: `${DENSITY_SOURCE.name}, CC BY 4.0` };
+    if (id === 'night') return NIGHT_SOURCE;
     if (id === 'religion') return religion?.source;
     if (id === 'powerMix') return energy?.mix.source;
     if (id === 'reactors') return energy?.nuclear.source;

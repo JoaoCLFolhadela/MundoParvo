@@ -3,13 +3,16 @@
 Ideas agreed for later. Move an item into the app when we start on it.
 
 ## Main idea: zoom out into space
-One of the project's main ideas (not started). Zooming out past the whole map brings in clouds and
+One of the project's main ideas. Started in December 2026: all the levels below can be reached by zooming out, in
+`src/space/` (levels.ts holds what is at each stop, bodies.ts what is around each planet, cosmos.ts and ball.ts draw them). Zooming out past the whole map brings in clouds and
 fills a loading bar ("You are about to leave Earth for outer space"). Once it is full you leave the Earth, one level at a time:
 1. The Earth in space, with layers for space debris, the ISS and other space stations, and SpaceX satellites.
-2. The planets and the whole solar system with what surrounds it, such as the asteroid belt.
-3. Our galaxy.
-4. All the galaxies.
-5. The cosmic microwave background, the furthest anyone can explore.
+2. The Earth with the Moon, and from there down to the Moon and its landing places.
+3. The planets and the whole solar system with what surrounds it, such as the asteroid belt. Zoom in on any planet to see
+   its moons and spacecraft, and on to a moon or the ground, with the rovers.
+4. Our galaxy, then its neighbours.
+5. The web of galaxies.
+6. The cosmic microwave background, the furthest anyone can explore.
 
 It ties into the explorer ranks and quiz: the top "god" rank needs knowing the universe, so first exploring past
 the Earth and out into space.
@@ -18,14 +21,26 @@ Concept page with illustrations: https://claude.ai/artifact/6uhEaxWAEKp5igZxDFYu
 Look and shape (ideas, nothing decided):
 - In space the interface changes colour, from red and gold to space black, blue and cyan.
 - Space probably has to be 3D. The world map stays 2D, because its simplicity is a main selling point.
-- Proposed: Three.js for space only, loaded when someone leaves Earth, with the flat map folding into a globe.
+- The globe is drawn without a 3D library (8 KB, loaded when someone leaves Earth). Three.js is only needed for
+  close-up models such as the ISS, and can load when one is opened.
 - Proposed: the ISS and similar objects as small glowing markers that face the viewer, bigger than true scale,
   moving along a drawn orbit; tapping one opens a card and a close-up 3D model.
 - Always show the most famous objects. All the live ones is probably too many; phones could show only the famous.
 - Clicking the ISS, or another of the most famous spacecraft, works like opening a country's ledger: a 3D model
   you can turn, hovering against a starry background, with a ledger of its statistics beside it.
-- Zoom in on the other planets to see their moons, the spacecraft we sent there and the rovers on the ground. Every
-  planet, moon, spacecraft and rover can be pressed to open its own ledger.
+- Every planet, moon, spacecraft and rover can be pressed. They open a small card for now, a ledger later.
+
+Human objects (idea, not started): each planet's and moon's ledger gets one section for what people put there:
+still working in orbit, dead in orbit, on the surface and only flown past, plus a few odd things left behind.
+The Earth gets a chart per year of working satellites, dead ones and junk. Data candidate: GCAT (CC BY, commercial
+use allowed with credit). Details are in the tracker.
+
+The ISS ledger (idea): charts through time, like the country trends. Countries taking part, people
+who have visited, people on board at any moment, money spent, modules added and cargo delivered.
+Every series needs a source.
+
+The station opens from the space view with its ledger, charts and a 3D model slimmed from NASA's.
+Next: going inside each module.
 
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the
@@ -33,9 +48,14 @@ Wright brothers' plane (1903), the German V-2 (flew 1942, reached space 1944) an
 Only a few, so it isn't crowded and people want to keep zooming out. They follow history, not height: weather
 balloons (about 30 km) fly far higher than the first planes.
 
-Order of work: all countries get filled in before any launch. Space comes after.
+Order of work: João started space on 23 December 2026, alongside the countries. All countries still get filled in
+before any launch. Next for space: ledgers
+instead of cards starting with the ISS and its 3D model, live positions, and the god rank for reaching the oldest light.
 
-To check before building: speed on phones, and whether the data may be used if the app ever earns money.
+The oldest light is our own drawing with specks of the typical real size: ESA's Planck data may not be used
+commercially without permission. Planet positions are real for the day; galaxies lie in their real directions.
+
+To check: whether data on live positions may be used if the app ever earns money.
 
 ## History as eras
 A timeline slider (e.g. by century) that changes the map to show that era:
