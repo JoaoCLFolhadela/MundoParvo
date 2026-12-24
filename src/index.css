@@ -158,7 +158,21 @@ button { font: inherit; cursor: pointer; }
   border: 3px solid var(--bronze); border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
   box-shadow: 0 0 0 2px var(--wood), 0 3px 6px rgba(0,0,0,0.35);
 }
-.crest img { width: 34px; height: 25px; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+/* The flag in its own shape inside a thin gold frame. The slot is fixed so names line up */
+.flag-slot { width: 66px; flex: none; display: flex; justify-content: center; }
+.flag-slot img { display: block; box-sizing: content-box; width: auto; height: auto; }
+.flag-frame {
+  max-width: 58px; max-height: 46px; padding: 3px;
+  background: linear-gradient(135deg, var(--bronze-light), var(--bronze) 40%, var(--bronze-dark));
+  border: 1px solid var(--wood); box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+  /* A dark hairline between the gold and a pale flag */
+  outline: 1px solid var(--wood); outline-offset: -4px;
+}
+.flag-cut {
+  max-width: 48px; max-height: 58px;
+  filter: drop-shadow(1.5px 0 0 var(--bronze)) drop-shadow(-1.5px 0 0 var(--bronze)) drop-shadow(0 1.5px 0 var(--bronze))
+    drop-shadow(0 -1.5px 0 var(--bronze)) drop-shadow(0 0 0.7px var(--wood)) drop-shadow(0 3px 3px rgba(0,0,0,0.4));
+}
 .panel-head h2 { margin: 0; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.06em; line-height: 1.15; color: var(--ink); }
 .native-name { margin: 0.1rem 0 0; font-style: italic; line-height: 1.25; color: var(--ink-soft); }
 
@@ -571,6 +585,9 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .tabs button svg { display: none; }
   .panel-head { padding: 0.6rem 2.8rem 0.5rem 0.7rem; }
   .crest { width: 44px; height: 44px; font-size: 1.5rem; }
+  .flag-slot { width: 50px; }
+  .flag-frame { max-width: 44px; max-height: 35px; padding: 2px; outline-offset: -3px; }
+  .flag-cut { max-width: 36px; max-height: 44px; }
   .panel-head h2 { font-size: 1.3rem; }
   .stat-line { flex-wrap: wrap; }
   .stat-label { white-space: normal; }
@@ -588,7 +605,7 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
 .map-tooltip.glance.above { transform: translateY(-100%); }
 .glance-head { display: flex; align-items: center; gap: 0.5rem; }
 .glance-head > div { display: flex; flex-direction: column; }
-.glance-flag { width: 32px; height: 24px; flex: none; object-fit: cover; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+.glance-flag { width: auto; height: auto; max-width: 34px; max-height: 24px; flex: none; border: 1px solid var(--wood); box-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .glance-stats { display: grid; grid-template-columns: 1fr auto; gap: 0.05rem 0.6rem; margin: 0; padding-top: 0.3rem; border-top: 1px dotted rgba(90,70,50,0.45); }
 .glance-stats dt { color: var(--ink-soft); }
 .glance-stats dd { margin: 0; font-weight: 600; text-align: right; }
