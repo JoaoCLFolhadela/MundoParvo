@@ -16,7 +16,7 @@ const ROWS = [
   ['Inflation', 'inflation', (v) => `${v.toFixed(1)}%`],
   ['Exports', 'exports', (v) => `${v.toFixed(0)}% of GDP`],
   ['Public debt', 'debt', (v) => `${v.toFixed(0)}% of GDP`],
-  ['Population', 'population', (v) => v >= 1e6 ? `${(v / 1e6).toFixed(2)} million` : fmtInt(v)],
+  ['Population', 'population', (v) => v >= 1e9 ? `${(v / 1e9).toFixed(2)} billion` : v >= 1e6 ? `${(v / 1e6).toFixed(2)} million` : fmtInt(v)],
   ['Life expectancy', 'lifeExpectancy', (v) => `${v.toFixed(1)} years`],
   ['Human Development Index', 'hdi', (v) => v.toFixed(3)],
   ['Area', 'area', (v) => `${fmtInt(v)} km²`],
