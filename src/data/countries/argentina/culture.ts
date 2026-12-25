@@ -8,7 +8,6 @@ import dulcedeleche from './dishes/dulcedeleche.jpg';
 import mate from './drinks/mate.jpg';
 import malbec from './drinks/malbec.jpg';
 import fernet from './drinks/fernet.jpg';
-import submarino from './drinks/submarino.jpg';
 
 export const culture: Culture = { customs: { title: "Customs", stats: [
 { label: "Languages", value: "Spanish", note: "Spoken by nearly everyone, with a distinctive use of \"vos\". Guaraní, Quechua and Mapudungun are among the Indigenous languages.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
@@ -22,7 +21,6 @@ export const culture: Culture = { customs: { title: "Customs", stats: [
 { name: "Mate", kind: "Hot drink", detail: "Bitter infusion of yerba leaves, sipped through a metal straw and shared.", image: mate, imageCredit: 'No machine-readable author provided. Jorgealfonso assumed (b, CC BY-SA 2.5' },
 { name: "Malbec", kind: "Wine", detail: "Deep red wine, the pride of Mendoza.", image: malbec, imageCredit: 'Ian L, CC BY 2.0' },
 { name: "Fernet and cola", kind: "Cocktail", detail: "A bitter herbal spirit topped with cola, a Córdoba favourite.", image: fernet, imageCredit: 'Will Shenton, CC BY-SA 3.0' },
-{ name: "Submarino", kind: "Hot drink", detail: "A bar of chocolate melted into a glass of hot milk.", image: submarino, imageCredit: 'Beatrice Murch from Buenos Aires, Argentina, CC BY-SA 2.0' },
 ] }, music: [
 { name: "Tango", detail: "Born around the Río de la Plata, made famous by Carlos Gardel." },
 { name: "Folklore", detail: "Zambas and chacareras of the interior, with guitar and drum." },

@@ -7,7 +7,6 @@ import duck from './dishes/duck.jpg';
 import tangyuan from './dishes/tangyuan.jpg';
 import tea from './drinks/tea.jpg';
 import baijiu from './drinks/baijiu.jpg';
-import huangjiu from './drinks/huangjiu.jpg';
 import soymilk from './drinks/soymilk.jpg';
 
 const FB: Source = { name: 'CIA World Factbook (final edition): China', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json' };
@@ -23,7 +22,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Tea', kind: 'Hot drink', detail: 'Green, oolong, black, white and dark pu-erh teas, drunk all day.', image: tea, imageCredit: 'Difference engine, CC BY-SA 4.0' },
 { name: 'Baijiu', kind: 'Spirit', detail: 'A strong clear spirit, mostly from sorghum, poured for toasts at banquets.', image: baijiu, imageCredit: 'Badagnani, CC BY 3.0' },
-{ name: 'Huangjiu', kind: 'Grain wine', detail: 'Amber wine brewed from rice or millet; Shaoxing wine is the best known and is also used in cooking.', image: huangjiu, imageCredit: 'Bernt Rostad, CC BY 2.0' },
 { name: 'Soy milk', kind: 'Soft drink', detail: 'A breakfast drink, hot or cold, often with fried dough sticks.', image: soymilk, imageCredit: 'Kjokkenutstyr, CC BY-SA 2.0' },
 ] }, music: [
 { name: 'Traditional instruments', detail: 'The guzheng zither, pipa lute, erhu fiddle, dizi flute and the ancient guqin.' },

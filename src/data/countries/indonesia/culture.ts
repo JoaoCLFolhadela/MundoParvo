@@ -8,7 +8,6 @@ import klepon from './dishes/klepon.jpg';
 import jamu from './drinks/jamu.jpg';
 import kopitubruk from './drinks/kopitubruk.jpg';
 import cendol from './drinks/cendol.jpg';
-import tuak from './drinks/tuak.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -30,7 +29,6 @@ drinks: [
 { name: "Jamu", kind: "Herbal drink", detail: "A traditional tonic of turmeric, ginger and other plants.", image: jamu, imageCredit: 'dpinpin, CC BY 2.0' },
 { name: "Kopi tubruk", kind: "Hot drink", detail: "Coffee grounds boiled or steeped straight in the glass with sugar.", image: kopitubruk, imageCredit: 'Gunawan Kartapranata, CC BY-SA 3.0' },
 { name: "Es cendol", kind: "Soft drink", detail: "Iced coconut milk with palm sugar and green rice-flour jelly.", image: cendol, imageCredit: 'Wiki Farazi, CC0' },
-{ name: "Tuak", kind: "Palm wine", detail: "A lightly fermented drink of palm sap or rice.", image: tuak, imageCredit: 'Jpatokal, CC BY-SA 4.0' },
 ],
 },
 music: [{"name": "Gamelan", "detail": "Orchestras of bronze gongs and metal keys from Java and Bali."}, {"name": "Angklung", "detail": "Shaken bamboo tubes, from West Java."}, {"name": "Dangdut", "detail": "Hugely popular dance music with Indian, Malay and Arab touches."}, {"name": "Kroncong", "detail": "Gentle songs on small guitars with Portuguese roots."}, {"name": "Sasando", "detail": "A string instrument in a palm-leaf resonator, from Rote."}, {"name": "Pop Indonesia", "detail": "Ballads and bands with a large home audience."}],
