@@ -8,7 +8,6 @@ import lamington from './dishes/lamington.jpg';
 import flatwhite from './drinks/flatwhite.jpg';
 import wine from './drinks/wine.jpg';
 import lager from './drinks/lager.jpg';
-import rum from './drinks/rum.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook: Australia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json' };
 const UNESCO = { name: 'UNESCO World Heritage Centre: Australia', url: 'https://whc.unesco.org/en/statesparties/au' };
@@ -39,7 +38,6 @@ export const culture: Culture = {
       { name: 'Flat white', kind: 'Hot drink', detail: 'Espresso with finely steamed milk; New Zealand also claims to have invented it', image: flatwhite, imageCredit: "GeorgeMichaelFarewell, CC BY-SA 4.0" },
       { name: 'Shiraz', kind: 'Wine', detail: 'Full red wine, the signature grape of the Barossa Valley in South Australia', image: wine, imageCredit: "Ben Novakovic, CC BY-SA 2.0" },
       { name: 'Lager', kind: 'Beer', detail: 'Served very cold, in glass sizes whose names change from state to state', image: lager, imageCredit: 'Uttamstef12, CC BY-SA 3.0' },
-      { name: 'Bundaberg Rum', kind: 'Spirit', detail: 'Rum made from Queensland sugar cane molasses since 1888', image: rum, imageCredit: 'Bundabergrum, CC BY 3.0' },
     ],
   },
   music: [

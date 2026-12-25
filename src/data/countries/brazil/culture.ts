@@ -5,7 +5,6 @@ import { dress } from './dress';
 import paodequeijo from './dishes/paodequeijo.jpg';
 import feijoada from './dishes/feijoada.jpg';
 import brigadeiro from './dishes/brigadeiro.jpg';
-import cachaca from './drinks/cachaca.jpg';
 import caipirinha from './drinks/caipirinha.jpg';
 import guarana from './drinks/guarana.jpg';
 import chimarrao from './drinks/chimarrao.jpg';
@@ -29,7 +28,6 @@ dishes: [
 { course: 'dessert', name: 'Brigadeiro', detail: 'Soft balls of condensed milk and cocoa rolled in sprinkles, a party favourite.', image: brigadeiro, imageCredit: 'User Mayra (Maych) on Flickr, CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: 'Cachaça', kind: 'Spirit', detail: 'Distilled from fresh sugarcane juice.', image: cachaca, imageCredit: 'Tom Tom at German Wikipedia, CC BY-SA 3.0' },
 { name: 'Caipirinha', kind: 'Cocktail', detail: 'Cachaça with crushed lime, sugar and ice.', image: caipirinha, imageCredit: 'rawpixel.com, CC0' },
 { name: 'Guaraná', kind: 'Soft drink', detail: 'A sweet fizzy drink flavoured with an Amazon fruit rich in caffeine.', image: guarana, imageCredit: 'Sprucecopse, CC BY-SA 4.0' },
 { name: 'Chimarrão', kind: 'Hot drink', detail: 'Bitter mate shared from a gourd in the south.', image: chimarrao, imageCredit: 'No machine-readable author provided. Jorgealfonso assumed (b, CC BY-SA 2.5' },

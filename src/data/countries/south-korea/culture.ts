@@ -8,7 +8,6 @@ import bingsu from './dishes/bingsu.jpg';
 import soju from './drinks/soju.jpg';
 import makgeolli from './drinks/makgeolli.jpg';
 import sikhye from './drinks/sikhye.jpg';
-import boricha from './drinks/boricha.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: South Korea', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json' };
 
@@ -32,7 +31,6 @@ drinks: [
 { name: 'Soju', kind: 'Spirit', detail: 'A clear spirit, shared in small glasses.', image: soju, imageCredit: 'Graham Hills, CC BY 2.0' },
 { name: 'Makgeolli', kind: 'Rice wine', detail: 'A milky, lightly fizzy brew of rice.', image: makgeolli, imageCredit: '국립국어원, CC BY-SA 2.0 kr' },
 { name: 'Sikhye', kind: 'Soft drink', detail: 'A sweet, cold malted rice drink.', image: sikhye, imageCredit: 'User:Drpepper000, CC BY-SA 3.0' },
-{ name: 'Boricha', kind: 'Hot drink', detail: 'Roasted barley tea, drunk hot or cold with meals.', image: boricha, imageCredit: '국립국어원, CC BY-SA 2.0 kr' },
 ],
 },
 music: [

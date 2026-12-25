@@ -5,7 +5,6 @@ import tortillasoup from './dishes/tortillasoup.jpg';
 import mole from './dishes/mole.jpg';
 import capirotada from './dishes/capirotada.jpg';
 import tequila from './drinks/tequila.jpg';
-import mezcal from './drinks/mezcal.jpg';
 import horchata from './drinks/horchata.jpg';
 import champurrado from './drinks/champurrado.jpg';
 
@@ -19,7 +18,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { course: 'dessert', name: 'Capirotada', detail: 'A bread pudding with cane sugar syrup, raisins and cheese, eaten in Lent.', image: capirotada, imageCredit: 'Alejandro Lugo, CC BY-SA 4.0' }
 ], drinks: [
 { name: 'Tequila', kind: 'Spirit', detail: 'Distilled from blue agave, mostly in Jalisco.', image: tequila, imageCredit: 'Anonymous editor2066, CC BY-SA 4.0' },
-{ name: 'Mezcal', kind: 'Spirit', detail: 'An often smoky agave spirit, strongly linked to Oaxaca.', image: mezcal, imageCredit: 'ProtoplasmaKid, CC BY-SA 4.0' },
 { name: 'Horchata', kind: 'Soft drink', detail: 'A cold, sweet rice drink with cinnamon.', image: horchata, imageCredit: 'Photocapy, CC BY-SA 2.0' },
 { name: 'Champurrado', kind: 'Hot drink', detail: 'A thick chocolate drink made with maize dough.', image: champurrado, imageCredit: 'Tom White - Toboris at English Wikipedia, CC BY 2.5' }
 ] }, music: [

@@ -193,7 +193,7 @@ export function checkLedger(c: CountryProfile): string[] {
   else atLeast('Culture › heritage sites', cu.heritage.sites.length, L.min.heritageSites);
   if (!cu.gastronomy.ranking) out.push('Culture › gastronomy: no ranking');
   if (!cu.gastronomy.about) out.push('Culture › gastronomy: no about line');
-  if ((cu.gastronomy.drinks?.length ?? 0) < 3) out.push('Culture › gastronomy: fewer than 3 drinks');
+  if ((cu.gastronomy.drinks?.length ?? 0) !== 3) out.push('Culture › gastronomy: not exactly 3 drinks');
   const courses = cu.gastronomy.dishes.map((d) => d.course);
   if (!same(courses, L.courses)) out.push(`Culture › dishes are [${courses.join(', ')}], expected [${L.courses.join(', ')}]`);
   for (const d of cu.gastronomy.dishes) if (!d.image) out.push(`Culture › dishes › ${d.name}: no photo`);

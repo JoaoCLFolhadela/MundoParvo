@@ -7,7 +7,6 @@ import bobotie from './dishes/bobotie.jpg';
 import melktert from './dishes/melktert.jpg';
 import rooibos from './drinks/rooibos.jpg';
 import pinotage from './drinks/pinotage.jpg';
-import umqombothi from './drinks/umqombothi.jpg';
 import amarula from './drinks/amarula.jpg';
 
 export const culture: Culture = { customs: { title: 'Customs', stats: [
@@ -21,7 +20,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Rooibos', kind: 'Hot drink', detail: 'A caffeine-free tea from a shrub that grows in the Cederberg.', image: rooibos, imageCredit: 'soultea.de/André Helbig, CC BY-SA 3.0' },
 { name: 'Pinotage', kind: 'Wine', detail: 'A red grape bred in South Africa in 1925.', image: pinotage, imageCredit: 'Please note: This photo can be reproduced. Please quote the , CC BY-SA 4.0' },
-{ name: 'Umqombothi', kind: 'Beer', detail: 'A thick, sour home-brewed beer of maize and sorghum.', image: umqombothi, imageCredit: 'Ntentema, CC BY-SA 4.0' },
 { name: 'Amarula', kind: 'Liqueur', detail: 'A cream liqueur made with the fruit of the marula tree.', image: amarula, imageCredit: 'WebGap, CC BY-SA 4.0' },
 ] }, music: [
 { name: 'Mbaqanga', detail: 'Driving township pop of the 1960s.' },
