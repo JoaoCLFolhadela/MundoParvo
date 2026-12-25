@@ -14,6 +14,8 @@ interface Props {
   night: boolean;
   /** The map is as far out as it goes */
   atEdge: () => boolean;
+  /** The visitor has started to leave */
+  onLeaving: () => void;
   /** The map is out of sight, behind the clouds or in space */
   onAway: (away: boolean) => void;
 }
@@ -22,7 +24,7 @@ interface Props {
  * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
  * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
  */
-export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }: Props) {
+export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   /** This device can't draw space, so the map simply stops at its farthest */
@@ -44,6 +46,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }:
         const f = new Flight();
         flight.current = f;
         setTrip(f);
+        onLeaving();
         import('./SpaceView').then((m) => setView(() => m.default), () => {
           // No connection, or the app was updated since: the map simply stays
           if (flight.current === f) flight.current = null;
@@ -121,7 +124,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onAway }:
       frame.removeEventListener('touchend', onTouchEnd, true);
       frame.removeEventListener('touchcancel', onTouchEnd, true);
     };
-  }, [svgRef, atEdge]);
+  }, [svgRef, atEdge, onLeaving]);
 
   return (
     <div ref={slot} className="space-slot">

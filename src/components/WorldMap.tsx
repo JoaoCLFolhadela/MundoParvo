@@ -40,6 +40,7 @@ import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
 import { SpaceGate } from '../space/SpaceGate';
+import { spaceHint } from '../hooks/spaceHint';
 import { isSociety, SOCIETY, societyOf, societySnapshot, type SocietyKey } from '../data/society';
 
 interface City { n: string; x: number; y: number; p: number; c: 0 | 1; r: number; a: string }
@@ -734,6 +735,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   // Zoom level snapped to steps; the live transform is written straight to the DOM, not to React state
   const [kStep, setKStep] = useState(1);
+  /** A newcomer's one hint that the map can be left behind */
+  const [keepGoing, setKeepGoing] = useState(false);
   const [narrow, setNarrow] = useState(() => window.innerWidth < 700);
   const [hover, setHover] = useState<Hover | null>(null);
   /** The belt whose story card is open, and where on screen to show it */
@@ -921,6 +924,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       g.setAttribute('transform', latest.toString());
       g.style.setProperty('--k', String(latest.k));
       transformRef.current = latest;
+      if (spaceHint.due() && svgRef.current) {
+        const min = minZoomFor(svgRef.current);
+        if (latest.k > min * 1.15) closer = true;
+        else if (closer && latest.k <= min * 1.001) {
+          spaceHint.done();
+          setKeepGoing(true);
+        }
+      }
       const s = zoomStep(latest.k);
       if (s !== step) {
         step = s;
@@ -928,6 +939,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
         refreshTiles();
       }
     };
+    /** The visitor has been closer in than the whole map */
+    let closer = false;
     const behaviour = zoom<SVGSVGElement, unknown>()
       .extent(function () {
         return visibleExtent(this);
@@ -977,6 +990,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, [narrow, fitScale, god]);
 
   const atEdge = useCallback(() => svgRef.current !== null && transformRef.current.k <= minZoomFor(svgRef.current) * 1.001, []);
+  useEffect(() => {
+    if (!keepGoing) return;
+    const t = setTimeout(() => setKeepGoing(false), 7000);
+    return () => clearTimeout(t);
+  }, [keepGoing]);
+  // On the way out already, there is nothing left to suggest
+  const onLeaving = useCallback(() => {
+    spaceHint.done();
+    setKeepGoing(false);
+  }, []);
   const onAway = useCallback((away: boolean) => {
     if (away) onClose();
     onSpace(away);
@@ -1291,7 +1314,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
-      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onAway={onAway} />
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} />
+      {keepGoing && !inSpace && <p className="keep-going" role="status">Keep going, there is more out there</p>}
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
