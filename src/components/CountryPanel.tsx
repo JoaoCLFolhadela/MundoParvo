@@ -27,6 +27,7 @@ import { useTapAway } from '../hooks/useTapAway';
 import type { LedgerTab } from '../hooks/useCountryLink';
 import { ShareButton } from './ShareButton';
 import { societySections } from '../data/society';
+import { roundFigure } from '../data/round';
 import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
@@ -764,18 +765,16 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
   const land = own ?? landOf(iso3);
   const realm = data && zones ? realmOf(zones, landOf, iso3) : null;
   const sea = zones ? seaZoneRank(zones, iso3) : null;
-  const value = realm && land !== undefined ? km2(land + realm.overseas + realm.sea) : '–';
+  const total = realm && land !== undefined ? land + realm.overseas + realm.sea : undefined;
+  const value = total !== undefined ? roundFigure('area', km2(total)) : '–';
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
-        <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{value}</span>
-        {realm && land !== undefined && (
-          <span className="realm-rank">
-            <RankLaurel rank={realm.rank} of={realm.of} />
-            {!open && <span className="realm-land">{km2(land)} land</span>}
-          </span>
-        )}
+        <span className="tile-line">
+          <span className="tile-value">{value}</span>
+          {realm && <RankLaurel rank={realm.rank} of={realm.of} />}
+        </span>
       </button>
       {open && realm && land !== undefined && (
         <dl className="realm-parts">
@@ -785,6 +784,8 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
             <dt>Sea zone</dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
             {sea && <RankLaurel rank={sea.rank} of={sea.of} />}
           </div>
+          {/* Where the land is the whole realm, its own row has the figure already */}
+          {total !== undefined && total !== land && <div><dt>Total</dt><dd>{km2(total)}</dd></div>}
         </dl>
       )}
     </div>
@@ -831,12 +832,15 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const money = useMoney();
   const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
   const change = ind ? changeText(series, ind.unit) : null;
+  const short = roundFigure(k, brief(value));
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
-        <span className={`tile-value${value.length > 14 ? ' long' : ''}`}>{brief(value)}</span>
-        {ind && <RankTag indicator={k} />}
+        <span className="tile-line">
+          <span className={`tile-value${short.length > 14 ? ' long' : ''}`}>{short}</span>
+          {ind && <RankTag indicator={k} />}
+        </span>
       </button>
       {open && ind && (
         <div className="tile-more">
@@ -846,7 +850,8 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
               {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
             </span>
           )}
-          {last && <small className="tile-src">{last[0]}</small>}
+          {/* The figure in full, where the card rounds it */}
+          {last && <small className="tile-src">{short === brief(value) ? last[0] : `${brief(value)} · ${last[0]}`}</small>}
         </div>
       )}
     </div>
