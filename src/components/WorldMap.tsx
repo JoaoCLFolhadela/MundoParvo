@@ -27,7 +27,7 @@ import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, 
 import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
-import { useLayersMenu } from '../hooks/useLayersMenu';
+import { useFloating } from '../hooks/useFloating';
 import { useHoverOpen } from '../hooks/useHoverOpen';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
@@ -135,20 +135,16 @@ const PHONE_MENU = 210;
 const LEGEND_GAP = 8;
 
 /**
- * How far a drag may go. On a phone the legend box lies over the top of the map and the layer menu over
- * the bottom, so the world's edges can be pulled clear of both. The box is measured each time: its
- * height changes with the layer.
+ * How far a drag may go. On a phone the legend box and the dock lie over the bottom of the map, so the
+ * world's edge can be pulled clear of both. The box is measured each time: its height changes with the layer.
  */
 function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number, number]] {
   const rect = svg.getBoundingClientRect();
   if (window.innerWidth >= 700 || !god || !rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
   const { s } = viewBoxFit(rect, true);
   const key = svg.closest('.stage')?.querySelector('.mode-key')?.getBoundingClientRect();
-  const top = key?.height ? Math.max(0, key.bottom - rect.top + LEGEND_GAP) : 0;
-  // The Atlas and Original menus stand taller than the dock and its list, so they are measured too
-  const menu = svg.closest('.stage')?.querySelector('.menu-atlas, .menu-classic')?.getBoundingClientRect();
-  const bottom = menu?.height ? rect.bottom - menu.top + LEGEND_GAP : PHONE_MENU;
-  return [[0, -top / s], [WIDTH, HEIGHT + bottom / s]];
+  const bottom = key?.height ? rect.bottom - key.top + LEGEND_GAP : PHONE_MENU;
+  return [[0, 0], [WIDTH, HEIGHT + bottom / s]];
 }
 
 /**
@@ -358,20 +354,18 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   /** The year of a layer that is a snapshot of one */
   const year = mode === 'night' ? NIGHT_YEAR : isTrivia(mode) ? triviaSnapshot(mode).year : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
-  const menu = useLayersMenu();
-  // The category picked to browse, if any. In the dock it is the one whose list is up, and a picked layer
-  // or a press anywhere else puts it away; the other two menus always show a list, the layer's own at first.
+  // The category whose list is up, if any: a picked layer or a press anywhere else puts it away
   const [open, setOpen] = useState<LayerCategoryId | null>(null);
-  const browsed = menu === 'dock' ? open : open ?? current.category;
+  const float = useFloating();
   const dock = useRef<HTMLDivElement>(null);
   const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
-  const layers = MAP_MODES.filter((m) => m.category === browsed);
-  const openCat = cats.find((c) => c.id === browsed);
+  const layers = MAP_MODES.filter((m) => m.category === open);
+  const openCat = cats.find((c) => c.id === open);
   // The legend box names what the map shows; the plain political map with nothing to compare needs none
   const boxed = mode !== 'political' || compare.on;
   const title = `${layerName(mode, shown)}${shown === 'share' ? ', % of GDP' : ''}`;
   useEffect(() => {
-    if (menu !== 'dock' || !open) return;
+    if (!open) return;
     // Captured, as the map's zoom behaviour swallows the events that follow
     const press = (e: PointerEvent) => {
       if (!dock.current?.contains(e.target as Node)) setOpen(null);
@@ -388,8 +382,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       window.removeEventListener('pointerdown', press, true);
       window.removeEventListener('keydown', key, true);
     };
-  }, [menu, open]);
-  // The pieces every menu is made of, each laid out its own way below
+  }, [open]);
   /** One layer's Total / Per capita / % of GDP switch; comparing, only the views it has */
   const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
     <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
@@ -459,13 +452,6 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   );
   // Comparing, the switches sit with their layers' names instead
   const amountSwitch = !compare.on && views.length > 0 && amounts(0, mode, shown);
-  // Atlas and Original print the year of a hand-collected layer beside the switch
-  const extraRow = (amountSwitch || (year && !compare.pair)) && (
-    <div className="mode-extra">
-      {amountSwitch}
-      {year && !compare.pair && <span className="layer-source">{year}</span>}
-    </div>
-  );
   const layerButtons = layers.map((m) => (
     <button
       key={m.id}
@@ -476,7 +462,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       disabled={compare.on && (!canCompare(m.id) || m.id === (compare.slot === 0 ? compare.second : mode))}
       onClick={() => {
         onMode(m.id);
-        if (menu === 'dock') setOpen(null);
+        setOpen(null);
       }}
       title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
     >
@@ -487,15 +473,15 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   // map is pins.
   const [tabbed, setTabbed] = useState<{ cat: LayerCategoryId; pins: boolean } | null>(null);
   const pinsOf = (id?: LayerCategoryId) => pins.filter((p) => p.category === id);
-  const own = pinsOf(browsed ?? undefined);
+  const own = pinsOf(open ?? undefined);
   const ownOn = own.filter((p) => p.on).length;
-  const showPins = own.length > 0 && (tabbed && tabbed.cat === browsed ? tabbed.pins : ownOn > 0 && current.category !== browsed);
+  const showPins = own.length > 0 && (tabbed && tabbed.cat === open ? tabbed.pins : ownOn > 0 && current.category !== open);
   const list = layers.length > 0 && (
     <>
       {own.length > 0 && (
         <div className="list-tabs" role="tablist" aria-label={`${openCat?.label}: layers or pins`}>
           {([false, true] as const).map((p) => (
-            <button key={String(p)} role="tab" aria-selected={showPins === p} onClick={() => setTabbed({ cat: browsed!, pins: p })}>
+            <button key={String(p)} role="tab" aria-selected={showPins === p} onClick={() => setTabbed({ cat: open!, pins: p })}>
               {p ? 'Pins' : 'Layers'}
               {p && ownOn > 0 && <b>{ownOn}</b>}
             </button>
@@ -504,7 +490,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       )}
       {showPins ? (
         // Several pins can be on at once, so the list stays up while they are switched
-        <LayerList key={`pins-${browsed}`} label={`${openCat?.label} pins`} role="group">
+        <LayerList key={`pins-${open}`} label={`${openCat?.label} pins`} role="group">
           {own.map((p) => (
             <button key={p.label} role="switch" aria-checked={p.on} className={`pin-row${p.on ? ' active' : ''}`} onClick={p.toggle}>
               {p.badge}<span>{p.label}</span>
@@ -512,61 +498,22 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
           ))}
         </LayerList>
       ) : (
-        <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+        <LayerList key={`list-${open}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
       )}
     </>
   );
-  /** A seal's or tab's state in any menu: the one on show, or the one holding the layer on the map */
+  /** A seal's or tab's state in the dock: the one on show, or the one holding the layer on the map */
   const catState = (id: LayerCategoryId, on: LayerCategoryId) => (id === on ? 'open' : current.category === id ? 'holds' : '');
-  const catTitle = (c: TabInfo) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
   const count = (id: LayerCategoryId) => {
     const n = pinsOf(id).filter((p) => p.on).length;
     return n > 0 && <b className="pin-count">{n}</b>;
   };
-  const tabs = cats.map((c) => (
-    <button key={c.id} data-cat={c.id} role="tab" aria-selected={browsed === c.id} className={catState(c.id, browsed!)} onClick={() => setOpen(c.id)} title={catTitle(c)}>
-      <LayerIcon id={c.icon} />
-      <span className="cat-label">{c.short ?? c.label}</span>
-      {count(c.id)}
-    </button>
-  ));
-
-  if (menu === 'classic') {
-    return (
-      <div className="map-modes menu-classic">
-        <div className="layer-cats" role="tablist" aria-label="Map layer categories">{tabs}</div>
-        {compareBar}
-        {list}
-        {compareStart('+ Compare with a second layer')}
-        {compareKey}
-        {scaleLegend(false)}
-        {extraRow}
-        {special}
-      </div>
-    );
-  }
-  if (menu === 'atlas') {
-    return (
-      <div className="map-modes menu-atlas">
-        <div className="atlas-cats" role="tablist" aria-label="Map layer categories">{tabs}</div>
-        <div className="atlas-page">
-          <h4>{openCat?.short ?? openCat?.label}</h4>
-          {list}
-          <div className="atlas-foot">{compareStart('+ Compare')}</div>
-          {compareBar}
-          {compareKey}
-          {scaleLegend(false)}
-          {special}
-          {extraRow}
-        </div>
-      </div>
-    );
-  }
   return (
     <div className="map-modes menu-dock">
       {boxed && (
         // The press that works a control in the box must not be read as a press on the map
-        <div className="mode-key">
+        <div className="mode-key" {...float.box}>
+          {float.grip}
           {compare.on ? compareBar : <h5>{title}{year && <small>{year}</small>}</h5>}
           {compareKey}
           {scaleLegend(true)}
@@ -590,13 +537,13 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
 const ROW = 36;
 const ROWS = 5.5;
 
-/** One category's layers, scrolling down (or sideways, in the atlas on a phone) and fading where there is more. */
+/** One category's layers, scrolling and fading where there is more. */
 function LayerList({ label, role = 'radiogroup', children }: { label: string; role?: 'radiogroup' | 'group'; children: ReactNode }) {
   const list = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   const checkMore = useCallback(() => {
     const l = list.current;
-    setMore(!!l && (l.scrollTop + l.clientHeight < l.scrollHeight - 2 || l.scrollLeft + l.clientWidth < l.scrollWidth - 2));
+    setMore(!!l && (l.scrollTop + l.clientHeight < l.scrollHeight - 2));
   }, []);
   useLayoutEffect(() => {
     const l = list.current;
@@ -605,7 +552,6 @@ function LayerList({ label, role = 'radiogroup', children }: { label: string; ro
     const on = l.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]:not(:disabled)');
     if (on) {
       l.scrollTop = Math.max(0, on.offsetTop + on.offsetHeight + ROW / 2 - l.clientHeight);
-      l.scrollLeft = Math.max(0, on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2);
     }
     checkMore();
     const watch = new ResizeObserver(checkMore);
