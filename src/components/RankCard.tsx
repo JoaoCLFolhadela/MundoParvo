@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { RANKS } from '../data/ranks';
 import { RankMedal } from './RankMedal';
+import { Sapientia } from './Sapientia';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
@@ -26,7 +27,7 @@ export function RankCard({ index, held, shut, mark, points, onClose }: {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
 
-  const need = r.locked ? 'Locked' : mark ? `${number(mark)} sapientia` : 'No sapientia needed';
+  const need = r.locked ? 'Locked' : mark ? <>{number(mark)} <Sapientia /></> : <>No <Sapientia /> needed</>;
   const status = r.locked ? 'Waits beyond the Earth'
     : shut ? 'Zoom all the way out into space to unlock'
     : index === held ? 'Your rank'

@@ -1878,3 +1878,7 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .polar-key strong { font-size: 0.95rem; line-height: 1.15; }
 .polar-key span { font-size: 0.78rem; font-style: italic; color: var(--ink-soft); }
 .polar-key.stations button { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Sapientia is a name: a capital S and true italics, also inside lines set in Cinzel or in capitals */
+.sapientia { font-family: var(--body); font-style: italic; font-variant: normal; text-transform: none; letter-spacing: 0; }
+.rank-earn-title .sapientia, .rank-card-points .sapientia { font-size: 1.15em; }

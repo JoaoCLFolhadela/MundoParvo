@@ -9,6 +9,7 @@ import { LayerIcon, type LayerIconId } from './LayerIcons';
 import { QuizMap } from './QuizMap';
 import { RankMedal } from './RankMedal';
 import { NextRank } from './RankWindow';
+import { Sapientia } from './Sapientia';
 
 const rightAnswer = (q: Question) => (q.kind === 'map' ? q.target : q.answer);
 
@@ -129,7 +130,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
         <p className="quiz-says">{verdict(score)}</p>
         <Pips results={results} of={round.length} />
         {now.index > before.index && <p className="quiz-rise">You are now {now.rank.name}</p>}
-        <p className="rank-points"><b>{gained ? `+${gained}` : 'No new'}</b> sapientia</p>
+        <p className="rank-points"><b>{gained ? `+${gained}` : 'No new'}</b> <Sapientia /></p>
         <NextRank since={before.points} />
         <div className="quiz-buttons">
           <button className="plain-btn" onClick={onDone}>My rank</button>
@@ -181,7 +182,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
           <>
             <div>
               <b className={right ? 'right' : 'wrong'}>{right ? 'Correct' : given === '' ? 'Time is up' : 'Not quite'}</b>
-              {right && <span>{earned ? `+${earned} sapientia` : 'already counted'}</span>}
+              {right && <span>{earned ? <>+{earned} <Sapientia /></> : 'already counted'}</span>}
             </div>
             <button className="gold-btn" onClick={next} autoFocus>{at + 1 === round.length ? 'See score' : 'Next'}</button>
           </>
