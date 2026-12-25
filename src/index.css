@@ -1569,7 +1569,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 .rank-btn { display: flex; align-items: center; gap: 0.6rem; padding: 0 0 0 0.45rem; overflow: hidden; }
 .rank-btn:hover { border-color: var(--bronze); }
-.rank-btn .medal { font-size: 28px; }
+.rank-btn .medal { font-size: 39px; margin: 0 -3px; }
 .rank-btn-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; text-align: left; }
 .rank-btn-quiz { align-self: stretch; display: flex; align-items: center; padding: 0 0.95rem; margin-left: 0.2rem; font-weight: 700; color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
 .rank-btn:hover .rank-btn-quiz { filter: brightness(1.08); }
@@ -1622,34 +1622,15 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .topbar { --control: 36px; gap: 0.5rem; }
   .controls { gap: 0.35rem; }
   .rank-btn { gap: 0.4rem; padding-left: 0.3rem; }
-  .rank-btn .medal { font-size: 26px; }
+  .rank-btn .medal { font-size: 36px; }
   .rank-btn-text { display: none; }
   .rank-btn-quiz { padding: 0 0.6rem; margin: 0; font-size: 0.78rem; }
 }
 @media (max-width: 379px) { .topbar .wordmark { height: 1.35rem; } }
 
-/* ---------- Rank medals: a struck coin, its metal rising with the rank ---------- */
-.medal {
-  --hi: #e4ded3; --mid: #968e82; --lo: #4a443c; --field: #a39b8f; --sym: #221c16;
-  flex: none; display: inline-block; width: 1em; height: 1em; border-radius: 50%;
-  box-shadow: 0 0.05em 0.12em rgba(0,0,0,0.5);
-}
-.medal .hi { stop-color: var(--hi); }
-.medal .mid { stop-color: var(--mid); }
-.medal .lo { stop-color: var(--lo); }
-.medal .edge { fill: var(--lo); }
-.medal .mill { fill: none; stroke: var(--lo); stroke-width: 4; stroke-dasharray: 1.6 2.55; opacity: 0.55; }
-.medal .field { fill: var(--field); }
-/* The ring of beads is for the coin seen large; small, it only crowds the symbol */
-.medal .beads { display: none; fill: none; stroke: var(--hi); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.01 6.27; }
-.rank-body > .medal .beads, .rank-toast .medal .beads { display: inline; }
-.medal .relief { color: var(--sym); fill: currentColor; --cut: var(--field); }
-.medal .relief-light { color: var(--hi); fill: currentColor; --cut: transparent; }
-.medal.bronze { --hi: #f5c99b; --mid: #b0713d; --lo: #5e3114; --field: #bd7f49; --sym: #3a1d09; }
-.medal.silver { --hi: #ffffff; --mid: #b4b9ba; --lo: #596165; --field: #c6caca; --sym: #2c3234; }
-.medal.gold { --hi: #fff5c2; --mid: #d9a93f; --lo: #7a520f; --field: #e3b752; --sym: #4a2c08; }
-.medal.unearned { --hi: #eee0bd; --mid: #c9b78d; --lo: #a18c60; --field: #d3c299; --sym: #8d7a52; box-shadow: none; }
-.medal.unearned .relief-light { opacity: 0.8; }
+/* ---------- Rank medals: a shield per rank. The square leaves room round it for crown and rays ---------- */
+.medal { flex: none; display: block; width: 1em; height: 1em; filter: drop-shadow(0 0.04em 0.05em rgba(0,0,0,0.5)); }
+.medal.unearned { filter: grayscale(1) sepia(0.6); opacity: 0.55; }
 
 /* ---------- Rank window and quiz ---------- */
 .rank-backdrop { z-index: 30; }
@@ -1661,7 +1642,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-window.playing { height: min(620px, calc(100% - 20px)); }
 .rank-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1.3rem 1.3rem 1.1rem; display: flex; flex-direction: column; align-items: stretch; text-align: center; }
 .rank-body h2 { margin: 0.55rem 0 0; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; letter-spacing: 0.05em; color: #6b2a1d; }
-.rank-body > .medal { align-self: center; font-size: 84px; }
+.rank-body > .medal { align-self: center; font-size: 136px; margin: -0.6rem 0 -0.5rem; }
 .rank-points { margin: 0.15rem 0 0.8rem; font-size: 1.05rem; color: var(--ink-soft); }
 .rank-points b { color: var(--ink); }
 .rank-body .meter { flex: none; height: 9px; border-radius: 5px; background: rgba(122,90,34,0.22); box-shadow: inset 0 1px 2px rgba(70,45,15,0.35); }
@@ -1675,14 +1656,15 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-body .gold-btn.wide { margin-top: 1rem; }
 .rank-body button:focus-visible { outline: 2px solid #6b2a1d; outline-offset: 2px; }
 
-.rank-path { display: grid; grid-template-columns: repeat(9, 1fr); margin: 1.2rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid rgba(122,90,34,0.35); list-style: none; }
+.rank-path { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin: 1.2rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid rgba(122,90,34,0.35); list-style: none; }
 .rank-path li { position: relative; }
 .rank-path li + li::before { content: ''; position: absolute; top: 50%; right: 50%; width: 100%; height: 2px; background: rgba(122,90,34,0.3); }
 .rank-path li.earned + li.earned::before { background: var(--bronze); }
-.rank-path button { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 40px; padding: 0; border: 0; background: none; }
-.rank-path .medal { font-size: 30px; }
-.rank-path li.current .medal { font-size: 36px; }
-.rank-path button[aria-pressed='true'] .medal { outline: 2px solid #6b2a1d; outline-offset: 2px; }
+.rank-path button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding: 0; border: 0; background: none; }
+.rank-path .medal { font-size: 42px; }
+.rank-path li.current .medal { font-size: 50px; }
+/* The one being read about */
+.rank-path button[aria-pressed='true']::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #6b2a1d; }
 .rank-look { margin: 0.35rem 0 0; font-size: 1rem; }
 .rank-look b { font-family: var(--display); font-size: 0.92rem; letter-spacing: 0.03em; }
 
@@ -1751,16 +1733,17 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 @media (max-width: 420px) {
   .rank-body { padding: 1rem 0.9rem 0.8rem; }
-  .rank-path .medal { font-size: 27px; }
-  .rank-path li.current .medal { font-size: 32px; }
+  .rank-path button { height: 46px; }
+  .rank-path .medal { font-size: 34px; }
+  .rank-path li.current .medal { font-size: 42px; }
   .quiz-ask.plain h3 { font-size: 1.45rem; }
 }
-@media (max-height: 680px) { .rank-body > .medal { font-size: 58px; } .rank-path { margin-top: 0.8rem; padding-top: 0.6rem; } .rank-earn { margin-top: 0.6rem; } }
+@media (max-height: 680px) { .rank-body > .medal { font-size: 96px; } .rank-path { margin-top: 0.8rem; padding-top: 0.6rem; } .rank-earn { margin-top: 0.6rem; } }
 
 /* A new rank: a small banner. On phones it sits at the foot, off the country's name */
 .rank-toast-slot { position: absolute; top: 12px; left: 0; right: 0; z-index: 15; display: flex; justify-content: center; pointer-events: none; }
 .rank-toast { pointer-events: auto; display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.6rem; text-align: left; color: var(--ink); background: linear-gradient(180deg, #fbf3dd, var(--parchment)); border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: 0 0 0 2px var(--wood), 0 8px 22px rgba(0,0,0,0.55), 0 0 18px rgba(243,210,122,0.45); animation: drop 260ms ease-out; }
-.rank-toast .medal { font-size: 42px; }
+.rank-toast .medal { font-size: 60px; margin: -4px 0; }
 .rank-toast small { display: block; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.1; }
 .rank-toast strong { font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.04em; color: #6b2a1d; white-space: nowrap; }
 @keyframes drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
