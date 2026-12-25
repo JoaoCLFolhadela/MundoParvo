@@ -678,9 +678,16 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* God mode's layer menu: a dock of seals along the foot of the map, the open category's list rising from it,
    and the legend in a box of its own. The wrapper takes no room, so each places itself on the map. */
 .menu-dock { display: contents; }
-.layer-dock, .layer-pop, .mode-key {
+.layer-dock {
   background: linear-gradient(180deg, #34251a, #1a120d); border: 1.5px solid #b08a38;
   box-shadow: inset 0 0 0 3px #1a120d, inset 0 0 0 4px #6e5220, 0 10px 26px rgba(0,0,0,0.55);
+}
+/* The list and the legend are pages of cream parchment, on every screen. The legends' pieces are drawn
+   for dark wood, so on the page their inks are turned over */
+.layer-pop, .mode-key {
+  --parchment: #2b1d12; --parchment-dark: #5a4632; --bronze-light: #6b2a1d; color: var(--ink);
+  background: linear-gradient(160deg, #f6ecd1, #ddcda4); border: 1.5px solid #7a5a22;
+  box-shadow: inset 0 0 0 3px #efe3c2, inset 0 0 0 4px #b89a55, 0 10px 26px rgba(0,0,0,0.55);
 }
 .layer-dock-area {
   position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 2;
@@ -719,21 +726,21 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* How many pins a category has on the map (top left: the pip for its layer sits top right) */
 .pin-count { position: absolute; left: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-family: var(--body); font-size: 0.75rem; line-height: 15px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border: 1px solid #1a120d; border-radius: 9px; }
 /* Layers | Pins, over the list of a category that has both */
-.list-tabs { display: flex; margin-bottom: 4px; border-bottom: 1px solid var(--bronze-dark); }
+.list-tabs { display: flex; margin-bottom: 4px; border-bottom: 1px solid #9a7a3c; }
 .list-tabs button { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 32px; padding: 0; font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--parchment-dark); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
 .list-tabs button:hover { color: var(--bronze-light); }
-.list-tabs button[aria-selected='true'] { color: #f9e3a4; border-bottom-color: var(--bronze-light); }
-.list-tabs b { min-width: 16px; font-family: var(--body); font-size: 0.75rem; line-height: 16px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border-radius: 9px; }
+.list-tabs button[aria-selected='true'] { color: #6b2a1d; border-bottom-color: #8c2f1f; }
+.list-tabs b { min-width: 16px; font-family: var(--body); font-size: 0.75rem; line-height: 16px; letter-spacing: 0; color: #fff6e4; background: #8c2f1f; border-radius: 9px; }
 .mode-buttons .landmark-badge { flex: none; }
 .mode-buttons button.pin-row:not(.active) .landmark-badge { opacity: 0.6; filter: grayscale(0.7); }
 /* A light at the end of each row in the dock's list: several can be on */
-.layer-pop .pin-row::after { content: ''; flex: none; width: 11px; height: 11px; margin-left: auto; box-sizing: border-box; border: 2px solid #b08a38; border-radius: 50%; }
-.layer-pop .pin-row.active::after { background: var(--bronze-light); border-color: var(--bronze-light); box-shadow: 0 0 8px var(--bronze-light); }
+.layer-pop .pin-row::after { content: ''; flex: none; width: 11px; height: 11px; margin-left: auto; box-sizing: border-box; border: 2px solid #8c2f1f; border-radius: 50%; }
+.layer-pop .pin-row.active::after { background: #8c2f1f; box-shadow: 0 0 0 2px #eadfc3 inset; }
 
 .layer-pop { position: absolute; bottom: calc(100% + 12px); width: 244px; padding: 7px; border-radius: 8px; }
 .layer-pop::after {
   content: ''; position: absolute; bottom: -8px; left: calc(var(--tip, 50%) - 8px); width: 13px; height: 13px;
-  background: #1a120d; border: solid #b08a38; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+  background: #ddcda4; border: solid #7a5a22; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
 .mode-buttons { position: relative; overscroll-behavior: contain; }
 :where(.layer-pop) .mode-buttons { position: relative; max-height: min(var(--rows), 40vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a5843a transparent; overscroll-behavior: contain; }
@@ -742,13 +749,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button {
   display: flex; align-items: center; gap: 10px; width: 100%; height: var(--row); padding: 0 8px; text-align: left;
   font-family: var(--display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
-  color: #eadfc3; background: none; border: 0; border-radius: 4px; cursor: pointer;
+  color: var(--ink); background: none; border: 0; border-radius: 4px; cursor: pointer;
 }
-:where(.layer-pop) .mode-buttons button span { padding: 4px 0 2px; border-bottom: 2px solid transparent; }
-:where(.layer-pop) .mode-buttons button .layer-icon { width: 18px; height: 18px; color: var(--bronze); --icon-cut: #2a1d14; }
+:where(.layer-pop) .mode-buttons button .layer-icon { width: 18px; height: 18px; color: #6b4a1e; --icon-cut: #eadfc3; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
-:where(.layer-pop) .mode-buttons button.active { color: #f9e3a4; }
-:where(.layer-pop) .mode-buttons button.active span { border-bottom-color: var(--bronze-light); box-shadow: 0 5px 8px -5px rgba(243,210,122,0.8); }
+:where(.layer-pop) .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
 
 .mode-key {
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
@@ -762,6 +767,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .mode-key h5 small { font-family: var(--body); font-size: 0.74rem; font-weight: 400; letter-spacing: 0; color: var(--parchment-dark); }
 .mode-key .mode-legend { flex-wrap: wrap; padding: 0; }
 .mode-key .mode-legend .ramp:not(.labelled) i { width: 17px; }
+/* A hairline keeps the palest step from melting into the page */
+.mode-key .ramp i { box-shadow: inset 0 0 0 1px rgba(90,70,50,0.35); }
 .mode-key .region-note, .mode-key .faith-legend { padding: 0; }
 /* On a desktop or tablet the box floats: drag it anywhere on the map. The grip says so, and once it has
    moved, the arrow beside the grip (or a double-click) sends it home */
@@ -773,6 +780,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .key-grip button { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 22px; height: 18px; padding: 0; color: var(--parchment-dark); background: none; border: 0; }
 .key-grip button:hover { color: var(--bronze-light); }
 .mode-key:has(.key-grip button) > .key-grip + * { padding-right: 4px; }
+.mode-key .compare-start { color: #6b2a1d; border-color: #7a5a22; }
+.mode-key .compare-side > button, .mode-key .compare-bar > .stop, .mode-key .view-switch button { color: var(--ink); background: transparent; border-color: #7a5a22; }
+.mode-key .compare-side > button.picking { color: #6b2a1d; border-color: #6b2a1d; box-shadow: inset 0 0 0 1px #6b2a1d; }
+.mode-key .view-switch button.active, .mode-key .amount-switch button[aria-checked='true'] { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
+.mode-key .belt-list button:hover, .mode-key .belt-list button.active { color: #6b2a1d; }
+.mode-key .pair-key .up b { color: #b5402a; }
+.mode-key .pair-key .across b { color: #2b6ea8; }
 /* The switch and "+ Compare" share one line */
 .key-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
@@ -1141,20 +1155,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .layer-dock button.open .dock-seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
   .layer-dock button:not(.open) .cat-label { visibility: hidden; }
   .layer-dock button.holds::after { right: 2px; }
-  /* The legend is docked over the seals, and it and the layer list are pages of cream parchment rising
-     from the foot. The legends are drawn for dark wood, so on the page their inks are turned over */
-  .mode-key, .layer-pop {
-    --parchment: #2b1d12; --parchment-dark: #5a4632; --bronze-light: #6b2a1d; color: var(--ink);
-    background: linear-gradient(160deg, #f6ecd1, #ddcda4); border-color: #7a5a22;
-    box-shadow: inset 0 0 0 3px #efe3c2, inset 0 0 0 4px #b89a55, 0 10px 26px rgba(0,0,0,0.55);
-  }
+  /* The legend is docked over the seals */
   .mode-key { left: 8px; right: 8px; bottom: 86px; width: auto; max-height: 42%; padding: 8px 12px; gap: 5px; }
   .key-grip { display: none; }
-  .mode-key .compare-start { color: #6b2a1d; border-color: #7a5a22; }
-  .mode-key .compare-side > button, .mode-key .compare-bar > .stop, .mode-key .view-switch button { color: var(--ink); background: transparent; border-color: #7a5a22; }
-  .mode-key .compare-side > button.picking { color: #6b2a1d; border-color: #6b2a1d; box-shadow: inset 0 0 0 1px #6b2a1d; }
-  .mode-key .view-switch button.active, .mode-key .amount-switch button[aria-checked='true'] { color: var(--ink); background: linear-gradient(180deg, #f3d27a, var(--bronze)); }
-  .mode-key .belt-list button.active { color: #6b2a1d; }
   .mode-key .pair-key { padding-top: 0; }
   .mode-key .pair-square, .mode-key .pair-key { --square: 38px; }
   .mode-key .pair-key { grid-template-columns: 1fr var(--square) 1fr; row-gap: 1px; }
@@ -1162,22 +1165,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
   /* The list takes the width of the screen and lays its layers two abreast, so none hides below a fold */
   .layer-pop { width: 100%; padding: 8px 10px 10px; }
-  .layer-pop::after { background: #ddcda4; border-color: #7a5a22; }
-  .layer-pop .list-tabs { border-bottom-color: #9a7a3c; }
-  .layer-pop .list-tabs button { min-height: 40px; color: #5a4632; }
-  .layer-pop .list-tabs button[aria-selected='true'] { color: #6b2a1d; border-bottom-color: #8c2f1f; }
-  .layer-pop .list-tabs b { color: #fff6e4; background: #8c2f1f; }
+  .layer-pop .list-tabs button { min-height: 40px; }
   .layer-pop .mode-buttons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; max-height: 46dvh; mask-image: none; }
-  .layer-pop .mode-buttons button { height: 44px; min-width: 0; padding: 0 6px; gap: 8px; color: var(--ink); white-space: normal; line-height: 1.1; font-size: 0.72rem; border-bottom: 1px dotted rgba(90,70,50,0.45); border-radius: 0; }
-  .layer-pop .mode-buttons button span { padding: 0; border: 0; box-shadow: none; }
-  .layer-pop .mode-buttons button .layer-icon { color: #6b4a1e; --icon-cut: #eadfc3; }
-  .layer-pop .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
-  .layer-pop .mode-buttons button.side0, .layer-pop .mode-buttons button.side1 { color: #fff6e4; }
-  .layer-pop .mode-buttons button.side0 .layer-icon, .layer-pop .mode-buttons button.side1 .layer-icon { color: #fff6e4; }
-  .layer-pop .mode-buttons button.side0 { background: #3f6c94; --icon-cut: #3f6c94; }
-  .layer-pop .mode-buttons button.side1 { background: #a4432f; --icon-cut: #a4432f; }
-  .layer-pop .pin-row::after { flex: none; border-color: #8c2f1f; }
-  .layer-pop .pin-row.active::after { background: #8c2f1f; border-color: #8c2f1f; box-shadow: 0 0 0 2px #eadfc3 inset; }
+  .layer-pop .mode-buttons button { height: 44px; min-width: 0; padding: 0 6px; gap: 8px; white-space: normal; line-height: 1.1; font-size: 0.72rem; border-bottom: 1px dotted rgba(90,70,50,0.45); border-radius: 0; }
   .key-actions .amount-switch { margin: 0; }
   .mode-key .faith-legend { flex-wrap: wrap; }
   .mode-legend { flex-wrap: wrap; }
@@ -1418,7 +1408,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .mode-buttons button.side1 .layer-icon { --icon-cut: #a4432f; }
 .mode-buttons button:disabled { opacity: 0.35; cursor: default; }
 .mode-buttons button.side0:disabled, .mode-buttons button.side1:disabled { opacity: 0.8; }
-.mode-buttons button:disabled:not(.side0, .side1):hover, .mode-buttons button:disabled:not(.side0, .side1):hover .layer-icon { color: #eadfc3; }
+.mode-buttons button:disabled:not(.side0, .side1):hover, .mode-buttons button:disabled:not(.side0, .side1):hover .layer-icon { color: var(--ink); }
 .compare-start, .compare-open {
   align-self: flex-start; padding: 0.22rem 0.55rem; font-family: var(--display); font-size: 0.68rem; font-weight: 600;
   color: var(--bronze-light); background: transparent; border: 1px dashed var(--bronze-dark);
