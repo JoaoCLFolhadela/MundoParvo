@@ -197,6 +197,8 @@ interface Props {
   onSelect: (id: string, name: string) => void;
   /** Closes the ledger */
   onClose: () => void;
+  /** A country asked for by name: the camera goes there, then it is treated as if pressed */
+  find: { id: string; name: string } | null;
   /** God mode: map modes and fuller glance cards */
   god: boolean;
   /** Out past the map, in space (src/space) */
@@ -765,7 +767,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
   );
 }
 
-export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace }: Props) {
+export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, onSpace }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -998,6 +1000,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
 
   // The farthest zoom depends on the screen's shape: refit it when the screen turns or resizes, and
   // pull the camera in if it now sits farther out than allowed.
+  const wasGodRef = useRef(god);
   useEffect(() => {
     const svg = svgRef.current;
     const behaviour = zoomRef.current;
@@ -1005,8 +1008,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     const min = minZoomFor(svg);
     behaviour.scaleExtent([min, MAX_ZOOM]);
     behaviour.translateExtent(panExtent(svg, god));
-    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them
-    if (!god) select(svg).call(behaviour.translateBy, 0, 0);
+    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them.
+    // Only then, as any move here would cut short a flight under way (a country's link opening).
+    if (!god && wasGodRef.current) select(svg).call(behaviour.translateBy, 0, 0);
+    wasGodRef.current = god;
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
   }, [narrow, fitScale, god]);
 
@@ -1016,28 +1021,43 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     onSpace(away);
   }, [onClose, onSpace]);
 
-  // Fly the camera to the selected country, leaving room on the right for the ledger panel.
-  useEffect(() => {
-    if (!svgRef.current || !zoomRef.current || !selectedId) return;
-    const f = features.find((x) => String(x.id) === selectedId);
+  /** Flies the camera to a country and returns the point on screen where it lands */
+  const flyTo = useCallback((id: string, ledger: boolean) => {
+    if (!svgRef.current || !zoomRef.current) return null;
+    const f = features.find((x) => String(x.id) === id);
     // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
-    const south = selectedId === ANTARCTICA_ID;
-    if (!f && !south) return;
-    const [[x0, y0], [x1, y1]] = f ? path.bounds(f) : [projection([11, -78])!, projection([11, -78])!];
-    const k = f ? Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)) : transformRef.current.k;
+    const south = id === ANTARCTICA_ID;
+    if (!f && !south) return null;
+    let [[x0, y0], [x1, y1]] = f ? path.bounds(f) : [projection([11, -78])!, projection([11, -78])!];
+    // Frame the mainland when the rest is small and far off (Portugal's islands, France overseas),
+    // and when the map's edge cuts the country (the USA), which would otherwise frame the whole world
+    if (f && f.geometry.type === 'MultiPolygon') {
+      const parts = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }));
+      const main = parts.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
+      if (x1 - x0 > WIDTH / 2 || path.area(main) > 0.8 * path.area(f)) [[x0, y0], [x1, y1]] = path.bounds(main);
+    }
+    const size = Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT);
+    // The smallest nations need to come much closer to be seen at all
+    const k = !f ? transformRef.current.k : size < 0.008 ? Math.min(30, 0.08 / size) : Math.min(4, 0.35 / size);
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
-    const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
+    const screenX = narrow || !ledger ? rect.width / 2 : (rect.width - 554) / 2;
     // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
-    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
+    const screenY = narrow ? rect.height * (south ? 0.34 : ledger ? 0.16 : 0.4) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-  }, [selectedId, features, path, projection, narrow]);
+    // The card hangs below this point: a little under the middle, so it leaves the country in sight
+    return { x: rect.left + screenX, y: rect.top + screenY + 45 };
+  }, [features, path, projection, narrow]);
+
+  useEffect(() => {
+    if (selectedId) flyTo(selectedId, true);
+  }, [selectedId, flyTo]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
   useEffect(() => {
@@ -1251,6 +1271,18 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       setPicked({ id, name, x, y, card: true });
     };
   }, [ledgerOpens, selectedId, onSelect, onClose]);
+  const ledgerOpensRef = useRef(ledgerOpens);
+  const flyRef = useRef(flyTo);
+  useEffect(() => {
+    ledgerOpensRef.current = ledgerOpens;
+    flyRef.current = flyTo;
+  });
+  // Only a new search acts here, never a change of layer or screen
+  useEffect(() => {
+    if (!find) return;
+    const at = flyRef.current(find.id, ledgerOpensRef.current);
+    if (at) onPickRef.current(find.id, find.name, at.x, at.y);
+  }, [find]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
