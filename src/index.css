@@ -1685,7 +1685,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-goal { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.4rem; padding: 0.7rem 0.8rem 0.7rem 0.4rem; text-align: left; background: rgba(122,90,34,0.08); border: 1px solid rgba(122,90,34,0.3); border-radius: 4px; }
 .rank-goal > .medal { font-size: 66px; opacity: 0.85; }
 .rank-goal > div { flex: 1; min-width: 0; }
-.rank-goal .meter { margin: 0.4rem 0 0; }
+.rank-goal .meter { position: relative; margin: 0.4rem 0 0; }
+/* What the last round added, in the score's red. Never too thin to see */
+.meter.gained i { border-radius: 5px 0 0 5px; }
+.meter b { position: absolute; top: 0; bottom: 0; min-width: 4px; background: linear-gradient(180deg, #94432f, #6b2a1d 60%); transform-origin: left; animation: gain 700ms 350ms ease-out backwards; }
+@keyframes gain { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .meter b { animation: none; } }
 .rank-goal-name { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: 0.03em; line-height: 1.2; }
 .rank-goal-name small { display: block; font-family: var(--body, inherit); font-weight: 400; font-size: 0.82rem; letter-spacing: 0; color: var(--ink-soft); }
 .rank-goal-need { margin: 0.3rem 0 0; font-size: 0.95rem; line-height: 1.25; }

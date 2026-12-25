@@ -7,17 +7,23 @@ import { RankMedal } from './RankMedal';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
-/** The points so far and the way to the next rank */
-export function NextRank() {
-  const { progress, next, points, index, gated } = standing(useExplorer());
+/** The points so far and the way to the next rank. Given the points from `since` a round, the bar shows the gain in red */
+export function NextRank({ since }: { since?: number }) {
+  const { progress, next, points, marks, index, gated } = standing(useExplorer());
   if (!next) return <p className="rank-next">The highest rank on Earth. Parvo God waits beyond it.</p>;
   const short = next.mark - points;
+  // Where the bar stood before. On a new rank that is its start, so all of it is new
+  const was = since === undefined ? progress : Math.min(1, Math.max(0, (since - marks[index]) / (next.mark - marks[index])));
+  const gain = progress - was;
   return (
     <div className="rank-goal">
       <RankMedal index={index + 1} />
       <div>
         <p className="rank-goal-name"><small>Next rank</small> {next.name}</p>
-        <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
+        <span className={`meter${gain > 0 ? ' gained' : ''}`} aria-hidden>
+          <i style={{ width: `${was * 100}%` }} />
+          {gain > 0 && <b style={{ left: `min(${was * 100}%, 100% - 4px)`, width: `${gain * 100}%` }} />}
+        </span>
         <p className="rank-goal-need">
           {short > 0 && <>{number(short)} points to go{gated && ', and '}</>}
           {gated && (short > 0 ? 'a zoom all the way out into space' : 'Zoom all the way out into space')}

@@ -130,7 +130,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
         <Pips results={results} of={round.length} />
         {now.index > before.index && <p className="quiz-rise">You are now {now.rank.name}</p>}
         <p className="rank-points"><b>{gained ? `+${gained}` : 'No new'}</b> points</p>
-        <NextRank />
+        <NextRank since={before.points} />
         <div className="quiz-buttons">
           <button className="plain-btn" onClick={onDone}>My rank</button>
           <button className="gold-btn" onClick={() => { setBefore(now); start(); }} autoFocus>Play again</button>
