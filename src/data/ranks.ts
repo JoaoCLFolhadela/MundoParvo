@@ -6,7 +6,11 @@ import { MAP_MODES } from './mapModes';
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
  * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const POINTS = { country: 20, tab: 16, layer: 30, fact: 8, day: 10, answer: 10, pin: 1 };
+export const POINTS = { country: 20, tab: 16, layer: 30, fact: 8, day: 10, pin: 1 };
+/** What a quiz answer is worth: easy, medium, hard */
+export const WORTH = [5, 10, 20] as const;
+/** Answers won before questions had levels were all worth this, and still are */
+const FLAT = 10;
 /** Tabs in a ledger: opening a country and reading all of them is worth 100 */
 export const TABS_PER_COUNTRY = 5;
 /**
@@ -50,6 +54,7 @@ export interface Progress {
   facts: string[];
   factDays: string[];
   correct: string[];
+  worth: Record<string, number>;
   space: boolean;
   pins: string[];
 }
@@ -81,7 +86,7 @@ export function standing(p: Progress) {
     done.layers.have * POINTS.layer +
     charted(p.facts) * POINTS.fact +
     p.factDays.length * POINTS.day +
-    p.correct.length * POINTS.answer +
+    p.correct.reduce((sum, id) => sum + (p.worth[id] ?? FLAT), 0) +
     // A bonus on top: pins are left out of the whole, so they never raise the marks
     p.pins.length * POINTS.pin;
   const whole = (lands * (POINTS.country + TABS_PER_COUNTRY * POINTS.tab + POINTS.fact) + LAYERS.size * POINTS.layer) / EXPLORE_SHARE;

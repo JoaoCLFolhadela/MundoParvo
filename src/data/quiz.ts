@@ -1,6 +1,7 @@
 import { countries, loadCountry } from './index';
 import { latest, loadIndicators, type IndicatorData, type IndicatorKey, type Unit } from './indicators';
 import { NUMERIC_TO_ISO3 } from './isoNumeric';
+import FACTS from './quizFacts.json';
 import { regionOf } from './quizMaps';
 import type { CountryProfile } from './types';
 
@@ -13,9 +14,13 @@ export const SECONDS = 8;
 /** Longer for the map, where finding a small country means zooming in first */
 export const MAP_SECONDS = 12;
 
+/** Easy, medium or hard: a harder question is worth more (`WORTH` in ranks.ts) */
+export type Level = 1 | 2 | 3;
+
 interface Base {
   id: string;
   text: string;
+  level: Level;
 }
 export interface ChoiceQuestion extends Base {
   kind: 'choice';
@@ -23,7 +28,8 @@ export interface ChoiceQuestion extends Base {
   answer: string;
   /** The numbers behind a comparison, shown once it is answered */
   figures?: { unit: Unit; of: Record<string, number> };
-  picture?: { src: string; name: string; credit?: string };
+  /** `whole` shows all of it (a flag, a face) instead of filling the frame */
+  picture?: { src: string; name?: string; credit?: string; whole?: boolean };
 }
 export interface MapQuestion extends Base {
   kind: 'map';
@@ -35,20 +41,32 @@ export type Question = ChoiceQuestion | MapQuestion;
 /** Too small to hit with a thumb even zoomed in, or (Russia) too big to miss */
 const NOT_ON_MAP = new Set(['643', '020', '438', '492', '674', '336']);
 
-/** Handwritten ones, each resting on a line of that country's facts.ts */
-const FUN: [country: string, text: string][] = [
-  ['620', 'Which country produces about half of the world’s cork?'],
-  ['620', 'Which country is home to the oldest operating bookshop in the world?'],
-  ['352', 'Which country’s parliament, founded in 930, is the oldest still sitting?'],
-  ['352', 'Which NATO founding member has no army?'],
-  ['756', 'Which country has no capital in law, only a “federal city”?'],
-  ['528', 'Which country was first to allow same-sex marriage?'],
-  ['752', 'Which country has not been at war since 1814?'],
-  ['040', 'Which country has the oldest zoo in the world?'],
-  ['246', 'Which country was first in Europe to give women the vote?'],
-  ['616', 'In which of these countries was Copernicus born?'],
-  ['380', 'Which country has the most UNESCO World Heritage sites?'],
-  ['300', 'Which country held the first modern Olympic Games?'],
+/**
+ * How well known a country is, which sets how hard it is to be asked about: 1 everyone's heard of,
+ * 2 most have, and every other one (new ledgers too) 3.
+ */
+const KNOWN: Record<Level, string> = {
+  1: '840 156 250 826 276 380 724 392 076 643 356 124 036 620 300 484',
+  2: '032 040 056 100 191 203 208 246 348 352 360 372 528 578 616 642 682 688 710 410 752 756 792 804',
+  3: '',
+};
+const tier = (id: string): Level => (KNOWN[1].includes(id) ? 1 : KNOWN[2].includes(id) ? 2 : 3);
+
+/** Curiosities: [country, question, level]. Each rests on a line of that country's facts.ts */
+const FUN: [country: string, text: string, level: Level][] = [
+  ['620', 'Which country produces about half of the world’s cork?', 2],
+  ['620', 'Which country is home to the oldest operating bookshop in the world?', 3],
+  ['352', 'Which country’s parliament, founded in 930, is the oldest still sitting?', 2],
+  ['352', 'Which NATO founding member has no army?', 2],
+  ['756', 'Which country has no capital in law, only a “federal city”?', 2],
+  ['528', 'Which country was first to allow same-sex marriage?', 2],
+  ['752', 'Which country has not been at war since 1814?', 3],
+  ['040', 'Which country has the oldest zoo in the world?', 3],
+  ['246', 'Which country was first in Europe to give women the vote?', 3],
+  ['616', 'In which of these countries was Copernicus born?', 1],
+  ['380', 'Which country has the most UNESCO World Heritage sites?', 1],
+  ['300', 'Which country held the first modern Olympic Games?', 1],
+  ...FACTS.map((f): [string, string, Level] => [f.c, f.q, f.level as Level]),
 ];
 
 const COMPARE: { key: IndicatorKey; text: string; clear: (first: number, second: number) => boolean }[] = [
@@ -101,24 +119,50 @@ function ranker({ correct, asked }: History) {
 }
 type Rank = ReturnType<typeof ranker>;
 
-const readyFirst = <T>(list: T[], id: (x: T) => string, rank: Rank) =>
-  shuffle(list).sort((a, b) => rank(id(a)) - rank(id(b)));
+/**
+ * The best one left for each level wanted, taken out as it goes. New ones come before ones already
+ * answered, and lately asked ones last; within that, the level wanted or the nearest to it.
+ */
+function pick<T>(list: T[], wanted: Level[], id: (x: T) => string, level: (x: T) => Level, rank: Rank): T[] {
+  const left = shuffle(list);
+  const out: T[] = [];
+  for (const want of wanted) {
+    const key = (x: T) => {
+      const r = rank(id(x));
+      return Math.max(0, Math.floor(r) - 1) * 100 + Math.abs(level(x) - want) * 10 + r;
+    };
+    let best = 0;
+    for (let i = 1; i < left.length; i++) if (key(left[i]) < key(left[best])) best = i;
+    out.push(...left.splice(best, 1));
+  }
+  return out;
+}
 
-const choice = (id: string, text: string, answer: string, others: string[]): ChoiceQuestion => ({
-  kind: 'choice', id, text, answer, options: shuffle([answer, ...shuffle(others).slice(0, 3)]),
+const choice = (id: string, level: Level, text: string, answer: string, others: string[]): ChoiceQuestion => ({
+  kind: 'choice', id, level, text, answer, options: shuffle([answer, ...shuffle([...new Set(others)]).filter((o) => o !== answer).slice(0, 3)]),
 });
 
-function capitals(rank: Rank, n: number): Question[] {
+function capitals(rank: Rank, wanted: Level[]): Question[] {
   const all = Object.values(countries);
-  return readyFirst(all, (c) => `capital:${c.id}`, rank).slice(0, n).map((c) => {
+  // "Luxembourg City" and "Mexico City" answer themselves
+  const askable = all.filter((c) => !c.capital.includes(c.name) && !c.name.includes(c.capital));
+  return pick(askable, wanted, (c) => `capital:${c.id}`, (c) => tier(c.id), rank).map((c) => {
     const others = all.filter((o) => o.id !== c.id);
+    const [id, level] = [`capital:${c.id}`, tier(c.id)];
     return Math.random() < 0.5
-      ? choice(`capital:${c.id}`, `What is the capital of ${c.name}?`, c.capital, others.map((o) => o.capital))
-      : choice(`capital:${c.id}`, `${c.capital} is the capital of which country?`, c.name, others.map((o) => o.name));
+      ? choice(id, level, `What is the capital of ${c.name}?`, c.capital, others.map((o) => o.capital))
+      : choice(id, level, `${c.capital} is the capital of which country?`, c.name, others.map((o) => o.name));
   });
 }
 
-function compare(data: IndicatorData, rank: Rank, n: number): Question[] {
+/** How far ahead the winner of a comparison is tells how hard it is */
+const gapLevel = (key: IndicatorKey, first: number, second: number): Level => {
+  const [easy, medium] = key === 'lifeExpectancy' ? [10, 5] : [3, 1.7];
+  const gap = key === 'lifeExpectancy' ? first - second : first / second;
+  return gap >= easy ? 1 : gap >= medium ? 2 : 3;
+};
+
+function compare(data: IndicatorData, rank: Rank, wanted: Level[]): Question[] {
   const onMap = new Set(Object.values(NUMERIC_TO_ISO3));
   // Countries of at least a million people: nobody is asked to size up Tuvalu
   const pool = Object.keys(data.countries).filter(
@@ -128,7 +172,7 @@ function compare(data: IndicatorData, rank: Rank, n: number): Question[] {
   const out: Question[] = [];
   const used = new Set<string>();
   const kinds = shuffle(COMPARE);
-  for (let tries = 0; out.length < n && tries < 400; tries++) {
+  for (let tries = 0; out.length < wanted.length && tries < 800; tries++) {
     const q = kinds[out.length % kinds.length];
     const series = data.indicators[q.key]?.series;
     if (!series) continue;
@@ -140,12 +184,15 @@ function compare(data: IndicatorData, rank: Rank, n: number): Question[] {
       .slice(0, 4)
       .sort((a, b) => b.p![1] - a.p![1]);
     if (four.length < 4 || !q.clear(four[0].p![1], four[1].p![1])) continue;
+    const level = gapLevel(q.key, four[0].p![1], four[1].p![1]);
+    // Any gap will do if the one wanted is slow to turn up
+    if (level !== wanted[out.length] && tries < 400) continue;
     const id = `most:${q.key}:${four[0].iso}`;
     // Settle for a known or lately asked one only when others are hard to find
-    if (used.has(id) || (rank(id) >= 2 && tries < 200)) continue;
+    if (used.has(id) || (rank(id) >= 2 && tries < 600)) continue;
     used.add(id);
     out.push({
-      ...choice(id, q.text, name(four[0].iso), four.slice(1).map((x) => name(x.iso))),
+      ...choice(id, level, q.text, name(four[0].iso), four.slice(1).map((x) => name(x.iso))),
       figures: { unit: data.indicators[q.key].unit, of: Object.fromEntries(four.map((x) => [name(x.iso), x.p![1]])) },
     });
   }
@@ -156,62 +203,135 @@ function compare(data: IndicatorData, rank: Rank, n: number): Question[] {
 const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales|americ|united states|canad|mexic|brazil|brasil|chin(a|ese)|peking|japan|austral|argentin|korea|india|indonesi|saudi|arabia|africa|turk/i;
 
 type Pictured = { name: string; image: string; credit?: string };
-const PICTURES: { tag: string; text: string; of: (c: CountryProfile) => Pictured[] }[] = [
-  {
-    tag: 'dish',
+type PictureKind = 'dish' | 'site' | 'drink';
+/** Drinks too widespread to belong to one country */
+const ANYWHERE = /^(tea|green tea|coffee|lager|vodka|kefir|soy milk|shiraz|malbec|kvass|ayran|birch sap|jenever|šljivovica|horchata|california wine)$/i;
+const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => Pictured[] }> = {
+  dish: {
     text: 'Which country is this dish from?',
     of: (c) => c.culture.gastronomy.dishes.filter((d) => d.image).map((d) => ({ name: d.name, image: d.image!, credit: d.imageCredit })),
   },
-  {
-    tag: 'site',
+  site: {
     text: 'Which country is this World Heritage site in?',
     of: (c) => (c.culture.heritage?.sites ?? []).map((s) => ({ name: s.name, image: s.image, credit: s.imageCredit })),
   },
-];
+  drink: {
+    text: 'Which country is this drink from?',
+    of: (c) => (c.culture.gastronomy.drinks ?? [])
+      .filter((d) => d.image && !ANYWHERE.test(d.name))
+      .map((d) => ({ name: d.name, image: d.image!, credit: d.imageCredit })),
+  },
+};
 
 const fair = (list: Pictured[]) => list.filter((p) => !TELLS.test(p.name));
 
-async function pictures(rank: Rank, asked: string[]): Promise<Question[]> {
-  const out: Question[] = [];
-  const used = new Set<string>();
-  for (const kind of PICTURES) {
-    // The home of a missed picture that is due again is fetched along with a random few
-    const missed = shuffle(asked.filter((id) => id.startsWith(`${kind.tag}:`) && rank(id) === 0))[0]?.split(':')[1];
-    const ids = [...new Set([...(missed && countries[missed] ? [missed] : []), ...shuffle(Object.keys(countries))])];
-    // Only the few ledgers a question needs are fetched
-    const picked = (await Promise.all(ids.slice(0, 7).map((id) => loadCountry(id).catch(() => null))))
-      .filter((c): c is CountryProfile => !!c && !used.has(c.id));
-    const all = picked.flatMap((home) => fair(kind.of(home)).map((item) => ({ home, item })));
-    const id = (x: (typeof all)[number]) => `${kind.tag}:${x.home.id}:${x.item.name}`;
-    const best = readyFirst(all, id, rank)[0];
-    if (!best) continue;
-    const { home, item } = best;
-    // A dish or site two countries share would have two right answers
-    const others = picked.filter((c) => c !== home && !kind.of(c).some((p) => p.name === item.name));
-    if (others.length < 3) continue;
-    used.add(home.id);
-    out.push({
-      ...choice(`${kind.tag}:${home.id}:${item.name}`, kind.text, home.name, others.map((c) => c.name)),
-      picture: { src: item.image, name: item.name, credit: item.credit },
-    });
-  }
-  return out;
+/** The few ledgers a round draws on, some of each level, plus those of missed questions due again */
+async function ledgers(rank: Rank, asked: string[]): Promise<CountryProfile[]> {
+  const missed = shuffle(asked.filter((id) => /^(dish|site|drink|leader|year):/.test(id) && rank(id) === 0))
+    .slice(0, 3)
+    .map((id) => id.split(':')[1]);
+  const all = Object.keys(countries);
+  const some = ([1, 2, 3] as const).flatMap((n) => shuffle(all.filter((id) => tier(id) === n)).slice(0, 5));
+  const ids = [...new Set([...missed, ...some])].filter((id) => countries[id]);
+  return (await Promise.all(ids.map((id) => loadCountry(id).catch(() => null)))).filter((c): c is CountryProfile => !!c);
 }
 
-function onMap(rank: Rank, n: number): Question[] {
-  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id) && regionOf(c.id));
-  return readyFirst(pool, (c) => `map:${c.id}`, rank)
-    .slice(0, n)
-    .map((c) => ({ kind: 'map', id: `map:${c.id}`, text: `Tap ${c.name} on the map`, target: c.id }));
+function picture(kind: PictureKind, from: CountryProfile[], rank: Rank, want: Level, used: Set<string>): Question | undefined {
+  const { text, of } = PICTURES[kind];
+  const all = from.filter((c) => !used.has(c.id)).flatMap((home) => fair(of(home)).map((item) => ({ home, item })));
+  const id = (x: (typeof all)[number]) => `${kind}:${x.home.id}:${x.item.name}`;
+  const [best] = pick(all, [want], id, (x) => tier(x.home.id), rank);
+  if (!best) return;
+  const { home, item } = best;
+  // A dish or site two countries share would have two right answers
+  const others = from.filter((c) => c !== home && !of(c).some((p) => p.name === item.name));
+  if (others.length < 3) return;
+  used.add(home.id);
+  return {
+    ...choice(id(best), tier(home.id), text, home.name, others.map((c) => c.name)),
+    picture: { src: item.image, name: item.name, credit: item.credit },
+  };
 }
 
-function fun(rank: Rank, n: number): Question[] {
+/** Where the world knows the head of state better than the head of government */
+const BY_STATE = new Set(['156', '250', '410', '643', '804']);
+/** Faces most people would place */
+const FAMOUS = new Set(['840', '643', '156', '250', '804']);
+const leaderLevel = (id: string): Level => (FAMOUS.has(id) ? 1 : tier(id) === 1 ? 2 : 3);
+const leaderOf = (c: CountryProfile) => (BY_STATE.has(c.id) ? c.politics.headOfState : c.politics.headOfGovernment);
+
+function leader(from: CountryProfile[], rank: Rank, want: Level, used: Set<string>): Question | undefined {
+  const all = from.filter((c) => !used.has(c.id) && leaderOf(c).portrait);
+  const id = (c: CountryProfile) => `leader:${c.id}:${leaderOf(c).name}`;
+  const [home] = pick(all, [want], id, (c) => leaderLevel(c.id), rank);
+  if (!home) return;
+  const { name, portrait, portraitCredit } = leaderOf(home);
+  // A shared monarch or the like would make two answers right
+  const others = from.filter((c) => c !== home && ![c.politics.headOfState.name, c.politics.headOfGovernment.name].includes(name));
+  used.add(home.id);
+  return {
+    ...choice(id(home), leaderLevel(home.id), 'Which country does this leader head?', home.name, others.map((c) => c.name)),
+    picture: { src: portrait!, name, credit: portraitCredit, whole: true },
+  };
+}
+
+/** How far, at least, the other years stand from the right one at each level */
+const YEARS_APART: Record<Level, number> = { 1: 100, 2: 30, 3: 1 };
+/** Dates historians argue over */
+const DISPUTED = new Set(['392:1192']);
+
+function year(from: CountryProfile[], rank: Rank, want: Level, used: Set<string>): Question | undefined {
+  const all = from.filter((c) => !used.has(c.id)).flatMap((home) => {
+    const lines = home.culture.history.filter((h) => /^\d{3,4}$/.test(h.year));
+    return lines
+      // Not the latest news, and not a line that gives a date away
+      .filter((h) => Number(h.year) < 2025 && !/\d{3}/.test(h.event) && h.event.length <= 100 && !DISPUTED.has(`${home.id}:${h.year}`))
+      .map((h) => ({ home, h, years: [...new Set(lines.map((o) => o.year))].filter((y) => y !== h.year) }));
+  });
+  const gap = (a: string, b: string) => Math.abs(Number(a) - Number(b));
+  const id = (x: (typeof all)[number]) => `year:${x.home.id}:${x.h.year}`;
+  const apart = (x: (typeof all)[number], level: Level) => x.years.filter((y) => gap(y, x.h.year) >= YEARS_APART[level]);
+  const able = all.filter((x) => apart(x, want).length >= 3);
+  const [best] = pick(able, [want], id, () => want, rank);
+  if (!best) return;
+  const far = apart(best, want);
+  // Hard ones offer the nearest dates there are
+  const others = want === 3 ? far.sort((a, b) => gap(a, best.h.year) - gap(b, best.h.year)).slice(0, 4) : far;
+  used.add(best.home.id);
+  return choice(id(best), want, `${best.home.name}: in which year? “${best.h.event.replace(/\.$/, '')}”`, best.h.year, others);
+}
+
+/** Flags that are all but the same are never offered together */
+const TWINS = ['360', '492'];
+
+function flags(rank: Rank, wanted: Level[]): Question[] {
   const all = Object.values(countries);
-  return readyFirst(FUN.filter(([id]) => countries[id]).map((f) => ({ f, id: `fun:${f[1]}` })), (x) => x.id, rank)
-    .slice(0, n)
-    .map(({ f: [home, text], id }) =>
-      choice(id, text, countries[home].name, all.filter((c) => c.id !== home).map((c) => c.name)));
+  return pick(all, wanted, (c) => `flag:${c.id}`, (c) => tier(c.id), rank).map((c) => {
+    const others = all.filter((o) => o.id !== c.id && !(TWINS.includes(c.id) && TWINS.includes(o.id)));
+    return {
+      ...choice(`flag:${c.id}`, tier(c.id), 'Which country flies this flag?', c.name, others.map((o) => o.name)),
+      picture: { src: c.flag, whole: true },
+    };
+  });
 }
+
+function onMap(rank: Rank, wanted: Level[]): Question[] {
+  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id) && regionOf(c.id));
+  return pick(pool, wanted, (c) => `map:${c.id}`, (c) => tier(c.id), rank)
+    .map((c) => ({ kind: 'map', id: `map:${c.id}`, level: tier(c.id), text: `Tap ${c.name} on the map`, target: c.id }));
+}
+
+function fun(rank: Rank, wanted: Level[]): Question[] {
+  const all = Object.values(countries);
+  const pool = FUN.filter(([id]) => countries[id]);
+  return pick(pool, wanted, (f) => `fun:${f[1]}`, (f) => f[2], rank).map(([home, text, level]) =>
+    choice(`fun:${text}`, level, text, countries[home].name, all.filter((c) => c.id !== home).map((c) => c.name)));
+}
+
+/** Easy, medium and hard questions in a round, from the first ranks to the last */
+const MIX: [rank: number, easy: number, medium: number, hard: number][] = [
+  [6, 2, 4, 4], [4, 3, 4, 3], [2, 4, 4, 2], [0, 6, 3, 1],
+];
 
 /** How long a round waits for a download before it starts without it */
 const PATIENCE = 4000;
@@ -226,10 +346,29 @@ const inTime = <T>(wanted: Promise<T>, otherwise: T) =>
     });
   });
 
-/** One round, mixed. Capitals fill in for anything that could not be made (say, offline). */
-export async function makeRound(history: History): Promise<Question[]> {
+/**
+ * One round, mixed, from easy to hard, and harder overall the higher the visitor's rank.
+ * Capitals fill in for anything that could not be made (say, offline).
+ */
+export async function makeRound(history: History, rankIndex: number): Promise<Question[]> {
   const rank = ranker(history);
-  const [data, pics] = await Promise.all([inTime(loadIndicators(), null), inTime(pictures(rank, history.asked), [])]);
-  const made = [...pics, ...(data ? compare(data, rank, 3) : []), ...onMap(rank, 2), ...fun(rank, 2)];
-  return shuffle([...made, ...capitals(rank, ROUND - made.length)]);
+  const [data, from] = await Promise.all([inTime(loadIndicators(), null), inTime(ledgers(rank, history.asked), [])]);
+  const [, easy, medium, hard] = MIX.find(([at]) => rankIndex >= at)!;
+  const levels = shuffle<Level>([...Array<Level>(easy).fill(1), ...Array<Level>(medium).fill(2), ...Array<Level>(hard).fill(3)]);
+  const take = (n: number) => levels.splice(0, n);
+  const used = new Set<string>();
+  const photos = shuffle<PictureKind>(['dish', 'site', 'drink']).slice(0, 2)
+    .map((kind) => picture(kind, from, rank, take(1)[0], used));
+  const past = (Math.random() < 0.5 ? leader : year)(from, rank, take(1)[0], used);
+  const made = [
+    ...photos,
+    past,
+    ...(data ? compare(data, rank, take(1)) : []),
+    ...onMap(rank, take(2)),
+    ...fun(rank, take(2)),
+    ...flags(rank, take(1)),
+  ].filter((q): q is Question => !!q);
+  // One capital, and more in the place of anything missing
+  const rest = capitals(rank, [...levels, ...Array<Level>(ROUND)].slice(0, ROUND - made.length).map((l) => l ?? 2));
+  return shuffle([...made, ...rest]).sort((a, b) => a.level - b.level);
 }

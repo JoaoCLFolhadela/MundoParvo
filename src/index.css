@@ -1750,6 +1750,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-picture { position: relative; flex: 1; min-height: 0; width: 100%; margin: 0; overflow: hidden; border: 1px solid var(--bronze-dark); background: var(--parchment-dark); }
 .quiz-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .quiz-picture figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.7rem 0.4rem; color: #fbf3dd; font-size: 1.05rem; line-height: 1.2; background: linear-gradient(transparent, rgba(20,12,6,0.85)); }
+/* A flag or face is shown whole, not cropped */
+.quiz-picture.whole img { object-fit: contain; inset: 0.6rem 0.6rem 0; width: calc(100% - 1.2rem); height: calc(100% - 0.6rem); }
 .quiz-picture small { display: block; font-size: 0.74rem; opacity: 0.85; }
 .quiz-map { flex: 1; min-height: 0; width: 100%; background: #2f4c50; border: 1px solid var(--bronze-dark); touch-action: none; }
 .quiz-map path { fill: #d6c59c; stroke: #3a2a1a; stroke-width: 0.8; vector-effect: non-scaling-stroke; cursor: pointer; }
