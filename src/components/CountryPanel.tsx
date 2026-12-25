@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { createPortal } from 'react-dom';
@@ -23,6 +23,7 @@ import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
 import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import { useTapAway } from '../hooks/useTapAway';
 import type { LedgerTab } from '../hooks/useCountryLink';
 import { ShareButton } from './ShareButton';
 import { societySections } from '../data/society';
@@ -203,8 +204,10 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
  */
 function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLElement>(open, useCallback(() => setOpen(false), []));
   return (
     <Tag
+      ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
       className={`tip ${className}${open ? ' open' : ''}`}
       tabIndex={0}
       onClick={() => setOpen((o) => !o)}
@@ -368,8 +371,10 @@ function SectionFold({ section }: { section: StatSection }) {
 /** Title and name only; portrait, bio and dates appear on hover (tap on phone). */
 function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLDivElement>(open, useCallback(() => setOpen(false), []));
   return (
     <div
+      ref={ref}
       className={`leader${open ? ' open' : ''}`}
       tabIndex={0}
       onClick={() => setOpen((o) => !o)}
@@ -885,14 +890,7 @@ const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
 /** A small value with an icon; one or two sentences on hover/tap. */
 function NoteTag({ icon, value, detail, label }: { icon: string; value: string; detail: string; label: string }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-  // A tap anywhere else closes the card
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
-  }, [open]);
+  const ref = useTapAway<HTMLSpanElement>(open, useCallback(() => setOpen(false), []));
   return (
     <span
       ref={ref}
