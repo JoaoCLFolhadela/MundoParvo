@@ -1567,12 +1567,16 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .topbar button:focus-visible { outline: 2px solid var(--bronze-light); outline-offset: 2px; }
 
-.rank-btn { display: flex; align-items: center; gap: 0.6rem; padding: 0 0 0 0.45rem; overflow: hidden; }
+.rank-btn { display: flex; align-items: stretch; overflow: hidden; }
+.rank-open { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.8rem 0 0.45rem; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; }
+.rank-open:hover { background: rgba(243,210,122,0.1); }
+/* Inside the frame, which would clip an outline drawn outside */
+.rank-btn button:focus-visible { outline-offset: -3px; }
 .rank-btn:hover { border-color: var(--bronze); }
 .rank-btn .medal { font-size: 39px; margin: 0 -3px; }
 .rank-btn-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; text-align: left; }
-.rank-btn-quiz { align-self: stretch; display: flex; align-items: center; padding: 0 0.95rem; margin-left: 0.2rem; font-weight: 700; color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
-.rank-btn:hover .rank-btn-quiz { filter: brightness(1.08); }
+.rank-btn-quiz { display: flex; align-items: center; padding: 0 0.95rem; font: inherit; letter-spacing: inherit; border: 0; font-weight: 700; color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+.rank-btn-quiz:hover { filter: brightness(1.08); }
 /* How far to the next rank */
 .meter { display: block; height: 4px; overflow: hidden; border-radius: 2px; background: rgba(234,223,195,0.2); }
 .meter i { display: block; height: 100%; border-radius: inherit; background: var(--bronze-light); transition: width 500ms ease-out; }
@@ -1621,10 +1625,10 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) {
   .topbar { --control: 36px; gap: 0.5rem; }
   .controls { gap: 0.35rem; }
-  .rank-btn { gap: 0.4rem; padding-left: 0.3rem; }
+  .rank-open { padding: 0 0.3rem; }
   .rank-btn .medal { font-size: 36px; }
   .rank-btn-text { display: none; }
-  .rank-btn-quiz { padding: 0 0.6rem; margin: 0; font-size: 0.78rem; }
+  .rank-btn-quiz { padding: 0 0.6rem; font-size: 0.78rem; }
 }
 @media (max-width: 379px) { .topbar .wordmark { height: 1.35rem; } }
 
@@ -1663,10 +1667,29 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-path button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding: 0; border: 0; background: none; }
 .rank-path .medal { font-size: 42px; }
 .rank-path li.current .medal { font-size: 50px; }
-/* The one being read about */
-.rank-path button[aria-pressed='true']::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #6b2a1d; }
-.rank-look { margin: 0.35rem 0 0; font-size: 1rem; }
-.rank-look b { font-family: var(--display); font-size: 0.92rem; letter-spacing: 0.03em; }
+.rank-path button:hover .medal { transform: translateY(-3px); }
+.rank-path .medal { transition: transform 120ms ease-out; }
+
+/* A rank's own card, over the window */
+.rank-card-back { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 14px; background: rgba(30,18,8,0.55); }
+.rank-card { position: relative; width: min(300px, 100%); max-height: 100%; overflow-y: auto; padding: 1.1rem 1.4rem 1.2rem; text-align: center; background: radial-gradient(circle at 50% 22%, #fdf6e2, var(--parchment) 75%); border: 1px solid var(--bronze-dark); box-shadow: inset 0 0 0 4px var(--parchment), inset 0 0 0 5px var(--bronze), 0 0 0 2px var(--wood), 0 14px 40px rgba(0,0,0,0.6); animation: rise 180ms ease-out; }
+.rank-card .close { top: 10px; right: 10px; }
+.rank-card .medal { margin: 0 auto; font-size: 168px; }
+.rank-card h3 { margin: 0; font-family: var(--display); font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: 0.08em; text-transform: uppercase; color: #6b2a1d; text-wrap: balance; }
+/* A rule with a lozenge at its middle */
+.rank-card-rule { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0; }
+.rank-card-rule::before, .rank-card-rule::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--bronze-dark)); }
+.rank-card-rule::after { scale: -1 1; }
+.rank-card-rule i { width: 7px; height: 7px; rotate: 45deg; background: var(--bronze); border: 1px solid var(--bronze-dark); }
+.rank-card-about { margin: 0; font-size: 1.1rem; font-style: italic; line-height: 1.3; text-wrap: balance; }
+.rank-card-points { margin: 0.8rem 0 0; font-family: var(--display); font-weight: 700; letter-spacing: 0.04em; }
+.rank-card-status { margin: 0.1rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+@keyframes rise { from { transform: translateY(8px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-height: 680px) { .rank-card .medal { font-size: 128px; } }
+@media (prefers-reduced-motion: reduce) { .rank-card { animation: none; } .rank-path .medal { transition: none; } }
+
+/* Before a round, opened straight from the top bar. Room above for the close button */
+.rank-body.quiz-ready { padding-top: 2.6rem; }
 
 .rank-earn { margin: 0.9rem 0 0; padding: 0.55rem 0 0; border-top: 1px solid rgba(122,90,34,0.35); display: grid; gap: 0.2rem; text-align: left; }
 .rank-earn div { display: grid; grid-template-columns: 1fr auto 4.2rem; align-items: baseline; gap: 0.6rem; }

@@ -21,21 +21,26 @@ export interface Rank {
   at: number;
   /** Its shield in assets/ranks */
   art: string;
+  /** A line or two on who holds it, for the rank's card */
+  about: string;
   /** Out of reach until the space levels exist */
   locked?: boolean;
 }
 
+/** The last rank open to someone who has not yet zoomed all the way out into space */
+export const SPACE_GATE = 1;
+
 export const RANKS: Rank[] = [
-  { name: 'Parvo', at: 0, art: 'parvo' },
-  { name: 'Curious Parvo', at: 4, art: 'curious-parvo' },
-  { name: 'Wandering Parvo', at: 10, art: 'wandering-parvo' },
-  { name: 'Seafaring Parvo', at: 18, art: 'seafaring-parvo' },
-  { name: 'Learned Parvo', at: 28, art: 'learned-parvo' },
-  { name: 'Worldly Parvo', at: 42, art: 'worldly-parvo' },
-  { name: 'Wise Parvo', at: 65, art: 'wise-parvo' },
-  { name: 'Enlightened Parvo', at: 90, art: 'enlightened-parvo' },
-  { name: 'Parvo Demigod', at: 95, art: 'parvo-demigod' },
-  { name: 'Parvo God', at: 100, art: 'parvo-god', locked: true },
+  { name: 'Parvo', at: 0, art: 'parvo', about: 'Small, foolish and freshly arrived in a very big world.' },
+  { name: 'Curious Parvo', at: 4, art: 'curious-parvo', about: 'A first light, and a few questions about what lies next door.' },
+  { name: 'Wandering Parvo', at: 10, art: 'wandering-parvo', about: 'Off the doorstep, compass in hand, not always sure of the way.' },
+  { name: 'Seafaring Parvo', at: 18, art: 'seafaring-parvo', about: 'Has lost sight of land and found there is more of it.' },
+  { name: 'Learned Parvo', at: 28, art: 'learned-parvo', about: 'Reads the ledgers and even remembers some of them.' },
+  { name: 'Worldly Parvo', at: 42, art: 'worldly-parvo', about: 'Knows the world is round, and roughly who is on it.' },
+  { name: 'Wise Parvo', at: 65, art: 'wise-parvo', about: 'Has seen enough to know how little a parvo knows.' },
+  { name: 'Enlightened Parvo', at: 90, art: 'enlightened-parvo', about: 'Borders, flags and quarrels all look small from here.' },
+  { name: 'Parvo Demigod', at: 95, art: 'parvo-demigod', about: 'Half mortal, half atlas, with the summit in sight.' },
+  { name: 'Parvo God', at: 100, art: 'parvo-god', about: 'Sees the whole little world from Olympus, and is still a parvo.', locked: true },
 ];
 
 export interface Progress {
@@ -45,6 +50,7 @@ export interface Progress {
   facts: string[];
   factDays: string[];
   correct: string[];
+  space: boolean;
 }
 
 /** Every map layer and set of pins that can be tried (the plain political map is free) */
@@ -79,9 +85,13 @@ export function standing(p: Progress) {
   // Round hundreds read better than exact shares
   const marks = RANKS.map((r) => Math.round((r.at * whole) / 10_000) * 100);
   let index = 0;
-  while (index + 1 < RANKS.length && !RANKS[index + 1].locked && points >= marks[index + 1]) index++;
+  // Points keep counting while a rank is shut, so the trip into space jumps straight to the rank earned
+  const top = p.space ? RANKS.length - 1 : SPACE_GATE;
+  while (index < top && !RANKS[index + 1].locked && points >= marks[index + 1]) index++;
+  /** The next rank waits for that trip, whatever the points */
+  const gated = index === top && !p.space;
   const next = RANKS[index + 1] && !RANKS[index + 1].locked ? { ...RANKS[index + 1], mark: marks[index + 1] } : undefined;
   /** How far from the last rank's mark to the next one's, 0–1 */
-  const progress = next ? Math.max(0, (points - marks[index]) / (next.mark - marks[index])) : 1;
-  return { points, marks, progress, done: { ...done, explored, quiz: p.correct.length }, index, rank: RANKS[index], next };
+  const progress = next ? Math.min(1, Math.max(0, (points - marks[index]) / (next.mark - marks[index]))) : 1;
+  return { points, marks, progress, done: { ...done, explored, quiz: p.correct.length }, index, rank: RANKS[index], next, gated };
 }

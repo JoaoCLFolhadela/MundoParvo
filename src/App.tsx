@@ -41,7 +41,8 @@ export default function App() {
   }, [selected, profile]);
   const ex = useExplorer();
   const god = ex.mode === 'god';
-  const [rankOpen, setRankOpen] = useState(false);
+  /** The rank window, opened on the ranks (the shield) or on the quiz */
+  const [rankOpen, setRankOpen] = useState<'ranks' | 'quiz' | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [inSpace, setInSpace] = useState(false);
   const { rank, index: rankIndex, progress } = standing(ex);
@@ -83,7 +84,7 @@ export default function App() {
       if (e.key !== 'Escape' || ex.prompt) return;
       // Close the top-most layer only: the settings, rank or trends window first, then the ledger
       if (settingsOpen) setSettingsOpen(false);
-      else if (rankOpen) setRankOpen(false);
+      else if (rankOpen) setRankOpen(null);
       else if (trendsOpen) setTrendsOpen(false);
       else closeLedger();
     };
@@ -106,20 +107,22 @@ export default function App() {
             <CountrySearch
               onPick={({ id, name }) => {
                 setSettingsOpen(false);
-                setRankOpen(false);
+                setRankOpen(null);
                 setTrendsOpen(false);
                 setFound({ id, name });
               }}
             />
           )}
-          <button className="rank-btn" onClick={() => setRankOpen(true)} aria-label={`Your rank: ${rank.name}. Open ranks and the quiz`} title="Your rank and the quiz">
-            <RankMedal index={rankIndex} />
-            <span className="rank-btn-text">
-              {rank.name}
-              <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
-            </span>
-            <span className="rank-btn-quiz">Quiz</span>
-          </button>
+          <div className="rank-btn">
+            <button className="rank-open" onClick={() => setRankOpen('ranks')} aria-label={`Your rank: ${rank.name}. See all ranks`} title="Your rank">
+              <RankMedal index={rankIndex} />
+              <span className="rank-btn-text">
+                {rank.name}
+                <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
+              </span>
+            </button>
+            <button className="rank-btn-quiz" onClick={() => setRankOpen('quiz')}>Quiz</button>
+          </div>
           <button className="settings-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings" title="Settings">
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d="M10.3 2h3.4l.5 2.7 1.7.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.7 2.7.5v3.4l-2.7.5-.7 1.7 1.6 2.3-2.4 2.4-2.3-1.6-1.7.7-.5 2.7h-3.4l-.5-2.7-1.7-.7-2.3 1.6-2.4-2.4 1.6-2.3-.7-1.7-2.7-.5v-3.4l2.7-.5.7-1.7-1.6-2.3 2.4-2.4 2.3 1.6 1.7-.7z" />
@@ -145,8 +148,8 @@ export default function App() {
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
-        <RankToast index={rankIndex} hidden={rankOpen} onOpen={() => setRankOpen(true)} />
-        {rankOpen && <RankWindow onClose={() => setRankOpen(false)} />}
+        <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+        {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
         {settingsOpen && <SettingsWindow onClose={() => setSettingsOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>

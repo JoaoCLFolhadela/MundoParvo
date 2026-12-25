@@ -21,6 +21,8 @@ export interface ExplorerState {
   /** Ids of quiz questions answered right at least once, and the best round */
   correct: string[];
   best: number;
+  /** Has zoomed all the way out into space, to the oldest light */
+  space: boolean;
   /** How many times the trends window was opened */
   trends: number;
   mode: Mode;
@@ -34,7 +36,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], best: 0, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], best: 0, space: false, trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -89,6 +91,9 @@ export const explorer = {
   },
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
+  },
+  recordSpace() {
+    if (!state.space) set({ space: true });
   },
   recordTrends() {
     set({ trends: state.trends + 1 });
