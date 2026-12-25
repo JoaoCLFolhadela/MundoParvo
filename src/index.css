@@ -1005,7 +1005,15 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .headlines .tile-value { font-size: clamp(0.85rem, 4.6vw, 1.05rem); }
   .headlines .tile-value.long { font-size: clamp(0.78rem, 4vw, 0.98rem); }
 }
+/* Narrow phones: figure and medal share the line, so both give a little */
+@media (max-width: 385px) {
+  .headlines .tile-main { padding-inline: 0.45rem; }
+  .headlines .tile-value { font-size: 0.92rem; }
+  .headlines .tile-value.long { font-size: 0.85rem; }
+  .headlines .tile-line .laurel { --h: 1.75rem; }
+}
 @media (max-width: 350px) {
+  .headlines .tile-value, .headlines .tile-value.long { font-size: 0.8rem; }
   .headlines .tile-main { padding-inline: 0.4rem; }
   .headlines .tile-label { font-size: 0.56rem; letter-spacing: 0; }
 }
@@ -1194,9 +1202,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .stat.ranked > .seal { justify-self: center; align-self: center; margin: 0; }
 
 /* The Realm card: land and sea zone together */
-.realm-rank { display: flex; align-items: center; gap: 0.35rem; max-width: 100%; }
-.realm-rank .laurel { flex: none; }
-.realm-land { min-width: 0; font-size: clamp(0.64rem, 5.6vw - 0.56rem, 0.85rem); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .realm-parts { width: 100%; margin: 0; padding: 0 0.6rem 0.45rem; animation: fade 160ms ease-out; }
 .realm-parts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 0.25rem 0; border-top: 1px dotted rgba(90,70,50,0.45); }
 .realm-parts dt { grid-column: 1; font-size: 0.82rem; line-height: 1.1; color: var(--ink-soft); }
@@ -1338,8 +1343,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .mode-legend .zone-key { display: inline-flex; align-items: center; gap: 3px; }
 .mode-legend .zone-key i { width: 12px; height: 10px; display: inline-block; opacity: 0.75; }
 .nowrap { white-space: nowrap; }
-/* Overview cards: every medal sits the same distance under the figure */
-.tile-main .laurel { margin-top: 0.1rem; }
+/* Overview cards: the figure on the left, its medal level with it on the right. The medal art has
+   room for a laurel at each side, so a plain coin is pulled towards the edge; its note opens inwards */
+.tile-line { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; width: 100%; min-height: 2.25rem; }
+.tile-line .tile-value { min-width: 0; }
+.tile-line .laurel { flex: none; margin: 0 -0.35rem 0 0; }
+.tile-line .laurel-note { left: auto; right: 0.3rem; }
 
 /* Society maps (same-sex marriage, death penalty): one swatch per group */
 .society-legend { flex-wrap: wrap; row-gap: 0.25rem; }

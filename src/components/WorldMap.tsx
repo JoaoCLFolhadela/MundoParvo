@@ -10,6 +10,7 @@ import { countries, loadCountry } from '../data';
 import { ANTARCTICA_ID } from '../data/antarctica';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { ledgerStat } from '../data/ledgerStats';
+import { roundFigure } from '../data/round';
 import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
@@ -232,7 +233,8 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
   const ready = !profile || ledger?.id === hover.id;
   const text = (key: string, value: number, unit: Parameters<typeof formatValue>[1]) => {
     const s = book && ledgerStat(book, key);
-    return s ? convertText(s.value, money) : formatValue(value, unit, false, money);
+    // People and wealth are rounded as on the ledger's overview cards
+    return roundFigure(key, s ? convertText(s.value, money) : formatValue(value, unit, false, money));
   };
   const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
