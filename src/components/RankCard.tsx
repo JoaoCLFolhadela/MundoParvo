@@ -26,7 +26,7 @@ export function RankCard({ index, held, shut, mark, points, onClose }: {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
 
-  const need = r.locked ? 'Locked' : mark ? `${number(mark)} points` : 'No points needed';
+  const need = r.locked ? 'Locked' : mark ? `${number(mark)} sapientia` : 'No sapientia needed';
   const status = r.locked ? 'Waits beyond the Earth'
     : shut ? 'Zoom all the way out into space to unlock'
     : index === held ? 'Your rank'

@@ -25,7 +25,7 @@ export function NextRank({ since }: { since?: number }) {
           {gain > 0 && <b style={{ left: `min(${was * 100}%, 100% - 4px)`, width: `${gain * 100}%` }} />}
         </span>
         <p className="rank-goal-need">
-          {short > 0 && <>{number(short)} points to go{gated && ', and '}</>}
+          {short > 0 && <>{number(short)} sapientia to go{gated && ', and '}</>}
           {gated && (short > 0 ? 'a zoom all the way out into space' : 'Zoom all the way out into space')}
         </p>
       </div>
@@ -70,7 +70,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
               <div className="rank-page" role="tabpanel" hidden={tab !== 'mine'}>
                 <RankMedal index={index} />
                 <h2>{rank.name}</h2>
-                <p className="rank-points"><b>{number(points)}</b> <small>points</small></p>
+                <p className="rank-points"><b>{number(points)}</b> <small>sapientia</small></p>
                 <NextRank />
                 <button className="gold-btn wide" onClick={() => setPlaying(true)} autoFocus>Take the quiz</button>
               </div>
@@ -84,7 +84,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
                     </li>
                   ))}
                 </ol>
-                <h3 className="rank-earn-title">Points</h3>
+                <h3 className="rank-earn-title">Sapientia</h3>
                 <dl className="rank-earn">
                   {earn.map(([label, have, each]) => (
                     <div key={label}>
