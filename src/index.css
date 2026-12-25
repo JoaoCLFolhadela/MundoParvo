@@ -344,7 +344,7 @@ button { font: inherit; cursor: pointer; }
 .parties li:last-child { border-bottom: 0; }
 .parties i { width: 14px; height: 14px; flex: none; border: 1px solid var(--wood); transform: rotate(45deg); }
 .party-name { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
-.party-name small { font-size: 0.8rem; font-style: italic; color: var(--ink-soft); }
+.parties li.tip .party-name > span { align-self: flex-start; text-decoration: underline dotted rgba(107,42,29,0.55); text-underline-offset: 3px; }
 .parties b { font-family: var(--display); }
 
 .idea { margin-bottom: 0.6rem; padding-left: 0.7rem; border-left: 3px solid var(--bronze); }

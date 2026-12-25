@@ -426,7 +426,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   // Party details live on the compass's cards; the list keeps them only where there is no compass
   const charted = compassParties(p);
   const compass = hasQuadrant(country.iso3, charted);
-  // With one dot on the chart, the parties' descriptions stay in the list
+  // With one dot on the chart, the list is where the other parties' descriptions are found
   const onCards = compass && placedParties(country.iso3, charted).length > 1;
   return (
     <>
@@ -467,16 +467,18 @@ function PoliticsView({ country }: { country: CountryProfile }) {
             {/* With no government (an appointed council), there is nothing to set the rest apart from */}
             {govSeats > 0 && <h4><span>{name}</span>{parties.length > 1 && <span>{parties.reduce((a, x) => a + x.seats, 0) + (inGovernment ? 0 : unlisted)}</span>}</h4>}
             <ul className="parties">
-              {parties.map((party) => (
-                <li key={party.short}>
-                  <i style={{ background: party.color }} />
-                  <span className="party-name">
-                    <span>{party.name}</span>
-                    {!onCards && <small>{party.ideology}</small>}
-                  </span>
-                  <b>{party.seats}</b>
-                </li>
-              ))}
+              {parties.map((party) => {
+                const mark = <i style={{ background: party.color }} />;
+                const seats = <b>{party.seats}</b>;
+                // What a party stands for opens from its name, unless the compass cards already say it
+                return onCards ? (
+                  <li key={party.short}>{mark}<span className="party-name">{party.name}</span>{seats}</li>
+                ) : (
+                  <Tip as="li" key={party.short} text={party.ideology}>
+                    {mark}<span className="party-name"><span>{party.name}</span></span>{seats}
+                  </Tip>
+                );
+              })}
               {!inGovernment && unlisted > 0 && (
                 <li>
                   <i style={{ background: '#ccc' }} />
