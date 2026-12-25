@@ -466,7 +466,8 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
             if (p.r * u > 3000) continue;
             g.globalAlpha = shown * 0.26;
             g.beginPath();
-            g.ellipse(at.x, at.y, p.r * u, p.r * u * sp, 0, 0, TAU);
+            // Seen from below (sp < 0) the orbit is the same oval; canvas refuses a negative radius
+            g.ellipse(at.x, at.y, p.r * u, p.r * u * Math.abs(sp), 0, 0, TAU);
             g.stroke();
           }
           specks(belt, at, shown * 0.8, 0.3);

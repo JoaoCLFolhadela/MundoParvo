@@ -284,6 +284,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     };
 
     const frame = (now: number) => {
+      // Asked for first, so that an error while drawing one frame can never freeze the view and its buttons
+      raf = requestAnimationFrame(frame);
       const dt = Math.min(50, last ? now - last : 16);
       last = now;
       choose();
@@ -453,7 +455,6 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
           taken.push([s.x + dx, s.y + dy - 9, s.x + dx + wide, s.y + dy + 9]);
         }
       }
-      raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
 
