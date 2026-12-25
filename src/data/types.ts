@@ -220,7 +220,7 @@ export interface Culture {
       /** Set when a centred 4:3 crop cuts the dish: keep the top, or show the photo whole */
       frame?: 'top' | 'whole';
     }[];
-    /** Known drinks, three or more: a mix of spirits, wine or beer and something soft or hot */
+    /** Exactly three known drinks: a mix of spirits, wine or beer and something soft or hot */
     drinks?: Drink[];
   };
   music: { name: string; detail: string }[];

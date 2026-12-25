@@ -7,7 +7,6 @@ import sushi from './dishes/sushi.jpg';
 import dorayaki from './dishes/dorayaki.jpg';
 import sake from './drinks/sake.jpg';
 import tea from './drinks/tea.jpg';
-import shochu from './drinks/shochu.jpg';
 import ramune from './drinks/ramune.jpg';
 
 export const culture: Culture = { customs: { title: 'Customs', stats: [
@@ -21,7 +20,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Sake', kind: 'Rice wine', detail: 'Brewed from rice with koji mould; served cold, warm or hot.', image: sake, imageCredit: 'Intforce, CC BY-SA 4.0' },
 { name: 'Green tea', kind: 'Hot drink', detail: 'Unoxidised tea, from everyday sencha to the powdered matcha of the tea ceremony.', image: tea, imageCredit: 'Alessandro Martini, CC0' },
-{ name: 'Shochu', kind: 'Spirit', detail: 'Distilled from sweet potato, barley or rice, a speciality of Kyushu.', image: shochu, imageCredit: 'publicdomainq.net, CC0' },
 { name: 'Ramune', kind: 'Soft drink', detail: 'A summer lemonade in a bottle sealed by a glass marble.', image: ramune, imageCredit: 'katorisi, CC BY 3.0' },
 ] }, music: [
 { name: 'Gagaku', detail: 'The ancient court music and dance, played on reed instruments, flutes and drums.' },

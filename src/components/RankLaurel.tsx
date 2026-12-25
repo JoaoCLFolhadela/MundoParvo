@@ -1,5 +1,6 @@
-import { useId, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useCallback, useId, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ordinal } from '../data/indicators';
+import { useTapAway } from '../hooks/useTapAway';
 import { LEAVES_LEFT, LEAVES_RIGHT } from './laurelLeaves';
 
 /**
@@ -50,6 +51,7 @@ const STAR = (() => {
 
 export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number; quiet?: boolean; note?: string }) {
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLSpanElement>(open, useCallback(() => setOpen(false), []));
   const id = useId().replace(/:/g, '');
   const tier = tierOf(rank, of);
   const n = LEAF_COUNT[tier];
@@ -72,7 +74,7 @@ export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number
         onBlur: () => setOpen(false),
       };
   return (
-    <span className={cls} {...props}>
+    <span ref={ref} className={cls} {...props}>
       <svg viewBox="-20 140 635 560" aria-hidden>
         <defs>
           <linearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="1">

@@ -7,7 +7,6 @@ import burger from './dishes/burger.jpg';
 import pie from './dishes/pie.jpg';
 import bourbon from './drinks/bourbon.jpg';
 import wine from './drinks/wine.jpg';
-import tea from './drinks/tea.jpg';
 import rootbeer from './drinks/rootbeer.jpg';
 
 export const culture: Culture = { customs: { title: 'Customs', stats: [
@@ -21,7 +20,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Bourbon', kind: 'Whiskey', detail: 'Made mostly from maize and aged in new charred oak; most comes from Kentucky.', image: bourbon, imageCredit: 'Decatur Wine & Spirits, CC BY 3.0' },
 { name: 'California wine', kind: 'Wine', detail: 'California makes most of the country’s wine, with Napa and Sonoma the best known.', image: wine, imageCredit: 'Stan Shebs, CC BY-SA 3.0' },
-{ name: 'Iced tea', kind: 'Soft drink', detail: 'Served cold everywhere, and very sweet in the South.', image: tea, imageCredit: 'Melissa Doroquez, CC BY-SA 2.0' },
 { name: 'Root beer', kind: 'Soft drink', detail: 'A sweet fizzy drink first flavoured with sassafras root.', image: rootbeer, imageCredit: 'Markmark28, CC BY-SA 4.0' },
 ] }, music: [
 { name: 'Blues', detail: 'Born among Black Americans in the South, the root of much later popular music.' },

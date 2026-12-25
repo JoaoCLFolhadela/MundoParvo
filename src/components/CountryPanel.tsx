@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { createPortal } from 'react-dom';
@@ -23,6 +23,7 @@ import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
 import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import { useTapAway } from '../hooks/useTapAway';
 import type { LedgerTab } from '../hooks/useCountryLink';
 import { ShareButton } from './ShareButton';
 import { societySections } from '../data/society';
@@ -203,8 +204,10 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
  */
 function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLElement>(open, useCallback(() => setOpen(false), []));
   return (
     <Tag
+      ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
       className={`tip ${className}${open ? ' open' : ''}`}
       tabIndex={0}
       onClick={() => setOpen((o) => !o)}
@@ -255,13 +258,22 @@ interface PictureCardProps {
   extra?: ReactNode;
   /** Shown after `detail` once the card is open */
   extraOpen?: ReactNode;
+  open: boolean;
+  onToggle: () => void;
 }
 
+/** Which picture card shows its story: the view holds it, so opening one folds the other. */
+type CardState = Pick<PictureCardProps, 'open' | 'onToggle'>;
+
 /** Picture card (World Heritage, traditional dress); a click shows the story in place. */
-function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen }: PictureCardProps) {
-  const [open, setOpen] = useState(false);
+function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen, open, onToggle }: PictureCardProps) {
+  const ref = useRef<HTMLElement>(null);
+  // The card that folds may sit above this one and pull it out of sight
+  useLayoutEffect(() => {
+    if (open) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [open]);
   return (
-    <figure className={`${className}${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
+    <figure ref={ref} className={`${className}${open ? ' open' : ''}`} onClick={onToggle} role="button" aria-expanded={open}>
       <img src={image} alt={name} loading="lazy" />
       <figcaption>
         <strong>{name}</strong>
@@ -311,9 +323,10 @@ function VisitorDetail({ v }: { v: Visitors }) {
   );
 }
 
-const HeritageCard = ({ site }: { site: HeritageSite }) => (
+const HeritageCard = ({ site, ...card }: { site: HeritageSite } & CardState) => (
   <PictureCard
     {...site}
+    {...card}
     sub={`${site.place} · ${site.inscribed}`}
     className="heritage"
     extra={<VisitorLine v={site.visitors} />}
@@ -321,7 +334,7 @@ const HeritageCard = ({ site }: { site: HeritageSite }) => (
   />
 );
 
-const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={dress.region} className="heritage dress" />;
+const DressCard = ({ dress, ...card }: { dress: Dress } & CardState) => <PictureCard {...dress} {...card} sub={dress.region} className="heritage dress" />;
 
 function Section({ section }: { section: StatSection }) {
   const iso3 = useContext(CountryCode);
@@ -368,8 +381,10 @@ function SectionFold({ section }: { section: StatSection }) {
 /** Title and name only; portrait, bio and dates appear on hover (tap on phone). */
 function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLDivElement>(open, useCallback(() => setOpen(false), []));
   return (
     <div
+      ref={ref}
       className={`leader${open ? ' open' : ''}`}
       tabIndex={0}
       onClick={() => setOpen((o) => !o)}
@@ -638,6 +653,8 @@ function DietPie({ iso3 }: { iso3: string }) {
 function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking?.hidden ? undefined : c.gastronomy.ranking;
+  const [openCard, setOpenCard] = useState<string | null>(null);
+  const card = (name: string): CardState => ({ open: openCard === name, onToggle: () => setOpenCard((o) => (o === name ? null : name)) });
   return (
     <>
 
@@ -683,7 +700,7 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       <Fold title="Traditional dress" count={c.dress.length}>
         <div className="heritage-grid dress-grid">
-          {c.dress.map((d) => <DressCard key={d.name} dress={d} />)}
+          {c.dress.map((d) => <DressCard key={d.name} dress={d} {...card(d.name)} />)}
         </div>
       </Fold>
 
@@ -697,7 +714,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         <Fold title="World Heritage">
           <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited</p>
           <div className="heritage-grid">
-            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
+            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} {...card(h.name)} />)}
           </div>
         </Fold>
       )}
@@ -888,14 +905,7 @@ const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
 /** A small value with an icon; one or two sentences on hover/tap. */
 function NoteTag({ icon, value, detail, label }: { icon: string; value: string; detail: string; label: string }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-  // A tap anywhere else closes the card
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
-  }, [open]);
+  const ref = useTapAway<HTMLSpanElement>(open, useCallback(() => setOpen(false), []));
   return (
     <span
       ref={ref}

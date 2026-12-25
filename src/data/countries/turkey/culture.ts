@@ -6,7 +6,6 @@ import iskender from './dishes/iskender.jpg';
 import baklava from './dishes/baklava.jpg';
 import raki from './drinks/raki.jpg';
 import ayran from './drinks/ayran.jpg';
-import cay from './drinks/cay.jpg';
 import kahve from './drinks/kahve.jpg';
 
 export const culture: Culture = { customs: { title: 'Customs', stats: [
@@ -20,7 +19,6 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Rakı', kind: 'Spirit', detail: 'Aniseed spirit that turns milky with water, drunk with meze.', image: raki, imageCredit: 'Garrett Ziegler, CC BY-SA 4.0' },
 { name: 'Ayran', kind: 'Soft drink', detail: 'Cold salted yoghurt drink.', image: ayran, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
-{ name: 'Turkish tea', kind: 'Hot drink', detail: 'Strong black tea in small tulip-shaped glasses.', image: cay, imageCredit: 'henribergius, CC BY-SA 2.0' },
 { name: 'Turkish coffee', kind: 'Hot drink', detail: 'Very fine coffee boiled in a small pot, grounds and all.', image: kahve, imageCredit: 'Eaeeae, CC BY-SA 3.0' }
 ] }, music: [
 { name: 'Turkish folk', detail: 'Songs of the villages, led by the long-necked bağlama.' },
