@@ -23,13 +23,15 @@ import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
 import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import type { LedgerTab } from '../hooks/useCountryLink';
+import { ShareButton } from './ShareButton';
 import { societySections } from '../data/society';
 import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
 
-type Tab = 'economy' | 'politics' | 'population' | 'culture' | 'geography';
+type Tab = LedgerTab;
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'economy', label: 'Economy', icon: 'M4 18h16M6 18v-6m4 6V8m4 10v-4m4 4V5' },
@@ -867,6 +869,9 @@ interface Props {
   /** Map id of the selected land, charted or not */
   id: string;
   fallbackName: string;
+  /** No tab = the overview. Held by the app, as it is part of the country's link. */
+  tab: LedgerTab | null;
+  onTab: (tab: LedgerTab | null) => void;
   onClose: () => void;
   onOpenTrends: () => void;
 }
@@ -974,9 +979,7 @@ function useLedgerPlace(ref: RefObject<HTMLDivElement | null>, id: string, view:
 /** The one flag that is not a rectangle: it takes a gold outline in place of the frame */
 const NEPAL = '524';
 
-export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends }: Props) {
-  // No tab selected = the overview. Clicking the open tab again goes back to it.
-  const [tab, setTab] = useState<Tab | null>(null);
+export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, onOpenTrends }: Props) {
   const [sources, setSources] = useState(false);
   const [factOpen, setFactOpen] = useState(false);
   const god = useGodMode();
@@ -1028,6 +1031,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
                 Fact<span className="fact-long"> of the day</span>
               </button>
             )}
+            {country && <ShareButton name={country.name} />}
           </div>
         )}
         {fact && factOpen && (
@@ -1046,7 +1050,7 @@ export function CountryPanel({ country, id, fallbackName, onClose, onOpenTrends 
           <>
             <nav className="tabs">
               {TABS.map((t) => (
-                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
+                <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => onTab(tab === t.id ? null : t.id)} aria-pressed={tab === t.id}>
                   <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
                   {t.label}
                 </button>
