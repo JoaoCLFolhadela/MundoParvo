@@ -849,6 +849,14 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   color: #fbf3dd; background: #6b2a1d; border: 1px solid var(--bronze-dark);
   box-shadow: inset 0 1px 0 #fff3, 0 2px 4px rgba(0,0,0,0.25);
 }
+/* Beside the fact of the day: send this country's link */
+.share-btn {
+  position: relative; flex: none; display: grid; place-items: center; min-width: 36px; margin-left: auto; padding: 0.25rem 0.5rem; cursor: pointer;
+  color: var(--ink); background: linear-gradient(180deg, rgba(255,250,230,0.7), var(--parchment-dark)); border: 1px solid var(--bronze-dark);
+  box-shadow: inset 0 1px 0 #fff6, 0 2px 4px rgba(0,0,0,0.25);
+}
+.share-btn:hover { filter: brightness(1.08); }
+.share-done { position: absolute; right: 0; top: calc(100% + 4px); z-index: 2; padding: 0.15rem 0.5rem; white-space: nowrap; font-size: 0.85rem; color: var(--parchment); background: var(--wood); border: 1px solid var(--bronze-dark); }
 @media (max-width: 560px) { .fact-btn .fact-long, .trends-btn .trends-open { display: none; } }
 .fact-btn:hover { filter: brightness(1.15); }
 .fact-btn.open { background: #4e1d13; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4); }
@@ -1590,6 +1598,41 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .settings-btn { flex: none; display: grid; place-items: center; width: var(--control); padding: 0; cursor: pointer; }
 .settings-btn:hover { border-color: var(--bronze); color: var(--bronze-light); }
 .settings-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* Find a country: a box in the top bar; on a phone, a glass that opens over the whole bar */
+.search { position: relative; }
+.search svg, .share-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.search-btn { display: none; }
+.search-field {
+  display: flex; align-items: center; gap: 0.45rem; box-sizing: border-box; height: var(--control, 40px); width: 15rem; padding: 0 0.6rem;
+  color: var(--parchment); background: linear-gradient(180deg, #35271c, #1d140e);
+  border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: inset 0 1px 0 rgba(243,210,122,0.18), 0 1px 3px rgba(0,0,0,0.5);
+}
+.search-field:focus-within { border-color: var(--bronze-light); }
+.search-field svg { flex: none; color: var(--parchment-dark); }
+/* 16px: a phone zooms the page into any smaller box */
+.search-field input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: inherit; background: none; border: 0; outline: 0; padding: 0; }
+.search-field input::placeholder { color: var(--parchment-dark); opacity: 0.75; font-style: italic; }
+.search-results {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; margin: 0; padding: 0.25rem; list-style: none;
+  color: var(--ink); background: var(--parchment); border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 8px 18px rgba(0,0,0,0.55);
+}
+.search-results li { display: flex; align-items: center; gap: 0.55rem; min-height: 2.2rem; padding: 0.1rem 0.45rem; line-height: 1.2; cursor: pointer; }
+.search-results li[aria-selected="true"] { background: rgba(176,135,60,0.28); }
+.search-results img, .search-noflag { flex: none; width: 26px; max-height: 20px; object-fit: contain; }
+.search-results .search-none { font-style: italic; color: var(--ink-soft); cursor: default; }
+@media (max-width: 700px) {
+  .search-btn {
+    display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; cursor: pointer;
+    color: var(--parchment); background: linear-gradient(180deg, #35271c, #1d140e); border: 1px solid var(--bronze-dark); border-radius: 3px;
+  }
+  .topbar { position: relative; }
+  .search { position: static; }
+  /* Kept in the page while shut, so it can take the focus the moment it opens */
+  .search-field { position: absolute; left: 8px; right: 8px; top: 50%; translate: 0 -50%; width: auto; z-index: 20; opacity: 0; pointer-events: none; }
+  .search.open .search-field { opacity: 1; pointer-events: auto; }
+  .search-results { top: 100%; left: 8px; right: 8px; }
+}
 
 @media (max-width: 1100px) { .tagline { display: none; } }
 @media (max-width: 700px) {
