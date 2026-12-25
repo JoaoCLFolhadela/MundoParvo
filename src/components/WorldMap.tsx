@@ -24,7 +24,7 @@ import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite }
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
-import { explorer } from '../hooks/useExplorer';
+import { explorer, usePinRead } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useFloating } from '../hooks/useFloating';
@@ -1914,6 +1914,7 @@ const wikiLink = (title: string) => `https://en.wikipedia.org/wiki/${encodeURICo
 
 /** A war's ledger: who fights whom, since when, and what it has cost so far. */
 function WarCard({ c, x, y, pinned, onClose }: { c: Conflict; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  usePinRead(`war:${c.name}`);
   const { width, left, above, top } = cardSpot(x, y, 320, 300);
   return (
     <div className={`map-tooltip belt-card landmark-card ledger-card${above ? ' above' : ''}`} style={{ left, width, top }} role="dialog" aria-label={c.name}>
@@ -1970,6 +1971,7 @@ function BattleLedgerTable({ b }: { b: NonNullable<Landmark['battle']> }) {
 
 /** A pilgrim road's story card, beside the pointer. */
 function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  usePinRead(`road:${p.name}`);
   const width = Math.min(290, window.innerWidth - 24);
   const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
   const above = y + 220 > window.innerHeight - 120;
@@ -1989,6 +1991,7 @@ function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: n
 
 /** A landmark's story card, beside its pin. */
 function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y: number; pinned: boolean; onClose: () => void }) {
+  usePinRead(`${l.kind}:${l.name}`);
   const kind = LANDMARK_LAYERS.find((k) => k.kind === l.kind);
   if (l.battle) return <BattleCard l={l} b={l.battle} x={x} y={y} pinned={pinned} onClose={onClose} />;
   const width = Math.min(290, window.innerWidth - 24);
@@ -2198,6 +2201,7 @@ const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: Plac
 });
 
 function SiteCard({ s, x, y, onClose }: PlacedSite & { onClose: () => void }) {
+  usePinRead(`reactor:${s.c}:${s.n}`);
   const left = Math.max(12, Math.min(x + 14, window.innerWidth - 252));
   const top = y + 150 > window.innerHeight ? y - 14 : y + 14;
   const gw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${mw} MW`);

@@ -11,6 +11,7 @@ import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
 import { onPhone } from './onPhone';
 import { drawStars, makeOrbits } from './orbits';
+import { explorer } from '../hooks/useExplorer';
 import './space.css';
 
 // The long ledgers come only when one is opened
@@ -291,6 +292,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       choose();
       flight.tick(dt);
       const t = flight.t;
+      // Seen all the way out: that opens the higher ranks
+      if (t > FAR - 0.05) explorer.recordSpace();
       if (!flight.active) return live.current.onHome();
       if (!flight.still) {
         wind += dt;

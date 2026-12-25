@@ -1,36 +1,49 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useExplorer } from '../hooks/useExplorer';
-import { POINTS, RANKS, standing, TABS_PER_COUNTRY } from '../data/ranks';
-import { ROUND, SECONDS } from '../data/quiz';
+import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY } from '../data/ranks';
 import { Quiz } from './Quiz';
+import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
-/** The bar to the next rank and what is still missing. */
+/** The points so far and the way to the next rank */
 export function NextRank() {
-  const { points, progress, next } = standing(useExplorer());
+  const { progress, next, points, index, gated } = standing(useExplorer());
+  if (!next) return <p className="rank-next">The highest rank on Earth. Parvo God waits beyond it.</p>;
+  const short = next.mark - points;
   return (
-    <>
-      <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
-      <p className="rank-next">
-        {next ? `${number(next.mark - points)} points to ${next.name}` : 'The highest rank on Earth. Parvo God waits beyond it.'}
-      </p>
-    </>
+    <div className="rank-goal">
+      <RankMedal index={index + 1} />
+      <div>
+        <p className="rank-goal-name"><small>Next rank</small> {next.name}</p>
+        <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
+        <p className="rank-goal-need">
+          {short > 0 && <>{number(short)} points to go{gated && ', and '}</>}
+          {gated && (short > 0 ? 'a zoom all the way out into space' : 'Zoom all the way out into space')}
+        </p>
+      </div>
+    </div>
   );
 }
 
-/** Your rank, how to climb, and the quiz. Everything is kept on this device. */
-export function RankWindow({ onClose }: { onClose: () => void }) {
+/** Your rank, every rank and its points, or the quiz. Everything is kept on this device. */
+export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClose: () => void }) {
   const ex = useExplorer();
   const { points, marks, done, index, rank } = standing(ex);
-  const [playing, setPlaying] = useState(false);
-  /** The medal on the path being looked at */
-  const [look, setLook] = useState<number | null>(null);
-  const seen = look ?? index;
+  const [playing, setPlaying] = useState(start === 'quiz');
+  const [tab, setTab] = useState<'mine' | 'all'>('mine');
+  /** The rank whose card is up */
+  const [card, setCard] = useState<number | null>(null);
+  const pressed = useRef<HTMLButtonElement>(null);
+  const closeCard = useCallback(() => {
+    setCard(null);
+    pressed.current?.focus();
+  }, []);
   const earn: [label: string, have: string, each: number][] = [
     ['Countries explored', `${done.explored} of ${done.countries.of}`, POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
     ['Maps explored', `${done.layers.have} of ${done.layers.of}`, POINTS.layer],
+    ['Pins read', number(done.pins), POINTS.pin],
     ['Trivia', number(done.quiz), POINTS.answer],
   ];
 
@@ -42,38 +55,46 @@ export function RankWindow({ onClose }: { onClose: () => void }) {
           <Quiz onDone={() => setPlaying(false)} />
         ) : (
           <div className="rank-body">
-            <RankMedal index={index} />
-            <h2>{rank.name}</h2>
-            <p className="rank-points">
-              <b>{number(points)}</b> points{ex.best > 0 && <> · best round {ex.best} of {ROUND}</>}
-            </p>
-            <NextRank />
-            <button className="gold-btn wide" onClick={() => setPlaying(true)} autoFocus>Take the quiz</button>
-            <p className="rank-next">{ROUND} questions, {SECONDS} seconds each</p>
-            <ol className="rank-path" aria-label="All ranks">
-              {RANKS.map((r, i) => (
-                <li key={r.name} className={`${i <= index ? 'earned' : ''}${i === index ? ' current' : ''}`}>
-                  <button onClick={() => setLook(i)} onMouseEnter={() => setLook(i)} aria-pressed={i === seen} aria-label={r.name}>
-                    <RankMedal index={i} unearned={i > index} />
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <p className="rank-look" aria-live="polite">
-              <b>{RANKS[seen].name}</b>{' '}
-              {RANKS[seen].locked ? 'waits beyond the Earth' : marks[seen] ? `at ${number(marks[seen])} points` : 'where everyone starts'}
-            </p>
-            <dl className="rank-earn">
-              {earn.map(([label, have, each]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{have}</dd>
-                  <dd>+{each} each</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="rank-tabs" role="tablist">
+              <button role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>Your rank</button>
+              <button role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>All ranks</button>
+            </div>
+            {/* Both pages share one cell, so the window keeps its size from tab to tab */}
+            <div className="rank-pages">
+              <div className="rank-page" role="tabpanel" hidden={tab !== 'mine'}>
+                <RankMedal index={index} />
+                <h2>{rank.name}</h2>
+                <p className="rank-points"><b>{number(points)}</b> <small>points</small></p>
+                <NextRank />
+                <button className="gold-btn wide" onClick={() => setPlaying(true)} autoFocus>Take the quiz</button>
+              </div>
+              <div className="rank-page" role="tabpanel" hidden={tab !== 'all'}>
+                <ol className="rank-grid" aria-label="All ranks">
+                  {RANKS.map((r, i) => (
+                    <li key={r.name} className={i === index ? 'current' : undefined}>
+                      <button onClick={(e) => { pressed.current = e.currentTarget; setCard(i); }} aria-haspopup="dialog" aria-label={r.name} title={r.name}>
+                        <RankMedal index={i} unearned={i > index} />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <h3 className="rank-earn-title">Points</h3>
+                <dl className="rank-earn">
+                  {earn.map(([label, have, each]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{have}</dd>
+                      <dd>+{each} each</dd>
+                    </div>
+                  ))}
+                </dl>
+                {/* Accounts and the leaderboard are still to be built */}
+                <button className="plain-btn rank-board" disabled>Leaderboard <small>Coming soon</small></button>
+              </div>
+            </div>
           </div>
         )}
+        {card !== null && <RankCard index={card} held={index} shut={!ex.space && card > SPACE_GATE} mark={marks[card]} points={points} onClose={closeCard} />}
       </div>
     </div>
   );
