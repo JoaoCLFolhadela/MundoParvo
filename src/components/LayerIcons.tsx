@@ -6,6 +6,26 @@
  * A layer without its own drawing falls back to its category's icon.
  */
 const ICONS = {
+  // The layers around the Earth in space: in orbit, unseen, places
+  orbit: (
+    <>
+      <circle cx="12" cy="12" r="4.6" />
+      <path d="M2.6 16.2c2.2 1.6 8.2.4 13.4-2.6s8-6.8 5.4-8.200c-.8-.4-2-.5-3.400-.3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="4.2" cy="6.4" r="2" />
+    </>
+  ),
+  field: (
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 5.4c-4.6-3.400-10 .6-10 6.6s5.4 10 10 6.600M12 5.4c4.6-3.4 10 .6 10 6.6s-5.4 10-10 6.6M12 8.6C9.4 6.6 6 8.6 6 12s3.4 5.4 6 3.4M12 8.6c2.6-2 6 0 6 3.4s-3.400 5.4-6 3.400" fill="none" stroke="currentColor" strokeWidth="1.400" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 1.8a7.4 7.4 0 0 0-7.4 7.400c0 5.2 7.4 13 7.400 13s7.400-7.800 7.400-13A7.4 7.4 0 0 0 12 1.800z" />
+      <circle cx="12" cy="9.2" r="2.8" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
   // ── Categories ──────────────────────────────────────────────
   // A globe with its meridians
   land: (
@@ -347,6 +367,15 @@ const ICONS = {
       <path d="M2.6 12.2h18.8v2.6H2.6z" />
       <path d="M3.4 16.4h17.2v1.2a2.4 2.4 0 0 1-2.4 2.4H5.8a2.4 2.4 0 0 1-2.4-2.4z" />
       <path d="M8 7.2h.01M12 6.2h.01M15.6 7.4h.01" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.3" strokeLinecap="round" />
+    </>
+  ),
+  // A bright star and two small ones over a dark hill
+  stars: (
+    <>
+      <path d="M9 2.6c.7 4 2 5.3 5.6 6-3.6.7-4.9 2-5.6 6-.7-4-2-5.3-5.6-6 3.6-.7 4.9-2 5.6-6Z" />
+      <path d="M18 3c.3 1.8.9 2.4 2.6 2.8-1.7.4-2.3 1-2.6 2.8-.3-1.8-.9-2.4-2.6-2.8 1.7-.4 2.3-1 2.6-2.8Z" />
+      <circle cx="17.6" cy="12.8" r="1.2" />
+      <path d="M2.4 21.4c2.800-3.6 6-4.6 9.600-3 3.200-2.4 6.600-1.800 9.600 3Z" />
     </>
   ),
   // A clock face

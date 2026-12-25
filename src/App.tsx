@@ -12,6 +12,8 @@ import { countries } from './data';
 import { AntarcticaPanel } from './components/AntarcticaPanel';
 import { ANTARCTICA_ID } from './data/antarctica';
 import { useCountry } from './hooks/useCountry';
+import { readLink, useCountryLink, type LedgerTab } from './hooks/useCountryLink';
+import { CountrySearch } from './components/CountrySearch';
 import type { CountryProfile } from './data/types';
 import { explorer, useExplorer } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
@@ -21,7 +23,12 @@ const SECRET = 'olympus';
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function App() {
-  const [selected, setSelected] = useState<{ id: string; name: string } | null>(null);
+  // A country's own link opens straight on its ledger
+  const [linked] = useState(() => readLink());
+  const [selected, setSelected] = useState<{ id: string; name: string } | null>(linked.selected);
+  const [tab, setTab] = useState<LedgerTab | null>(linked.tab);
+  /** The last search: a fresh object each time, so asking for the same country flies there again */
+  const [found, setFound] = useState<{ id: string; name: string } | null>(null);
   const [trendsOpen, setTrendsOpen] = useState(false);
   // Undefined for the moment a charted ledger is still being fetched
   const profile = useCountry(selected?.id);
@@ -52,12 +59,20 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const select = (id: string, name: string) => {
-    setSelected({ id, name });
-    // Antarctica is no nation: visiting it does not count towards the lands you have seen
-    if (id !== ANTARCTICA_ID) explorer.recordCountry(id);
-  };
-  const closeLedger = useCallback(() => setSelected(null), []);
+  const select = (id: string, name: string) => setSelected({ id, name });
+  const closeLedger = useCallback(() => {
+    setSelected(null);
+    setTab(null);
+  }, []);
+  // However a ledger was opened (map, search or link), it counts as a land seen.
+  // Antarctica is no nation, so it does not.
+  useEffect(() => {
+    if (selected && selected.id !== ANTARCTICA_ID) explorer.recordCountry(selected.id);
+  }, [selected]);
+  useCountryLink({ selected, tab }, inSpace, (to) => {
+    setSelected(to.selected);
+    setTab(to.tab);
+  });
   const openTrends = () => {
     setTrendsOpen(true);
     explorer.recordTrends();
@@ -70,11 +85,11 @@ export default function App() {
       if (settingsOpen) setSettingsOpen(false);
       else if (rankOpen) setRankOpen(false);
       else if (trendsOpen) setTrendsOpen(false);
-      else setSelected(null);
+      else closeLedger();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [settingsOpen, rankOpen, trendsOpen, ex.prompt]);
+  }, [settingsOpen, rankOpen, trendsOpen, ex.prompt, closeLedger]);
 
   return (
     <div className={`app${god ? ' god' : ''}${inSpace ? ' in-space' : ''}`}>
@@ -87,6 +102,16 @@ export default function App() {
           </p>
         </div>
         <div className="controls">
+          {!inSpace && (
+            <CountrySearch
+              onPick={({ id, name }) => {
+                setSettingsOpen(false);
+                setRankOpen(false);
+                setTrendsOpen(false);
+                setFound({ id, name });
+              }}
+            />
+          )}
           <button className="rank-btn" onClick={() => setRankOpen(true)} aria-label={`Your rank: ${rank.name}. Open ranks and the quiz`} title="Your rank and the quiz">
             <RankMedal index={rankIndex} />
             <span className="rank-btn-text">
@@ -104,14 +129,16 @@ export default function App() {
         </div>
       </header>
       <main className="stage">
-        <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} inSpace={inSpace} onSpace={setInSpace} />
+        <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} find={found} inSpace={inSpace} onSpace={setInSpace} />
         {selected?.id === ANTARCTICA_ID && <AntarcticaPanel onClose={closeLedger} />}
         {selected && selected.id !== ANTARCTICA_ID && shown && shown.id !== ANTARCTICA_ID && (
           <CountryPanel
             country={shown.profile}
             id={shown.id}
             fallbackName={shown.name}
-            onClose={() => setSelected(null)}
+            tab={tab}
+            onTab={setTab}
+            onClose={closeLedger}
             onOpenTrends={openTrends}
           />
         )}

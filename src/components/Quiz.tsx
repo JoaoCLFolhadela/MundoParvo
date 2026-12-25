@@ -87,6 +87,13 @@ export function Quiz({ onDone }: { onDone: () => void }) {
 
   const q = round?.[at];
 
+  // A picture that stalls must not hold the question for ever: its name is enough to answer by
+  useEffect(() => {
+    if (ready) return;
+    const t = setTimeout(() => setReady(true), 6000);
+    return () => clearTimeout(t);
+  }, [q, ready]);
+
   const answer = useCallback(
     (a: string) => {
       if (!q || answered.current) return;

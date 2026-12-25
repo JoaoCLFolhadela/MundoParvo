@@ -179,10 +179,23 @@ function fun(done: Set<string>, n: number): Question[] {
       choice(id, text, countries[home].name, all.filter((c) => c.id !== home).map((c) => c.name)));
 }
 
+/** How long a round waits for a download before it starts without it */
+const PATIENCE = 4000;
+
+/** What was asked for, or `otherwise` if it fails or takes too long (a stalled download never does either) */
+const inTime = <T>(wanted: Promise<T>, otherwise: T) =>
+  new Promise<T>((done) => {
+    const t = setTimeout(done, PATIENCE, otherwise);
+    wanted.catch(() => otherwise).then((v) => {
+      clearTimeout(t);
+      done(v);
+    });
+  });
+
 /** One round, mixed. Capitals fill in for anything that could not be made (say, offline). */
 export async function makeRound(answered: string[]): Promise<Question[]> {
   const done = new Set(answered);
-  const [data, pics] = await Promise.all([loadIndicators(), pictures(done)]);
+  const [data, pics] = await Promise.all([inTime(loadIndicators(), null), inTime(pictures(done), [])]);
   const made = [...pics, ...(data ? compare(data, done, 3) : []), ...onMap(done, 2), ...fun(done, 2)];
   return shuffle([...made, ...capitals(done, ROUND - made.length)]);
 }

@@ -13,8 +13,8 @@ import { ledgerStat } from '../data/ledgerStats';
 import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, type LayerCategoryId, type MapMode } from '../data/mapModes';
-import { LayerIcon } from './LayerIcons';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { LayerIcon, type LayerIconId } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
@@ -28,6 +28,7 @@ import { explorer } from '../hooks/useExplorer';
 import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useLayersMenu } from '../hooks/useLayersMenu';
+import { useHoverOpen } from '../hooks/useHoverOpen';
 import { useSeaZones } from '../data/eez';
 import { faithInk, LandmarkBadge, LandmarkMedallion, RouteBadge, WarBadge, WarMedallion } from './LandmarkIcons';
 import { CONFLICTS, runningFor, sinceLabel, type Conflict } from '../data/conflicts';
@@ -196,6 +197,8 @@ interface Props {
   onSelect: (id: string, name: string) => void;
   /** Closes the ledger */
   onClose: () => void;
+  /** A country asked for by name: the camera goes there, then it is treated as if pressed */
+  find: { id: string; name: string } | null;
   /** God mode: map modes and fuller glance cards */
   god: boolean;
   /** Out past the map, in space (src/space) */
@@ -310,11 +313,19 @@ interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
 const VIEWS: [View, string][] = [['total', 'Total'], ['perCapita', 'Per capita'], ['share', '% of GDP']];
 
-/**
- * Extra controls shown under a category's layer buttons, such as overlay toggles (pins) that sit on top of
- * any map mode. A category with extras is shown even before it has a map mode of its own.
- */
-type CategoryExtras = Partial<Record<LayerCategoryId, ReactNode>>;
+/** A switch of the Pins seal: a kind of pin, or lines or an area drawn over any map mode. */
+interface PinSwitch {
+  category: LayerCategoryId;
+  label: string;
+  badge: ReactNode;
+  on: boolean;
+  toggle: () => void;
+}
+
+/** The last seal is no category of map modes: it holds what is added on top of them. */
+type Tab = LayerCategoryId | 'pins';
+type TabInfo = { id: Tab; label: string; short?: string; icon: LayerIconId };
+const PINS_TAB: TabInfo = { id: 'pins', label: 'Pins', icon: 'pin' };
 
 interface Comparing {
   on: boolean;
@@ -332,24 +343,21 @@ interface Comparing {
 const layerName = (id: MapMode['id'], view: View) =>
   `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? ' per capita' : ''}`;
 
-function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
+function MapModes({ mode, onMode, pick, view, pins, compare }: {
   mode: MapMode['id'];
   onMode: (m: MapMode['id']) => void;
   pick: BeltPick;
-  view: { picked: View | null; set: (v: View) => void };
-  extras?: CategoryExtras;
-  /** Categories with pins switched on, which get the same gold pip as the current layer's */
-  lit?: Set<LayerCategoryId>;
+  /** The view each layer is on (the second only while comparing), and a switch for either */
+  view: { shown: [View, View | null]; set: (slot: 0 | 1, v: View) => void };
+  pins: PinSwitch[];
   compare: Comparing;
 }) {
   const data = useIndicators();
   const money = useMoney();
   const energy = useEnergy();
-  const shown = viewFor(mode, view.picked, compare.on);
-  const secondShown = compare.second && viewFor(compare.second, view.picked, true);
+  const [shown, secondShown] = view.shown;
   const layer = layerKey(mode, shown);
-  // Comparing, the switch serves both layers: lit are the views on show, open those either one has
-  const views = [...viewsOf(mode), ...(compare.second ? viewsOf(compare.second) : [])];
+  const views = viewsOf(mode);
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? layerIndicator(data, layer)?.unit : undefined;
   /** The year of a layer that is a snapshot of one */
@@ -358,10 +366,11 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
   const menu = useLayersMenu();
   // The category picked to browse, if any. In the dock it is the one whose list is up, and a picked layer
   // or a press anywhere else puts it away; the other two menus always show a list, the layer's own at first.
-  const [open, setOpen] = useState<LayerCategoryId | null>(null);
+  const [open, setOpen] = useState<Tab | null>(null);
   const browsed = menu === 'dock' ? open : open ?? current.category;
   const dock = useRef<HTMLDivElement>(null);
-  const cats = LAYER_CATEGORIES.filter((c) => extras[c.id] || MAP_MODES.some((m) => m.category === c.id));
+  const cats: TabInfo[] = [...LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id)), PINS_TAB];
+  const pinsOn = pins.filter((p) => p.on).length;
   const layers = MAP_MODES.filter((m) => m.category === browsed);
   const openCat = cats.find((c) => c.id === browsed);
   // The legend box names what the map shows; the plain political map with nothing to compare needs none
@@ -387,9 +396,20 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
     };
   }, [menu, open]);
   // The pieces every menu is made of, each laid out its own way below
+  /** One layer's Total / Per capita / % of GDP switch; comparing, only the views it has */
+  const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
+    <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
+      {VIEWS.filter(([v]) => !compare.on || viewsOf(id).includes(v)).map(([v, label]) => (
+        <button key={v} role="radio" aria-checked={on === v} disabled={!viewsOf(id).includes(v)} onClick={() => view.set(slot, v)}>{label}</button>
+      ))}
+    </div>
+  );
+  const chipName = (id: MapMode['id'], on: View) => (viewsOf(id).length > 1 ? MAP_MODES.find((m) => m.id === id)!.label : layerName(id, on));
   const compareBar = compare.on && (
     <CompareBar
-      names={[layerName(mode, shown), compare.second && layerName(compare.second, secondShown!)]}
+      // A layer with a switch beside it needn't say the view in its name too
+      names={[chipName(mode, shown), compare.second && chipName(compare.second, secondShown!)]}
+      switches={[viewsOf(mode).length > 1 && amounts(0, mode, shown), compare.second && viewsOf(compare.second).length > 1 && amounts(1, compare.second, secondShown!)]}
       slot={compare.slot}
       // A chip asks which layer to change, so its list comes up with it
       onSlot={(slot) => {
@@ -439,16 +459,12 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       {mode === 'reactors' && energy && <ReactorLegend energy={energy} />}
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
+      {mode === 'stars' && <StarsLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
   );
-  const amountSwitch = views.length > 0 && (
-    <div className="amount-switch" role="radiogroup" aria-label="Shown as">
-      {VIEWS.map(([v, label]) => (
-        <button key={v} role="radio" aria-checked={shown === v || secondShown === v} disabled={!views.includes(v)} onClick={() => view.set(v)}>{label}</button>
-      ))}
-    </div>
-  );
+  // Comparing, the switches sit with their layers' names instead
+  const amountSwitch = !compare.on && views.length > 0 && amounts(0, mode, shown);
   // Atlas and Original print the year of a hand-collected layer beside the switch
   const extraRow = (amountSwitch || (year && !compare.pair)) && (
     <div className="mode-extra">
@@ -473,18 +489,34 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
       <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
     </button>
   ));
-  const list = layers.length > 0 && (
+  // Several pins can be on at once, so their list stays up while they are switched
+  const pinRows = LAYER_CATEGORIES.map((c) => {
+    const own = pins.filter((p) => p.category === c.id);
+    return own.length > 0 && (
+      <Fragment key={c.id}>
+        <h6>{c.short ?? c.label}</h6>
+        {own.map((p) => (
+          <button key={p.label} role="switch" aria-checked={p.on} className={`pin-row${p.on ? ' active' : ''}`} onClick={p.toggle}>
+            {p.badge}<span>{p.label}</span>
+          </button>
+        ))}
+      </Fragment>
+    );
+  });
+  const list = browsed === 'pins' ? (
+    <LayerList key="pins" label="Pins" role="group">{pinRows}</LayerList>
+  ) : layers.length > 0 && (
     <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
   );
-  const extra = browsed ? extras[browsed] : null;
-  /** A category's state in any menu: the one on show, or one with something on the map */
-  const catState = (id: LayerCategoryId, on: LayerCategoryId) =>
-    id === on ? 'open' : current.category === id || lit?.has(id) ? 'holds' : '';
-  const catTitle = (c: (typeof cats)[number]) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
+  /** A seal's or tab's state in any menu: the one on show, or the one holding the layer on the map */
+  const catState = (id: Tab, on: Tab) => (id === on ? 'open' : current.category === id ? 'holds' : '');
+  const catTitle = (c: TabInfo) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
+  const count = (id: Tab) => id === 'pins' && pinsOn > 0 && <b className="pin-count">{pinsOn}</b>;
   const tabs = cats.map((c) => (
     <button key={c.id} data-cat={c.id} role="tab" aria-selected={browsed === c.id} className={catState(c.id, browsed!)} onClick={() => setOpen(c.id)} title={catTitle(c)}>
       <LayerIcon id={c.icon} />
       <span className="cat-label">{c.short ?? c.label}</span>
+      {count(c.id)}
     </button>
   ));
 
@@ -495,7 +527,6 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
         {compareBar}
         {list}
         {compareStart('+ Compare with a second layer')}
-        {extra}
         {compareKey}
         {scaleLegend(false)}
         {extraRow}
@@ -510,10 +541,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
         <div className="atlas-page">
           <h4>{openCat?.short ?? openCat?.label}</h4>
           {list}
-          <div className="atlas-foot">
-            {extra}
-            {compareStart('+ Compare')}
-          </div>
+          <div className="atlas-foot">{compareStart('+ Compare')}</div>
           {compareBar}
           {compareKey}
           {scaleLegend(false)}
@@ -532,7 +560,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
           {compareKey}
           {scaleLegend(true)}
           {special}
-          {(views.length > 0 || (!compare.on && canCompare(mode))) && (
+          {!compare.on && (views.length > 0 || canCompare(mode)) && (
             <div className="key-actions">
               {amountSwitch}
               {compareStart('+ Compare')}
@@ -540,7 +568,7 @@ function MapModes({ mode, onMode, pick, view, extras = {}, lit, compare }: {
           )}
         </div>
       )}
-      <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} catTitle={catTitle} extras={extra}>
+      <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} count={count}>
         {list}
       </LayerDock>
     </div>
@@ -552,7 +580,7 @@ const ROW = 36;
 const ROWS = 5.5;
 
 /** One category's layers, scrolling down (or sideways, in the atlas on a phone) and fading where there is more. */
-function LayerList({ label, children }: { label: string; children: ReactNode }) {
+function LayerList({ label, role = 'radiogroup', children }: { label: string; role?: 'radiogroup' | 'group'; children: ReactNode }) {
   const list = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   const checkMore = useCallback(() => {
@@ -563,7 +591,7 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
     const l = list.current;
     if (!l) return;
     // The picked layer is in sight as the list appears
-    const on = l.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)');
+    const on = l.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]:not(:disabled)');
     if (on) {
       l.scrollTop = Math.max(0, on.offsetTop + on.offsetHeight + ROW / 2 - l.clientHeight);
       l.scrollLeft = Math.max(0, on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2);
@@ -578,7 +606,7 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
       ref={list}
       className={`mode-buttons${more ? ' more' : ''}`}
       style={{ '--rows': `${ROW * ROWS}px`, '--row': `${ROW}px` } as CSSProperties}
-      role="radiogroup"
+      role={role}
       aria-label={label}
       onScroll={checkMore}
     >
@@ -587,18 +615,18 @@ function LayerList({ label, children }: { label: string; children: ReactNode }) 
   );
 }
 
-/** The seals along the foot of the map, one per category, and the list that rises from the open one. */
-function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extras, children }: {
+/** The seals along the foot of the map, one per category and one for pins, and the list that rises from the open one. */
+function LayerDock({ ref, cats, open, onOpen, current, catState, count, children }: {
   ref: RefObject<HTMLDivElement | null>;
-  cats: typeof LAYER_CATEGORIES;
-  open?: (typeof LAYER_CATEGORIES)[number];
-  onOpen: (c: LayerCategoryId | null) => void;
+  cats: TabInfo[];
+  open?: TabInfo;
+  onOpen: (c: Tab | null) => void;
   current: (typeof MAP_MODES)[number];
-  catState: (id: LayerCategoryId, on: LayerCategoryId) => string;
-  catTitle: (c: (typeof LAYER_CATEGORIES)[number]) => string;
-  extras: ReactNode;
+  catState: (id: Tab, on: Tab) => string;
+  count: (id: Tab) => ReactNode;
   children: ReactNode;
 }) {
+  const hover = useHoverOpen<Tab>(open?.id ?? null, onOpen);
   const pop = useRef<HTMLDivElement>(null);
   // The list stands over its seal, as near as the edges of the map allow; its tail points at the seal
   useLayoutEffect(() => {
@@ -621,11 +649,10 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extra
     return () => watch.disconnect();
   }, [open, ref]);
   return (
-    <div className="layer-dock-area" ref={ref}>
+    <div className="layer-dock-area" ref={ref} {...hover.area}>
       {open && (
-        <div className="layer-pop" ref={pop}>
+        <div className="layer-pop" ref={pop} {...hover.list}>
           {children}
-          {extras}
         </div>
       )}
       <div className="layer-dock" role="toolbar" aria-label="Map layer categories">
@@ -635,41 +662,13 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, catTitle, extra
             data-cat={c.id}
             aria-expanded={open?.id === c.id}
             className={catState(c.id, open?.id ?? current.category)}
-            onClick={() => onOpen(open?.id === c.id ? null : c.id)}
-            title={catTitle(c)}
+            {...hover.seal(c.id)}
           >
-            <span className="seal"><LayerIcon id={c.icon} /></span>
+            <span className="dock-seal"><LayerIcon id={c.icon} />{count(c.id)}</span>
             <span className="cat-label">{c.short ?? c.label}</span>
           </button>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** Pin switches for one category's landmarks (they sit over any map mode). */
-function LandmarkToggles({ category, on, onToggle, extra }: {
-  category: LayerCategoryId;
-  on: Set<LandmarkKind>;
-  onToggle: (k: LandmarkKind) => void;
-  /** A switch for lines or areas beside the pins (Faith: pilgrim roads; Military: wars of today), listed first */
-  extra?: { label: string; badge: ReactNode; on: boolean; toggle: () => void; first?: boolean };
-}) {
-  const button = extra && (
-    <button key="extra" aria-pressed={extra.on} className={extra.on ? 'active' : ''} onClick={extra.toggle}>
-      {extra.badge}{extra.label}
-    </button>
-  );
-  return (
-    <div className="landmark-toggles" role="group" aria-label="On the map">
-      <span className="hint">{extra ? 'Show:' : 'Pins:'}</span>
-      {extra?.first && button}
-      {LANDMARK_LAYERS.filter((l) => l.category === category).map((l) => (
-        <button key={l.kind} aria-pressed={on.has(l.kind)} className={on.has(l.kind) ? 'active' : ''} onClick={() => onToggle(l.kind)}>
-          <LandmarkBadge kind={l.kind} />{l.label}
-        </button>
-      ))}
-      {!extra?.first && button}
     </div>
   );
 }
@@ -730,6 +729,17 @@ function ZonesLegend() {
   );
 }
 
+function StarsLegend() {
+  return (
+    <div className="mode-legend">
+      <span>Poor</span>
+      <div className="ramp">{STARS_RAMP.map((c) => <i key={c} style={{ background: c }} />)}</div>
+      <span>Great</span>
+      <span className="legend-unit">dark skies, clear nights</span>
+    </div>
+  );
+}
+
 /** Legend for the density layer: the ink ramp, then the story of whichever named belt is picked. */
 /** Lists only the famous belts (the rest are named on the map as you zoom), so the legend stays short. */
 function DensityLegend({ region, belts, onPick }: BeltPick) {
@@ -757,7 +767,7 @@ function DensityLegend({ region, belts, onPick }: BeltPick) {
   );
 }
 
-export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace }: Props) {
+export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, onSpace }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -773,11 +783,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
   const [pickedView, setPickedView] = useState<View | null>(null);
   const data = useIndicators();
   /** Two layers at once (God mode): the second layer, and which of the two the next pick changes */
-  const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; viewBefore: View | null } | null>(null);
+  const [comparing, setComparing] = useState<{ second: MapMode['id'] | null; slot: 0 | 1; views: [View | null, View | null] } | null>(null);
   const compareOn = god && comparing !== null;
-  const layer = layerKey(mode, viewFor(mode, pickedView, compareOn));
+  // Comparing, each layer keeps its own view; one layer alone keeps the switch's
+  const firstView = viewFor(mode, compareOn ? comparing.views[0] : pickedView, compareOn);
+  const layer = layerKey(mode, firstView);
   const second = compareOn ? comparing.second : null;
-  const secondLayer = second ? layerKey(second, viewFor(second, pickedView, true)) : null;
+  const secondView = second ? viewFor(second, comparing!.views[1], true) : null;
+  const secondLayer = second ? layerKey(second, secondView!) : null;
   const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
   // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
   const [graph, setGraph] = useState(() => window.innerWidth >= 700);
@@ -819,6 +832,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
   }, [faithsMode, religion]);
   const faithFill = useMemo(() => (religion ? faithColours(religion) : null), [religion]);
   const zonesMode = mode === 'zones';
+  const starsMode = mode === 'stars';
   const societyMode = isSociety(mode);
   const [zones, setZones] = useState<TimeZone[] | null>(null);
   useEffect(() => {
@@ -878,33 +892,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     if (warsOn) explorer.recordLayer('wars');
     if (centreOn) explorer.recordLayer('centre');
   }, [god, mode, second, layersOn, roadsOn, warsOn, centreOn]);
-  const landmarkExtras = useMemo(
-    () => Object.fromEntries(
-      [...new Set<LayerCategoryId>([...LANDMARK_LAYERS.map((l) => l.category), 'economy'])].map((c) => [
-        c,
-        <LandmarkToggles
-          key={c}
-          category={c}
-          on={layersOn}
-          onToggle={toggleLayer}
-          extra={
-            c === 'faith' ? { label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads }
-            : c === 'military' ? { label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars, first: true }
-            : c === 'economy' ? { label: 'Economic centre', badge: <CentreBadge />, on: centreOn, toggle: toggleCentre }
-            : undefined
-          }
-        />,
-      ]),
-    ),
-    [layersOn, toggleLayer, roadsOn, toggleRoads, warsOn, toggleWars, centreOn, toggleCentre],
-  );
-  const litCategories = useMemo(() => {
-    const lit = new Set(LANDMARK_LAYERS.filter((l) => layersOn.has(l.kind)).map((l) => l.category));
-    if (roadsOn) lit.add('faith');
-    if (warsOn) lit.add('military');
-    if (centreOn) lit.add('economy');
-    return lit;
-  }, [layersOn, roadsOn, warsOn, centreOn]);
+  const pinSwitches: PinSwitch[] = [
+    { category: 'faith', label: 'Pilgrim roads', badge: <RouteBadge />, on: roadsOn, toggle: toggleRoads },
+    { category: 'economy', label: 'Economic centre', badge: <CentreBadge />, on: centreOn, toggle: toggleCentre },
+    { category: 'military', label: 'Wars today', badge: <WarBadge />, on: warsOn, toggle: toggleWars },
+    ...LANDMARK_LAYERS.map((l) => ({ category: l.category, label: l.label, badge: <LandmarkBadge kind={l.kind} />, on: layersOn.has(l.kind), toggle: () => toggleLayer(l.kind) })),
+  ];
   /** The war whose card is showing: on hover (desktop) or pinned by a click or tap */
   const [war, setWar] = useState<{ c: Conflict; x: number; y: number; pinned: boolean } | null>(null);
   /** The pilgrim road whose card is showing: on hover (desktop) or pinned by a click or tap */
@@ -1007,6 +1000,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
 
   // The farthest zoom depends on the screen's shape: refit it when the screen turns or resizes, and
   // pull the camera in if it now sits farther out than allowed.
+  const wasGodRef = useRef(god);
   useEffect(() => {
     const svg = svgRef.current;
     const behaviour = zoomRef.current;
@@ -1014,8 +1008,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     const min = minZoomFor(svg);
     behaviour.scaleExtent([min, MAX_ZOOM]);
     behaviour.translateExtent(panExtent(svg, god));
-    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them
-    if (!god) select(svg).call(behaviour.translateBy, 0, 0);
+    // Leaving God mode takes the boxes away: settle back if the map was pulled clear of them.
+    // Only then, as any move here would cut short a flight under way (a country's link opening).
+    if (!god && wasGodRef.current) select(svg).call(behaviour.translateBy, 0, 0);
+    wasGodRef.current = god;
     if (transformRef.current.k < min) select(svg).call(behaviour.scaleTo, min);
   }, [narrow, fitScale, god]);
 
@@ -1025,35 +1021,43 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
     onSpace(away);
   }, [onClose, onSpace]);
 
-  // Fly the camera to the selected country, leaving room on the right for the ledger panel.
-  useEffect(() => {
-    if (!svgRef.current || !zoomRef.current || !selectedId) return;
-    const f = features.find((x) => String(x.id) === selectedId);
+  /** Flies the camera to a country and returns the point on screen where it lands */
+  const flyTo = useCallback((id: string, ledger: boolean) => {
+    if (!svgRef.current || !zoomRef.current) return null;
+    const f = features.find((x) => String(x.id) === id);
     // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
-    const south = selectedId === ANTARCTICA_ID;
-    if (!f && !south) return;
+    const south = id === ANTARCTICA_ID;
+    if (!f && !south) return null;
     let [[x0, y0], [x1, y1]] = f ? path.bounds(f) : [projection([11, -78])!, projection([11, -78])!];
-    // Lands cut by the map's edge (the United States' Aleutians, Russia's far east) would span the
-    // whole world: fly to their largest piece instead.
-    if (!south && f && x1 - x0 > WIDTH / 2 && f.geometry.type === 'MultiPolygon') {
-      const pieces = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }));
-      const main = pieces.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
-      [[x0, y0], [x1, y1]] = path.bounds(main);
+    // Frame the mainland when the rest is small and far off (Portugal's islands, France overseas),
+    // and when the map's edge cuts the country (the USA), which would otherwise frame the whole world
+    if (f && f.geometry.type === 'MultiPolygon') {
+      const parts = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }));
+      const main = parts.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
+      if (x1 - x0 > WIDTH / 2 || path.area(main) > 0.8 * path.area(f)) [[x0, y0], [x1, y1]] = path.bounds(main);
     }
-    const k = f ? Math.min(4, 0.35 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)) : transformRef.current.k;
+    const size = Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT);
+    // The smallest nations need to come much closer to be seen at all
+    const k = !f ? transformRef.current.k : size < 0.008 ? Math.min(30, 0.08 / size) : Math.min(4, 0.35 / size);
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
-    const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
+    const screenX = narrow || !ledger ? rect.width / 2 : (rect.width - 554) / 2;
     // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
-    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
+    const screenY = narrow ? rect.height * (south ? 0.34 : ledger ? 0.16 : 0.4) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-  }, [selectedId, features, path, projection, narrow]);
+    // The card hangs below this point: a little under the middle, so it leaves the country in sight
+    return { x: rect.left + screenX, y: rect.top + screenY + 45 };
+  }, [features, path, projection, narrow]);
+
+  useEffect(() => {
+    if (selectedId) flyTo(selectedId, true);
+  }, [selectedId, flyTo]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
   useEffect(() => {
@@ -1267,6 +1271,18 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       setPicked({ id, name, x, y, card: true });
     };
   }, [ledgerOpens, selectedId, onSelect, onClose]);
+  const ledgerOpensRef = useRef(ledgerOpens);
+  const flyRef = useRef(flyTo);
+  useEffect(() => {
+    ledgerOpensRef.current = ledgerOpens;
+    flyRef.current = flyTo;
+  });
+  // Only a new search acts here, never a change of layer or screen
+  useEffect(() => {
+    if (!find) return;
+    const at = flyRef.current(find.id, ledgerOpensRef.current);
+    if (at) onPickRef.current(find.id, find.name, at.x, at.y);
+  }, [find]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -1304,12 +1320,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
-      if (zonesMode) return DENSITY_LAND;
+      if (zonesMode || starsMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, societyMode],
+    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, starsMode, societyMode],
   );
 
   return (
@@ -1317,7 +1333,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
       <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onAway={onAway} />
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="70%">
               <stop offset="0%" stopColor="#4f7378" />
@@ -1329,11 +1345,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
             <path d={graticule} className="graticule" />
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
             {night && <PictureLayer name="night" tiles={tiles} />}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
+            {starsMode && <StarsLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedPath && (
               <>
@@ -1479,12 +1496,18 @@ export function WorldMap({ selectedId, onSelect, onClose, god, inSpace, onSpace 
             pair,
             graph,
             // Totals mostly track a country's size, so pairs start per capita
-            start: () => { setComparing({ second: null, slot: 1, viewBefore: pickedView }); setPickedView(null); },
-            stop: () => { setPickedView(comparing?.viewBefore ?? null); setComparing(null); },
+            start: () => setComparing({ second: null, slot: 1, views: [null, null] }),
+            stop: () => setComparing(null),
             setSlot: (slot) => comparing && setComparing({ ...comparing, slot }),
             showGraph: (on) => setGraph(on),
           }}
-          view={{ picked: pickedView, set: setPickedView }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} extras={landmarkExtras} lit={litCategories} />
+          view={{
+            shown: [firstView, secondView],
+            set: (slot, v) => {
+              if (!comparing) setPickedView(v);
+              else setComparing({ ...comparing, views: slot === 0 ? [v, comparing.views[1]] : [comparing.views[0], v] });
+            },
+          }} pick={{ region: density ? region : null, belts, onPick: pickFromLegend }} pins={pinSwitches} />
       ) : (
         <div className="map-legend">
           <span className="legend-swatch" /> Coloured nations have a ledger · {narrow ? 'tap a country, pinch to zoom' : 'hover for a glance, click for the ledger'}
@@ -1542,6 +1565,16 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
           />
         );
       })}
+    </g>
+  );
+});
+
+/** The stargazing picture (scripts/fetch-stars.mjs), laid over the countries like the density one. */
+const StarsLayer = memo(function StarsLayer({ borders }: { borders: string }) {
+  return (
+    <g pointerEvents="none">
+      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} />
+      <path d={borders} className="density-borders" />
     </g>
   );
 });
