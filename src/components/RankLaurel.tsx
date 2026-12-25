@@ -39,7 +39,8 @@ export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number
   const ref = useTapAway<HTMLSpanElement>(open, useCallback(() => setOpen(false), []));
   const tier = tierOf(rank, of);
   const label = note ?? `${ordinal(rank)} of ${of}`;
-  const cls = `laurel t-${tier}${String(rank).length >= 3 ? ' long' : ''}${open ? ' open' : ''}${quiet ? ' quiet' : ''}`;
+  const long = String(rank).length >= 3;
+  const cls = `laurel t-${tier}${long ? ' long' : ''}${open ? ' open' : ''}${quiet ? ' quiet' : ''}`;
   const props = quiet
     ? { 'aria-hidden': true }
     : {
@@ -57,7 +58,11 @@ export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number
   return (
     <span ref={ref} className={cls} {...props}>
       <img src={ART[tier]} alt="" draggable={false} />
-      <span className="laurel-num" aria-hidden>{rank}</span>
+      {/* Drawn, not laid out as HTML text: a line box sets Cinzel's figures high, and unevenly from phone to phone.
+          Its capitals and figures are 0.7em tall, so a baseline 0.35em under the middle centres them */}
+      <svg className="laurel-num" viewBox="-69 -50 138 100" aria-hidden>
+        <text textAnchor="middle" y={long ? 11.2 : 14.7}>{rank}</text>
+      </svg>
       {!quiet && <span className="laurel-note" role="tooltip">{label}</span>}
     </span>
   );

@@ -434,12 +434,12 @@ a.src-name:hover { color: #a33b25; }
 @media (min-width: 701px) { .laurel { --h: 2.25rem; } }
 .laurel.t-iron { --ct: #f8f1e4; }
 .laurel img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
-.laurel-num {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font-family: var(--display); font-weight: 700; font-size: calc(var(--h) * 0.42); line-height: 1;
-  font-variant-numeric: lining-nums; color: var(--ct);
+.laurel .laurel-num { position: absolute; inset: 0; }
+.laurel-num text {
+  font-family: var(--display); font-weight: 700; font-size: 42px; letter-spacing: normal;
+  font-variant-numeric: lining-nums; text-rendering: geometricPrecision; fill: var(--ct);
 }
-.laurel.long .laurel-num { font-size: calc(var(--h) * 0.32); }
+.laurel.long .laurel-num text { font-size: 32px; }
 .laurel-note {
   display: none; position: absolute; z-index: 7; left: 0.3rem; bottom: calc(100% + 1px);
   padding: 0.15rem 0.5rem; white-space: nowrap;
