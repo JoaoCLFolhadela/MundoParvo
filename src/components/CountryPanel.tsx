@@ -258,13 +258,22 @@ interface PictureCardProps {
   extra?: ReactNode;
   /** Shown after `detail` once the card is open */
   extraOpen?: ReactNode;
+  open: boolean;
+  onToggle: () => void;
 }
 
+/** Which picture card shows its story: the view holds it, so opening one folds the other. */
+type CardState = Pick<PictureCardProps, 'open' | 'onToggle'>;
+
 /** Picture card (World Heritage, traditional dress); a click shows the story in place. */
-function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen }: PictureCardProps) {
-  const [open, setOpen] = useState(false);
+function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen, open, onToggle }: PictureCardProps) {
+  const ref = useRef<HTMLElement>(null);
+  // The card that folds may sit above this one and pull it out of sight
+  useLayoutEffect(() => {
+    if (open) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [open]);
   return (
-    <figure className={`${className}${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
+    <figure ref={ref} className={`${className}${open ? ' open' : ''}`} onClick={onToggle} role="button" aria-expanded={open}>
       <img src={image} alt={name} loading="lazy" />
       <figcaption>
         <strong>{name}</strong>
@@ -314,9 +323,10 @@ function VisitorDetail({ v }: { v: Visitors }) {
   );
 }
 
-const HeritageCard = ({ site }: { site: HeritageSite }) => (
+const HeritageCard = ({ site, ...card }: { site: HeritageSite } & CardState) => (
   <PictureCard
     {...site}
+    {...card}
     sub={`${site.place} · ${site.inscribed}`}
     className="heritage"
     extra={<VisitorLine v={site.visitors} />}
@@ -324,7 +334,7 @@ const HeritageCard = ({ site }: { site: HeritageSite }) => (
   />
 );
 
-const DressCard = ({ dress }: { dress: Dress }) => <PictureCard {...dress} sub={dress.region} className="heritage dress" />;
+const DressCard = ({ dress, ...card }: { dress: Dress } & CardState) => <PictureCard {...dress} {...card} sub={dress.region} className="heritage dress" />;
 
 function Section({ section }: { section: StatSection }) {
   const iso3 = useContext(CountryCode);
@@ -640,6 +650,8 @@ function DietPie({ iso3 }: { iso3: string }) {
 function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking?.hidden ? undefined : c.gastronomy.ranking;
+  const [openCard, setOpenCard] = useState<string | null>(null);
+  const card = (name: string): CardState => ({ open: openCard === name, onToggle: () => setOpenCard((o) => (o === name ? null : name)) });
   return (
     <>
 
@@ -685,7 +697,7 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       <Fold title="Traditional dress" count={c.dress.length}>
         <div className="heritage-grid dress-grid">
-          {c.dress.map((d) => <DressCard key={d.name} dress={d} />)}
+          {c.dress.map((d) => <DressCard key={d.name} dress={d} {...card(d.name)} />)}
         </div>
       </Fold>
 
@@ -699,7 +711,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         <Fold title="World Heritage">
           <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited</p>
           <div className="heritage-grid">
-            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} />)}
+            {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} {...card(h.name)} />)}
           </div>
         </Fold>
       )}
