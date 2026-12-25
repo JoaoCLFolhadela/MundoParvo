@@ -1,7 +1,7 @@
 import { countries } from './index';
 import { LANDMARK_LAYERS } from './landmarks';
 import { MAP_MODES } from './mapModes';
-import type { LayerIconId } from '../components/LayerIcons';
+import type { RankSymbolId } from '../components/rankSymbols';
 
 /**
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
@@ -21,22 +21,22 @@ export interface Rank {
   /** Where the rank sits on the journey, 0–100; its mark in points is worked out from this */
   at: number;
   /** Drawn on the rank's medal, struck in this metal */
-  icon: LayerIconId;
+  icon: RankSymbolId;
   metal: 'iron' | 'bronze' | 'silver' | 'gold';
   /** Out of reach until the space levels exist */
   locked?: boolean;
 }
 
 export const RANKS: Rank[] = [
-  { name: 'Parvo', at: 0, icon: 'parvo', metal: 'iron' },
-  { name: 'Curious Parvo', at: 4, icon: 'faith', metal: 'iron' },
-  { name: 'Wandering Parvo', at: 10, icon: 'compass', metal: 'bronze' },
+  { name: 'Parvo', at: 0, icon: 'cap', metal: 'iron' },
+  { name: 'Curious Parvo', at: 4, icon: 'candle', metal: 'iron' },
+  { name: 'Wandering Parvo', at: 10, icon: 'rose', metal: 'bronze' },
   { name: 'Travelled Parvo', at: 18, icon: 'banner', metal: 'bronze' },
   { name: 'Learned Parvo', at: 28, icon: 'book', metal: 'silver' },
-  { name: 'Worldly Parvo', at: 42, icon: 'land', metal: 'silver' },
+  { name: 'Worldly Parvo', at: 42, icon: 'globe', metal: 'silver' },
   { name: 'Wise Parvo', at: 65, icon: 'temple', metal: 'gold' },
   { name: 'Enlightened Parvo', at: 90, icon: 'sun', metal: 'gold' },
-  { name: 'Parvo God', at: 100, icon: 'energy', metal: 'gold', locked: true },
+  { name: 'Parvo God', at: 100, icon: 'bolt', metal: 'gold', locked: true },
 ];
 
 export interface Progress {
