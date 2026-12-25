@@ -1,6 +1,7 @@
 import { countries, loadCountry } from './index';
 import { latest, loadIndicators, type IndicatorData, type IndicatorKey, type Unit } from './indicators';
 import { NUMERIC_TO_ISO3 } from './isoNumeric';
+import { regionOf } from './quizMaps';
 import type { CountryProfile } from './types';
 
 /**
@@ -30,7 +31,7 @@ export interface MapQuestion extends Base {
 export type Question = ChoiceQuestion | MapQuestion;
 
 /** Too small to hit with a thumb, or (Russia) too big to miss */
-const NOT_ON_MAP = new Set(['470', '442', '196', '499', '705', '643']);
+const NOT_ON_MAP = new Set(['470', '442', '196', '499', '705', '643', '020', '438', '492', '674', '336']);
 
 /** Handwritten ones, each resting on a line of that country's facts.ts */
 const FUN: [country: string, text: string][] = [
@@ -165,7 +166,7 @@ async function pictures(done: Set<string>): Promise<Question[]> {
 }
 
 function onMap(done: Set<string>, n: number): Question[] {
-  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id));
+  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id) && regionOf(c.id));
   return freshFirst(pool, (c) => `map:${c.id}`, done)
     .slice(0, n)
     .map((c) => ({ kind: 'map', id: `map:${c.id}`, text: `Tap ${c.name} on the map`, target: c.id }));
