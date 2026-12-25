@@ -4,22 +4,29 @@ import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY } from '../data/r
 import { Quiz } from './Quiz';
 import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
+import { Sapientia } from './Sapientia';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
-/** The points so far and the way to the next rank */
-export function NextRank() {
-  const { progress, next, points, index, gated } = standing(useExplorer());
+/** The points so far and the way to the next rank. Given the points from `since` a round, the bar shows the gain in red */
+export function NextRank({ since }: { since?: number }) {
+  const { progress, next, points, marks, index, gated } = standing(useExplorer());
   if (!next) return <p className="rank-next">The highest rank on Earth. Parvo God waits beyond it.</p>;
   const short = next.mark - points;
+  // Where the bar stood before. On a new rank that is its start, so all of it is new
+  const was = since === undefined ? progress : Math.min(1, Math.max(0, (since - marks[index]) / (next.mark - marks[index])));
+  const gain = progress - was;
   return (
     <div className="rank-goal">
       <RankMedal index={index + 1} />
       <div>
         <p className="rank-goal-name"><small>Next rank</small> {next.name}</p>
-        <span className="meter" aria-hidden><i style={{ width: `${progress * 100}%` }} /></span>
+        <span className={`meter${gain > 0 ? ' gained' : ''}`} aria-hidden>
+          <i style={{ width: `${was * 100}%` }} />
+          {gain > 0 && <b style={{ left: `min(${was * 100}%, 100% - 4px)`, width: `${gain * 100}%` }} />}
+        </span>
         <p className="rank-goal-need">
-          {short > 0 && <>{number(short)} points to go{gated && ', and '}</>}
+          {short > 0 && <>{number(short)} <Sapientia /> to go{gated && ', and '}</>}
           {gated && (short > 0 ? 'a zoom all the way out into space' : 'Zoom all the way out into space')}
         </p>
       </div>
@@ -64,7 +71,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
               <div className="rank-page" role="tabpanel" hidden={tab !== 'mine'}>
                 <RankMedal index={index} />
                 <h2>{rank.name}</h2>
-                <p className="rank-points"><b>{number(points)}</b> <small>points</small></p>
+                <p className="rank-points"><b>{number(points)}</b> <small><Sapientia /></small></p>
                 <NextRank />
                 <button className="gold-btn wide" onClick={() => setPlaying(true)} autoFocus>Take the quiz</button>
               </div>
@@ -78,7 +85,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
                     </li>
                   ))}
                 </ol>
-                <h3 className="rank-earn-title">Points</h3>
+                <h3 className="rank-earn-title"><Sapientia /></h3>
                 <dl className="rank-earn">
                   {earn.map(([label, have, each]) => (
                     <div key={label}>
