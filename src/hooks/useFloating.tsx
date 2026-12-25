@@ -17,6 +17,8 @@ const watchPhone = (fn: () => void) => {
   return () => phone.removeEventListener('change', fn);
 };
 
+const stageOf = (area: Element) => area.closest('.stage') ?? area;
+
 function stored(): Spot | null {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
@@ -50,8 +52,10 @@ export function useFloating() {
   const fit = useCallback((box: HTMLElement, s: Spot): Spot => {
     const area = box.offsetParent as HTMLElement | null;
     if (!area) return s;
-    const ledger = area.querySelector<HTMLElement>(':scope > .panel');
-    const right = ledger ? ledger.offsetLeft : area.clientWidth;
+    // The ledger lies over the map from beside it. Offsets, as it may still be sliding in
+    const ledger = stageOf(area).querySelector<HTMLElement>(':scope > .panel');
+    const under = ledger && ledger.offsetLeft - (ledger.offsetParent === area.offsetParent ? area.offsetLeft : 0);
+    const right = Math.min(area.clientWidth, under ?? area.clientWidth);
     return {
       x: Math.max(EDGE, Math.min(s.x, right - box.offsetWidth - EDGE)),
       y: Math.max(EDGE, Math.min(s.y, area.clientHeight - box.offsetHeight - EDGE)),
@@ -76,7 +80,7 @@ export function useFloating() {
     size.observe(el);
     if (area) size.observe(area);
     const beside = new MutationObserver(again);
-    if (area) beside.observe(area, { childList: true });
+    if (area) beside.observe(stageOf(area), { childList: true });
     return () => {
       size.disconnect();
       beside.disconnect();
