@@ -1,6 +1,7 @@
 import { countries, loadCountry } from './index';
 import { latest, loadIndicators, type IndicatorData, type IndicatorKey, type Unit } from './indicators';
 import { NUMERIC_TO_ISO3 } from './isoNumeric';
+import { regionOf } from './quizMaps';
 import type { CountryProfile } from './types';
 
 /**
@@ -9,6 +10,8 @@ import type { CountryProfile } from './types';
  */
 export const ROUND = 10;
 export const SECONDS = 8;
+/** Longer for the map, where finding a small country means zooming in first */
+export const MAP_SECONDS = 12;
 
 interface Base {
   id: string;
@@ -29,8 +32,8 @@ export interface MapQuestion extends Base {
 }
 export type Question = ChoiceQuestion | MapQuestion;
 
-/** Too small to hit with a thumb, or (Russia) too big to miss */
-const NOT_ON_MAP = new Set(['470', '442', '196', '499', '705', '643']);
+/** Too small to hit with a thumb even zoomed in, or (Russia) too big to miss */
+const NOT_ON_MAP = new Set(['643', '020', '438', '492', '674', '336']);
 
 /** Handwritten ones, each resting on a line of that country's facts.ts */
 const FUN: [country: string, text: string][] = [
@@ -72,17 +75,42 @@ function shuffle<T>(list: readonly T[]): T[] {
   return a;
 }
 
-/** Questions not yet answered right come first, so a new round keeps teaching something */
-const freshFirst = <T>(list: T[], id: (x: T) => string, done: Set<string>) =>
-  shuffle(list).sort((a, b) => Number(done.has(id(a))) - Number(done.has(id(b))));
+/** A question is held back until this many others have been asked: four rounds */
+const HOLD = 4 * ROUND;
+
+export interface History {
+  correct: string[];
+  asked: string[];
+}
+
+/**
+ * How ready a question is to be asked, lowest first: one missed some rounds ago (to be learnt),
+ * then one never asked, then one already answered right, and last anything asked lately.
+ */
+function ranker({ correct, asked }: History) {
+  const right = new Set(correct);
+  const at = new Map(asked.map((id, i) => [id, i]));
+  return (id: string) => {
+    const i = at.get(id);
+    const ago = i === undefined ? Infinity : asked.length - i;
+    // Among the lately asked, the longest ago first, for when a pool runs out
+    if (ago <= HOLD) return 3 + (HOLD - ago) / HOLD;
+    if (right.has(id)) return 2;
+    return i === undefined ? 1 : 0;
+  };
+}
+type Rank = ReturnType<typeof ranker>;
+
+const readyFirst = <T>(list: T[], id: (x: T) => string, rank: Rank) =>
+  shuffle(list).sort((a, b) => rank(id(a)) - rank(id(b)));
 
 const choice = (id: string, text: string, answer: string, others: string[]): ChoiceQuestion => ({
   kind: 'choice', id, text, answer, options: shuffle([answer, ...shuffle(others).slice(0, 3)]),
 });
 
-function capitals(done: Set<string>, n: number): Question[] {
+function capitals(rank: Rank, n: number): Question[] {
   const all = Object.values(countries);
-  return freshFirst(all, (c) => `capital:${c.id}`, done).slice(0, n).map((c) => {
+  return readyFirst(all, (c) => `capital:${c.id}`, rank).slice(0, n).map((c) => {
     const others = all.filter((o) => o.id !== c.id);
     return Math.random() < 0.5
       ? choice(`capital:${c.id}`, `What is the capital of ${c.name}?`, c.capital, others.map((o) => o.capital))
@@ -90,7 +118,7 @@ function capitals(done: Set<string>, n: number): Question[] {
   });
 }
 
-function compare(data: IndicatorData, done: Set<string>, n: number): Question[] {
+function compare(data: IndicatorData, rank: Rank, n: number): Question[] {
   const onMap = new Set(Object.values(NUMERIC_TO_ISO3));
   // Countries of at least a million people: nobody is asked to size up Tuvalu
   const pool = Object.keys(data.countries).filter(
@@ -113,7 +141,8 @@ function compare(data: IndicatorData, done: Set<string>, n: number): Question[] 
       .sort((a, b) => b.p![1] - a.p![1]);
     if (four.length < 4 || !q.clear(four[0].p![1], four[1].p![1])) continue;
     const id = `most:${q.key}:${four[0].iso}`;
-    if (used.has(id) || (done.has(id) && tries < 100)) continue;
+    // Settle for a known or lately asked one only when others are hard to find
+    if (used.has(id) || (rank(id) >= 2 && tries < 200)) continue;
     used.add(id);
     out.push({
       ...choice(id, q.text, name(four[0].iso), four.slice(1).map((x) => name(x.iso))),
@@ -142,16 +171,21 @@ const PICTURES: { tag: string; text: string; of: (c: CountryProfile) => Pictured
 
 const fair = (list: Pictured[]) => list.filter((p) => !TELLS.test(p.name));
 
-async function pictures(done: Set<string>): Promise<Question[]> {
+async function pictures(rank: Rank, asked: string[]): Promise<Question[]> {
   const out: Question[] = [];
   const used = new Set<string>();
   for (const kind of PICTURES) {
+    // The home of a missed picture that is due again is fetched along with a random few
+    const missed = shuffle(asked.filter((id) => id.startsWith(`${kind.tag}:`) && rank(id) === 0))[0]?.split(':')[1];
+    const ids = [...new Set([...(missed && countries[missed] ? [missed] : []), ...shuffle(Object.keys(countries))])];
     // Only the few ledgers a question needs are fetched
-    const picked = (await Promise.all(shuffle(Object.keys(countries)).slice(0, 7).map((id) => loadCountry(id).catch(() => null))))
+    const picked = (await Promise.all(ids.slice(0, 7).map((id) => loadCountry(id).catch(() => null))))
       .filter((c): c is CountryProfile => !!c && !used.has(c.id));
-    const home = picked.find((c) => fair(kind.of(c)).length);
-    if (!home) continue;
-    const item = freshFirst(fair(kind.of(home)), (p) => `${kind.tag}:${home.id}:${p.name}`, done)[0];
+    const all = picked.flatMap((home) => fair(kind.of(home)).map((item) => ({ home, item })));
+    const id = (x: (typeof all)[number]) => `${kind.tag}:${x.home.id}:${x.item.name}`;
+    const best = readyFirst(all, id, rank)[0];
+    if (!best) continue;
+    const { home, item } = best;
     // A dish or site two countries share would have two right answers
     const others = picked.filter((c) => c !== home && !kind.of(c).some((p) => p.name === item.name));
     if (others.length < 3) continue;
@@ -164,16 +198,16 @@ async function pictures(done: Set<string>): Promise<Question[]> {
   return out;
 }
 
-function onMap(done: Set<string>, n: number): Question[] {
-  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id));
-  return freshFirst(pool, (c) => `map:${c.id}`, done)
+function onMap(rank: Rank, n: number): Question[] {
+  const pool = Object.values(countries).filter((c) => !NOT_ON_MAP.has(c.id) && regionOf(c.id));
+  return readyFirst(pool, (c) => `map:${c.id}`, rank)
     .slice(0, n)
     .map((c) => ({ kind: 'map', id: `map:${c.id}`, text: `Tap ${c.name} on the map`, target: c.id }));
 }
 
-function fun(done: Set<string>, n: number): Question[] {
+function fun(rank: Rank, n: number): Question[] {
   const all = Object.values(countries);
-  return freshFirst(FUN.filter(([id]) => countries[id]).map((f) => ({ f, id: `fun:${f[1]}` })), (x) => x.id, done)
+  return readyFirst(FUN.filter(([id]) => countries[id]).map((f) => ({ f, id: `fun:${f[1]}` })), (x) => x.id, rank)
     .slice(0, n)
     .map(({ f: [home, text], id }) =>
       choice(id, text, countries[home].name, all.filter((c) => c.id !== home).map((c) => c.name)));
@@ -193,9 +227,9 @@ const inTime = <T>(wanted: Promise<T>, otherwise: T) =>
   });
 
 /** One round, mixed. Capitals fill in for anything that could not be made (say, offline). */
-export async function makeRound(answered: string[]): Promise<Question[]> {
-  const done = new Set(answered);
-  const [data, pics] = await Promise.all([inTime(loadIndicators(), null), inTime(pictures(done), [])]);
-  const made = [...pics, ...(data ? compare(data, done, 3) : []), ...onMap(done, 2), ...fun(done, 2)];
-  return shuffle([...made, ...capitals(done, ROUND - made.length)]);
+export async function makeRound(history: History): Promise<Question[]> {
+  const rank = ranker(history);
+  const [data, pics] = await Promise.all([inTime(loadIndicators(), null), inTime(pictures(rank, history.asked), [])]);
+  const made = [...pics, ...(data ? compare(data, rank, 3) : []), ...onMap(rank, 2), ...fun(rank, 2)];
+  return shuffle([...made, ...capitals(rank, ROUND - made.length)]);
 }

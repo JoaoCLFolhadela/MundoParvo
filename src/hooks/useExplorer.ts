@@ -20,6 +20,8 @@ export interface ExplorerState {
   factDays: string[];
   /** Ids of quiz questions answered right at least once, and the best round */
   correct: string[];
+  /** Every quiz question put to the visitor, the latest last: it is what keeps one from coming straight back */
+  asked: string[];
   best: number;
   /** Has zoomed all the way out into space, to the oldest light */
   space: boolean;
@@ -38,7 +40,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], best: 0, space: false, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], best: 0, space: false, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -90,6 +92,9 @@ export const explorer = {
   },
   recordAnswer(question: string) {
     if (!state.correct.includes(question)) set({ correct: [...state.correct, question] });
+  },
+  recordAsked(question: string) {
+    set({ asked: [...state.asked.filter((q) => q !== question), question] });
   },
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
