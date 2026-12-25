@@ -10,6 +10,8 @@ import type { CountryProfile } from './types';
  */
 export const ROUND = 10;
 export const SECONDS = 8;
+/** Longer for the map, where finding a small country means zooming in first */
+export const MAP_SECONDS = 12;
 
 interface Base {
   id: string;
@@ -30,8 +32,8 @@ export interface MapQuestion extends Base {
 }
 export type Question = ChoiceQuestion | MapQuestion;
 
-/** Too small to hit with a thumb, or (Russia) too big to miss */
-const NOT_ON_MAP = new Set(['470', '442', '196', '499', '705', '643', '020', '438', '492', '674', '336']);
+/** Too small to hit with a thumb even zoomed in, or (Russia) too big to miss */
+const NOT_ON_MAP = new Set(['643', '020', '438', '492', '674', '336']);
 
 /** Handwritten ones, each resting on a line of that country's facts.ts */
 const FUN: [country: string, text: string][] = [

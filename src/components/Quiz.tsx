@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { makeRound, ROUND, SECONDS, type Question } from '../data/quiz';
+import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question } from '../data/quiz';
 import { formatValue } from '../data/indicators';
 import { EURO } from '../data/money';
 import { POINTS, standing } from '../data/ranks';
@@ -22,11 +22,11 @@ const verdict = (score: number) =>
   score === ROUND ? 'Not a parvo at all.' : score >= 7 ? 'The world holds few secrets.' : score >= 4 ? 'Wiser than before.' : 'Gloriously parvo.';
 
 /** Counts down once `running`, and stands still when it stops. Remount (by key) for a new question. */
-function Clock({ running, onEnd }: { running: boolean; onEnd: () => void }) {
-  const [left, setLeft] = useState(SECONDS);
+function Clock({ seconds, running, onEnd }: { seconds: number; running: boolean; onEnd: () => void }) {
+  const [left, setLeft] = useState(seconds);
   useEffect(() => {
     if (!running) return;
-    const end = performance.now() + SECONDS * 1000;
+    const end = performance.now() + seconds * 1000;
     const t = setInterval(() => {
       const s = Math.max(0, (end - performance.now()) / 1000);
       setLeft(s);
@@ -36,13 +36,13 @@ function Clock({ running, onEnd }: { running: boolean; onEnd: () => void }) {
       }
     }, 80);
     return () => clearInterval(t);
-  }, [running, onEnd]);
+  }, [seconds, running, onEnd]);
   const whole = Math.ceil(left);
   return (
-    <div className={`quiz-clock${whole <= 3 ? ' hurry' : ''}${!running && left < SECONDS ? ' stopped' : ''}`} role="timer" aria-label={`${whole} seconds left`}>
+    <div className={`quiz-clock${whole <= 3 ? ' hurry' : ''}${!running && left < seconds ? ' stopped' : ''}`} role="timer" aria-label={`${whole} seconds left`}>
       <svg viewBox="0 0 44 44" aria-hidden>
         <circle cx="22" cy="22" r="19" />
-        <circle cx="22" cy="22" r="19" pathLength={1} strokeDashoffset={1 - left / SECONDS} />
+        <circle cx="22" cy="22" r="19" pathLength={1} strokeDashoffset={1 - left / seconds} />
       </svg>
       {whole}
     </div>
@@ -150,13 +150,13 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   return (
     <div className="rank-body quiz">
       <div className="quiz-head">
-        <Clock key={at} running={!done && !waiting} onEnd={timeUp} />
+        <Clock key={at} seconds={q.kind === 'map' ? MAP_SECONDS : SECONDS} running={!done && !waiting} onEnd={timeUp} />
         <Pips results={results} of={round.length} />
       </div>
       <div className={`quiz-ask${q.kind === 'choice' && !picture ? ' plain' : ''}`}>
         {q.kind === 'choice' && !picture && <LayerIcon id={iconFor(q.id)} />}
         <h3>{q.text}</h3>
-        {q.kind === 'map' && <QuizMap target={q.target} given={given} onPick={answer} />}
+        {q.kind === 'map' && <QuizMap key={q.id} target={q.target} given={given} onPick={answer} />}
         {picture && (
           <figure className="quiz-picture" key={q.id}>
             <img src={picture.src} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} />
