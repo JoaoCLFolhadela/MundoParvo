@@ -119,6 +119,8 @@ export interface Politics {
   systemDefinition?: string;
   headOfState: Leader;
   headOfGovernment: Leader & { party: string };
+  /** Who the Political compass shows where no party governs, such as a royal family. */
+  compassRuler?: Pick<Party, 'short' | 'name' | 'ideology' | 'color'>;
   parliament: {
     name: string;
     seats: number;

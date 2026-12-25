@@ -8,7 +8,7 @@ import { useIndicators } from '../hooks/useIndicators';
 import { explorer, useGodMode } from '../hooks/useExplorer';
 import { ClimateChart } from './ClimateChart';
 import { Hemicycle } from './Hemicycle';
-import { hasQuadrant, PartyQuadrant } from './PartyQuadrant';
+import { compassParties, hasQuadrant, PartyQuadrant, placedParties } from './PartyQuadrant';
 import { TemperamentIcon } from './TemperamentIcons';
 import { TEMPERAMENT_INFO } from '../data/temperament';
 import { useMoney } from '../hooks/useCurrency';
@@ -409,7 +409,10 @@ function PoliticsView({ country }: { country: CountryProfile }) {
   // Seats no listed party holds, so that the boxes add up to the total in the half-circle
   const unlisted = p.parliament.seats - p.parliament.parties.reduce((a, x) => a + x.seats, 0);
   // Party details live on the compass's cards; the list keeps them only where there is no compass
-  const compass = hasQuadrant(country.iso3, p.parliament.parties);
+  const charted = compassParties(p);
+  const compass = hasQuadrant(country.iso3, charted);
+  // With one dot on the chart, the parties' descriptions stay in the list
+  const onCards = compass && placedParties(country.iso3, charted).length > 1;
   return (
     <>
 
@@ -454,7 +457,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
                   <i style={{ background: party.color }} />
                   <span className="party-name">
                     <span>{party.name}</span>
-                    {!compass && <small>{party.ideology}</small>}
+                    {!onCards && <small>{party.ideology}</small>}
                   </span>
                   <b>{party.seats}</b>
                 </li>
@@ -476,8 +479,8 @@ function PoliticsView({ country }: { country: CountryProfile }) {
       </Fold>
 
       {compass && (
-        <Fold title="Political compass" count={p.parliament.parties.length}>
-          <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={p.parliament.parties} />
+        <Fold title="Political compass" count={onCards ? p.parliament.parties.length : undefined}>
+          <PartyQuadrant key={country.iso3} iso3={country.iso3} parties={charted} />
         </Fold>
       )}
 

@@ -4,6 +4,24 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
+// Countries no CHES wave covers and whose rule the rubric below cannot place: scored by hand, one dot each.
+// `note` replaces the standard wording in the Sources tab.
+const HAND = {
+  CHN: {
+    // Economy: V-Party v2, v2pariglef_osp for the Communist Party in 2013 (2.64 on 0–6, so 4.4 of 10).
+    // Society: the rubric's score for its Wikipedia ideology (communism, Marxism–Leninism).
+    source: { name: 'V-Party (V-Dem Institute)', url: 'https://v-dem.net/data/v-party-dataset/', year: '2013' },
+    note: 'Left and right is the survey’s rating of the Communist Party; authority is read from its ideology on Wikipedia. The eight other parties accept its leadership and are not placed.',
+    parties: { CCP: [4.4, 7.5, null, 'https://en.wikipedia.org/wiki/Chinese_Communist_Party'] },
+  },
+  SAU: {
+    // Our estimate (João asked for one dot for the royal family, Dec 25 2026): an absolute monarchy under
+    // Islamic law; a state-led oil economy with low taxes and market reforms
+    note: 'No survey rates Saudi Arabia, which has no parties. The royal family is placed from its form of rule and economic policy.',
+    parties: { 'Al Saud': [6, 8.5, null, 'https://en.wikipedia.org/wiki/House_of_Saud'] },
+  },
+};
+
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
 const EDITIONS = {
   2024: { file: 'ches-europe/CHES_2024_final_v2.csv', name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' },
@@ -129,6 +147,7 @@ try {
     }
     out[iso3] = { ...(edition && { source: { name: edition.name, url: edition.url, year: edition.year ?? key } }), parties };
   }
+  Object.assign(out, HAND);
 } finally {
   await server.close();
 }
