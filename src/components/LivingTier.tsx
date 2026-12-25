@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { latest } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
+import { useTapAway } from '../hooks/useTapAway';
 import { LIVING_TIERS, tierOfScore } from '../data/livingTiers';
 
 const range = (i: number) => (i === LIVING_TIERS.length - 1 ? `${LIVING_TIERS[i].from}+` : `${LIVING_TIERS[i].from}–${LIVING_TIERS[i + 1].from - 1}`);
@@ -91,6 +92,7 @@ function Medallion({ tier }: { tier: number }) {
 export function LivingTier({ iso3, fallback }: { iso3: string; fallback?: number }) {
   const data = useIndicators();
   const [open, setOpen] = useState(false);
+  const ref = useTapAway<HTMLDivElement>(open, useCallback(() => setOpen(false), []));
   const p = data ? latest(data.indicators.hdi?.series[iso3]) : undefined;
   const hdi = p?.[1] ?? fallback;
   if (hdi === undefined) return null;
@@ -99,6 +101,7 @@ export function LivingTier({ iso3, fallback }: { iso3: string; fallback?: number
   const t = LIVING_TIERS[tier];
   return (
     <div
+      ref={ref}
       className={`sol tip${open ? ' open' : ''}`}
       tabIndex={0}
       onClick={() => setOpen((o) => !o)}

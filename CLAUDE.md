@@ -52,7 +52,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 | Land (`geography`) | `GeographyView` (`ClimateChart`) | `geography.ts` |
 | Culture | `CultureView` | `culture.ts`, `heritage.ts`, `dress.ts` |
 
-`Section` and `StatRow` draw most rows. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
+`Section` and `StatRow` draw most rows. A pop-up opened by a press closes on a press elsewhere (`hooks/useTapAway.ts`), so only one is up at a time. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
 
