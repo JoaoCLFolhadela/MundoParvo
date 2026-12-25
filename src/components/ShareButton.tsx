@@ -26,7 +26,7 @@ export function ShareButton({ name }: { name: string }) {
   return (
     <button className="share-btn" onClick={share} aria-label={`Share the link to ${name}`} title="Share this country's link">
       <svg viewBox="0 0 24 24" aria-hidden>
-        <path d={copied ? 'M5 13l4 4L19 7' : 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.6-1.6'} />
+        <path d={copied ? 'M5 13l4 4L19 7' : 'M12 15V3M8 7l4-4 4 4M8 10H6v11h12V10h-2'} />
       </svg>
       {copied && <span className="share-done" role="status">Link copied</span>}
     </button>
