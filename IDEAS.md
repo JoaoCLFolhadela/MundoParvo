@@ -128,3 +128,14 @@ Veritasium. João may send example videos later.
 
 To consider, not decided: fully AI-generated video for every country would be costly and could get history or
 faces wrong. A narrated piece built from the app's own photos, maps and data would stay accurate.
+
+## Encyclopaedia search
+João likes the direction (25 December 2026); to be explored further before anything is built.
+Search becomes Mundo Parvo in book form: countries, map layers, pins, dishes and drinks, and facts can all be
+found, with results grouped by kind and entries linking to each other, a bit like the search in Civilization or
+Europa Universalis. Some extras are sealed until simpler things have been explored.
+Drawings (search, book page, sealed entry): https://claude.ai/artifact/LxECJPgzLXhezggdirEsf8
+
+Suggested, not agreed: keep basic data open and seal only extras; build search over everything first, then the
+book pages, then the seals. The links between entries (a small ontology, never shown to users) would be generated
+from the data the app already has. A sealed entry needs new writing, not something readable elsewhere.
