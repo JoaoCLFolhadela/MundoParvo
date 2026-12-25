@@ -25,6 +25,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu: `LayerDock` seals along the foot, each raising its `LayerList`, plus the legend box, which floats and can be dragged on desktop and tablet, `hooks/useFloating.tsx`, and on phones is docked over the seals; both are cream parchment, the dock dark wood; a category's icon is the `icon` named in `LAYER_CATEGORIES`; a category with switches drawn over the map modes (`pinSwitches`) has them behind a Pins tab beside its Layers one; seals open on mouse hover, `hooks/useHoverOpen.ts`, shared with space), `WorldMap` itself, then one component per map layer and popup card.
 
+- **Quiz map**: `data/quizMaps.ts` holds the fixed regional frames of "Tap … on the map" (never centred on the answer). A country is asked for only if one frame holds its mainland.
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
 - **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,night,eez,timezones,stars}.mjs` draw layers ahead of time and must use the same turn.
 - **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
