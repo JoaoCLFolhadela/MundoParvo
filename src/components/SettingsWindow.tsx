@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { setCurrency, useCurrency } from '../hooks/useCurrency';
 import { currencyName, symbolOf } from '../data/money';
 import { explorer, useExplorer } from '../hooks/useExplorer';
-import { LAYERS_MENUS, setLayersMenu, useLayersMenu } from '../hooks/useLayersMenu';
 import { AppSources } from './AppSources';
 import { LayerIcon } from './LayerIcons';
 
@@ -27,7 +26,6 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               <ViewSetting />
-              <LayersMenuSetting />
               <MoneySetting />
               <button className="settings-row" onClick={() => setSources(true)}>
                 <span>Sources</span>
@@ -59,23 +57,6 @@ function ViewSetting() {
         <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')}>
           <LayerIcon id="crown" />God
         </button>
-      </div>
-    </div>
-  );
-}
-
-/** How God mode's layer menu looks. */
-function LayersMenuSetting() {
-  const { mode } = useExplorer();
-  const menu = useLayersMenu();
-  if (mode !== 'god') return null;
-  return (
-    <div className="settings-row">
-      <span>Layers menu</span>
-      <div className="settings-control settings-view settings-menus" role="radiogroup" aria-label="Layers menu">
-        {LAYERS_MENUS.map((m) => (
-          <button key={m.id} role="radio" aria-checked={menu === m.id} className={menu === m.id ? 'active' : ''} onClick={() => setLayersMenu(m.id)}>{m.label}</button>
-        ))}
       </div>
     </div>
   );
