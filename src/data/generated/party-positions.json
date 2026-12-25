@@ -2217,5 +2217,32 @@
     "https://en.wikipedia.org/wiki/Prosperous_Justice_Party"
    ]
   }
+ },
+ "CHN": {
+  "source": {
+   "name": "V-Party (V-Dem Institute)",
+   "url": "https://v-dem.net/data/v-party-dataset/",
+   "year": "2013"
+  },
+  "note": "Left and right is the survey’s rating of the Communist Party; authority is read from its ideology on Wikipedia. The eight other parties accept its leadership and are not placed.",
+  "parties": {
+   "CCP": [
+    4.4,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Chinese_Communist_Party"
+   ]
+  }
+ },
+ "SAU": {
+  "note": "No survey rates Saudi Arabia, which has no parties. The royal family is placed from its form of rule and economic policy.",
+  "parties": {
+   "Al Saud": [
+    6,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/House_of_Saud"
+   ]
+  }
  }
 }

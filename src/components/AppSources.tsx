@@ -37,7 +37,7 @@ const OVERLAYS: Partial<Record<LayerCategoryId, Row[]>> = {
 const OTHER: Row[] = [
   ['Cities', NATURAL_EARTH],
   ['Local clocks', { name: 'IANA time zone database', url: 'https://www.iana.org/time-zones' }],
-  ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }],
+  ['Political compass', { name: 'Chapel Hill Expert Survey', url: 'https://www.chesdata.eu/ches-europe/' }, { name: 'V-Party (V-Dem Institute), CC BY-SA 4.0', url: 'https://v-dem.net/data/v-party-dataset/' }, WIKIPEDIA],
   ['Spacecraft, stars and galaxies', WIKIPEDIA],
   ['Satellite counts', { name: 'azmth, from CelesTrak', url: 'https://azmth.space/stats' }, WIKIPEDIA],
   ['Space junk', { name: 'ESA Space Environment Report', url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026' }],

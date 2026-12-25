@@ -6,7 +6,7 @@ import { sourceTitle } from '../data/sourceTitle';
 import { monthYear } from '../data/reviewed';
 import { mustCredit } from '../data/photoCredit';
 import { societySections } from '../data/society';
-import { compassDetails, hasQuadrant, quadrantSource } from './PartyQuadrant';
+import { compassDetails, compassParties, hasQuadrant, quadrantNote, quadrantSource } from './PartyQuadrant';
 import { SourceDot } from './SourceDot';
 
 /** The ledger tab whose sources are listed; null is the overview (world series). */
@@ -64,10 +64,10 @@ function groupsFor(c: CountryProfile): Group[] {
   const p = c.politics;
   const g = c.geography;
   const cu = c.culture;
-  const charted = hasQuadrant(c.iso3, p.parliament.parties);
+  const charted = hasQuadrant(c.iso3, compassParties(p));
   const ratings = charted ? quadrantSource(c.iso3) : undefined;
   const { articles, stoodIn } = charted ? compassDetails(c.iso3) : { articles: [], stoodIn: [] };
-  const compass = [
+  const compass = quadrantNote(c.iso3) ?? [
     stoodIn.length && `${stoodIn.join('; ')}.`,
     articles.length && "Parties linked by name below are placed from Wikipedia's political position and ideology.",
     'Parties without enough information are left off.',

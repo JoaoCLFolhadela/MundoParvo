@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import notes from '../data/compassNotes.json';
 import positions from '../data/generated/party-positions.json';
-import type { Party } from '../data/types';
+import type { Party, Politics } from '../data/types';
 import { Crown, CrownShape } from './Crown';
 
 /**
@@ -10,7 +10,7 @@ import { Crown, CrownShape } from './Crown';
  * Estimates look like any other dot; the UI never labels them.
  */
 type Position = [economy: number, society: number, note?: string | null, wiki?: string, position?: string];
-const POSITIONS = positions as unknown as Record<string, { source?: { name: string; url: string; year: string }; parties: Record<string, Position> }>;
+const POSITIONS = positions as unknown as Record<string, { source?: { name: string; url: string; year: string }; note?: string; parties: Record<string, Position> }>;
 
 const SIZE = 320;
 const PAD = 22;
@@ -58,10 +58,26 @@ function placeLabels(dots: { x: number; y: number; r: number, bold: boolean; tex
   });
 }
 
-export function hasQuadrant(iso3: string, parties: Party[]) {
+/** Who the chart can show: the parties in parliament, or the ruler where no party governs. */
+export function compassParties({ compassRuler, parliament }: Politics): Party[] {
+  return compassRuler ? [{ ...compassRuler, spectrum: 0, seats: 0, inGovernment: true }] : parliament.parties;
+}
+
+/** The ones with a position, so with a dot on the chart. */
+export function placedParties(iso3: string, parties: Party[]) {
   const rated = POSITIONS[iso3]?.parties;
-  // One dot alone compares nothing
-  return !!rated && parties.filter((p) => rated[p.short]).length > 1;
+  return rated ? parties.filter((p) => rated[p.short]) : [];
+}
+
+export function hasQuadrant(iso3: string, parties: Party[]) {
+  const shown = placedParties(iso3, parties);
+  // A lone dot is worth drawing only when it is who rules
+  return shown.length > 1 || !!shown[0]?.inGovernment;
+}
+
+/** Set where the standard account of the chart's sources does not hold. */
+export function quadrantNote(iso3: string) {
+  return POSITIONS[iso3]?.note;
 }
 
 /** Who rated the parties, for the Sources view. */
@@ -99,7 +115,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
   // A dot's area follows its share of seats; the biggest are drawn first, so small ones stay on top
   const shown = parties.filter((p) => rated[p.short]).sort((a, b) => b.seats - a.seats);
   const dots = shown.map((p) => ({ x: at(rated[p.short][0]), y: at(10 - rated[p.short][1]), // A governing dot is never too small to hold its crown
-    r: Math.max(p.inGovernment ? 7 : 0, 3.5 + 16 * Math.sqrt(p.seats / total)), bold: !!p.inGovernment, text: p.short }));
+    r: Math.max(p.inGovernment ? 7 : 0, total ? 3.5 + 16 * Math.sqrt(p.seats / total) : 12), bold: !!p.inGovernment, text: p.short }));
   const labels = placeLabels(dots);
   const party = shown.find((p) => p.short === picked);
   const dot = dots[party ? shown.indexOf(party) : 0];
@@ -148,10 +164,13 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
         >
           <b><i style={{ background: party.color }} />{party.name}</b>
           <span>{party.ideology}</span>
-          <span className="quadrant-tag-seats">
-            {party.seats} of {total} seats
-            {party.inGovernment && <em><Crown /> In government</em>}
-          </span>
+          {/* A ruler outside parliament has no seats to count */}
+          {total > 0 && (
+            <span className="quadrant-tag-seats">
+              {party.seats} of {total} seats
+              {party.inGovernment && <em><Crown /> In government</em>}
+            </span>
+          )}
         </div>
       )}
       </div>
