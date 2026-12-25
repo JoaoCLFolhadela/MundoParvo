@@ -81,11 +81,15 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setGiven(null);
     setReady(false);
     answered.current = false;
-    makeRound(explorer.get().correct).then(setRound);
+    makeRound(explorer.get()).then(setRound);
   }, []);
   useEffect(start, [start]);
 
   const q = round?.[at];
+
+  useEffect(() => {
+    if (q) explorer.recordAsked(q.id);
+  }, [q]);
 
   // A picture that stalls must not hold the question for ever: its name is enough to answer by
   useEffect(() => {
