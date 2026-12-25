@@ -716,15 +716,21 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   background: var(--bronze-light); box-shadow: 0 0 4px rgba(243,210,122,0.8);
 }
 
-/* The Pins seal adds to the map rather than recolouring it, so it stands a little apart */
-.layer-dock button[data-cat='pins'] { margin-left: 9px; }
-.layer-dock button[data-cat='pins']::before { content: ''; position: absolute; left: -8px; top: 8px; height: 28px; border-left: 1px solid rgba(201,162,74,0.55); }
-.pin-count { position: absolute; right: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-family: var(--body); font-size: 0.75rem; line-height: 15px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border: 1px solid #1a120d; border-radius: 9px; }
-.layer-cats .pin-count, .atlas-cats .pin-count { top: 1px; right: 1px; }
-/* Headings of the pin list; the lists that run sideways go without */
-.mode-buttons h6 { display: none; margin: 6px 8px 1px; font-family: var(--body); font-size: 0.8rem; font-weight: 400; font-style: italic; letter-spacing: 0; color: var(--parchment-dark); }
-.layer-pop .mode-buttons h6, .menu-atlas .mode-buttons h6 { display: block; }
-.menu-atlas .mode-buttons h6 { color: #5a4632; }
+/* How many pins a category has on the map (top left: the pip for its layer sits top right) */
+.pin-count { position: absolute; left: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-family: var(--body); font-size: 0.75rem; line-height: 15px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border: 1px solid #1a120d; border-radius: 9px; }
+.layer-cats .pin-count, .atlas-cats .pin-count { top: 1px; left: 1px; }
+/* Layers | Pins, over the list of a category that has both */
+.list-tabs { display: flex; margin-bottom: 4px; border-bottom: 1px solid var(--bronze-dark); }
+.list-tabs button { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 32px; padding: 0; font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--parchment-dark); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.list-tabs button:hover { color: var(--bronze-light); }
+.list-tabs button[aria-selected='true'] { color: #f9e3a4; border-bottom-color: var(--bronze-light); }
+.list-tabs b { min-width: 16px; font-family: var(--body); font-size: 0.75rem; line-height: 16px; letter-spacing: 0; color: var(--ink); background: var(--bronze-light); border-radius: 9px; }
+.menu-atlas .list-tabs button { color: #5a4632; }
+.menu-atlas .list-tabs button:hover, .menu-atlas .list-tabs button[aria-selected='true'] { color: #6b2a1d; }
+.menu-atlas .list-tabs button[aria-selected='true'] { border-bottom-color: #8c2f1f; }
+.menu-atlas .list-tabs b { color: #fff6e4; background: #8c2f1f; }
+/* In the atlas's column of rows the count stands at the end of the row, clear of the icon */
+@media (min-width: 701px) { .atlas-cats .pin-count { top: 50%; left: auto; right: 3px; margin-top: -8px; } }
 .mode-buttons .landmark-badge { flex: none; }
 .mode-buttons button.pin-row:not(.active) .landmark-badge { opacity: 0.6; filter: grayscale(0.7); }
 /* A light at the end of each row in the dock's list: several can be on */
@@ -1120,8 +1126,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   /* All nine seals share the width; only the open one shows its name */
   .layer-dock button { flex: 1 1 0; width: auto; height: 50px; justify-content: flex-start; font-size: 0.5rem; letter-spacing: 0.02em; }
   .layer-dock .dock-seal { width: 34px; border-width: 1.5px; }
-  .layer-dock button[data-cat='pins'] { margin-left: 5px; }
-  .layer-dock button[data-cat='pins']::before { left: -3px; top: 4px; height: 26px; }
   .layer-dock .dock-seal .layer-icon { width: 19px; height: 19px; }
   .layer-dock button.open .dock-seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
   .layer-dock button:not(.open) .cat-label { visibility: hidden; }
@@ -1256,7 +1260,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   :where(.menu-atlas) .mode-buttons button { flex: none; width: auto; height: 38px; padding: 0 11px; border-right: 1px dotted rgba(90,70,50,0.55); }
   :where(.menu-atlas) .mode-buttons button::after, :where(.menu-atlas) .mode-buttons button.active::after { display: none; }
   :where(.menu-atlas) .mode-buttons button.active { background: rgba(107,42,29,0.13); box-shadow: inset 0 -2px 0 #8c2f1f; }
-  .menu-atlas .mode-buttons h6 { display: none; }
   /* These two menus sit at the foot, so the graph opens at the top */
   .stage:has(.menu-classic, .menu-atlas) .compare-graph { top: 8px; bottom: auto; }
 }

@@ -14,7 +14,7 @@ import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
-import { LayerIcon, type LayerIconId } from './LayerIcons';
+import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
@@ -311,7 +311,7 @@ interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
 const VIEWS: [View, string][] = [['total', 'Total'], ['perCapita', 'Per capita'], ['share', '% of GDP']];
 
-/** A switch of the Pins seal: a kind of pin, or lines or an area drawn over any map mode. */
+/** A switch under a category's Pins tab: a kind of pin, or lines or an area drawn over any map mode. */
 interface PinSwitch {
   category: LayerCategoryId;
   label: string;
@@ -320,10 +320,7 @@ interface PinSwitch {
   toggle: () => void;
 }
 
-/** The last seal is no category of map modes: it holds what is added on top of them. */
-type Tab = LayerCategoryId | 'pins';
-type TabInfo = { id: Tab; label: string; short?: string; icon: LayerIconId };
-const PINS_TAB: TabInfo = { id: 'pins', label: 'Pins', icon: 'pin' };
+type TabInfo = (typeof LAYER_CATEGORIES)[number];
 
 interface Comparing {
   on: boolean;
@@ -364,11 +361,10 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   const menu = useLayersMenu();
   // The category picked to browse, if any. In the dock it is the one whose list is up, and a picked layer
   // or a press anywhere else puts it away; the other two menus always show a list, the layer's own at first.
-  const [open, setOpen] = useState<Tab | null>(null);
+  const [open, setOpen] = useState<LayerCategoryId | null>(null);
   const browsed = menu === 'dock' ? open : open ?? current.category;
   const dock = useRef<HTMLDivElement>(null);
-  const cats: TabInfo[] = [...LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id)), PINS_TAB];
-  const pinsOn = pins.filter((p) => p.on).length;
+  const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
   const layers = MAP_MODES.filter((m) => m.category === browsed);
   const openCat = cats.find((c) => c.id === browsed);
   // The legend box names what the map shows; the plain political map with nothing to compare needs none
@@ -487,29 +483,46 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
     </button>
   ));
-  // Several pins can be on at once, so their list stays up while they are switched
-  const pinRows = LAYER_CATEGORIES.map((c) => {
-    const own = pins.filter((p) => p.category === c.id);
-    return own.length > 0 && (
-      <Fragment key={c.id}>
-        <h6>{c.short ?? c.label}</h6>
-        {own.map((p) => (
-          <button key={p.label} role="switch" aria-checked={p.on} className={`pin-row${p.on ? ' active' : ''}`} onClick={p.toggle}>
-            {p.badge}<span>{p.label}</span>
-          </button>
-        ))}
-      </Fragment>
-    );
-  });
-  const list = browsed === 'pins' ? (
-    <LayerList key="pins" label="Pins" role="group">{pinRows}</LayerList>
-  ) : layers.length > 0 && (
-    <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+  // A category with pins has them behind a second tab. It opens on its layers, unless all it has on the
+  // map is pins.
+  const [tabbed, setTabbed] = useState<{ cat: LayerCategoryId; pins: boolean } | null>(null);
+  const pinsOf = (id?: LayerCategoryId) => pins.filter((p) => p.category === id);
+  const own = pinsOf(browsed ?? undefined);
+  const ownOn = own.filter((p) => p.on).length;
+  const showPins = own.length > 0 && (tabbed && tabbed.cat === browsed ? tabbed.pins : ownOn > 0 && current.category !== browsed);
+  const list = layers.length > 0 && (
+    <>
+      {own.length > 0 && (
+        <div className="list-tabs" role="tablist" aria-label={`${openCat?.label}: layers or pins`}>
+          {([false, true] as const).map((p) => (
+            <button key={String(p)} role="tab" aria-selected={showPins === p} onClick={() => setTabbed({ cat: browsed!, pins: p })}>
+              {p ? 'Pins' : 'Layers'}
+              {p && ownOn > 0 && <b>{ownOn}</b>}
+            </button>
+          ))}
+        </div>
+      )}
+      {showPins ? (
+        // Several pins can be on at once, so the list stays up while they are switched
+        <LayerList key={`pins-${browsed}`} label={`${openCat?.label} pins`} role="group">
+          {own.map((p) => (
+            <button key={p.label} role="switch" aria-checked={p.on} className={`pin-row${p.on ? ' active' : ''}`} onClick={p.toggle}>
+              {p.badge}<span>{p.label}</span>
+            </button>
+          ))}
+        </LayerList>
+      ) : (
+        <LayerList key={`list-${browsed}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+      )}
+    </>
   );
   /** A seal's or tab's state in any menu: the one on show, or the one holding the layer on the map */
-  const catState = (id: Tab, on: Tab) => (id === on ? 'open' : current.category === id ? 'holds' : '');
+  const catState = (id: LayerCategoryId, on: LayerCategoryId) => (id === on ? 'open' : current.category === id ? 'holds' : '');
   const catTitle = (c: TabInfo) => (current.category === c.id ? `${c.label}: showing ${current.label}` : c.label);
-  const count = (id: Tab) => id === 'pins' && pinsOn > 0 && <b className="pin-count">{pinsOn}</b>;
+  const count = (id: LayerCategoryId) => {
+    const n = pinsOf(id).filter((p) => p.on).length;
+    return n > 0 && <b className="pin-count">{n}</b>;
+  };
   const tabs = cats.map((c) => (
     <button key={c.id} data-cat={c.id} role="tab" aria-selected={browsed === c.id} className={catState(c.id, browsed!)} onClick={() => setOpen(c.id)} title={catTitle(c)}>
       <LayerIcon id={c.icon} />
@@ -613,18 +626,18 @@ function LayerList({ label, role = 'radiogroup', children }: { label: string; ro
   );
 }
 
-/** The seals along the foot of the map, one per category and one for pins, and the list that rises from the open one. */
+/** The seals along the foot of the map, one per category, and the list that rises from the open one. */
 function LayerDock({ ref, cats, open, onOpen, current, catState, count, children }: {
   ref: RefObject<HTMLDivElement | null>;
   cats: TabInfo[];
   open?: TabInfo;
-  onOpen: (c: Tab | null) => void;
+  onOpen: (c: LayerCategoryId | null) => void;
   current: (typeof MAP_MODES)[number];
-  catState: (id: Tab, on: Tab) => string;
-  count: (id: Tab) => ReactNode;
+  catState: (id: LayerCategoryId, on: LayerCategoryId) => string;
+  count: (id: LayerCategoryId) => ReactNode;
   children: ReactNode;
 }) {
-  const hover = useHoverOpen<Tab>(open?.id ?? null, onOpen);
+  const hover = useHoverOpen<LayerCategoryId>(open?.id ?? null, onOpen);
   const pop = useRef<HTMLDivElement>(null);
   // The list stands over its seal, as near as the edges of the map allow; its tail points at the seal
   useLayoutEffect(() => {
