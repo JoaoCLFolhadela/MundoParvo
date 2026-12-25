@@ -54,10 +54,9 @@
 .sl-fact { margin: 0 0.6rem 0.6rem; padding: 0.5rem 0.75rem; font-style: italic; border-left: 3px solid var(--sp-cyan); background: rgba(85,230,230,0.07); }
 .sl-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0.6rem 0 0.8rem; }
 .sl-tiles > div { display: flex; flex-direction: column; padding: 0.45rem 0.5rem; border: 1px solid var(--sp-line); border-radius: 4px; background: rgba(20,40,80,0.35); }
-.sl-tiles span { font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-soft); }
+.sl-tiles > div > span:not(.laurel) { font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-soft); }
 .sl-tiles b { font-size: 1.2rem; line-height: 1.2; }
 .sl-tiles .laurel { align-self: flex-start; margin-top: 0.2rem; }
-.sl-tiles .laurel.podium { margin-top: 0.6rem; }
 
 .sl-window { position: relative; display: flex; flex-direction: column; overflow: hidden; width: min(640px, 94vw); height: min(680px, 90vh); color: var(--sp-ink); font-family: var(--body); line-height: 1.35; background: linear-gradient(180deg, #0a1530, #050a18 40%); border: 1px solid var(--sp-cyan); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
 .sl-window .window-head { border-bottom: 0; padding-right: 3rem; }
