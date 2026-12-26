@@ -116,7 +116,8 @@ export function blend(x: number, y: number) {
   const mix = [0, 1, 2].map((i) => Math.round(
     (channel(ll, i) * (1 - tx) + channel(hl, i) * tx) * (1 - ty) + (channel(lh, i) * (1 - tx) + channel(hh, i) * tx) * ty,
   ));
-  return `rgb(${mix.join(',')})`;
+  // Hex like every other map colour: the hover tint reads nothing else
+  return `#${mix.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
 /**
