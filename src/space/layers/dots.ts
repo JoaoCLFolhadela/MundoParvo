@@ -159,12 +159,12 @@ export function makeDots(canvas: HTMLCanvasElement) {
         const set = (made[kind] ||= load(kind === 'sats' ? satellites() : junk()));
         gl.bindBuffer(gl.ARRAY_BUFFER, set.buffer);
         for (const a of attributes) gl.vertexAttribPointer(a.at, a.n, gl.FLOAT, false, 52, a.from * 4);
-        gl.uniform1f(at.size, (kind === 'sats' ? 1.7 : 1.1) * dpr);
+        gl.uniform1f(at.size, (kind === 'sats' ? 1.5 : 1.1) * dpr);
         gl.uniform1f(at.only, kind === 'sats' ? only : -1);
         // A handful of satellites needs big dots to be found; thousands would merge into a ball
         const count = FLEETS[only]?.count ?? 0;
         gl.uniform1f(at.picked, (count < 100 ? 5 : count < 1000 ? 3 : 1.9) * dpr);
-        gl.uniform1f(at.shown, sky.shown * (kind === 'sats' ? 0.95 : 0.55));
+        gl.uniform1f(at.shown, sky.shown * (kind === 'sats' ? (only < 0 ? 0.8 : 0.95) : 0.55));
         gl.drawArrays(gl.POINTS, 0, set.count);
       }
     },

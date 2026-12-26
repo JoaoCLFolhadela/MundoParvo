@@ -132,7 +132,8 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
                   {tab === 'life' && (
                     <section className="sl-block">
                       <h3>Living there</h3>
-                      <You id={world.id} />
+                      {/* Weight and age over there: on the Earth they are only your own */}
+                      {world.id !== 'earth' && <You id={world.id} />}
                       <p className="sl-small">{world.unprotected}</p>
                     </section>
                   )}

@@ -32,7 +32,7 @@ export function see(view: View, lon: number, lat: number, high = 1): V {
 /** Where the Sun lies: to the left, or above on a tall screen */
 export const sunAbove = (w: number, h: number) => h > w * 1.15;
 
-/** The field and the belts, centred on the Earth with the magnetic axis as it now leans on screen */
+/** The shield and the belts, centred on the Earth with the magnetic axis as it now leans on screen */
 export function drawShields(g: CanvasRenderingContext2D, view: View, show: { belts: number; shield: number }) {
   const { x, y, radius: r, seconds, w, h } = view;
   const [nx, ny] = see(view, POLE[0], POLE[1]);
@@ -114,56 +114,94 @@ export function drawShields(g: CanvasRenderingContext2D, view: View, show: { bel
     }
   }
 
-  if (show.belts) {
-    g.save();
-    g.rotate(above ? lean - Math.PI / 2 : lean);
-    // A crescent between two field lines, pointed where it comes down towards the poles
-    const shell = (side: number, far: number, back: boolean) => {
-      // As high in latitude as the line goes before it reaches the air
-      const end = Math.acos(Math.sqrt(1.05 / far));
-      for (let i = 0; i <= 24; i++) {
-        const lat = (back ? 1 - i / 12 : i / 12 - 1) * end;
-        const c = Math.cos(lat);
-        g.lineTo(side * far * c ** 3 * r, -far * c * c * Math.sin(lat) * r);
-      }
-    };
-    const random = seeded(23);
-    for (const [from, to, rgb, dot] of [[1.2, 2.9, '255,110,90', '#ffb0a0'], [3.6, 7, '185,125,255', '#dcc2ff']] as const) {
-      for (const side of [1, -1]) {
-        g.globalAlpha = show.belts;
-        g.fillStyle = `rgba(${rgb},.052)`;
-        // Thickest in the middle, fading out at both edges
-        for (let step = 0; step < 9; step++) {
-          const inset = ((to - from) / 2) * (step / 10);
-          g.beginPath();
-          shell(side, from + inset, false);
-          shell(side, to - inset, true);
-          g.closePath();
-          g.fill();
-        }
-        g.fillStyle = dot;
-        for (let i = 0; i < 130; i++) {
-          // Trapped particles bounce from north to south and back
-          const lat = 34 * DEG * Math.sin(random() * TAU + seconds * (0.7 + random() * 0.8));
-          const far = from + (to - from) * (0.15 + random() * 0.7);
-          const c = Math.cos(lat);
-          g.globalAlpha = show.belts * 0.75;
-          g.fillRect(side * far * c ** 3 * r - 0.8, -far * c * c * Math.sin(lat) * r - 0.8, 1.6, 1.6);
-        }
-      }
-    }
-    g.restore();
-  }
   g.restore();
 
+  if (show.belts) drawBelts(g, view, show.belts);
+  if (show.shield) drawSun(g, view, show.shield);
+}
+
+/** Where the wind comes from: the Sun, just off the edge of the screen, level with the Earth */
+function drawSun(g: CanvasRenderingContext2D, { x, y, w, h }: View, shown: number) {
+  const above = sunAbove(w, h);
+  // Under the back button on a tall screen
+  const [sx, sy] = above ? [x, 0] : [0, y];
   g.save();
-  g.globalAlpha = Math.max(show.belts, show.shield);
+  g.globalAlpha = shown;
+  const glow = g.createRadialGradient(sx, sy, 0, sx, sy, 74);
+  glow.addColorStop(0, '#fff6da');
+  glow.addColorStop(0.32, '#ffd27a');
+  glow.addColorStop(0.4, 'rgba(255,170,70,.45)');
+  glow.addColorStop(1, 'rgba(255,150,60,0)');
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(sx, sy, 74, 0, TAU);
+  g.fill();
   g.font = '600 15px "EB Garamond", serif';
-  g.fillStyle = '#ffc46e';
-  if (above) {
-    g.textAlign = 'center';
-    g.fillText('↑ To the Sun', x, 84);
-  } else g.fillText('← To the Sun', 184, 41);
+  g.fillStyle = '#ffdfa8';
+  g.textAlign = above ? 'center' : 'left';
+  if (above) g.fillText('The Sun and its wind', sx, 94);
+  else {
+    g.fillText('The Sun', 8, sy + 92);
+    g.fillText('and its wind', 8, sy + 108);
+  }
+  g.restore();
+}
+
+/**
+ * The two belts as they are: rings round the magnetic axis, seen from wherever we have turned to. Each is drawn as
+ * the field lines that hold it, all the way round, and the particles bouncing and drifting along them.
+ */
+function drawBelts(g: CanvasRenderingContext2D, view: View, shown: number) {
+  const { x, y, radius: r, seconds } = view;
+  // The magnet's own three directions, as seen
+  const axis = see(view, POLE[0], POLE[1]);
+  const east = see(view, POLE[0] + Math.PI / 2, 0);
+  const south = see(view, POLE[0], POLE[1] - Math.PI / 2);
+  /** A place on the field line that crosses the magnetic equator `far` out, at a latitude and a turn round the axis */
+  const at = (far: number, lat: number, round: number) => {
+    const c = Math.cos(lat);
+    const [out, up] = [far * c * c * c, far * c * c * Math.sin(lat)];
+    const [a, b] = [Math.cos(round) * out, Math.sin(round) * out];
+    const p = [0, 1, 2].map((i) => east[i] * a + south[i] * b + axis[i] * up);
+    return { sx: x + p[0] * r, sy: y - p[1] * r, z: p[2], hidden: p[2] < 0 && p[0] * p[0] + p[1] * p[1] < 1 };
+  };
+  g.save();
+  g.lineWidth = Math.max(1, Math.min(2.4, r / 40));
+  const random = seeded(23);
+  for (const [from, to, rgb, dot, count] of [[1.3, 2.6, '255,110,90', '#ffb0a0', 420], [3.8, 6.6, '185,125,255', '#dcc2ff', 900]] as const) {
+    g.strokeStyle = `rgb(${rgb})`;
+    for (const far of [from, (from + to) / 2, to]) {
+      // As high in latitude as the line goes before it reaches the air
+      const end = Math.acos(Math.sqrt(1.05 / far));
+      for (let k = 0; k < 24; k++) {
+        const round = (k / 24) * TAU;
+        const middle = at(far, 0, round);
+        g.globalAlpha = shown * (middle.z < 0 ? 0.16 : 0.36);
+        g.beginPath();
+        let pen = false;
+        for (let i = 0; i <= 20; i++) {
+          const p = at(far, (i / 10 - 1) * end, round);
+          if (p.hidden) pen = false;
+          else if (pen) g.lineTo(p.sx, p.sy);
+          else {
+            g.moveTo(p.sx, p.sy);
+            pen = true;
+          }
+        }
+        g.stroke();
+      }
+    }
+    g.fillStyle = dot;
+    for (let i = 0; i < count; i++) {
+      // Trapped particles bounce from north to south and back, and drift slowly round
+      const lat = 34 * DEG * Math.sin(random() * TAU + seconds * (0.7 + random() * 0.8));
+      const far = from + (to - from) * (0.1 + random() * 0.8);
+      const p = at(far, lat, random() * TAU + seconds * 0.06 * (from < 2 ? -1 : 1));
+      if (p.hidden) continue;
+      g.globalAlpha = shown * (p.z < 0 ? 0.35 : 0.8);
+      g.fillRect(p.sx - 1, p.sy - 1, 2, 2);
+    }
+  }
   g.restore();
 }
 

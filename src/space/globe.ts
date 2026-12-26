@@ -45,7 +45,9 @@ const FRAGMENT = `
 precision highp float;
 uniform sampler2D picture, northCap, southCap;
 uniform float fold, cold, night, tiny;
-uniform sampler2D lamps;
+uniform sampler2D lamps, day, cloudy;
+uniform float natural, clouds, daynight;
+uniform vec3 sun, key;
 varying vec2 uv, cap;
 varying float facing, north;
 varying vec3 out_;
@@ -62,6 +64,23 @@ void main() {
   blue = mix(blue, vec3(.25, .62, .8), m.b * .4);
   blue = mix(blue, vec3(.33, .9, .9), m.g);
   vec3 c = mix(warm, blue, cold);
+  // The photographs: the Earth's own colours, lit as the other planets are, or by the Sun where it is now
+  float photo = min(1., natural + clouds + daynight);
+  if (photo > 0.) {
+    vec3 bare = texture2D(day, uv).rgb;
+    vec3 ground = (bare * natural + texture2D(cloudy, uv).rgb * clouds) / max(.001, natural + clouds);
+    ground *= .3 + .85 * smoothstep(-.15, .8, dot(out_, key));
+    if (daynight > 0.) {
+      float up = dot(out_, sun);
+      float l = texture2D(lamps, uv).r;
+      vec3 after = bare * .07 + mix(vec3(.84, .5, .2), vec3(1., .95, .8), l) * min(1., pow(l, .7) * 1.15);
+      vec3 lit = mix(after, bare * (.25 + .9 * smoothstep(0., .6, up)), smoothstep(-.12, .1, up));
+      // A warm rim of dusk where one turns into the other
+      lit += vec3(.11, .045, .01) * smoothstep(.1, 0., abs(up));
+      ground = mix(ground, lit, daynight / max(.001, natural + clouds + daynight));
+    }
+    c = mix(c, ground, photo);
+  }
   if (night > 0.) {
     // The sun down: dark land and sea, faint coasts and borders, and the lamps
     vec3 dark = mix(vec3(.012, .022, .05), vec3(.07, .1, .17), m.r);
@@ -72,7 +91,7 @@ void main() {
   }
   float edge = 1. - clamp(facing, 0., 1.);
   c *= 1. - fold * .35 * edge;
-  c += vec3(.33, .8, 1.) * pow(edge, 4.) * .7 * fold * cold;
+  c += mix(vec3(.33, .8, 1.), vec3(.3, .55, .95), photo) * pow(edge, mix(4., 2.6, photo)) * .7 * fold * cold;
   // Shrunk to a dot it would be lost against the dark, so it brightens on the way
   c = mix(c, c * 1.9 + vec3(.03, .08, .12), tiny);
   // and, out among the other planets, it has a day and a night like them
@@ -87,6 +106,10 @@ export interface Pose {
   cold: number;
   /** 0–1: the sun goes down and the lamps come on */
   night: number;
+  /** 0–1 each: how much the photographs show in place of the atlas */
+  natural: number;
+  clouds: number;
+  daynight: number;
   /** All in screen points, the centre measured from the middle of the screen */
   radius: number;
   halfWidth: number;
@@ -97,6 +120,18 @@ export interface Pose {
   lat: number;
   /** Where the sunlight comes from, which only shows once it is small among the planets */
   light?: Triple;
+}
+
+/** Where the Sun is at this moment, as seen: right, up, towards us */
+function sunNow(lon: number, lat: number): Triple {
+  const now = new Date();
+  const days = (now.getTime() - Date.UTC(now.getUTCFullYear(), 0, 1)) / 86400000;
+  const rad = Math.PI / 180;
+  const north = -23.44 * rad * Math.cos((2 * Math.PI * (days + 10)) / 365.25);
+  // Overhead at Greenwich around noon there, moving west 15 degrees an hour
+  const l = -15 * rad * (now.getUTCHours() + now.getUTCMinutes() / 60 - 12) - lon;
+  const [x, y, z] = [Math.cos(north) * Math.sin(l), Math.sin(north), Math.cos(north) * Math.cos(l)];
+  return [x, y * Math.cos(lat) - z * Math.sin(lat), y * Math.sin(lat) + z * Math.cos(lat)];
 }
 
 /** Half the width of the flat Natural Earth map, in its own units */
@@ -268,37 +303,50 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
     // The picture now lives on the graphics chip: give its memory back
     from.width = from.height = 0;
   }
-  // The lamps' picture is only fetched if they are ever switched on; a single black dot stands in until then
-  const lamps = gl.createTexture();
-  const hang = (from: TexImageSource | Uint8Array) => {
-    gl.activeTexture(gl.TEXTURE3);
-    gl.bindTexture(gl.TEXTURE_2D, lamps);
-    if (from instanceof Uint8Array) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, from);
-    else {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, from);
-      gl.generateMipmap(gl.TEXTURE_2D);
-    }
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, from instanceof Uint8Array ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (crisp && !(from instanceof Uint8Array)) gl.texParameterf(gl.TEXTURE_2D, crisp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(crisp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  // The lamps and the photographs are only fetched if they are ever shown; a single black dot stands in until then
+  const later = (unit: number, name: string, url: string) => {
+    const texture = gl.createTexture();
+    let asked = false;
+    const made = {
+      ready: false,
+      fetch() {
+        if (asked) return;
+        asked = true;
+        const image = new Image();
+        image.onload = () => {
+          hang(image);
+          made.ready = true;
+        };
+        image.src = `${import.meta.env.BASE_URL}${url}`;
+      },
+    };
+    const hang = (from: TexImageSource | null) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      if (!from) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3));
+      else {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, from);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      }
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, from ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (crisp && from) gl.texParameterf(gl.TEXTURE_2D, crisp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(crisp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    };
+    hang(null);
+    gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    return made;
   };
-  hang(new Uint8Array(3));
-  gl.uniform1i(gl.getUniformLocation(program, 'lamps'), 3);
-  let asked = false;
-  const light = () => {
-    if (asked) return;
-    asked = true;
-    const image = new Image();
-    image.onload = () => hang(image);
-    image.src = `${import.meta.env.BASE_URL}night/globe${size === 4096 ? '' : '-small'}.jpg`;
-  };
+  const sharpness = size === 4096 ? '' : '-small';
+  const lamps = later(3, 'lamps', `night/globe${sharpness}.jpg`);
+  const day = later(4, 'day', `earth/day${sharpness}.jpg`);
+  const cloudy = later(5, 'cloudy', `earth/clouds${sharpness}.jpg`);
   gl.enable(gl.DEPTH_TEST);
   progress(0.95);
   await wait();
 
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), night: u('night'), tiny: u('tiny'), sunlight: u('sunlight'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
+  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), night: u('night'), tiny: u('tiny'), sunlight: u('sunlight'), natural: u('natural'), clouds: u('clouds'), daynight: u('daynight'), sun: u('sun'), key: u('key'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
   let w = 1;
   let h = 1;
   return {
@@ -317,7 +365,15 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
       gl.uniform1f(at.fold, p.fold);
       gl.uniform1f(at.cold, p.cold);
       gl.uniform1f(at.night, p.night);
-      if (p.night > 0) light();
+      if (p.night > 0 || p.daynight > 0) lamps.fetch();
+      if (p.natural > 0 || p.daynight > 0) day.fetch();
+      if (p.clouds > 0) cloudy.fetch();
+      // Until a picture has come the atlas stays
+      gl.uniform1f(at.natural, day.ready ? p.natural : 0);
+      gl.uniform1f(at.clouds, cloudy.ready ? p.clouds : 0);
+      gl.uniform1f(at.daynight, day.ready ? p.daynight : 0);
+      gl.uniform3fv(at.sun, sunNow(p.lon, p.lat));
+      gl.uniform3fv(at.key, CLOSE_LIGHT);
       gl.uniform1f(at.radius, p.radius);
       gl.uniform1f(at.tiny, p.fold * Math.max(0, Math.min(1, (36 - p.radius) / 26)));
       gl.uniform1f(at.spread, p.halfWidth);

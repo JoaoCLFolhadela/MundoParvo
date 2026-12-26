@@ -45,6 +45,7 @@ const OTHER: Row[] = [
   ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
   ['Planet surfaces', { name: 'Solar System Scope, CC BY 4.0, colours changed', url: 'https://www.solarsystemscope.com/textures/' }],
   ['Moon surfaces', { name: 'NASA and USGS Astrogeology', url: 'https://svs.gsfc.nasa.gov/4720/' }],
+  ['The Earth from space', { name: 'NASA Blue Marble and Black Marble', url: 'https://visibleearth.nasa.gov/collection/1484/blue-marble' }, { name: 'Natural Earth III clouds (Tom Patterson)', url: 'https://www.shadedrelief.com/natural3/' }],
 ];
 
 /** Who a source is, under one name per provider. */
