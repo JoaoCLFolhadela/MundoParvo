@@ -703,7 +703,7 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       {c.heritage && (
         <Fold title="World Heritage">
-          <p className="heritage-intro">{c.heritage.total} UNESCO sites · the most visited</p>
+          <p className="heritage-intro">{c.heritage.total ? `${c.heritage.total} UNESCO sites · the most visited` : 'The best-known sites'}</p>
           <div className="heritage-grid">
             {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} {...card(h.name)} />)}
           </div>

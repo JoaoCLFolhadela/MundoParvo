@@ -20,8 +20,8 @@ export function addNational(indicators, table) {
 
 /** Series that are simply wrong for a place: key → ISO3 → the right figure, used for every year. */
 const WRONG = {
-  // The World Bank's figure takes in the sea
-  area: { MCO: { value: 2.08, year: 2025, name: 'IMSEE, Monaco in Figures 2026', url: 'https://www.imsee.mc' } },
+  // The World Bank's figure takes in the sea (Monaco) and Kosovo, which has its own ledger (Serbia)
+  area: { SRB: { value: 77474, year: 2025, name: 'CIA World Factbook', url: 'https://www.cia.gov/the-world-factbook/countries/serbia/' }, MCO: { value: 2.08, year: 2025, name: 'IMSEE, Monaco in Figures 2026', url: 'https://www.imsee.mc' } },
 };
 /** Figures that are plainly mistaken: key → ISO3 → the years left out. */
 const DROPPED = {

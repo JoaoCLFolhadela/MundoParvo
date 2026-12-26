@@ -32,7 +32,7 @@ const ALIASES: Record<string, string[]> = {
   '104': ['Burma'], '132': ['Cape Verde'], '180': ['Democratic Republic of the Congo', 'DRC', 'Zaire'],
   '203': ['Czech Republic'], '384': ['Ivory Coast'], '528': ['Holland'], '626': ['East Timor'], '748': ['Swaziland'],
   '784': ['UAE', 'Emirates'], '792': ['Türkiye'], '826': ['UK', 'Great Britain', 'England', 'Scotland', 'Wales'],
-  '840': ['USA', 'US', 'America'],
+  '840': ['USA', 'US', 'America'], '983': ['Kosova'],
 };
 
 export const slugify = (text: string) => plain(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

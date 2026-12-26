@@ -22,7 +22,7 @@ const cities = geo.features
       p: p.pop_max,
       c: p.adm0cap === 1 ? 1 : 0, // national capital
       r: p.scalerank, // 0 = most important
-      a: p.adm0_a3, // country, so no city shows before its own capital
+      a: p.adm0_a3 === 'KOS' ? 'XKX' : p.adm0_a3, // country, so no city shows before its own capital
     };
   })
   .filter((c) => c.c === 1 || c.p >= 300_000)
