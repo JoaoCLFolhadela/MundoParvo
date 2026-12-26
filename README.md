@@ -67,8 +67,8 @@ change, `-- --geo` for cities, time zones and sea zones, `-- --density` for the 
 `.cache/refresh-report.md`; exit code 0 is clean, 2 means some source was kept old, 1 means the check failed.
 
 It does not research anything: hand-written ledger rows, notes, leaders, companies, laws, photos, curiosities and
-map pins stay as they are. The **Refresh data** workflow on GitHub runs it on demand and opens a pull request;
-its weekly schedule is written but commented out.
+map pins stay as they are. The **Refresh data** workflow on GitHub runs it every Monday, or on demand, and
+opens a pull request. Nothing reaches the site until that is merged.
 
 ## Deploy
 
@@ -140,7 +140,10 @@ Exceptions (Dec 2026):
 1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
 2. Fill `meta.ts`; set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
    A folder made the old way (everything in `index.ts`) is converted by `node scripts/split-meta.mjs`.
-4. Run `npm run check` until it reports that the country matches the ledger template.
+3. Check its national statistics office for figures newer than the downloaded ones (same definition, no
+   forecasts) and add them to `scripts/newer.json`, with the year, source name and link.
+4. Run `npm run refresh`, which downloads the figures and writes the country's `shared.ts`.
+5. Run `npm run check` until it reports that the country matches the ledger template.
 
 ## Ideas for next steps
 

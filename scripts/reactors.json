@@ -1,0 +1,143 @@
+{
+ "asOf": "2026-12",
+ "sites": {
+  "BEL": {
+   "Doel": {
+    "op": 1,
+    "uc": 0
+   },
+   "Tihange": {
+    "op": 1,
+    "uc": 0
+   }
+  },
+  "CAN": {
+   "Pickering": {
+    "op": 4,
+    "uc": 0
+   }
+  },
+  "CHN": {
+   "Changjiang": {
+    "op": 3,
+    "uc": 2
+   },
+   "Fangchenggang": {
+    "op": 4,
+    "uc": 0
+   },
+   "Haiyang": {
+    "op": 2,
+    "uc": 3
+   },
+   "Ningde": {
+    "op": 4,
+    "uc": 2
+   },
+   "Shidao Bay": {
+    "op": 3,
+    "uc": 2
+   },
+   "CAP1400": {
+    "op": 0,
+    "uc": 0
+   },
+   "CEFR": {
+    "op": 0,
+    "uc": 0
+   },
+   "Taishan": {
+    "op": 2,
+    "uc": 1
+   },
+   "Tianwan": {
+    "op": 7,
+    "uc": 1
+   },
+   "Zhangzhou": {
+    "op": 2,
+    "uc": 2
+   },
+   "Taipingling": {
+    "op": 2,
+    "uc": 2
+   },
+   "Sanaocun": {
+    "op": 2,
+    "uc": 2
+   },
+   "Xudabu": {
+    "op": 0,
+    "uc": 4
+   }
+  },
+  "FRA": {
+   "Flamanville": {
+    "op": 3,
+    "uc": 0
+   }
+  },
+  "IND": {
+   "Kaiga": {
+    "op": 4,
+    "uc": 2
+   },
+   "Kakrapar": {
+    "op": 4,
+    "uc": 0
+   },
+   "Rajasthan": {
+    "op": 6,
+    "uc": 1
+   },
+   "Kalpakkam": {
+    "op": 2,
+    "uc": 1
+   },
+   "Tarapur": {
+    "op": 4,
+    "uc": 0
+   }
+  },
+  "JPN": {
+   "Shimane": {
+    "op": 1,
+    "uc": 1
+   },
+   "Onagawa": {
+    "op": 1,
+    "uc": 0,
+    "x": 141.4997,
+    "y": 38.4011
+   },
+   "Kashiwazaki-Kariwa": {
+    "op": 1,
+    "uc": 0,
+    "x": 138.6017,
+    "y": 37.4283
+   }
+  },
+  "RUS": {
+   "Bilibino": {
+    "op": 0,
+    "uc": 0
+   }
+  },
+  "UKR": {
+   "Khmelnitski": {
+    "op": 2,
+    "uc": 4
+   },
+   "Zaporozhye": {
+    "op": 0,
+    "uc": 0
+   }
+  },
+  "USA": {
+   "Vogtle": {
+    "op": 4,
+    "uc": 0
+   }
+  }
+ }
+}

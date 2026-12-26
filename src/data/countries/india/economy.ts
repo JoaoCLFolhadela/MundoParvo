@@ -42,7 +42,7 @@ shared['Budget balance'],
 { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents.' },
 shared['CO2 per capita'],
 { label: "Top power source", value: "Coal, 74.5%", year: "2024", note: "Hydro is next with 7.7%, then solar with 7.0%.", confidence: "official", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
-{ label: "Nuclear reactors", value: "25 reactors", year: "2025", note: "In operation at seven plants in April 2025.", confidence: "estimate", source: {"name": "Wikipedia: Nuclear power in India", "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_India"} },
+{ label: "Nuclear reactors", value: "24 reactors", year: "2026", note: "In operation at seven plants in December 2026.", confidence: "estimate", source: {"name": "World Nuclear Association: India", "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/india"} },
 { ...shared['Power imports'], note: 'Sells power to neighbours such as Bangladesh and Nepal, and buys mainly from Bhutan.' },
 ], bars: [
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },

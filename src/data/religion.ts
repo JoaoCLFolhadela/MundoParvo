@@ -1,8 +1,10 @@
+import { loadAllCountries } from './index';
 import type { ReligionIconId } from './types';
 
 /**
  * God mode "Faiths" map mode: each country painted in the colour of its largest religious group,
- * deeper where that group holds more of the people. Shares from `npm run religion` (Pew, 2020).
+ * deeper where that group holds more of the people. Charted lands use their ledger's shares; the rest
+ * `npm run religion` (Pew, 2020).
  */
 
 export type Faith = 'christian' | 'muslim' | 'unaffiliated' | 'hindu' | 'buddhist' | 'jewish' | 'other';
@@ -36,9 +38,39 @@ export interface ReligionData {
   countries: Record<string, Record<Faith, number>>;
 }
 
+/** Which group a ledger's slice belongs to; answers that name no faith ("Not stated") belong to none. */
+export function faithOf(label: string): Faith | undefined {
+  if (/no religion|^none|no church|no community/i.test(label)) return 'unaffiliated';
+  if (/not stated|^unspecified|declined|no answer|undeclared|believer|church not named/i.test(label)) return undefined;
+  if (/muslim|bektashi/i.test(label)) return 'muslim';
+  if (/hindu/i.test(label)) return 'hindu';
+  if (/buddhist/i.test(label)) return 'buddhist';
+  if (/jewish/i.test(label)) return 'jewish';
+  // "Other religions" before the churches, which include "Other Christian"
+  if (/^other(?! christian| churches)/i.test(label)) return 'other';
+  if (/christian|catholic|protestant|orthodox|lutheran|calvinist|church/i.test(label)) return 'christian';
+  return 'other';
+}
+
+/** A charted land's shares are its ledger's own, so the map and the ledger give one figure. */
+async function withLedgers(data: ReligionData): Promise<ReligionData> {
+  const countries = { ...data.countries };
+  for (const c of await loadAllCountries()) {
+    const bar = c.population.flatMap((s) => s.bars ?? []).find((b) => b.title === 'Religion' && b.segments.length);
+    if (!bar) continue;
+    const shares = Object.fromEntries(FAITHS.map((f) => [f.id, 0])) as Record<Faith, number>;
+    for (const slice of bar.segments) {
+      const faith = faithOf(slice.label);
+      if (faith) shares[faith] = Math.round((shares[faith] + slice.value) * 10) / 10;
+    }
+    countries[c.iso3] = shares;
+  }
+  return { ...data, countries };
+}
+
 let cache: Promise<ReligionData | null> | null = null;
 export function loadReligion(): Promise<ReligionData | null> {
-  cache ??= import('./generated/religion.json').then((m) => m.default as unknown as ReligionData).catch(() => null);
+  cache ??= import('./generated/religion.json').then((m) => withLedgers(m.default as unknown as ReligionData)).catch(() => null);
   return cache;
 }
 
