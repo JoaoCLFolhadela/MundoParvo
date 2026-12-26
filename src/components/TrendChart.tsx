@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { formatValue, type Point, type Unit } from '../data/indicators';
 import { EURO, type Money } from '../data/money';
 
@@ -10,7 +10,9 @@ export interface Line {
   dash?: string;
 }
 
-const H = 300;
+const H0 = 300;
+/** Same width as the phone rules in index.css. */
+const PHONE = '(max-width: 700px)';
 /** A phone draws on a narrower sheet, so the lettering stays readable, and leaves line names to the legend. */
 const WIDE = { W: 640, M: { top: 16, right: 96, bottom: 28, left: 58 } };
 const NARROW = { W: 380, M: { top: 16, right: 12, bottom: 28, left: 58 } };
@@ -38,6 +40,19 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
   const [hoverYear, setHoverYear] = useState<number | null>(null);
   const [narrow] = useState(() => window.matchMedia('(max-width: 560px), (min-width: 801px) and (max-width: 950px)').matches);
   const { W, M } = narrow ? NARROW : WIDE;
+  // On a phone the chart takes whatever height the window has left, so all of it shows without scrolling
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [fit, setFit] = useState(H0);
+  useEffect(() => {
+    if (!box || !window.matchMedia(PHONE).matches) return;
+    const seen = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      if (width && height) setFit(Math.round((W * height) / width));
+    });
+    seen.observe(box);
+    return () => seen.disconnect();
+  }, [box, W]);
+  const H = fit;
 
   const geo = useMemo(() => {
     const all = lines.flatMap((l) => l.points);
@@ -55,7 +70,7 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
     const sx = (y: number) => M.left + ((y - x0) / (x1 - x0 || 1)) * (W - M.left - M.right);
     const sy = (v: number) => H - M.bottom - ((v - y0) / (y1 - y0 || 1)) * (H - M.top - M.bottom);
     return { x0, x1, ticks, sx, sy };
-  }, [lines, unit, W, M]);
+  }, [lines, unit, W, H, M]);
 
   if (!geo) return <p className="intro">No data for this indicator.</p>;
   const { x0, x1, ticks, sx, sy } = geo;
@@ -85,7 +100,7 @@ export function TrendChart({ lines: euroLines, unit, money = EURO }: { lines: Li
     : [];
 
   return (
-    <div className="trend-chart">
+    <div className="trend-chart" ref={setBox}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Trend chart">
         {ticks.map((t) => (
           <g key={t}>

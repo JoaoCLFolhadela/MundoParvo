@@ -39,10 +39,10 @@ export function useSeaZones(enabled = true): SeaZones | null {
 }
 
 /** Rank by area among sovereign states (1 = largest). */
-export function seaZoneRank(zones: SeaZones, iso3: string): { rank: number; of: number } | null {
+export function seaZoneRank(zones: SeaZones, iso3: string, uncounted: ReadonlySet<string>): { rank: number; of: number } | null {
   const mine = zones[iso3];
-  if (!mine?.sov) return null;
-  const states = Object.values(zones).filter((z) => z.sov);
+  if (!mine?.sov || uncounted.has(iso3)) return null;
+  const states = Object.entries(zones).flatMap(([id, z]) => (z.sov && !uncounted.has(id) ? [z] : []));
   return { rank: 1 + states.filter((z) => z.km2 > mine.km2).length, of: states.length };
 }
 
@@ -57,12 +57,12 @@ export interface Realm {
   overseas: number;
   /** 0 for landlocked states */
   sea: number;
-  rank: number;
-  of: number;
+  /** Missing for a state left out of rankings */
+  rank?: { rank: number; of: number };
 }
 
 /** A state's realm: its land, its territories' land and its sea zone, ranked among all states. `land` is km² by ISO3. */
-export function realmOf(zones: SeaZones, land: (iso3: string) => number | undefined, iso3: string): Realm | null {
+export function realmOf(zones: SeaZones, land: (iso3: string) => number | undefined, iso3: string, uncounted: ReadonlySet<string>): Realm | null {
   const overseas = (id: string) => (TERRITORIES[id] ?? []).reduce((sum, t) => sum + (land(t) ?? 0), 0);
   const total = (id: string) => {
     const own = land(id);
@@ -71,9 +71,10 @@ export function realmOf(zones: SeaZones, land: (iso3: string) => number | undefi
   const states = [...Object.keys(zones).filter((id) => zones[id].sov), ...LANDLOCKED].filter((id) => land(id) !== undefined);
   const mine = total(iso3);
   if (mine === undefined || !states.includes(iso3)) return null;
+  const ranked = states.filter((id) => !uncounted.has(id));
   return {
     overseas: overseas(iso3), sea: zones[iso3]?.km2 ?? 0,
-    rank: 1 + states.filter((id) => total(id)! > mine).length, of: states.length,
+    rank: uncounted.has(iso3) ? undefined : { rank: 1 + ranked.filter((id) => total(id)! > mine).length, of: ranked.length },
   };
 }
 

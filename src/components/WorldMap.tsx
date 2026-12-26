@@ -21,6 +21,7 @@ import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { useUncounted } from '../hooks/useUncounted';
 import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
 import { CompareBar, CompareKey } from './CompareBar';
@@ -220,12 +221,13 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
   const iso3 = NUMERIC_TO_ISO3[hover.id];
   // Who the land is (flag, name, capital, people), plus one line for the map on show:
   // GDP per capita on the plain map, the layer's own value in God mode
-  const pop = data && iso3 && mode !== 'population' ? glance(data, 'population', iso3) : null;
-  const gdp = data && iso3 && mode === 'political' ? glance(data, 'gdpPerCapita', iso3) : null;
+  const uncounted = useUncounted();
+  const pop = data && iso3 && mode !== 'population' ? glance(data, 'population', iso3, uncounted) : null;
+  const gdp = data && iso3 && mode === 'political' ? glance(data, 'gdpPerCapita', iso3, uncounted) : null;
   const energy = useEnergy();
-  const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3) : null;
-  const m2 = data && iso3 && second ? glance(data, second.layer, iso3) : null;
-  const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3) : null;
+  const m = data && iso3 && (!CUSTOM_MODES.has(mode) || mode === 'zones') ? glance(data, mode === 'zones' ? 'timezones' : layer, iso3, uncounted) : null;
+  const m2 = data && iso3 && second ? glance(data, second.layer, iso3, uncounted) : null;
+  const area = data && iso3 && mode === 'density' ? glance(data, 'area', iso3, uncounted) : null;
   const mix = iso3 && mode === 'powerMix' ? energy?.mix.countries[iso3] : undefined;
   const nuclear = iso3 && mode === 'reactors' && energy ? nuclearCount(energy, iso3) : null;
   // Charted lands: show the ledger's own figures, so the card always matches the panel

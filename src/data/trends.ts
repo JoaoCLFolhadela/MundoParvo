@@ -9,7 +9,7 @@ import { useIndicators } from '../hooks/useIndicators';
  */
 interface Extra {
   indicators: Record<string, Indicator>;
-  /** European Union lines for series the snapshot holds without one */
+  /** European Union lines for series the snapshot holds without one, or only in part: these replace it */
   eu: Record<string, Point[] | undefined>;
 }
 
@@ -65,7 +65,7 @@ export function useTrendData(): IndicatorData | null | undefined {
     const indicators = { ...base.indicators, ...extra?.indicators };
     for (const [key, points] of Object.entries(extra?.eu ?? {})) {
       const ind = indicators[key];
-      if (ind && points && !ind.series.EUU) indicators[key] = { ...ind, series: { ...ind.series, EUU: points } };
+      if (ind && points) indicators[key] = { ...ind, series: { ...ind.series, EUU: points } };
     }
     if (zones) indicators.seaZone = seaZoneIndicator(zones);
     return { ...base, indicators };
