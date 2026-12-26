@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { SwayingEarth } from './components/SwayingEarth';
 import { WorldMap } from './components/WorldMap';
 import { CountryPanel } from './components/CountryPanel';
 import { TrendsWindow } from './components/TrendsWindow';
@@ -117,8 +118,14 @@ export default function App() {
         <div className="title">
           {/* Both are always there, so the Sun is at the same point of its lap when one fades into the other */}
           <h1 className="wordmark">
-            <picture><source media={PHONE} srcSet={wordmarkPhone} /><img src={wordmark} alt="Mundo Parvo" /></picture>
-            <picture className="wordmark-space"><source media={PHONE} srcSet={wordmarkPhoneSpace} /><img src={wordmarkSpace} alt="" /></picture>
+            <span>
+              <picture><source media={PHONE} srcSet={wordmarkPhone} /><img src={wordmark} alt="Mundo Parvo" /></picture>
+              <SwayingEarth look="ivory" still={inSpace} />
+            </span>
+            <span className="wordmark-space">
+              <picture><source media={PHONE} srcSet={wordmarkPhoneSpace} /><img src={wordmarkSpace} alt="" /></picture>
+              <SwayingEarth look="moonlight" still={!inSpace} />
+            </span>
           </h1>
           <p className="tagline">
             <span>{inSpace ? 'Seen from space' : god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
