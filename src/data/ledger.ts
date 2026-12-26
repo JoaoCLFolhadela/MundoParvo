@@ -1,4 +1,4 @@
-import { latest, rankIn, type IndicatorData } from './indicators';
+import { latest, type IndicatorData, type IndicatorKey } from './indicators';
 import { formatKm2, isLandlocked, type SeaZones } from './eez';
 import { ledgerStats } from './ledgerStats';
 import type { CountryProfile, StatSection } from './types';
@@ -219,28 +219,48 @@ export function shownNumber(value: string): { n: number; half: number } | null {
 }
 
 /**
- * Ranked rows whose number does not belong to the rank beside it. The rank comes from the world series,
- * so the shown number must be that series' figure, or a national one close enough to hold the same rank.
+ * Ledger rows that a world series also carries (Trends, map layers, ranks). One number everywhere
+ * (CLAUDE.md), so the row must be that series' latest figure: the same number, for the same year.
  */
-export function checkRanks(c: CountryProfile, data: IndicatorData): string[] {
+const SERIES_ROWS: Record<string, IndicatorKey> = {
+  GDP: 'gdp', 'GDP per capita': 'gdpPerCapita', 'GDP growth': 'gdpGrowth', Unemployment: 'unemployment', Inflation: 'inflation',
+  Exports: 'exports', 'Public debt': 'debt', 'Budget balance': 'budgetBalance', 'Military spending': 'military',
+  'Education spending': 'education', 'Health spending': 'health', 'Power produced': 'power', 'Power per capita': 'powerPerPerson',
+  'Renewable electricity': 'renewableShare', 'Energy use per capita': 'energyPerPerson', 'CO2 per capita': 'co2',
+  'Power imports': 'powerImports', Population: 'population', 'Births minus deaths': 'naturalChange', 'Net migration': 'netMigration', 'Born abroad': 'bornAbroad', 'Median age': 'medianAge',
+  'Human Development Index': 'hdi', 'Life expectancy': 'lifeExpectancy', 'Minimum wage': 'minimumWage',
+  'At risk of poverty': 'poverty', 'Murder rate': 'murder', 'Rich–poor gap': 'gap', 'House price rise': 'housePrices',
+  Corruption: 'cleanGovernment', Area: 'area', 'Mean temperature': 'temperature', Rainfall: 'rain', 'Forest cover': 'forest',
+  'Agricultural land': 'farmland', 'Protected land': 'protected',
+};
+
+/** Ledger rows that show a different number (or year) from the series the app charts. `data` holds every series. */
+export function checkSeries(c: CountryProfile, data: IndicatorData): string[] {
   const out: string[] = [];
   for (const s of ledgerStats(c)) {
-    const series = s.indicator && data.indicators[s.indicator]?.series[c.iso3];
-    const last = series && latest(series);
-    if (!s.indicator || !last) continue;
+    const key = SERIES_ROWS[s.label] ?? s.indicator;
+    const last = key && latest(data.indicators[key]?.series[c.iso3]);
+    // A source too old for the ledger (scaffold-shared.mjs) says nothing about the country today
+    if (!key || !last || s.value === 'No comparable figure') continue;
     const [year, world] = last;
+    const use = `use shared['${s.label}']`;
     const shown = shownNumber(s.value);
-    if (!shown) {
-      out.push(`${s.label}: no number in "${s.value}" to rank`);
+    if (!shown || s.indicator !== key) {
+      out.push(`${s.label}: the app charts ${world} (${year}), so ${use}`);
       continue;
     }
+    // "Net exporter, 3.9% of use" is −3.9 in the series
+    const n = key === 'powerImports' && s.value.startsWith('Net exporter') ? -shown.n : shown.n;
     // The series figure itself, rounded for the ledger (series keep 4 significant digits)
-    if (Math.abs(shown.n - world) <= shown.half * 1.001 + Math.abs(world) * 0.0005) continue;
-    const swapped = { ...data.indicators[s.indicator], series: { ...data.indicators[s.indicator].series, [c.iso3]: [[year, shown.n] as [number, number]] } };
-    const rank = rankIn(data, s.indicator, c.iso3, year)?.rank;
-    const own = rankIn({ ...data, indicators: { [s.indicator]: swapped } }, s.indicator, c.iso3, year)?.rank;
-    if (rank !== own) out.push(`${s.label}: shows ${s.value} (would be ${own}) but is ranked ${rank} on ${world} (${year})`);
+    if (Math.abs(n - world) > shown.half * 1.001 + Math.abs(world) * 0.0005) out.push(`${s.label}: shows ${s.value}, the chart says ${world} (${year}), so ${use}`);
+    // Long-term averages and figures filled from another source carry their own period
+    else if (/^\d{4}$/.test(s.year ?? '') && Number(s.year) !== year && !data.indicators[key].fills?.[c.iso3]) out.push(`${s.label}: dated ${s.year}, the chart says ${year}`);
   }
+  // The age bar and the "Aged 65 and over" chart
+  const over = latest(data.indicators.over65?.series[c.iso3])?.[1];
+  const bar = c.population.flatMap((s) => s.bars ?? []).find((b) => b.title === 'Age structure');
+  const shown = bar?.segments.find((s) => s.label === '65+')?.value;
+  if (over !== undefined && shown !== undefined && Math.abs(shown - over) > 0.06) out.push(`Age structure: 65+ is ${shown}%, the chart says ${over}%, so use sharedCharts['Age structure']`);
   return out;
 }
 

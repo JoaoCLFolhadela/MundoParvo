@@ -1,22 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const MONSTAT_SILC_2025: Source = {
-  name: 'MONSTAT, Survey on Income and Living Conditions EU-SILC 2025 (preliminary)',
-  url: 'https://monstat.org/uploads/files/SILC/2025/RELEASE_Survey_on_Income_and_Living_Conditions_EU-SILC_2025.pdf',
-};
-const MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), 2026-S2',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
 const RESIDENCE: Source = {
   name: 'MINA news: Interior Minister Šaranović, 97,995 foreigners with granted residence (June 2026)',
   url: 'https://mina.news/en/article/saranovic-97.995-foreigners-with-granted-residence-in-montenegro',
@@ -34,24 +18,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. The 2023 census counted 623,633 people.' },
-      { label: 'Births minus deaths', value: '+512', year: '2025', confidence: 'official', note: '6,925 births and 6,413 deaths: births and deaths are almost level, down from +648 in 2024.', source: EUROSTAT_DEMO },
-      { label: 'Net migration', value: '−937', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): slightly more people leave than arrive. Foreigners with residence permits have grown fast, so other counts may differ.', source: EUROSTAT_DEMO },
-      { label: 'Median age', value: '40.4 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Births and deaths are almost level.' },
+      { ...shared['Net migration'], note: 'Slightly more people leave than arrive. The number of foreigners with residence permits has grown fast.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (18.0%) and 65+ (17.2%).',
-        segments: [
-          { label: 'Under 15', value: 18.0, color: '#7da64a' },
-          { label: '15–64', value: 64.8, color: '#c98b3a' },
-          { label: '65+', value: 17.2, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -60,9 +33,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€670 / month', year: '2026', confidence: 'official', note: 'Gross monthly minimum as published by Eurostat, the same in both halves of 2026.', source: MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross monthly minimum as published by Eurostat, the same in both halves of 2026.' },
       { label: 'Monthly pay', value: '€1,206', year: '2025', confidence: 'official', note: 'Average gross monthly earnings for 2025; net pay was €1,012. A mean, so most people earn less.', source: { name: 'MONSTAT, average earnings in 2025', url: 'https://www.monstat.org/eng/novosti.php?id=4285' } },
-      { label: 'At risk of poverty', value: '20.9%', year: '2025', confidence: 'official', note: 'Preliminary EU-SILC figure, up 0.9 points on 2024; the line is €4,868 a year for one person. Counting material deprivation and low work intensity too, 28.3% are at risk (AROPE).', source: MONSTAT_SILC_2025 },
+      shared['At risk of poverty'],
     ],
   },
   {

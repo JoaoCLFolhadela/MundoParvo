@@ -13,10 +13,6 @@ const WIKI_STOCKHOLM: Source = {
   name: 'Wikipedia: Stockholm (Observatorielunden station, SMHI 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Stockholm',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const SKOGSSTYRELSEN: Source = {
   name: 'Swedish Forest Agency / SLU National Forest Inventory: Swedish Statistical Yearbook of Forestry',
   url: 'https://www.slu.se/en/Collaborative-Centres-and-Projects/the-swedish-national-forest-inventory/',
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A long Nordic country on the Scandinavian peninsula: low, lake-studded plains and farmland in the south, vast forests in the middle and the Scandinavian mountains and Arctic tundra in the north-west.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 450,295 km² (410,335 km² of land and 39,960 km² of water). The fourth largest country in the EU.' },
+        { ...shared['Area'], note: 'The fourth largest country in the EU.' },
         {
           label: 'Neighbours',
           value: '2 countries',
@@ -93,22 +89,8 @@ export const geography: Geography = {
           note: 'The Gulf Stream keeps the south and the coast milder than other places at this latitude. The north (Lapland) has a subarctic climate and the mountains tundra.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '8.2 °C',
-          year: '1991–2020',
-          confidence: 'computed',
-          note: 'Average of the monthly mean daily highs and lows at Stockholm Observatory (11.3 and 5.0 °C). The national average is lower: Kiruna in the north is near −1.7 °C.',
-          source: WIKI_STOCKHOLM,
-        },
-        {
-          label: 'Rainfall',
-          value: '546 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Stockholm Observatory; most of Sweden gets 500 to 800 mm and the west and the mountains more.',
-          source: WIKI_STOCKHOLM,
-        },
+        { ...shared['Mean temperature'], note: 'The far north is much colder: Kiruna is near −1.7 °C.' },
+        { ...shared['Rainfall'], note: 'Most of Sweden gets 500 to 800 mm; the west and the mountains get more.' },
         {
           label: 'Record high',
           value: '38.0 °C',
@@ -158,7 +140,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Norway spruce',
@@ -166,22 +148,8 @@ export const geography: Geography = {
           note: 'Spruce and Scots pine each make roughly two-fifths of the standing timber volume, with birch a distant third. The two are close and the ranking was not re-checked against the latest inventory, hence the estimate.',
           source: SKOGSSTYRELSEN,
         },
-        {
-          label: 'Agricultural land',
-          value: '7.3%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 6.2% and permanent pasture 1.1% in the Factbook split. Other sources count a larger share, about 7.5% as arable and pasture in FAO terms.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '15.7%',
-          year: '2024',
-          confidence: 'official',
-          note: '70,442 km² under Natura 2000 or national protection, counted once. Includes national parks such as Sarek and Abisko.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with a little permanent pasture.' },
+        { ...shared['Protected land'], note: 'Includes national parks such as Sarek and Abisko.' },
       ],
       items: [
         { name: 'Timber', detail: 'Forestry is a pillar of exports: sawn wood, pulp and paper.' },

@@ -1,18 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 
 const EUROSTAT_GDP: Source = {
   name: 'Eurostat, GDP and main components (nama_10_gdp), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
-};
-const EUROSTAT_GDP_PC: Source = {
-  name: 'Eurostat, GDP per capita (nama_10_pc), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table',
-};
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, government deficit and debt (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
 };
 const FITCH_2025: Source = {
   name: 'Fitch Ratings via Austrian Federal Financing Agency (Jun 2025)',
@@ -45,63 +36,18 @@ const GND: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      {
-        label: 'GDP', indicator: 'gdp',
-        value: '€518 bn',
-        year: '2025',
-        confidence: 'official',
-        note: '€518,196 million at current prices (Eurostat, national accounts of Statistics Austria).',
-        source: EUROSTAT_GDP,
-      },
-      {
-        label: 'GDP per capita', indicator: 'gdpPerCapita',
-        value: '€56,300',
-        year: '2025',
-        confidence: 'official',
-        note: 'Eurostat figure at current prices per inhabitant.',
-        source: EUROSTAT_GDP_PC,
-      },
-      {
-        label: 'GDP growth', indicator: 'gdpGrowth',
-        value: '+0.7%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Volume change on 2024, after two years of contraction in 2023 and 2024.',
-        source: EUROSTAT_GDP,
-      },
-      { ...shared['Unemployment'], note: 'World Bank (ILO) figure. Eurostat gives 5.7% for ages 15 to 74. The national register of the Public Employment Service (AMS) counts jobless people differently and gives a higher rate.' },
-      { ...shared['Inflation'], note: 'World Bank figure, from the national price index. The harmonised EU index (HICP) gives 3.6%, well above the euro-area average, driven by services and food.' },
-      {
-        label: 'Exports', indicator: 'exports',
-        value: '54.9% of GDP',
-        year: '2025',
-        confidence: 'computed',
-        note: 'Goods and services: €284,344 million ÷ GDP of €518,196 million. Goods alone were €196.6 bn.',
-        source: EUROSTAT_GDP,
-      },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '80.7% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: '€418.4 billion of general government debt (Maastricht definition).',
-        source: EUROSTAT_GOV,
-      },
-      {
-        label: 'Budget balance',
-        value: '−4.1% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €21.4 bn. Above the EU 3% limit, so Austria is under the EU excessive deficit procedure.',
-        source: EUROSTAT_GOV,
-      },
+      { ...shared['GDP'], note: 'At current prices.' },
+      { ...shared['GDP per capita'], note: 'At current prices, per inhabitant.' },
+      { ...shared['GDP growth'], note: 'Volume change on 2024, after two years of contraction in 2023 and 2024.' },
+      shared['Unemployment'],
+      { ...shared['Inflation'], note: 'Well above the euro-area average, driven by services and food.' },
+      { ...shared['Exports'], note: 'Goods and services: €284,344 million ÷ GDP of €518,196 million. Goods alone were €196.6 bn.' },
+      shared['Public debt'],
+      { ...shared['Budget balance'], note: 'Above the EU 3% limit, so Austria is under the EU excessive deficit procedure.' },
       {
         label: 'Credit rating',
         value: 'AA',
@@ -161,38 +107,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '78.5 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Austria. 2025: 73.2 TWh, a dry year for hydro.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '8,603 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '86.2%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated. 2025: 83.6%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '33,980 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Austria.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -210,32 +128,10 @@ export const economy: StatSection[] = [
         note: 'The Zwentendorf plant was finished in 1978 but never started: a referendum that year voted against it. A 1999 law bans nuclear power.',
         source: GND,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 6.8 TWh in 2024 (9% of use). In 2025 Austria was a net importer of 2.6 TWh, 3.5% of the 75.8 TWh used.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 58.2, color: POWER.hydro },
-          { label: 'Wind', value: 11.6, color: POWER.wind },
-          { label: 'Solar', value: 10.4, color: POWER.solar },
-          { label: 'Gas', value: 9.6, color: POWER.gas },
-          { label: 'Bioenergy', value: 6.0, color: POWER.bio },
-          { label: 'Oil', value: 4.2, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

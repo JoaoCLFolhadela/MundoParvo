@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Ruled by the monsoon: hot, dry spring months, heavy summer rains and a mild winter.', stats: [
 { label: "Type", value: "Tropical savanna, Subtropical, Semi-arid", note: "Savanna over much of the peninsula, humid subtropical with dry winters in the north, semi-arid and desert in the west; mountain climates in the Himalayas.", confidence: "estimate", source: {"name": "Wikipedia: Climate of India", "url": "https://en.wikipedia.org/wiki/Climate_of_India"} },
-{ label: "Mean temperature", value: "24.94 °C", year: "1961–1990", note: "Average over the whole territory.", confidence: "estimate", source: {"name": "Wikipedia: List of countries by average yearly temperature", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature"} },
-{ label: "Rainfall", indicator: "rain", value: "1,083 mm", year: "2022", note: "Average annual rainfall over the whole country.", confidence: "official", source: {"name": "World Bank / FAO AQUASTAT: average precipitation in depth", "url": "https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=IN"} },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory.' },
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: "Record high", value: "51.0 °C", year: "2016", note: "Phalodi, Rajasthan, May 2016.", confidence: "official", source: {"name": "Wikipedia: Climate of India", "url": "https://en.wikipedia.org/wiki/Climate_of_India"} },
 { label: "Record low", value: "−45.0 °C", note: "Dras, Ladakh. Colder readings come from the Siachen Glacier area.", confidence: "estimate", source: {"name": "Wikipedia: Climate of India", "url": "https://en.wikipedia.org/wiki/Climate_of_India"} },
 { label: "Main hazard", value: "Floods", note: "Monsoon floods strike every year. Droughts, heatwaves, cyclones and earthquakes are also serious.", confidence: "estimate", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Share of land under forest, as reported to the UN." },
 { label: "Commonest tree", value: "No comparable figure", note: "No single national count on a comparable basis was found. Sal and teak are among the main forest trees.", confidence: "official" },
-{ label: "Agricultural land", value: "59.9%", year: "2024", note: "Share of land area, mostly cropland.", confidence: "official", source: {"name": "World Bank (AG.LND.AGRI.ZS)", "url": "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=IN"} },
-{ label: "Protected land", value: "7.7%", year: "2025", note: "Share of land under protection, as reported to international databases.", confidence: "official", source: {"name": "World Bank (ER.LND.PTLD.ZS)", "url": "https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=IN"} },
+{ ...shared['Agricultural land'], note: 'Share of land area, mostly cropland.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: "Coal", detail: "Among the largest reserves in the world, mainly in the east." },
 { name: "Iron ore", detail: "Large mines in Odisha, Chhattisgarh and Karnataka." },

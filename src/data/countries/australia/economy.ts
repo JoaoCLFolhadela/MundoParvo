@@ -1,8 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const FBO: Source = { name: 'Final Budget Outcome 2025-26, as reported by Mirage News', url: 'https://www.miragenews.com/final-budget-outcome-2025-26-1751225/' };
 const SP: Source = { name: 'Treasurer: S&P Global reaffirms AAA credit rating (6 Aug 2026)', url: 'https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/sp-global-reaffirms-aaa-credit-rating' };
 const RBA_AUD: Source = { name: 'Reserve Bank of Australia', url: 'https://www.rba.gov.au/' };
 const RBA_SNAPSHOT: Source = { name: 'World Bank sector shares, split with the Reserve Bank of Australia economy snapshot (8 Dec 2026)', url: 'https://rba.gov.au/snapshots/economy-composition-snapshot' };
@@ -11,7 +9,6 @@ const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy In
 const ASBFEO: Source = { name: 'ASBFEO, contribution to Australian GDP (from ABS Australian Industry 2023-24)', url: 'https://www.asbfeo.gov.au/small-business-data-portal/contribution-australian-gross-domestic-product' };
 
 const FX = 'Converted at 1.7538 Australian dollars per euro, the 2025 average.';
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
   {
@@ -20,11 +17,11 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'World Bank figure in euros at the average exchange rate of the year. Mining, finance and services are the biggest parts of the economy.' },
       { ...shared['GDP per capita'], note: 'GDP divided by residents, in euros. High by world standards, though growth per person has been weak in recent years.' },
       { ...shared['GDP growth'], note: 'Growth over 2025 after prices. Much of recent growth has come from more people rather than more output per person.' },
-      { ...shared['Unemployment'], note: 'International (ILO) measure for 2025. It rose during 2026 and reached 4.9% in October 2026 (SBS News).' },
-      { ...shared['Inflation'], note: 'Consumer prices, annual average for 2025. Prices picked up again in 2026 and the Reserve Bank raised interest rates several times.' },
+      { ...shared['Unemployment'], note: 'International (ILO) measure.' },
+      { ...shared['Inflation'], note: 'Consumer prices, annual average. The Reserve Bank raised interest rates several times in 2026.' },
       { ...shared['Exports'], note: 'Goods and services. A small share for a country of this size, but dominated by raw materials sold mostly to Asia.' },
       { ...shared['Public debt'], note: 'Gross debt of all levels of government (IMF), low compared with most rich countries.' },
-      { label: 'Budget balance', value: '−0.8% deficit', year: '2025-26', confidence: 'official', note: 'Federal government only, year to June 2026: a deficit of 22.3 billion Australian dollars (about €12.7 billion). The states run their own budgets and are not included.', source: FBO },
+      shared['Budget balance'],
       { label: 'Credit rating', value: 'AAA', year: '2026', confidence: 'official', note: 'The top grade from all three big agencies: S&P, Moody’s and Fitch all reaffirmed it in 2026 or late 2025, one of only a small group of countries with three top grades.', source: SP },
       { label: 'Currency', value: 'Australian dollar', note: `Written A$. Issued by the Reserve Bank of Australia. ${FX}`, confidence: 'official', source: RBA_AUD },
     ],
@@ -76,33 +73,17 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      { label: 'Power produced', indicator: 'power', value: '282 TWh', year: '2024', confidence: 'official', note: 'Electricity generated in a year. Coal still leads, but rooftop and large-scale solar are growing fast.', source: OWID },
-      { label: 'Power per capita', indicator: 'powerPerPerson', value: '10,540 kWh', year: '2024', confidence: 'computed', note: 'Electricity generated divided by residents.', source: OWID },
-      { label: 'Renewable electricity', indicator: 'renewableShare', value: '35.1%', year: '2024', confidence: 'official', note: 'Solar 17.8%, wind 11.6%, hydro 4.6% and bioenergy 1.1%. The government’s target is 82% renewable power by 2030.', source: OWID },
-      { label: 'Energy use per capita', indicator: 'energyPerPerson', value: '57,730 kWh', year: '2024', confidence: 'computed', note: 'All energy (power, heating, transport and industry) divided by residents. Long distances and energy-hungry industry keep it high.', source: { name: 'Our World in Data: energy use per person', url: 'https://ourworldindata.org/grapher/per-capita-energy-use' } },
+      { ...shared['Power produced'], note: 'Electricity generated in a year. Coal still leads, but rooftop and large-scale solar are growing fast.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Solar, wind, hydro and bioenergy. The government’s target is 82% renewable power by 2030.' },
+      { ...shared['Energy use per capita'], note: 'All energy (power, heating, transport and industry) divided by residents. Long distances and energy-hungry industry keep it high.' },
       { ...shared['CO2 per capita'] },
       { label: 'Top power source', value: 'Coal, 45.2%', year: '2024', confidence: 'official', note: 'Solar followed with 17.8% and gas with 17.4%. Coal’s share has been falling for years as old plants close.', source: OWID },
       { label: 'Nuclear reactors', value: 'None', year: '2026', confidence: 'official', note: 'Federal law bans nuclear power plants. The only reactor, at Lucas Heights in Sydney, is for research and medical isotopes.', source: { name: 'Wikipedia: Nuclear power in Australia', url: 'https://en.wikipedia.org/wiki/Nuclear_power_in_Australia' } },
-      { label: 'Power imports', value: 'None', year: '2024', confidence: 'computed', note: 'As an island continent it has no power lines to other countries. Western Australia’s grid is not even linked to the eastern states.', source: OWID },
+      { ...shared['Power imports'], note: 'As an island continent it has no power lines to other countries. Western Australia’s grid is not even linked to the eastern states.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Coal', value: 45.2, color: POWER.coal },
-          { label: 'Solar', value: 17.8, color: POWER.solar },
-          { label: 'Gas', value: 17.4, color: POWER.gas },
-          { label: 'Wind', value: 11.6, color: POWER.wind },
-          { label: 'Hydro', value: 4.6, color: POWER.hydro },
-          { label: 'Oil', value: 2.3, color: POWER.oil },
-          { label: 'Bioenergy', value: 1.1, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

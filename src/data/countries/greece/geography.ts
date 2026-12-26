@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Greece (downtown Athens, 1991–2020 normals from the Hellenic National Meteorological Service)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Greece',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FORESTS: Source = {
   name: 'Wikipedia: Forests of Greece',
   url: 'https://en.wikipedia.org/wiki/Forests_of_Greece',
@@ -32,7 +28,7 @@ export const geography: Geography = {
       intro:
         'A mountainous peninsula and some 6,000 islands and islets, of which about 227 are inhabited, between the Ionian, Aegean and Mediterranean seas. Four-fifths of the land is hills and mountains.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 131,957 km² (130,647 km² of land). About a fifth of the land is islands.' },
+        { ...shared['Area'], note: 'About a fifth of the land is islands.' },
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -96,22 +92,8 @@ export const geography: Geography = {
           note: 'Hot-summer Mediterranean on the coasts and islands; semi-arid in the south-east Aegean and Attica; colder, continental and alpine in the north and the high Pindus.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '19.2 °C',
-          year: '1991–2020',
-          confidence: 'computed',
-          note: 'Mean of the daily highs (23.3 °C) and lows (15.0 °C) in downtown Athens. Averages across the country run from about 4 °C on the highest peaks to about 22 °C on the south-east islands.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '433 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Yearly total in downtown Athens, mostly November to March. The west is far wetter, with up to about 2,500 mm in Epirus, and Crete’s dry south-east under 250 mm.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'Averages run from about 4 °C on the highest peaks to about 22 °C on the south-east islands.' },
+        { ...shared['Rainfall'], note: 'Mostly falls from November to March. The west is far wetter, with up to about 2,500 mm in Epirus, and Crete’s dry south-east gets under 250 mm.' },
         {
           label: 'Record high',
           value: '48.0 °C',
@@ -161,7 +143,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Oak',
@@ -169,22 +151,8 @@ export const geography: Geography = {
           note: 'Evergreen and deciduous oaks, with Aleppo pine, Black pine and fir in the mountains, make up the bulk of the forest. No single national ranking was found, hence the estimate; olive trees are the most important cultivated tree.',
           source: WIKI_FORESTS,
         },
-        {
-          label: 'Agricultural land',
-          value: '41.7%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 14.4%, permanent pasture 19.2%, permanent crops 8.0% (olives, grapes, fruit).',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '34.7%',
-          year: '2024',
-          confidence: 'official',
-          note: '45,865 km² under Natura 2000 or national protection, counted once: one of the highest shares in the EU.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Much is permanent pasture; olives, grapes and fruit are the main permanent crops.' },
+        { ...shared['Protected land'], note: 'One of the highest shares in the EU.' },
       ],
       items: [
         { name: 'Lignite', detail: 'Brown coal from Western Macedonia and Megalopolis fuelled power for decades, now being phased out.' },

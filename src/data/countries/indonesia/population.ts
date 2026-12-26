@@ -1,13 +1,13 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared["Population"], note: "World Bank mid-year figure. The fourth most populous country. More than half live on Java." },
-{"label": "Births minus deaths", "value": "+2,325,000", "year": "2024", "note": "Births of 15.8 and deaths of 7.6 per 1,000 people.", "confidence": "computed", "source": {"name": "World Bank birth and death rates", "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=ID"}},
+shared['Births minus deaths'],
 {"label": "Net migration", "value": "−40,000", "year": "2025", "note": "Slightly more people left than arrived. A modelled international figure.", "confidence": "estimate", "source": {"name": "World Bank / UN population figures", "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=ID"}},
-{"label": "Median age", "value": "31.8 years", "year": "2025", "note": "Half the people are older.", "confidence": "estimate", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
-], bars: [{"title": "Age structure", "year": "2025", "confidence": "estimate", "source": {"name": "World Bank, population by age group", "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ID"}, "note": "World Bank figures from UN projections.", "segments": [{"label": "Under 15", "value": 24.2, "color": "#7da64a"}, {"label": "15–64", "value": 68.3, "color": "#c98b3a"}, {"label": "65+", "value": 7.5, "color": "#8c3b2e"}]}] },
+{ ...shared['Median age'], note: 'Half the people are older.' },
+], bars: [{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' }] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared["Life expectancy"], note: "Average of men and women." },

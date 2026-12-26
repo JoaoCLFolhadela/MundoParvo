@@ -16,8 +16,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Four clear seasons: cold dry winters and hot, humid summers with a monsoon rainy season.', stats: [
 { label: 'Type', value: 'Continental, Subtropical', note: 'Continental in the north and inland; humid subtropical along the south coast and on Jeju.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of South Korea', url: 'https://en.wikipedia.org/wiki/Geography_of_South_Korea#Climate' } },
-{ label: 'Mean temperature', value: '12.5 °C', year: '1991–2020', note: 'Average over the whole country, computed from monthly reanalysis data.', confidence: 'computed', source: { name: 'Our World in Data: average surface temperature (Copernicus ERA5)', url: 'https://ourworldindata.org/grapher/average-monthly-surface-temperature' } },
-{ label: 'Rainfall', indicator: 'rain', value: '1,274 mm', year: '2022', note: 'Average annual rainfall; most falls in summer.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=KR' } },
+shared['Mean temperature'],
+{ ...shared['Rainfall'], note: 'Average annual rainfall; most falls in summer.' },
 { label: 'Record high', value: '42.5 °C', year: '2026', note: 'Yangsan, South Gyeongsang, on 2 August 2026.', confidence: 'official', source: { name: 'Al Jazeera: South Korea has hottest day on record', url: 'https://aljazeera.com/news/2026/8/2/south-korea-has-hottest-day-on-record-amid-extreme-weather-globally' } },
 { label: 'Record low', value: '−32.6 °C', year: '1981', note: 'Yangpyeong, January 1981.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of South Korea, weather records', url: 'https://en.wikipedia.org/wiki/Geography_of_South_Korea#Climate' } },
 { label: 'Main hazard', value: 'Typhoons', note: 'Typically one to three a year, bringing wind and floods. Heatwaves are a growing danger.', confidence: 'estimate', source: FB },
@@ -35,8 +35,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it was replanted after the Korean War.' },
 { label: 'Commonest tree', value: 'Korean red pine', note: 'The most widespread single species; oaks of several kinds together cover more.', confidence: 'estimate', source: { name: 'Wikipedia: Pinus densiflora', url: 'https://en.wikipedia.org/wiki/Pinus_densiflora' } },
-{ label: 'Agricultural land', value: '16.0%', year: '2024', note: 'Share of land area.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=KR' } },
-{ label: 'Protected land', value: '17.7%', year: '2025', note: 'Share of land under protection, as reported to international databases.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=KR' } },
+{ ...shared['Agricultural land'], note: 'Share of land area.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: 'Coal', detail: 'Small anthracite reserves, little mined today.' },
 { name: 'Tungsten', detail: 'Large deposits at Sangdong.' },

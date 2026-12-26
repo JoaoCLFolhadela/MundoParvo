@@ -35,8 +35,8 @@ or Eurostat if the IMF API refuses) into `src/data/generated/indicators.json`. T
 
 Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE_USE_ENV_PROXY=1 npm run data`).
 
-`npm run trends` (after `npm run data`) downloads the extra series only the trends window uses, such as
-budget balance, migration, median age and temperature.
+`npm run trends` (after `npm run data`) downloads the extra series: budget balance, migration, median age,
+temperature and others. The ledgers show these figures too.
 
 `npm run cities` downloads capitals and major cities (Natural Earth, public domain) into
 `src/data/generated/cities.json`; they appear on the map as you zoom in.
@@ -111,11 +111,29 @@ Lowest point, Longest river), plus the law topics, temperament axes and minimum 
 `npm run check` compares every country against it and runs before every build, so a country
 with a missing, extra or renamed row fails the build. Country-specific detail goes in a row's
 `note`, never in a new row. To add a row, add it to the template and fill it for every country.
-The check also compares every ranked number with the world series its rank comes from: if the shown
-number would earn a different rank, the build fails. Show the world figure (`npm run scaffold` writes it)
-and put a differing national figure in the `note`.
-Where Eurostat has a figure for every EU country (median age, citizenship, born abroad, firm
-size, protected land) prefer it, so countries compare like for like.
+The check also compares every row the app charts with its series: a different number or year fails the build.
+
+### One source per stat
+
+A stat shows the same number everywhere (ledger, overview, hover card, Trends, map layers, ranks), so a
+charted row is always `shared['Label']`, written by `npm run scaffold`, and its `note` never gives a second
+figure for the same thing. For each country:
+
+1. **The newest measured figure wins**, whatever its source. Forecasts and projections don't count, and it
+   must measure the same thing (same definition, same coverage).
+2. Between equally recent figures, the higher tier: Our World in Data; World Bank, IMF, UN, WHO; Eurostat,
+   OECD; national statistics offices; sources cited by Wikipedia.
+
+So one ranking can mix sources and years, and every country is ranked on its latest figure. Newer Eurostat
+figures are added by the fetch scripts; newer national ones are typed in `scripts/newer.json` and drop out
+by themselves once a series catches up. A country the main series lacks is filled the same way (`FILLS` in
+`fetch-indicators.mjs`, `fill` in `fetch-trends.mjs`).
+
+Exceptions (Dec 2026):
+
+- Net migration and born abroad are Eurostat's: the UN's worldwide figures differ widely from official counts.
+  They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
+- GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
 
 ### Adding a country
 

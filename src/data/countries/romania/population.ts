@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Romania, religions (2021 census)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 19,043,151 on 1 January 2025. The population has fallen by about 4 million since 1990, mostly through emigration.' },
-      { label: 'Births minus deaths', value: '−104,078', year: '2025', confidence: 'official', note: '134,238 births and 238,316 deaths. Deaths now outnumber births almost two to one.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+102,249', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): returning Romanians and workers from Asia outweigh those who leave. Total population still fell by 1,829.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '44.1 years', year: '2025', confidence: 'official', note: 'Half the people are older. Older than the EU average.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has been falling since 1990, mostly through emigration.' },
+      { ...shared['Births minus deaths'], note: 'Deaths now outnumber births almost two to one.' },
+      { ...shared['Net migration'], note: 'Returning Romanians and workers from Asia outweigh those who leave. Total population still fell by 1,829.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (15.4%) and 65+ (20.3%).',
-        segments: [
-          { label: 'Under 15', value: 15.4, color: '#7da64a' },
-          { label: '15–64', value: 64.3, color: '#c98b3a' },
-          { label: '65+', value: 20.3, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€825 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker from 1 July 2026, converted to euros by Eurostat (€795 in the first half). Among the lowest in the EU.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum for a full-time worker, from 1 July 2026. Among the lowest in the EU.' },
       { label: 'Monthly pay', value: '€1,735', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €20,818 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '18.4%', year: '2025', confidence: 'official', note: 'About 3.5 million people below 60% of median income. Counting social exclusion and material deprivation too, 27.4% are at risk (AROPE), among the highest shares in the EU.', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'About 3.5 million people below 60% of median income. Counting social exclusion and material deprivation too, 27.4% are at risk (AROPE), among the highest shares in the EU.' },
     ],
   },
   {
@@ -113,7 +82,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '369,000 (1.9%)', year: '2025', confidence: 'official', note: '368,670 foreign or stateless residents on 1 January 2025 (Eurostat). Few: Romania is mostly a country of emigration, with several million citizens abroad.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '1.17 M (6.2%)', year: '2025', confidence: 'official', note: '1,171,823 people were born outside Romania: 321,821 in another EU country, 850,002 elsewhere. Many are ethnic Romanians from Moldova or Ukraine, or returning emigrants, and hold Romanian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '1,171,823 people were born outside Romania: 321,821 in another EU country, 850,002 elsewhere. Many are ethnic Romanians from Moldova or Ukraine, or returning emigrants, and hold Romanian citizenship.' },
       { label: 'Largest foreign group', value: 'Ukrainians, 133,208', year: '2025', confidence: 'official', note: 'Ukrainian citizens, 0.7% of residents, most arrived after the 2022 invasion, many under temporary protection. Nepalis (30,874) and Sri Lankans (19,686) follow, working in hotels, construction and delivery.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

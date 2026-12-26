@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const BE_MIN_WAGE: Source = {
-  name: 'FPS Employment (Belgium): guaranteed average minimum monthly income from 1 July 2026',
-  url: 'https://employment.belgium.be/en/themes/international/posting/working-conditions-be-respected-case-posting-belgium/remuneration',
-};
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Belgium, religions',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 11,883,495 on 1 January 2025 and 11,955,308 on 1 January 2026.' },
-      { label: 'Births minus deaths', value: '−3,889', year: '2025', confidence: 'official', note: '109,095 births and 112,984 deaths: the first natural decrease in decades. Population growth comes from migration.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+75,702', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). Total population rose by 71,813.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '42.1 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 43.1, men 41.0.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Population growth comes from migration.' },
+      { ...shared['Net migration'], note: 'Total population rose by 71,813.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (16.1%) and 65+ (20.2%).',
-        segments: [
-          { label: 'Under 15', value: 16.1, color: '#7da64a' },
-          { label: '15–64', value: 63.7, color: '#c98b3a' },
-          { label: '65+', value: 20.2, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€2,234 / month', year: '2026', confidence: 'official', note: 'Gross national minimum income for a full-time adult worker from 1 July 2026 (€2,233.61), set by collective agreement.', source: BE_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum income for a full-time adult worker from 1 July 2026 (€2,233.61), set by collective agreement.' },
       { label: 'Monthly pay', value: '€5,165', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €61,984 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '10.9%', year: '2025', confidence: 'official', note: 'About 1.27 million people below 60% of median income. Counting social exclusion and material deprivation too, 16.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'About 1.27 million people below 60% of median income. Counting social exclusion and material deprivation too, 16.5% are at risk (AROPE).' },
     ],
   },
   {
@@ -115,7 +84,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '1.67 M (14.0%)', year: '2025', confidence: 'official', note: '1,668,807 citizens of other countries and stateless people on 1 January 2025. Naturalised Belgians and 21,296 of unknown nationality are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '2.40 M (20.2%)', year: '2025', confidence: 'official', note: '2,399,622 people were born outside Belgium: 959,986 in another EU country, 1,439,636 elsewhere. Many hold Belgian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '2,399,622 people were born outside Belgium: 959,986 in another EU country, 1,439,636 elsewhere. Many hold Belgian citizenship.' },
       { label: 'Largest foreign group', value: 'French, 182,417', year: '2025', confidence: 'official', note: 'French citizens, 1.5% of residents, ahead of Dutch and Italians. Moroccans (81,646) rank sixth among foreign citizens but are the largest group by birth outside the EU (248,950 born in Morocco).', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

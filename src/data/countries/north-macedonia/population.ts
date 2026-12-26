@@ -1,22 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2024: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mk.json',
@@ -38,24 +22,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 1,822,612 on 1 January 2025 and 1,819,074 on 1 January 2026; the 2021 census found 1,836,713 residents, 200,000 fewer than in 2002, and emigration continues.' },
-      { label: 'Births minus deaths', value: '−4,437', year: '2025', confidence: 'official', note: '15,850 births and 20,287 deaths: a natural decrease every year since 2017, with fertility far below replacement.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+899', year: '2025', confidence: 'official', note: 'Eurostat net migration including statistical adjustment (+505 in 2024). Official migration records capture few emigrants; the diaspora of about a million is much larger than the registered flow.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '42.1 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 43.3, men 40.9. Factbook estimate is 40.9.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has been shrinking since 2002, and emigration continues.' },
+      { ...shared['Births minus deaths'], note: 'A natural decrease every year since 2017, with fertility far below replacement.' },
+      { ...shared['Net migration'], note: 'Official migration records capture few emigrants. The diaspora of about a million is much larger than the registered flow.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (16.4%) and 65+ (18.6%).',
-        segments: [
-          { label: 'Under 15', value: 16.4, color: '#7da64a' },
-          { label: '15–64', value: 65.0, color: '#c98b3a' },
-          { label: '65+', value: 18.6, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -64,9 +37,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€624 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker: 38,507 denars in the second half of 2026 (Eurostat). The net minimum rose to 26,046 denars (about €420) on 1 March 2026; it is raised twice a year by indexation.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum for a full-time worker: 38,507 denars in the second half of 2026 (Eurostat). The net minimum rose to 26,046 denars (about €420) on 1 March 2026; it is raised twice a year by indexation.' },
       { label: 'Monthly pay', value: '€1,197', year: '2026', confidence: 'computed', note: 'Average gross wage per employee in September 2026, 73,940 denars, converted at 61.759 per euro (2025 average, World Bank). A single month, as no 2025 full-year figure was verified.', source: { name: 'State Statistical Office of North Macedonia, average gross wage, September 2026', url: 'https://www.stat.mk/en/stat/population-and-living-conditions/labour-market/average-monthly-gross-wage-paid-per-employee/average-monthly-gross-wage-paid-per-employee-september-2026/' } },
-      { label: 'At risk of poverty', value: '21.9%', year: '2024', confidence: 'official', note: 'People below 60% of national median equivalised income (Eurostat). One of the highest rates in Europe; the national poverty-line share was 21.8% in 2019 (Factbook).', source: EUROSTAT_POVERTY_2024 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income. One of the highest rates in Europe.' },
     ],
   },
   {

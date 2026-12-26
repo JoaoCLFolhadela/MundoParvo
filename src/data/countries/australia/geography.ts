@@ -2,7 +2,6 @@ import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook: Australia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json' };
-const BOM: Source = { name: 'Bureau of Meteorology, climate statements (1961–1990 average)', url: 'http://www.bom.gov.au/climate/' };
 const EXTREMES: Source = { name: 'Wikipedia: List of extreme temperatures in Australia', url: 'https://en.wikipedia.org/wiki/List_of_extreme_temperatures_in_Australia' };
 const SYDNEY: Source = { name: 'Wikipedia: Climate of Sydney (Observatory Hill, 1991–2020)', url: 'https://en.wikipedia.org/wiki/Climate_of_Sydney' };
 const SOFR: Source = { name: 'ABARES, Australia’s State of the Forests Report', url: 'https://www.agriculture.gov.au/abares/forestsaustralia/sofr' };
@@ -28,8 +27,8 @@ export const geography: Geography = {
       intro: 'The driest inhabited continent. Hot desert and dry plains fill the middle, the north has a wet and a dry season, and the populated south and east are milder.',
       stats: [
         { label: 'Type', value: 'Desert, Semi-arid, Subtropical', confidence: 'estimate', note: 'Köppen BW and BS across the interior, Cfa on the east coast; also tropical savanna in the north, Mediterranean in the south-west and oceanic in Tasmania and Victoria.', source: FACTBOOK },
-        { label: 'Mean temperature', value: '21.8 °C', year: '1961–1990', confidence: 'estimate', note: 'National average used by the Bureau of Meteorology as its baseline. Recent years have run well above it.', source: BOM },
-        { label: 'Rainfall', value: '534 mm', year: '2022', confidence: 'official', note: 'Long-term average over the whole country. The interior gets far less, the tropical north and Tasmania’s west far more.', source: { name: 'World Bank / FAO: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM' } },
+        shared['Mean temperature'],
+        { ...shared['Rainfall'], note: 'Long-term average over the whole country. The interior gets far less, the tropical north and Tasmania’s west far more.' },
         { label: 'Record high', value: '50.7 °C', year: '2022', confidence: 'official', note: 'Onslow, Western Australia, 13 January 2022, equalling Oodnadatta, South Australia, 2 January 1960.', source: EXTREMES },
         { label: 'Record low', value: '−23.0 °C', year: '1994', confidence: 'official', note: 'Charlotte Pass, New South Wales, in the Snowy Mountains, 29 June 1994.', source: EXTREMES },
         { label: 'Main hazard', value: 'Bushfires', confidence: 'estimate', note: 'Together with drought, floods and coastal cyclones. The 2019–20 “Black Summer” fires burned millions of hectares.', source: FACTBOOK },
@@ -53,8 +52,8 @@ export const geography: Geography = {
       stats: [
         { ...shared['Forest cover'], note: 'Mostly open eucalypt woodland in the north, east and south-west.' },
         { label: 'Commonest tree', value: 'Eucalypts', confidence: 'official', note: 'Eucalypt forests make up about three quarters of native forest; hundreds of species, often called gum trees. Acacia forests come next.', source: SOFR },
-        { label: 'Agricultural land', value: '47.3%', year: '2024', confidence: 'official', note: 'Most of it is rough grazing for cattle and sheep; only about 4% of the land is cropped.', source: { name: 'World Bank / FAO: agricultural land', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS' } },
-        { label: 'Protected land', value: '22%', year: '2025', confidence: 'official', note: 'National parks, reserves and Indigenous Protected Areas.', source: { name: 'Our World in Data: protected land', url: 'https://ourworldindata.org/grapher/terrestrial-protected-areas' } },
+        { ...shared['Agricultural land'], note: 'Most of it is rough grazing for cattle and sheep; only about 4% of the land is cropped.' },
+        { ...shared['Protected land'], note: 'National parks, reserves and Indigenous Protected Areas.' },
       ],
       items: [
         { name: 'Iron ore', detail: 'The Pilbara in Western Australia makes it the world’s biggest exporter.' },

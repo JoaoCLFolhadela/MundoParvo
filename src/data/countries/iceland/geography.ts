@@ -17,10 +17,6 @@ const WIKI_REYKJAVIK: Source = {
   name: 'Wikipedia: Reykjavík (climate table, Icelandic Met Office 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Reykjav%C3%ADk',
 };
-const EEA_PROTECTED: Source = {
-  name: 'European Environment Agency: Iceland, terrestrial protected areas (2024)',
-  url: 'https://www.eea.europa.eu/en/europe-environment-2025/countries/iceland/terrestrial-protected-areas',
-};
 
 export const geography: Geography = {
   sections: [
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A volcanic island in the North Atlantic, just south of the Arctic Circle, sitting on the ridge where the American and Eurasian plates pull apart. About one tenth of it is under ice.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 103,000 km² (100,250 km² of land and 2,750 km² of water). Glaciers cover about 10.2% of the land.' },
+        { ...shared['Area'], note: 'Glaciers cover about 10.2% of the land.' },
         {
           label: 'Neighbours',
           value: 'None by land',
@@ -93,22 +89,8 @@ export const geography: Geography = {
           note: 'Köppen Cfc on the south and west coasts; tundra (ET) in the highlands. Winters are mild for the latitude, summers are cool and damp.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '5.1 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Reykjavík, with highs of 14.9 °C in July and lows of −1.9 °C in February. The interior is colder.',
-          source: WIKI_REYKJAVIK,
-        },
-        {
-          label: 'Rainfall',
-          value: '876 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Reykjavík. The south coast receives over 2,000 mm and the north and interior far less.',
-          source: WIKI_REYKJAVIK,
-        },
+        { ...shared['Mean temperature'], note: 'The interior is colder than the coast.' },
+        { ...shared['Rainfall'], note: 'The south coast receives over 2,000 mm and the north and interior far less.' },
         {
           label: 'Record high',
           value: '30.5 °C',
@@ -158,7 +140,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'Native birch woods covered a quarter or more of the island at settlement in the 9th century; felling and sheep grazing stripped them. Reforestation is under way.' },
+        { ...shared['Forest cover'], note: 'Native birch woods covered much of the island at settlement in the 9th century; felling and sheep grazing stripped them. Reforestation is under way.' },
         {
           label: 'Commonest tree',
           value: 'Downy birch',
@@ -166,22 +148,8 @@ export const geography: Geography = {
           note: 'Betula pubescens forms the native woodland, with rowan and willow. Planted Siberian larch, Sitka spruce and lodgepole pine are growing in importance. No national tree-count ranking was checked, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '16.2%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 1.2%, permanent pasture 15%. Sheep graze on the highlands in summer and are rounded up in autumn.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '20%',
-          year: '2024',
-          confidence: 'official',
-          note: '20,675 km² under national parks, nature reserves and other protected areas, up from 12,366 km² in 2000.',
-          source: EEA_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Almost all permanent pasture. Sheep graze on the highlands in summer and are rounded up in autumn.' },
+        { ...shared['Protected land'], note: 'National parks, nature reserves and other protected areas, much expanded since 2000.' },
       ],
       items: [
         { name: 'Fish', detail: 'Cod, haddock, herring, capelin and mackerel from some of the world’s best-managed fisheries, with a quota system since 1984.' },

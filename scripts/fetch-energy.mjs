@@ -6,7 +6,8 @@
 //  - each country's latest electricity mix, by source,
 //  - nuclear power sites (operating and under construction) from GeoNuclearData (ODbL; from IAEA PRIS).
 // Run with: npm run energy   (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1 npm run energy)
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
+import { addNational } from './newer.mjs';
 
 const OUT = new URL('../src/data/generated/energy.json', import.meta.url);
 const FROM = 1985;
@@ -85,25 +86,15 @@ async function main() {
     const [, iso, year, v] = cells(line);
     if (/^[A-Z]{3}$/.test(iso ?? '') && Number(year) >= FROM && v !== '') (use.series[iso] ??= []).push([Number(year), round(v)]);
   }
-  // Drop thin trailing years (e.g. a new year only some countries have reported yet), so every
-  // country is ranked within the same, near-complete year
-  const cutYear = {};
-  for (const [key, ind] of Object.entries(indicators)) {
-    const perYear = {};
-    for (const s of Object.values(ind.series)) for (const [y] of s) perYear[y] = (perYear[y] ?? 0) + 1;
-    const most = Math.max(...Object.values(perYear));
-    cutYear[key] = Math.max(...Object.entries(perYear).filter(([, n]) => n >= most * 0.75).map(([y]) => Number(y)));
-    for (const [iso, s] of Object.entries(ind.series)) {
-      ind.series[iso] = s.filter(([y]) => y <= cutYear[key]).sort((a, b) => a[0] - b[0]);
-      if (!ind.series[iso].length) delete ind.series[iso];
-    }
-  }
+  // Each country keeps its newest year, however few have reported it
+  for (const ind of Object.values(indicators)) for (const s of Object.values(ind.series)) s.sort((a, b) => a[0] - b[0]);
   // The mix of the same year as "Power produced"
   for (const [iso, m] of Object.entries(mixByYear)) {
-    const y = Math.max(...Object.keys(m).map(Number).filter((y) => y <= cutYear.power));
+    const made = indicators.power.series[iso]?.at(-1)?.[0] ?? Infinity;
+    const y = Math.max(...Object.keys(m).map(Number).filter((y) => y <= made));
     if (Number.isFinite(y)) mix[iso] = { year: y, ...m[y] };
   }
-  console.log(`power: ${Object.keys(indicators.power.series).length} countries to ${cutYear.power}; energy use to ${cutYear.energyPerPerson}; mix: ${Object.keys(mix).length}`);
+  console.log(`power: ${Object.keys(indicators.power.series).length} countries; mix: ${Object.keys(mix).length}`);
 
   // --- Nuclear sites ---
   const csv = await (await get(COUNTRY_CODES)).text();
@@ -141,6 +132,8 @@ async function main() {
   const siteList = [...sites.values()].map(({ k, ...s }) => ({ ...s, x: round(s.x / k, 6), y: round(s.y / k, 6) }));
   const count = (f) => siteList.reduce((a, s) => a + s[f], 0);
   console.log(`nuclear: ${siteList.length} sites, ${count('op')} reactors operating, ${count('uc')} under construction (data to ${asOf.slice(0, 10)})`);
+
+  addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
 
   await mkdir(new URL('.', OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify({

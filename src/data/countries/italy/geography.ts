@@ -25,10 +25,6 @@ const WIKI_QUAKES: Source = {
   name: 'Wikipedia: List of earthquakes in Italy',
   url: 'https://en.wikipedia.org/wiki/List_of_earthquakes_in_Italy',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const INFC: Source = {
   name: 'Italian National Forest Inventory (INFC 2015), Carabinieri CUFA',
   url: 'https://www.inventarioforestale.org/',
@@ -41,7 +37,7 @@ export const geography: Geography = {
       intro:
         'A boot-shaped peninsula thrust into the Mediterranean, closed to the north by the Alps and split lengthwise by the Apennines, with Sicily and Sardinia, the two biggest islands in the sea.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 301,340 km² (294,140 km² of land), including Sicily and Sardinia.' },
+        { ...shared['Area'], note: 'Includes Sicily and Sardinia.' },
         {
           label: 'Neighbours',
           value: '6 countries',
@@ -105,22 +101,8 @@ export const geography: Geography = {
           note: 'Köppen Csa along the coasts and in the south. The Po valley is humid subtropical (Cfa) or oceanic (Cfb), and the Alps are alpine (ET, Dfc) above the tree line.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '16.4 °C',
-          year: '1991\u20132020',
-          confidence: 'estimate',
-          note: 'Daily mean at Rome (Urbe), the reference station. Milan is about 13 °C, Palermo 18 °C and Bolzano 12 °C.',
-          source: WIKI_ROME,
-        },
-        {
-          label: 'Rainfall',
-          value: '752 mm',
-          year: '1991\u20132020',
-          confidence: 'estimate',
-          note: 'Yearly average at Rome (Urbe); most falls from October to December and summers are dry. The eastern Alps and the Ligurian hills receive over 1,500 mm.',
-          source: WIKI_ROME,
-        },
+        { ...shared['Mean temperature'], note: 'Milan averages about 13 °C, Palermo 18 °C and Bolzano 12 °C.' },
+        { ...shared['Rainfall'], note: 'Summers are dry. The eastern Alps and the Ligurian hills receive over 1,500 mm.' },
         {
           label: 'Record high',
           value: '48.8 °C',
@@ -171,7 +153,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'World Bank figure; the national forest inventory counts 36.7% of the land as forest and other wooded land, and cover has been growing as farms are abandoned in the hills.' },
+        { ...shared['Forest cover'], note: 'Cover has been growing as farms are abandoned in the hills.' },
         {
           label: 'Commonest tree',
           value: 'Beech',
@@ -180,22 +162,8 @@ export const geography: Geography = {
           note: 'European beech is the commonest single species by volume in the Italian National Forest Inventory, ahead of Turkey oak, chestnut and holm oak. Species rankings differ by whether area or volume is counted, hence the estimate.',
           source: INFC,
         },
-        {
-          label: 'Agricultural land',
-          value: '44.3%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 24%, permanent crops 8.1% (vines, olives, orchards) and permanent pasture 12.2%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '21.5%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once, as reported by Eurostat.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land, permanent pasture, vines, olives and orchards.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once, as reported by Eurostat.' },
       ],
       items: [
         { name: 'Marble', detail: 'Carrara in the Apuan Alps has supplied white marble since Roman times, including Michelangelo\u2019s David.' },

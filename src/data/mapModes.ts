@@ -1,4 +1,4 @@
-import { latest, LOWER_IS_BETTER, type IndicatorData, type IndicatorKey } from './indicators';
+import { latest, latestValues, LOWER_IS_BETTER, type IndicatorData, type IndicatorKey } from './indicators';
 import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
 import type { SocietyKey } from './society';
 
@@ -182,10 +182,9 @@ export function glance(data: IndicatorData, key: string, iso3: string) {
   const trivia = isTrivia(key.split('/')[0]);
   let higher = 0;
   let of = 0;
-  for (const [iso, s] of Object.entries(ind.series)) {
-    if (!trivia && !(iso in data.countries)) continue;
-    const q = latest(s);
-    if (!q || q[0] !== p[0] || (trivia && q[1] === 0)) continue;
+  // Every country's latest figure, as in the ledger's rank
+  for (const q of trivia ? Object.values(ind.series).flatMap((s) => (latest(s) ? [latest(s)!] : [])) : latestValues(data, key).map((x) => [x.year, x.v] as const)) {
+    if (trivia && q[1] === 0) continue;
     of++;
     // Same order as the ledger's rank: for debt or murders, the lowest is 1st
     if (LOWER_IS_BETTER.has(key) ? q[1] < p[1] : q[1] > p[1]) higher++;

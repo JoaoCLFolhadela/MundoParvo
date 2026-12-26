@@ -9,7 +9,7 @@ import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
 import { ANTARCTICA_ID } from '../data/antarctica';
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
-import { ledgerStat } from '../data/ledgerStats';
+import { ledgerStat, ledgerStats } from '../data/ledgerStats';
 import { roundFigure } from '../data/round';
 import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
@@ -237,6 +237,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
     // People and wealth are rounded as on the ledger's overview cards
     return roundFigure(key, s ? convertText(s.value, money) : formatValue(value, unit, false, money));
   };
+  const creed = book?.population.flatMap((x) => x.bars ?? []).find((x) => x.title === 'Religion' && x.segments.length);
   const names = iso3 ? triviaNames(mode, iso3) : undefined;
   // Keep the card on screen near the right and bottom edges
   const left = Math.max(8, Math.min(hover.x + 14, window.innerWidth - 270));
@@ -275,13 +276,18 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
       )}
       {isSociety(mode) && <SocietyGlance k={mode} iso3={iso3} />}
       {mix && <MixGlance mix={mix} />}
-      {nuclear && <NuclearGlance {...nuclear} />}
-      {mode === 'religion' && faith && (
+      {nuclear && ready && <NuclearGlance {...nuclear} says={book ? ledgerStats(book).find((x) => x.label === 'Nuclear reactors')?.value : undefined} />}
+      {mode === 'religion' && faith && ready && (
         <div className="glance-mode glance-faith">
-          <span>Faith, 2020</span>
-          {faithsOf(faith).filter((f) => f.share >= 1).slice(0, 3).map((f) => (
-            <b key={f.id}><ReligionToken icon={f.icon} color={f.shades[1]} />{f.label} {Math.round(f.share)}%</b>
-          ))}
+          {/* A charted land shows its ledger's own shares (its census); the colour stays the 2020 world survey's */}
+          <span>{creed ? 'Faith' : 'Faith, 2020'}</span>
+          {creed
+            ? [...creed.segments].sort((x, y) => y.value - x.value).filter((f) => f.value >= 1).slice(0, 3).map((f) => (
+                <b key={f.label}>{f.icon && <ReligionToken icon={f.icon} color={f.color} />}{f.label} {Math.round(f.value)}%</b>
+              ))
+            : faithsOf(faith).filter((f) => f.share >= 1).slice(0, 3).map((f) => (
+                <b key={f.id}><ReligionToken icon={f.icon} color={f.shades[1]} />{f.label} {Math.round(f.share)}%</b>
+              ))}
         </div>
       )}
       {area && area.value > 0 && pop && (
@@ -2144,11 +2150,12 @@ function MixGlance({ mix }: { mix: Mix }) {
   );
 }
 
-function NuclearGlance({ op, uc, share }: { op: number; uc: number; share?: number }) {
+/** A charted land shows its ledger's count, which is newer than the map's list of sites. */
+function NuclearGlance({ op, uc, share, says }: { op: number; uc: number; share?: number; says?: string }) {
   return (
     <div className="glance-mode">
       <span>Nuclear reactors</span>
-      <b>{op ? `${op} working` : 'None working'}{uc ? `, ${uc} being built` : ''}</b>
+      <b>{says ?? `${op ? `${op} working` : 'None working'}${uc ? `, ${uc} being built` : ''}`}</b>
       {share !== undefined && share >= 0.5 && <small>{pct(share)} of its electricity</small>}
     </div>
   );

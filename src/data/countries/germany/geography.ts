@@ -1,11 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
-const DESTATIS_LAND: Source = {
-  name: 'Destatis, land use (31 Dec 2025)',
-  url: 'https://destatis.de/EN/Themes/Economic-Sectors-Enterprises/Agriculture-Forestry-Fisheries/Land-Use/Tables/areas-new.html',
-};
-
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
   url: 'https://www.indexmundi.com/Germany/geography_profile.html',
@@ -19,11 +14,6 @@ const DE_NEIGHBOURS: Source = {
 const RIVERS: Source = {
   name: 'kurz-mal-weg.de: Germany’s ten longest rivers',
   url: 'https://www.kurz-mal-weg.de/reisemagazin/reiseziele/zum-internationalen-tag-der-fluesse-die-zehn-laengsten-fliessgewaesser-deutschlands',
-};
-
-const DWD_2025: Source = {
-  name: 'DWD, Germany weather in 2025, via wetterdienst.de',
-  url: 'https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6430/deutschlandwetter-im-jahr-2025',
 };
 
 const RECORD_2026: Source = {
@@ -56,10 +46,6 @@ const BERLIN_9120: Source = {
   url: 'https://www.wetterkontor.de/de/klima/klima2.asp?land=de&stat=10384',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const THUENEN_BWI: Source = {
   name: 'Thünen Institute, National Forest Inventory 2022, press release (Oct 2024)',
   url: 'https://thuenen.de/media/ti/Newsroom/Presse/Pressemitteilungen/2024/2024-10-08_Bundeswaldinventur_2022/2024-10-08_PM_BWI.pdf',
@@ -72,15 +58,7 @@ export const geography: Geography = {
       intro:
         'The heart of Central Europe: from the North Sea and Baltic dunes to the Alps, with more neighbours than any other EU country.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '357,683 km²',
-          year: '2025',
-          confidence: 'official',
-          note: 'Land register area at 31 December 2025, including inland waters (8,246 km²).',
-          source: DESTATIS_LAND,
-        },
+        { ...shared['Area'], note: 'Including inland waters.' },
         {
           label: 'Neighbours',
           value: '9 countries',
@@ -147,22 +125,8 @@ export const geography: Geography = {
           note: 'Oceanic (Cfb) in the west, e.g. Cologne and Frankfurt; humid continental (Dfb) in the east and south, e.g. Berlin and Munich.',
           source: KOPPEN,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.1 °C',
-          year: '2025',
-          confidence: 'official',
-          note: '+0.8 °C above the 1991–2020 normal (9.3 °C), +1.9 °C above 1961–1990. Among the ten warmest years since 1881.',
-          source: DWD_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '655 mm',
-          year: '2025',
-          confidence: 'official',
-          note: 'About 17% below the 1991–2020 normal of 791 mm. Over 1,945 hours of sun, one of the five sunniest years since 1951.',
-          source: DWD_2025,
-        },
+        { ...shared['Mean temperature'], note: 'Among the ten warmest years since 1881.' },
+        shared['Rainfall'],
         {
           label: 'Record high',
           value: '41.8 °C',
@@ -213,7 +177,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'World Bank figure, close to the National Forest Inventory 2022 (11.5 million ha, about a third of the country). The land register counts less: 107,052 km², or 29.9%.' },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Pine',
@@ -222,22 +186,8 @@ export const geography: Geography = {
           note: '2.4 M ha. Pine overtook spruce (2.3 M ha), after storms, drought and bark beetles killed about 460,000 ha of spruce since 2012. The forest turned from a carbon sink into a source (2017–2022). Beech covers 16.6%, oak 11.5%.',
           source: THUENEN_BWI,
         },
-        {
-          label: 'Agricultural land',
-          value: '50.1%',
-          year: '2025',
-          confidence: 'official',
-          note: '179,295 km². Settlement and transport take another 14.3%.',
-          source: DESTATIS_LAND,
-        },
-        {
-          label: 'Protected land',
-          value: '39.1%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once; much of it is loosely protected landscape. Natura 2000 alone covers 15.5% (BMUV); nature reserves and national parks 4.6% (UBA, 2020).',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Settlement and transport take another 14.3% of the land.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once; much of it is loosely protected landscape.' },
       ],
       items: [
         { name: 'Lignite', detail: 'Open-pit mines in the Rhineland, Lusatia and around Leipzig; Germany is the EU’s largest coal producer.' },

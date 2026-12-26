@@ -1,11 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEFICIT: Source = {
-  name: 'Eurostat government deficit/surplus notification (Oct 2026), via Cyprus Mail',
-  url: 'https://cyprus-mail.com/2026/10/21/cyprus-records-eus-highest-government-surplus-at-3-6-per-cent-of-gdp',
-};
 const FITCH_2026: Source = {
   name: 'Cyprus Mail: Fitch upgrades Cyprus to A (Nov 2026)',
   url: 'https://cyprus-mail.com/2026/11/08/stronger-economy-squeezed-households-cyprus-faces-a-difficult-balancing-act',
@@ -35,7 +30,6 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
   {
@@ -47,15 +41,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure for the government-controlled area.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Mostly services: tourism, shipping and business services. Goods exports are small: ship fuel, medicines and halloumi lead.' },
-      { ...shared['Public debt'], note: 'Falling fast: debt was above 100% of GDP in 2020 and has been cut by surpluses and growth.' },
-      {
-        label: 'Budget balance',
-        value: '+3.6% surplus',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government surplus of €1.36 bn, the highest in the EU for 2025 (Eurostat, as reported in October 2026). Earlier reports gave 3.2% to 4.0% before revisions.',
-        source: EUROSTAT_DEFICIT,
-      },
+      { ...shared['Public debt'], note: 'Falling fast, cut by surpluses and growth.' },
+      { ...shared['Budget balance'], note: 'One of the highest surpluses in the EU for 2025.' },
       {
         label: 'Credit rating',
         value: 'A (Fitch)',
@@ -115,38 +102,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '5.79 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated on the island grid, which has no cable to any other country.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,263 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents, as Our World in Data counts them. Air conditioning and tourists lift use.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '24.0%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity from solar, wind and biomass. Rooftop solar and net metering have grown fast; cuts of output at midday are common.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '23,210 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy, mainly imported oil for power, ships, aircraft and cars, divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated on the island grid, which has no cable to any other country.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents, as Our World in Data counts them. Air conditioning and tourists lift use.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity from solar, wind and biomass. Rooftop solar and net metering have grown fast; cuts of output at midday are common.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy, mainly imported oil for power, ships, aircraft and cars, divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -164,30 +123,10 @@ export const economy: StatSection[] = [
         note: 'No nuclear plant has ever been built in Cyprus.',
         source: { name: 'World Nuclear Association: nuclear power by country', url: 'https://world-nuclear.org/nuclear-essentials/where-is-nuclear-power-used' },
       },
-      {
-        label: 'Power imports',
-        value: 'None',
-        year: '2024',
-        confidence: 'official',
-        note: 'The grid is an electrical island. A planned cable to Greece and Israel (Great Sea Interconnector) is delayed.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'The grid is an electrical island. A planned cable to Greece and Israel (Great Sea Interconnector) is delayed.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, rounded.',
-        segments: [
-          { label: 'Oil', value: 76.0, color: POWER.oil },
-          { label: 'Solar', value: 19.2, color: POWER.solar },
-          { label: 'Wind', value: 3.8, color: POWER.wind },
-          { label: 'Bioenergy', value: 1.0, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, rounded.' },
     ],
   },
   {

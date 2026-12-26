@@ -21,10 +21,6 @@ const WIKI_EXTREMES: Source = {
   name: 'Wikipedia: List of extreme temperatures in Spain',
   url: 'https://en.wikipedia.org/wiki/List_of_extreme_temperatures_in_Spain',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_VALENCIA: Source = {
   name: 'Wikipedia: 2024 Spanish floods',
   url: 'https://en.wikipedia.org/wiki/2024_Spanish_floods',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'Four-fifths of the Iberian Peninsula, a high, dry plateau ringed by mountains and coast, plus the Balearic and Canary Islands and two enclaves, Ceuta and Melilla, on the African shore.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 505,370 km² (498,980 km² of land), including the Balearic and Canary Islands, Ceuta and Melilla.' },
+        { ...shared['Area'], note: 'Includes the Balearic and Canary Islands, Ceuta and Melilla.' },
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Hot- and cool-summer Mediterranean over most of the country; semi-arid in the south-east, oceanic in Galicia and the Cantabrian north, subtropical in the Canaries.',
           source: WIKI_CLIMATE_ES,
         },
-        {
-          label: 'Mean temperature',
-          value: '15.4 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Average of the monthly means at Madrid–Retiro, the reference station on the central plateau. The coast is milder and the north cooler. Summer 2026 was reported as Spain’s hottest since 1961.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '416 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly total at Madrid–Retiro, almost none in July and August. Galicia and the Basque coast get over 1,000 mm; Almería gets under 250 mm.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'The coast is milder and the north cooler. Summer 2026 was reported as Spain’s hottest since 1961.' },
+        { ...shared['Rainfall'], note: 'Galicia and the Basque coast get over 1,000 mm; Almería gets under 250 mm.' },
         {
           label: 'Record high',
           value: '47.6 °C',
@@ -167,7 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Holm oak',
@@ -175,22 +157,8 @@ export const geography: Geography = {
           note: 'Holm oak (encina) shapes the dehesa pastures of the south-west and much of the Meseta; Aleppo and Scots pines lead among conifers. The ranking is from general forestry references, not the national forest inventory itself, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '49.6%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 23.0%, permanent pasture 19.8%, permanent crops 10.2%, among them olives, vines and citrus.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '28.1%',
-          year: '2024',
-          confidence: 'official',
-          note: '142,302 km² of land under Natura 2000 or national protection, counted once. Only part of the sea is protected (18.4% in 2023).',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land, permanent pasture and permanent crops, among them olives, vines and citrus.' },
+        { ...shared['Protected land'], note: '142,302 km² of land under Natura 2000 or national protection, counted once. Only part of the sea is protected (18.4% in 2023).' },
       ],
       items: [
         { name: 'Olives', detail: 'About a third of the world’s olive oil comes from Andalusia’s groves, especially around Jaén.' },

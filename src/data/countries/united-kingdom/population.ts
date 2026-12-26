@@ -1,21 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const ONS_MIDYEAR_2025: Source = {
-  name: 'ONS, population estimates for the UK, mid-2025 (Oct 2026)',
-  url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025',
-};
 const ONS_LTIM_2025: Source = {
   name: 'ONS, long-term international migration, provisional: year ending December 2025',
   url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingdecember2025',
-};
-const WB_AGE: Source = {
-  name: 'World Bank, World Development Indicators (population by age group)',
-  url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=GB',
-};
-const UNDP_HDR_2026: Source = {
-  name: 'UNDP Human Development Report 2026',
-  url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
 };
 const GOV_NLW_2026: Source = {
   name: 'GOV.UK, National Living Wage increases to £12.71 per hour',
@@ -42,24 +30,13 @@ export const population: StatSection[] = [
     {
       title: 'Census',
       stats: [
-        { label: 'Population', indicator: 'population', value: '69,483,900', year: '2025', confidence: 'official', note: 'Mid-2025: England 58.83 M, Scotland 5.55 M, Wales 3.18 M, Northern Ireland 1.93 M. Up 227,700 (+0.33%), the slowest growth since mid-2020. A provisional mid-2026 figure is 69.56 M.', source: ONS_MIDYEAR_2025 },
-        { label: 'Births minus deaths', value: '+4,900', year: '2025', confidence: 'official', note: 'Year to mid-2025: 652,400 births (the fewest in at least 43 years) minus 647,500 deaths. Provisional figures for the year to mid-2026 show deaths nearly equal to births again.', source: ONS_MIDYEAR_2025 },
-        { label: 'Net migration', value: '+171,000', year: '2025', confidence: 'official', note: 'Calendar year 2025, provisional, down from +331,000 in 2024. The newest figure is +77,000 for the year to June 2026.', source: ONS_LTIM_2025 },
-        { label: 'Median age', value: '40.9 years', year: '2025', confidence: 'official', note: 'Half the people are older. England 40.6, Wales 43.2, Scotland 43.1, Northern Ireland 40.6.', source: ONS_MIDYEAR_2025 },
+        shared['Population'],
+        shared['Births minus deaths'],
+        shared['Net migration'],
+        { ...shared['Median age'], note: 'Half the people are older.' },
       ],
       bars: [
-        {
-          title: 'Age structure',
-          year: '2025',
-          confidence: 'estimate',
-          source: WB_AGE,
-          note: 'World Bank figures based on UN estimates: ages 0–14 17.0%, 65 and over 19.7%; 15–64 is the remainder. ONS counts the under-16s as 17.9% in England and 16.5% in Wales.',
-          segments: [
-            { label: 'Under 15', value: 17.0, color: '#7da64a' },
-            { label: '15–64', value: 63.3, color: '#c98b3a' },
-            { label: '65+', value: 19.7, color: '#8c3b2e' },
-          ],
-        },
+        sharedCharts['Age structure'],
       ],
     },
     {
@@ -67,8 +44,8 @@ export const population: StatSection[] = [
       // Overall tier medallion (HDI × 100) leads the section
       livingTier: true,
       stats: [
-        { label: 'Human Development Index', indicator: 'hdi', value: '0.948', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-        { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. ONS life tables for 2022 to 2024: men 79.1, women 83.0.' },
+        { ...shared['Human Development Index'], note: 'Very high (UNDP HDR 2026).' },
+        shared['Life expectancy'],
         { label: 'Minimum wage', value: '€14.81 / hour', year: '2026', confidence: 'computed', note: '£12.71 an hour (National Living Wage, ages 21 and over, from 1 April 2026), converted at £0.858 per euro. Younger workers get lower rates.', source: GOV_NLW_2026 },
         { label: 'Monthly pay', value: '€4,516', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, £46,511 a year ÷ 12 (OECD, from national accounts), converted at £0.858 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
         { label: 'At risk of poverty', value: '16%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income before housing costs, in the year to March 2025 (up from 15%). After housing costs it is 20%. Unlike the EU, the UK is not covered by EU-SILC.', source: DWP_HBAI_2025 },

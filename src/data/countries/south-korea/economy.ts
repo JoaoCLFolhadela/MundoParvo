@@ -1,9 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' };
 
@@ -11,12 +7,12 @@ export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
 { ...shared['GDP'], note: 'World Bank figure in euros.' },
 { ...shared['GDP per capita'], note: 'GDP divided by population, in euros.' },
-{ ...shared['GDP growth'], note: 'Change in output after inflation. A chip boom lifted growth sharply in 2026.' },
+{ ...shared['GDP growth'], note: 'Change in output after inflation.' },
 { ...shared['Unemployment'], note: 'International measure, 2025 average.' },
 { ...shared['Inflation'], note: 'Consumer prices, annual average.' },
 { ...shared['Exports'], note: 'Goods and services. Semiconductors and cars lead.' },
 { ...shared['Public debt'], note: 'General government debt as measured by the IMF.' },
-{ label: 'Budget balance', value: '−3.9% deficit', year: '2025', note: 'The government’s “managed” balance, which leaves out social security funds: a deficit of 104.2 trillion won. Counting those funds the gap was smaller, 46.7 trillion won.', confidence: 'official', source: { name: 'Seoul Economic Daily: 2025 fiscal settlement', url: 'https://en.sedaily.com/finance/2026/04/06/national-debt-tops-1300-trillion-won-as-deficit-stays-above' } },
+shared['Budget balance'],
 { label: 'Credit rating', value: 'AA (S&P)', year: '2026', note: 'Third-highest grade, held since 2016 and confirmed in April 2026.', confidence: 'official', source: { name: 'Korea Times: S&P maintains Korea’s rating at AA', url: 'https://www.koreatimes.co.kr/economy/20260429/sp-maintains-koreas-rating-at-aa-with-stable-outlook' } },
 { label: 'Currency', value: 'Won', note: 'The Bank of Korea raised its key rate to 3.25% on 26 November 2026. Converted at 1,607 won per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Asiae: Bank of Korea base rate decision', url: 'https://view.asiae.co.kr/en/article/2026112610564805865' } },
 ] },
@@ -42,25 +38,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: 'Power produced', indicator: 'power', value: '625 TWh', year: '2025', note: 'Electricity generated.', confidence: 'official', source: OWID },
-{ label: 'Power per capita', indicator: 'powerPerPerson', value: '12,090 kWh', year: '2025', note: 'Electricity generated divided by residents.', confidence: 'computed', source: OWID },
-{ label: 'Renewable electricity', indicator: 'renewableShare', value: '10.4%', year: '2025', note: 'Low for a rich country; solar is the largest part.', confidence: 'official', source: OWID },
-{ label: 'Energy use per capita', indicator: 'energyPerPerson', value: '69,922 kWh', year: '2024', note: 'All primary energy (power, heating, transport and industry), divided by residents. Heavy industry pushes it up.', confidence: 'computed', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Low for a rich country; solar is the largest part.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Heavy industry pushes it up.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Coal, 31.1%', year: '2025', note: 'Nuclear follows with 29.6%, then gas with 27.9%.', confidence: 'official', source: OWID },
 { label: 'Nuclear reactors', value: '26 units', year: '2025', note: 'Count at the end of 2025. A further reactor, Saeul 3, started up in 2026.', confidence: 'estimate', source: { name: 'Wikipedia: Nuclear power in South Korea', url: 'https://en.wikipedia.org/wiki/Nuclear_power_in_South_Korea' } },
-{ label: 'Power imports', value: 'None', year: '2025', note: 'The grid has no links to other countries.', confidence: 'official', source: OWID },
+{ ...shared['Power imports'], note: 'The grid has no links to other countries.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2025', confidence: 'official', source: OWID, note: 'Share of electricity generated, by source.', segments: [
-{ label: 'Coal', value: 31.1, color: POWER.coal },
-{ label: 'Nuclear', value: 29.6, color: POWER.nuclear },
-{ label: 'Gas', value: 27.9, color: POWER.gas },
-{ label: 'Solar', value: 6.1, color: POWER.solar },
-{ label: 'Bioenergy', value: 3.2, color: POWER.bio },
-{ label: 'Oil', value: 1.0, color: POWER.oil },
-{ label: 'Hydro', value: 0.6, color: POWER.hydro },
-{ label: 'Wind', value: 0.6, color: POWER.wind },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: 'Samsung Electronics', initials: 'SE', color: '#1428a0', sector: 'Electronics and chips', figure: '€207.5 bn', figureLabel: 'revenue 2025', detail: 'Phones, memory chips and screens', note: 'Revenue 333.6 trillion won. Converted at 1,607 won per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'Wikipedia: Samsung Electronics', url: 'https://en.wikipedia.org/wiki/Samsung_Electronics' }, sourceName: 'Wikipedia: Samsung Electronics' },

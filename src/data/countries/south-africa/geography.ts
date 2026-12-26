@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Mostly dry and sunny, with summer rain in the east and winter rain around Cape Town.', stats: [
 { label: 'Type', value: 'Semi-arid, Subtropical, Mediterranean', note: 'Semi-arid (BS) over much of the interior and west, humid subtropical on the east coast, Mediterranean (Cs) in the southwest; there is also desert and cool highland.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of South Africa', url: 'https://en.wikipedia.org/wiki/Climate_of_South_Africa' } },
-{ label: 'Mean temperature', value: '18.23 °C', year: '1991–2020', note: 'Average over the whole territory.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', value: '495 mm', indicator: 'rain', year: '2022', note: 'Average annual rainfall over the whole country.', confidence: 'official', source: { name: 'World Bank: average precipitation in depth (AG.LND.PRCP.MM)', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=ZA' } },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory.' },
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: 'Record high', value: '48.8 °C', year: '1993', note: 'Vioolsdrif, Northern Cape, 3 January 1993.', confidence: 'estimate', source: { name: 'Wikipedia: List of weather records', url: 'https://en.wikipedia.org/wiki/List_of_weather_records' } },
 { label: 'Record low', value: '−20.1 °C', year: '2013', note: 'Buffelsfontein, near Molteno, Eastern Cape, August 2013.', confidence: 'estimate', source: { name: 'Wikipedia: List of weather records', url: 'https://en.wikipedia.org/wiki/List_of_weather_records' } },
 { label: 'Main hazard', value: 'Drought', note: 'Cape Town came close to running out of water in 2018. Floods also strike, badly in Durban in 2022.', confidence: 'estimate', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of the country is grassland, scrub and savanna.' },
 { label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
-{ label: 'Agricultural land', value: '79.4%', year: '2024', note: 'Share of land area, mostly grazing.', confidence: 'official', source: { name: 'World Bank: agricultural land (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=ZA' } },
-{ label: 'Protected land', value: '9.6%', year: '2025', note: 'Share of land under protection, as reported to international databases.', confidence: 'official', source: { name: 'World Bank: terrestrial protected areas (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=ZA' } },
+{ ...shared['Agricultural land'], note: 'Share of land area, mostly grazing.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: 'Platinum', detail: 'By far the largest producer in the world.' },
 { name: 'Gold', detail: 'The Witwatersrand fields built Johannesburg.' },

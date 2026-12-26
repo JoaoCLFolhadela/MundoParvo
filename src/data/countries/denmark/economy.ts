@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const MOODYS_2026: Source = {
   name: 'Danmarks Nationalbank: Moody’s credit opinion, Government of Denmark Aaa stable (20 Jan 2026)',
@@ -37,9 +31,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -51,14 +42,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Pharmaceuticals alone are a large share of goods exports.' },
       { ...shared['Public debt'], note: 'Among the lowest in the EU. The state runs surpluses in most years.' },
-      {
-        label: 'Budget balance',
-        value: '+2.9% surplus',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government surplus (Eurostat, ESA 2010): one of the few surpluses in the EU in 2025.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Budget balance'], note: 'One of the few surpluses in the EU in 2025.' },
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -119,38 +103,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '35.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Denmark; down from 53.4 TWh in 1996 as coal plants closed and imports grew.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,865 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '89.2%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wind, solar, biomass and hydro. Up from 3% in 1990, among the highest shares in the world.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '25,570 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Output fell as coal plants closed and imports grew.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro. Among the highest shares in the world.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -168,33 +124,10 @@ export const economy: StatSection[] = [
         note: 'Denmark has no nuclear power and has banned it since a 1985 parliamentary resolution; only small research reactors have run (Risø, closed). Politicians reopened the debate in the 2020s, but no reactor is planned.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '10% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 3.7 TWh of 38.8 TWh used. Denmark swaps power with Norway, Sweden and Germany: it exports when windy and imports hydro when still.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Denmark swaps power with Norway, Sweden and Germany: it exports when windy and imports hydro when still.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Wind', value: 58.2, color: POWER.wind },
-          { label: 'Bioenergy', value: 20.1, color: POWER.bio },
-          { label: 'Solar', value: 10.8, color: POWER.solar },
-          { label: 'Coal', value: 5.0, color: POWER.coal },
-          { label: 'Oil', value: 3.2, color: POWER.oil },
-          { label: 'Gas', value: 2.6, color: POWER.gas },
-          { label: 'Hydro', value: 0.1, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

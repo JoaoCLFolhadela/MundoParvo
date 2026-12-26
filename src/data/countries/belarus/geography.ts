@@ -17,10 +17,6 @@ const WIKI_GEO: Source = {
   name: 'Wikipedia: Geography of Belarus',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Belarus',
 };
-const WB_PROTECTED: Source = {
-  name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=BY',
-};
 
 export const geography: Geography = {
   sections: [
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A landlocked lowland of Eastern Europe: flat or gently rolling, with forests, 11,000 lakes and the great Pripyat marshes in the south, shaped by glaciers.',
       stats: [
-        { ...shared['Area'], note: 'Including 4,700 km² of inland water in the Factbook.' },
+        shared['Area'],
         { label: 'Neighbours', value: '5 countries', confidence: 'official', note: 'Russia, Ukraine, Poland, Lithuania and Latvia. Poland, Lithuania and Latvia are EU and NATO members, so the western border is also the EU’s eastern edge.', source: FACTBOOK },
         { label: 'Land border', value: '3,599 km', confidence: 'estimate', note: 'Russia 1,312 km; Ukraine 1,111 km; Lithuania 640 km; Poland 375 km; Latvia 161 km.', source: FACTBOOK },
         { label: 'Coastline', value: '0 km', confidence: 'official', note: 'Landlocked; the nearest seaports are in Lithuania, Latvia and Russia.', source: FACTBOOK },
@@ -45,8 +41,8 @@ export const geography: Geography = {
         'Between continental and maritime: cold, snowy winters and cool, moist summers. Weather stations disagree little across the flat country, so Minsk stands for the whole.',
       stats: [
         { label: 'Type', value: 'Continental', confidence: 'estimate', note: 'Cold winters, cool and moist summers; transitional between continental and maritime (Factbook).', source: FACTBOOK },
-        { label: 'Mean temperature', value: '7.4 °C', year: '2020', confidence: 'computed', note: 'Minsk, mean of monthly highs and lows in 1991–2020 normals; the capital is a few tenths warmer than the countryside.', source: WIKI_MINSK },
-        { label: 'Rainfall', value: '686 mm', year: '2020', confidence: 'estimate', note: 'Minsk, 1991–2020 normals. The country averages 550–700 mm a year; Navahrudak in the west is wettest at 769 mm.', source: WIKI_MINSK },
+        shared['Mean temperature'],
+        { ...shared['Rainfall'], note: 'Navahrudak in the west is the wettest place, at 769 mm a year.' },
         { label: 'Record high', value: '40.4 °C', year: '2026', confidence: 'estimate', note: 'Pinsk, 29 June 2026, the first time Belarus passed 40 °C.', source: WIKI_HEAT_2026 },
         { label: 'Record low', value: '−39.1 °C', confidence: 'estimate', note: 'Minsk station record (January); a national record from another station was not verified and may be lower.', source: WIKI_MINSK },
         { label: 'Main hazard', value: 'Marshes & radiation', confidence: 'estimate', note: 'Large tracts of marshland flood; the southeast is still contaminated with fallout from the 1986 Chornobyl accident in neighbouring Ukraine.', source: FACTBOOK },
@@ -73,8 +69,8 @@ export const geography: Geography = {
       stats: [
         shared['Forest cover'],
         { label: 'Commonest tree', value: 'Scots pine', confidence: 'estimate', note: 'About half of forest area (50.2%), followed by birch and spruce; much of it is planted.', source: WIKI_GEO },
-        { label: 'Agricultural land', value: '39.6%', year: '2023', confidence: 'estimate', note: 'Arable 27.4%, permanent pasture 11.7%, permanent crops 0.4%.', source: FACTBOOK },
-        { label: 'Protected land', value: '9.2%', year: '2025', confidence: 'official', note: 'Terrestrial protected areas, including national parks (Białowieża, Braslaw Lakes, Narach, Pripyat) and the Polesie radioecological reserve.', source: WB_PROTECTED },
+        shared['Agricultural land'],
+        { ...shared['Protected land'], note: 'Terrestrial protected areas, including national parks (Białowieża, Braslaw Lakes, Narach, Pripyat) and the Polesie radioecological reserve.' },
       ],
       items: [
         { name: 'Potash', detail: 'Soligorsk deposits make Belarus a leading world potash producer.' },

@@ -25,10 +25,6 @@ const WIKI_FLOODS: Source = {
   name: 'Wikipedia: 2002 European floods',
   url: 'https://en.wikipedia.org/wiki/2002_European_floods',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FOREST: Source = {
   name: 'Wikipedia: Forestry in the Czech Republic (Norway spruce about half of tree stock)',
   url: 'https://en.wikipedia.org/wiki/Forestry_in_the_Czech_Republic',
@@ -41,7 +37,7 @@ export const geography: Geography = {
       intro:
         'A landlocked country in the heart of Europe, ringed by low mountains: Bohemia in the west and Moravia in the east, with Czech Silesia in the north-east. The country’s rivers drain to the North, Baltic and Black Seas.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 78,867 km² (77,247 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -105,22 +101,8 @@ export const geography: Geography = {
           note: 'Oceanic influences in Bohemia, more continental in Moravia; the mountains are cooler and snowy.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.5 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Prague–Klementinum, the long-running reference station in the city centre; the country as a whole is cooler, about 9 °C, because of its hills.',
-          source: WIKI_PRAGUE,
-        },
-        {
-          label: 'Rainfall',
-          value: '454 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly total at Prague–Klementinum, one of the driest places in the country; the Giant Mountains and the Bohemian Forest get over 1,000 mm.',
-          source: WIKI_PRAGUE,
-        },
+        { ...shared['Mean temperature'], note: 'Cooled by its hills; the lowlands, including Prague, are milder.' },
+        { ...shared['Rainfall'], note: 'The Giant Mountains and the Bohemian Forest get over 1,000 mm.' },
         {
           label: 'Record high',
           value: '41.9 °C',
@@ -171,7 +153,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Norway spruce',
@@ -180,22 +162,8 @@ export const geography: Geography = {
           note: 'Spruce planted in monocultures covers about half of Czech forest and has been devastated by drought and bark beetle since 2018; beech and pine follow. Forest inventory shares were not checked in detail, hence the estimate.',
           source: WIKI_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '45.8%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 32.7%, permanent pasture 12.5%, permanent crops 0.5%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '21.9%',
-          year: '2024',
-          confidence: 'official',
-          note: '17,263 km² under Natura 2000 or national protection, counted once.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land 32.7%, permanent pasture 12.5%, permanent crops 0.5%.' },
+        { ...shared['Protected land'], note: '17,263 km² under Natura 2000 or national protection, counted once.' },
       ],
       items: [
         { name: 'Coal', detail: 'Hard coal around Ostrava and brown coal in north Bohemia still fuel power and heating, but mines are closing and a phase-out is planned.' },

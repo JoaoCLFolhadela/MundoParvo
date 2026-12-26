@@ -4,6 +4,7 @@
 // Run after `npm run data` (it reuses that country list): npm run trends
 // (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1 npm run trends)
 import { readFile, writeFile } from 'node:fs/promises';
+import { addNational, addNewer } from './newer.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year
@@ -126,17 +127,16 @@ const grapher = (name, slug) => ({ name: `${name}, via Our World in Data`, url: 
 const estat = (code) => ({ name: `Eurostat (${code})`, url: `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table` });
 
 const indicators = {};
-// For European countries Eurostat (the stats offices' own counts, as the ledger shows) replaces the
-// world estimate, which can be far off (net migration especially)
-async function withEurope(world, dataset, query) {
-  for (const [iso, s] of Object.entries(await eurostat(dataset, query))) {
-    const own = s.filter(([y]) => y >= FROM && y <= TO);
-    // Only where Eurostat is as fresh as the world series (it stops early for some, e.g. the UK)
-    if (own.length && own[own.length - 1][0] >= (world[iso]?.at(-1)?.[0] ?? 0)) world[iso] = own;
-  }
-  return world;
+// One source per stat for every country (CLAUDE.md): never swap another source in for some of them.
+/** Drops countries whose figures stopped years ago. */
+const current = (series) => Object.fromEntries(Object.entries(series).filter(([, pts]) => pts.at(-1)?.[0] >= TO - 2));
+/** Adds a country the main source lacks, at the year the others are ranked on. */
+function fill(key, iso, value, own) {
+  const ind = indicators[key];
+  if (ind.series[iso]) return;
+  ind.series[iso] = [[Math.max(...Object.values(ind.series).map((pts) => pts.at(-1)[0])), value]];
+  (ind.fills ??= {})[iso] = own;
 }
-const both = (world, url) => ({ name: `Eurostat and ${world}`, url });
 function add(key, label, unit, group, source, series, extra = {}) {
   if (!Object.keys(series).length) throw new Error(`${key}: no data`);
   indicators[key] = { label, unit, group, source, series, ...extra };
@@ -159,24 +159,41 @@ for (const [iso, s] of Object.entries(births)) {
   if (pts.length) natural[iso] = pts;
 }
 add('naturalChange', 'Births minus deaths', 'count', 'Population',
-  both('World Bank', 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN'),
-  await withEurope(natural, 'demo_gind', 'indic_de=NATGROW'));
-add('netMigration', 'Net migration', 'count', 'Population', both('World Bank', wb('SM.POP.NETM').url),
-  await withEurope(await worldBank('SM.POP.NETM'), 'demo_gind', 'indic_de=CNMIGRAT'));
-add('medianAge', 'Median age', 'years', 'Population', both('UN', grapher('', 'median-age').url),
-  await withEurope(yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates'), 'demo_pjanind', 'indic_de=MEDAGEPOP'));
+  { name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN' }, natural);
+add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'),
+  yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates'));
+// The three age groups the ledger's "Age structure" bar is drawn from (`npm run scaffold`)
+const groups = await Promise.all(['SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS'].map(worldBank));
+const age = {};
+for (const iso of Object.keys(countries)) {
+  const last = groups.map((g) => g[iso]?.at(-1));
+  if (last.every(Boolean)) age[iso] = [last[0][0], ...last.map((p) => p[1])];
+}
 add('over65', 'Aged 65 and over', 'pct', 'Population', wb('SP.POP.65UP.TO.ZS'), await worldBank('SP.POP.65UP.TO.ZS'));
-add('bornAbroad', 'Born abroad', 'pct', 'Population', wb('SM.POP.TOTL.ZS'), await worldBank('SM.POP.TOTL.ZS'));
 // Europe only, so charted but never ranked as if it were the whole world
+// Migration: the UN's worldwide figures are far from the official counts (Portugal born abroad 10.8%
+// against 20.2%, in the same year), so these two are Eurostat's, for the countries it has
+const past = (series) => current(Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.filter(([y]) => y <= TO)])));
+add('netMigration', 'Net migration', 'count', 'Population', estat('demo_gind'),
+  past(await eurostat('demo_gind', 'indic_de=CNMIGRAT')), { europeOnly: true });
+const abroad = await eurostat('migr_pop3ctb', 'c_birth=FOR&age=TOTAL&sex=T&unit=NR');
+const residents = await eurostat('demo_gind', 'indic_de=JAN');
+const share = {};
+for (const [iso, pts] of Object.entries(abroad)) {
+  const all = new Map(residents[iso]);
+  share[iso] = pts.filter(([y]) => all.get(y)).map(([y, v]) => [y, round((v / all.get(y)) * 100)]);
+}
+add('bornAbroad', 'Born abroad', 'pct', 'Population', estat('migr_pop3ctb'), past(share), { europeOnly: true });
 add('minimumWage', 'Minimum wage, monthly', 'eur', 'Population', estat('earn_mw_cur'),
-  await eurostat('earn_mw_cur', 'currency=EUR'), { europeOnly: true });
+  current(await eurostat('earn_mw_cur', 'currency=EUR')), { europeOnly: true });
 add('poverty', 'At risk of poverty', 'pct', 'Population', { name: 'Eurostat (ilc_li02), by survey year', url: estat('ilc_li02').url },
-  await eurostat('ilc_li02', 'unit=PC&rskpovth=B_60&statinfo=MED_EI&sex=T&age=TOTAL'), { europeOnly: true });
+  current(await eurostat('ilc_li02', 'unit=PC&rskpovth=B_60&statinfo=MED_EI&sex=T&age=TOTAL')), { europeOnly: true });
 add('calories', 'Calories per capita a day', 'kcal', 'Population', grapher('FAO', 'daily-per-capita-caloric-supply'),
   yearly(await owid('daily-per-capita-caloric-supply'), 'daily_calories'));
 
 add('temperature', 'Mean temperature', 'celsius', 'Geography', grapher('Copernicus ERA5', 'average-monthly-surface-temperature'),
   annualMean(await owid('average-monthly-surface-temperature'), 'temperature_2m'));
+fill('temperature', 'MLT', 19.5, { year: '1991–2020', source: { name: 'Malta Meteorological Office normals, via Wikipedia', url: 'https://en.wikipedia.org/wiki/Climate_of_Malta' } });
 add('farmland', 'Agricultural land', 'pctLand', 'Geography', wb('AG.LND.AGRI.ZS'), await worldBank('AG.LND.AGRI.ZS'));
 add('protected', 'Protected land', 'pctLand', 'Geography', wb('ER.LND.PTLD.ZS'), await worldBank('ER.LND.PTLD.ZS'));
 
@@ -197,5 +214,28 @@ const use = (await csvRows('https://ourworldindata.org/grapher/energy-mix.csv?me
 eu.energyPerPerson = yearly(use, 'Total energy supply').EUU;
 if (!eu.energyPerPerson) throw new Error('energyPerPerson: no EU line');
 
-await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), indicators, eu }));
+// Eurostat's own count where it is a year or more ahead of the world series
+for (const [key, dataset, query] of [['naturalChange', 'demo_gind', 'indic_de=NATGROW'], ['medianAge', 'demo_pjanind', 'indic_de=MEDAGEPOP']]) {
+  let n = 0;
+  for (const [iso, s] of Object.entries(await eurostat(dataset, query))) {
+    const [year, v] = s.at(-1) ?? [];
+    if (year && addNewer(indicators[key], iso, year, round(v), estat(dataset))) n++;
+  }
+  console.log(`${key}: newer Eurostat figure for ${n} countries`);
+}
+// Age groups: the world figures for recent years are projections, so a measured Eurostat count replaces them
+const shares = await Promise.all(['PC_Y0_14', 'PC_Y65_MAX'].map((g) => eurostat('demo_pjanind', `indic_de=${g}`)));
+for (const [iso, s] of Object.entries(shares[1])) {
+  const [year] = s.at(-1) ?? [];
+  const [young, elderly] = shares.map((g) => g[iso]?.find((p) => p[0] === year)?.[1]);
+  const groups = [young, Math.round((100 - young - elderly) * 10) / 10, elderly];
+  if (!age[iso] || !year || year < age[iso][0] || young === undefined || elderly === undefined) continue;
+  age[iso] = [year, ...groups];
+  const over = indicators.over65;
+  over.series[iso] = [...(over.series[iso] ?? []).filter((p) => p[0] < year), [year, elderly]];
+  (over.fills ??= {})[iso] = { year: String(year), source: estat('demo_pjanind') };
+}
+addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
+
+await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), indicators, eu, age }));
 console.log(`Wrote ${OUT.pathname}`);

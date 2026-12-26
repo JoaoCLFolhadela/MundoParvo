@@ -21,10 +21,6 @@ const LVGMC: Source = {
   name: 'Latvian Environment, Geology and Meteorology Centre (LVĢMC), climate pages; figure not re-checked against the primary table',
   url: 'https://videscentrs.lvgmc.lv/',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FORESTRY: Source = {
   name: 'Wikipedia: Forestry in Latvia (national forest inventory shares)',
   url: 'https://en.wikipedia.org/wiki/Forestry_in_Latvia',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'The middle Baltic state: a low, wet, forested plain on the eastern Baltic coast, cut by the Daugava and Gauja and open to the Gulf of Riga.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 64,589 km² (62,249 km² of land and 2,340 km² of water).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Köppen Dfb over most of the country, a transition between oceanic and continental; the coast is milder and wetter.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '8.0 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Riga. January averages about −2.3 °C and July about 19 °C.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '675 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Riga, with a wet summer and autumn; the uplands get more. The article text gives 633 mm for an earlier period.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'At Riga, January averages about −2.3 °C and July about 19 °C.' },
+        { ...shared['Rainfall'], note: 'Summer and autumn are wet; the uplands get more.' },
         {
           label: 'Record high',
           value: '37.8 °C',
@@ -175,22 +157,8 @@ export const geography: Geography = {
           note: 'Pine covers about a third of the forest area, ahead of birch and Norway spruce. The ranking comes from the national forest inventory as summarised on Wikipedia; not checked against the primary table.',
           source: WIKI_FORESTRY,
         },
-        {
-          label: 'Agricultural land',
-          value: '31.7%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 21.9%, permanent pasture 9.7%, permanent crops 0.2%. About 85% of farmland is drained.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '18.7%',
-          year: '2024',
-          confidence: 'official',
-          note: '12,097 km² of land under Natura 2000 or national protection, counted once.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land 21.9%, permanent pasture 9.7%, permanent crops 0.2%. About 85% of farmland is drained.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once.' },
       ],
       items: [
         { name: 'Timber', detail: 'Forests supply sawmills, pellets and paper; sawn wood is among the top exports.' },

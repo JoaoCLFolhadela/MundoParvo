@@ -1,11 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
-const INE_AREA: Source = {
-  name: 'INE, Portugal in Figures 2017',
-  url: 'https://www.ine.pt/ine_novidades/PN2017/5',
-};
-
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
   url: 'https://www.indexmundi.com/portugal/geography_profile.html',
@@ -26,11 +21,6 @@ const IPMA_CLIMATE: Source = {
   url: 'https://www.ipma.pt/opencms/pt/educativa/tempo.clima',
 };
 
-const IPMA_2025: Source = {
-  name: 'IPMA annual bulletin, via RTP (Jan 2026)',
-  url: 'https://www.rtp.pt/noticias/pais/ano-2025-foi-o-quinto-mais-quente-e-o-terceiro-mais-chuvoso-em-portugal-continental_n1708527',
-};
-
 const IPMA_LISBON_9120: Source = {
   name: 'IPMA climate normals 1991–2020, Lisboa (Gago Coutinho)',
   url: 'https://www.ipma.pt/bin/file.data/climate-normal/cn_91-20_LISBOA_GAGO_COUTINHO.pdf',
@@ -44,11 +34,6 @@ const IFN6_DN: Source = {
 
 
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -56,14 +41,7 @@ export const geography: Geography = {
       intro:
         'A strip of the Iberian Atlantic coast plus two mid-ocean archipelagos, the Azores and Madeira. Small on land, huge at sea.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '92,226 km²',
-          confidence: 'official',
-          note: '92,225.61 km²: mainland 89,102.14, Azores 2,321.96, Madeira 801.51. The islands make 3.4% of the total.',
-          source: INE_AREA,
-        },
+        { ...shared['Area'], note: 'The Azores and Madeira make up 3.4% of the total.' },
         {
           label: 'Neighbours',
           value: '1 country',
@@ -127,22 +105,8 @@ export const geography: Geography = {
           note: 'Dry-summer Mediterranean: hot summers (Csa) in the south and interior, warm summers (Csb) in the north and along the west coast. The Azores are mostly temperate oceanic (Cfb), wet all year; Madeira is subtropical-Mediterranean.',
           source: IPMA_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '16.5 °C',
-          year: '2025',
-          confidence: 'official',
-          note: 'Mainland: 16.47 °C, +0.81 °C above the 1991–2020 normal; 5th warmest year since 1931. Yearly means run from 7 °C in the high interior north to 18 °C on the southern coast.',
-          source: IPMA_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,065 mm',
-          year: '2025',
-          confidence: 'official',
-          note: 'Mainland: 245 mm above the 1991–2020 normal of about 819 mm; 3rd wettest year since 1931. A normal year brings 1,147 mm to Porto and 455 mm to Faro.',
-          source: IPMA_2025,
-        },
+        { ...shared['Mean temperature'], note: 'Yearly means run from 7 °C in the high interior north to 18 °C on the southern coast.' },
+        { ...shared['Rainfall'], note: 'In a normal year Porto gets 1,147 mm and Faro 455 mm.' },
         {
           label: 'Record high',
           value: '47.3 °C',
@@ -195,7 +159,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'World Bank figure, share of land. Eurostat gave 36.3% of total area for 2023. Forest is the main land use on the mainland.' },
+        { ...shared['Forest cover'], note: 'Forest is the main land use on the mainland.' },
         {
           label: 'Commonest tree',
           value: 'Eucalyptus',
@@ -204,25 +168,8 @@ export const geography: Geography = {
           note: '844,000 ha, about 26% of mainland forest; it feeds the pulp and paper industry. Cork and holm oak together (the montado) cover 1.06 M ha, maritime pine 714,000 ha. 6th National Forest Inventory, reference year 2015.',
           source: IFN6_DN,
         },
-        {
-          label: 'Agricultural land',
-          value: '43%',
-          year: '2021',
-          confidence: 'estimate',
-          note: '43.25% of land area (World Bank / FAO series).',
-          source: {
-            name: 'World Bank data via TheGlobalEconomy',
-            url: 'https://www.theglobaleconomy.com/Portugal/Percent_agricultural_land/',
-          },
-        },
-        {
-          label: 'Protected land',
-          value: '22.6%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once. Adding Ramsar sites, biosphere reserves and geoparks: 34.8% of the mainland (Portuguese Government, 2023).',
-          source: EUROSTAT_PROTECTED,
-        },
+        shared['Agricultural land'],
+        shared['Protected land'],
       ],
       items: [
         { name: 'Lithium', detail: 'Barroso mine (Boticas) is on the EU Strategic Projects list (2025); possibly Europe’s largest spodumene deposit.' },

@@ -17,10 +17,6 @@ const SREZNEVSKYI: Source = {
   name: 'Central Geophysical Observatory (Sreznevskyi): climate records of Ukraine',
   url: 'https://www.cgo-sreznevskyi.kyiv.ua/en/activity/klimatolohichna/climate-records',
 };
-const WB_PROTECTED: Source = {
-  name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas, UNEP-WCMC',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
-};
 const FAO_FRA: Source = {
   name: 'FAO Global Forest Resources Assessment: Ukraine',
   url: 'https://fra-data.fao.org/',
@@ -33,7 +29,7 @@ export const geography: Geography = {
       intro:
         'The largest country wholly in Europe: a vast steppe and forest-steppe plain, bounded by the Carpathians in the west and the Black Sea in the south. Figures describe Ukraine’s internationally recognised borders (1991), including Crimea, which Russia has occupied since 2014; parts of the Donetsk, Luhansk, Zaporizhzhia and Kherson regions are occupied too.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure within the internationally recognised borders, including Crimea (about 27,000 km²). The Factbook gives 603,550 km² (579,330 km² of land).' },
+        { ...shared['Area'], note: 'Within internationally recognised borders, including Crimea (about 27,000 km²).' },
         {
           label: 'Neighbours',
           value: '7 countries',
@@ -97,22 +93,8 @@ export const geography: Geography = {
           note: 'Humid continental in the north and centre, semi-arid steppe in the south-east, a milder oceanic influence in the west and a Mediterranean strip on the south Crimean coast.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Mean temperature',
-          value: '9.0 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly mean in Kyiv, the reference city. Winters average about −3 °C in January and summers 20 °C in July in the capital, and the south is warmer.',
-          source: WIKI_KYIV,
-        },
-        {
-          label: 'Rainfall',
-          value: '618 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Kyiv, with most falling in summer. The Carpathians get over 1,000 mm and the Black Sea steppe under 400 mm.',
-          source: WIKI_KYIV,
-        },
+        { ...shared['Mean temperature'], note: 'In Kyiv, January averages about −3 °C and July 20 °C. The south is warmer.' },
+        { ...shared['Rainfall'], note: 'The Carpathians get over 1,000 mm and the Black Sea steppe under 400 mm.' },
         {
           label: 'Record high',
           value: '42.0 °C',
@@ -163,7 +145,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Scots pine',
@@ -172,22 +154,8 @@ export const geography: Geography = {
           note: 'Scots pine dominates the Polissia and Carpathian foothills, followed by oak and beech. Species shares are from national forest inventories; no exact national ranking was read this session, hence the estimate.',
           source: FAO_FRA,
         },
-        {
-          label: 'Agricultural land',
-          value: '71.3%',
-          year: '2023',
-          confidence: 'official',
-          note: 'Arable land 56.8%, permanent pasture 13.0%, permanent crops 1.5%. A large share is chernozem, the deep black soil of the steppe. Some farmland is mined or occupied.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '17.1%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Terrestrial protected areas as a share of land, including national parks, reserves and Emerald Network sites.',
-          source: WB_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land 56.8%, permanent pasture 13.0%, permanent crops 1.5%. A large share is chernozem, the deep black soil of the steppe. Some farmland is mined or occupied.' },
+        { ...shared['Protected land'], note: 'Terrestrial protected areas as a share of land, including national parks, reserves and Emerald Network sites.' },
       ],
       items: [
         { name: 'Black soil (chernozem)', detail: 'Ukraine’s defining resource: it feeds wheat, maize, sunflower and sugar beet crops that supply much of the world’s export market.' },

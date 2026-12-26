@@ -75,7 +75,7 @@ Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Thre
 ## Rules that are easy to break
 
 - A new or renamed ledger row goes in `ledger.ts` first and is filled for **every** country.
-- A ranked number must earn the rank shown beside it, or the build fails.
+- The same number everywhere, the newest measured figure first: a charted row is `shared['Label']` (`npm run scaffold`), with no second figure for it in the note, or the build fails. Which source: "One source per stat" in [README.md](README.md).
 - Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
 - Sources show in the Sources view or Settings, not inline, unless the data licence requires it.
 - Unverified rankings are hidden (`ranking.hidden`), not shown.

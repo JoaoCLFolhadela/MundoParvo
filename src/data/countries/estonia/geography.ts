@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Estonia (Tallinn 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Estonia',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FOREST: Source = {
   name: 'Wikipedia: Forestry in Estonia (Estonian national forest inventory)',
   url: 'https://en.wikipedia.org/wiki/Forestry_in_Estonia',
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A low, flat, forested country on the Baltic: more than 2,200 islands and islets, a long indented coast, countless bogs and lakes, and not a single mountain.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 45,228 km² (42,388 km² of land), including 1,520 islands in the Baltic Sea.' },
+        { ...shared['Area'], note: 'Includes 1,520 islands in the Baltic Sea.' },
         {
           label: 'Neighbours',
           value: '2 countries',
@@ -93,21 +89,8 @@ export const geography: Geography = {
           note: 'Cold, snowy winters and mild summers; the Baltic softens the coast and the islands. The Factbook calls it maritime, with wet, moderate winters and cool summers.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '6.4 °C',
-          confidence: 'estimate',
-          note: 'National average annual temperature as given by Wikipedia; the averaging period is not stated. Tallinn’s daily highs average 9.9 °C and lows 2.9 °C (1991–2020).',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '573–761 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Range of yearly means across the country; Tallinn gets 700 mm. Summer and autumn are the wettest seasons.',
-          source: WIKI_CLIMATE,
-        },
+        shared['Mean temperature'],
+        { ...shared['Rainfall'], note: 'Summer and autumn are the wettest seasons.' },
         {
           label: 'Record high',
           value: '35.6 °C',
@@ -155,7 +138,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Scots pine',
@@ -163,22 +146,8 @@ export const geography: Geography = {
           note: 'Pine covers roughly a third of forest area, ahead of birch and Norway spruce; the exact shares were not checked here, hence the estimate.',
           source: WIKI_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '23.1%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 16.6%, permanent pasture 6.4%, permanent crops 0.1%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '21.3%',
-          year: '2024',
-          confidence: 'official',
-          note: '9,674 km² under Natura 2000 or national protection, counted once. The figure includes protected sea areas.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with some permanent pasture.' },
+        shared['Protected land'],
       ],
       items: [
         { name: 'Oil shale', detail: 'Kukersite shale in the north-east, mined since 1916, fuels power plants and shale-oil works and makes Estonia unusual among oil-poor countries.' },

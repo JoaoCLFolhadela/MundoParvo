@@ -24,7 +24,7 @@ export const TREND_GROUPS: { title: string; keys: string[] }[] = [
   {
     title: 'Population',
     keys: [
-      'population', 'naturalChange', 'netMigration', 'medianAge', 'over65', 'fertility', 'bornAbroad',
+      'population', 'naturalChange', 'netMigration', 'medianAge', 'over65', 'bornAbroad', 'fertility',
       'hdi', 'lifeExpectancy', 'happiness', 'minimumWage', 'poverty', 'calories', 'gap', 'murder', 'housePrices', 'cleanGovernment',
     ],
   },

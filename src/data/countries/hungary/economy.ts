@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: '444.hu: Fitch affirms Hungary at BBB and lifts the outlook to stable (4 Dec 2026)',
@@ -42,9 +36,6 @@ const STOCKANALYSIS: Source = {
   url: 'https://stockanalysis.com/list/largest-companies-in-hungary-by-revenue/',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -55,15 +46,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure; labour shortages are a bigger problem than joblessness.' },
       { ...shared['Inflation'], note: 'Among the highest in the EU in 2025, driven by food and services prices; price caps on some goods were in force.' },
       { ...shared['Exports'], note: 'Goods and services. Re-exports and foreign-owned plants make exports unusually large compared with the size of the economy.' },
-      { ...shared['Public debt'], note: 'Above the EU’s 60% limit and rising; Fitch expects a peak near 77% of GDP in 2026.' },
-      {
-        label: 'Budget balance',
-        value: '−4.7% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit of €10.4 bn (Eurostat, ESA 2010). One of the largest in the EU; the new government has promised consolidation.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Above the EU’s 60% limit and rising.' },
+      { ...shared['Budget balance'], note: 'One of the largest deficits in the EU; the new government has promised consolidation.' },
       {
         label: 'Credit rating',
         value: 'BBB',
@@ -124,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '38.0 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Hungary, up from 29.4 TWh in 2014. Hungary uses far more than it makes.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '3,927 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '31.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: solar, biomass, wind and hydro. Up from 10.6% in 2015 because of a rooftop and utility solar boom.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '26,050 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Hungary uses far more than it makes.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: solar, biomass, wind and hydro. A rooftop and utility solar boom has raised it.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,34 +129,10 @@ export const economy: StatSection[] = [
         note: 'All four VVER units of the Paks plant (1,638 MW net in total), built by the Soviet Union in the 1980s and licensed to run to the 2050s. Paks II, two new Rosatom reactors, is under construction after a 2014 Russian loan deal.',
         source: { name: 'GeoNuclearData (from IAEA PRIS), via the Mundo Parvo energy dataset', url: 'https://github.com/cristianst85/GeoNuclearData' },
       },
-      {
-        label: 'Power imports',
-        value: '22% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 10.7 TWh of 48.7 TWh used, mostly from Slovakia, Austria and Ukraine. Hungary has been a net importer for years.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Mostly from Slovakia, Austria and Ukraine. Hungary has been a net importer for years.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Hydro 0.6% and other 0.03% are not drawn separately.',
-        segments: [
-          { label: 'Nuclear', value: 42.2, color: POWER.nuclear },
-          { label: 'Solar', value: 24.2, color: POWER.solar },
-          { label: 'Gas', value: 18.8, color: POWER.gas },
-          { label: 'Coal', value: 6.4, color: POWER.coal },
-          { label: 'Bioenergy', value: 4.8, color: POWER.bio },
-          { label: 'Wind', value: 1.8, color: POWER.wind },
-          { label: 'Oil', value: 1.2, color: POWER.oil },
-          { label: 'Hydro', value: 0.6, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

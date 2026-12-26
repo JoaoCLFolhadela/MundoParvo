@@ -3,7 +3,7 @@ import { shared } from './shared';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'A large peninsula, Anatolia, with a small corner in Europe across the Bosporus.', stats: [
-{ ...shared['Area'], note: 'World Bank figure. About 3% of the land is in Europe.' },
+{ ...shared['Area'], note: 'About 3% of the land is in Europe.' },
 { label: 'Neighbours', value: '8 borders', note: 'Greece, Bulgaria, Georgia, Armenia, Azerbaijan, Iran, Iraq and Syria.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 { label: 'Land border', value: '2,816 km', note: 'The longest stretch, 899 km, is with Syria.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 { label: 'Coastline', value: '7,200 km', note: 'On the Black, Aegean and Mediterranean seas and the Sea of Marmara.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Mild, wet winters and dry summers on the coasts; harsher, drier weather inland.', stats: [
 { label: 'Type', value: 'Mediterranean, Semi-arid, Continental', note: 'Mediterranean (Csa) on the south and west coasts, semi-arid (BSk) on the central plateau, continental in the east; the Black Sea coast is wet and mild.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Turkey', url: 'https://en.wikipedia.org/wiki/Climate_of_Turkey' } },
-{ label: 'Mean temperature', value: '13.9 °C', year: '1991–2020', note: 'National average. 2025 reached 15.1 °C.', confidence: 'official', source: { name: 'Turkish State Meteorological Service: State of the Climate 2025', url: 'https://www.mgm.gov.tr/eng/Yearly-Climate/State_of_the_Climate_in_Turkey_in_2025.pdf' } },
-{ label: 'Rainfall', indicator: 'rain', value: '593 mm', year: '2022', note: 'Average annual rainfall over the whole country. 2025 was very dry.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=TR' } },
+shared['Mean temperature'],
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country. 2025 was very dry.' },
 { label: 'Record high', value: '50.5 °C', year: '2025', note: 'Silopi, in the southeast, July 2025.', confidence: 'official', source: { name: 'Hürriyet Daily News: all-time heat record', url: 'https://www.hurriyetdailynews.com/turkiye-breaks-all-time-heat-record-with-50-5-degrees-in-southeast-211911' } },
 { label: 'Record low', value: '−46.4 °C', year: '1990', note: 'Çaldıran, near Lake Van, January 1990.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Turkey', url: 'https://en.wikipedia.org/wiki/Climate_of_Turkey' } },
 { label: 'Main hazard', value: 'Earthquakes', note: 'The February 2023 earthquakes killed more than 50,000 people in Turkey.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } }
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Most forest is on the mountains near the coasts.' },
 { label: 'Commonest tree', value: 'Oak', note: 'Oaks of several species cover more forest area than any other kind of tree.', confidence: 'estimate', source: { name: 'General Directorate of Forestry', url: 'https://www.ogm.gov.tr/' } },
-{ label: 'Agricultural land', value: '50.2%', year: '2024', note: 'Share of land area, including pasture.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=TR' } },
-{ label: 'Protected land', value: '7%', year: '2025', note: 'Share of land under protection, as reported to international databases.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=TR' } }
+{ ...shared['Agricultural land'], note: 'Share of land area, including pasture.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' }
 ], items: [
 { name: 'Boron', detail: 'Turkey holds most of the world’s known reserves.' },
 { name: 'Coal', detail: 'Mostly low-grade lignite burned for power.' },

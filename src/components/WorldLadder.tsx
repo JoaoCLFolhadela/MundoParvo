@@ -1,4 +1,4 @@
-import { formatValue, LOWER_IS_BETTER, latest, rankIn, ordinal, valueAt, type IndicatorData } from '../data/indicators';
+import { formatValue, latestRank, latestValues, LOWER_IS_BETTER, ordinal, type IndicatorData } from '../data/indicators';
 import type { Money } from '../data/money';
 
 /** World Bank names that read badly in a list. */
@@ -15,17 +15,11 @@ const AROUND = 2;
 /** Who leads the world in this figure, and who stands just above and below the open country. */
 export function WorldLadder({ data, indicator, iso3, name, money }: { data: IndicatorData; indicator: string; iso3: string; name: string; money: Money }) {
   const ind = data.indicators[indicator];
-  const year = latest(ind.series[iso3])?.[0];
-  const own = year === undefined ? undefined : rankIn(data, indicator, iso3, year);
-  if (!own || year === undefined) return <p className="intro">No world ranking for this figure.</p>;
+  const own = latestRank(data, indicator, iso3);
+  if (!own) return <p className="intro">No world ranking for this figure.</p>;
 
   const low = LOWER_IS_BETTER.has(indicator);
-  const all = Object.keys(ind.series)
-    .filter((iso) => ind.allCountries || iso in data.countries)
-    .flatMap((iso) => {
-      const v = valueAt(ind.series[iso], year);
-      return v === undefined ? [] : [{ iso, v }];
-    })
+  const all = latestValues(data, indicator)
     // Ties keep the open country first, so it shows beside its own rank
     .sort((a, b) => (low ? a.v - b.v : b.v - a.v) || Number(b.iso === iso3) - Number(a.iso === iso3));
   const at = all.findIndex((c) => c.iso === iso3);
@@ -35,7 +29,7 @@ export function WorldLadder({ data, indicator, iso3, name, money }: { data: Indi
   return (
     <>
       <p className="ladder-note">
-        {name} is {ordinal(own.rank)} of {own.of}{year > 0 ? ` in ${year}` : ''}. {low ? 'Lowest first.' : 'Highest first.'}
+        {name} is {ordinal(own.rank)} of {own.of}. {low ? 'Lowest first.' : 'Highest first.'}
       </p>
       <table className="ladder">
         <tbody>

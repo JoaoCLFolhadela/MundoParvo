@@ -1,10 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const NBS_2025: Source = {
-  name: 'National Bureau of Statistics of China, 2025 Statistical Communiqué (28 Feb 2026)',
-  url: 'https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html',
-};
 const NBS_WAGE: Source = {
   name: 'National Bureau of Statistics: Average Annual Wages of Employees in Urban Units in 2025 (May 2026)',
   url: 'https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html',
@@ -20,14 +16,6 @@ const PIP: Source = {
 const HOUSE: Source = {
   name: 'NBS: sales prices of residential buildings in 70 cities, December 2025',
   url: 'https://www.stats.gov.cn/english/PressRelease/202601/t20260119_1962346.html',
-};
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition): China',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json',
-};
-const WB_AGE: Source = {
-  name: 'World Bank, population by age group (SP.POP.0014.TO.ZS, SP.POP.65UP.TO.ZS), 2025',
-  url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS',
 };
 const WB_MIG: Source = {
   name: 'World Bank (SM.POP.NETM), from UN figures',
@@ -50,24 +38,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure for mainland China. The statistics office counted 1,404.89 million at the end of 2025, 3.39 million fewer than a year before; Hong Kong, Macau and Taiwan are not included. India overtook China as the most populous country around 2023. Some demographers believe the official totals are too high.' },
-      { label: 'Births minus deaths', value: '−3.39 million', year: '2025', confidence: 'official', note: '7.92 million births and 11.31 million deaths. The birth rate, 5.63 per 1,000, was the lowest since the People’s Republic was founded.', source: NBS_2025 },
+      { ...shared['Population'], note: 'Mainland China only, without Hong Kong, Macau or Taiwan. India overtook China as the most populous country around 2023.' },
+      shared['Births minus deaths'],
       { label: 'Net migration', value: '−268,000', year: '2025', confidence: 'estimate', note: 'United Nations figure of arrivals minus departures, as published by the World Bank. China publishes no full official figure.', source: WB_MIG },
-      { label: 'Median age', value: '40.8 years', year: '2025', confidence: 'estimate', note: 'Half the people are older. China is ageing very fast after decades of birth limits.', source: FACTBOOK },
+      { ...shared['Median age'], note: 'Half the people are older. China is ageing very fast after decades of birth limits.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'estimate',
-        source: WB_AGE,
-        note: 'World Bank figure. The statistics office counts 23.0% aged 60 or over and 15.9% aged 65 or over at the end of 2025.',
-        segments: [
-          { label: 'Under 15', value: 15.4, color: '#7da64a' },
-          { label: '15–64', value: 69.7, color: '#c98b3a' },
-          { label: '65+', value: 14.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -75,7 +52,7 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'] },
-      { ...shared['Life expectancy'], note: 'Average of men and women. China’s health authorities put it at 79 years for 2024.' },
+      { ...shared['Life expectancy'], note: 'Average of men and women.' },
       { label: 'Minimum wage', value: 'No national minimum', year: '2026', confidence: 'official', note: 'Each province sets its own monthly minimum, often with several levels. The highest is Shanghai, 2,740 yuan (€337) from July 2025; the lowest local level is about 1,800 yuan (€222), in parts of Hunan. Converted at 8.1247 yuan per euro.', source: MIN_WAGE },
       { label: 'Monthly pay', value: '€1,328', year: '2025', confidence: 'computed', note: 'Gross average for employees of urban “non-private” units (state, collective, listed and foreign-funded firms): 129,441 yuan a year, divided by 12 and converted at 8.1247 yuan per euro. In urban private firms it was only 71,590 yuan (€734 a month), so the typical worker earns less. Rural and self-employed people are not covered.', source: NBS_WAGE },
       { label: 'At risk of poverty', value: '19.9%', year: '2022', confidence: 'computed', note: 'Share of people whose consumption is under 60% of the middle (median) level, counted per person, so a little different from EU figures. China declared extreme poverty, by its own much lower rural line, eliminated in 2021.', source: PIP },
@@ -85,7 +62,7 @@ export const population: StatSection[] = [
     title: 'Safety & fairness',
     stats: [
       { ...shared['Murder rate'], note: 'People killed on purpose in a year, for every 100,000. The figure comes from official police data and cannot be independently checked.' },
-      { ...shared['Rich–poor gap'], note: 'The richest fifth get this many times more than the poorest fifth (World Bank, from household surveys). Official Gini figures are about 0.47, and some academics find the gap wider.' },
+      { ...shared['Rich–poor gap'], note: 'The richest fifth get this many times more than the poorest fifth.' },
       { ...shared['House price rise'], note: 'Prices have been falling since 2021–22 in a property slump. In December 2025 new-home prices were higher than a year before in only 5 of 70 large cities, and second-hand prices fell in all 70.', source: HOUSE },
       { ...shared['Corruption'], note: 'How free of corruption the public sector is seen to be. 100 is the cleanest.' },
     ],

@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Estonia, religions (2021 census)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 1,369,995 on 1 January 2025.' },
-      { label: 'Births minus deaths', value: '−6,448', year: '2025', confidence: 'official', note: 'More deaths than births every year since the 1990s. Eurostat natural change figure.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '−2,802', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): more people left than arrived in 2025, after a small gain of 1,374 in 2024.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '42.9 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'More deaths than births every year since the 1990s.' },
+      { ...shared['Net migration'], note: 'More people left than arrived.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (15.6%) and 65+ (20.9%: 15.1% aged 65–79 and 5.8% aged 80 or more).',
-        segments: [
-          { label: 'Under 15', value: 15.6, color: '#7da64a' },
-          { label: '15–64', value: 63.5, color: '#c98b3a' },
-          { label: '65+', value: 20.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€946 / month', year: '2026', confidence: 'official', note: 'Gross national minimum wage for a full-time worker, raised from €886 on 1 April 2026.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum wage for a full-time worker, in force since 1 April 2026.' },
       { label: 'Monthly pay', value: '€2,318', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €27,821 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'About 263,000 people (Eurostat) live below 60% of median income. Among the highest rates in the EU, especially for older people living alone.', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'About 263,000 people (Eurostat) live below 60% of median income. Among the highest rates in the EU, especially for older people living alone.' },
     ],
   },
   {
@@ -117,7 +86,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '246 k (17.9%)', year: '2025', confidence: 'official', note: '245,825 people without Estonian citizenship on 1 January 2025, of whom 60,166 are Estonia-born or long-settled people of undetermined citizenship. Naturalised Estonians are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '243 k (17.8%)', year: '2025', confidence: 'official', note: '243,255 people were born outside Estonia: 26,036 in another EU country, 217,219 elsewhere, mostly in the former USSR. Many hold Estonian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '243,255 people were born outside Estonia: 26,036 in another EU country, 217,219 elsewhere, mostly in the former USSR. Many hold Estonian citizenship.' },
       { label: 'Largest foreign group', value: 'Russians, 77,001', year: '2025', confidence: 'official', note: 'Russian citizens, 5.6% of residents, ahead of Ukrainians (63,792), most of whom arrived after 2022.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

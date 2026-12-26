@@ -1,23 +1,19 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared['Population'], note: 'World Bank mid-year figure. The Census Bureau counted about 342 million on 1 July 2026.' },
-{ label: 'Births minus deaths', value: '+556,000', year: '2024', note: '3.63 million births minus 3.07 million deaths.', confidence: 'official', source: { name: 'CDC National Center for Health Statistics, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
+shared['Population'],
+shared['Births minus deaths'],
 { label: 'Net migration', value: '−28,000', year: '2026', note: 'Arrivals minus departures in the year to 1 July 2026 (Census Bureau figure): slightly more people left than came, after +1.3 million the year before.', confidence: 'estimate', source: { name: 'US Census Bureau population figures, December 2026, via Anadolu', url: 'https://aa.com.tr/en/americas/us-population-growth-slows-to-015-as-net-international-migration-turns-negative/4163208' } },
-{ label: 'Median age', value: '39.4 years', year: '2025', note: 'Half the people are older. Young for a rich country.', confidence: 'official', source: { name: 'US Census Bureau figures, via Wikipedia: Demographics of the United States', url: 'https://en.wikipedia.org/wiki/Demographics_of_the_United_States' } },
+{ ...shared['Median age'], note: 'Half the people are older. Young for a rich country.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 17.1, color: '#7da64a' },
-{ label: '15–64', value: 64.5, color: '#c98b3a' },
-{ label: '65+', value: 18.4, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Lower than in most rich countries, partly because of drug overdoses, obesity, road deaths and guns.' },
-{ label: 'Minimum wage', value: '€1,112 / month', year: '2026', note: 'Federal minimum of $7.25 an hour, unchanged since 2009, times 2,080 hours a year divided by 12. Many states and cities set much higher minimums, some above $16. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'US Department of Labor: minimum wage', url: 'https://www.dol.gov/general/topic/wages/minimumwage' } },
+{ ...shared['Minimum wage'], note: 'Federal minimum of $7.25 an hour, unchanged since 2009. Many states and cities set much higher minimums, some above $16.' },
 { label: 'Monthly pay', value: '€5,421', year: '2025', note: 'Average gross pay of a full-time worker, before tax: $6,126 a month. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'OECD, Taxing Wages 2026 (United States)', url: 'https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/united-states_4899032e.html' } },
 { label: 'At risk of poverty', value: '25.9%', year: '2024', note: 'Share of people under 60% of the middle income, per person, so a little different from EU figures. The official US poverty rate, on a fixed income line, was 10.2% in 2025.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },

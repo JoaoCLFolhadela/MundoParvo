@@ -1,25 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const FENA_MIN_WAGE: Source = {
   name: 'FENA: Federation of BiH sets the 2026 minimum wage at KM 1,027',
   url: 'https://fena.ba/article/1659228/fbih-government-minimum-wage-in-the-federation-of-bih-set-at-km-1-027-for-2026',
-};
-const EUROSTAT_DEMO: Source = {
-  name: 'Eurostat (demo_gind), births and deaths, 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const WB_DEMO: Source = {
-  name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN, SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS)',
-  url: 'https://data.worldbank.org/country/bosnia-and-herzegovina',
-};
-const WB_MIGRATION: Source = {
-  name: 'World Bank (SM.POP.NETM), net migration over five years',
-  url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=BA',
-};
-const FACTBOOK: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026)',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json',
 };
 const WB_POVERTY: Source = {
   name: 'World Bank (SI.POV.NAHC), national poverty line, Household Budget Survey 2015',
@@ -44,36 +28,13 @@ export const population: StatSection[] = [
     intro:
       'The last census was in 2013 (3,531,159 residents) and none has been held since, so every later figure is an estimate. The World Bank figure below is lower than the Factbook estimate (3.65 million) because emigration is hard to count.',
     stats: [
-      { ...shared['Population'], note: 'Estimate; the 2013 census counted 3.53 million. A 2025 study by the Academy of Sciences and Arts of Bosnia and Herzegovina put the 2023 population at 2.90 million, so the true count is disputed.' },
-      {
-        label: 'Births minus deaths', value: '−11,045', year: '2025', confidence: 'official',
-        note: '26,108 births and 37,153 deaths. Fertility is about 1.2 children per woman, one of the lowest in the world.',
-        source: EUROSTAT_DEMO,
-      },
-      {
-        label: 'Net migration', value: '−6,994', year: '2025', confidence: 'estimate',
-        note: 'More people leave than arrive, mostly young and skilled workers heading to Germany, Austria, Croatia and Slovenia. Remittances are about 11% of GDP (Factbook, 2024).',
-        source: WB_MIGRATION,
-      },
-      {
-        label: 'Median age', value: '45.7 years', year: '2025', confidence: 'estimate',
-        note: 'Half the people are older. Factbook estimate.',
-        source: FACTBOOK,
-      },
+      { ...shared['Population'], note: 'The true count is disputed.' },
+      { ...shared['Births minus deaths'], note: 'Fertility is about 1.2 children per woman, one of the lowest in the world.' },
+      { ...shared['Net migration'], note: 'Many young and skilled workers head to Germany, Austria, Croatia and Slovenia. Remittances are about 11% of GDP.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'official',
-        source: WB_DEMO,
-        note: 'World Bank shares of the estimated population. The Factbook gives 13.1% under 15, 68.3% aged 15–64 and 18.6% aged 65+ for 2024.',
-        segments: [
-          { label: 'Under 15', value: 12.8, color: '#7da64a' },
-          { label: '15–64', value: 64.3, color: '#c98b3a' },
-          { label: '65+', value: 22.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -82,7 +43,7 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'], note: 'High, but below most EU members.' },
-      { ...shared['Life expectancy'], note: 'Women 81.6 and men 75.5 years (Factbook, 2024).' },
+      { ...shared['Life expectancy'], note: 'Women live about six years longer than men.' },
       {
         label: 'Minimum wage', value: '€525 net a month', year: '2026', confidence: 'official',
         note: 'The Federation of BiH minimum of KM 1,027 net for 2026. Republika Srpska set KM 1,000 (€511) and Brčko sets its own, so there is no state-wide minimum.',

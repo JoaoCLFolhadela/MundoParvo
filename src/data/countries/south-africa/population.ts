@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared['Population'], note: 'World Bank mid-year figure. The 2022 census counted 62 million.' },
-{ label: 'Births minus deaths', value: '+598,000', year: '2024', note: 'Births of 18.5 and deaths of 9.2 per 1,000 people.', confidence: 'computed', source: { name: 'World Bank: birth and death rates (SP.DYN.CBRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=ZA' } },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'Births of 18.5 and deaths of 9.2 per 1,000 people.' },
 { label: 'Net migration', value: '+146,000', year: '2025', note: 'More people arrived than left. A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank: net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=ZA' } },
-{ label: 'Median age', value: '30.7 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank: population by age group (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=ZA' }, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 25.7, color: '#7da64a' },
-{ label: '15–64', value: 67.4, color: '#c98b3a' },
-{ label: '65+', value: 6.9, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

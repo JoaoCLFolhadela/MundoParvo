@@ -1,22 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, income distribution and poverty (ilc_li02, ilc_peps01n), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const CENSUS_2022: Source = {
   name: 'Statistical Office of Serbia, 2022 census: migration and citizenship',
   url: 'https://www.stat.gov.rs/en-US/vesti/20230929-migracije',
@@ -29,10 +13,6 @@ const CENSUS_RELIGION: Source = {
   name: 'Statistical Office of Serbia, 2022 census: religion (also CIA Factbook, final edition Jan 2026)',
   url: 'https://www.stat.gov.rs/en-us/vesti/20230616-st/',
 };
-const FACTBOOK_MIG: Source = {
-  name: 'CIA World Factbook (final edition, Jan 2026): Serbia, net migration rate',
-  url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ri.json',
-};
 
 const RELIGION_COLORS = {
   orthodox: '#6a4c93', catholic: '#7a2e3a', christian: '#a8a27a',
@@ -43,24 +23,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure, without Kosovo. The 2022 census counted 6,647,003 and Eurostat has 6,567,783 on 1 January 2025. Serbia has lost about a million people since 1991.' },
-      { label: 'Births minus deaths', value: '\u221235,764', year: '2025', confidence: 'official', note: '59,483 births and 95,247 deaths. One of the steepest natural declines in Europe: the death rate is 14.5 per 1,000 against 9.1 births.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '0 per 1,000', year: '2025', confidence: 'estimate', note: 'CIA Factbook estimate. Eurostat does not estimate Serbia\u2019s net migration, and emigration of young people (to Germany, Austria) is offset on paper by returns and arrivals from Russia, China and India.', source: FACTBOOK_MIG },
-      { label: 'Median age', value: '45.4 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 47.0, men 43.7. The CIA Factbook gives 44.1 for its own estimate.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'Without Kosovo. The population has been shrinking since 1991.' },
+      { ...shared['Births minus deaths'], note: 'One of the steepest natural declines in Europe.' },
+      { ...shared['Net migration'], note: 'Many young people emigrate to Germany and Austria, while others return or arrive from Russia, China and India.' },
+      shared['Median age'],
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15\u201364 are what is left after under-15s (14.4%) and 65+ (22.7%).',
-        segments: [
-          { label: 'Under 15', value: 14.4, color: '#7da64a' },
-          { label: '15\u201364', value: 62.9, color: '#c98b3a' },
-          { label: '65+', value: 22.7, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -69,9 +38,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '\u20ac744 / month', year: '2026', confidence: 'official', note: 'Eurostat\u2019s figure for the national minimum wage in the first half of 2026 (it was \u20ac619 in 2025). It is set each year by the Social and Economic Council, and net pay is lower.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Set each year by the Social and Economic Council. Net pay is lower.' },
       { label: 'Monthly pay', value: '€1,286', year: '2025', confidence: 'computed', note: 'Average gross monthly wage for January to December 2025, RSD 151,086, converted at RSD 117.49 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'Statistical Office of the Republic of Serbia, average earnings, December 2025', url: 'https://publikacije.stat.gov.rs/G2026/HtmlL/G20261050.html' } },
-      { label: 'At risk of poverty', value: '19.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income (Eurostat, EU-SILC). Counting social exclusion and material deprivation too, 23.2% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income (Eurostat, EU-SILC). Counting social exclusion and material deprivation too, 23.2% are at risk (AROPE).' },
     ],
   },
   {

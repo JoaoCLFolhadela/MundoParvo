@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const IMF_DEFICIT: Source = {
-  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government balance, 2025',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
-};
+import { shared, sharedCharts } from './shared';
 
 const SP_2025: Source = {
   name: 'Trading Economics, Moldova credit rating (S&P BB-/stable, 10 Oct 2025); Logos Press',
@@ -32,11 +26,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-const LUBLIN_POWER: Source = {
-  name: 'Institute of Central Europe (Lublin): The price of security, Moldova’s electricity market in 2025',
-  url: 'https://ies.lublin.pl/en/comments/the-price-of-security-moldovas-electricity-market-in-2025/',
-};
-
 const HITHORIZONS: Source = {
   name: 'MoldovaLive, citing HitHorizons: Top 10 companies in Moldova (data updated May 2025)',
   url: 'https://moldovalive.md/?p=36145',
@@ -47,28 +36,18 @@ const SECTOR_COLORS = {
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. Covers the whole country, including the Transnistrian region where the central government has no control. Remittances from Moldovans abroad are very large relative to the economy.' },
       shared['GDP per capita'],
-      { ...shared['GDP growth'], note: 'Helped by a good harvest, strong domestic demand and EU financing. The IMF puts 2025 growth at 2.7%; the World Bank series says 2.4%.' },
+      { ...shared['GDP growth'], note: 'Helped by a good harvest, strong domestic demand and EU financing.' },
       { ...shared['Unemployment'], note: 'International (ILO) measure. It is very low because many of the working-age population live abroad and are not counted as unemployed at home.' },
-      { ...shared['Inflation'], note: 'Annual average. Prices rose 28.7% in 2022 after Russia’s invasion of Ukraine and the energy shock, then eased; the central bank targets 5%.' },
-      { ...shared['Exports'], note: 'Goods and services. Goods exports were US$3.78 bn in 2025 (National Bureau of Statistics), about two thirds to the EU.' },
-      { ...shared['Public debt'], note: 'Government debt, IMF series. Modest by European standards, but rising as the IMF backs higher spending on investment.' },
-      {
-        label: 'Budget balance',
-        value: '−3.9% deficit',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'IMF estimate of the general government balance, after 4.0% in 2024; not checked against the Ministry of Finance. The IMF projects 5.0% for 2026.',
-        source: IMF_DEFICIT,
-      },
+      { ...shared['Inflation'], note: 'Prices surged in 2022 after Russia’s invasion of Ukraine and the energy shock, then eased. The central bank targets 5%.' },
+      { ...shared['Exports'], note: 'Goods and services. About two thirds of goods exports go to the EU.' },
+      { ...shared['Public debt'], note: 'Modest by European standards, but rising as the IMF backs higher spending on investment.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'BB-',
@@ -129,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '6.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated on the whole territory. Most of it comes from the Cuciurgan gas plant in the Transnistrian region; the right-bank government controls only about a fifth of the power it uses.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,000 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '10.7%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro on the Dniester, wind, solar and biomass. Small, but it has doubled since 2021.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '11,850 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated on the whole territory. Most of it comes from the Cuciurgan gas plant in the Transnistrian region; the right-bank government controls only about a fifth of the power it uses.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro on the Dniester, wind, solar and biomass. Small, but it has doubled since 2021.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -178,32 +129,10 @@ export const economy: StatSection[] = [
         note: 'Moldova has no nuclear plant. The nearest reactors are at Cernavodă in Romania and in Ukraine.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '80% of use',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'Imports covered about 80% of electricity demand on the right bank of the Dniester in 2025 and local generation about 20%, according to a Polish think-tank study; no official table was found. The imports come mainly from Romania; the state firm Energocom buys them at prices that averaged €122.65/MWh in 2025.',
-        source: LUBLIN_POWER,
-      },
+      { ...shared['Power imports'], note: 'Imports come mainly from Romania.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated on Moldova’s whole territory, including Transnistria, by source.',
-        segments: [
-          { label: 'Gas', value: 85.7, color: POWER.gas },
-          { label: 'Hydro', value: 5.3, color: POWER.hydro },
-          { label: 'Oil', value: 3.6, color: POWER.oil },
-          { label: 'Wind', value: 3.5, color: POWER.wind },
-          { label: 'Solar', value: 1.6, color: POWER.solar },
-          { label: 'Bioenergy', value: 0.3, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated on Moldova’s whole territory, including Transnistria, by source.' },
     ],
   },
   {

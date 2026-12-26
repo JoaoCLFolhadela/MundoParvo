@@ -13,10 +13,6 @@ const WIKI_BRATISLAVA: Source = {
   name: 'Wikipedia: Bratislava (climate table, Bratislava Airport, 1991–2020 normals from the Slovak Hydrometeorological Institute)',
   url: 'https://en.wikipedia.org/wiki/Bratislava',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const UNESCO_BEECH: Source = {
   name: 'UNESCO World Heritage Centre: Ancient and Primeval Beech Forests of the Carpathians and Other Regions of Europe',
   url: 'https://whc.unesco.org/en/list/1133',
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A landlocked country in the northern Carpathians: high mountains in the north, rolling hills in the middle, and Danubian lowlands in the south-west and south-east.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 49,035 km² (48,105 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -93,22 +89,8 @@ export const geography: Geography = {
           note: 'Temperate with cool summers and cold, cloudy, humid winters (Factbook); the warm Danube lowlands differ sharply from the Tatras, where it turns alpine.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.1 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Bratislava Airport, the reference station for the warm south-west. Mountain stations are far colder; Štrbské Pleso in the Tatras averages near 3 °C.',
-          source: WIKI_BRATISLAVA,
-        },
-        {
-          label: 'Rainfall',
-          value: '574 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Bratislava Airport; the Tatras get well over 1,000 mm.',
-          source: WIKI_BRATISLAVA,
-        },
+        { ...shared['Mean temperature'], note: 'Mountain areas are far colder; Štrbské Pleso in the Tatras averages near 3 °C.' },
+        { ...shared['Rainfall'], note: 'The Tatras get well over 1,000 mm.' },
         {
           label: 'Record high',
           value: '40.3 °C',
@@ -166,22 +148,8 @@ export const geography: Geography = {
           note: 'Beech makes up roughly a third of Slovak forests, ahead of spruce. No national table was fetched, so this is an estimate: the Carpathian beech forests are listed by UNESCO, and the Poloniny and Vihorlat stands count among Europe’s last primeval beech woods.',
           source: UNESCO_BEECH,
         },
-        {
-          label: 'Agricultural land',
-          value: '38%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 27.2%, permanent pasture 10.4%, permanent crops 0.4%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '37.4%',
-          year: '2024',
-          confidence: 'official',
-          note: '18,328 km² under Natura 2000 or national protection, counted once. Nine national parks include the Tatras, Slovak Paradise and Poloniny.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with some permanent pasture.' },
+        { ...shared['Protected land'], note: 'Nine national parks include the Tatras, Slovak Paradise and Poloniny.' },
       ],
       items: [
         { name: 'Timber', detail: 'Forests cover about 40% of the land and feed sawmills, furniture and paper.' },

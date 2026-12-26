@@ -1,18 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const INSEE_DEMO_2025: Source = {
-  name: 'Insee, Bilan démographique 2025 (Jan 2026)',
-  url: 'https://www.insee.fr/fr/statistiques/8721209',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
@@ -36,23 +24,12 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'], note: 'Includes 2.3 million people in the overseas departments and territories. Growth is now entirely from migration.' },
-      { label: 'Births minus deaths', value: '−6,000', year: '2025', confidence: 'official', note: 'About 645,000 births against 651,000 deaths: the first year with more deaths than births since 1945. The fertility rate fell to 1.56 children per woman.', source: INSEE_DEMO_2025 },
-      { label: 'Net migration', value: '+176,000', year: '2025', confidence: 'official', note: 'Insee’s estimate; Eurostat’s method gives +233,000 for the same year.', source: INSEE_DEMO_2025 },
-      { label: 'Median age', value: '42.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. Men 41.3, women 44.2.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Births minus deaths'], note: 'The fertility rate fell to 1.56 children per woman.' },
+      shared['Net migration'],
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'official',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Under 20: 22.8%.',
-        segments: [
-          { label: 'Under 15', value: 16.6, color: '#7da64a' },
-          { label: '15–64', value: 61.5, color: '#c98b3a' },
-          { label: '65+', value: 21.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -62,9 +39,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'], note: 'Very high (UNDP).' },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€12.31 / hour', year: '2026', confidence: 'official', note: 'The SMIC, gross: €1,867 a month full-time (151.67 hours), raised on 1 June 2026.', source: { name: 'French government: SMIC raised on 1 June 2026', url: 'https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026' } },
+      { ...shared['Minimum wage'], note: 'The SMIC, gross: €1,867 a month full-time (151.67 hours), raised on 1 June 2026.' },
       { label: 'Monthly pay', value: '€3,728', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €44,734 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '16.3%', year: '2025', confidence: 'official', note: 'Share living below 60% of the median income of the country.', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'Share living below 60% of the median income of the country.' },
     ],
   },
   {
@@ -112,7 +89,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '6.5 M (9.4%)', year: '2025', confidence: 'official', note: '6,468,206 people without French citizenship on 1 January 2025 (Eurostat); Insee’s provisional count is 6.3 million.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '9.6 M (14.0%)', year: '2025', confidence: 'official', note: '9,633,730 people born outside France on 1 January 2025, including about 2.5 million who have since become French.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { ...shared['Born abroad'], note: '9,633,730 people born outside France on 1 January 2025, including about 2.5 million who have since become French.' },
       { label: 'Largest foreign group', value: 'Algerian, 681,000', year: '2025', confidence: 'official', note: 'Insee publishes Moroccans and Tunisians together (887,000), so a single-country ranking is only certain for Algeria and Portugal. The counts below are from the same Insee table.', source: INSEE_FOREIGNERS_2025 },
     ],
     items: [

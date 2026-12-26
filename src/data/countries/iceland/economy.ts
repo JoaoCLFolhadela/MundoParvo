@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 
 const MOODYS_2026: Source = {
@@ -33,9 +32,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -46,15 +42,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure. Labour is tight and a large share of workers are foreign-born.' },
       { ...shared['Inflation'], note: 'Well above the euro-area rate. Iceland has its own currency and a hot housing market, so the central bank held policy rates high.' },
       { ...shared['Exports'], note: 'Goods and services. Tourism is the largest export earner, ahead of aluminium and fish.' },
-      { ...shared['Public debt'], note: 'IMF figure, counted the same way for every country. Statistics Iceland counts more: 84.2% of GDP, or ISK 4,174 bn of gross general government debt at the end of 2025 (preliminary).' },
-      {
-        label: 'Budget balance',
-        value: '−2.6% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A general government deficit of ISK 130.8 bn (about €904 m), after 4.1% of GDP in 2024.',
-        source: { name: 'Eurostat, government revenue, expenditure and balance (gov_10a_main), 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table' },
-      },
+      shared['Public debt'],
+      { ...shared['Budget balance'], note: 'A general government deficit of ISK 130.8 bn (about €904 m).' },
       {
         label: 'Credit rating',
         value: 'A1',
@@ -113,38 +102,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '19.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Iceland, most of it sold to aluminium smelters.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '48,420 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents. The highest in the world, because heavy industry buys the power.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '100%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydropower and geothermal, with a little wind and solar.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '220,300 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, geothermal heating, fuel, and the energy used by smelters), divided by residents. The highest in Europe.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Iceland, most of it sold to aluminium smelters.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents. The highest in the world, because heavy industry buys the power.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydropower and geothermal, with a little wind and solar.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, geothermal heating, fuel, and the energy used by smelters), divided by residents. The highest in Europe.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -162,29 +123,10 @@ export const economy: StatSection[] = [
         note: 'Iceland has never had a nuclear plant.',
         source: { name: 'GeoNuclearData (from IAEA PRIS)', url: 'https://github.com/cristianst85/GeoNuclearData' },
       },
-      {
-        label: 'Power imports',
-        value: 'None',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Iceland’s grid is an island with no cable to another country, so it neither imports nor exports electricity. The 2022 proposal for a cable to Britain (Icelink) is not built.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Iceland’s grid is an island with no cable to another country, so it neither imports nor exports electricity. The 2022 proposal for a cable to Britain (Icelink) is not built.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Geothermal is under "Geothermal & other".',
-        segments: [
-          { label: 'Hydro', value: 70.7, color: POWER.hydro },
-          { label: 'Geothermal & other', value: 29.2, color: POWER.other },
-          { label: 'Wind', value: 0.1, color: POWER.wind },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Geothermal is under "Geothermal & other".' },
     ],
   },
   {

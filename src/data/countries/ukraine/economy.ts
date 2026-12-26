@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: 'GMK Center (28 Oct 2026): Fitch affirms Ukraine at CCC, expects the war to run into 2027',
@@ -47,9 +41,6 @@ const SECTOR_COLORS = {
   services: '#c98b3a', taxes: '#4f6b7a', other: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -58,29 +49,15 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. Wartime national accounts; the state budget depends on foreign grants and loans.' },
       shared['GDP per capita'],
-      { ...shared['GDP growth'], note: 'Real growth. Fitch (Oct 2026) expects a slight contraction in 2026 after zero growth in January–August, and 0.2% in 2027; the World Bank forecasts 1.2% for 2026.' },
-      { ...shared['Unemployment'], confidence: 'official', note: 'Latest ILO-modelled figure in the World Bank series is the pre-war 2021 one. Wartime unemployment is not published on a comparable basis; labour shortages are widespread.' },
+      { ...shared['GDP growth'], note: 'Growth after inflation.' },
+      { ...shared['Unemployment'], note: 'Latest ILO-modelled figure in the World Bank series is the pre-war 2021 one. Wartime unemployment is not published on a comparable basis; labour shortages are widespread.' },
       { ...shared['Inflation'], note: 'Consumer prices, 2025 average. Prices are driven by the war, the hryvnia and energy.' },
       { ...shared['Exports'], note: 'Goods and services. Exports of goods were US$40.4 bn in 2025, down 2.9%, as Black Sea routes remain under attack.' },
       {
-        ...{
-          label: 'Public debt',
-          indicator: 'debt' as const,
-          value: '107.1% of GDP',
-          year: '2025',
-          confidence: 'official' as const,
-          source: IMF_DEBT,
-        },
+        ...{ ...shared['Public debt'], note: 'General government gross debt, up steeply since 2021. Most new borrowing is on concessional terms from the EU, IMF and G7 lenders.' },
         note: 'General government gross debt, up from 48.9% in 2021. Most new borrowing is on concessional terms from the EU, IMF and G7 lenders.',
       },
-      {
-        label: 'Budget balance',
-        value: '−18% deficit',
-        year: '2026',
-        confidence: 'estimate',
-        note: 'Fitch forecast for 2026: a deficit of 18% of GDP including grants and 28% without them, narrowing to 15.6% by 2028. The external financing gap is put at US$27 bn for 2026 and US$33 bn for 2027. No final outturn is published yet.',
-        source: FITCH_2026,
-      },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'CCC',
@@ -142,38 +119,10 @@ export const economy: StatSection[] = [
     intro:
       'The latest full-year generation data is 2022; Russian strikes have since destroyed or damaged much of the generating and grid capacity, so today’s output is lower and the shares have shifted away from thermal plants.',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '111.5 TWh',
-        year: '2022',
-        confidence: 'official',
-        note: 'Electricity generated; 156.4 TWh in 2021. 2022 is the newest year in the series, and output has fallen further under attack.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,717 kWh',
-        year: '2022',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '16.4%',
-        year: '2022',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, solar, wind and bioenergy. Solar and wind have grown since, but are often hit by strikes or sit in occupied areas.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '16,690 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel) divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated. Output has fallen further under attack.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, solar, wind and bioenergy. Solar and wind have grown since, but are often hit by strikes or sit in occupied areas.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel) divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -191,34 +140,10 @@ export const economy: StatSection[] = [
         note: 'Rivne (4), Khmelnytskyi (2) and South Ukraine (3) under Ukrainian control. The six reactors of Zaporizhzhia, Europe’s largest nuclear plant (5,700 MW), have been held by Russian forces since March 2022 and are shut down. Two more units at Khmelnytskyi are listed as under construction. Counts follow IAEA data as of March 2024.',
         source: GEONUCLEAR,
       },
-      {
-        label: 'Power imports',
-        value: 'Net importer in winter',
-        year: '2026',
-        confidence: 'estimate',
-        note: 'Ukraine imports from the EU when strikes cut output and exports in calmer months. In November 2026 it imported 0.197 TWh and exported 0.146 TWh, ending a run as a net exporter. No full-year total was checked.',
-        source: { name: 'Interfax-Ukraine: Ukraine electricity trade, November 2026', url: 'https://en.interfax.com.ua/news/economic/1248555.html' },
-      },
+      { ...shared['Power imports'], note: 'Ukraine imports from the EU when strikes cut output and exports in calmer months.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2022',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Newest year available; the mix has since shifted as thermal and hydro plants were struck.',
-        segments: [
-          { label: 'Nuclear', value: 55.8, color: POWER.nuclear },
-          { label: 'Coal', value: 20.9, color: POWER.coal },
-          { label: 'Hydro', value: 9.9, color: POWER.hydro },
-          { label: 'Gas', value: 6.4, color: POWER.gas },
-          { label: 'Solar', value: 4.6, color: POWER.solar },
-          { label: 'Wind', value: 1.3, color: POWER.wind },
-          { label: 'Bioenergy', value: 0.7, color: POWER.bio },
-          { label: 'Oil', value: 0.5, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Newest year available; the mix has since shifted as thermal and hydro plants were struck.' },
     ],
   },
   {

@@ -1,15 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, where a free file exists
 import orlenLogo from './logos/orlen.png';
 import pkoLogo from './logos/pko.png';
 import kghmLogo from './logos/kghm.png';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
 
 
 const EUROSTAT_SIZE_2024: Source = {
@@ -42,9 +36,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -56,14 +47,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Germany is by far the largest buyer.' },
       { ...shared['Public debt'], note: 'Rising: the deficit has stayed above 6% of GDP for several years, mostly from defence and social spending.' },
-      {
-        label: 'Budget balance',
-        value: '−7.2% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €66.9 bn for general government (Eurostat, ESA 2010), one of the largest in the EU. Poland is under the EU excessive deficit procedure.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Budget balance'], note: 'One of the largest deficits in the EU. Poland is under the EU excessive deficit procedure.' },
       {
         label: 'Credit rating',
         value: 'A- / A3',
@@ -124,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '172.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Poland; the biggest producer in Central Europe.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,466 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents (population base used by Our World in Data).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '31.1%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wind, solar, biomass and hydro. Up from 27.7% in 2023, driven by solar and onshore wind.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '27,480 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Poland; the biggest producer in Central Europe.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents (population base used by Our World in Data).' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro. Solar and onshore wind have driven growth.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,33 +129,10 @@ export const economy: StatSection[] = [
         note: 'Poland has no nuclear power yet. The government plans the first large reactors (Westinghouse AP1000) at Lubiatowo-Kopalino on the Baltic coast, with the first unit scheduled for the mid-2030s.',
         source: { name: 'World Nuclear Association: Nuclear power in Poland', url: 'https://world-nuclear.org/information-library/country-profiles/countries-o-s/poland' },
       },
-      {
-        label: 'Power imports',
-        value: '1.1% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 2.0 TWh of 174.1 TWh used, down from 3.7 TWh in 2023.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Coal', value: 54.3, color: POWER.coal },
-          { label: 'Wind', value: 15.0, color: POWER.wind },
-          { label: 'Gas', value: 11.9, color: POWER.gas },
-          { label: 'Solar', value: 10.3, color: POWER.solar },
-          { label: 'Bioenergy', value: 4.6, color: POWER.bio },
-          { label: 'Oil', value: 2.6, color: POWER.oil },
-          { label: 'Hydro', value: 1.2, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

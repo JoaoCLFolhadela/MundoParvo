@@ -1,9 +1,5 @@
 import type { StatSection } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
@@ -14,7 +10,7 @@ export const economy: StatSection[] = [
 { ...shared['Inflation'], note: 'Consumer prices, annual average. The Federal Reserve raised rates again in late 2026 to bring price rises down.' },
 { ...shared['Exports'], note: 'Goods and services. A huge home market means trade is small next to the size of the economy.' },
 { ...shared['Public debt'], note: 'Gross debt of federal, state and local government (IMF).' },
-{ label: 'Budget balance', value: '−6.2% deficit', year: '2026', note: 'Federal government only, year to September 2026: a shortfall of $1.99 trillion, €1.76 trillion. States and cities have their own budgets. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Congressional Budget Office, Monthly Budget Review: Summary for Fiscal Year 2026', url: 'https://www.cbo.gov/publication/61986' } },
+shared['Budget balance'],
 { label: 'Credit rating', value: 'AA+ (S&P)', year: '2026', note: 'S&P kept the rating with a stable outlook in June 2026. Fitch also rates the country AA+ and Moody’s Aa1, one step below the top, since May 2025.', confidence: 'official', source: { name: 'S&P Global Ratings, June 2026, via Fortune', url: 'https://fortune.com/2026/06/27/sp-global-us-sovereign-credit-rating-aa-stable-outlook-debt-deficits/' } },
 { label: 'Currency', value: 'US dollar ($)', note: 'The main reserve currency of the world. The Federal Reserve’s key rate was raised to 4–4.25% on 9 December 2026. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Federal Reserve, statement of 9 December 2026', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm' } },
 ] },
@@ -43,26 +39,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: 'Power produced', indicator: 'power', value: '4,391 TWh', year: '2024', note: 'Electricity generated. Second only to China.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Power per capita', indicator: 'powerPerPerson', value: '12,710 kWh', year: '2024', note: 'Electricity generated divided by residents.', confidence: 'computed', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Renewable electricity', indicator: 'renewableShare', value: '24.1%', year: '2024', note: 'Mostly wind, solar and hydro.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Energy use per capita', indicator: 'energyPerPerson', value: '74,020 kWh', year: '2024', note: 'All primary energy (power, heating, transport and industry), divided by residents.', confidence: 'computed', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+{ ...shared['Power produced'], note: 'Electricity generated. Second only to China.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Mostly wind, solar and hydro.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Gas, 42.6%', year: '2024', note: 'Nuclear is next with 17.8% and coal with 14.9%.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
 { label: 'Nuclear reactors', value: '94 operating', year: '2026', note: 'At 54 plants in 28 states, as of March 2026: the largest fleet in the world.', confidence: 'official', source: { name: 'US Energy Information Administration: nuclear power plants in the United States', url: 'https://www.eia.gov/tools/faqs/faq.php?id=207&t=3' } },
-{ label: 'Power imports', value: '0.3% of demand', year: '2024', note: 'Net imports of 13.8 TWh, mainly from Canada.', confidence: 'computed', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
+{ ...shared['Power imports'], note: 'Imports come mainly from Canada.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2024', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' }, note: 'Share of electricity generated, by source.', segments: [
-{ label: 'Gas', value: 42.6, color: POWER.gas },
-{ label: 'Nuclear', value: 17.8, color: POWER.nuclear },
-{ label: 'Coal', value: 14.9, color: POWER.coal },
-{ label: 'Wind', value: 10.3, color: POWER.wind },
-{ label: 'Solar', value: 6.9, color: POWER.solar },
-{ label: 'Hydro', value: 5.4, color: POWER.hydro },
-{ label: 'Bioenergy', value: 1.1, color: POWER.bio },
-{ label: 'Oil', value: 0.7, color: POWER.oil },
-{ label: 'Other', value: 0.3, color: POWER.other },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: 'Amazon', initials: 'AM', color: '#c77c1f', sector: 'Online retail and cloud computing', figure: '€634.4 bn', figureLabel: 'revenue 2025', detail: 'Online shop, delivery network and the largest cloud provider', note: 'Revenue $716.9 billion; net profit $77.7 billion. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'Wikipedia: Amazon, from its 2025 annual report', url: 'https://en.wikipedia.org/wiki/Amazon_(company)' }, sourceName: 'Wikipedia: Amazon, from its 2025 annual report' },

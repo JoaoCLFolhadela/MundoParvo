@@ -16,11 +16,6 @@ const WIKI_MONT_BLANC: Source = {
   url: 'https://en.wikipedia.org/wiki/Mont_Blanc',
 };
 
-const METEO_2025: Source = {
-  name: 'Météo-France, Bilan climatique 2025',
-  url: 'https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/bilan_climatique_2025-V3.4-web.pdf',
-};
-
 const METEO_RECORD: Source = {
   name: 'Wikipedia: 2019 European heat waves (Météo-France record, Vérargues)',
   url: 'https://en.wikipedia.org/wiki/2019_European_heat_waves',
@@ -36,19 +31,9 @@ const KOPPEN: Source = {
   url: 'https://en.climate-data.org/europe/france-8/',
 };
 
-const FAO_AQUASTAT: Source = {
-  name: 'FAO AQUASTAT, France country profile',
-  url: 'https://www.fao.org/aquastat/en/countries-and-basins/country-profile/country/FRA',
-};
-
 const IGN_FOREST: Source = {
   name: 'IGN, National Forest Inventory (Inventaire forestier national)',
   url: 'https://inventaire-forestier.ign.fr/',
-};
-
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
 };
 
 const PARIS_9120: Source = {
@@ -63,7 +48,7 @@ export const geography: Geography = {
       intro:
         'The hexagon: Europe’s largest EU country, open to the Atlantic, the Channel and the Mediterranean, with a second France scattered overseas from the Caribbean to the Pacific.',
       stats: [
-        { ...shared['Area'], note: 'With the overseas departments; metropolitan France alone is 551,500 km². Largest country of the EU.' },
+        { ...shared['Area'], note: 'Includes the overseas departments. The largest country of the EU.' },
         {
           label: 'Neighbours',
           value: '8 in Europe, 11 in all',
@@ -127,22 +112,8 @@ export const geography: Geography = {
           note: 'Oceanic (Cfb) over most of the country, e.g. Paris and Brittany; hot-summer Mediterranean (Csa) on the Riviera and in Languedoc; humid continental and highland types in the east and Alps.',
           source: KOPPEN,
         },
-        {
-          label: 'Mean temperature',
-          value: '12.9 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'The national thermal indicator for the 1991–2020 normal. Météo-France ranked 2025 the fourth-hottest year on record, and summer 2026 the hottest ever, at 24.0 °C, 3.6 °C above normal (Al Jazeera, Sep 2026).',
-          source: METEO_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '867 mm',
-          year: 'Long-term',
-          confidence: 'estimate',
-          note: 'Long-term national average, from about 600 mm in the Paris basin to over 2,000 mm in the Alps and Pyrenees.',
-          source: FAO_AQUASTAT,
-        },
+        { ...shared['Mean temperature'], note: '2025 was one of the hottest years on record.' },
+        { ...shared['Rainfall'], note: 'Long-term national average, from about 600 mm in the Paris basin to over 2,000 mm in the Alps and Pyrenees.' },
         {
           label: 'Record high',
           value: '46.0 °C',
@@ -201,22 +172,8 @@ export const geography: Geography = {
           note: 'Pedunculate and sessile oaks together are the most widespread trees of metropolitan forests, ahead of beech, pine and chestnut. Not checked against the latest inventory table.',
           source: IGN_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '52.5%',
-          year: '2023',
-          confidence: 'official',
-          note: 'Of which arable 31.4%, permanent pasture 19.2% and permanent crops (vines, orchards) 1.9%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '28.5%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once; about 156,000 km².',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land and permanent pasture, plus vines and orchards.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once.' },
       ],
       items: [
         { name: 'Farmland', detail: 'The biggest farm output in the EU: wheat, maize, sugar beet, wine, dairy and beef.' },

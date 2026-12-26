@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Slovakia, religions (2021 census)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 5,419,451 on 1 January 2025 and 5,409,407 on 1 January 2026: the population is shrinking.' },
-      { label: 'Births minus deaths', value: '−11,501', year: '2025', confidence: 'official', note: '42,019 births and 53,520 deaths: a natural decrease for several years.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+1,457', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat), so the effect is small. Total population fell by 10,044.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '43.0 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 43.1 in 2025 (women 44.4, men 41.3).', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population is shrinking.' },
+      { ...shared['Births minus deaths'], note: 'Deaths have outnumbered births for several years.' },
+      { ...shared['Net migration'], note: 'The effect is small. Total population fell by 10,044.' },
+      shared['Median age'],
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (15.8%) and 65+ (18.8%).',
-        segments: [
-          { label: 'Under 15', value: 15.8, color: '#7da64a' },
-          { label: '15–64', value: 65.4, color: '#c98b3a' },
-          { label: '65+', value: 18.8, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€915 / month', year: '2026', confidence: 'official', note: 'Gross national minimum monthly wage for a full-time worker (Eurostat), up from €816 in 2025.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum monthly wage for a full-time worker.' },
       { label: 'Monthly pay', value: '€1,805', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €21,661 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '12.2%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 16.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 16.7% are at risk (AROPE).' },
     ],
   },
   {
@@ -116,7 +85,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '65,673 (1.2%)', year: '2025', confidence: 'official', note: '65,673 people without Slovak citizenship on 1 January 2025 (5,419,451 minus 5,350,766 minus 3,012 of unknown citizenship). Naturalised Slovaks are not counted, and the figure is among the lowest in the EU.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '215,941 (4.0%)', year: '2025', confidence: 'official', note: '215,941 people were born outside Slovakia: 154,484 in another EU country (mostly Czechia), 61,457 elsewhere. Many hold Slovak citizenship, including children of returning Slovaks.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '215,941 people were born outside Slovakia: 154,484 in another EU country (mostly Czechia), 61,457 elsewhere. Many hold Slovak citizenship, including children of returning Slovaks.' },
       { label: 'Largest foreign group', value: 'Czechs, 10,696', year: '2025', confidence: 'official', note: 'Czech citizens, 0.2% of residents, ahead of Ukrainians and Hungarians. Ukrainians rose after 2022 and are the largest group from outside the EU.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

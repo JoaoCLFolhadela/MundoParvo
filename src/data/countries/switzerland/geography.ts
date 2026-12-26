@@ -31,11 +31,6 @@ const WSL_FOREST: Source = {
   url: 'https://www.lfi.ch/',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -107,22 +102,8 @@ export const geography: Geography = {
           note: 'Oceanic (Cfb) on the central plateau; tundra (ET) and ice cap (EF) in the high Alps; south of the Alps it turns humid subtropical (Cfa) around Lugano and Locarno.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '9.8 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Zürich-Fluntern (556 m). The plateau averages about 9 °C below 600 m; Bern 8.8 °C, Locarno and Lugano 12.4 °C; the Jungfraujoch station is the coldest.',
-          source: WIKI_ZURICH,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,108 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Zürich-Fluntern. Locarno gets 1,897 mm, Lugano 1,559 mm, Basel 842 mm and Sion in the dry Valais only 603 mm. High Alps can top 3,000 mm.',
-          source: WIKI_ZURICH,
-        },
+        { ...shared['Mean temperature'], note: 'Bern averages 8.8 °C, and Locarno and Lugano 12.4 °C. The Jungfraujoch station is the coldest.' },
+        { ...shared['Rainfall'], note: 'Locarno gets 1,897 mm, Lugano 1,559 mm, Basel 842 mm and Sion in the dry Valais only 603 mm. High Alps can top 3,000 mm.' },
         {
           label: 'Record high',
           value: '41.5 °C',
@@ -180,22 +161,8 @@ export const geography: Geography = {
           note: 'The main timber tree, followed by beech and silver fir. Its share is not given here because no current inventory figure was checked (Swiss National Forest Inventory).',
           source: WSL_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '37.8%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Mostly pasture: permanent pasture 27.1%, arable land 10.0%, permanent crops 0.6%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '10.3%',
-          year: '2024',
-          confidence: 'official',
-          note: '4,264 km² of terrestrial protected areas as counted by Eurostat. Cantonal and federal inventories, parks and other areas add more.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly pasture: permanent pasture 27.1%, arable land 10.0%, permanent crops 0.6%.' },
+        shared['Protected land'],
       ],
       items: [
         { name: 'Hydropower', detail: 'Alpine rivers and dams give well over half of the electricity; the main natural resource.' },

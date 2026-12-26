@@ -1,17 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const NOVAYA_2025: Source = {
-  name: 'Novaya Gazeta Europe, citing demographer Aleksei Raksha’s calculations from Rosstat data (24 Nov 2026)',
-  url: 'https://novayagazeta.eu/articles/2026/11/24/estestvennaia-ubyl-naseleniia-rf-v-2025-godu-sostavila-bolshe-700-tysiach-chelovek-eto-rekord-za-chetyre-goda-news',
-};
 const MT_ROSSTAT: Source = {
   name: 'The Moscow Times: Rosstat stops publishing monthly population data (Oct 2025)',
   url: 'https://www.themoscowtimes.com/2025/10/06/rosstat-stops-publishing-monthly-population-data-amid-war-deaths-demographic-crisis',
-};
-const UN_WPP: Source = {
-  name: 'UN World Population Prospects 2024 (medium variant)',
-  url: 'https://population.un.org/wpp/',
 };
 const MROT: Source = {
   name: 'WageIndicator: minimum wage updated in Russia from 1 January 2026 (₽27,093)',
@@ -33,10 +25,6 @@ const DARYO: Source = {
   name: 'Daryo/TASS: Uzbek citizens lead foreign workers entering Russia (Oct 2026)',
   url: 'https://daryo.uz/2026/10/27/uzbek-citizens-lead-foreign-workers-entering-russia-tass-reports/',
 };
-const WB_AGE: Source = {
-  name: 'World Bank, population by age group (SP.POP.0014.TO.ZS, SP.POP.65UP.TO.ZS), 2025',
-  url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS',
-};
 const PEW_RELIGION: Source = {
   name: 'Pew Research Center, Religious Composition by Country 2010–2020 (2025)',
   url: 'https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/',
@@ -46,24 +34,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure within internationally recognised borders. Rosstat counts 146.0 million on 1 January 2025, a figure that includes Crimea and Sevastopol (about 2.4 million people), annexed in 2014 but recognised internationally as part of Ukraine. The 2021 census counted 147.2 million with Crimea.' },
-      { label: 'Births minus deaths', value: '−764,000', year: '2025', confidence: 'estimate', note: 'About 1.167 million births and 1.931 million deaths, the largest natural decrease in four years and a birth rate at a 200-year low. Rosstat stopped publishing monthly births and deaths in 2025, so the figure rests on an independent demographer’s calculation from its data.', source: NOVAYA_2025 },
+      { ...shared['Population'], note: 'Within internationally recognised borders, so Crimea is not included.' },
+      shared['Births minus deaths'],
       { label: 'Net migration', value: 'No official figure', year: '2025', confidence: 'estimate', note: 'Rosstat no longer publishes monthly population flows. Arrivals from Central Asia are partly offset by emigration since 2022 (estimates run to several hundred thousand people) and by tighter migration rules. No reliable net number is available.', source: MT_ROSSTAT },
-      { label: 'Median age', value: '40.3 years', year: '2024', confidence: 'estimate', note: 'Half the people are older (UN estimate for Russia as a whole). Russia has a pronounced shortage of men aged 30–50, a legacy of high male mortality and war losses.', source: UN_WPP },
+      { ...shared['Median age'], note: 'Half the people are older. Russia has a pronounced shortage of men aged 30–50, a legacy of high male mortality and war losses.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'estimate',
-        source: WB_AGE,
-        note: 'Under 15 17.0%, 65+ 17.8%, and 15–64 the remainder (World Bank estimate for 2025). Rosstat figures differ a little and were not checked.',
-        segments: [
-          { label: 'Under 15', value: 17.0, color: '#7da64a' },
-          { label: '15–64', value: 65.2, color: '#c98b3a' },
-          { label: '65+', value: 17.8, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {

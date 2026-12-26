@@ -5,7 +5,7 @@ const FB: Source = { name: 'CIA World Factbook: Canada', url: 'https://raw.githu
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'Ten provinces and three northern territories stretching from the Atlantic to the Pacific and far into the Arctic.', stats: [
-{ ...shared['Area'], note: 'World Bank figure. The national figure, including all lakes and rivers, is 9,984,670 km²: the second largest country after Russia.' },
+{ ...shared['Area'], note: 'The second largest country after Russia.' },
 { label: 'Neighbours', value: 'USA, Greenland', note: 'The border with Greenland (Denmark) is a short line across tiny Hans Island, agreed in 2022. The French islands of Saint Pierre and Miquelon lie off Newfoundland.', confidence: 'official', source: FB },
 { label: 'Land border', value: '8,892 km', note: 'Almost all with the United States, including Alaska: the longest border between two countries. Only 1.3 km is with Greenland.', confidence: 'official', source: FB },
 { label: 'Coastline', value: '202,080 km', note: 'The longest of any country, thanks to more than 36,000 Arctic islands.', confidence: 'official', source: FB },
@@ -16,8 +16,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Long cold winters over most of the country, milder on the Pacific coast and in the far south.', stats: [
 { label: 'Type', value: 'Subarctic, Continental, Tundra', note: 'Subarctic (Dfc) covers the largest part; humid continental (Dfb) holds most of the people; the far north is tundra. Coastal British Columbia is oceanic.', confidence: 'estimate', source: { name: 'Wikipedia: Temperature in Canada', url: 'https://en.wikipedia.org/wiki/Temperature_in_Canada' } },
-{ label: 'Mean temperature', value: '−4.03 °C', year: '1991–2020', note: 'Average over the whole territory, pulled down by the Arctic. The southern cities are much warmer.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', indicator: 'rain', value: '537 mm', year: '2022', note: 'Average annual rain and snow over the whole country; the Pacific coast is far wetter than the north.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=CA' } },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory, pulled down by the Arctic. The southern cities are much warmer.' },
+{ ...shared['Rainfall'], note: 'Average annual rain and snow over the whole country; the Pacific coast is far wetter than the north.' },
 { label: 'Record high', value: '49.6 °C', year: '2021', note: 'Lytton, British Columbia, 29 June 2021, during a western heat wave. The village burned the next day.', confidence: 'official', source: { name: 'Wikipedia: Lytton, British Columbia', url: 'https://en.wikipedia.org/wiki/Lytton,_British_Columbia' } },
 { label: 'Record low', value: '−63.0 °C', year: '1947', note: 'Snag, Yukon, 3 February 1947.', confidence: 'official', source: { name: 'Wikipedia: Snag, Yukon', url: 'https://en.wikipedia.org/wiki/Snag,_Yukon' } },
 { label: 'Main hazard', value: 'Wildfires', note: 'The 2023 fire season burned a record area. Floods, ice storms and winter storms also strike, and there is earthquake risk on the Pacific coast.', confidence: 'estimate', source: { name: 'Wikipedia: 2023 Canadian wildfires', url: 'https://en.wikipedia.org/wiki/2023_Canadian_wildfires' } },
@@ -35,8 +35,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it is the northern boreal forest.' },
 { label: 'Commonest tree', value: 'Black spruce', note: 'The typical tree of the boreal forest, found in every province and territory.', confidence: 'estimate', source: { name: 'Wikipedia: Picea mariana', url: 'https://en.wikipedia.org/wiki/Picea_mariana' } },
-{ label: 'Agricultural land', value: '6.5%', year: '2024', note: 'Share of land area; most of it is in the Prairie provinces.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=CA' } },
-{ label: 'Protected land', value: '12.9%', year: '2025', note: 'Share of land under protection, as reported to international databases. Canada aims for 30% by 2030.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=CA' } },
+{ ...shared['Agricultural land'], note: 'Share of land area; most of it is in the Prairie provinces.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases. Canada aims for 30% by 2030.' },
 ], items: [
 { name: 'Oil and gas', detail: 'Alberta’s oil sands hold one of the largest reserves in the world.' },
 { name: 'Fresh water', detail: 'Lakes and rivers cover about 9% of the country.' },

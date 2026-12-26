@@ -16,11 +16,6 @@ const WIKI_CITY: Source = {
   url: 'https://en.wikipedia.org/wiki/Luxembourg_City#Climate',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -92,22 +87,8 @@ export const geography: Geography = {
           note: 'Oceanic: no dry season and warm, not hot, summers. The Atlantic reaches the north first, so the Ösling is cloudier and drizzlier than the Gutland.',
           source: WIKI_CITY,
         },
-        {
-          label: 'Mean temperature',
-          value: '9.8 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'At Findel airport near the capital (368 m): coldest in January (1.4 °C), warmest in July (18.7 °C). The Factbook gives about 10 °C for the south.',
-          source: WIKI_CITY,
-        },
-        {
-          label: 'Rainfall',
-          value: '832 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'At Findel, over 124 days with measurable rain a year. The Ösling gets up to 1,200 mm.',
-          source: WIKI_CITY,
-        },
+        { ...shared['Mean temperature'], note: 'At Findel airport near the capital (368 m), January averages 1.4 °C and July 18.7 °C.' },
+        { ...shared['Rainfall'], note: 'Findel, near the capital, has over 124 days with measurable rain a year. The Ösling gets up to 1,200 mm.' },
         {
           label: 'Record high',
           value: '39.0 °C',
@@ -164,22 +145,8 @@ export const geography: Geography = {
           note: 'Beech and oak dominate the broadleaf forests of the north and east. No recent inventory share found for the single most common species, so beech is named on the strength of descriptions of the forest; check before relying on it.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '51.7%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable 23.8%, permanent crops 0.6%, permanent pasture 27.1% (Factbook estimate).',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '39.1%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once: 1,016 km². One of the highest in the EU.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Permanent pasture covers a little more than arable land.' },
+        { ...shared['Protected land'], note: 'One of the highest in the EU.' },
       ],
       items: [
         { name: 'Iron ore', detail: 'The Minett mines fuelled the steel industry; the last mine closed in 1981 and the Factbook lists the ore as "no longer exploited".' },

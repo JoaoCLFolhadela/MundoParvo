@@ -1,9 +1,5 @@
 import type { StatSection } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 export const economy: StatSection[] = [
 { title: "Treasury", stats: [
@@ -11,10 +7,10 @@ export const economy: StatSection[] = [
 { ...shared['GDP per capita'], note: "GDP divided by population, in euros." },
 { ...shared['GDP growth'], note: "Change in output after inflation, a rebound after two years of decline." },
 { ...shared['Unemployment'], note: "International measure. Much work is informal." },
-{ ...shared['Inflation'], note: "Latest World Bank annual average, for 2024. Price rises slowed sharply during 2025 and 2026 but remain high." },
-{ ...shared['Exports'], note: "Goods and services. Soya products, maize, vehicles and oil lead." },
-{ ...shared['Public debt'], note: "Gross general government debt as measured by the IMF. Much of it is in foreign currency, and Argentina is the IMF’s largest borrower." },
-{ label: "Budget balance", value: "+0.2% surplus", year: "2025", note: "National public sector on a cash basis, after interest. Before interest the surplus was 1.4% of GDP. Provinces are not included.", confidence: "official", source: { name: "LetraP: 2025 fiscal result announced by the Economy Ministry", url: "https://www.letrap.com.ar/economia/toto-caputo-celebro-el-superavit-fiscal-14-del-pib-2025-y-prometio-mas-ajuste-y-rebaja-impuestos-n5421373" } },
+{ ...shared['Inflation'], note: 'Consumer prices, annual average.' },
+{ ...shared['Exports'], note: 'Goods and services. Soya products, maize, vehicles and oil lead.' },
+{ ...shared['Public debt'], note: 'Gross general government debt as measured by the IMF. Much of it is in foreign currency, and Argentina is the IMF’s largest borrower.' },
+shared['Budget balance'],
 { label: "Credit rating", value: "B- (S&P)", year: "2026", note: "Well below investment grade. Raised from CCC+ in June 2026; Fitch and Moody’s also raised their ratings in 2026.", confidence: "official", source: { name: "Buenos Aires Times: S&P upgrade", url: "https://batimes.com.ar/news/economy/caputo-cheers-as-s.phtml" } },
 { label: "Currency", value: "Peso", note: "The peso has lost most of its value many times. Many people save in US dollars. Converted at 1,402 pesos per euro, the 2025 average used across this atlas.", confidence: "official", source: { name: "Wikipedia: Argentine peso", url: "https://en.wikipedia.org/wiki/Argentine_peso" } },
 ] },
@@ -41,25 +37,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: "Energy", stats: [
-{ label: "Power produced", indicator: "power", value: "153 TWh", year: "2025", note: "Electricity generated.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Power per capita", indicator: "powerPerPerson", value: "3,340 kWh", year: "2025", note: "Electricity generated divided by residents.", confidence: "computed", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Renewable electricity", indicator: "renewableShare", value: "34.6%", year: "2025", note: "Mostly hydro and wind.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Energy use per capita", indicator: "energyPerPerson", value: "19,400 kWh", year: "2024", note: "All primary energy (power, heating, transport and industry), divided by residents.", confidence: "computed", source: { name: "Our World in Data: primary energy use per person", url: "https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total" } },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Mostly hydro and wind.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents.' },
 shared['CO2 per capita'],
 { label: "Top power source", value: "Gas, 52.7%", year: "2025", note: "Hydro is next with 17.1%, then wind with 12.2%.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
 { label: "Nuclear reactors", value: "3 units", year: "2026", note: "Atucha I and II near Buenos Aires and Embalse in Córdoba. Atucha I has been shut for life-extension work since 2024.", confidence: "official", source: { name: "Wikipedia: Atucha Nuclear Power Plant", url: "https://en.wikipedia.org/wiki/Atucha_Nuclear_Power_Plant" } },
-{ label: "Power imports", value: "Net importer", year: "2025", note: "Net imports were 9.3 TWh, about 6% of output.", confidence: "computed", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
+shared['Power imports'],
 ], bars: [
-{ title: "Where power comes from", pie: true, year: "2025", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" }, note: "Share of electricity generated, by source.", segments: [
-{ label: 'Gas', value: 52.7, color: POWER.gas },
-{ label: 'Hydro', value: 17.1, color: POWER.hydro },
-{ label: 'Wind', value: 12.2, color: POWER.wind },
-{ label: 'Nuclear', value: 7.0, color: POWER.nuclear },
-{ label: 'Oil', value: 3.9, color: POWER.oil },
-{ label: 'Solar', value: 3.4, color: POWER.solar },
-{ label: 'Bioenergy', value: 1.9, color: POWER.bio },
-{ label: 'Coal', value: 1.8, color: POWER.coal },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: "Great companies", companies: [
 { name: "YPF", initials: "YP", color: "#1f4e8c", sector: "Oil and gas", figure: "€16.3 bn", figureLabel: "revenue 2025", detail: "State-controlled oil company leading the Vaca Muerta shale boom", note: "Revenue 18.4 billion US dollars. Converted at 1.13 US dollars per euro.", confidence: "estimate", source: { name: "Forbes Argentina: Vaca Muerta oil company revenues", url: "https://www.forbesargentina.com/negocios/los-duenos-vaca-muerta-cuanto-facturan-petroleras-mas-grandes-pais-n98950" }, sourceName: "Forbes Argentina" },

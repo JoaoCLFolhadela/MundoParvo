@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02) and AROPE (ilc_peps01n), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Bulgaria, religions (2021 census)',
@@ -38,24 +18,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 6,437,360 on 1 January 2025. The population was about 9 million in 1988 and has fallen almost every year since.' },
-      { label: 'Births minus deaths', value: '−49,238', year: '2025', confidence: 'official', note: '50,241 births and 99,479 deaths: deaths are almost twice births, one of the widest gaps in the EU.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+35,085', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). It softens but does not cancel the natural decline: total population fell by 14,153.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '47.3 years', year: '2025', confidence: 'official', note: 'Half the people are older. One of the oldest populations in the EU.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has fallen almost every year since 1988.' },
+      { ...shared['Births minus deaths'], note: 'Deaths are almost twice births, one of the widest gaps in the EU.' },
+      { ...shared['Net migration'], note: 'It softens but does not cancel the natural decline: total population fell by 14,153.' },
+      { ...shared['Median age'], note: 'Half the people are older. One of the oldest populations in the EU.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (14.0%) and 65+ (24.0%).',
-        segments: [
-          { label: 'Under 15', value: 14.0, color: '#7da64a' },
-          { label: '15–64', value: 62.0, color: '#c98b3a' },
-          { label: '65+', value: 24.0, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -64,9 +33,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€620 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker (Eurostat, first half of 2026), the first set in euros after the currency switch.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national minimum for a full-time worker (Eurostat, first half of 2026), the first set in euros after the currency switch.' },
       { label: 'Monthly pay', value: '€1,350', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €16,201 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '21.2%', year: '2025', confidence: 'official', note: 'People below 60% of median income, among the highest in the EU. Counting material deprivation and low work intensity too, 29.0% are at risk of poverty or social exclusion (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income, among the highest in the EU. Counting material deprivation and low work intensity too, 29.0% are at risk of poverty or social exclusion (AROPE).' },
     ],
   },
   {
@@ -114,7 +83,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '147,419 (2.3%)', year: '2025', confidence: 'official', note: 'People without Bulgarian citizenship on 1 January 2025, including 630 stateless or unknown. Naturalised Bulgarians are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '246,575 (3.8%)', year: '2025', confidence: 'official', note: '75,774 were born in another EU country and 170,801 elsewhere. A very low share by EU standards: Bulgaria has sent far more people out than it has taken in.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '75,774 were born in another EU country and 170,801 elsewhere. A very low share by EU standards: Bulgaria has sent far more people out than it has taken in.' },
       { label: 'Largest foreign group', value: 'Russians, 27,499', year: '2025', confidence: 'official', note: 'Russian citizens, 0.4% of residents, ahead of Ukrainians (25,664). By birthplace the order is the same: 36,427 born in Russia, 31,988 in Ukraine, 21,377 in Turkey.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

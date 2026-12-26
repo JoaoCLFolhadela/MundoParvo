@@ -17,8 +17,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'From tropical Hainan to the subarctic far north. The summer monsoon soaks the south and east, while the northwest stays dry.', stats: [
 { label: 'Type', value: 'Subtropical, Continental, Desert', note: 'Humid subtropical over much of the south and east, continental in the north and northeast, desert in the northwest. The Tibetan Plateau has a cold mountain climate and large areas are semi-arid.', confidence: 'estimate', source: CLIMATE },
-{ label: 'Mean temperature', value: '7.6 °C', year: '1991–2020', note: 'National average over the whole territory, from gridded data (World Bank and Climatic Research Unit). The high west pulls it down: Beijing averages about 13 °C.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', value: '645 mm', year: '2022', note: 'Average annual precipitation over the whole country; it ranges from under 50 mm in western deserts to well over 1,500 mm in the southeast.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM' } },
+{ ...shared['Mean temperature'], note: 'The high west pulls it down: Beijing averages about 13 °C.' },
+{ ...shared['Rainfall'], note: 'Average annual precipitation over the whole country; it ranges from under 50 mm in western deserts to well over 1,500 mm in the southeast.' },
 { label: 'Record high', value: '52.2 °C', year: '2023', note: 'Sanbao township in the Turpan Depression, 16 July 2023.', confidence: 'official', source: CLIMATE },
 { label: 'Record low', value: '−53.0 °C', year: '2023', note: 'Mohe, Heilongjiang, 22 January 2023.', confidence: 'official', source: CLIMATE },
 { label: 'Main hazard', value: 'Floods', note: 'River and city flooding recurs every summer. Earthquakes, typhoons, droughts and landslides are also serious; the 2008 Sichuan earthquake left about 87,000 dead or missing.', confidence: 'estimate', source: FB },
@@ -36,8 +36,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Forest area has grown for decades through large planting programmes.' },
 { label: 'Commonest tree', value: 'Chinese fir', note: 'The most widely planted timber tree of the south. In natural forests oaks are very widespread, so this is not a count of every tree.', confidence: 'estimate', source: { name: 'Wikipedia: Cunninghamia', url: 'https://en.wikipedia.org/wiki/Cunninghamia' } },
-{ label: 'Agricultural land', value: '41.7%', year: '2024', note: 'Share of land area, mostly pasture in the west. Only about an eighth of the land is cropland.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS' } },
-{ label: 'Protected land', value: '15.6%', year: '2025', note: 'As reported to international databases. China says its protected areas cover about 18% of the land.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS' } },
+{ ...shared['Agricultural land'], note: 'Share of land area, mostly pasture in the west. Only about an eighth of the land is cropland.' },
+{ ...shared['Protected land'], note: 'China\'s own count is higher.' },
 ], items: [
 { name: 'Coal', detail: 'Huge reserves, mined above all in Shanxi, Inner Mongolia and Shaanxi.' },
 { name: 'Rare earths', detail: 'The world’s largest reserves and output, centred on Inner Mongolia.' },

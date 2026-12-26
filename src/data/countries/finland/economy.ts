@@ -1,17 +1,11 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm (only where one was found)
 import koneLogo from './logos/kone.png';
 
 const EUROSTAT_GVA_2025: Source = {
   name: 'Eurostat, value added by industry (nama_10_a10), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
-};
-
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, general government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
 };
 
 const EUROSTAT_TRADE_2024: Source = {
@@ -44,9 +38,6 @@ const SECTOR_COLORS = {
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -54,18 +45,11 @@ export const economy: StatSection[] = [
       { ...shared['GDP'] },
       { ...shared['GDP per capita'] },
       { ...shared['GDP growth'] },
-      { ...shared['Unemployment'], note: 'Among the highest in the EU in 2025; the labour-force-survey rate is used here.' },
+      { ...shared['Unemployment'], note: 'Among the highest in the EU in 2025.' },
       { ...shared['Inflation'] },
-      { ...shared['Exports'] },
-      { ...shared['Public debt'], note: 'General government gross debt, IMF figure. Rising since 2020 as the state runs deficits, and above the EU limit of 60%.' },
-      {
-        label: 'Budget balance',
-        value: '−3.8% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net lending as a share of GDP. Above the EU deficit limit of 3%, so Finland is under the excessive deficit procedure.',
-        source: EUROSTAT_GOV,
-      },
+      shared['Exports'],
+      { ...shared['Public debt'], note: 'Rising since 2020 as the state runs deficits, and above the EU limit of 60%.' },
+      { ...shared['Budget balance'], note: 'Above the EU deficit limit of 3%, so Finland is under the excessive deficit procedure.' },
       {
         label: 'Credit rating',
         value: 'AA+ (S&P), Aa1 (Moody\'s), AA (Fitch)',
@@ -133,38 +117,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '82.6 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Finland. The Olkiluoto 3 reactor, running in full since 2023, raised output sharply.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '14,700 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents. Among the highest in Europe because of heavy industry and cold winters.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '55.9%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wind 24.8%, hydro 17.3%, bioenergy 12.6%, solar 1.1%. Nuclear, not counted as renewable, adds a further 39.5%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '53,060 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel, industry), divided by residents. High even by European standards.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Finland. The Olkiluoto 3 reactor, running in full since 2023, raised output sharply.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents. Among the highest in Europe because of heavy industry and cold winters.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, hydro, bioenergy and solar. Nuclear, not counted as renewable, adds a further 39.5%.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, industry), divided by residents. High even by European standards.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -182,34 +138,10 @@ export const economy: StatSection[] = [
         note: 'Olkiluoto 1, 2 and 3 and Loviisa 1 and 2, 4.37 GW net and about 42% of electricity. Olkiluoto 3 (1,600 MW) is the largest in Europe. The Onkalo repository for spent fuel is the first of its kind in the world.',
         source: FACTBOOK_NUCLEAR,
       },
-      {
-        label: 'Power imports',
-        value: '3.7% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 3.2 TWh of 85.7 TWh used. Finland buys from Sweden and Estonia (Russian supply ended in 2022) and exports in windy hours.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Finland buys from Sweden and Estonia (Russian supply ended in 2022) and exports in windy hours.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 39.5, color: POWER.nuclear },
-          { label: 'Wind', value: 24.8, color: POWER.wind },
-          { label: 'Hydro', value: 17.3, color: POWER.hydro },
-          { label: 'Bioenergy', value: 12.6, color: POWER.bio },
-          { label: 'Oil', value: 2.7, color: POWER.oil },
-          { label: 'Solar', value: 1.1, color: POWER.solar },
-          { label: 'Coal', value: 1.0, color: POWER.coal },
-          { label: 'Gas', value: 1.0, color: POWER.gas },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

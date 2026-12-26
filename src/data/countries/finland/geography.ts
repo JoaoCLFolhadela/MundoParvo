@@ -21,11 +21,6 @@ const LUKE_FOREST: Source = {
   url: 'https://www.luke.fi/en/statistics/forest-resources',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -97,22 +92,8 @@ export const geography: Geography = {
           note: 'Humid continental (Dfb) along the south coast and subarctic (Dfc) over most of the rest, with tundra only on the highest Lapland fells.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '6.5 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Helsinki-Kaisaniemi. The north is far colder: Inari and Sodankylä average close to 0 °C or below.',
-          source: WIKI_HELSINKI,
-        },
-        {
-          label: 'Rainfall',
-          value: '653 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Helsinki-Kaisaniemi; Helsinki Airport gets 683 mm. Much falls as snow in winter; August is the wettest month.',
-          source: WIKI_HELSINKI,
-        },
+        { ...shared['Mean temperature'], note: 'The north is far colder than the south.' },
+        { ...shared['Rainfall'], note: 'Much falls as snow in winter.' },
         {
           label: 'Record high',
           value: '37.2 °C',
@@ -170,22 +151,8 @@ export const geography: Geography = {
           note: 'Pine makes up about half of the standing timber volume, ahead of Norway spruce and birches; no exact current share was checked.',
           source: LUKE_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '7.4%',
-          year: '2023',
-          confidence: 'official',
-          note: 'Almost all arable land (cereals, hay, rapeseed); the long winters limit farming in the north.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '13.7%',
-          year: '2024',
-          confidence: 'official',
-          note: '46,128 km² of terrestrial protected areas as counted by Eurostat, mostly in Lapland national parks and wilderness areas.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Almost all arable land (cereals, hay, rapeseed); the long winters limit farming in the north.' },
+        { ...shared['Protected land'], note: 'Mostly in Lapland national parks and wilderness areas.' },
       ],
       items: [
         { name: 'Timber', detail: 'Pine, spruce and birch feed sawmills, pulp and paper mills; the main resource.' },

@@ -1,0 +1,68 @@
+{
+  "medianAge": {
+    "CAN": {
+      "year": 2026,
+      "value": 40.9,
+      "name": "Statistics Canada, weekly review, September 2026",
+      "url": "https://www.statcan.gc.ca/o1/en/plus/9334-weekly-review-september-21-25-2026"
+    },
+    "GBR": {
+      "year": 2025,
+      "value": 40.9,
+      "name": "ONS, population estimates for the UK, mid-2025 (Oct 2026)",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025"
+    },
+    "USA": {
+      "year": 2025,
+      "value": 39.4,
+      "name": "US Census Bureau figures, via Wikipedia: Demographics of the United States",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_the_United_States"
+    },
+    "ALB": {
+      "year": 2026,
+      "value": 45.0,
+      "name": "INSTAT, Population on 1 January 2026",
+      "url": "https://www.instat.gov.al/media/eixp0cg0/population-on-1-st-january-2026.pdf"
+    }
+  },
+  "naturalChange": {
+    "BLR": {
+      "year": 2025,
+      "value": -62273,
+      "name": "Wikipedia: Demographics of Belarus (Belstat, 2019 census)",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Belarus"
+    },
+    "CHN": {
+      "year": 2025,
+      "value": -3390000,
+      "name": "National Bureau of Statistics of China, 2025 Statistical Communiqué (28 Feb 2026)",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html"
+    },
+    "IRL": {
+      "year": 2026,
+      "value": 18800,
+      "name": "CSO, Population and Migration Estimates April 2026",
+      "url": "https://www-cloud.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/keyfindings/"
+    },
+    "AUS": {
+      "year": 2026,
+      "value": 102800,
+      "name": "ABS, Australia’s population up 1.4% to 27.9 million in June 2026",
+      "url": "https://www.abs.gov.au/media-centre/media-releases/australias-population-14-279-million-june"
+    }
+  },
+  "poverty": {
+    "PRT": {
+      "year": 2026,
+      "value": 16.6,
+      "name": "INE survey on income and living conditions, via RTP (Dec 2026)",
+      "url": "https://www.rtp.pt/noticias/pais/quase-dois-milhoes-de-pessoas-em-risco-de-pobreza-em-portugal_n1784517"
+    },
+    "MNE": {
+      "year": 2025,
+      "value": 20.9,
+      "name": "MONSTAT, Survey on Income and Living Conditions EU-SILC 2025 (preliminary)",
+      "url": "https://monstat.org/uploads/files/SILC/2025/RELEASE_Survey_on_Income_and_Living_Conditions_EU-SILC_2025.pdf"
+    }
+  }
+}

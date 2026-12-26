@@ -1,15 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
-const IMF_DEFICIT: Source = {
-  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government balance, 2025',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
-};
 const RATINGS: Source = {
   name: 'Trading Economics: Montenegro credit rating (S&P action of 27 Feb 2026)',
   url: 'https://tradingeconomics.com/montenegro/rating',
@@ -35,36 +26,18 @@ const SECTOR_COLORS = {
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. Tourism and services dominate; the economy is small and open.' },
       { ...shared['GDP per capita'] },
-      { ...shared['GDP growth'], note: 'Growth averaged about 9% a year in 2021–2023 as tourism and incomes rebounded, then settled near 3%.' },
+      { ...shared['GDP growth'], note: 'Tourism and incomes drove a strong rebound in 2021–2023, and growth has since slowed.' },
       { ...shared['Unemployment'], note: 'International (ILO) measure. Among the highest in Europe, though it has fallen as informal work moved onto the books.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Tourism is the largest export, ahead of aluminium, electricity and ores.' },
-      {
-        label: 'Public debt',
-        indicator: 'debt',
-        value: '63.5% of GDP',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'IMF World Economic Outlook estimate of general government gross debt. The IMF’s November 2025 Article IV report gives 60.8% of GDP for 2025; debt fell sharply from its 2020 peak thanks to strong growth and inflation.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '−4.3% deficit',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'IMF World Economic Outlook estimate of the general government deficit, up from 3.3% in 2024. No final outturn was checked.',
-        source: IMF_DEFICIT,
-      },
+      { ...shared['Public debt'], note: 'Debt fell sharply from its 2020 peak thanks to strong growth and inflation.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'B+ (S&P)',
@@ -124,30 +97,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '3.53 TWh', year: '2024', confidence: 'official',
-        note: 'Electricity generated in Montenegro. Output swings with rainfall: 4.19 TWh in 2023.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,529 kWh', year: '2024', confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '59.5%', year: '2024', confidence: 'official',
-        note: 'Share of electricity generated: hydro, wind and solar. The rest is coal.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '18,520 kWh', year: '2024', confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel) divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Output swings with rainfall.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind and solar. The rest is coal.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel) divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -160,25 +113,10 @@ export const economy: StatSection[] = [
         note: 'Montenegro has no nuclear plant and none is planned.',
         source: { name: 'GeoNuclearData / World Nuclear Association: nuclear power by country', url: 'https://world-nuclear.org/information-library/country-profiles' },
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 4.7% of use', year: '2024', confidence: 'computed',
-        note: 'Net exports of 0.16 TWh against use of 3.37 TWh. In 2023 net exports were 0.87 TWh, 26% of use; in dry years Montenegro imports instead.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'In dry years Montenegro has to import power.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true, year: '2024', confidence: 'official', source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 50.1, color: POWER.hydro },
-          { label: 'Coal', value: 40.5, color: POWER.coal },
-          { label: 'Wind', value: 7.6, color: POWER.wind },
-          { label: 'Solar', value: 1.7, color: POWER.solar },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

@@ -21,10 +21,6 @@ const WIKI_FLOODS: Source = {
   name: 'Wikipedia: 2014 Southeast Europe floods',
   url: 'https://en.wikipedia.org/wiki/2014_Southeast_Europe_floods',
 };
-const WB_PROTECTED: Source = {
-  name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
-};
 const WIKI_FOREST: Source = {
   name: 'Wikipedia: Forestry in Serbia and Serbia national forest inventory (beech and oak lead)',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Serbia',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'A landlocked country on the Pannonian plain and the central Balkans: flat Vojvodina in the north, hills and river valleys in the centre, high mountains in the south and east. The Danube, Sava and Morava make it a crossroads.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure, which includes Kosovo. Without Kosovo, which Serbia claims but does not govern, the Factbook gives 77,474 km\u00b2.' },
+        { ...shared['Area'], note: 'Includes Kosovo, which Serbia claims but does not govern.' },
         {
           label: 'Neighbours',
           value: '7 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Humid continental in the north and centre; moderate continental to Mediterranean-influenced in the south, and alpine on the high mountains.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '13.2 \u00b0C',
-          year: '1991\u20132020',
-          confidence: 'estimate',
-          note: 'Daily mean at Belgrade, the reference city. The mountains are far colder.',
-          source: WIKI_BELGRADE,
-        },
-        {
-          label: 'Rainfall',
-          value: '699 mm',
-          year: '1991\u20132020',
-          confidence: 'estimate',
-          note: 'Yearly total at Belgrade, wettest in June. Mountains in the west get over 1,000 mm.',
-          source: WIKI_BELGRADE,
-        },
+        { ...shared['Mean temperature'], note: 'The mountains are far colder than the lowlands.' },
+        { ...shared['Rainfall'], note: 'Yearly total at Belgrade, wettest in June. Mountains in the west get over 1,000 mm.' },
         {
           label: 'Record high',
           value: '44.9 \u00b0C',
@@ -167,7 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Beech',
@@ -176,22 +158,8 @@ export const geography: Geography = {
           note: 'Beech and oak are the leading broadleaves of the national forest inventory; beech dominates the mountain forests of central and western Serbia. No national species ranking was checked here, hence the estimate.',
           source: WIKI_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '40.4%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 31%, permanent pasture 6.6%, permanent crops 2.5%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '14.0%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Terrestrial protected areas, including national parks (Djerdap, Tara, Kopaonik, Fruška Gora, Šar Planina) and nature parks.',
-          source: WB_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land.' },
+        { ...shared['Protected land'], note: 'Terrestrial protected areas, including national parks (Djerdap, Tara, Kopaonik, Fruška Gora, Šar Planina) and nature parks.' },
       ],
       items: [
         { name: 'Lignite coal', detail: 'Kolubara and Kostolac basins supply the power plants that make most of Serbia\u2019s electricity.' },

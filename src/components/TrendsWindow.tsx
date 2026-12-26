@@ -111,7 +111,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
                 key={k}
                 className={k === key ? 'active' : ''}
                 onClick={() => setPicked(k)}
-                title={r ? `${ordinal(r.rank)} of ${r.of}${r.year ? ` in ${r.year}` : ''}` : it.europeOnly ? 'Europe only: no world rank' : undefined}
+                title={r ? `${ordinal(r.rank)} of ${r.of}` : it.europeOnly ? 'Europe only: no world rank' : undefined}
               >
                 <span className="tl-rank">{r && <RankLaurel rank={r.rank} of={r.of} quiet />}</span>
                 <span className="tl-name">{it.label}</span>

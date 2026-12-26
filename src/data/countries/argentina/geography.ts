@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: "Climate", intro: "Mild and humid on the Pampas, hot in the north, dry in the west and in Patagonia, cold in the far south.", stats: [
 { label: "Type", value: "Subtropical, Semi-arid, Desert", note: "Humid subtropical in the north-east and Pampas, dry across much of the west and Patagonia; mountain and tundra climates in the Andes and far south.", confidence: "estimate", source: { name: "Wikipedia: Climate of Argentina", url: "https://en.wikipedia.org/wiki/Climate_of_Argentina" } },
-{ label: "Mean temperature", value: "16.3 °C", note: "Average as listed, citing the national weather service’s climate normals.", confidence: "estimate", source: { name: "Wikipedia: List of countries by average yearly temperature", url: "https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature" } },
-{ label: "Rainfall", indicator: "rain", value: "591 mm", year: "2022", note: "Average annual rainfall over the whole country.", confidence: "official", source: { name: "World Bank (AG.LND.PRCP.MM): average precipitation", url: "https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=AR" } },
+shared['Mean temperature'],
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: "Record high", value: "48.9 °C", year: "1905", note: "Rivadavia, Salta, 11 December. An old reading that some question.", confidence: "estimate", source: { name: "Wikipedia: Climate of Argentina", url: "https://en.wikipedia.org/wiki/Climate_of_Argentina" } },
 { label: "Record low", value: "−32.8 °C", year: "1907", note: "Sarmiento, Chubut, 1 June.", confidence: "official", source: { name: "Wikipedia: Climate of Argentina", url: "https://en.wikipedia.org/wiki/Climate_of_Argentina" } },
 { label: "Main hazard", value: "Floods", note: "Floods hit the north-east and Pampas. Droughts, violent windstorms, Andean earthquakes and volcanic ash also strike.", confidence: "estimate", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
@@ -31,10 +31,10 @@ export const geography: Geography = { sections: [
 { name: "Puna", detail: "A high, cold desert plateau in the north-west." },
 ] },
 { title: "Land & resources", stats: [
-{ ...shared['Forest cover'], note: "Much native forest, especially in the Chaco, has been cleared for farming." },
+{ ...shared['Forest cover'], note: 'Much native forest, especially in the Chaco, has been cleared for farming.' },
 { label: "Commonest tree", value: "No comparable figure", note: "No national count of trees by species was found.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
-{ label: "Agricultural land", value: "29.5%", year: "2024", note: "Share of land area, mostly pasture.", confidence: "official", source: { name: "World Bank (AG.LND.AGRI.ZS): agricultural land", url: "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=AR" } },
-{ label: "Protected land", value: "8.8%", year: "2025", note: "Share of land under protection, as reported to international databases.", confidence: "official", source: { name: "World Bank (ER.LND.PTLD.ZS): protected land", url: "https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=AR" } },
+{ ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: "Farmland", detail: "The Pampas soils feed one of the world’s great food exporters." },
 { name: "Shale oil and gas", detail: "Vaca Muerta, in Neuquén, is among the largest shale formations." },

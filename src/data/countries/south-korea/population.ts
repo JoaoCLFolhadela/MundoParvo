@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. The population has started to shrink or stand still.' },
-{ label: 'Births minus deaths', value: '−119,000', year: '2024', note: 'Births of 4.7 and deaths of 7.0 per 1,000 people. Korea has had more deaths than births since 2020.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=KR' } },
+{ ...shared['Births minus deaths'], note: 'Births of 4.7 and deaths of 7.0 per 1,000 people. Korea has had more deaths than births since 2020.' },
 { label: 'Net migration', value: '+66,000', year: '2025', note: 'More people arrived than left. A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN population figures', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=KR' } },
-{ label: 'Median age', value: '47 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: South Korea', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json' } },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=KR' }, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 10.2, color: '#7da64a' },
-{ label: '15–64', value: 69.5, color: '#c98b3a' },
-{ label: '65+', value: 20.3, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

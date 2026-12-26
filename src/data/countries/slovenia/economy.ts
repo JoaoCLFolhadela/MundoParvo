@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
-
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const MINFIN_RATINGS: Source = {
   name: 'Slovenian Ministry of Finance, Treasury newsletter October 2026 (credit ratings)',
@@ -47,9 +41,6 @@ const GND: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/si.json',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -59,16 +50,9 @@ export const economy: StatSection[] = [
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
-      { ...shared['Exports'] },
-      { ...shared['Public debt'], note: 'General government gross debt. Down from 80% of GDP in 2020.' },
-      {
-        label: 'Budget balance',
-        value: '−2.5% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net lending, as a share of GDP. It was −0.8% in 2024 and −2.6% in 2023.',
-        source: EUROSTAT_GOV,
-      },
+      shared['Exports'],
+      { ...shared['Public debt'], note: 'General government gross debt. Down sharply since 2020.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'AA',
@@ -135,38 +119,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '16.7 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Slovenia. Output fell to 13.4 TWh in 2022 in a dry year with a long nuclear outage, then recovered.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '7,887 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '41.1%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro 32.0%, solar 7.6%, bioenergy 1.5%. The rest is nuclear and coal.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '33,480 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Dry years and long nuclear outages can cut output sharply.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly hydro, with some solar and bioenergy. The rest is nuclear and coal.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -184,33 +140,10 @@ export const economy: StatSection[] = [
         note: 'Krško, 0.7 GW, owned half and half with Croatia, which takes half the output. It stands on the Sava in the south-east. A second reactor (JEK2) is planned.',
         source: GND,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 16.9% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 2.4 TWh against 14.3 TWh used. Krško sends half its output to Croatia; in 2023 net exports were 1.5 TWh.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'The Krško nuclear plant sends half its output to Croatia.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 34.9, color: POWER.nuclear },
-          { label: 'Hydro', value: 32.0, color: POWER.hydro },
-          { label: 'Coal', value: 20.9, color: POWER.coal },
-          { label: 'Solar', value: 7.6, color: POWER.solar },
-          { label: 'Gas', value: 2.9, color: POWER.gas },
-          { label: 'Bioenergy', value: 1.5, color: POWER.bio },
-          { label: 'Wind & oil', value: 0.2, color: POWER.wind },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

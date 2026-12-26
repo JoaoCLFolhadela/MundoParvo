@@ -1,9 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 const FX = 'Converted at 6.31 reais per euro, the 2025 average used across this atlas.';
 const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' };
@@ -17,8 +13,8 @@ export const economy: StatSection[] = [
 { ...shared['Unemployment'], note: 'International measure, 2025 average.' },
 { ...shared['Inflation'], note: 'Consumer prices, annual average.' },
 { ...shared['Exports'], note: 'Goods and services. China is the largest buyer of Brazilian goods.' },
-{ ...shared['Public debt'], note: 'Gross general government debt as measured by the IMF. The Brazilian central bank counts it differently and gets a lower figure (78.7% at the end of 2025).' },
-{ label: 'Budget balance', value: '−8.3% deficit', year: '2025', note: 'Whole public sector, including interest. Interest alone cost 7.9% of GDP; before interest the deficit was 0.4%.', confidence: 'computed', source: { name: 'Banco Central do Brasil, via Agência Brasil', url: 'https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/contas-publicas-tem-deficit-de-r-55021-bilhoes-em-2025/' } },
+{ ...shared['Public debt'], note: 'Brazil\'s central bank counts it differently and gets a lower figure.' },
+shared['Budget balance'],
 { label: 'Credit rating', value: 'BB (S&P)', year: '2023', note: 'Two steps below investment grade. Raised from BB− in December 2023.', confidence: 'official', source: { name: 'S&P Global Ratings, via Diário do Comércio', url: 'https://diariodocomercio.com.br/economia/sp-global-melhora-rating-do-brasil' } },
 { label: 'Currency', value: 'Real', note: `Introduced in 1994 to end very high inflation. Key rate 13.75% (December 2026). ${FX}`, confidence: 'official', source: { name: 'Banco Central do Brasil: Copom', url: 'https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf' } },
 ] },
@@ -44,25 +40,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: 'Power produced', indicator: 'power', value: '746 TWh', year: '2024', note: 'Electricity generated.', confidence: 'official', source: OWID },
-{ label: 'Power per capita', indicator: 'powerPerPerson', value: '3,518 kWh', year: '2024', note: 'Electricity generated divided by residents.', confidence: 'computed', source: OWID },
-{ label: 'Renewable electricity', indicator: 'renewableShare', value: '87.3%', year: '2024', note: 'Mostly hydro, with fast growth in wind and solar.', confidence: 'official', source: OWID },
-{ label: 'Energy use per capita', indicator: 'energyPerPerson', value: '14,380 kWh', year: '2024', note: 'All primary energy (power, heating, transport and industry), divided by residents.', confidence: 'computed', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Mostly hydro, with fast growth in wind and solar.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Hydro, 55.4%', year: '2024', note: 'Wind is next with 14.5%, then solar with 9.6%.', confidence: 'official', source: OWID },
 { label: 'Nuclear reactors', value: '2 units', year: '2026', note: 'Angra 1 and 2, on the coast of Rio de Janeiro state. A third, Angra 3, remains unfinished.', confidence: 'official', source: { name: 'Wikipedia: Angra Nuclear Power Plant', url: 'https://en.wikipedia.org/wiki/Angra_Nuclear_Power_Plant' } },
-{ label: 'Power imports', value: 'Net importer', year: '2024', note: 'Mainly Paraguay’s unused half of the shared Itaipu dam.', confidence: 'computed', source: OWID },
+{ ...shared['Power imports'], note: 'Mainly Paraguay’s unused half of the shared Itaipu dam.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2024', confidence: 'official', source: OWID, note: 'Share of electricity generated, by source.', segments: [
-{ label: 'Hydro', value: 55.4, color: POWER.hydro },
-{ label: 'Wind', value: 14.5, color: POWER.wind },
-{ label: 'Solar', value: 9.6, color: POWER.solar },
-{ label: 'Bioenergy', value: 7.8, color: POWER.bio },
-{ label: 'Gas', value: 6.5, color: POWER.gas },
-{ label: 'Coal', value: 2.2, color: POWER.coal },
-{ label: 'Nuclear', value: 2.1, color: POWER.nuclear },
-{ label: 'Oil', value: 1.8, color: POWER.oil },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: 'Petrobras', initials: 'PB', color: '#1f7a4d', sector: 'Oil and gas', figure: '€78.9 bn', figureLabel: 'revenue 2025', detail: 'State-controlled oil company that pumps from deep under the sea', note: 'Revenue 89.2 billion US dollars; net income 19.6 billion. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'Wikipedia: Petrobras', url: 'https://en.wikipedia.org/wiki/Petrobras' }, sourceName: 'Wikipedia: Petrobras' },

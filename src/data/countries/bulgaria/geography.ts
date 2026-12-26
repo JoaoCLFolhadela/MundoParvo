@@ -13,10 +13,6 @@ const WIKI_SOFIA: Source = {
   name: 'Wikipedia: Sofia (climate, 1991–2020 normals from the National Institute of Meteorology and Hydrology)',
   url: 'https://en.wikipedia.org/wiki/Sofia',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 export const geography: Geography = {
   sections: [
     {
@@ -24,7 +20,7 @@ export const geography: Geography = {
       intro:
         'A Balkan country with a Black Sea coast in the east, the Danube plain in the north, and two great mountain systems: the Balkan range across the middle and the Rila, Pirin and Rhodope massifs in the south-west.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 110,879 km² (108,489 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -88,20 +84,8 @@ export const geography: Geography = {
           note: 'Continental in the north and centre, Mediterranean in the far south and east, with cold, snowy winters in the mountains.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.6 °C',
-          confidence: 'estimate',
-          note: 'Country average. Sofia (1991–2020) is 10.9 °C.',
-          source: WIKI_GEO,
-        },
-        {
-          label: 'Rainfall',
-          value: '670 mm',
-          confidence: 'estimate',
-          note: 'Yearly country average; Sofia gets 626 mm, the high mountains well over 1,000 mm and the Danube plain less than 500 mm.',
-          source: WIKI_GEO,
-        },
+        { ...shared['Mean temperature'], note: 'Country average. Sofia (1991–2020) is 10.9 °C.' },
+        { ...shared['Rainfall'], note: 'Sofia gets 626 mm, the high mountains well over 1,000 mm and the Danube plain less than 500 mm.' },
         {
           label: 'Record high',
           value: '45.2 °C',
@@ -151,7 +135,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Oak',
@@ -160,22 +144,8 @@ export const geography: Geography = {
           note: 'Oaks (several species) form the largest share of Bulgaria’s broadleaf forests, followed by beech, with Scots pine and Norway spruce the main conifers. No national ranking was checked, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '46.1%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 32.1%, permanent pasture 12.7%, permanent crops 1.3%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '44.3%',
-          year: '2024',
-          confidence: 'official',
-          note: '49,136 km² under Natura 2000 or national protection, counted once.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, then permanent pasture.' },
+        { ...shared['Protected land'], note: '49,136 km² under Natura 2000 or national protection, counted once.' },
       ],
       items: [
         { name: 'Coal (lignite)', detail: 'The Maritsa-Iztok basin feeds big power stations and is the country’s main fuel resource.' },

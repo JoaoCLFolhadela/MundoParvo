@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const RATINGS: Source = {
   name: 'Latvian State Treasury (Kase): S&P affirmation of 29 May 2026; Moody’s of 16 Jan 2026; Fitch of 24 Apr 2026',
@@ -42,28 +36,18 @@ const TOP101: Source = {
   url: 'https://top101.lv/en/',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. A small, open economy: services, transit through the ports of Riga, Ventspils and Liepāja, timber and food.' },
       shared['GDP per capita'],
-      { ...shared['GDP growth'], note: 'Growth has been slow since the 2022 energy shock; the government puts underlying growth at about 2%.' },
+      { ...shared['GDP growth'], note: 'Growth has been slow since the 2022 energy shock.' },
       { ...shared['Unemployment'], note: 'International (ILO) measure. Regional gaps are wide: Latgale in the east is far above Riga.' },
       { ...shared['Inflation'], note: 'Annual average consumer price rise. Food, energy and services drove prices up faster than in most euro-area countries.' },
       { ...shared['Exports'], note: 'Goods and services. Wood products, food and machinery lead the goods; transit and transport services count too.' },
       { ...shared['Public debt'], note: 'Low by euro-area standards, but rising because of defence spending and a larger deficit.' },
-      {
-        label: 'Budget balance',
-        value: '−2.5% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit, ESA 2010 (Eurostat). The new government expects the 2027 deficit to exceed 3% of GDP while defence spending rises above 5%.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Budget balance'], note: 'Defence spending is rising above 5% of GDP.' },
       {
         label: 'Credit rating',
         value: 'A (S&P)',
@@ -124,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '6.33 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Latvia, mostly by the Daugava hydro cascade (Pļaviņas, Ķegums, Rīga) and two gas plants in Riga.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '3,382 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '73.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, biomass, wind and solar. It swings with river flow: 77.7% in 2023.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '17,530 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating including wood, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Latvia, mostly by the Daugava hydro cascade (Pļaviņas, Ķegums, Rīga) and two gas plants in Riga.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, biomass, wind and solar. It swings with river flow.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating including wood, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,31 +129,10 @@ export const economy: StatSection[] = [
         note: 'Latvia has never run a nuclear power plant. It left the Baltic synchronous grid with Russia in February 2025 and now runs in sync with continental Europe.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '14% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 1.07 TWh of 7.40 TWh used, up from 11% in 2023. Imports come over the Lithuanian, Estonian and (until 2025) Russian links.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Imports come over the Lithuanian, Estonian and (until 2025) Russian links.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 50.7, color: POWER.hydro },
-          { label: 'Gas', value: 26.5, color: POWER.gas },
-          { label: 'Bioenergy', value: 9.8, color: POWER.bio },
-          { label: 'Solar', value: 8.5, color: POWER.solar },
-          { label: 'Wind', value: 4.4, color: POWER.wind },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

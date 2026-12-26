@@ -21,10 +21,6 @@ const WIKI_QUAKE: Source = {
   name: 'Wikipedia: 1977 Vrancea earthquake',
   url: 'https://en.wikipedia.org/wiki/1977_Vrancea_earthquake',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FORESTS: Source = {
   name: 'Wikipedia: Geography of Romania (forests, flora)',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Romania',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'A country shaped like a ring: the Carpathian arc in the middle, the Transylvanian Basin inside it, plains and hills outside, and the Danube running along the south to a delta on the Black Sea.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 238,391 km² (229,891 km² of land). The 12th-largest country in Europe by area.' },
+        { ...shared['Area'], note: 'The 12th-largest country in Europe by area.' },
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Humid continental over most of the country, with oceanic influence in the west and a drier, steppe-like edge in the south-east and Dobruja; alpine on the high Carpathians.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.0 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Bucharest Băneasa, the reference station. Cooler in the mountains and Transylvania, warmer on the southern plain.',
-          source: WIKI_BUCHAREST,
-        },
-        {
-          label: 'Rainfall',
-          value: '648 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Bucharest, peaking in early summer. The Carpathians get over 1,000 mm, Dobruja under 400 mm.',
-          source: WIKI_BUCHAREST,
-        },
+        { ...shared['Mean temperature'], note: 'Cooler in the mountains and Transylvania, warmer on the southern plain.' },
+        { ...shared['Rainfall'], note: 'Rain peaks in early summer. The Carpathians get over 1,000 mm, Dobruja under 400 mm.' },
         {
           label: 'Record high',
           value: '44.5 °C',
@@ -167,7 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Beech',
@@ -176,22 +158,8 @@ export const geography: Geography = {
           note: 'European beech covers roughly a third of the forest, followed by Norway spruce, oaks and other broadleaves. Not checked against the national forest inventory, hence the estimate.',
           source: WIKI_FORESTS,
         },
-        {
-          label: 'Agricultural land',
-          value: '55.3%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 36.5%, permanent pasture 17.0%, permanent crops 1.8%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '23.5%',
-          year: '2024',
-          confidence: 'official',
-          note: '55,925 km² of land under Natura 2000 or national protection, counted once; 21.5% of the sea is protected too (2023).',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, then permanent pasture.' },
+        { ...shared['Protected land'], note: '21.5% of the sea is protected too (2023).' },
       ],
       items: [
         { name: 'Oil & gas', detail: 'Reserves are declining, but the Ploiești fields have been drilled since the 1850s, and the Black Sea Neptun Deep gas field is due to start production in 2027.' },

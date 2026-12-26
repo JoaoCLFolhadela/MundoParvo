@@ -1,25 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
 const STAT_AT_POP_2026: Source = {
   name: 'Statistics Austria, population on 1 January 2026 (Feb 2026)',
   url: 'https://www.statistik.at/fileadmin/announcement/2026/02/20260209Bevoelkerung1.1.2026EN.pdf',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const OWID_HDI: Source = {
-  name: 'Our World in Data, Human Development Index (UNDP)',
-  url: 'https://ourworldindata.org/grapher/human-development-index',
-};
-const EUROSTAT_POVERTY: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
 };
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb), 1 Jan 2025',
@@ -39,35 +23,24 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { label: 'Population', indicator: 'population', value: '9,219,113', year: '2026', confidence: 'official', note: 'On 1 January 2026 (preliminary); up 21,900 (+0.2%) in 2025, after +38,463 in 2024.', source: STAT_AT_POP_2026 },
-      { label: 'Births minus deaths', value: '−11,800', year: '2025', confidence: 'official', note: 'Provisional: 76,067 births and 87,902 deaths, so deaths exceeded births (−11,835). Natural decrease since 2022.', source: EUROSTAT_DEMO },
-      { label: 'Net migration', value: '+30,600', year: '2025', confidence: 'official', note: 'Provisional net inflow of 30,578 (including statistical adjustments); it is what keeps the population growing.', source: EUROSTAT_DEMO },
-      { label: 'Median age', value: '43.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. On 1 January 2025.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Deaths have exceeded births since 2022.' },
+      { ...shared['Net migration'], note: 'It is what keeps the population growing.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'official',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. The 15–64 share is what remains after the other two (65.5%).',
-        segments: [
-          { label: 'Under 15', value: 14.3, color: '#7da64a' },
-          { label: '15–64', value: 65.5, color: '#c98b3a' },
-          { label: '65+', value: 20.2, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
     title: 'Standard of living',
     livingTier: true,
     stats: [
-      { label: 'Human Development Index', indicator: 'hdi', value: '0.926', year: '2025', confidence: 'official', note: 'Very high (UNDP HDR 2026, as published by Our World in Data).', source: OWID_HDI },
-      { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. Eurostat gives 82.1 years.' },
+      { ...shared['Human Development Index'], note: 'Very high (UNDP HDR 2026, as published by Our World in Data).' },
+      shared['Life expectancy'],
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Austria has no statutory minimum wage. Collective agreements between unions and employers, covering nearly all employees, set the floor sector by sector.', source: { name: 'Eurostat, minimum wage statistics', url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics' } },
       { label: 'Monthly pay', value: '€5,061', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €60,727 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '15.9%', year: '2025', confidence: 'official', note: 'Below 60% of median income after transfers, about 1.44 million people (EU-SILC).', source: EUROSTAT_POVERTY },
+      { ...shared['At risk of poverty'], note: 'Below 60% of median income after transfers, about 1.44 million people (EU-SILC).' },
     ],
   },
   {
@@ -114,7 +87,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '1.89 M (20.5%)', year: '2026', confidence: 'official', note: '1,890,740 people without Austrian citizenship on 1 January 2026 (20.2% a year earlier).', source: STAT_AT_POP_2026 },
-      { label: 'Born abroad', value: '2.07 M (22.5%)', year: '2025', confidence: 'official', note: '2,069,404 of 9,197,213 residents were born outside Austria on 1 January 2025 (Eurostat), counting citizens born abroad too.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { ...shared['Born abroad'], note: '2,069,404 of 9,197,213 residents were born outside Austria on 1 January 2025, counting citizens born abroad too.' },
       { label: 'Largest foreign group', value: 'German, 239,000', year: '2025', confidence: 'official', note: '239,452 German citizens on 1 January 2025, 12.9% of the foreign population. Romanians (155,715) and Turks (124,788) follow; Serbia and Hungary make up the rest of the top five.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

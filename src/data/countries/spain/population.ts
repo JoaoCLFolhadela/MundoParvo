@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Spain, religions',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 49,128,297 on 1 January 2025.' },
-      { label: 'Births minus deaths', value: '−121,094', year: '2025', confidence: 'official', note: '321,442 births and 442,536 deaths: deaths have exceeded births in most years since 2015. Population growth comes entirely from immigration.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+582,896', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat), among the highest in the EU in absolute terms. Total population rose by 461,802.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '45.8 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 47.0, men 44.6. The Factbook estimates 47.2.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Deaths have exceeded births in most years since 2015. Population growth comes entirely from immigration.' },
+      { ...shared['Net migration'], note: 'Among the highest in the EU in absolute terms. Total population rose by 461,802.' },
+      shared['Median age'],
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (12.9%) and 65+ (20.7%).',
-        segments: [
-          { label: 'Under 15', value: 12.9, color: '#7da64a' },
-          { label: '15–64', value: 66.4, color: '#c98b3a' },
-          { label: '65+', value: 20.7, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'Among the longest in the world, with the Mediterranean diet and a strong public health system often credited.' },
-      { label: 'Minimum wage', value: '€1,425 / month', year: '2026', confidence: 'official', note: 'Eurostat converts the statutory minimum (SMI) of €1,221 paid in 14 instalments into 12 months. Gross, full-time adult.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Set at €1,221, paid 14 times a year. Gross, for a full-time adult.' },
       { label: 'Monthly pay', value: '€2,927', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €35,125 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '19.5%', year: '2025', confidence: 'official', note: 'Share of people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 25.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'Share of people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 25.7% are at risk (AROPE).' },
     ],
   },
   {
@@ -113,7 +82,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '6.91 M (14.1%)', year: '2025', confidence: 'official', note: '6,911,971 people without Spanish citizenship on 1 January 2025 (49,128,297 minus 42,216,326), including 4,781 stateless. Naturalised Spaniards are not counted, and the country has a large Latin American community with fast-track naturalisation.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '9.46 M (19.3%)', year: '2025', confidence: 'official', note: '9,464,210 people were born outside Spain: 1,601,863 in another EU country, 7,862,347 elsewhere. Many hold Spanish citizenship. Colombia (978,041), Morocco (1,165,955) and Venezuela (692,316) are the largest non-EU birthplaces among those listed.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '9,464,210 people were born outside Spain: 1,601,863 in another EU country, 7,862,347 elsewhere. Many hold Spanish citizenship. Colombia (978,041), Morocco (1,165,955) and Venezuela (692,316) are the largest non-EU birthplaces among those listed.' },
       { label: 'Largest foreign group', value: 'Moroccans, 968,999', year: '2025', confidence: 'official', note: 'Moroccan citizens, 2.0% of residents, ahead of Colombians and Romanians. Many other Latin Americans hold Spanish citizenship, so by birth Morocco (1.17 M) and Colombia (0.98 M) lead.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [
