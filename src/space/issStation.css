@@ -2,7 +2,6 @@
 .iss-box { --sp-ink: #e6f0ff; --sp-soft: #a9bddb; --sp-cyan: #55e6e6; --sp-line: rgba(85,230,230,0.32); }
 .iss-box.failed { background: #03060d; }
 /* On the way in and out only the pictures show, and the way back */
-.space-view.with-station ~ .space-ledger-box:not(.iss-box) { opacity: 0; visibility: hidden; transition: opacity 300ms, visibility 0s 300ms; }
 .space-view.with-station :is(.space-ui, .space-seals, .space-key, .space-pop, .space-card) { opacity: 0; pointer-events: none; }
 .iss-box :is(.space-ledger, .iss-open, .iss-part, .iss-ships) { transition: opacity 300ms; }
 .iss-box.flying :is(.space-ledger, .iss-open, .iss-part, .iss-ships) { opacity: 0; pointer-events: none; }
