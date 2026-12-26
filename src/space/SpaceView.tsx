@@ -17,14 +17,16 @@ import { drawStars, makeOrbits } from './orbits';
 import { explorer } from '../hooks/useExplorer';
 import { POINTS } from '../data/ranks';
 import { THING_IDS, WORLD_IDS } from '../data/spaceFinds';
+import { STATIONS } from './stations';
 import './space.css';
 import './menus.css';
 
 // The long ledgers come only when one is opened
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
-// The station's model and its 3D library come only when it is visited
+// The models and their 3D library come only when one is visited
 const loadStation = () => import('./IssStation');
 const IssStation = lazy(loadStation);
+const CraftStation = lazy(() => import('./CraftStation'));
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -104,11 +106,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   /** The world whose ledger is open */
   const [ledger, setLedger] = useState<string | null>(null);
   const closeLedger = useCallback(() => setLedger(null), []);
-  /** Up close at the space station */
-  const [station, setStation] = useState(false);
+  /** Up close at the space station or another spacecraft (see stations.ts) */
+  const [station, setStation] = useState<string | null>(null);
   /** The black hole has taken us */
   const [swallowed, setSwallowed] = useState(false);
-  const leaveStation = useCallback(() => setStation(false), []);
+  const leaveStation = useCallback(() => setStation(null), []);
   /** Past the oldest light */
   const [eclipse, setEclipse] = useState(false);
   /** What reaching it has just earned: nothing after the first time */
@@ -318,11 +320,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     };
     glideTo.current = (id) => { if (galaxy) flight.glide(camera.glide(id)); };
     flight.dive = (x, y) => {
-      const iss = spots.get('iss');
+      const id = aimedAt(FAMOUS.map((c) => c.id).filter((c) => STATIONS.has(c)), 56);
+      if (stop !== 0 || !id) return false;
+      const s = spots.get(id)!;
       const edge = box.getBoundingClientRect();
-      if (stop !== 0 || !iss || iss.hidden || Math.hypot(iss.x - x + edge.left, iss.y - y + edge.top) > 56) return false;
+      if (Math.hypot(s.x - x + edge.left, s.y - y + edge.top) > 56) return false;
       setPicked(null);
-      setStation(true);
+      setStation(id);
       return true;
     };
     const turnTo = ({ planet, moon }: Focus, deep: number) => {
@@ -420,7 +424,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           lamplit = true;
           live.current.onArrived();
         }
-        if (!there) { setPicked(null); setLedger(null); setStation(false); }
+        if (!there) { setPicked(null); setLedger(null); setStation(null); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -429,7 +433,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         setLevel(stop);
         setPicked(null);
         setLedger(null);
-        setStation(false);
+        setStation(null);
       }
       if (Math.abs(deep - (rested ?? deep)) > 0.5) rested = null;
       const nowRests = Math.abs(deep - stop) < 0.05;
@@ -692,7 +696,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
 
   // At a planet its ledger opens by itself, except on a phone. Whatever was pressed shows what it has on arrival.
   // The Earth's opens by itself only the first time on a trip out, since every trip passes it
-  useEffect(() => flight.dock(station), [flight, station]);
+  useEffect(() => flight.dock(!!station), [flight, station]);
   // The station's model is fetched once the Earth has been looked at for a moment, so the way in never waits
   const byStation = arrived && resting && !level && isEarth(focus);
   useEffect(() => {
@@ -701,7 +705,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     const soon = setTimeout(() => Promise.all([loadStation(), import('./issModel').then((m) => m.fetchIss())]).catch(() => {}), 1200);
     return () => clearTimeout(soon);
   }, [byStation]);
-  const stationSpot = useCallback(() => labels.current.get('iss')?.querySelector('i')?.getBoundingClientRect(), []);
+  const stationRef = useRef(station);
+  if (station) stationRef.current = station;
+  const stationSpot = useCallback(() => labels.current.get(stationRef.current ?? '')?.querySelector('i')?.getBoundingClientRect(), []);
 
   const greeted = useRef(false);
   useEffect(() => {
@@ -724,7 +730,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     else if (resting && WORLD_IDS.includes(world)) found('world', world);
   }, [level, resting, arrived, focus]);
   useEffect(() => {
-    const id = station ? 'iss' : picked;
+    const id = station ?? picked;
     if (id && THING_IDS.includes(id)) found('thing', id);
   }, [picked, station]);
 
@@ -746,7 +752,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const drawn = (c: Card) => (level === 1 && 'days' in c) || (level === 2 && c.id !== 'voyager') || level === 4;
   /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card */
   const pick = (id: string) => {
-    if (!level && id === 'iss') { setPicked(null); setStation(true); }
+    if (STATIONS.has(id)) { setPicked(null); setStation(id); }
     else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level === 1 && LEDGERS.has(id)) fly(id, null);
@@ -804,7 +810,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
-    {station && <Suspense><IssStation onClose={leaveStation} earth={root} from={stationSpot} /></Suspense>}
+    {station && (
+      <Suspense>
+        {station === 'iss'
+          ? <IssStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Earth" />
+          : <CraftStation id={station} onClose={leaveStation} behind={root} from={stationSpot} back={station === 'hubble' || station === 'webb' ? 'Back to Earth' : 'Back'} />}
+      </Suspense>
+    )}
     </>
   );
 }

@@ -11,7 +11,7 @@ export const WORLD_IDS = [
 ];
 /** Spacecraft, landing places, stars and galaxies whose card can be opened */
 export const THING_IDS = [
-  'iss', 'tiangong', 'hubble',
+  'iss', 'tiangong', 'hubble', 'webb',
   'bepi', 'messenger', 'akatsuki', 'mro', 'maven', 'juno', 'clipper', 'juice', 'cassini', 'voyager2u', 'voyager2n',
   'venera7', 'venera13', 'apollo11', 'apollo17', 'luna9', 'chandrayaan3', 'change4',
   'perseverance', 'curiosity', 'zhurong', 'opportunity', 'viking1',
@@ -21,6 +21,7 @@ export const THING_IDS = [
 export const SPACE_TABS = [
   ...['earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
   'iss:modules', 'iss:partners',
+  ...['hubble', 'webb', 'voyager', 'juno'].map((c) => `${c}:journey`),
 ];
 /** The station's pressurised modules, by the names in space/iss.ts. Trusses, wings and ships earn nothing */
 export const MODULE_IDS = [

@@ -96,7 +96,9 @@ export const WORLDS: Record<string, World> = {
     ],
   },
   earth: {
-    colour: '#55a8e6', r: 0.21, lean: 0, hours: 23.9, face: 0, line: '30 Earths would fit in between', probes: [], sites: [],
+    colour: '#55a8e6', r: 0.21, lean: 0, hours: 23.9, face: 0, line: '30 Earths would fit in between', sites: [],
+    // Kept on the far side of us from the Sun (see cosmos.ts), and drawn far closer than it is
+    probes: [{ ...card('webb', 'Webb', 'The biggest telescope ever sent into space, four times farther off than the Moon.', [['Launched', '2021'], ['Distance', '1.5 million km']], 'James Webb Space Telescope'), far: 4.5, start: 0 }],
     moons: [{
       ...card('moon', 'Moon', 'The only other world people have walked on. It always turns the same side to us.', [['Across', '3,475 km'], ['Distance', '384,000 km'], ['One lap', '27 days'], ['First people', '1969, Apollo 11']], 'The Moon'),
       map: moon, colour: '#b9b6b2', size: 0.273, far: 3.7, start: 0, days: 27.3,
