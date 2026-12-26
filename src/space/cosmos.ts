@@ -87,8 +87,8 @@ const TRIANGULUM: Galaxy = {
   arms: [0, 1, 2, 3, 4].map((i) => ({ a: i * 1.3, from: 0.08 + 0.05 * i, to: 0.8 + 0.04 * i, wind: 0.42, strong: i < 2 ? 1 : 0.5, wide: 0.5 })),
 };
 
-/** A spiral galaxy from straight above, painted in small steps */
-function* spiral(size: number, { seed, arms, core, bar, middle }: Galaxy): Generator<void, HTMLCanvasElement> {
+/** A spiral galaxy from straight above, painted in small steps. Its single stars go on `grain`, where one is given. */
+function* spiral(size: number, { seed, arms, core, bar, middle }: Galaxy, grain?: HTMLCanvasElement): Generator<void, HTMLCanvasElement> {
   const picture = sprite(size, () => {});
   const g = picture.getContext('2d')!;
   const r = seeded(seed);
@@ -128,6 +128,8 @@ function* spiral(size: number, { seed, arms, core, bar, middle }: Galaxy): Gener
     if (i % 300 === 299) yield;
   }
   g.globalCompositeOperation = 'lighter';
+  const dots = grain ? grain.getContext('2d')! : g;
+  dots.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
     // Two stars in five are scattered between the arms
     let [x, y, q] = along();
@@ -137,9 +139,9 @@ function* spiral(size: number, { seed, arms, core, bar, middle }: Galaxy): Gener
       [x, y] = [c + Math.cos(a) * q * c, c + Math.sin(a) * q * c];
     }
     const s = size * (0.0009 + r() ** 4 * 0.0024);
-    g.globalAlpha = (0.2 + r() * 0.7) * (1.1 - q * 0.75);
-    g.fillStyle = r() < 0.25 ? '#ffe6c4' : r() < 0.5 ? '#ffffff' : '#a9c8ff';
-    g.fillRect(x, y, s, s);
+    dots.globalAlpha = (0.2 + r() * 0.7) * (1.1 - q * 0.75);
+    dots.fillStyle = r() < 0.25 ? '#ffe6c4' : r() < 0.5 ? '#ffffff' : '#a9c8ff';
+    dots.fillRect(x, y, s, s);
     if (i % 2000 === 1999) yield;
   }
   for (let i = 0; i < 60; i++) {
@@ -263,12 +265,13 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
   const smudge = sprite(48, (p) => { blob(p, 24, 24, 0, 24, '150,180,255', 0.45); blob(p, 24, 24, 0, 9, '255,244,226', 0.9); });
 
   // The heavy pictures are made a little each frame while we look at the Earth, so nothing stutters on the way
-  let galaxies: { ours: HTMLCanvasElement; andromeda: HTMLCanvasElement; triangulum: HTMLCanvasElement } | null = null;
+  let galaxies: { ours: HTMLCanvasElement; /** Our galaxy's single stars, apart */ grain: HTMLCanvasElement; andromeda: HTMLCanvasElement; triangulum: HTMLCanvasElement } | null = null;
   let web: Speck[] | null = null;
   const work = (function* () {
-    const ours = yield* spiral(1024, OURS);
+    const grain = sprite(1024, () => {});
+    const ours = yield* spiral(1024, OURS, grain);
     const andromeda = yield* spiral(512, ANDROMEDA);
-    galaxies = { ours, andromeda, triangulum: yield* spiral(256, TRIANGULUM) };
+    galaxies = { ours, grain, andromeda, triangulum: yield* spiral(256, TRIANGULUM) };
     web = yield* makeWeb();
   })();
 
@@ -429,7 +432,13 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         const [x, y] = out ? view(MILKY_WAY_AT).map((v, i) => v * unit * middle.k + (i ? middle.y : middle.x)) : [at.x, at.y];
         const size = out ? (unit / SHRINK[4]) * middle.k : unit * at.k;
         const grown = size * (1 + 0.35 * ramp(3.4, 4, deep));
-        disc(galaxies.ours, x, y, grown, ramp(2.3, 2.75, deep) * (1 - ramp(4.55, 4.9, deep)));
+        const lit = ramp(2.3, 2.75, deep) * (1 - ramp(4.55, 4.9, deep));
+        disc(galaxies.ours, x, y, grown, lit);
+        // On the way in the picture is stretched many times over, and each of its stars would be a big square:
+        // they only come out once the galaxy is near its own size
+        g.globalCompositeOperation = 'lighter';
+        disc(galaxies.grain, x, y, grown, lit * (1 - ramp(2.5, 6, (grown * 2 * dpr) / galaxies.grain.width)));
+        g.globalCompositeOperation = 'source-over';
       }
       if (deep > 2 && deep < 3.6) {
         const at = place(3);

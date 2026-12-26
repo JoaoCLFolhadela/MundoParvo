@@ -5,7 +5,7 @@
  */
 
 export interface Photo {
-  /** Imported file in `photos/<world>/`. Without it, a placeholder says what belongs there */
+  /** Imported file in `photos/<world>/`. Without it nothing shows; `alt` says what belongs there */
   src?: string;
   /** What it shows, in a few words */
   alt: string;

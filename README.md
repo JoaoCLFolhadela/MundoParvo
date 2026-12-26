@@ -128,6 +128,8 @@ So one ranking can mix sources and years, and every country is ranked on its lat
 figures are added by the fetch scripts; newer national ones are typed in `scripts/newer.json` and drop out
 by themselves once a series catches up. A country the main series lacks is filled the same way (`FILLS` in
 `fetch-indicators.mjs`, `fill` in `fetch-trends.mjs`).
+A figure that is plainly wrong, with no good replacement, is left out by year in `DROPPED` in `scripts/newer.mjs`,
+so a refresh doesn't bring it back.
 
 Exceptions (Dec 2026):
 
