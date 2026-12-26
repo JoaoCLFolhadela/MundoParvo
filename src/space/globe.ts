@@ -45,8 +45,8 @@ const FRAGMENT = `
 precision highp float;
 uniform sampler2D picture, northCap, southCap;
 uniform float fold, cold, night, tiny;
-uniform sampler2D lamps, day, cloudy;
-uniform float natural, clouds, daynight;
+uniform sampler2D lamps, day, cloudy, monthFrom, monthTo;
+uniform float natural, clouds, daynight, seasons, turning;
 uniform vec3 sun, key;
 varying vec2 uv, cap;
 varying float facing, north;
@@ -65,10 +65,13 @@ void main() {
   blue = mix(blue, vec3(.33, .9, .9), m.g);
   vec3 c = mix(warm, blue, cold);
   // The photographs: the Earth's own colours, lit as the other planets are, or by the Sun where it is now
-  float photo = min(1., natural + clouds + daynight);
+  float photo = min(1., natural + clouds + daynight + seasons);
   if (photo > 0.) {
     vec3 bare = texture2D(day, uv).rgb;
-    vec3 ground = (bare * natural + texture2D(cloudy, uv).rgb * clouds) / max(.001, natural + clouds);
+    vec3 ground = bare * natural + texture2D(cloudy, uv).rgb * clouds;
+    // Between two months one picture melts into the next
+    if (seasons > 0.) ground += mix(texture2D(monthFrom, uv).rgb, texture2D(monthTo, uv).rgb, turning) * seasons;
+    ground /= max(.001, natural + clouds + seasons);
     ground *= .3 + .85 * smoothstep(-.15, .8, dot(out_, key));
     if (daynight > 0.) {
       float up = dot(out_, sun);
@@ -77,7 +80,7 @@ void main() {
       vec3 lit = mix(after, bare * (.25 + .9 * smoothstep(0., .6, up)), smoothstep(-.12, .1, up));
       // A warm rim of dusk where one turns into the other
       lit += vec3(.11, .045, .01) * smoothstep(.1, 0., abs(up));
-      ground = mix(ground, lit, daynight / max(.001, natural + clouds + daynight));
+      ground = mix(ground, lit, daynight / max(.001, natural + clouds + daynight + seasons));
     }
     c = mix(c, ground, photo);
   }
@@ -110,6 +113,9 @@ export interface Pose {
   natural: number;
   clouds: number;
   daynight: number;
+  seasons: number;
+  /** Which month the seasons show: 0 is the middle of January, and 11.5 is half way from December back to it */
+  month: number;
   /** All in screen points, the centre measured from the middle of the screen */
   radius: number;
   halfWidth: number;
@@ -309,6 +315,11 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
     let asked = false;
     const made = {
       ready: false,
+      /** Puts the picture on one of the chip's units */
+      use(on: number) {
+        gl.activeTexture(gl.TEXTURE0 + on);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+      },
       fetch() {
         if (asked) return;
         asked = true;
@@ -340,13 +351,16 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
   const sharpness = size === 4096 ? '' : '-small';
   const lamps = later(3, 'lamps', `night/globe${sharpness}.jpg`);
   const day = later(4, 'day', `earth/day${sharpness}.jpg`);
+  gl.uniform1i(gl.getUniformLocation(program, 'monthTo'), 7);
   const cloudy = later(5, 'cloudy', `earth/clouds${sharpness}.jpg`);
+  // Twelve pictures, fetched together the first time the seasons are asked for. Two at a time are on the chip's units
+  let months: ReturnType<typeof later>[] | undefined;
   gl.enable(gl.DEPTH_TEST);
   progress(0.95);
   await wait();
 
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), night: u('night'), tiny: u('tiny'), sunlight: u('sunlight'), natural: u('natural'), clouds: u('clouds'), daynight: u('daynight'), sun: u('sun'), key: u('key'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
+  const at = { half: u('half_'), centre: u('centre'), fold: u('fold'), cold: u('cold'), night: u('night'), tiny: u('tiny'), sunlight: u('sunlight'), natural: u('natural'), clouds: u('clouds'), daynight: u('daynight'), seasons: u('seasons'), turning: u('turning'), sun: u('sun'), key: u('key'), radius: u('radius'), spread: u('spread'), lon: u('lon'), lat: u('lat') };
   let w = 1;
   let h = 1;
   return {
@@ -372,6 +386,18 @@ export async function makeGlobe(canvas: HTMLCanvasElement, sharp: boolean, mapCe
       gl.uniform1f(at.natural, day.ready ? p.natural : 0);
       gl.uniform1f(at.clouds, cloudy.ready ? p.clouds : 0);
       gl.uniform1f(at.daynight, day.ready ? p.daynight : 0);
+      if (p.seasons > 0) {
+        months ??= Array.from({ length: 12 }, (_, i) => later(6, 'monthFrom', `earth/months/${String(i + 1).padStart(2, '0')}.jpg`));
+        for (const m of months) m.fetch();
+      }
+      const all = !!months?.every((m) => m.ready);
+      if (all) {
+        const from = Math.floor(p.month) % 12;
+        months![from].use(6);
+        months![(from + 1) % 12].use(7);
+        gl.uniform1f(at.turning, p.month % 1);
+      }
+      gl.uniform1f(at.seasons, all ? p.seasons : 0);
       gl.uniform3fv(at.sun, sunNow(p.lon, p.lat));
       gl.uniform3fv(at.key, CLOSE_LIGHT);
       gl.uniform1f(at.radius, p.radius);

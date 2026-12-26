@@ -19,7 +19,7 @@ export interface LayerLook extends View {
 }
 
 /** How the Earth is painted out here: one at a time */
-export type Look = 'atlas' | 'natural' | 'clouds' | 'daynight' | 'night';
+export type Look = 'atlas' | 'natural' | 'clouds' | 'seasons' | 'daynight' | 'night';
 
 export interface LayersHandle {
   /** How far the camera draws the Earth back for what is switched on (1 not at all): up close, and seen with the Moon */
@@ -29,6 +29,8 @@ export interface LayersHandle {
   readonly open: boolean;
   /** The globe itself draws this */
   readonly look: Look;
+  /** The month the seasons show, moved on if they are playing: 0 is January, 11 December */
+  month(dt: number): number;
 }
 
 type Id = 'sats' | 'junk' | 'belts' | 'shield' | 'aurora' | 'spaceports' | 'telescopes' | 'incidents';
@@ -41,6 +43,7 @@ const GROUPS: [string, [Id, string, string][]][] = [
 const LOOKS: [Look, string, Info][] = [
   ['natural', 'Natural', { title: 'Natural', about: 'The land and sea in their own colours, with the clouds taken away.', facts: [] }],
   ['clouds', 'Clouds', { title: 'Clouds', about: 'As astronauts see it, with weather. About two thirds of the Earth is under cloud at any moment.', facts: [] }],
+  ['seasons', 'Seasons', { title: 'Seasons', about: 'The Earth month by month: snow spreads and melts, and the land turns green with the rains.', facts: [] }],
   ['daynight', 'Day and night', { title: 'Day and night', about: 'Lit from where the Sun really is at this moment, with city lights on the side that is in the dark.', facts: [] }],
   ['night', 'Night lights', { title: 'Night lights', about: 'The whole world after dark at once: where the lamps are, the people and the money are.', facts: [] }],
   ['atlas', 'Atlas', { title: 'Atlas', about: 'The map’s own countries and borders, wrapped round the globe.', facts: [] }],
@@ -51,6 +54,9 @@ const SEALS: Record<string, SpaceIconId> = { [LOOK]: 'look', 'In orbit': 'orbit'
 const DOCK = [LOOK, ...GROUPS.map(([title]) => title)];
 /** How long a finger rests on a row to read about it */
 const HOLD_MS = 450;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** How long each month takes when the year plays by */
+const MONTH_MS = 1100;
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
 interface Pin extends Info {
@@ -109,6 +115,10 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   /** A finger resting on a row, and whether it has been there long enough */
   const hold = useRef({ timer: 0, done: false });
   const legend = useFloating('space', true);
+  const [month, setMonth] = useState(() => new Date().getMonth());
+  const [playing, setPlaying] = useState(false);
+  /** Where the year has got to, between months too */
+  const year = useRef({ at: month, playing: false });
   const dotsAt = useRef<HTMLCanvasElement>(null);
   const linesAt = useRef<HTMLCanvasElement>(null);
   const pins = useRef<(HTMLButtonElement | null)[]>([]);
@@ -134,6 +144,15 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     },
     get look() {
       return live.current.look;
+    },
+    month(dt) {
+      const y = year.current;
+      if (y.playing && live.current.look === 'seasons') {
+        const next = (y.at + dt / MONTH_MS) % 12;
+        if (Math.floor(next) !== Math.floor(y.at)) setMonth(Math.floor(next));
+        y.at = next;
+      }
+      return y.at;
     },
     fit(dt, w, h, radius, still) {
       const { on } = live.current;
@@ -243,8 +262,20 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     // Those that are also layers of the map count once for both
     if (next) explorer.recordLayer(id === 'spaceports' ? 'pins:spaceport' : id === 'telescopes' ? 'pins:telescope' : `space:${id}`);
   };
+  const play = (on: boolean) => {
+    year.current.playing = on;
+    // Stopping rests on a whole month
+    if (!on) year.current.at = Math.floor(year.current.at);
+    setPlaying(on);
+  };
+  const pickMonth = (m: number) => {
+    play(false);
+    year.current.at = m;
+    setMonth(m);
+  };
   const paint = (id: Look) => {
     setLook(id);
+    if (id !== 'seasons') play(false);
     if (id === 'night') explorer.recordLayer('night');
   };
   const pickFleet = (i: number) => {
@@ -324,6 +355,17 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
                 ))}
               </div>
             )}
+          </div>
+        )}
+        {atEarth && look === 'seasons' && (
+          <div className="space-months" role="group" aria-label="Month of the year">
+            <button onClick={() => play(!playing)} aria-label={playing ? 'Stop the year' : 'Play the year'}>
+              <svg viewBox="0 0 16 16" aria-hidden><path d={playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.5 13 8l-9 5.500z'} /></svg>
+            </button>
+            <label>
+              <b>{MONTHS[month]}</b>
+              <input type="range" min={0} max={11} step={1} value={month} aria-valuetext={MONTHS[month]} onChange={(e) => pickMonth(Number(e.target.value))} />
+            </label>
           </div>
         )}
         {atEarth && (

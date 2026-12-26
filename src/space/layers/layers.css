@@ -43,6 +43,14 @@
 .space-fleets button[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-fleets i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 
+/* The month the seasons show: above the zoom bar, or above the menu where that sits higher */
+.space-months { position: absolute; left: 50%; bottom: 82px; display: flex; align-items: center; gap: 0.6rem; width: min(340px, calc(100% - 24px)); transform: translateX(-50%); padding: 6px 14px 6px 8px; background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 6px; pointer-events: auto; }
+.space-months button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: #0f2a4d; border: 1px solid var(--sp-line); border-radius: 50%; cursor: pointer; }
+.space-months button svg { width: 16px; height: 16px; fill: var(--sp-cyan); }
+.space-months label { flex: 1; min-width: 0; text-align: center; font-family: var(--display); font-size: 0.95rem; }
+.space-months input { display: block; width: 100%; margin: 2px 0 0; accent-color: var(--sp-cyan); }
+@media (min-width: 701px) and (max-width: 1000px) { .space-months { bottom: 172px; } }
+
 /* What the mouse rests on: by the menu if it is in the menu, else in the usual corner */
 .space-ui .space-card.peek { pointer-events: none; }
 .space-ui .space-card.peek h2 { margin-right: 0; }
@@ -65,6 +73,9 @@
   .space-pop { left: 50%; transform: translateX(-50%); }
   .space-pop::after { left: calc(50% - 7px + (var(--at) - 1.5) * (var(--seal) + 6px)); }
   .space-ui.with-menu .space-card { display: none; }
+  /* Above the menu, and out of the way of an open list or card */
+  .space-months { bottom: 172px; }
+  .space-layers-ui.with-menu .space-months, .space-layers-ui:has(.space-card) .space-months, .space-layers-ui.busy .space-months { visibility: hidden; }
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
   /* A finger drags nothing here: the legend keeps the corner under the top */
   .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); overflow-y: auto; }
@@ -73,6 +84,7 @@
 /* A phone on its side: less height for the list */
 @media (max-height: 510px) {
   .space-list { max-height: calc(100vh - 190px); }
+  .space-months { left: auto; right: 12px; bottom: 76px; width: 270px; transform: none; }
   .space-key { top: 12px; max-height: calc(100% - 100px); overflow-y: auto; }
   .space-layers-ui:has(.space-card) .space-key { visibility: hidden; }
   .space-ui.with-menu .space-card { display: none; }
