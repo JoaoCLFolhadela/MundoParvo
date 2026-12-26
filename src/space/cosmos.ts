@@ -52,8 +52,8 @@ export function sizeAt(level: number, deep: number) {
 }
 
 /** One arm: the angle and distance it starts from, how far out it reaches, how tightly it winds, and how strong and wide it is */
-interface Arm { a: number; from: number; to: number; wind: number; strong: number; wide: number }
-interface Galaxy { seed: number; arms: Arm[]; core: string; /** Half the length of the bar of old stars, and its angle */ bar?: [number, number]; middle: number }
+export interface Arm { a: number; from: number; to: number; wind: number; strong: number; wide: number }
+export interface Galaxy { seed: number; arms: Arm[]; core: string; /** Half the length of the bar of old stars, and its angle */ bar?: [number, number]; middle: number }
 
 const SUN_WAY = Math.atan2(SUN_AT[1], SUN_AT[0]);
 const BAR = SUN_WAY - 27 * DEG;
@@ -63,7 +63,7 @@ const armAt = (far: number, from: number) => SUN_WAY + Math.log(from / far) / WI
  * Our galaxy as mapped from the inside: a thick bar whose near end lies 27 degrees from the line to the Sun, two great arms
  * from its ends (Scutum-Centaurus and Perseus), fainter ones between, and the Sun on a small spur (NASA/JPL PIA10748).
  */
-const OURS: Galaxy = {
+export const OURS: Galaxy = {
   seed: 71, core: '255,204,140', bar: [0.3, BAR], middle: 0.12,
   arms: [
     { a: BAR, from: 0.3, to: 0.98, wind: WIND, strong: 1, wide: 0.3 },
