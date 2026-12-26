@@ -20,6 +20,8 @@ const ANCHORS: Vec[] = [[0, 0, 0], [0, 0, 0], [0, 0, 0], SUN_AT, MILKY_WAY_AT, [
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 export interface Spot { x: number; y: number; hidden: boolean; gap?: number }
+/** A galaxy's middle on screen, its radius there, and how strongly it shows */
+export interface Placed { x: number; y: number; size: number; shown: number }
 
 export interface Outlook {
   w: number;
@@ -39,6 +41,8 @@ export interface Outlook {
   /** Which way we look: turned round, and how steeply down, in radians */
   yaw: number;
   pitch: number;
+  /** Our galaxy is drawn in three dimensions by someone else (galaxy3d.ts): only say where it goes */
+  solid?: boolean;
 }
 
 const DEG = Math.PI / 180;
@@ -52,8 +56,8 @@ export function sizeAt(level: number, deep: number) {
 }
 
 /** One arm: the angle and distance it starts from, how far out it reaches, how tightly it winds, and how strong and wide it is */
-interface Arm { a: number; from: number; to: number; wind: number; strong: number; wide: number }
-interface Galaxy { seed: number; arms: Arm[]; core: string; /** Half the length of the bar of old stars, and its angle */ bar?: [number, number]; middle: number }
+export interface Arm { a: number; from: number; to: number; wind: number; strong: number; wide: number }
+export interface Galaxy { seed: number; arms: Arm[]; core: string; /** Half the length of the bar of old stars, and its angle */ bar?: [number, number]; middle: number }
 
 const SUN_WAY = Math.atan2(SUN_AT[1], SUN_AT[0]);
 const BAR = SUN_WAY - 27 * DEG;
@@ -63,7 +67,7 @@ const armAt = (far: number, from: number) => SUN_WAY + Math.log(from / far) / WI
  * Our galaxy as mapped from the inside: a thick bar whose near end lies 27 degrees from the line to the Sun, two great arms
  * from its ends (Scutum-Centaurus and Perseus), fainter ones between, and the Sun on a small spur (NASA/JPL PIA10748).
  */
-const OURS: Galaxy = {
+export const OURS: Galaxy = {
   seed: 71, core: '255,204,140', bar: [0.3, BAR], middle: 0.12,
   arms: [
     { a: BAR, from: 0.3, to: 0.98, wind: WIND, strong: 1, wide: 0.3 },
@@ -286,7 +290,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       if (!web) work.next();
     },
     /** The middle of a level's picture on screen, measured from the middle of the view, and its size */
-    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean; light?: Triple }; shapes: Shape[] } {
+    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean; light?: Triple }; shapes: Shape[]; galaxy?: Placed } {
       const { w, h, unit, deep } = o;
       const spots = new Map<string, Spot>();
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -424,7 +428,17 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         disc(galaxies.triangulum, at.x + triangulum[0] * u, at.y + triangulum[1] * u, ours * 0.7, shown, [0.9, -0.3, 0.2, 0.62]);
       }
 
-      if (deep > 2 && deep < 5 && galaxies) {
+      /** Where our galaxy stands: past its own level it rides on in the next one, a little bigger than it should be, to be seen at all */
+      let galaxy: Placed | undefined;
+      if (o.solid && deep > 2 && deep < 5) {
+        const at = place(3);
+        const out = deep > 4;
+        const middle = out ? place(4) : at;
+        const [x, y] = out ? view(MILKY_WAY_AT).map((v, i) => v * unit * middle.k + (i ? middle.y : middle.x)) : [at.x, at.y];
+        const size = (out ? (unit / SHRINK[4]) * middle.k : unit * at.k) * (1 + 0.35 * ramp(3.4, 4, deep));
+        galaxy = { x, y, size, shown: ramp(2.3, 2.75, deep) * (1 - ramp(4.55, 4.9, deep)) };
+      }
+      if (!o.solid && deep > 2 && deep < 5 && galaxies) {
         const at = place(3);
         // Past its own level our galaxy rides on in the next one, a little bigger than it should be, to be seen at all
         const out = deep > 4;
@@ -587,7 +601,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         }
       }
       g.globalAlpha = 1;
-      return { spots, earth, shapes };
+      return { spots, earth, shapes, galaxy };
     },
   };
 }

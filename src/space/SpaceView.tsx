@@ -6,10 +6,12 @@ import { FAMOUS } from './craft';
 import { Layers, type LayersHandle } from './layers/Layers';
 import { OPENS, makeCosmos, sizeAt } from './cosmos';
 import { FAR, FULL, SWAP, type Flight } from './flight';
+import { HOLE, LENS, makeGalaxy } from './galaxy3d';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
 import { onPhone } from './onPhone';
+import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
 import { explorer } from '../hooks/useExplorer';
 import './space.css';
@@ -18,6 +20,7 @@ import './space.css';
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 // The station's model and its 3D library come only when it is visited
 const IssStation = lazy(() => import('./IssStation'));
+const Swallowed = lazy(() => import('./Swallowed'));
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
@@ -33,11 +36,15 @@ export interface SpaceViewProps {
   night: boolean;
   onAway: (away: boolean) => void;
   onHome: () => void;
+  /** Thrown out of the black hole, over this place */
+  onThrown: (to: Landing) => void;
 }
 
 /** From here on the craft and buttons are up */
 const THERE = 0.94;
 const DEG = Math.PI / 180;
+/** Across the galaxy from far off we look through a long glass, which is all but flat, so it sits where the names say */
+const FLAT = Math.tan(5 * DEG);
 const HOME_TILT = 20 * DEG;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 /** What can be pressed at each stop; the Earth's own are the spacecraft around it */
@@ -61,7 +68,7 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome, onThrown }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -77,6 +84,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const closeLedger = useCallback(() => setLedger(null), []);
   /** Up close at the space station */
   const [station, setStation] = useState(false);
+  /** The black hole has taken us */
+  const [swallowed, setSwallowed] = useState(false);
   const leaveStation = useCallback(() => setStation(false), []);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
@@ -110,10 +119,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     const ballsAt = layer('space-balls');
     const lightAt = layer('space-light');
     const cosmosAt = layer('space-cosmos');
+    // Under the rest of the cosmos, so that the Sun and its planets stay on top of it
+    const galaxyAt = layer('space-galaxy');
     const starsAt = layer('space-stars');
     const clouds = makeClouds(cloudsAt);
     const orbits = makeOrbits(orbitsAt);
     const cosmos = makeCosmos(cosmosAt);
+    /** Our galaxy in 3D, made on the way there. Null if this device can't, and cosmos draws it flat instead */
+    let galaxy: ReturnType<typeof makeGalaxy> | undefined;
+    /** How many times closer the black hole is than the galaxy around it, as a logarithm */
+    let deepest = 0;
     /** Planets and moons up close. Null if this device can't draw them */
     let balls: ReturnType<typeof makeBalls> | undefined;
     let at = EARTH;
@@ -184,6 +199,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       cosmos.resize(w, h);
       light?.resize(w, h);
       balls?.resize(w, h);
+      galaxy?.resize(w, h);
+      // Close enough for the gas around the black hole to fill the view
+      deepest = Math.log(Math.max(20, (0.4 * Math.min(w, h)) / (11 * HOLE) / Math.min(w * 0.45, disc)));
       orbits.resize(w, h);
       globe?.resize(w, h);
       drawStars(starsAt, w, h, seeded(17));
@@ -239,7 +257,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       // Zooming at another planet or a moon goes there; anywhere else looks closer first
       if (stop === 2 && aimedAt(PLANETS.map((p) => p.id), 16)) return 0;
       if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
-      return CLOSEST[stop];
+      if (stop < 3) return CLOSEST[stop];
+      // In the galaxy only the black hole is somewhere to zoom into. Once on the way, zooming carries on there
+      return flight.diving || flight.magnified > 1.2 || aimedAt(['sgr'], 30) ? deepest : 0;
     };
     const turnTo = ({ planet, moon }: Focus, deep: number) => {
       if (planet === at.planet && moon === at.moon) return;
@@ -291,6 +311,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       last = now;
       choose();
       flight.tick(dt);
+      if (flight.swallowed) setSwallowed(true);
       const t = flight.t;
       // Seen all the way out: that opens the higher ranks
       if (t > FAR - 0.05) explorer.recordSpace();
@@ -337,6 +358,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (flight.closest !== full) setClosest((full = flight.closest));
       const lens = flight.magnified;
 
+      if (galaxy === undefined && deep > 1.4) {
+        galaxy = makeGalaxy(galaxyAt, false);
+        galaxy?.resize(w, h);
+      }
+      if (galaxy?.lost) galaxy = null;
+      // A little of it is made each frame on the way
+      if (galaxy && deep > 1.4 && !galaxy.step() && deep > 2.3) while (!galaxy.step());
+      // Low enough there to see the galaxy from its side, and not beyond
+      if (deep > 3.4 && pitch < 0.15) pitch += (0.15 - pitch) * (1 - Math.exp(-dt / 160));
+
       const unit = disc + (ball - disc) * smooth(ramp(4, 5, deep));
       const tall = deep < 0.5 ? radius * 1.42 : deep > 5.5 ? unit * 0.6 : unit * 0.9;
       const room = (live.current.picked || layers.current?.open) && w <= 700 ? Math.max(0, middle - 70 - tall) : 0;
@@ -378,10 +409,23 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (beyond) {
         const drawn = cosmos.draw({
           w, h, x: w / 2, y: midY, unit: unit * lens, earth: radius * lens, lens, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
+          solid: !!galaxy,
         });
         ({ spots, earth } = drawn);
         if (deep < 2.62) balls?.draw(drawn.shapes);
-      }
+        const g = drawn.galaxy;
+        galaxyAt.style.visibility = g && g.shown > 0 ? 'visible' : 'hidden';
+        if (galaxy && g && g.shown > 0) {
+          // Diving in, the view widens to take in the hole and the sky around it
+          const dive = stop === 3 ? smooth(ramp(0, 0.6, Math.log(lens) / deepest)) : 0;
+          const glass = FLAT + (LENS - FLAT) * dive;
+          galaxyAt.style.opacity = String(g.shown);
+          galaxy.draw({ at: [0, 0, 0], far: h / 2 / glass / g.size, yaw, pitch, lens: glass, shift: [g.x - w / 2, g.y - h / 2] }, seconds);
+          // Its name makes way for the thing itself
+          const sgr = spots.get('sgr');
+          if (sgr) sgr.hidden = dive > 0.3;
+        }
+      } else galaxyAt.style.visibility = 'hidden';
       globeAt.style.opacity = String(earth.shown);
       ballsAt.style.zIndex = earth.under ? '1' : '';
       if (light === undefined && ((stop >= 3 && rests) || deep > 4.3)) {
@@ -483,7 +527,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         nearPitch = upTo(nearPitch + dy);
       } else if (!near) {
         yaw += (e.clientX - drag.x) / disc;
-        pitch = Math.max(0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
+        pitch = Math.max(stop === 3 ? 0.04 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
       }
       drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
       drag.x = e.clientX;
@@ -515,7 +559,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       globe?.dispose();
       light?.dispose();
       balls?.dispose();
-      for (const c of [cloudsAt, orbitsAt, globeAt, ballsAt, lightAt, cosmosAt, starsAt]) c.remove();
+      galaxy?.dispose();
+      for (const c of [cloudsAt, orbitsAt, globeAt, ballsAt, lightAt, cosmosAt, galaxyAt, starsAt]) c.remove();
       box.removeEventListener('pointerdown', down);
       box.removeEventListener('pointermove', move);
       box.removeEventListener('pointerup', up);
@@ -562,6 +607,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level === 1 && LEDGERS.has(id)) fly(id, null);
     else if (!level && LEDGERS.has(id)) setLedger(id);
+    else if (level === 3 && id === 'sgr') { setPicked(id); flight.dive(); }
     else setPicked(picked === id ? null : id);
   };
   useEffect(() => {
@@ -572,7 +618,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   });
   return (
     <>
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}`}>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}${swallowed ? ' falling' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
@@ -609,6 +655,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
           <button onClick={() => flight.step(1)} disabled={level === FAR - 1} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
       </div>
+      {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}

@@ -139,7 +139,7 @@ export const LEVELS: Level[] = [
         facts: [['To the centre', '26,900 light years'], ['One lap', '230 million years']],
       },
       {
-        id: 'sgr', name: 'Black hole', full: 'Sagittarius A*', about: 'The giant black hole in the middle of our galaxy. Everything here turns around the centre it sits in.', at: [0, 0, 0],
+        id: 'sgr', name: 'Black hole', full: 'Sagittarius A*', about: 'The giant black hole in the middle of our galaxy. Stars whip around it, one of them in just 16 years. It is drawn enormously bigger than it is, and its glowing gas is our own picture.', at: [0, 0, 0],
         facts: [['Weight', '4.3 million Suns'], ['Distance', '26,900 light years']],
       },
     ],
