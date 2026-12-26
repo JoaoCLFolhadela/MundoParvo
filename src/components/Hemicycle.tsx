@@ -2,9 +2,14 @@ import type { Party } from '../data/types';
 
 /** Parliament seat chart: seats laid out in concentric half-rings, filled left to right by party, with the total and the majority in the middle. */
 export function Hemicycle({ parties, total, majority }: { parties: Party[]; total: number; majority: number }) {
-  const rows = 8;
-  const inner = 40;
-  const outer = 100;
+  // Under 100 seats, eight rows scatter the dots and lose the half-circle: fewer rows and bigger seats,
+  // spaced alike along a row and between rows
+  const small = total < 100;
+  const rows = !small ? 8 : total <= 40 ? 2 : total <= 70 ? 3 : 4;
+  const outer = small ? 96 : 100;
+  const space = (Math.PI * rows * outer) / (total + (Math.PI * rows * (rows - 1)) / 2);
+  const inner = small ? outer - space * (rows - 1) : 40;
+  const dot = small ? Math.min(9, space * 0.41) : 3.1;
   const rowRadii = Array.from({ length: rows }, (_, i) => inner + ((outer - inner) * i) / (rows - 1));
   const sumR = rowRadii.reduce((a, r) => a + r, 0);
   // Seats per row proportional to radius
@@ -29,7 +34,7 @@ export function Hemicycle({ parties, total, majority }: { parties: Party[]; tota
   return (
     <svg className="hemicycle" viewBox="-108 -108 216 114" role="img" aria-label={`Seats by party: ${total} seats, ${majority} for a majority`}>
       {seats.map((s, i) => (
-        <circle key={i} cx={s.x} cy={s.y} r={3.1} fill={colours[i] ?? '#ccc'} stroke="#3a2a14" strokeWidth={0.4} />
+        <circle key={i} cx={s.x} cy={s.y} r={dot} fill={colours[i] ?? '#ccc'} stroke="#3a2a14" strokeWidth={0.4} />
       ))}
       <text y={-13} textAnchor="middle" className="hemicycle-total">{total}</text>
       <text y={-4} textAnchor="middle">seats</text>
