@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FB: Source = { name: 'CIA World Factbook: Brazil', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json' };
 
@@ -10,9 +12,9 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: '16,145 km', note: 'The longest stretch, 3,403 km, is with Bolivia.', confidence: 'official', source: FB },
 { label: 'Coastline', value: '7,491 km', note: 'All on the Atlantic.', confidence: 'official', source: FB },
 { label: 'Sea zone', value: '3.69M km²', note: 'Exclusive economic zone in the Atlantic, including waters around oceanic islands.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '2,994 m', note: 'Pico da Neblina, near the Venezuelan border.', confidence: 'official', source: FB },
+highestPoint('BRA', 'Near the Venezuelan border.'),
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the Atlantic coast.', confidence: 'official', source: FB },
-{ label: 'Longest river', value: 'Amazon, 6,400 km', note: 'Full length, from Peru to the Atlantic; it does not all lie in Brazil.', confidence: 'official', source: FB },
+longestRiver('BRA', 'Full length, from Peru to the Atlantic; it does not all lie in Brazil.'),
 ] },
 { title: 'Climate', intro: 'Mostly tropical: wet in the Amazon, with a dry season in the centre, and milder in the south.', stats: [
 { label: 'Type', value: 'Tropical savanna, Tropical rainforest, Subtropical', note: 'Savanna (Aw) in the centre, rainforest and monsoon in the Amazon, humid subtropical (Cfa) in the south; the northeast interior is semi-arid.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Brazil', url: 'https://en.wikipedia.org/wiki/Climate_of_Brazil' } },

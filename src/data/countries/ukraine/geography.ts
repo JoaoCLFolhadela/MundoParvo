@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Ukraine',
@@ -58,13 +60,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone in the Black Sea and Azov Sea, including waters around Crimea, which Russia disputes. The Danube delta forms the border with Romania.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,061 m',
-          confidence: 'official',
-          note: 'Hoverla in the Chornohora range of the Ukrainian Carpathians.',
-          source: FACTBOOK,
-        },
+        highestPoint('UKR', 'In the Chornohora range of the Ukrainian Carpathians.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -72,13 +68,7 @@ export const geography: Geography = {
           note: 'The Black Sea shore, per the Factbook. Some sources give −5 m at the Kuyalnik Estuary near Odesa.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Dnipro, 2,201 km',
-          confidence: 'estimate',
-          note: 'From Russia through Belarus and across Ukraine to the Black Sea; 981 km flow through Ukraine, making it the country’s longest. Kyiv, Dnipro and Kherson lie on it, and the front line follows it near Kherson.',
-          source: WIKI_GEO,
-        },
+        longestRiver('UKR', 'Whole river; it forms part of the south-western border. The Dnipro is the great river through the country.'),
       ],
     },
     {

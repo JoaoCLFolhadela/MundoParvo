@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Romania',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ro.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Romania',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Romania',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Romania (Bucharest Băneasa, 1991–2020 normals)',
@@ -62,13 +60,7 @@ export const geography: Geography = {
           note: 'Marine Regions’ economic zone in the Black Sea, with a 12-mile territorial sea. The 2009 International Court of Justice ruling settled the border with Ukraine around Snake Island, and the shelf holds the Neptun Deep gas field.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,544 m',
-          confidence: 'estimate',
-          note: 'Moldoveanu Peak in the Făgăraș Mountains of the southern Carpathians.',
-          source: FACTBOOK,
-        },
+        highestPoint('ROU', 'In the Făgăraș Mountains of the southern Carpathians.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -76,13 +68,7 @@ export const geography: Geography = {
           note: 'The Black Sea shore.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Danube, 2,850 km',
-          confidence: 'estimate',
-          note: 'Total length from Germany to the Black Sea; about 1,075 km flows along or through Romania, more than through any other country. The longest river that stays inside Romania is the Olt (615 km); the Siret and Mureș are longer but cross the border.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ROU', 'Whole river, from Germany to the Black Sea; it flows along or through Romania further than any other country.'),
       ],
     },
     {

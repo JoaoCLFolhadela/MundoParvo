@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Cyprus',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/cy.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Cyprus',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Cyprus',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Nicosia (climate table, Athalassa 1991–2020 normals)',
@@ -58,13 +56,7 @@ export const geography: Geography = {
           note: 'Claimed with a 12-mile territorial sea and boundaries agreed with Egypt, Lebanon and Israel; Turkey disputes the western and southern limits.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '1,952 m',
-          confidence: 'official',
-          note: 'Mount Olympus (Chionistra) in the Troodos range, topped by British radar domes. There is a small ski area on its slopes.',
-          source: FACTBOOK,
-        },
+        highestPoint('CYP', 'Also called Chionistra, topped by British radar domes. There is a small ski area on its slopes.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -72,13 +64,7 @@ export const geography: Geography = {
           note: 'Mediterranean Sea. The Larnaca Salt Lake lies just below or at sea level.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Pedieos, 98 km',
-          confidence: 'estimate',
-          note: 'Seasonal: it runs only after rain, from the Troodos foothills through Nicosia towards Famagusta. Cyprus has no perennial rivers.',
-          source: WIKI_GEO,
-        },
+        longestRiver('CYP', 'Cyprus has no perennial rivers. The Pedieos, its longest, runs only after rain.'),
       ],
     },
     {

@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Ireland (final edition, Jan 2026)',
@@ -8,14 +10,6 @@ const FACTBOOK: Source = {
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Ireland (Met Éireann records)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Ireland',
-};
-const WIKI_SHANNON: Source = {
-  name: 'Wikipedia: River Shannon',
-  url: 'https://en.wikipedia.org/wiki/River_Shannon',
-};
-const WIKI_CARRA: Source = {
-  name: 'Wikipedia: Carrauntoohil (Ordnance Survey Ireland height)',
-  url: 'https://en.wikipedia.org/wiki/Carrauntoohil',
 };
 const WIKI_FORESTRY: Source = {
   name: 'Wikipedia: Forestry in Ireland (National Forest Inventory 2022)',
@@ -66,13 +60,7 @@ export const geography: Geography = {
           note: 'About six times the land area. With continental-shelf claims, Ireland’s wider sea area is far larger.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '1,039 m',
-          confidence: 'official',
-          note: 'Carrauntoohil, Macgillycuddy’s Reeks, Kerry, 1,038.6 m in Ordnance Survey Ireland data (the Factbook says 1,041 m).',
-          source: WIKI_CARRA,
-        },
+        highestPoint('IRL', 'In Kerry.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -80,13 +68,7 @@ export const geography: Geography = {
           note: 'The Atlantic Ocean. Some inland bogs and polders lie slightly below sea level.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Shannon, 360 km',
-          confidence: 'estimate',
-          note: 'The longest river in Ireland and the British Isles, 360.5 km from its source at the Shannon Pot in Cavan to the Atlantic at Limerick; older sources say 390 km.',
-          source: WIKI_SHANNON,
-        },
+        longestRiver('IRL', 'Flows from the Shannon Pot in Cavan to the Atlantic beyond Limerick.'),
       ],
     },
     {

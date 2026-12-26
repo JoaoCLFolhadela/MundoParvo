@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Bulgaria',
@@ -49,13 +51,7 @@ export const geography: Geography = {
           note: 'Bulgarian exclusive economic zone in the Black Sea (200 nm claimed, cut by median lines with Romania, Turkey and others).',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,925 m',
-          confidence: 'estimate',
-          note: 'Musala in the Rila Mountains, the highest peak in the Balkans.',
-          source: FACTBOOK,
-        },
+        highestPoint('BGR', 'In the Rila Mountains, the highest peak in the Balkans.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -63,13 +59,7 @@ export const geography: Geography = {
           note: 'The Black Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Iskar, 368 km',
-          confidence: 'estimate',
-          note: 'The longest river wholly inside Bulgaria; it rises in the Rila and cuts through the Balkan range north of Sofia. The Danube, Europe’s second-longest, forms 470 km of the northern border with Romania.',
-          source: WIKI_GEO,
-        },
+        longestRiver('BGR', 'Whole river; it forms much of the northern border with Romania. The longest river wholly inside Bulgaria is the Iskar.'),
       ],
     },
     {

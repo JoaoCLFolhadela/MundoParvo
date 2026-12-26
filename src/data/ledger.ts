@@ -253,13 +253,15 @@ export function checkSeries(c: CountryProfile, data: IndicatorData): string[] {
     if (!key || !last || s.value === 'No comparable figure') continue;
     const [year, world] = last;
     const use = `use shared['${s.label}']`;
-    const shown = shownNumber(s.value);
+    // A river or peak is written after its name, which may hold digits (K2)
+    const shown = shownNumber(key === 'river' || key === 'peak' ? s.value.slice(s.value.lastIndexOf(', ') + 1) : s.value);
     if (!shown || s.indicator !== key) {
       out.push(`${s.label}: the app charts ${world} (${year}), so ${use}`);
       continue;
     }
     // "Net exporter, 3.9% of use" is −3.9 in the series
-    const n = key === 'powerImports' && s.value.startsWith('Net exporter') ? -shown.n : shown.n;
+    // and a river under 1 km is written in metres
+    const n = key === 'powerImports' && s.value.startsWith('Net exporter') ? -shown.n : key === 'river' && s.value.endsWith(' m') ? shown.n / 1000 : shown.n;
     // The series figure itself, rounded for the ledger (series keep 4 significant digits)
     if (Math.abs(n - world) > shown.half * 1.001 + Math.abs(world) * 0.0005) out.push(`${s.label}: shows ${s.value}, the chart says ${world} (${year}), so ${use}`);
     // Long-term averages and figures filled from another source carry their own period

@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Luxembourg',
@@ -52,13 +54,7 @@ export const geography: Geography = {
           note: 'No coast, so no maritime claim.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '560 m',
-          confidence: 'estimate',
-          note: 'Kneiff near Wilwerdange in the Ösling (the Factbook lists Buurgplaatz at 559 m, the same hilltop area).',
-          source: WIKI_GEO,
-        },
+        highestPoint('LUX', 'Near Wilwerdange in the Ösling.'),
         {
           label: 'Lowest point',
           value: '133 m',
@@ -66,13 +62,7 @@ export const geography: Geography = {
           note: 'The Moselle at Wasserbillig, on the German border.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Longest river',
-          value: 'Sûre, 173 km',
-          confidence: 'estimate',
-          note: 'Rises in Belgium, cuts the country from west to east and joins the Moselle at Wasserbillig. The Moselle (544 km) has only 31 km on the border; the Alzette, which runs through the capital, is 73 km.',
-          source: WIKI_GEO,
-        },
+        longestRiver('LUX', 'Whole river; it forms part of the border with Germany. The longest river through the country is the Sûre.'),
       ],
     },
     {

@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Czechia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ez.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of the Czech Republic',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_the_Czech_Republic',
 };
 const WIKI_PRAGUE: Source = {
   name: 'Wikipedia: Prague (Klementinum station, 1991–2020 normals from the Czech Hydrometeorological Institute)',
@@ -66,13 +64,7 @@ export const geography: Geography = {
           note: 'Landlocked, so no territorial sea or exclusive economic zone.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '1,602 m',
-          confidence: 'estimate',
-          note: 'Sněžka, on the Polish border in the Giant Mountains (Krkonoše). The Factbook gives 1,602 m; Czech surveys give 1,603 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('CZE', 'On the Polish border, in the Krkonoše.'),
         {
           label: 'Lowest point',
           value: '115 m',
@@ -80,13 +72,7 @@ export const geography: Geography = {
           note: 'The Elbe (Labe) where it leaves the country at Hřensko, near Germany.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Vltava, 433 km',
-          confidence: 'estimate',
-          note: 'The Vltava (Moldau) rises in the Bohemian Forest, runs through Český Krumlov and Prague and joins the Elbe at Mělník. The Elbe, which carries it to the North Sea, is 1,094 km long, 370 km of it in Czechia.',
-          source: WIKI_GEO,
-        },
+        longestRiver('CZE', 'Whole river, which reaches the North Sea through Germany. The Vltava, which joins it at Mělník, is the longest river within Czechia.'),
       ],
     },
     {

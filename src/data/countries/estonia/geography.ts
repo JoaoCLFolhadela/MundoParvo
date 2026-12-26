@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Estonia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/en.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Estonia',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Estonia',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Estonia (Tallinn 1991–2020 normals)',
@@ -54,13 +52,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone in the Baltic, shared by median lines with Finland, Sweden, Latvia and Russia. The territorial sea is 12 nautical miles.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '318 m',
-          confidence: 'estimate',
-          note: 'Suur Munamägi (Egg Mountain) in the south-east, near Haanja, also the highest point in the Baltic states.',
-          source: FACTBOOK,
-        },
+        highestPoint('EST', 'The name means Egg Mountain. In the south-east near Haanja, also the highest point in the Baltic states.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -68,13 +60,7 @@ export const geography: Geography = {
           note: 'The Baltic Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Võhandu, 162 km',
-          confidence: 'estimate',
-          note: 'Flows from the south-east to Lake Peipus. The Narva River (77 km) carries far more water, from Lake Peipus to the Gulf of Finland.',
-          source: WIKI_GEO,
-        },
+        longestRiver('EST', 'Whole river; it forms a short stretch of the border with Latvia. The longest river within Estonia is the Võhandu.'),
       ],
     },
     {
