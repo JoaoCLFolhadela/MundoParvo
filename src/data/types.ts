@@ -286,6 +286,8 @@ export interface CountryLedger {
   population: StatSection[];
   culture: Culture;
   geography: Geography;
+  /** What no other state does, on the overview. Written for the microstates. */
+  unusual?: { title: string; text: string }[];
 }
 
 /** A whole country: its meta.ts and index.ts together. */

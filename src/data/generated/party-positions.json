@@ -2218,6 +2218,124 @@
    ]
   }
  },
+ "AND": {
+  "parties": {
+   "DA": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democrats_for_Andorra"
+   ],
+   "CC": [
+    4.25,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Committed_Citizens"
+   ],
+   "Concòrdia": [
+    3,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Concord_(political_party)"
+   ],
+   "PS": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Social_Democratic_Party_(Andorra)"
+   ],
+   "AE": [
+    7.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Andorra_Forward"
+   ],
+   "Acció": [
+    4.25,
+    2.25,
+    null,
+    "https://en.wikipedia.org/wiki/Action_for_Andorra"
+   ]
+  }
+ },
+ "LIE": {
+  "parties": {
+   "VU": [
+    5.75,
+    6.33,
+    null,
+    "https://en.wikipedia.org/wiki/Patriotic_Union_(Liechtenstein)"
+   ],
+   "FBP": [
+    6.5,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Progressive_Citizens%27_Party"
+   ],
+   "DpL": [
+    8,
+    7.17,
+    null,
+    "https://en.wikipedia.org/wiki/Democrats_for_Liechtenstein"
+   ],
+   "FL": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Free_List_(Liechtenstein)"
+   ]
+  }
+ },
+ "MCO": {
+  "parties": {
+   "L’Union": [
+    6.25,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Monegasque_National_Union"
+   ]
+  }
+ },
+ "SMR": {
+  "parties": {
+   "PDCS": [
+    6.5,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/Sammarinese_Christian_Democratic_Party"
+   ],
+   "Libera–PS": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Libera_San_Marino"
+   ],
+   "PSD": [
+    3.5,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Socialists_and_Democrats"
+   ],
+   "RF": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Future_Republic"
+   ],
+   "DML": [
+    6.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Domani_Motus_Liberi"
+   ],
+   "RETE": [
+    2.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/RETE_Movement"
+   ]
+  }
+ },
  "CHN": {
   "source": {
    "name": "V-Party (V-Dem Institute)",

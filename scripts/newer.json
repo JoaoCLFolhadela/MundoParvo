@@ -49,6 +49,12 @@
       "value": 102800,
       "name": "ABS, Australia’s population up 1.4% to 27.9 million in June 2026",
       "url": "https://www.abs.gov.au/media-centre/media-releases/australias-population-14-279-million-june"
+    },
+    "SMR": {
+      "year": 2025,
+      "value": -111,
+      "name": "San Marino Statistics Office, statistics supplement 2025",
+      "url": "https://www.statistica.sm/pub2/StatisticaSM/dam/jcr:8c8d58b8-903e-4fcd-a59b-22314f7f1621/Supplemento_2025.pdf"
     }
   },
   "poverty": {
@@ -63,6 +69,30 @@
       "value": 20.9,
       "name": "MONSTAT, Survey on Income and Living Conditions EU-SILC 2025 (preliminary)",
       "url": "https://monstat.org/uploads/files/SILC/2025/RELEASE_Survey_on_Income_and_Living_Conditions_EU-SILC_2025.pdf"
+    }
+  },
+  "gdp": {
+    "SMR": {
+      "year": 2024,
+      "value": 1929700000,
+      "name": "San Marino Finance Secretariat, Economic Programme 2027",
+      "url": "https://finanze.sm/pub1/FinanzeSM/dam/jcr:4a2e82e1-246b-4c63-b935-3e0bf73f620a/Programma%20Economico%202027.pdf"
+    }
+  },
+  "gdpGrowth": {
+    "SMR": {
+      "year": 2024,
+      "value": 1.0,
+      "name": "San Marino Finance Secretariat, Economic Programme 2027",
+      "url": "https://finanze.sm/pub1/FinanzeSM/dam/jcr:4a2e82e1-246b-4c63-b935-3e0bf73f620a/Programma%20Economico%202027.pdf"
+    }
+  },
+  "population": {
+    "SMR": {
+      "year": 2026,
+      "value": 34167,
+      "name": "San Marino Statistics Office, quarterly bulletin, June 2026",
+      "url": "https://www.statistica.sm/pub2/StatisticaSM/dam/jcr:206e5eb2-a3d7-42a9-9477-c7663de7827f/Bollettino_202606.pdf"
     }
   }
 }

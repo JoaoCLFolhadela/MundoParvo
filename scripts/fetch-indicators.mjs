@@ -5,7 +5,7 @@
 // Behind an HTTPS proxy on Node >= 22.21, run: NODE_USE_ENV_PROXY=1 npm run data
 // To add or refresh only some World Bank / IMF indicators in the existing snapshot: npm run data -- --only=rain,forest,debt
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-import { addNational, addNewer } from './newer.mjs';
+import { addNational, addNewer, correct } from './newer.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year; drops IMF forecasts
@@ -237,6 +237,7 @@ async function main() {
     for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
     for (const key of ONLY) if (snapshot.indicators[key]) fill(key, snapshot.indicators[key]);
     await addEurostatNewer(snapshot.indicators, list, ONLY);
+    correct(snapshot.indicators);
     addNational(snapshot.indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
     await writeFile(OUT, JSON.stringify(snapshot));
     console.log(`Updated ${OUT.pathname}`);
@@ -417,6 +418,7 @@ async function main() {
 
   for (const [key, ind] of Object.entries(indicators)) fill(key, ind);
   await addEurostatNewer(indicators, list, Object.keys(indicators));
+  correct(indicators);
   addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
 
   await mkdir(new URL('.', OUT), { recursive: true });

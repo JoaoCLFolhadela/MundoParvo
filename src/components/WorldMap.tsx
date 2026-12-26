@@ -8,6 +8,12 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
 import { ANTARCTICA_ID } from '../data/antarctica';
+import { VATICAN_ID } from '../data/vatican/id';
+
+const ITALY_ID = '380';
+/** Screen pixels: how wide Vatican City must be drawn (zoomed well into Rome), and how near a press counts */
+const VATICAN_SHOWS = 0.5;
+const VATICAN_REACH = 14;
 import { NUMERIC_TO_ISO3 } from '../data/isoNumeric';
 import { ledgerStat, ledgerStats } from '../data/ledgerStats';
 import { roundFigure } from '../data/round';
@@ -249,7 +255,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
         {profile && <img className="glance-flag" src={profile.flag} alt="" />}
         <div>
           <strong>{hover.name}</strong>
-          <span>{profile ? `Capital: ${profile.capital}` : hover.id === ANTARCTICA_ID ? 'No nation · set aside for science' : 'Uncharted · no ledger yet'}</span>
+          <span>{profile ? `Capital: ${profile.capital}` : hover.id === ANTARCTICA_ID ? 'No nation · set aside for science' : hover.id === VATICAN_ID ? 'The Pope’s own state' : 'Uncharted · no ledger yet'}</span>
         </div>
       </div>
       {says && <b className="glance-says"><i style={{ background: says.colour }} />{says.says}</b>}
@@ -1284,6 +1290,13 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, []);
   const countryAt = (e: MouseEvent) => {
     const el = e.target as SVGElement;
+    // Vatican City is a speck even at full zoom: a press close to it, inside Italy, is a press on it
+    if (el.dataset.id === ITALY_ID) {
+      const spot = el.ownerSVGElement?.querySelector(`path[data-id="${VATICAN_ID}"]`)?.getBoundingClientRect();
+      if (spot && spot.width > VATICAN_SHOWS && Math.hypot(e.clientX - spot.x - spot.width / 2, e.clientY - spot.y - spot.height / 2) < VATICAN_REACH) {
+        return { id: VATICAN_ID, name: 'Vatican City' };
+      }
+    }
     return el.dataset.id ? { id: el.dataset.id, name: el.dataset.name ?? '' } : null;
   };
   const onMove = useCallback((e: MouseEvent) => {

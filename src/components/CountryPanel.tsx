@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
 import { createPortal } from 'react-dom';
@@ -18,6 +18,8 @@ import { RankLaurel } from './RankLaurel';
 import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
+import { Tip } from './Tip';
+import { hasFigure } from '../data/microstates';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
@@ -199,29 +201,6 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   );
 }
 
-/**
- * A name whose description shows on hover (desktop) or on tap (phone), to keep the ledger short.
- * The same in both modes: details stay behind hover, never printed open.
- */
-function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 'div' | 'li'; className?: string; text: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const ref = useTapAway<HTMLElement>(open, useCallback(() => setOpen(false), []));
-  return (
-    <Tag
-      ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
-      className={`tip ${className}${open ? ' open' : ''}`}
-      tabIndex={0}
-      onClick={() => setOpen((o) => !o)}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
-      aria-expanded={open}
-    >
-      {children}
-      <span className="tip-pop" role="tooltip">{text}</span>
-    </Tag>
-  );
-}
-
 /** A company card: logo, name and revenue only; sector and a short line unfold on click. */
 function CompanyCard({ company: c }: { company: Company }) {
   const money = useMoney();
@@ -352,7 +331,7 @@ function Section({ section }: { section: StatSection }) {
       )}
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
       {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
-      {section.stats?.map((s) => <StatRow key={s.label} stat={s} />)}
+      {section.stats?.filter((s) => hasFigure(iso3, s)).map((s) => <StatRow key={s.label} stat={s} />)}
       {withFigures(section.bars).filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">
@@ -891,6 +870,13 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
         ))}
         <div><dt>Local time</dt><dd><ClockTag id={id} name={country.name} capital={country.capital} /></dd></div>
       </dl>
+      {country.unusual && (
+        <Fold title="Like nowhere else">
+          <ul className="roster">
+            {country.unusual.map((u) => <Tip as="li" key={u.title} text={u.text}><strong>{u.title}</strong></Tip>)}
+          </ul>
+        </Fold>
+      )}
     </>
   );
 }
