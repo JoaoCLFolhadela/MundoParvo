@@ -15,6 +15,18 @@ try {
   const world = snapshot && { ...snapshot, indicators: { ...snapshot.indicators, ...extra.indicators } };
   const zones = (await server.ssrLoadModule('/src/data/generated/eez.json')).default;
   if (!world) throw new Error('No world data: run npm run data');
+  // One point per year, oldest first: two series joined into one would be drawn twice
+  for (const file of ['indicators', 'trends', 'energy']) {
+    const { indicators } = (await server.ssrLoadModule(`/src/data/generated/${file}.json`)).default;
+    for (const [key, { series }] of Object.entries(indicators)) {
+      for (const [iso, points] of Object.entries(series)) {
+        if (points.some(([year], i) => i && year <= points[i - 1][0])) {
+          failed = true;
+          console.error(`\n✗ ${file}.json ${key} ${iso}: years repeat or go backwards`);
+        }
+      }
+    }
+  }
   for (const f of unsplitFolders) {
     failed = true;
     console.error(`\n✗ countries/${f}: has index.ts but no meta.ts, so it is not charted. Run: node scripts/split-meta.mjs`);
@@ -38,6 +50,6 @@ try {
   await server.close();
 }
 if (failed) {
-  console.error('\nEvery country must fill the same rows. Fix the data, or change the template in src/data/ledger.ts and fill the new row for every country.\nA charted row is shared[...] from `npm run scaffold`: one source per stat, no second figure in the note.');
+  console.error('\nA series with repeated years is a fault in the script that fetched it.\nEvery country must fill the same rows. Fix the data, or change the template in src/data/ledger.ts and fill the new row for every country.\nA charted row is shared[...] from `npm run scaffold`: one source per stat, no second figure in the note.');
   process.exit(1);
 }

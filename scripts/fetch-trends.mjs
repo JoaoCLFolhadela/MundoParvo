@@ -78,6 +78,8 @@ function annualMean(rows, column) {
 const [, wbList] = await (await get('https://api.worldbank.org/v2/country?format=json&per_page=400')).json();
 const iso2to3 = Object.fromEntries(wbList.map((c) => [c.iso2Code, c.id]));
 Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', XK: 'XKX', EU27_2020: 'EUU' });
+// The World Bank's code for the EU is Eurostat's for the EU as it was in each year: only today's 27 make the EU line
+delete iso2to3.EU;
 
 /** One value per country and period; every dimension but geo and time must be pinned by `query`. */
 async function eurostat(dataset, query) {
@@ -160,8 +162,12 @@ for (const [iso, s] of Object.entries(births)) {
 }
 add('naturalChange', 'Births minus deaths', 'count', 'Population',
   { name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN' }, natural);
-add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'),
-  yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates'));
+const medianAge = yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates');
+// The UN series has no EU-27 total, so the EU line is Eurostat's own
+const euMedianAge = (await eurostat('demo_pjanind', 'indic_de=MEDAGEPOP')).EUU;
+if (!euMedianAge) throw new Error('medianAge: no EU line');
+medianAge.EUU = euMedianAge.map(([y, v]) => [y, Math.round(v * 100) / 100]).filter(([y]) => y <= TO);
+add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'), medianAge);
 // The three age groups the ledger's "Age structure" bar is drawn from (`npm run scaffold`)
 const groups = await Promise.all(['SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS'].map(worldBank));
 const age = {};
