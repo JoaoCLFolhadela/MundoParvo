@@ -20,10 +20,15 @@ export interface Camera {
   /** Turned round, and how steeply down (negative is from below), in radians */
   yaw: number;
   pitch: number;
+  /** Half the height of the view at distance 1, if not the usual. Small is all but flat */
+  lens?: number;
+  /** Where `at` lands, in screen pixels right of and below the middle */
+  shift?: [number, number];
 }
 
 /** Half the height of the view at distance 1 */
 export const LENS = Math.tan((50 * Math.PI) / 360);
+const smooth = (v: number) => { const t = Math.min(1, Math.max(0, v)); return t * t * (3 - 2 * t); };
 
 /** The camera's place and its three directions */
 export function eye({ at, far, yaw, pitch }: Camera) {
@@ -41,14 +46,15 @@ export function project(p: Vec, c: Camera, w: number, h: number) {
   const dot = (a: Vec) => a[0] * d[0] + a[1] * d[1] + a[2] * d[2];
   const z = dot(forward);
   if (z < 0.02) return null;
-  const s = h / 2 / LENS / z;
+  const s = h / 2 / (c.lens ?? LENS) / z;
   return { x: w / 2 + dot(right) * s, y: h / 2 - dot(up) * s, far: z };
 }
 
 /** Eight numbers each: place, size, colour, strength */
 type Cloud = number[];
 
-function build() {
+/** In small steps, so that nothing stutters while it is made */
+function* build() {
   const r = seeded(OURS.seed);
   const bell = () => (r() + r() + r() - 1.5) / 1.5;
   const total = OURS.arms.reduce((sum, a) => sum + a.strong, 0);
@@ -129,14 +135,17 @@ function build() {
     put(stars, p, 0.0006 + big * 0.0026, c, (0.25 + r() * 0.75) * (1.1 - Math.min(1, q) * 0.6));
   };
   for (let i = 0; i < 46000; i++) {
+    if (i % 3000 === 0) yield;
     const [x, y, q] = along();
     star([x, y, lift(q, 0.032)], q);
   }
   for (let i = 0; i < 30000; i++) {
+    if (i % 3000 === 0) yield;
     const [x, y, q] = anywhere();
     star([x, y, lift(q, 0.045)], q);
   }
   for (let i = 0; i < 16000; i++) {
+    if (i % 3000 === 0) yield;
     const p = middle();
     star(p, 0.3, r() < 0.7 ? WARM : rgb('255,244,224'));
   }
@@ -155,6 +164,13 @@ function build() {
   // Thick around the Sun, so that there is something to fly past there
   for (let i = 0; i < 5000; i++) star([SUN_AT[0] + bell() * 0.16, SUN_AT[1] + bell() * 0.16, bell() * 0.05], 0.55);
 
+  // Mixed up, so that any first part of them is a fair sample: all that is drawn when the galaxy is small
+  for (let i = stars.length / 8 - 1; i > 0; i--) {
+    if (i % 12000 === 0) yield;
+    const k = Math.floor(r() * (i + 1));
+    for (let j = 0; j < 8; j++) [stars[i * 8 + j], stars[k * 8 + j]] = [stars[k * 8 + j], stars[i * 8 + j]];
+  }
+
   // Stars so far off that they only turn with us
   const sky: Cloud = [];
   for (let i = 0; i < 1400; i++) put(sky, around(1), 0.6 + r() ** 4 * 1.8, tint(), 0.15 + r() * 0.5);
@@ -164,7 +180,7 @@ function build() {
 
 const SOFT_VS = `#version 300 es
 layout(location=0) in vec4 place; layout(location=1) in vec4 colour;
-uniform vec3 from, right, up, forward; uniform vec2 lens; uniform float weight;
+uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float weight;
 out vec2 spot; out vec4 tone;
 void main() {
   vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
@@ -175,7 +191,7 @@ void main() {
   spot = corner;
   tone = vec4(colour.rgb, colour.a * near * weight);
   gl_Position = near <= 0.0 ? vec4(2.0, 2.0, 2.0, 1.0)
-    : vec4((dot(d, right) + corner.x * place.w) / lens.x, (dot(d, up) + corner.y * place.w) / lens.y, 0.0, z);
+    : vec4((dot(d, right) + corner.x * place.w) / lens.x + shift.x * z, (dot(d, up) + corner.y * place.w) / lens.y + shift.y * z, 0.0, z);
 }`;
 const SOFT_FS = `#version 300 es
 precision mediump float;
@@ -186,7 +202,7 @@ void main() {
 }`;
 const STAR_VS = `#version 300 es
 layout(location=0) in vec4 place; layout(location=1) in vec4 colour;
-uniform vec3 from, right, up, forward; uniform vec2 lens; uniform float px, faint, sky;
+uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float px, faint, sky;
 out vec4 tone;
 void main() {
   vec3 d = place.xyz - from * (1.0 - sky);
@@ -198,7 +214,7 @@ void main() {
   float dim = sky > 0.5 ? 1.0 : clamp(size / low, 0.45, 1.0);
   tone = vec4(colour.rgb, colour.a * dim * faint * smoothstep(0.004, 0.03, z));
   gl_PointSize = clamp(size, low, 7.0);
-  gl_Position = z <= 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(dot(d, right) / lens.x, dot(d, up) / lens.y, 0.0, z);
+  gl_Position = z <= 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(dot(d, right) / lens.x + shift.x * z, dot(d, up) / lens.y + shift.y * z, 0.0, z);
 }`;
 const STAR_FS = `#version 300 es
 precision mediump float;
@@ -215,10 +231,10 @@ void main() {
 }`;
 const COPY_FS = `#version 300 es
 precision mediump float;
-in vec2 uv; uniform sampler2D picture; uniform float fade; out vec4 paint;
+in vec2 uv; uniform sampler2D picture; uniform float plain; out vec4 paint;
 void main() {
-  // The black hole's picture is finished already: it only fades in over the galaxy
-  if (fade > 0.0) { paint = vec4(texture(picture, uv).rgb, 1.0) * fade; return; }
+  // The black hole's picture is finished already
+  if (plain > 0.5) { paint = texture(picture, uv); return; }
   vec3 c = texture(picture, uv).rgb;
   // Bright places level off instead of turning flat white
   c = 1.0 - exp(-c * 1.25);
@@ -235,8 +251,28 @@ export const HOLE = 0.0008;
 export const CLOSEST = HOLE * 11;
 const HOLE_FS = `#version 300 es
 precision highp float;
-in vec2 uv; uniform vec3 from, right, up, forward; uniform vec2 lens; uniform float seconds; out vec4 paint;
+in vec2 uv; uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float seconds, appear, behind; out vec4 paint;
 float hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.17, 0.23)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+/* Clumps of gas, drawn out into wisps by their turning: those further in go round faster. Left to go on, that would
+ * wind them ever finer into grooves, so two lots take turns, each starting afresh while it is out of sight */
+float clumps(float q, float a, float age, float which) {
+  float turned = a - age * 2.6 / pow(q, 1.5) + 5.0 / sqrt(q) + which * 2.4;
+  vec3 p = vec3(cos(turned) * 2.1, sin(turned) * 2.1, q * 0.85 + which * 9.0);
+  return noise(p) * 0.6 + noise(p * 2.4 + 7.0) * 0.3 + noise(p * 5.0 + 13.0) * 0.1;
+}
+float gas(float q, float a) {
+  float one = fract(seconds / 9.0), two = fract(seconds / 9.0 + 0.5);
+  float share = abs(one * 2.0 - 1.0);
+  float both = mix(clumps(q, a, one * 9.0 - 2.0, 0.0), clumps(q, a, two * 9.0 - 2.0, 1.0), share);
+  // Mixed, two lots look paler than one: the contrast is put back
+  return 0.5 + (both - 0.5) / sqrt(share * share + (1.0 - share) * (1.0 - share));
+}
 /* The stars behind, seen along a direction: crowded, as they are in the middle of a galaxy */
 vec3 sky(vec3 d) {
   vec3 c = vec3(0.012, 0.018, 0.038) + vec3(0.16, 0.11, 0.07) * exp(-d.z * d.z * 14.0);
@@ -255,54 +291,60 @@ vec3 sky(vec3 d) {
   return c;
 }
 void main() {
-  vec2 s = uv * 2.0 - 1.0;
+  vec2 s = uv * 2.0 - 1.0 - shift;
   vec3 v = normalize(forward + right * s.x * lens.x + up * s.y * lens.y);
   vec3 p = from;
   // Far out light goes straight, so start where the bending begins
   const float EDGE = 34.0;
   float b = dot(p, v);
   float miss = b * b - dot(p, p) + EDGE * EDGE;
-  if (miss <= 0.0) { paint = vec4(sky(v), 1.0); return; }
+  // Only close in do the stars behind take over from the galaxy
+  if (miss <= 0.0) { paint = vec4(sky(v), 1.0) * behind; return; }
   p += v * max(0.0, -b - sqrt(miss));
   vec3 turn = cross(p, v);
   float h2 = dot(turn, turn);
   vec3 lit = vec3(0.0);
   float clear = 1.0;
   bool gone = false;
-  for (int i = 0; i < 160; i++) {
+  for (int i = 0; i < 230; i++) {
     float r2 = dot(p, p);
     float r = sqrt(r2);
     if (r < 1.0) { gone = true; break; }
     if (r > EDGE + 1.0 && dot(p, v) > 0.0) break;
-    float step = clamp((r - 0.9) * 0.14, 0.03, 2.5);
+    float step = clamp((r - 0.9) * 0.09, 0.025, 2.0);
     v -= 1.5 * h2 * p / (r2 * r2 * r) * step;
     vec3 next = p + v * step;
+    // A faint warm breath around the gas, which softens its edges
+    float flat_ = length(p.xy);
+    lit += clear * vec3(1.0, 0.45, 0.14) * step * 0.035 * exp(-abs(p.z) * 2.4) * smoothstep(2.2, 3.6, flat_) * smoothstep(12.5, 4.0, flat_);
     if (p.z * next.z < 0.0) {
       // Through the flat ring of hot gas
       vec3 hit = mix(p, next, p.z / (p.z - next.z));
       float q = length(hit.xy);
-      if (q > 2.6 && q < 11.0) {
-        float a = atan(hit.y, hit.x) - seconds * 5.0 / pow(q, 1.5);
-        float streak = 0.62 + 0.2 * sin(a * 3.0 + q * 2.3) + 0.18 * sin(a * 7.0 - q * 5.1) * sin(q * 3.7);
-        float body = smoothstep(2.6, 3.4, q) * smoothstep(11.0, 5.0, q) * streak;
-        vec3 hot = mix(vec3(1.0, 0.36, 0.08), vec3(1.0, 0.9, 0.68), smoothstep(7.0, 2.8, q));
+      if (q > 2.4 && q < 12.5) {
+        float wisps = gas(q, atan(hit.y, hit.x));
+        float body = smoothstep(2.4, 3.6, q) * smoothstep(12.5, 4.5, q) * smoothstep(0.18, 0.85, wisps) * 1.15;
+        vec3 hot = mix(vec3(0.9, 0.26, 0.05), vec3(1.0, 0.62, 0.24), smoothstep(8.5, 5.0, q));
+        hot = mix(hot, vec3(1.0, 0.93, 0.78), smoothstep(5.2, 2.9, q));
         // The side coming towards us is brighter
         vec3 flow = vec3(-hit.y, hit.x, 0.0) / q;
         float coming = 1.0 + 0.55 * dot(flow, -normalize(v)) * sqrt(3.0 / q);
-        lit += clear * hot * body * coming * coming * 1.5;
-        clear *= 1.0 - min(0.9, body);
+        lit += clear * hot * body * (0.7 + wisps * wisps * 1.4) * coming * coming * 1.25;
+        clear *= 1.0 - min(0.88, body);
       }
     }
     p = next;
   }
-  if (!gone) lit += clear * sky(normalize(v));
+  if (!gone) lit += clear * behind * sky(normalize(v));
   // Bright places level off instead of turning flat white
   vec3 c = mix(lit, 1.0 - exp(-lit * 1.3), smoothstep(0.2, 0.7, max(lit.r, lit.g)));
-  paint = vec4(c, 1.0);
+  float solid = gone ? 1.0 : 1.0 - clear * (1.0 - behind);
+  paint = vec4(c, solid) * max(appear, behind);
 }`;
 
 /** Null if this device can't draw it */
-export function makeGalaxy(canvas: HTMLCanvasElement) {
+/** `withSky` adds far stars of its own, where there are none behind it */
+export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'high-performance' });
   if (!gl) return null;
   const shader = (type: number, source: string) => {
@@ -318,7 +360,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(p);
     const at = (n: string) => gl.getUniformLocation(p, n);
-    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), seconds: at('seconds'), fade: at('fade'), faint: at('faint'), sky: at('sky') };
+    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), seconds: at('seconds'), appear: at('appear'), behind: at('behind'), shift: at('shift'), plain: at('plain'), faint: at('faint'), sky: at('sky') };
   };
   const soft = program(SOFT_VS, SOFT_FS);
   const points = program(STAR_VS, STAR_FS);
@@ -328,7 +370,6 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
   const darkFrame = gl.createFramebuffer();
   let fine: [number, number] = [1, 1];
 
-  const data = build();
   const list = (items: Cloud, each: number) => {
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
@@ -343,12 +384,16 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
     gl.bindVertexArray(null);
     return { vao, n: items.length / 8 };
   };
-  const above = list(data.above, 1);
-  const below = list(data.below, 1);
-  const nebulae = list(data.nebulae, 1);
-  const dust = list(data.dust, 1);
-  const stars = list(data.stars, 0);
-  const sky = list(data.sky, 0);
+  const fill = (data: ReturnType<typeof build> extends Generator<unknown, infer T> ? T : never) => ({
+    above: list(data.above, 1),
+    below: list(data.below, 1),
+    nebulae: list(data.nebulae, 1),
+    dust: list(data.dust, 1),
+    stars: list(data.stars, 0),
+    sky: list(data.sky, 0),
+  });
+  const work = build();
+  let made: ReturnType<typeof fill> | null = null;
   const none = gl.createVertexArray();
 
   // More room than 0 to 1 for adding up light, where the device allows it
@@ -360,11 +405,42 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
   let small: [number, number] = [1, 1];
   let sharp = 1;
 
+  /** Pixels of the black hole's picture to each point of the screen: fewer if the frames come slowly */
+  let detail = 1.75;
+  let slow = 0;
+  let before = 0;
+  const size = (by: number) => {
+    fine = [Math.max(1, Math.round(w * by)), Math.max(1, Math.round(h * by))];
+    gl.bindTexture(gl.TEXTURE_2D, dark);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ...fine, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  };
+  /** Only while it fills much of the screen, which is when it costs */
+  const pace = (close: boolean) => {
+    const now = performance.now();
+    const took = now - before;
+    before = now;
+    slow = close && took < 200 ? Math.max(0, slow + (took > 24 ? 1 : -0.25)) : 0;
+    if (slow > 40 && detail > 1) {
+      detail -= 0.25;
+      slow = 0;
+      size(Math.min(detail, sharp));
+    }
+  };
+
   const draw = (c: Camera, seconds = 0) => {
-    // How much of the view is the black hole's own picture: only close in, and only looking at it
-    const dive = Math.hypot(...c.at) > 0.02 ? 0 : Math.min(1, Math.max(0, Math.log(0.11 / c.far) / Math.log(0.11 / 0.045)));
+    while (!made) step();
+    const { above, below, nebulae, dust, stars, sky } = made;
     const { from, right, up, forward } = eye(c);
-    const lens: [number, number] = [LENS * (w / h), LENS];
+    const tall = c.lens ?? LENS;
+    const lens: [number, number] = [tall * (w / h), tall];
+    const shift: [number, number] = c.shift ? [(c.shift[0] * 2) / w, (-c.shift[1] * 2) / h] : [0, 0];
+    /** Pixels of the screen for one unit where we look */
+    const scale = h / 2 / tall / c.far;
+    // The black hole grows out of nothing as we near it, and only close in does its sky take over from the galaxy
+    const across = 11 * HOLE * scale;
+    const appear = smooth((across - 3) / 27);
+    const behind = smooth(Math.log(across / 40) / Math.log(230 / 40));
+    pace(behind > 0.3);
     const bind = (s: typeof soft) => {
       gl.useProgram(s.p);
       gl.uniform3fv(s.from, from);
@@ -372,47 +448,74 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
       gl.uniform3fv(s.up, up);
       gl.uniform3fv(s.forward, forward);
       gl.uniform2fv(s.lens, lens);
+      gl.uniform2fv(s.shift, shift);
     };
-    const fall = () => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, darkFrame);
-      gl.viewport(0, 0, ...fine);
-      gl.disable(gl.BLEND);
-      bind(hole);
-      gl.uniform3fv(hole.from, from.map((v) => v / HOLE));
-      gl.uniform1f(hole.seconds, seconds);
-      gl.bindVertexArray(none);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.useProgram(copy.p);
-      gl.uniform1f(copy.fade, dive);
-      gl.bindTexture(gl.TEXTURE_2D, dark);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    if (dive >= 1) return fall();
+    const add = () => gl.blendFunc(gl.ONE, gl.ONE);
+    const over = () => gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const squares = (l: { vao: WebGLVertexArrayObject; n: number }) => {
       gl.bindVertexArray(l.vao);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, l.n);
     };
+    const screen = () => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    const fall = () => {
+      const middle = project([0, 0, 0], c, w, h);
+      // Far off, only the patch around it needs working out
+      const reach = middle ? 36 * HOLE * (h / 2 / tall / middle.far) : 0;
+      if (appear <= 0 || (behind <= 0 && !middle)) return;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, darkFrame);
+      gl.viewport(0, 0, ...fine);
+      gl.disable(gl.BLEND);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (behind <= 0 && middle) {
+        const by = fine[0] / w;
+        const [mx, my] = [middle.x + (c.shift?.[0] ?? 0), middle.y + (c.shift?.[1] ?? 0)];
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(Math.floor((mx - reach) * by), Math.floor((h - my - reach) * by), Math.ceil(reach * 2 * by), Math.ceil(reach * 2 * by));
+      }
+      bind(hole);
+      gl.uniform3fv(hole.from, from.map((v) => v / HOLE));
+      gl.uniform1f(hole.seconds, seconds);
+      gl.uniform1f(hole.appear, appear);
+      gl.uniform1f(hole.behind, behind);
+      gl.bindVertexArray(none);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.enable(gl.BLEND);
+      screen();
+      over();
+      gl.useProgram(copy.p);
+      gl.uniform1f(copy.plain, 1);
+      gl.bindTexture(gl.TEXTURE_2D, dark);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
 
+    gl.enable(gl.BLEND);
+    gl.clearColor(0, 0, 0, 0);
+    if (behind >= 1) {
+      screen();
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      fall();
+      gl.bindVertexArray(null);
+      return;
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
     gl.viewport(0, 0, ...small);
-    gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND);
     bind(soft);
-    gl.uniform1f(soft.weight, 1);
-    const add = () => gl.blendFunc(gl.ONE, gl.ONE);
+    // Going into the middle, its glow eases off instead of turning everything white
+    const glare = Math.min(1, Math.max(0.16, c.far / 1.4));
+    gl.uniform1f(soft.weight, Math.hypot(...c.at) < 0.3 ? glare : 1);
     // Far side of the disc, then the dust in its middle, then the near side
-    const [behind, front] = from[2] >= 0 ? [below, above] : [above, below];
+    const [far, near] = from[2] >= 0 ? [below, above] : [above, below];
     add();
-    squares(behind);
+    squares(far);
     gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
     squares(dust);
     add();
-    squares(front);
+    squares(near);
     squares(nebulae);
     // Seen from the side, the dust lies across the near half too: the dark lane along the middle
     const edge = 1 - Math.min(1, Math.abs(forward[2]) / 0.35);
@@ -422,31 +525,42 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
       squares(dust);
     }
 
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    screen();
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(copy.p);
-    gl.uniform1f(copy.fade, 0);
+    gl.uniform1f(copy.plain, 0);
     gl.bindTexture(gl.TEXTURE_2D, picture);
     gl.bindVertexArray(none);
     add();
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     bind(points);
-    const pixels = canvas.height / 2 / LENS;
-    gl.uniform1f(points.sky, 1);
-    gl.uniform1f(points.px, sharp);
-    gl.uniform1f(points.faint, 0.8);
-    gl.bindVertexArray(sky.vao);
-    gl.drawArrays(gl.POINTS, 0, sky.n);
+    if (withSky) {
+      gl.uniform1f(points.sky, 1);
+      gl.uniform1f(points.px, sharp);
+      gl.uniform1f(points.faint, 0.8);
+      gl.bindVertexArray(sky.vao);
+      gl.drawArrays(gl.POINTS, 0, sky.n);
+    }
+    // A small galaxy shows fewer and fainter stars, or they would pile up into a white blot
+    const size = Math.min(1, scale / 170);
     gl.uniform1f(points.sky, 0);
-    gl.uniform1f(points.px, pixels);
+    gl.uniform1f(points.px, scale * sharp * c.far);
     // Close in there are fewer stars in view, so each may shine more
-    gl.uniform1f(points.faint, Math.min(1, 0.62 + 0.25 / (c.far + 0.3)));
+    gl.uniform1f(points.faint, Math.min(1, 0.62 + 0.25 / (170 / scale * 4 + 0.3)) * size);
     gl.bindVertexArray(stars.vao);
-    gl.drawArrays(gl.POINTS, 0, stars.n);
-    if (dive > 0) fall();
+    gl.drawArrays(gl.POINTS, 0, Math.ceil(stars.n * Math.max(0.08, size)));
+    fall();
     gl.bindVertexArray(null);
+  };
+
+  /** One small step of making the stars. True once it can be drawn */
+  const step = () => {
+    if (!made) {
+      const next = work.next();
+      if (next.done) made = fill(next.value);
+    }
+    return made !== null;
   };
 
   return {
@@ -465,17 +579,18 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
-      const by = Math.min(1.25, sharp);
-      fine = [Math.max(1, Math.round(w * by)), Math.max(1, Math.round(h * by))];
-      gl.bindTexture(gl.TEXTURE_2D, dark);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ...fine, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      size(Math.min(detail, sharp));
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.bindFramebuffer(gl.FRAMEBUFFER, darkFrame);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dark, 0);
     },
+    step,
     draw,
+    get lost() {
+      return gl.isContextLost();
+    },
     dispose() {
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },

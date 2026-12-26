@@ -178,8 +178,9 @@ const frame = (t: number) => {
   for (const m of marks) {
     const p = project(m.at, now, w, h);
     // Arm names only while the arm is seen as a whole
-    const on = now.far > 0.09 && p && p.x > 0 && p.x < w && p.y > 0 && p.y < h && (m.key || (now.far > 0.7 && Math.abs(now.pitch) > 0.3));
+    const on = now.far > 0.05 && p && p.x > 0 && p.x < w && p.y > 0 && p.y < h && (m.key || (now.far > 0.7 && Math.abs(now.pitch) > 0.3));
     m.b.style.display = on ? '' : 'none';
+    m.b.style.opacity = String(Math.min(1, (now.far - 0.05) / 0.1));
     if (on) m.b.style.transform = `translate(${p.x}px, ${p.y}px)`;
   }
   frames++;
