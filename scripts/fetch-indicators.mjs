@@ -6,6 +6,7 @@
 // To add or refresh only some World Bank / IMF indicators in the existing snapshot: npm run data -- --only=rain,forest,debt
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { addNational, addNewer, correct } from './newer.mjs';
+import { fillGaps, iso3 } from './second-sources.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year; drops IMF forecasts
@@ -118,6 +119,11 @@ async function main() {
     else countries[c.id] = c.name;
   }
   const KEEP_AGGREGATES = { EUU: 'European Union', WLD: 'World' };
+  // The World Bank leaves Taiwan out altogether, but it is on the map
+  countries.TWN = 'Taiwan';
+  const iso3Of = { ...Object.fromEntries(list.map((c) => [c.iso2Code, c.id])), TW: 'TWN' };
+  const previous = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => ({}));
+  const second = { countries, iso3Of, lastYear: TO, previous: previous.indicators };
 
   const indicators = {};
   async function worldBankRows(code, raw = false) {
@@ -200,7 +206,7 @@ async function main() {
     const series = {};
     for (const line of rows) {
       const cells = line.match(/("[^"]*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
-      const code = cells[ci];
+      const code = iso3(cells[ci]);
       const year = Number(cells[yi]);
       const v = cells[vi];
       if (!(code in countries) || v === '' || year < FROM || year > TO) continue;
@@ -236,6 +242,8 @@ async function main() {
     if (ONLY.includes('housePrices')) await addHousePrices();
     for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
     for (const key of ONLY) if (snapshot.indicators[key]) fill(key, snapshot.indicators[key]);
+    const asked = Object.fromEntries(ONLY.filter((k) => snapshot.indicators[k]).map((k) => [k, snapshot.indicators[k]]));
+    await fillGaps(asked, { ...second, countries: snapshot.countries });
     await addEurostatNewer(snapshot.indicators, list, ONLY);
     correct(snapshot.indicators);
     addNational(snapshot.indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
@@ -417,6 +425,7 @@ async function main() {
   await addHousePrices();
 
   for (const [key, ind] of Object.entries(indicators)) fill(key, ind);
+  await fillGaps(indicators, { ...second, eurPerUsd });
   await addEurostatNewer(indicators, list, Object.keys(indicators));
   correct(indicators);
   addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));

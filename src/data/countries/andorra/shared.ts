@@ -35,6 +35,28 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
     }
   },
+  "Unemployment": {
+    "label": "Unemployment",
+    "indicator": "unemployment",
+    "value": "1.3%",
+    "year": "2025",
+    "confidence": "official",
+    "source": {
+      "name": "IMF World Economic Outlook (LUR)",
+      "url": "https://www.imf.org/external/datamapper/LUR"
+    }
+  },
+  "Inflation": {
+    "label": "Inflation",
+    "indicator": "inflation",
+    "value": "2.4%",
+    "year": "2025",
+    "confidence": "official",
+    "source": {
+      "name": "IMF World Economic Outlook (PCPIPCH)",
+      "url": "https://www.imf.org/external/datamapper/PCPIPCH"
+    }
+  },
   "Public debt": {
     "label": "Public debt",
     "indicator": "debt",

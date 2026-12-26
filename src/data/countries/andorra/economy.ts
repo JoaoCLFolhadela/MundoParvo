@@ -2,14 +2,6 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
-const IMF_2026: Source = {
-  name: 'IMF, Andorra 2026 Article IV mission statement (9 Mar 2026)',
-  url: 'https://www.imf.org/en/news/articles/2026/03/09/cs-principality-of-andorra-staff-concluding-statement-of-the-2026-article-iv-mission',
-};
-const AEX: Source = {
-  name: 'Government of Andorra, Andorra in Figures 2025',
-  url: 'https://www.ccis.ad/wp-content/uploads/2026/12/AeX_2025_202601216_ENG.pdf',
-};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Andorra',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json',
@@ -31,8 +23,8 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'The national statistics office puts 2025 GDP at €3,983 million.' },
       { ...shared['GDP per capita'], note: 'National figure for 2025: €44,726.' },
       { ...shared['GDP growth'], note: 'The IMF’s early reading for 2025 was 2.9%.' },
-      { label: 'Unemployment', value: '1.3%', year: '2025', confidence: 'estimate', note: 'Average for the year. One of the lowest rates anywhere; employers struggle to fill jobs.', source: IMF_2026 },
-      { label: 'Inflation', value: '2.7%', year: '2025', confidence: 'official', note: 'Consumer prices, national statistics. The IMF’s yearly average is 2.4%.', source: AEX },
+      { ...shared['Unemployment'], note: 'One of the lowest rates anywhere; employers struggle to fill jobs.' },
+      { ...shared['Inflation'], note: 'Consumer prices.' },
       { label: 'Exports', value: '€2.9 bn', year: '2023', confidence: 'estimate', note: 'Goods and services, mostly spending by visitors. US$3.17 bn at 0.925 euros per dollar. Goods alone were only €197 million in 2025.', source: FACTBOOK },
       { ...shared['Public debt'], note: 'All public bodies together: €1,209 million in 2025.' },
       shared['Budget balance'],

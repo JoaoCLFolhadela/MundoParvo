@@ -1,0 +1,76 @@
+{
+  "gdpGrowth": {
+    "PRK": {
+      "year": 2025,
+      "value": 3.5,
+      "name": "Bank of Korea estimate, via The Korea Times",
+      "url": "https://koreatimes.co.kr/foreignaffairs/northkorea/20260731/n-korean-economy-grows-over-3-for-3rd-consecutive-year-in-2025-bok"
+    }
+  },
+  "unemployment": {
+    "XKX": {
+      "year": 2024,
+      "value": 10.8,
+      "name": "Kosovo Agency of Statistics, Labour Force Survey 2024",
+      "url": "https://askapi.rks-gov.net/Custom/da2c388e-d969-4e3f-a67a-c74a6eff81f8.pdf"
+    },
+    "LIE": {
+      "year": 2025,
+      "value": 2.0,
+      "name": "S&P Global Ratings, Liechtenstein (May 2026)",
+      "url": "https://www.regierung.li/files/attachments/ratingsdirect-liechtenstein-3568250-may-25-2026.pdf"
+    },
+    "SMR": {
+      "year": 2026,
+      "value": 4.6,
+      "name": "San Marino Statistics Office, June 2026",
+      "url": "https://www.statistica.sm/pub2/dam/jcr:57923015-1185-4642-9656-fe0521563289/comunicato_Boll_graf_202606.pdf"
+    }
+  },
+  "debt": {
+    "XKX": {
+      "year": 2025,
+      "value": 17.6,
+      "name": "IMF, Kosovo 2026 Article IV report",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1kosea2026001-source-pdf.pdf"
+    }
+  },
+  "health": {
+    "TWN": {
+      "year": 2022,
+      "value": 7.0,
+      "name": "Ministry of Health and Welfare, Taiwan Health and Welfare Report 2024",
+      "url": "https://service.mohw.gov.tw/ebook/dopl/113/02/files/basic-html/page181.html"
+    },
+    "HKG": {
+      "year": 2023,
+      "value": 8.3,
+      "name": "Hong Kong Health Bureau, Domestic Health Accounts 2023/24",
+      "url": "https://www.info.gov.hk/gia/general/202510/16/P2025101500854.htm"
+    }
+  },
+  "hdi": {
+    "TWN": {
+      "year": 2023,
+      "value": 0.934,
+      "name": "DGBAS, Taiwan's HDI on the UNDP method, 2023",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/11759/233228/2023%E5%B9%B4%E6%88%91%E5%9C%8BHDI%E4%BD%8D%E5%B1%85%E5%85%A8%E7%90%83%E7%AC%AC21%E5%90%8D.pdf"
+    }
+  },
+  "rain": {
+    "HKG": {
+      "year": 2020,
+      "value": 2431,
+      "name": "Hong Kong Observatory, 1991–2020 normal",
+      "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/2024/ywx2024.htm"
+    }
+  },
+  "inflation": {
+    "LIE": {
+      "year": 2025,
+      "value": 0.2,
+      "name": "IMF, Liechtenstein: 2026 Article IV consultation",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1lieea2026001-source-pdf.pdf"
+    }
+  }
+}
