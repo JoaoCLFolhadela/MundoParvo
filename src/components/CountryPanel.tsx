@@ -759,7 +759,6 @@ function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat
       </button>
       {open && realm && land !== undefined && (
         <dl className="realm-parts">
-          <p className="tile-def">{DEFINITIONS.Realm}</p>
           <div><dt>Land</dt><dd>{km2(land)}</dd><RankTag indicator="area" /></div>
           {realm.overseas > 0 && <div><dt>Territories</dt><dd>{km2(realm.overseas)}</dd></div>}
           <div>
@@ -825,7 +824,6 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
           {ind && <RankTag indicator={k} />}
         </span>
       </button>
-      {open && definition && <p className="tile-def">{definition}</p>}
       {open && ind && (
         <div className="tile-more">
           <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
