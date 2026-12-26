@@ -1,7 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { LANDMARKS } from '../../data/landmarks';
 import { AURORA, BELTS, FLEETS, INCIDENTS, JUNK, SATELLITES, SHIELD, type Info } from './data';
-import { makeDots } from './dots';
+import { drawnHeight, makeDots } from './dots';
 import { drawAurora, drawShields, see, sunAbove, type View } from './fields';
 import { explorer } from '../../hooks/useExplorer';
 import { useHoverOpen } from '../../hooks/useHoverOpen';
@@ -59,6 +59,8 @@ interface Pin extends Info {
   key: string;
   at: [number, number];
   colour: string;
+  /** Set for what happened in orbit, which floats above the ground */
+  km?: number;
   /** Named from afar */
   famous: boolean;
 }
@@ -177,8 +179,13 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       PINS.forEach((p, i) => {
         const el = pins.current[i];
         if (!el) return;
-        const [x, y, z] = see(look, p.at[0] * DEG, p.at[1] * DEG);
-        const visible = room > 0 && z > 0.08;
+        const [gx, gy, z] = see(look, p.at[0] * DEG, p.at[1] * DEG);
+        // The fixed ring is drawn lower than the satellites' dot of it, to stay on the screen
+        const high = p.km ? Math.min(1.6, drawnHeight(p.km)) : 1;
+        const x = gx * high;
+        const y = gy * high;
+        // Aloft, it still shows past the Earth's edge
+        const visible = room > 0 && (z > 0.08 || (!!p.km && Math.hypot(x, y) > 1));
         el.style.visibility = visible ? 'visible' : 'hidden';
         if (!visible) return;
         const sx = look.x + x * look.radius;
@@ -187,7 +194,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
         el.style.opacity = String(room);
         const name = el.lastElementChild as HTMLElement;
         const wide = name.offsetWidth;
-        const clear = p.famous && z > 0.45 && sx + 12 + wide < w - 8 && named.every(([a, b, len]) => Math.abs(sy - b) > 18 || sx + 12 > a + len || sx + 12 + wide < a);
+        const clear = p.famous && (z > 0.45 || (!!p.km && Math.hypot(x, y) > 1)) && sx + 12 + wide < w - 8 && named.every(([a, b, len]) => Math.abs(sy - b) > 18 || sx + 12 > a + len || sx + 12 + wide < a);
         name.style.opacity = clear ? '1' : '0';
         if (clear) named.push([sx + 12, sy, wide]);
       });
@@ -298,7 +305,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       <canvas ref={linesAt} className="space-layer" />
       <div className="space-pins" inert={!up}>
         {PINS.map((p, i) => on[p.layer] && (
-          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className="space-pin" style={{ color: p.colour }} aria-label={p.title} onClick={() => { explorer.recordPin(p.key); show(p); setOpen(null); }}>
+          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className={p.km ? 'space-pin aloft' : 'space-pin'} style={{ color: p.colour }} aria-label={p.title} onClick={() => { explorer.recordPin(p.key); show(p); setOpen(null); }}>
             <i /><span>{p.title}</span>
           </button>
         ))}

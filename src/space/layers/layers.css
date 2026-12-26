@@ -55,6 +55,8 @@
 /* A pin on the Earth: a small dot, a full fingertip to press */
 .space-pin { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; padding: 0; visibility: hidden; background: none; border: 0; border-radius: 16px; }
 .space-pin i { position: absolute; left: 11px; top: 11px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: currentColor; border: 2px solid #04060d; box-shadow: 0 0 0 1px currentColor; }
+/* A ring for what happened up in orbit */
+.space-pin.aloft i { background: #04060d; border-color: currentColor; }
 .space-pin span { position: absolute; left: 28px; top: 5px; font-family: var(--body); font-size: 0.92rem; font-weight: 600; line-height: 22px; white-space: nowrap; color: #e6f0ff; pointer-events: none; text-shadow: 0 0 2px #04060d, 0 0 3px #04060d, 0 0 5px #04060d, 0 0 8px #04060d; }
 .space-pin:focus-visible { outline: 2px solid var(--sp-cyan); }
 .space-pin:hover span { opacity: 1 !important; }

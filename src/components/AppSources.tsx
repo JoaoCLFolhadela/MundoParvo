@@ -41,7 +41,7 @@ const OTHER: Row[] = [
   ['Spacecraft, stars and galaxies', WIKIPEDIA],
   ['Satellite counts', { name: 'azmth, from CelesTrak', url: 'https://azmth.space/stats' }, WIKIPEDIA],
   ['Space junk', { name: 'ESA Space Environment Report', url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026' }],
-  ['Space incidents, belts and auroras', WIKIPEDIA],
+  ['Space incidents, belts and auroras', WIKIPEDIA, { name: 'Breaking Defense', url: 'https://breakingdefense.com/' }, { name: 'Defense News', url: 'https://www.defensenews.com/' }, { name: 'Space.com', url: 'https://www.space.com/' }, { name: 'PBS News', url: 'https://www.pbs.org/newshour/' }],
   ['Planets', { name: 'NASA planetary fact sheets', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }],
   ['Planet surfaces', { name: 'Solar System Scope, CC BY 4.0, colours changed', url: 'https://www.solarsystemscope.com/textures/' }],
   ['Moon surfaces', { name: 'NASA and USGS Astrogeology', url: 'https://svs.gsfc.nasa.gov/4720/' }],

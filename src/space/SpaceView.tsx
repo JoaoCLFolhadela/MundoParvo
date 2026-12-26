@@ -18,6 +18,7 @@ import { explorer } from '../hooks/useExplorer';
 import { POINTS } from '../data/ranks';
 import { THING_IDS, WORLD_IDS } from '../data/spaceFinds';
 import './space.css';
+import './menus.css';
 
 // The long ledgers come only when one is opened
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
