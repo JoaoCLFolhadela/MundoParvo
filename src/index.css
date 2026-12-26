@@ -1939,3 +1939,58 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 /* Sapientia is a name: a capital S and true italics, also inside lines set in Cinzel or in capitals */
 .sapientia { font-family: var(--body); font-style: italic; font-variant: normal; text-transform: none; letter-spacing: 0; }
 .rank-earn-title .sapientia, .rank-card-points .sapientia { font-size: 1.15em; }
+
+/* The introduction a newcomer arrives to */
+.intro-backdrop { z-index: 35; }
+/* Wide enough on a desktop for each point to sit on one line */
+.intro-window { width: min(550px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); }
+.intro-head { margin: 0; display: grid; place-items: center; flex: none; padding: 1.1rem 3rem; background: linear-gradient(180deg, var(--wood-light), var(--wood) 55%, var(--wood-dark)); border-bottom: 3px solid var(--bronze-dark); }
+.intro-head svg { width: min(280px, 100%); height: auto; }
+/* Sunrise, once: the Sun comes round the Earth and lights each half of the name, then laps on as in the bar */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-head .ws { animation: intro-orbit 2.2s cubic-bezier(.45,0,.25,1) both, wt 360s steps(720) 2.2s infinite; }
+  .intro-head circle[fill="url(#wf)"] { transform-box: fill-box; transform-origin: center; animation: intro-flare 0.9s ease-in-out 1.7s; }
+  .intro-head svg > circle:first-of-type { animation: fade 1.6s ease-in both; }
+  .intro-head path[fill^="url(#wl"] { animation: intro-lit 0.8s ease-out 0.7s both; }
+  .intro-head path[fill^="url(#wl"]:last-of-type { animation-delay: 1.5s; }
+}
+@keyframes intro-orbit { from { transform: rotate(-300deg); opacity: 0; } 25% { opacity: 1; } to { transform: rotate(0); } }
+@keyframes intro-flare { 50% { transform: scale(1.5); } }
+@keyframes intro-lit { from { opacity: 0.1; } }
+.intro-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; line-height: 1.3; }
+.intro-body > * { flex: none; }
+.intro-lede { margin: 0; text-align: center; text-wrap: balance; font-size: 1.15rem; }
+.intro-body ul { margin: 0; padding: 0; list-style: none; }
+.intro-body li { text-wrap: pretty; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px dotted rgba(90,70,50,0.45); }
+.intro-body li:last-child { border-bottom: 1px dotted rgba(90,70,50,0.45); }
+.intro-body li strong { display: block; font-family: var(--display); letter-spacing: 0.05em; color: #6b2a1d; }
+/* The shield's art has a margin inside its box and the painted icons have none, so they are set smaller to match */
+.intro-body li img:not(.medal) { justify-self: center; width: 42px; height: 42px; }
+.intro-body li .medal { justify-self: center; font-size: 46px; }
+.intro-window:focus { outline: none; }
+/* Engraved gold: an incised border and letters pressed into the metal */
+.intro-body .gold-btn {
+  position: relative; min-height: 50px; font-size: 1.05rem; letter-spacing: 0.12em; color: #3d2508; text-shadow: 0 1px 0 rgba(255,244,205,0.75);
+  background: linear-gradient(180deg, #f0d48a, #cfa54b);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(90,58,14,0.4), 0 2px 5px rgba(70,45,15,0.35);
+}
+.intro-body .gold-btn::before { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(90,58,14,0.5); border-radius: 1px; box-shadow: 0 1px 0 rgba(255,244,205,0.55), inset 0 1px 0 rgba(255,244,205,0.35); pointer-events: none; }
+/* On a phone the map shows all round it */
+@media (max-width: 700px) {
+  .intro-window { width: min(330px, calc(100vw - 40px)); }
+  .intro-head { padding: 0.55rem 1rem; }
+  .intro-head svg { width: 215px; }
+  .intro-body { padding: 0.75rem 1rem 0.9rem; gap: 0.65rem; font-size: 0.95rem; line-height: 1.22; }
+  .intro-lede { font-size: 1rem; }
+  .intro-body li { grid-template-columns: 36px 1fr; gap: 0.65rem; padding: 0.45rem 0; }
+  .intro-body li img:not(.medal) { width: 36px; height: 36px; }
+  .intro-body li .medal { font-size: 39px; }
+  .intro-body .gold-btn { min-height: 46px; font-size: 0.98rem; }
+}
+@media (max-height: 640px) {
+  .intro-head { padding-block: 0.7rem; }
+  .intro-head svg { width: 200px; }
+  .intro-body { padding-block: 0.7rem; gap: 0.6rem; font-size: 0.92rem; }
+  .intro-lede { font-size: 1rem; }
+  .intro-body li { padding-block: 0.4rem; }
+}

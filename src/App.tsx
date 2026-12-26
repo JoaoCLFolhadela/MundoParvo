@@ -8,6 +8,8 @@ import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
 import { FirstPoints } from './components/FirstPoints';
+import { IntroWindow } from './components/IntroWindow';
+import { useIntro } from './hooks/useIntro';
 import { standing } from './data/ranks';
 import { countries } from './data';
 import { AntarcticaPanel } from './components/AntarcticaPanel';
@@ -56,6 +58,7 @@ export default function App() {
   const [rankOpen, setRankOpen] = useState<'ranks' | 'quiz' | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [inSpace, setInSpace] = useState(false);
+  const intro = useIntro();
   const { rank, index: rankIndex, progress, points } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
@@ -96,15 +99,16 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || ex.prompt) return;
-      // Close the top-most layer only: the settings, rank or trends window first, then the ledger
-      if (settingsOpen) setSettingsOpen(false);
+      // Close the top-most layer only: the intro, settings, rank or trends window first, then the ledger
+      if (intro.open) intro.close();
+      else if (settingsOpen) setSettingsOpen(false);
       else if (rankOpen) setRankOpen(null);
       else if (trendsOpen) setTrendsOpen(false);
       else closeLedger();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [settingsOpen, rankOpen, trendsOpen, ex.prompt, closeLedger]);
+  }, [intro, settingsOpen, rankOpen, trendsOpen, ex.prompt, closeLedger]);
 
   return (
     <div className={`app${god ? ' god' : ''}${inSpace ? ' in-space' : ''}`}>
@@ -168,9 +172,18 @@ export default function App() {
           <TrendsWindow iso3={profile.iso3} name={profile.name} start={trendsOn} onClose={() => setTrendsOpen(false)} />
         )}
         <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
-        <FirstPoints points={points} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+        <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
         {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
-        {settingsOpen && <SettingsWindow onClose={() => setSettingsOpen(false)} />}
+        {settingsOpen && (
+          <SettingsWindow
+            onClose={() => setSettingsOpen(false)}
+            onIntro={() => {
+              setSettingsOpen(false);
+              intro.show();
+            }}
+          />
+        )}
+        {intro.open && <IntroWindow onClose={intro.close} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
     </div>

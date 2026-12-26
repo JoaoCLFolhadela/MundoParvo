@@ -3,7 +3,7 @@ import { RankMedal } from './RankMedal';
 import { Sapientia } from './Sapientia';
 
 /**
- * A newcomer's first points get one banner saying what they are. Anyone who arrives with points never sees it,
+ * A newcomer's first points get one banner, leading to their rank (the intro window has said what they are). Anyone who arrives with points never sees it,
  * and points are never lost, so it cannot come back. It waits while the rank window is open.
  */
 export function FirstPoints({ points, hidden, onOpen }: { points: number; hidden: boolean; onOpen: () => void }) {
@@ -27,7 +27,7 @@ export function FirstPoints({ points, hidden, onOpen }: { points: number; hidden
           <RankMedal index={0} />
           <span>
             <strong>+{sum} <Sapientia /></strong>
-            <small>You gain it by exploring and answering, and it raises your rank.</small>
+            <small>Tap to see your rank.</small>
           </span>
         </button>
       )}
