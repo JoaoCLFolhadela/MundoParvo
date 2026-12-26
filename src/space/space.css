@@ -100,3 +100,17 @@
 @keyframes space-dark { from { background: transparent; } to { background: #000; } }
 @keyframes space-word { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .space-swallowed { animation: none; } }
+
+/* The ending past the oldest light (Eclipse.tsx), over the whole window */
+.eclipse { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #03050b; opacity: 0; outline: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.eclipse-stars, .eclipse-dark { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
+.eclipse-dark { background: #000; opacity: 0; }
+.eclipse-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; pointer-events: none; }
+.eclipse-stage img { position: absolute; left: 530px; top: 110px; width: 860px; height: 860px; max-width: none; }
+.eclipse-stage svg { position: absolute; inset: 0; }
+.eclipse-hint { position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); margin: 0; padding: 0 1rem; text-align: center; font-size: 0.95rem; color: #a9bddb; pointer-events: none; animation: space-word 2.4s 1.5s ease-out both; }
+.eclipse-close { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: #a9bddb; opacity: 0.6; cursor: pointer; }
+.eclipse-close:hover { opacity: 1; }
+.eclipse-close:focus-visible { outline: 2px solid #55e6e6; opacity: 1; }
+/* Zooming on past the oldest light: nothing is left to press on the way into the dark */
+.space-view[data-past] .space-places, .space-view[data-past] .space-ui { visibility: hidden; }

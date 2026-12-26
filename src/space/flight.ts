@@ -74,6 +74,12 @@ export class Flight {
   private gliding = false;
   /** Fallen into the black hole */
   swallowed = false;
+  /** How far we have zoomed on past the oldest light into the dark, 0–1. At 1 comes the ending */
+  past = 0;
+  eclipsed = false;
+  /** This zoom began at rest at the oldest light, so it may go on past it; and it was last heading out */
+  private beyond = false;
+  private leaving = false;
   /**
    * In our galaxy (stop 3) a zoom goes wherever the fingers are, and never on to the planets by itself: only when
    * `homeward` says it is aimed at the Sun from close by. `onZoom` tells the camera there how the closeness changed
@@ -152,10 +158,22 @@ export class Flight {
 
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
-    if (this.failed || this.swallowed || !d) return;
-    if (performance.now() - this.pushed > PAUSE_MS) this.drawnBack = false;
+    if (this.failed || this.swallowed || this.eclipsed || !d) return;
+    if (performance.now() - this.pushed > PAUSE_MS) {
+      this.drawnBack = false;
+      // Never on the zoom that got us there: only a new one, once all but arrived
+      this.beyond = this.goal > FAR - 0.02 && this.t > FAR - 0.05;
+      if (this.beyond) this.goal = FAR;
+    }
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
+    if (this.beyond && (d > 0 || this.past > 0)) {
+      this.idle = 0;
+      this.leaving = d > 0;
+      this.past = Math.max(0, Math.min(1, this.past + d * DEEP_GAIN));
+      this.eclipsed = this.past === 1;
+      return;
+    }
     if (this.look(-d * LENS_GAIN) || (this.drawnBack && d > 0 && this.goal === 4)) {
       this.idle = 0;
       this.drawnBack = this.goal === 4 && d > 0;
@@ -176,6 +194,11 @@ export class Flight {
     else if (this.goal < TURN_BACK) this.heading = 'home';
   }
 
+  /** From the ending, back to the oldest light, which grows out of the dark again */
+  wake() {
+    this.eclipsed = this.leaving = this.beyond = false;
+  }
+
   home() {
     this.aim = null;
     this.close = 0;
@@ -193,6 +216,11 @@ export class Flight {
   /** A button's step: out (1) or in (-1), through the closer views of a stop first. In from the Earth is home. */
   step(by: 1 | -1) {
     this.pointer = null;
+    if (by > 0 && this.goal === FAR) {
+      this.eclipsed = true;
+      this.past = 1;
+      return;
+    }
     // Two presses from the usual view to the closest
     const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
     if (this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
@@ -258,6 +286,13 @@ export class Flight {
       if (!committed && !this.touching && this.idle > LET_GO_MS) this.wanted = Math.max(0, this.wanted - dt / DRAIN_MS);
       const step = FILL_PER_MS * dt;
       this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
+    }
+
+    // Let go on the way into the dark and it carries on, or comes back, as between stops
+    if (this.past > 0 && !this.eclipsed && !this.touching && this.idle > 160) {
+      const on = this.leaving && this.past > CARRY_ON;
+      this.past = Math.max(0, Math.min(1, this.past + (on ? dt : -dt) / 900));
+      this.eclipsed = this.past === 1;
     }
 
     this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / (this.gliding ? 800 : 90)));
