@@ -782,13 +782,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const density = mode === 'density';
   /** The night lights picture: a dark world with the lamps on it */
   const night = mode === 'night';
+  /** Back from space the map is always the political one, under a sheet of night lights: up while we are away, then
+   * lifting off once we are home, later if we fell out of the black hole */
+  const [nightSheet, setNightSheet] = useState<'up' | 'lifting' | 'lifting late' | null>(null);
   const energy = useEnergy();
   const energyFill = mode === 'powerMix' || mode === 'reactors';
   const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
   /** Full-size density tiles on screen ("col-row" keys), kept up to date while the density layer is on */
   const [tiles, setTiles] = useState('');
-  const pictureRef = useRef(density || night);
+  const pictureRef = useRef(density || night || nightSheet !== null);
   const narrowRef = useRef(narrow);
   const godRef = useRef(god);
   useEffect(() => {
@@ -801,10 +804,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current));
   }, []);
   useEffect(() => {
-    pictureRef.current = density || night;
+    pictureRef.current = density || night || nightSheet !== null;
     narrowRef.current = narrow;
     refreshTiles();
-  }, [density, night, narrow, refreshTiles]);
+  }, [density, night, nightSheet, narrow, refreshTiles]);
   const faithsMode = mode === 'religion';
   const [religion, setReligion] = useState<ReligionData | null>(null);
   useEffect(() => {
@@ -1021,6 +1024,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     onSpace(away);
   }, [onClose, onSpace]);
 
+  const onArrived = useCallback(() => {
+    setMode('political');
+    setComparing(null);
+    setNightSheet('up');
+  }, []);
+  // A trip given up before the Earth was reached changes nothing
+  const onBack = useCallback(() => setNightSheet((s) => s && 'lifting'), []);
+
   /** Flies the camera to a country and returns the point on screen where it lands */
   const flyTo = useCallback((id: string, ledger: boolean) => {
     if (!svgRef.current || !zoomRef.current) return null;
@@ -1066,6 +1077,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     select(svg).call(behaviour.transform, over(60));
     select(svg).transition().duration(2800).call(behaviour.transform, over(10));
     setThrownOver(name);
+    setNightSheet('lifting late');
   }, [projection]);
   useEffect(() => {
     if (!thrownOver) return;
@@ -1376,7 +1388,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
-      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} onThrown={onThrown} />
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} onArrived={onArrived} onBack={onBack} onThrown={onThrown} />
       {keepGoing && !inSpace && <p className="keep-going" role="status">Keep going, there is more out there</p>}
       {thrownOver && !inSpace && <div className="thrown-out" aria-hidden />}
       {thrownOver && !inSpace && <p className="keep-going" role="status">You landed over {thrownOver}</p>}
@@ -1398,6 +1410,16 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
             {night && <PictureLayer name="night" tiles={tiles} />}
+            {nightSheet && (
+              <g className={`night-sheet ${nightSheet}`} pointerEvents="none" onAnimationEnd={() => setNightSheet(null)}>
+                <rect x={-WIDTH} y={-HEIGHT} width={WIDTH * 3} height={HEIGHT * 3} fill="#0b111c" />
+                <path d={outline} fill={NIGHT_SEA} />
+                <path d={graticule} className="graticule" />
+                <path d={antarctica} className="antarctica" fill={NIGHT_LAND} />
+                <path d={landPath} className="country" fill={NIGHT_LAND} />
+                <PictureLayer name="night" tiles={tiles} />
+              </g>
+            )}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {starsMode && <StarsLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
@@ -1537,6 +1559,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
           onMode={(m) => {
             if (comparing?.slot === 1) setComparing({ ...comparing, second: m });
             else setMode(m);
+            setNightSheet(null);
           }}
           compare={{
             on: compareOn,

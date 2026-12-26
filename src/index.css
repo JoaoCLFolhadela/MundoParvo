@@ -1107,9 +1107,13 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* God mode layer: where people live */
 .density-image { image-rendering: auto; }
 /* Night lights: the sun is down, so coasts and borders are faint moonlit lines */
-.world-map.night .country, .world-map.night .antarctica { stroke: #5c74a6; stroke-opacity: 0.55; }
-.world-map.night .graticule { stroke-opacity: 0.08; }
+.world-map.night .country, .world-map.night .antarctica, .night-sheet .country, .night-sheet .antarctica { stroke: #5c74a6; stroke-opacity: 0.55; }
+.world-map.night .graticule, .night-sheet .graticule { stroke-opacity: 0.08; }
 .world-map.night { background: #0b111c; }
+/* Back from space: the night lights give way to the political map */
+.night-sheet.lifting { animation: night-lifts 2s ease-in-out 0.4s both; }
+.night-sheet.late { animation-delay: 2.8s; }
+@keyframes night-lifts { to { opacity: 0; } }
 .density-borders { fill: none; stroke: #3a2a1a; stroke-opacity: 0.55; stroke-width: calc(0.5px / var(--k, 1)); }
 .megaregion { cursor: pointer; }
 .megaregion text {

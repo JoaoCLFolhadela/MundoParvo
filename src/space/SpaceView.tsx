@@ -33,9 +33,11 @@ export interface SpaceViewProps {
   mapRef: RefObject<SVGGElement | null>;
   /** The longitude in the middle of the flat map */
   mapCentre: number;
-  /** The flat map is showing its night lights */
+  /** The flat map was showing its night lights as we left */
   night: boolean;
   onAway: (away: boolean) => void;
+  /** The Earth is reached: from here on, the way back leads to a map with its night lights on */
+  onArrived: () => void;
   onHome: () => void;
   /** Thrown out of the black hole, over this place */
   onThrown: (to: Landing) => void;
@@ -69,7 +71,9 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome, onThrown }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, onArrived, onHome, onThrown }: SpaceViewProps) {
+  // The map changes its layer while we are away: only the one we left matters here
+  const [mapNight] = useState(night);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -102,9 +106,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const layers = useRef<LayersHandle>(null);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, ledger, station, onAway, onHome });
+  const live = useRef({ picked, ledger, station, onAway, onArrived, onHome });
   useEffect(() => {
-    live.current = { picked, ledger, station, onAway, onHome };
+    live.current = { picked, ledger, station, onAway, onArrived, onHome };
   });
 
   useEffect(() => {
@@ -168,6 +172,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     let spin = 0;
     /** How far the night lights have come on, 0–1 */
     let dusk = mapNight ? 1 : 0;
+    /** The map below has its night lights on: always, once we have been out here */
+    let lamplit = mapNight;
     let turn = 10 * DEG;
     let tilt = HOME_TILT;
     /** Half the width of a level drawn as a disc, and as a ball */
@@ -362,6 +368,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (nowThere !== there) {
         there = nowThere;
         setArrived(there);
+        if (there) {
+          lamplit = true;
+          live.current.onArrived();
+        }
         if (!there) { setPicked(null); setLedger(null); setStation(false); }
       }
       const deep = Math.max(0, t - 1);
@@ -484,8 +494,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         if (Math.abs((lamps ? 1 : 0) - dusk) < 0.005) dusk = lamps ? 1 : 0;
         globe.draw({
           fold,
-          // The flat sheet matches the map below it, whatever was switched out here: dark if that is dark, else day
-          night: mapNight ? Math.max(dusk, 1 - ramp(0.5, 0.8, t)) : dusk * ramp(0.5, 0.8, t),
+          // The flat sheet matches the map below it, whatever was switched out here: dark if that is dark, else day.
+          // Never quite none on the way back, so that the lamps are fetched in time
+          night: lamplit ? Math.max(dusk, 1 - ramp(0.5, 0.8, t), 0.001) : dusk * ramp(0.5, 0.8, t),
           cold: smooth(ramp(0.5, 0.8, t)),
           radius: radius * size,
           halfWidth: flat.half * 0.86 * size,

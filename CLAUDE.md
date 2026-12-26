@@ -14,7 +14,7 @@ Read this before opening source files, then open only what your task needs. Vite
 
 ## Space (`src/space/`)
 
-Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with the map; the rest loads on the way out.
+Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with the map; the rest loads on the way out. Once the Earth was reached, the way back always ends on the Political layer, under a sheet of night lights that fades (`nightSheet` in `WorldMap`).
 
 - `flight.ts` is the trip as one number: 0 the map, 1 the Earth, then one stop per whole number; the first three stops can also be looked at closer (a magnification, `room` in `SpaceView`) before the zoom moves on, and at the Milky Way it roams freely (`galaxyCamera.ts`), leading on to the planets only from close to the Sun. `SpaceView.tsx` draws each frame, places the names and shows the cards.
 - `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`; pressing a planet or moon flies straight to its close-up.

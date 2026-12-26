@@ -19,6 +19,10 @@ interface Props {
   onLeaving: () => void;
   /** The map is out of sight, behind the clouds or in space */
   onAway: (away: boolean) => void;
+  /** The Earth is reached */
+  onArrived: () => void;
+  /** The map is all there again, after a trip that ended the ordinary way */
+  onBack: () => void;
   /** Back from the black hole, over this place */
   onThrown: (to: Landing) => void;
 }
@@ -27,7 +31,7 @@ interface Props {
  * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
  * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
  */
-export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway, onThrown }: Props) {
+export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway, onArrived, onBack, onThrown }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   /** This device can't draw space, so the map simply stops at its farthest */
@@ -144,11 +148,13 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
           mapCentre={mapCentre}
           night={night}
           onAway={onAway}
+          onArrived={onArrived}
           onHome={() => {
             broken.current = trip.failed;
             flight.current = null;
             setTrip(null);
             onAway(false);
+            onBack();
           }}
           onThrown={(to) => {
             flight.current = null;
