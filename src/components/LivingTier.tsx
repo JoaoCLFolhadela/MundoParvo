@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { latest } from '../data/indicators';
 import { useIndicators } from '../hooks/useIndicators';
+import { popPlacement } from '../hooks/placePop';
 import { useTapAway } from '../hooks/useTapAway';
 import { LIVING_TIERS, tierOfScore } from '../data/livingTiers';
 
@@ -104,6 +105,7 @@ export function LivingTier({ iso3, fallback }: { iso3: string; fallback?: number
       ref={ref}
       className={`sol tip${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}

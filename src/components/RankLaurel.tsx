@@ -1,5 +1,6 @@
 import { useCallback, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ordinal } from '../data/indicators';
+import { popPlacement } from '../hooks/placePop';
 import { useTapAway } from '../hooks/useTapAway';
 import goldLaurel from '../assets/medals/gold-laurel.svg';
 import silverLaurel from '../assets/medals/silver-laurel.svg';
@@ -44,6 +45,7 @@ export function RankLaurel({ rank, of, quiet, note }: { rank: number; of: number
   const props = quiet
     ? { 'aria-hidden': true }
     : {
+        ...popPlacement,
         tabIndex: 0,
         role: 'note',
         'aria-label': label,

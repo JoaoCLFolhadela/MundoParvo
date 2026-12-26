@@ -28,6 +28,7 @@ import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
 import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import { popPlacement } from '../hooks/placePop';
 import { useTapAway } from '../hooks/useTapAway';
 import type { LedgerTab } from '../hooks/useCountryLink';
 import { ShareButton } from './ShareButton';
@@ -374,6 +375,7 @@ function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
       ref={ref}
       className={`leader${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
@@ -905,6 +907,7 @@ function NoteTag({ icon, value, detail, label }: { icon: string; value: string; 
       ref={ref}
       className={`note-tag${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       role="button"
       aria-expanded={open}
       aria-label={label}
