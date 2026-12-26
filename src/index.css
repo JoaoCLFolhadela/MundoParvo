@@ -497,9 +497,10 @@ a.src-name:hover { color: #a33b25; }
 .spark { width: 80px; height: 26px; }
 .delta { font-size: 0.8rem; color: var(--ink-soft); text-align: right; }
 .trend-main { min-width: 0; overflow-y: auto; padding: 0.8rem 1.2rem; display: flex; flex-direction: column; }
-.trend-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem 1rem; }
 .trend-head h3 { margin: 0; font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.06em; color: #6b2a1d; }
-.big-value { font-size: 1.8rem; font-weight: 600; }
+.trend-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.measure { font-size: 0.9rem; color: var(--ink-soft); }
 .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin: 0.6rem 0 0.2rem; font-size: 0.92rem; }
 .legend-row i { display: inline-block; width: 18px; height: 3px; margin-right: 0.35rem; vertical-align: middle; }
 .legend-row i.dashed { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px) !important; color: #7d7466; }
@@ -586,8 +587,10 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .stat-label { white-space: normal; }
   .trends-window { width: 100vw; height: 100dvh; box-shadow: none; }
   .trend-main { padding: 0.6rem 0.7rem; }
-  .big-value { font-size: 1.4rem; }
-  .trend-head { flex-direction: column; gap: 0.4rem; }
+  .trend-head { flex-direction: column; flex-wrap: nowrap; }
+  /* Chart, Table and World ranks share the whole width */
+  .trend-head .view-switch { align-self: stretch; }
+  .trend-head .view-switch button { flex: 1; padding-block: 0.55rem; font-size: 0.75rem; }
   .panel { top: auto; height: 70%; left: 8px; right: 8px; bottom: 8px; width: auto; }
   .ruler { grid-template-columns: 1fr; }
 }
@@ -1488,17 +1491,17 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .compare-read i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; }
 
-.view-switch { display: none; }
+:where(.compare-key) .view-switch { display: none; }
 .map-tooltip.glance.pinned { pointer-events: auto; }
 .glance-close { position: absolute; top: 2px; right: 4px; padding: 0 0.25rem; font-size: 1.15rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
 .map-tooltip.glance.pinned .glance-head { padding-right: 1.2rem; }
 @media (max-width: 700px) {
-  .view-switch { display: flex; gap: 2px; }
-  .view-switch button {
+  :where(.compare-key) .view-switch { display: flex; gap: 2px; }
+  :where(.compare-key) .view-switch button {
     flex: 1; padding: 0.3rem; font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
   }
-  .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+  :where(.compare-key) .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
   .compare-open { display: none; }
 }
 /* Short laptop screens: a smaller graph, so it stays clear of the layer box under it */
