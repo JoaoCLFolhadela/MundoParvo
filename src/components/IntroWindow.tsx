@@ -34,10 +34,12 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
               <LayerIcon id="book" />
               <div>
                 <strong>There is much to learn</strong>
-                Trends, trivia, a fact of the day. And the map is not the edge of it.
+                Trends, trivia and a fact of the day.
               </div>
             </li>
           </ul>
+          {/* Hints only: space and God mode are for the visitor to find */}
+          <p className="intro-hint">Some wander beyond the Earth. A few are called to Olympus, to see as the gods do.</p>
           <button className="gold-btn" onClick={onClose} autoFocus>Start exploring</button>
         </div>
       </div>
