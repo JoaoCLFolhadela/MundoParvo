@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { useExplorer } from '../hooks/useExplorer';
-import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY } from '../data/ranks';
+import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY, WORTH } from '../data/ranks';
 import { Quiz } from './Quiz';
 import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
@@ -47,11 +47,11 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
     setCard(null);
     pressed.current?.focus();
   }, []);
-  const earn: [label: string, have: string, each: number][] = [
+  const earn: [label: string, have: string, each: number | string][] = [
     ['Countries explored', `${done.explored} of ${done.countries.of}`, POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
     ['Maps explored', `${done.layers.have} of ${done.layers.of}`, POINTS.layer],
     ['Pins read', number(done.pins), POINTS.pin],
-    ['Trivia', number(done.quiz), POINTS.answer],
+    ['Trivia', number(done.quiz), `${WORTH[0]} to ${WORTH[2]}`],
   ];
 
   return (

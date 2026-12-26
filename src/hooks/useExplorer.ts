@@ -22,6 +22,8 @@ export interface ExplorerState {
   correct: string[];
   /** Every quiz question put to the visitor, the latest last: it is what keeps one from coming straight back */
   asked: string[];
+  /** What each right answer earned; one missing from here predates question levels */
+  worth: Record<string, number>;
   best: number;
   /** Has zoomed all the way out into space, to the oldest light */
   space: boolean;
@@ -40,7 +42,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], best: 0, space: false, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -90,8 +92,8 @@ export const explorer = {
     const day = new Date().toLocaleDateString('en-CA');
     if (!state.factDays.includes(day)) set({ factDays: [...state.factDays, day] });
   },
-  recordAnswer(question: string) {
-    if (!state.correct.includes(question)) set({ correct: [...state.correct, question] });
+  recordAnswer(question: string, worth: number) {
+    if (!state.correct.includes(question)) set({ correct: [...state.correct, question], worth: { ...state.worth, [question]: worth } });
   },
   recordAsked(question: string) {
     set({ asked: [...state.asked.filter((q) => q !== question), question] });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question } from '../data/quiz';
 import { formatValue } from '../data/indicators';
 import { EURO } from '../data/money';
-import { POINTS, standing } from '../data/ranks';
+import { standing, WORTH } from '../data/ranks';
 import { useCurrency } from '../hooks/useCurrency';
 import { explorer, useExplorer } from '../hooks/useExplorer';
 import { LayerIcon, type LayerIconId } from './LayerIcons';
@@ -15,9 +15,11 @@ const rightAnswer = (q: Question) => (q.kind === 'map' ? q.target : q.answer);
 
 /** The drawing over a question that has no picture, by what its id says it tests */
 const ICONS: [start: string, icon: LayerIconId][] = [
-  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'coins'], ['most:life', 'hourglass'],
+  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'coins'], ['most:life', 'hourglass'], ['year', 'hourglass'],
 ];
 const iconFor = (id: string) => ICONS.find(([start]) => id.startsWith(start))?.[1] ?? 'parvo';
+
+const LEVELS = ['Easy', 'Medium', 'Hard'];
 
 const verdict = (score: number) =>
   score === ROUND ? 'Not a parvo at all.' : score >= 7 ? 'The world holds few secrets.' : score >= 4 ? 'Wiser than before.' : 'Gloriously parvo.';
@@ -84,7 +86,8 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setGiven(null);
     setReady(false);
     answered.current = false;
-    makeRound(explorer.get()).then(setRound);
+    const me = explorer.get();
+    makeRound(me, standing(me).index).then(setRound);
   }, []);
   useEffect(start, [start]);
 
@@ -108,8 +111,9 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       const right = a === rightAnswer(q);
       setGiven(a);
       setResults((r) => [...r, right]);
-      setEarned(right && !explorer.get().correct.includes(q.id) ? POINTS.answer : 0);
-      if (right) explorer.recordAnswer(q.id);
+      const worth = WORTH[q.level - 1];
+      setEarned(right && !explorer.get().correct.includes(q.id) ? worth : 0);
+      if (right) explorer.recordAnswer(q.id, worth);
     },
     [q],
   );
@@ -173,12 +177,14 @@ export function Quiz({ onDone }: { onDone: () => void }) {
         <h3>{q.text}</h3>
         {q.kind === 'map' && <QuizMap key={q.id} target={q.target} given={given} onPick={answer} />}
         {picture && (
-          <figure className="quiz-picture" key={q.id}>
+          <figure className={`quiz-picture${picture.whole ? ' whole' : ''}`} key={q.id}>
             <img src={picture.src} alt="" onLoad={() => setReady(true)} onError={() => setReady(true)} />
-            <figcaption>
-              {picture.name}
-              {done && picture.credit && <small>Photo: {picture.credit}</small>}
-            </figcaption>
+            {picture.name && (
+              <figcaption>
+                {picture.name}
+                {done && picture.credit && <small>Photo: {picture.credit}</small>}
+              </figcaption>
+            )}
           </figure>
         )}
       </div>
@@ -205,7 +211,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
             <button className="gold-btn" onClick={next} autoFocus>{at + 1 === round.length ? 'See score' : 'Next'}</button>
           </>
         ) : (
-          <span>Question {at + 1} of {round.length}</span>
+          <span>Question {at + 1} of {round.length} · {LEVELS[q.level - 1]}</span>
         )}
       </div>
     </div>

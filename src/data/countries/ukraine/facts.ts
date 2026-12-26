@@ -8,7 +8,7 @@ export const facts: string[] = [
   'Saint Sophia Cathedral in Kyiv was begun in 1037 under Yaroslav the Wise and still holds 11th-century mosaics and frescoes.',
   'Kyivan Rus, with Kyiv as its capital, was one of the largest states in medieval Europe, and Ukraine claims the Rus heritage as its own.',
   'Legend says Kyiv was founded by the brothers Kyi, Shchek and Khoryv and their sister Lybid; the city is named after Kyi.',
-  'The Antonov An-225 Mriya, the largest aircraft ever built, was designed in Kyiv and first flew in 1988; it was destroyed at Hostomel airfield in February 2022.',
+  'The Antonov An-225 Mriya, the heaviest aircraft ever built, was designed in Kyiv and first flew in 1988; it was destroyed at Hostomel airfield in February 2022.',
   'The Chernobyl disaster of 26 April 1986 happened in northern Ukraine, then part of the Soviet Union, and an exclusion zone still surrounds the plant.',
   'The Zaporizhzhia nuclear plant, with six reactors and 5,700 MW, is the largest in Europe and has been held by Russian forces since March 2022.',
   'In 1994, under the Budapest Memorandum, Ukraine gave up the nuclear weapons it inherited from the USSR in exchange for security assurances.',

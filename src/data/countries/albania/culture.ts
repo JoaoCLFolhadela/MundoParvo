@@ -69,7 +69,7 @@ export const culture: Culture = {
     { year: '1928', event: 'Ahmet Zogu is crowned King Zog I of the Albanians.' },
     { year: '1939', event: 'Italy invades and occupies Albania; German occupation follows in 1943.' },
     { year: '1944', event: 'Communist partisans under Enver Hoxha take power.' },
-    { year: '1967', event: 'Religion is banned and Albania declares itself the world\'s first atheist state.' },
+    { year: '1967', event: 'Religion is banned; the 1976 constitution makes Albania the first officially atheist state.' },
     { year: '1985', event: 'Enver Hoxha dies; his regime keeps isolating the country until 1990.' },
     { year: '1991', event: 'The communist rule ends and the first multi-party elections are held.' },
     { year: '1997', event: 'Pyramid investment schemes collapse and spark an uprising with about 2,000 dead.' },

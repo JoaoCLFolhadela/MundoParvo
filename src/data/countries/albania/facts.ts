@@ -1,7 +1,7 @@
 export const facts: string[] = [
   'Albania\'s own name for itself, Shqipëria, is usually read as "land of the eagles"; the double-headed eagle is on its flag.',
   'Albanian is its own branch of the Indo-European language family, with no close living relatives.',
-  'In 1967 Albania declared itself the world\'s first atheist state, closing all mosques and churches; religion was allowed again in 1990.',
+  'Albania banned religion in 1967, closing all mosques and churches, and in 1976 wrote atheism into its constitution, a world first; religion was allowed again in 1990.',
   'Under Enver Hoxha the country built roughly 170,000 concrete bunkers; many still dot the landscape.',
   'Albanians nod to say no and shake the head to say yes, the reverse of most of the world.',
   'Skanderbeg, the 15th-century national hero, held off the Ottoman army for about 25 years from his fortress in Krujë.',
