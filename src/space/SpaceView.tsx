@@ -11,6 +11,7 @@ import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
 import { onPhone } from './onPhone';
+import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
 import { explorer } from '../hooks/useExplorer';
 import './space.css';
@@ -19,6 +20,7 @@ import './space.css';
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 // The station's model and its 3D library come only when it is visited
 const IssStation = lazy(() => import('./IssStation'));
+const Swallowed = lazy(() => import('./Swallowed'));
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
@@ -34,6 +36,8 @@ export interface SpaceViewProps {
   night: boolean;
   onAway: (away: boolean) => void;
   onHome: () => void;
+  /** Thrown out of the black hole, over this place */
+  onThrown: (to: Landing) => void;
 }
 
 /** From here on the craft and buttons are up */
@@ -64,7 +68,7 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, onAway, onHome, onThrown }: SpaceViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -80,6 +84,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const closeLedger = useCallback(() => setLedger(null), []);
   /** Up close at the space station */
   const [station, setStation] = useState(false);
+  /** The black hole has taken us */
+  const [swallowed, setSwallowed] = useState(false);
   const leaveStation = useCallback(() => setStation(false), []);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
@@ -305,6 +311,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       last = now;
       choose();
       flight.tick(dt);
+      if (flight.swallowed) setSwallowed(true);
       const t = flight.t;
       // Seen all the way out: that opens the higher ranks
       if (t > FAR - 0.05) explorer.recordSpace();
@@ -611,7 +618,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   });
   return (
     <>
-    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}`}>
+    <div ref={root} className={`space-view${arrived ? ' arrived' : ''}${resting ? ' resting' : ''}${ledger ? ' with-ledger' : ''}${station ? ' with-station' : ''}${swallowed ? ' falling' : ''}`}>
       <div ref={bar} className="space-bar" role="progressbar" aria-label="Leaving Earth" aria-valuemin={0} aria-valuemax={100}>
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
@@ -648,6 +655,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
           <button onClick={() => flight.step(1)} disabled={level === FAR - 1} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
       </div>
+      {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}

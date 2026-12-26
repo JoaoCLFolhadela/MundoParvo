@@ -72,6 +72,11 @@ export class Flight {
   private gliding = false;
   /** Asked to fly in, so `room` need not be aimed at anything */
   diving = false;
+  /** Zoomed on into the black hole until it took us */
+  swallowed = false;
+  /** When the bottom of the dive was reached, and how far past it the zoom has been pushed since */
+  private reached = 0;
+  private past = 0;
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -85,6 +90,14 @@ export class Flight {
 
   /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
   private look(by: number) {
+    if (this.swallowed) return true;
+    // At the black hole there is nowhere further in: going on anyway, on purpose, falls in
+    if (this.closeAt === 3 && this.close > Math.log(10) && this.close > this.room(3) - 0.001 && by > 0) {
+      if (performance.now() - this.reached > 700) this.past += by;
+      this.swallowed = this.past > 2.8;
+      return true;
+    }
+    this.past = 0;
     this.gliding = false;
     // All but arrived counts as resting there
     const stop = Math.round(this.goal) - 1;
@@ -95,6 +108,7 @@ export class Flight {
     if (this.closeAt !== stop) this.lens = 0;
     this.closeAt = stop;
     this.close = Math.max(0, Math.min(max, here + by));
+    if (stop === 3 && by > 0 && this.close >= max) this.reached = performance.now();
     this.goal = stop + 1;
     this.aim = null;
     this.pace = 0;
@@ -107,6 +121,8 @@ export class Flight {
     if (this.look(1e-6)) {
       this.close = this.room(this.closeAt);
       this.gliding = true;
+      // Not there until the glide is over
+      this.reached = performance.now() + 2500;
     }
     this.diving = false;
   }
@@ -117,7 +133,7 @@ export class Flight {
 
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
-    if (this.failed || !d) return;
+    if (this.failed || this.swallowed || !d) return;
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
     // The galaxy has much further to go, so each pinch carries twice as far there

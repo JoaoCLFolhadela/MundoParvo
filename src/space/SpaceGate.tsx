@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
 import { Flight } from './flight';
 import type { SpaceViewProps } from './SpaceView';
+import type { Landing } from './Swallowed';
 
 /** A scroll that was zooming the map must pause this long before it can start leaving the Earth */
 const PAUSE_MS = 250;
@@ -18,13 +19,15 @@ interface Props {
   onLeaving: () => void;
   /** The map is out of sight, behind the clouds or in space */
   onAway: (away: boolean) => void;
+  /** Back from the black hole, over this place */
+  onThrown: (to: Landing) => void;
 }
 
 /**
  * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
  * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
  */
-export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway }: Props) {
+export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway, onThrown }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   /** This device can't draw space, so the map simply stops at its farthest */
@@ -140,6 +143,12 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
             flight.current = null;
             setTrip(null);
             onAway(false);
+          }}
+          onThrown={(to) => {
+            flight.current = null;
+            setTrip(null);
+            onAway(false);
+            onThrown(to);
           }}
         />
       )}
