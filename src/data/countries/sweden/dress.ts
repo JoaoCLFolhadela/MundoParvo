@@ -2,9 +2,7 @@ import type { Dress } from '../../types';
 // Photos and period illustrations: Wikimedia Commons, credited on each card
 import lucia from './dress/lucia.jpg';
 import sami from './dress/sami-gakti.jpg';
-import nationalDress from './dress/national-dress.jpg';
 import leksand from './dress/leksand.jpg';
-import skane from './dress/skane.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
@@ -28,15 +26,6 @@ export const dress: Dress[] = [
     wiki: 'https://en.wikipedia.org/wiki/G%C3%A1kti',
   },
   {
-    name: 'Gustav III’s national dress',
-    region: 'Royal court, 1778',
-    image: nationalDress,
-    imageCredit: 'Johan Snack, Public domain',
-    imagePage: commons('Gustaf_IIIs_nationella_dräkt._Allmänna_drägten._Dam_i_svenska_dräkten_-_Nordiska_Museet_-_NMA.0054239.jpg'),
-    detail: 'In 1778 King Gustav III decreed a "national costume" for the court, in a bid to break French fashion and support home industry: a short jacket and cloak for men, a red and white gown for women. The court wore it only briefly, but it left a lasting idea of Swedish national dress.',
-    wiki: 'https://en.wikipedia.org/wiki/Swedish_national_costume',
-  },
-  {
     name: 'Leksand folk dress',
     region: 'Dalarna',
     image: leksand,
@@ -44,14 +33,5 @@ export const dress: Dress[] = [
     imagePage: commons('Man,_kvinna,_flicka_i_Leksand._Akvarell_av_Fritz_von_Dardel_-_Nordiska_museet_-_NMA.0037692.jpg'),
     detail: 'Dalarna’s parish dresses are the best known in Sweden: bright striped skirts, bodices, aprons and embroidered caps that differ by parish. Leksand’s, shown in an old watercolour, is still worn at midsummer, when villages raise the maypole and dance around it.',
     wiki: 'https://en.wikipedia.org/wiki/Leksand',
-  },
-  {
-    name: 'Skåne festival dress',
-    region: 'Skåne, Herrestad district',
-    image: skane,
-    imageCredit: 'Nordiska museet (via Wikimedia Commons), CC0',
-    imagePage: commons('Ung_man_iklädd_folkdräkt,_festdräkt,_från_Herrestads_härad_i_Skåne._E._von_Walterstorff_-_Nordiska_Museet_-_NMA.0052802.jpg'),
-    detail: 'In the southern plain each district had its own festive dress; this young man’s, from Herrestad, has a dark coat, knee breeches and a tall hat. Such local costumes faded in the 19th century and are now kept up by heritage societies and worn at national day and village events.',
-    wiki: 'https://en.wikipedia.org/wiki/Swedish_national_costume',
   },
 ];

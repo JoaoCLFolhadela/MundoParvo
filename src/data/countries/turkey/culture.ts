@@ -28,23 +28,14 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { name: 'Arabesk', detail: 'Melancholy songs of migrants to the big cities.' },
 { name: 'Turkish pop', detail: 'Sezen Aksu and Tarkan are its best-known stars.' }
 ], history: [
-{ year: 'c. 9500 BC', event: 'People raise the stone pillars of Göbekli Tepe.' },
-{ year: 'c. 1600 BC', event: 'The Hittites build a powerful kingdom in Anatolia.' },
-{ year: '330', event: 'Constantine makes Byzantium, later Constantinople, an imperial capital.' },
 { year: '1071', event: 'The Seljuk Turks defeat the Byzantines at Manzikert and spread into Anatolia.' },
 { year: 'c. 1299', event: 'Osman founds the Ottoman state.' },
 { year: '1453', event: 'Mehmed II takes Constantinople.' },
 { year: '1520–1566', event: 'The empire peaks under Suleiman the Magnificent.' },
-{ year: '1839', event: 'The Tanzimat reforms begin to modernise the state.' },
 { year: '1915', event: 'Mass deportations and killings of Armenians begin; many historians and states call it genocide, which Turkey rejects.' },
 { year: '1923', event: 'Mustafa Kemal Atatürk proclaims the Republic.' },
-{ year: '1928', event: 'The Latin alphabet replaces the Arabic script.' },
 { year: '1952', event: 'Turkey joins NATO.' },
-{ year: '1980', event: 'A military coup suspends democracy.' },
-{ year: '2002', event: 'The Justice and Development Party wins power.' },
-{ year: '2016', event: 'A coup attempt fails and is followed by mass purges.' },
-{ year: '2018', event: 'The presidential system takes effect.' },
-{ year: '2023', event: 'Huge earthquakes strike the southeast.' }
+{ year: '2002', event: 'The Justice and Development Party wins power.' }
 ], behaviour: { source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' }, dimensions: [
 { id: 'powerDistance', name: 'Power distance', score: 66, low: 'Flat, equal', high: 'Hierarchical', example: 'Age and rank are addressed with respect.' },
 { id: 'individualism', name: 'Individualism', score: 37, low: 'Group & family first', high: 'Self first', example: 'Family ties weigh heavily in big decisions.' },

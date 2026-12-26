@@ -3,9 +3,6 @@ import type { Dress } from '../../types';
 import kumanovo from './dress/kumanovo.jpg';
 import skopje from './dress/skopje.jpg';
 import galicnik from './dress/galicnik-outfit.jpg';
-import krusevo from './dress/national-51.jpg';
-import gorniPolog from './dress/gorni-polog.jpg';
-import poreche from './dress/poreche.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
@@ -36,32 +33,5 @@ export const dress: Dress[] = [
     imagePage: commons('Folk_costume_from_Skopje,_Macedonian_-_1.jpg'),
     detail: 'The folk dress of the Skopje basin, with layered shirts, a vest and aprons woven with geometric motifs. Still worn by folk ensembles, such as the University Ensemble "Macedonia".',
     wiki: 'https://en.wikipedia.org/wiki/Macedonian_traditional_clothing',
-  },
-  {
-    name: 'Krushevo costume',
-    region: 'Kruševo, Pelagonia',
-    image: krusevo,
-    imageCredit: 'Orce Wiki, CC BY-SA 4.0',
-    imagePage: commons('Macedonian_national_costume_51.jpg'),
-    detail: 'Women\'s folk costume from Kruševo, the highest town in the Balkans at 1,350 m. Its dark vest and wide skirt reflect the mountain town\'s craft and trading traditions.',
-    wiki: 'https://en.wikipedia.org/wiki/Kruševo',
-  },
-  {
-    name: 'Gorni Polog bridal dress',
-    region: 'Gorni Polog, Tetovo area',
-    image: gorniPolog,
-    imageCredit: 'Orce Wiki, CC BY-SA 4.0',
-    imagePage: commons('Macedonian_national_costume_42.jpg'),
-    detail: 'A bride\'s costume from the Upper Polog valley around Tetovo and Gostivar, a region where Macedonians and Albanians live side by side. Gold thread, silver jewellery and rich embroidery mark a wedding dress.',
-    wiki: 'https://en.wikipedia.org/wiki/Polog_Statistical_Region',
-  },
-  {
-    name: 'Poreče costume',
-    region: 'Poreče, west-central',
-    image: poreche,
-    imageCredit: 'Orce Wiki, CC BY-SA 4.0',
-    imagePage: commons('Macedonian_national_costume_08.jpg'),
-    detail: 'Women\'s folk costume from the Poreče valley beside the Treska river, with a long embroidered shirt and layered aprons woven in the dark red typical of the region.',
-    wiki: 'https://en.wikipedia.org/wiki/Poreče',
   },
 ];

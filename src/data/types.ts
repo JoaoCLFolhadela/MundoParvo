@@ -201,7 +201,7 @@ export interface Culture {
   customs: StatSection;
   /** UNESCO World Heritage: well-known sites, with pictures */
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
-  /** Traditional dress, by region: picture cards like heritage */
+  /** Traditional dress, by region: exactly three picture cards, like heritage */
   dress: Dress[];
   gastronomy: {
     /** One or two plain sentences on what the cuisine is built on */
@@ -224,7 +224,7 @@ export interface Culture {
     drinks?: Drink[];
   };
   music: { name: string; detail: string }[];
-  /** Short timeline of key events, oldest first */
+  /** Short timeline of key events, oldest first: at most eight */
   history: { year: string; event: string }[];
   behaviour: {
     /** Cultural dimension scores, 0–100 */

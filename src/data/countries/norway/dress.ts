@@ -2,8 +2,6 @@ import type { Dress } from '../../types';
 // Photos: Wikimedia Commons, credited on each card
 import hardanger from './dress/hardanger.jpg';
 import setesdal from './dress/setesdal.jpg';
-import telemark from './dress/telemark.jpg';
-import trondheim from './dress/trondheim.jpg';
 import sami from './dress/sami.jpg';
 
 export const dress: Dress[] = [
@@ -24,24 +22,6 @@ export const dress: Dress[] = [
     imagePage: 'https://commons.wikimedia.org/wiki/File:Setesdalsbunaden1.jpg',
     detail: 'One of the oldest bunad traditions in the country, with rich silver jewellery, a heavy embroidered bodice and, for women, a tall pleated skirt; worn on 17 May, at weddings and at confirmations.',
     wiki: 'https://en.wikipedia.org/wiki/Setesdalsbunad',
-  },
-  {
-    name: 'Telemark bunad',
-    region: 'Telemark',
-    image: telemark,
-    imageCredit: 'Axel Lindahl, Public domain',
-    imagePage: 'https://commons.wikimedia.org/wiki/File:Bunad_Telemark.jpeg',
-    detail: 'Telemark’s bunad has local variants for each district; the bright embroidery, wool bodice and silver brooches reflect centuries of rural costume that was revived as a national symbol.',
-    wiki: 'https://en.wikipedia.org/wiki/Bunad',
-  },
-  {
-    name: 'Trondheim bunad',
-    region: 'Trøndelag',
-    image: trondheim,
-    imageCredit: 'Sigmund, CC BY 2.0',
-    imagePage: 'https://commons.wikimedia.org/wiki/File:Trondheim_bunad_May_17.jpg',
-    detail: 'Worn on 17 May, a bunad such as this one shows how a regional dress became a national symbol; it takes many hours to embroider and often passes from mother to daughter.',
-    wiki: 'https://en.wikipedia.org/wiki/Bunad',
   },
   {
     name: 'Sámi gákti',
