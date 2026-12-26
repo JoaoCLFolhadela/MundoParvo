@@ -3,9 +3,6 @@ import type { Dress } from '../../types';
 import vyshyvanka from './dress/vyshyvanka.jpg';
 import vinok from './dress/vinok.jpg';
 import hutsulTrembita from './dress/hutsul-trembita.jpg';
-import hutsulFamily from './dress/hutsul-family.jpg';
-import boyko from './dress/boyko.jpg';
-import lemko from './dress/lemko.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
@@ -36,32 +33,5 @@ export const dress: Dress[] = [
     imagePage: commons('Hutsul_musicians_with_trembits.jpg'),
     detail: 'Highlanders of the Carpathians wear sheepskin vests (keptar), embroidered shirts, wide leather belts (cheres) with brass fittings and felt hats with feathers. Hutsul musicians play the trembita, a 3 m alpenhorn used to announce births, weddings and deaths.',
     wiki: 'https://en.wikipedia.org/wiki/Hutsuls',
-  },
-  {
-    name: 'Hutsul family, 1930s',
-    region: 'Verkhovyna, Ivano-Frankivsk',
-    image: hutsulFamily,
-    imageCredit: 'Henryk Gąsiorowski, public domain',
-    imagePage: commons('Hutsul_famy_from_Verkhovyna,_Ukraine.jpg'),
-    detail: 'A historic photo of a Hutsul family in everyday mountain dress: long white linen shirts, sleeveless sheepskin vests with decorative stitching, wide belts and woollen leg wraps. The costume developed over centuries around shepherding in the Carpathians.',
-    wiki: 'https://en.wikipedia.org/wiki/Hutsuls',
-  },
-  {
-    name: 'Boyko dress',
-    region: 'Boykivshchyna, Carpathian foothills',
-    image: boyko,
-    imageCredit: 'Unknown author (c. 1900s photograph), public domain',
-    imagePage: commons('Boykos_of_Maniava.jpg'),
-    detail: 'The Boykos of the western Carpathians wore white woollen coats and trousers, tall hats and black-and-white braided jackets, in plainer cuts than Hutsul dress. The group, shown here in a historic photograph, is known for its wooden churches and herding culture.',
-    wiki: 'https://en.wikipedia.org/wiki/Boykos',
-  },
-  {
-    name: 'Lemko costume',
-    region: 'Lemkivshchyna, Carpathians',
-    image: lemko,
-    imageCredit: 'Slavistin, CC BY-SA 4.0',
-    imagePage: commons('Lemko_Folklore_Ensemble_«Studenka»_from_Kalush,_2009.jpg'),
-    detail: 'Lemko women wear white embroidered blouses with a dark, bright-ribboned bodice and layered striped skirts and men a hat, vest and broad belt. Many Lemkos were forcibly resettled from Poland between 1944 and 1947 (including Operation Vistula), so the dress is now performed by folk ensembles across Ukraine. Shown: the Studenka ensemble, Kalush.',
-    wiki: 'https://en.wikipedia.org/wiki/Lemkos',
   },
 ];

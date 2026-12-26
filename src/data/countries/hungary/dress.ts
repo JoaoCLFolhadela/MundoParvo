@@ -2,9 +2,7 @@ import type { Dress } from '../../types';
 // Photos: Wikimedia Commons, credited on each card
 import buso from './dress/buso.jpg';
 import matyo from './dress/matyo.jpg';
-import paloc from './dress/paloc.jpg';
 import csikos from './dress/csikos.jpg';
-import szur from './dress/szur.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
@@ -28,15 +26,6 @@ export const dress: Dress[] = [
     wiki: 'https://en.wikipedia.org/wiki/Maty%C3%B3_people',
   },
   {
-    name: 'Palóc costume',
-    region: 'Northern Hungary (Hollókő, Nógrád)',
-    image: paloc,
-    imageCredit: 'Dezső Malonyai, Public domain, via Wikimedia Commons',
-    imagePage: commons('Palóc_népviselet.jpg'),
-    detail: 'The Palóc of the northern hills wear white linen shirts with wide sleeves, pleated skirts and aprons, and women a headscarf or a decorated bonnet. In Hollókő women still wear the festive costume at weddings and fairs.',
-    wiki: 'https://en.wikipedia.org/wiki/Pal%C3%B3c_people',
-  },
-  {
     name: 'Csikós herdsman’s dress',
     region: 'Hortobágy, Great Plain',
     image: csikos,
@@ -44,14 +33,5 @@ export const dress: Dress[] = [
     imagePage: commons('Tomsics_Hortobágyi_puszta.jpg'),
     detail: 'The csikós, the horse herder of the puszta, wears a wide-brimmed black hat, a short blue shirt with wide sleeves, a waistcoat, a short jacket and the broad linen trousers (gatya). A long whip and, in cold weather, a sheepskin cloak complete the look, still seen at horse shows in Hortobágy.',
     wiki: 'https://en.wikipedia.org/wiki/Cs%C3%ADk%C3%B3s',
-  },
-  {
-    name: 'Szűr felt cloak',
-    region: 'Great Plain and Transylvania',
-    image: szur,
-    imageCredit: 'Pasztilla aka Attila Terbócs, CC BY-SA 4.0, via Wikimedia Commons',
-    imagePage: commons('Szűr_látképe_2022_01.jpg'),
-    detail: 'A heavy felt cloak worn over the shoulders by shepherds and cattle herders, often embroidered on the collar and back with flowers. It kept off rain and cold and could serve as a blanket. It became a symbol of the Hungarian herdsman.',
-    wiki: 'https://en.wikipedia.org/wiki/Sz%C5%B1r',
   },
 ];

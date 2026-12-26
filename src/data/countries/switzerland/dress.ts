@@ -1,9 +1,7 @@
 import type { Dress } from '../../types';
 // Photos: Wikimedia Commons, credited on each card
 import freiamt from './dress/tracht.jpg';
-import chalandamarz from './dress/chalandamarz.jpg';
 import schwinger from './dress/schwinger.jpg';
-import tschaeggaetae from './dress/tschaeggaetae.jpg';
 import fasnacht from './dress/fasnacht.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
@@ -19,15 +17,6 @@ export const dress: Dress[] = [
     wiki: 'https://en.wikipedia.org/wiki/Folk_costume',
   },
   {
-    name: 'Chalandamarz costume',
-    region: 'Engadine (Graubünden)',
-    image: chalandamarz,
-    imageCredit: 'Claudio Schneider, CC BY-SA 4.0',
-    imagePage: commons('Chalandamarz_Guarda_2017_3.jpeg'),
-    detail: 'On 1 March boys in blue smocks walk through Romansh villages ringing cowbells and cracking whips to drive out winter. The farmers\' blue smock (Bluse) is the old working dress of the Alpine herdsman.',
-    wiki: 'https://en.wikipedia.org/wiki/Chalandamarz',
-  },
-  {
     name: 'Schwinger',
     region: 'Central & German-speaking Switzerland',
     image: schwinger,
@@ -35,15 +24,6 @@ export const dress: Dress[] = [
     imagePage: commons('Swiss_Wrestlers_Rigi_Schwinget_2025_05.jpg'),
     detail: 'Swiss wrestlers fight in sawdust rings wearing rough jute trousers over their clothes, which the opponent grips to throw them. The national sport is crowned at the three-yearly Federal Wrestling and Alpine Festival, where the champion wins a bull.',
     wiki: 'https://en.wikipedia.org/wiki/Schwingen',
-  },
-  {
-    name: 'Tschäggättä',
-    region: 'Lötschental (Valais)',
-    image: tschaeggaetae,
-    imageCredit: 'Yan Schweizer, CC BY-SA 3.0',
-    imagePage: commons('Tschaggatta_(37).jpg'),
-    detail: 'Carnival figures in sheepskins and hand-carved wooden masks with bared teeth, who race through the village streets between Candlemas and Shrove Tuesday. The masks are a famous craft and the custom is thought to be pre-Christian.',
-    wiki: 'https://en.wikipedia.org/wiki/Tsch%C3%A4gg%C3%A4tt%C3%A4',
   },
   {
     name: 'Basel Fasnacht (Gugge)',

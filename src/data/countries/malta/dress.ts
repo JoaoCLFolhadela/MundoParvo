@@ -2,8 +2,6 @@ import type { Dress } from '../../types';
 // Photos and paintings: Wikimedia Commons, credited on each card
 import faldetta from './dress/faldetta.jpg';
 import santaKatarina from './dress/santa-katarina.jpg';
-import musicians from './dress/street-musicians.jpg';
-import carnival from './dress/carnival.jpg';
 import liotard from './dress/liotard.jpg';
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
@@ -19,15 +17,6 @@ export const dress: Dress[] = [
     wiki: 'https://en.wikipedia.org/wiki/Gh%C3%B6nnella',
   },
   {
-    name: 'Village musicians’ dress',
-    region: 'Maltese countryside and Valletta',
-    image: musicians,
-    imageCredit: 'Girolamo Gianni, public domain',
-    imagePage: commons('Girolamo_Gianni_-_Street_Musicians_in_Traditional_Maltese_Costume.jpg'),
-    detail: 'A 19th-century painting of street musicians at a Valletta gate: a bagpiper playing the żaqq and a boy with a tambourine, in waistcoats, white shirts, red waist sashes and caps, barefoot or in sandals, as villagers dressed at festas.',
-    wiki: 'https://en.wikipedia.org/wiki/Culture_of_Malta',
-  },
-  {
     name: 'Santa Katarina feast costume',
     region: 'Żurrieq',
     image: santaKatarina,
@@ -35,15 +24,6 @@ export const dress: Dress[] = [
     imagePage: commons('17th_century_Maltese_aristocracy_reenacted_today_-portrait_of_maltese_man_in_traditional_costume_during_Santa_Katarina_feast_in_Zurrieq.jpg'),
     detail: 'At the feast of Saint Catherine in Żurrieq, townspeople dress in costumes of the 17th-century Maltese nobility and the Knights’ era. The portrait shows the style: a red velvet cap with a black plume, a lace collar and a red doublet with gold braid.',
     wiki: 'https://en.wikipedia.org/wiki/%C5%BBurrieq',
-  },
-  {
-    name: 'Maltese carnival costumes',
-    region: 'Valletta and Nadur',
-    image: carnival,
-    imageCredit: 'Agustinagava, CC BY-SA 4.0',
-    imagePage: commons('Maltese_Costumes_@_Carnival.jpg'),
-    detail: 'Malta’s carnival has been held since the time of the Knights in 1535. Children and adults dress in elaborate costumes, and floats, dance troupes and masks parade in Valletta; Nadur on Gozo is known for a wilder, satirical and macabre version.',
-    wiki: 'https://en.wikipedia.org/wiki/Maltese_Carnival',
   },
   {
     name: 'Lady’s silk costume',
