@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 /*
- * What is at the bottom of the black hole, for whoever keeps zooming: everything stretches, all goes black, and after a
- * silence, news from home. Then we are thrown out over the place in question. One tap skips to the landing.
+ * What is at the bottom of the black hole, for whoever keeps zooming: down a throat of light (`plunge` in galaxy3d.ts),
+ * all goes black, and after a silence, news from home. Then we are thrown out over the place in question. One tap skips to the landing.
  */
 export interface Landing { name: string; lon: number; lat: number }
 
@@ -17,8 +17,8 @@ const QUARRELS: (Landing & { about: string })[] = [
 ];
 const KEY = 'mundoparvo.falls';
 /** When the line appears, and when we are thrown out, in milliseconds */
-const WORDS_AT = 3200;
-const OUT_AT = 10500;
+const WORDS_AT = 5300;
+const OUT_AT = 12500;
 
 /** A different one each time, starting with the pizza */
 function next() {
