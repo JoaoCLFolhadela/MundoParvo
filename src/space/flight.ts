@@ -24,7 +24,9 @@ const FILL_PER_MS = FULL / 1100;
 /** Past the Earth the same pinch carries further */
 const DEEP_GAIN = 1.7;
 /** A zoom that has been quiet this long is over */
-const PAUSE_MS = 250;
+export const PAUSE_MS = 250;
+/** How far a zoom that ran on from the map may get ahead of the bar */
+const LEAD = 0.1;
 /** How briskly the picture settles at a stop, per millisecond */
 const SETTLE = 0.0034;
 /** Let go past this much of the way and it goes on to the next stop, otherwise back */
@@ -39,6 +41,8 @@ export class Flight {
   heading: 'out' | 'home' | null = null;
   /** Two fingers are on the screen */
   touching = false;
+  /** This zoom ran on from the map: it must keep coming to fill the bar, so the tail of a flick drains away */
+  carried = false;
   /** Space is loaded and drawn once: until then the bar waits just short of full */
   ready = false;
   /** 0–1, how much of space has loaded */
@@ -161,6 +165,7 @@ export class Flight {
     if (this.failed || this.swallowed || this.eclipsed || !d) return;
     if (performance.now() - this.pushed > PAUSE_MS) {
       this.drawnBack = false;
+      this.carried = false;
       // Never on the zoom that got us there: only a new one, once all but arrived
       this.beyond = this.goal > FAR - 0.02 && this.t > FAR - 0.05;
       if (this.beyond) this.goal = FAR;
@@ -186,7 +191,8 @@ export class Flight {
     this.pace = 0;
     this.outwards = d > 0;
     if (this.t < FULL && !this.heading) {
-      this.wanted = Math.max(0, Math.min(FULL, this.wanted + d));
+      const most = this.carried ? Math.min(FULL, this.goal + LEAD) : FULL;
+      this.wanted = Math.max(0, Math.min(most, this.wanted + d));
       return;
     }
     this.goal = Math.max(d < 0 && this.stopsHere ? 4 : this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
