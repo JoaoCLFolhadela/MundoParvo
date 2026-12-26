@@ -1,5 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'Fifty states across North America and the Pacific: 48 joined together between the Atlantic and Pacific, plus Alaska and Hawaii, and several island territories.', stats: [
@@ -8,9 +10,9 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: '12,002 km', note: '8,891 km with Canada, including Alaska, and 3,111 km with Mexico.', confidence: 'official', source: { name: 'CIA World Factbook: United States', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json' } },
 { label: 'Coastline', value: '19,924 km', note: 'Factbook figure; measured in finer detail it is several times longer, much of it in Alaska.', confidence: 'estimate', source: { name: 'CIA World Factbook: United States', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json' } },
 { label: 'Sea zone', value: '12.14M km²', note: 'Exclusive economic zone, including overseas territories. Among the largest in the world.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '6,190 m', note: 'Denali (Mount McKinley) in Alaska, the highest peak in North America.', confidence: 'official', source: { name: 'CIA World Factbook: United States', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json' } },
+highestPoint('USA', 'In Alaska, also called Mount McKinley: the highest peak in North America.'),
 { label: 'Lowest point', value: '−86 m', note: 'Badwater Basin in Death Valley, California.', confidence: 'official', source: { name: 'CIA World Factbook: United States', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json' } },
-{ label: 'Longest river', value: 'Missouri, 3,767 km', note: 'It joins the Mississippi near St Louis; together they drain much of the country.', confidence: 'official', source: { name: 'Wikipedia: Geography of the United States', url: 'https://en.wikipedia.org/wiki/Geography_of_the_United_States' } },
+longestRiver('USA', 'It joins the Mississippi near St Louis; together they drain much of the country.'),
 ] },
 { title: 'Climate', intro: 'Almost every climate on Earth, from Arctic Alaska to tropical Hawaii and the deserts of the southwest.', stats: [
 { label: 'Type', value: 'Continental, Subtropical, Semi-arid', note: 'Humid continental in the north and east, humid subtropical in the southeast and semi-arid to desert in the west. Alaska is subarctic and tundra; Hawaii and southern Florida are tropical.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of the United States', url: 'https://en.wikipedia.org/wiki/Climate_of_the_United_States' } },

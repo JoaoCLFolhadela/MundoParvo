@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FB: Source = { name: 'CIA World Factbook: South Korea', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json' };
 
@@ -10,9 +12,9 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: '237 km', note: 'All with North Korea.', confidence: 'official', source: FB },
 { label: 'Coastline', value: '2,413 km', note: 'Yellow Sea to the west, Korea Strait to the south, East Sea (Sea of Japan) to the east.', confidence: 'official', source: FB },
 { label: 'Sea zone', value: '347,900 km²', note: 'Exclusive economic zone. Some limits with neighbours are not settled.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '1,950 m', note: 'Hallasan, a volcano on Jeju Island.', confidence: 'official', source: FB },
+highestPoint('KOR', 'A volcano on Jeju Island.'),
 { label: 'Lowest point', value: '0 m', note: 'Sea level.', confidence: 'official', source: FB },
-{ label: 'Longest river', value: 'Nakdong, 521 km', note: 'The Han, which flows through Seoul, is nearly as long.', confidence: 'official', source: { name: 'Wikipedia: Geography of South Korea', url: 'https://en.wikipedia.org/wiki/Geography_of_South_Korea' } },
+longestRiver('KOR', 'The Han, which flows through Seoul, is nearly as long.'),
 ] },
 { title: 'Climate', intro: 'Four clear seasons: cold dry winters and hot, humid summers with a monsoon rainy season.', stats: [
 { label: 'Type', value: 'Continental, Subtropical', note: 'Continental in the north and inland; humid subtropical along the south coast and on Jeju.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of South Korea', url: 'https://en.wikipedia.org/wiki/Geography_of_South_Korea#Climate' } },

@@ -293,7 +293,7 @@ function shortCount(n: number) {
 
 /** The cards are a pick of well-known places: not every one has a visitor count to rank it by */
 const heritageIntro = (total: number) =>
-  total === 0 ? 'No UNESCO sites · places to see' : `${total} UNESCO site${total === 1 ? '' : 's'} · the best known`;
+  total === 0 ? 'The best-known sites' : `${total} UNESCO site${total === 1 ? '' : 's'} · the best known`;
 
 /** Visitors a year: a short line on the card */
 function VisitorLine({ v }: { v?: Visitors }) {

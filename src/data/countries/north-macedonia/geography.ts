@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
@@ -54,13 +56,7 @@ export const geography: Geography = {
           note: 'No sea zone: the country is landlocked and has no maritime claims.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '2,764 m',
-          confidence: 'official',
-          note: 'Golem Korab (Maja e Korabit) on the Albanian border in the Korab range, which is also Albania\'s highest point. The highest summit wholly in the country is Titov Vrv in the Šar Mountains (2,747 m).',
-          source: FACTBOOK,
-        },
+        highestPoint('MKD', 'Also called Maja e Korabit, on the Albanian border; it is also Albania’s highest point. The highest summit wholly in the country is Titov Vrv in the Šar Mountains.'),
         {
           label: 'Lowest point',
           value: '50 m',
@@ -68,13 +64,7 @@ export const geography: Geography = {
           note: 'The Vardar river where it leaves the country at Gevgelija, on the Greek border.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Vardar, 388 km',
-          confidence: 'estimate',
-          note: 'Flows from near Gostivar through Skopje to Greece and the Aegean; 388 km in all, 301 km of them in the country. Skopje lies on the Vardar. The Treska and Crna reka are tributaries.',
-          source: WIKI_GEO,
-        },
+        longestRiver('MKD', 'Flows from near Gostivar through Skopje to Greece and the Aegean.'),
       ],
     },
     {

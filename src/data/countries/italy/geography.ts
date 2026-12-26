@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Italy',
@@ -66,13 +68,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone as drawn in the Marine Regions dataset. Italy created its own EEZ only in 2021, so most of the central Mediterranean is still shared by median lines with neighbours and boundaries partly undecided.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '4,748 m',
-          confidence: 'estimate',
-          note: 'Mont Blanc de Courmayeur, a secondary summit of Mont Blanc on the French border. The Italian\u2013French border across the main summit (4,806 m) is disputed in detail. The highest peak wholly in Italy is Gran Paradiso (4,061 m); the highest in the Dolomites is Marmolada (3,343 m).',
-          source: FACTBOOK,
-        },
+        highestPoint('ITA', 'On the French border; the two countries disagree about where it runs at the summit. The highest peak wholly in Italy is Gran Paradiso; the highest in the Dolomites is Marmolada.'),
         {
           label: 'Lowest point',
           value: '−3.4 m',
@@ -80,13 +76,7 @@ export const geography: Geography = {
           note: 'Near Jolanda di Savoia in the Po delta (Ferrara), on drained land below sea level. The Factbook gives 0 m at the Mediterranean.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Longest river',
-          value: 'Po, 652 km',
-          confidence: 'estimate',
-          note: 'Italy\u2019s longest river rises in the Alps at Monviso and crosses the northern plain to the Adriatic, draining about a quarter of the country\u2019s area. The Adige (410 km) and the Tiber (405 km, through Rome) follow.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ITA', 'Whole river; it rises in South Tyrol and leaves eastwards for the Danube. The Po is the longest river that runs mainly in Italy.'),
       ],
     },
     {

@@ -57,17 +57,31 @@ export class Flight {
   /** The close-up we can go down to is the Earth, with the map under it. Another planet or a moon has no map */
   grounded = true;
   private pushed = 0;
+  /** This same zoom out has drawn back from inside the galaxy: it ends at the whole of it, and only the next one goes on */
+  private drawnBack = false;
   /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
   private low = 0;
   private high = 1;
   /**
-   * The first three stops can be looked at closer before the zoom moves on. `room` says how much closer (the log of
+   * The first four stops can be looked at closer before the zoom moves on. `room` says how much closer (the log of
    * how many times bigger) a zoom in may go at a stop, or 0 when it is aimed at something to fly to instead
    */
   room: (stop: number) => number = () => 0;
   private close = 0;
   private lens = 0;
   private closeAt = 0;
+  /** Flying in by itself, which takes its time */
+  private gliding = false;
+  /** Fallen into the black hole */
+  swallowed = false;
+  /**
+   * In our galaxy (stop 3) a zoom goes wherever the fingers are, and never on to the planets by itself: only when
+   * `homeward` says it is aimed at the Sun from close by. `onZoom` tells the camera there how the closeness changed
+   */
+  homeward: () => boolean = () => true;
+  onZoom: (was: number, now: number) => void = () => {};
+  onTake: () => void = () => {};
+  onSlide: (x: number, y: number, dx: number, dy: number) => void = () => {};
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -81,19 +95,55 @@ export class Flight {
 
   /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
   private look(by: number) {
+    if (this.swallowed) return true;
     // All but arrived counts as resting there
     const stop = Math.round(this.goal) - 1;
-    if (stop < 0 || stop > 2 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
+    if (stop < 0 || stop > 3 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
+    if (this.gliding) {
+      // The visitor takes over from where we have got to
+      this.gliding = false;
+      this.close = this.lens;
+      this.onTake();
+    }
+    if (stop === 3 && by > 0 && this.homeward()) return false;
     const here = this.closeAt === stop ? this.close : 0;
     const max = by > 0 ? this.room(stop) : here;
     if (by > 0 ? here > max - 0.001 : here <= 0) return false;
     if (this.closeAt !== stop) this.lens = 0;
     this.closeAt = stop;
     this.close = Math.max(0, Math.min(max, here + by));
+    if (stop === 3) this.onZoom(here, this.close);
     this.goal = stop + 1;
     this.aim = null;
     this.pace = 0;
     return true;
+  }
+
+  /** Closer by itself, at the galaxy's stop */
+  glide(close: number) {
+    if (this.heading || this.swallowed || Math.abs(this.goal - 4) > 0.5) return;
+    if (this.closeAt !== 3) this.lens = 0;
+    this.closeAt = 3;
+    this.close = close;
+    this.gliding = true;
+    this.goal = 4;
+    this.aim = null;
+    this.pace = 0;
+  }
+
+  /** Two fingers moving together */
+  slide(x: number, y: number, dx: number, dy: number) {
+    if (this.goal === 4 && this.closeAt === 3 && this.close > 0 && !this.gliding && !this.swallowed) this.onSlide(x, y, dx, dy);
+  }
+
+  /** At the galaxy or further out, and a zoom in would run past it to the planets */
+  private get stopsHere() {
+    return this.goal > 3.96 && !this.homeward();
+  }
+
+  /** How close we want to be, and are, at the stop we look closer at */
+  get closeness() {
+    return this.closeAt === 3 ? { goal: this.close, now: this.lens } : { goal: 0, now: 0 };
   }
 
   get active() {
@@ -102,11 +152,13 @@ export class Flight {
 
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
-    if (this.failed || !d) return;
+    if (this.failed || this.swallowed || !d) return;
+    if (performance.now() - this.pushed > PAUSE_MS) this.drawnBack = false;
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
-    if (this.look(-d * LENS_GAIN)) {
+    if (this.look(-d * LENS_GAIN) || (this.drawnBack && d > 0 && this.goal === 4)) {
       this.idle = 0;
+      this.drawnBack = this.goal === 4 && d > 0;
       return;
     }
     if (this.goal > 1) this.low = 1;
@@ -119,7 +171,7 @@ export class Flight {
       this.wanted = Math.max(0, Math.min(FULL, this.wanted + d));
       return;
     }
-    this.goal = Math.max(this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
+    this.goal = Math.max(d < 0 && this.stopsHere ? 4 : this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
     if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
     else if (this.goal < TURN_BACK) this.heading = 'home';
   }
@@ -142,8 +194,9 @@ export class Flight {
   step(by: 1 | -1) {
     this.pointer = null;
     // Two presses from the usual view to the closest
-    const stop = Math.max(0, Math.min(2, Math.round(this.goal) - 1));
-    if (this.look((-by * this.room(stop)) / 2)) return;
+    const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
+    if (this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
+    if (by < 0 && stop === 3 && Math.round(this.goal) === 4 && this.stopsHere) return;
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
       if (this.grounded) this.home();
@@ -207,7 +260,7 @@ export class Flight {
       this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
     }
 
-    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / 90));
+    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / (this.gliding ? 800 : 90)));
     if (Math.abs(this.t - 1 - this.closeAt) >= 1) this.close = this.lens = 0;
 
     if (this.still && this.heading) this.goal = this.t = this.heading === 'out' ? 1 : 0;

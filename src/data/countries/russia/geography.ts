@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Russia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Russia',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Russia',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Moscow (VDNKh station, 1991–2020 normals)',
@@ -66,13 +64,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone including Arctic and Pacific waters; one of the largest in the world. The figure may include waters off Crimea that Ukraine claims. Russia has also lodged a continental-shelf claim in the Arctic with the UN, which is under review.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '5,642 m',
-          confidence: 'official',
-          note: 'Mount Elbrus in the Caucasus, a dormant volcano and Europe’s highest peak if the Caucasus divide is taken as the boundary. Highest in Asia-side Russia: Klyuchevskaya Sopka, 4,750 m, in Kamchatka.',
-          source: FACTBOOK,
-        },
+        highestPoint('RUS', 'A dormant volcano and Europe’s highest peak if the Caucasus divide is taken as the boundary. The highest in Asian Russia is Klyuchevskaya Sopka in Kamchatka.'),
         {
           label: 'Lowest point',
           value: '−28 m',
@@ -80,13 +72,7 @@ export const geography: Geography = {
           note: 'The Caspian Sea shore. Lake levels vary with the Volga flow.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Lena, 4,294 km',
-          confidence: 'estimate',
-          note: 'Flows entirely inside Russia into the Laptev Sea. The Ob–Irtysh system is longer (5,410 km) but runs through Kazakhstan and China, and the Volga (3,530 km) is the longest river in Europe.',
-          source: WIKI_GEO,
-        },
+        longestRiver('RUS', 'Flows entirely inside Russia into the Laptev Sea. The combined Ob–Irtysh system is longer.'),
       ],
     },
     {

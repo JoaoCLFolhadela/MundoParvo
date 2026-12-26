@@ -483,9 +483,10 @@ a.src-name:hover { color: #a33b25; }
 .ladder td { padding: 0.22rem 0.5rem; border-bottom: 1px dotted rgba(90,70,50,0.35); }
 .ladder td:first-child { width: 3.2rem; font-family: var(--display); font-size: 0.8rem; color: var(--ink-soft); }
 .ladder td:last-child { text-align: right; white-space: nowrap; }
+/* The river or peak a figure is of */
+.ladder-of { margin-left: 0.5rem; font-style: italic; font-weight: 400; color: var(--ink-soft); }
 .ladder tr.self td { background: rgba(243,210,122,0.55); font-weight: 700; color: var(--ink); }
 .ladder tr.gap td { text-align: center; color: var(--ink-soft); padding: 0; }
-.ladder-note { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .trend-list button {
   width: 100%; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; gap: 0 0.5rem; align-items: center;
   padding: 0.35rem 0.5rem; margin-bottom: 3px; text-align: left; color: var(--ink);
@@ -1840,6 +1841,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* Shown once, when a newcomer first pulls back to the whole map: there is more beyond */
 .keep-going { position: absolute; left: 50%; bottom: 58px; z-index: 6; transform: translateX(-50%); margin: 0; padding: 0.4rem 1.1rem; white-space: nowrap; pointer-events: none; color: var(--ink); background: linear-gradient(180deg, #fbf3dd, var(--parchment)); border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: 0 0 0 2px var(--wood), 0 8px 22px rgba(0,0,0,0.55), 0 0 18px rgba(243,210,122,0.45); font-style: italic; animation: rise 400ms ease-out; }
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+/* Thrown out of the black hole: the dark opens on the map from a point, with a rim of light */
+@property --hole { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+.thrown-out { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(circle farthest-corner, transparent var(--hole), rgba(255,240,214,0.95) calc(var(--hole) + 0.6%), rgba(255,150,60,0.55) calc(var(--hole) + 3%), #000 calc(var(--hole) + 11%)); animation: thrown-out 2.2s cubic-bezier(0.55, 0, 0.35, 1) forwards; }
+@keyframes thrown-out { from { --hole: -12%; } 18% { --hole: 1%; } 98% { --hole: 105%; visibility: visible; } to { --hole: 105%; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .thrown-out { display: none; } }
 
 /* ---------- Settings ---------- */
 .settings-window { max-height: calc(100dvh - 20px); }

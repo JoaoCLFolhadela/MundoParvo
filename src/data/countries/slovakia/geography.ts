@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Slovakia',
@@ -54,13 +56,7 @@ export const geography: Geography = {
           note: 'No maritime claims.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '2,655 m',
-          confidence: 'official',
-          note: 'Gerlachovský štít in the High Tatras, the highest summit in the whole Carpathian arc.',
-          source: FACTBOOK,
-        },
+        highestPoint('SVK', 'The highest summit in the whole Carpathian arc.'),
         {
           label: 'Lowest point',
           value: '94 m',
@@ -68,13 +64,7 @@ export const geography: Geography = {
           note: 'The Bodrok river on the Hungarian border in the south-east.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Váh, 403 km',
-          confidence: 'official',
-          note: 'Rises in the Tatras and joins the Danube at Komárno; the longest river wholly inside Slovakia. The Danube is far bigger but runs through Slovakia for only 172 km, past Bratislava.',
-          source: WIKI_GEO,
-        },
+        longestRiver('SVK', 'Whole river; it passes Bratislava. The longest river wholly inside Slovakia is the Váh.'),
       ],
     },
     {

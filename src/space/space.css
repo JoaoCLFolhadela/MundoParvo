@@ -91,3 +91,12 @@
 .app.in-space .rank-btn-quiz { color: #04121f; background: linear-gradient(180deg, #8df3f0, #45c4d8); }
 .app.in-space .meter i { background: #55e6e6; }
 .app.in-space .topbar button:focus-visible { outline-color: #55e6e6; }
+
+/* Falling into the black hole (Swallowed.tsx): the fall is drawn on the galaxy's canvas, and these are the dark and the words after it */
+.space-view.falling .space-places, .space-view.falling .space-ui { visibility: hidden; }
+.space-swallowed { position: absolute; inset: 0; z-index: 6; width: 100%; padding: 2rem; border: 0; outline: 0; cursor: pointer; font: inherit; font-size: 1.3rem; line-height: 1.5; color: var(--sp-ink); background: #000; animation: space-dark 4.4s step-end both; }
+.space-swallowed span { display: block; max-width: 28rem; margin: 0 auto; text-wrap: balance; }
+.space-swallowed span:not(:empty) { animation: space-word 1.8s ease-out both; }
+@keyframes space-dark { from { background: transparent; } to { background: #000; } }
+@keyframes space-word { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .space-swallowed { animation: none; } }

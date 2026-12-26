@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
 import { Flight } from './flight';
 import type { SpaceViewProps } from './SpaceView';
+import type { Landing } from './Swallowed';
 
 /** A scroll that was zooming the map must pause this long before it can start leaving the Earth */
 const PAUSE_MS = 250;
@@ -18,13 +19,15 @@ interface Props {
   onLeaving: () => void;
   /** The map is out of sight, behind the clouds or in space */
   onAway: (away: boolean) => void;
+  /** Back from the black hole, over this place */
+  onThrown: (to: Landing) => void;
 }
 
 /**
  * The way from the map to space. This part ships with the map, so it only listens: zooming out when the
  * map is already as far out as it goes fetches the rest (SpaceView). Nobody else downloads or runs any of it.
  */
-export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway }: Props) {
+export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving, onAway, onThrown }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const flight = useRef<Flight | null>(null);
   /** This device can't draw space, so the map simply stops at its farthest */
@@ -38,6 +41,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
     if (!frame) return;
     let lastWheel = 0;
     let gap = 0;
+    let mid = { x: 0, y: 0 };
+    const between = (e: TouchEvent) => ({ x: (e.touches[0].clientX + e.touches[1].clientX) / 2, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 });
     const onMap = (e: Event) => svgRef.current?.contains(e.target as Node) ?? false;
 
     const push = (d: number, x: number, y: number) => {
@@ -76,6 +81,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
     const onTouchStart = (e: TouchEvent) => {
       if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) { gap = 0; return; }
       gap = e.touches.length === 2 && (flight.current || (onMap(e) && atEdge())) ? spread(e) : 0;
+      if (gap) mid = between(e);
       if (!flight.current) return;
       const on = e.target as Node;
       for (const type of ['touchmove', 'touchend', 'touchcancel']) on.addEventListener(type, orphan, { passive: false });
@@ -93,7 +99,10 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
         if (gap - now < 8) return;
       }
       gap = now;
-      push(d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+      const at = between(e);
+      push(d, at.x, at.y);
+      flight.current?.slide(at.x, at.y, at.x - mid.x, at.y - mid.y);
+      mid = at;
       if (flight.current) flight.current.touching = true;
       e.preventDefault();
       e.stopPropagation();
@@ -140,6 +149,12 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
             flight.current = null;
             setTrip(null);
             onAway(false);
+          }}
+          onThrown={(to) => {
+            flight.current = null;
+            setTrip(null);
+            onAway(false);
+            onThrown(to);
           }}
         />
       )}

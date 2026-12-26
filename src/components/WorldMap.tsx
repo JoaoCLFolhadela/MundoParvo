@@ -47,6 +47,7 @@ import { ReligionToken } from './ReligionIcons';
 import { useMoney } from '../hooks/useCurrency';
 import { sourceTitle } from '../data/sourceTitle';
 import { SpaceGate } from '../space/SpaceGate';
+import type { Landing } from '../space/Swallowed';
 import { spaceHint } from '../hooks/spaceHint';
 import { isSociety, SOCIETY, societyOf, societySnapshot, type SocietyKey } from '../data/society';
 
@@ -1054,6 +1055,24 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     return { x: rect.left + screenX, y: rect.top + screenY + 45 };
   }, [features, path, projection, narrow]);
 
+  /** Back from the black hole: the camera starts right on top of the place and draws back */
+  const [thrownOver, setThrownOver] = useState<string | null>(null);
+  const onThrown = useCallback(({ name, lon, lat }: Landing) => {
+    const svg = svgRef.current;
+    const behaviour = zoomRef.current;
+    if (!svg || !behaviour) return;
+    const [x, y] = projection([lon, lat])!;
+    const over = (k: number) => zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-x, -y);
+    select(svg).call(behaviour.transform, over(60));
+    select(svg).transition().duration(2800).call(behaviour.transform, over(10));
+    setThrownOver(name);
+  }, [projection]);
+  useEffect(() => {
+    if (!thrownOver) return;
+    const t = setTimeout(() => setThrownOver(null), 7000);
+    return () => clearTimeout(t);
+  }, [thrownOver]);
+
   useEffect(() => {
     if (selectedId) flyTo(selectedId, true);
   }, [selectedId, flyTo]);
@@ -1357,8 +1376,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
-      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} />
+      <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} onThrown={onThrown} />
       {keepGoing && !inSpace && <p className="keep-going" role="status">Keep going, there is more out there</p>}
+      {thrownOver && !inSpace && <div className="thrown-out" aria-hidden />}
+      {thrownOver && !inSpace && <p className="keep-going" role="status">You landed over {thrownOver}</p>}
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">

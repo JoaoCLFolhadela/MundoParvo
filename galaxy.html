@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <title>The Milky Way in 3D</title>
+    <meta name="claude:search" content="A 3D model of the Milky Way galaxy. Drag to tilt and turn it, pinch to fly into the spiral arms, see it from the side or take a flight along an arm." />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #04060d; color: #dff7fb; font-family: system-ui, sans-serif;
+        -webkit-user-select: none; user-select: none; }
+      canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+      header { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 16px; right: 16px; pointer-events: none; }
+      h1 { margin: 0; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
+      header div { color: #7fa9bd; font-size: 12.5px; margin-top: 3px; }
+      .mark { position: fixed; top: 0; left: 0; padding: 0; border: 0; background: none; color: #dff7fb; font: inherit; font-weight: 600; cursor: pointer; }
+      .mark i { position: absolute; top: -5px; left: -5px; width: 8px; height: 8px; border: 1px solid #55e6e6; border-radius: 50%; }
+      .mark span { position: absolute; top: -9px; left: 10px; white-space: nowrap; font-size: 12.5px; line-height: 18px; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 5px #000, 0 0 9px rgba(0,0,0,0.9); }
+      .mark:not(.key) { color: #9fd3e6; }
+      .mark:not(.key) i { display: none; }
+      .mark:not(.key) span { left: 0; transform: translateX(-50%); letter-spacing: 0.06em; }
+      footer { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+      #note:empty { display: none; }
+      #note { max-width: 420px; padding: 9px 13px; border: 1px solid #1fd6e8; border-radius: 6px; background: rgba(6, 16, 30, 0.86); font-size: 13.5px; line-height: 1.4; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; pointer-events: auto; }
+      nav button { min-height: 40px; min-width: 38px; padding: 0 9px; font: inherit; font-size: 13px; color: #5ee7f5; background: rgba(6, 16, 30, 0.9); border: 1px solid #1c5b73; border-radius: 6px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="names"></div>
+    <header><h1>The Milky Way</h1><div>Drag to tilt and turn, pinch to fly in · <span id="speed"></span></div></header>
+    <footer>
+      <div id="note"></div>
+      <nav>
+        <button type="button" id="tour">Fly along an arm</button>
+        <button type="button" id="side">Side view</button>
+        <button type="button" id="hole">Black hole</button>
+        <button type="button" id="whole">All of it</button>
+        <button type="button" id="in" aria-label="Zoom in">+</button>
+        <button type="button" id="out" aria-label="Zoom out">−</button>
+      </nav>
+    </footer>
+    <script type="module" src="./src/space/galaxyPreview.ts"></script>
+  </body>
+</html>

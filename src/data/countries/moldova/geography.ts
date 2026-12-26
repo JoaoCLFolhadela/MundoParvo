@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Moldova',
@@ -50,13 +52,7 @@ export const geography: Geography = {
           note: 'No territorial sea or exclusive economic zone.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '430 m',
-          confidence: 'estimate',
-          note: 'Bălănești Hill (Dealul Bălănești) in the central Codri hills, one of the lowest national high points in Europe.',
-          source: FACTBOOK,
-        },
+        highestPoint('MDA', 'In the central Codri hills, one of the lowest national high points in Europe.'),
         {
           label: 'Lowest point',
           value: '2 m',
@@ -64,13 +60,7 @@ export const geography: Geography = {
           note: 'The Dniester (Nistru) in the far south-east, where it leaves the country.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Dniester, 1,411 km',
-          confidence: 'estimate',
-          note: 'Total length, rising in Ukraine and entering the Black Sea near Odesa (Factbook; other sources give 1,362 km). Roughly 660 km flow through or along Moldova. The Prut, a tributary of the Danube, forms the whole western border with Romania.',
-          source: FACTBOOK,
-        },
+        longestRiver('MDA', 'Whole river; Moldova touches it only briefly in the far south. The Dniester is the main river through the country.'),
       ],
     },
     {

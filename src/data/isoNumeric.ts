@@ -235,4 +235,5 @@ export const NUMERIC_TO_ISO3: Record<string, string> = {
   '882': 'WSM',
   '887': 'YEM',
   '894': 'ZMB',
+  '983': 'XKX', // Kosovo: our own number, given in worldShapes.ts
 };

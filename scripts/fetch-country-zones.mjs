@@ -39,6 +39,7 @@ const numericOf = new Map(codes.map((c) => [c['alpha-2'], c['country-code']]));
 const iso3Of = new Map(codes.map((c) => [c['alpha-2'], c['alpha-3']]));
 const capitals = new Map(cities.filter((c) => c.c).map((c) => [c.a, [c.y, c.x]]));
 
+// Kosovo has no ISO code or zone of its own: it keeps Belgrade's time
 const zones = new Map();
 for (const line of zoneTab.split('\n')) {
   if (!line || line.startsWith('#')) continue;
@@ -59,6 +60,8 @@ for (const [cc, list] of zones) {
   }
   out[id] = list.map((z) => z.tz);
 }
+
+out['983'] = out[numericOf.get('RS')].slice(0, 1);
 
 await writeFile(OUT, JSON.stringify(out) + '\n');
 console.log(`zones.json: ${Object.keys(out).length} countries`);

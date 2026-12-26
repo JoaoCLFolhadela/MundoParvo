@@ -115,12 +115,12 @@ export const shared: Record<string, Stat> = {
   "Area": {
     "label": "Area",
     "indicator": "area",
-    "value": "88,490 km²",
-    "year": "2024",
+    "value": "77,474 km²",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (AG.SRF.TOTL.K2)",
-      "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2"
+      "name": "CIA World Factbook",
+      "url": "https://www.cia.gov/the-world-factbook/countries/serbia/"
     }
   },
   "Forest cover": {

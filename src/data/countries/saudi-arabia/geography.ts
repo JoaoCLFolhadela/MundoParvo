@@ -1,5 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: "Territory", intro: "Thirteen regions covering most of the Arabian Peninsula, between the Red Sea and the Persian Gulf.", stats: [
@@ -8,9 +10,9 @@ export const geography: Geography = { sections: [
 { label: "Land border", value: "4,272 km", note: "The longest stretch, 1,307 km, is with Yemen.", confidence: "official", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
 { label: "Coastline", value: "2,640 km", note: "On the Red Sea and the Persian Gulf.", confidence: "official", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
 { label: "Sea zone", value: "224,900 km²", note: "Exclusive economic zone in the Red Sea and the Gulf.", confidence: "computed", source: { name: "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", url: "https://www.marineregions.org/" } },
-{ label: "Highest point", value: "3,000 m", note: "In the Sarawat mountains of the southwest.", confidence: "official", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
+highestPoint('SAU', 'In the mountains of the south-west.'),
 { label: "Lowest point", value: "0 m", note: "Sea level on the Gulf coast.", confidence: "official", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
-{ label: "Longest river", value: "No permanent river", note: "The largest country in the world without one. Dry valleys, called wadis, carry water after rain.", confidence: "official", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
+longestRiver('SAU', 'The largest country in the world without one. Dry valleys, called wadis, carry water after rain.'),
 ] },
 { title: "Climate", intro: "Mostly very hot and dry, with cooler and wetter mountains in the southwest.", stats: [
 { label: "Type", value: "Desert, Semi-arid", note: "Hot desert (BWh) almost everywhere; semi-arid and milder in the southwestern highlands.", confidence: "estimate", source: { name: "Wikipedia: Climate of Saudi Arabia", url: "https://en.wikipedia.org/wiki/Climate_of_Saudi_Arabia" } },

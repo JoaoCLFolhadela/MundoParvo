@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const WIKI_HEAT_2026: Source = {
   name: 'Wikipedia: 2026 European heatwaves (record table)',
@@ -8,10 +10,6 @@ const WIKI_HEAT_2026: Source = {
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Austria (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Austria',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Austria',
 };
 const WIKI_VIENNA: Source = {
   name: 'GeoSphere Austria, normals 1991–2020 (ZAMG), Vienna Hohe Warte, via Wikipedia: Vienna',
@@ -62,13 +60,7 @@ export const geography: Geography = {
           note: 'No sea claims, as the country is landlocked.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '3,798 m',
-          confidence: 'estimate',
-          note: 'Grossglockner in the High Tauern on the Carinthia–Tyrol border (the Factbook gives 3,798 m; Wikipedia 3,797 m).',
-          source: FACTBOOK,
-        },
+        highestPoint('AUT', 'In the High Tauern on the Carinthia–Tyrol border.'),
         {
           label: 'Lowest point',
           value: '115 m',
@@ -76,13 +68,7 @@ export const geography: Geography = {
           note: 'Lake Neusiedl in Burgenland, a shallow steppe lake shared with Hungary.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Danube, 350 km',
-          confidence: 'estimate',
-          note: 'Length within Austria (the river is about 2,857 km in all). It enters near Passau and runs through the Wachau and Vienna. Among the Danube\'s tributaries here are the Inn, Enns and Traun.',
-          source: WIKI_GEO,
-        },
+        longestRiver('AUT', 'Whole river, from Germany to the Black Sea. It enters near Passau and runs through the Wachau and Vienna.'),
       ],
     },
     {

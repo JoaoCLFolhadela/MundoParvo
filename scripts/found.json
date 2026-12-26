@@ -72,5 +72,13 @@
       "name": "IMF, Liechtenstein: 2026 Article IV consultation",
       "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1lieea2026001-source-pdf.pdf"
     }
+  },
+  "education": {
+    "XKX": {
+      "year": 2021,
+      "value": 4.1,
+      "name": "Kosovo Agency of Statistics, via the European Training Foundation",
+      "url": "https://www.etf.europa.eu/sites/default/files/2024-03/Country%20Fiche_Kosovo_2023_EN_web.pdf"
+    }
   }
 }

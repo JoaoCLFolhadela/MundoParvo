@@ -1,5 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'An archipelago across the equator, between the Indian and Pacific Oceans.', stats: [
@@ -8,9 +10,9 @@ export const geography: Geography = { sections: [
 {"label": "Land border", "value": "2,958 km", "note": "The longest stretch, 1,881 km, is with Malaysia on Borneo.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
 {"label": "Coastline", "value": "54,716 km", "note": "Around many thousands of islands.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
 {"label": "Sea zone", "value": "6.05M km²", "note": "Sea area from Marine Regions.", "confidence": "computed", "source": {"name": "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", "url": "https://www.marineregions.org/"}},
-{"label": "Highest point", "value": "4,884 m", "note": "Puncak Jaya, in Papua.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
+highestPoint('IDN', 'In Papua.'),
 {"label": "Lowest point", "value": "0 m", "note": "Sea level.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
-{"label": "Longest river", "value": "Kapuas, 1,143 km", "note": "In western Borneo.", "confidence": "estimate", "source": {"name": "Wikipedia: Kapuas River", "url": "https://en.wikipedia.org/wiki/Kapuas_River"}},
+longestRiver('IDN', 'In western Borneo.'),
 ] },
 { title: 'Climate', intro: 'Hot and humid all year, with wet and dry seasons set by the monsoon.', stats: [
 {"label": "Type", "value": "Tropical rainforest, Tropical monsoon, Tropical savanna", "note": "Rainforest (Af) over most islands, monsoon (Am) in places and savanna (Aw) in the drier southeast. Highlands are cooler.", "confidence": "estimate", "source": {"name": "Wikipedia: Climate of Indonesia", "url": "https://en.wikipedia.org/wiki/Climate_of_Indonesia"}},
