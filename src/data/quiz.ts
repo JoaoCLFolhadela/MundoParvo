@@ -144,9 +144,7 @@ const choice = (id: string, level: Level, text: string, answer: string, others: 
 
 function capitals(rank: Rank, wanted: Level[]): Question[] {
   const all = Object.values(countries);
-  // "Luxembourg City" and "Mexico City" answer themselves
-  const askable = all.filter((c) => !c.capital.includes(c.name) && !c.name.includes(c.capital));
-  return pick(askable, wanted, (c) => `capital:${c.id}`, (c) => tier(c.id), rank).map((c) => {
+  return pick(all, wanted, (c) => `capital:${c.id}`, (c) => tier(c.id), rank).map((c) => {
     const others = all.filter((o) => o.id !== c.id);
     const [id, level] = [`capital:${c.id}`, tier(c.id)];
     return Math.random() < 0.5
