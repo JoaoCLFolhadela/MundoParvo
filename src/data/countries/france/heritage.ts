@@ -35,7 +35,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Mont_St_Michel_at_sunrise.jpg'),
       detail: 'A Benedictine abbey on a tidal island, crowned by its spire. The bay has some of Europe’s highest tides; a footbridge replaced the old causeway in 2014 so that the sea can circle the rock again.',
       wiki: 'https://en.wikipedia.org/wiki/Mont-Saint-Michel',
-      visitors: { count: 1627042, year: '2025', confidence: 'estimate', covers: 'abbey', source: { name: 'Centre des monuments nationaux, via TourMaG', url: 'https://www.tourmag.com/2025-annee-record-pour-les-monuments-nationaux-francais_a129906.html' } },
+      visitors: { count: 1627042, year: '2025', confidence: 'official', covers: 'abbey', source: { name: 'Centre des monuments nationaux', url: 'https://www.monuments-nationaux.fr/content/download/9922583/file_fr/CP%20fr%C3%A9quentation%202025.pdf' } },
     },
     {
       name: 'Paris, Banks of the Seine',

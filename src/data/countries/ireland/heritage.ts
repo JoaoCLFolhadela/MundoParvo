@@ -34,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Newgrange.JPG'),
       detail: 'Archaeological ensemble of three great passage tombs, Newgrange, Knowth and Dowth, built about 5,000 years ago. Newgrange’s passage fills with light at the winter solstice sunrise.',
       wiki: 'https://en.wikipedia.org/wiki/Br%C3%BA_na_B%C3%B3inne',
+      visitors: { count: 229338, year: '2019', confidence: 'official', source: { name: 'Oireachtas, Office of Public Works figures', url: 'https://www.oireachtas.ie/en/debates/question/2023-01-31/286/' } },
     },
     {
       name: 'Sceilg Mhichíl (Skellig Michael)',
@@ -54,6 +55,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Rock_of_Cashel,_Tipperary.jpg'),
       detail: 'A limestone outcrop crowned by a round tower, a Romanesque chapel and a Gothic cathedral; the seat of the kings of Munster. Part of the tentative "Royal Sites of Ireland".',
       wiki: 'https://en.wikipedia.org/wiki/Rock_of_Cashel',
+      visitors: { count: 361596, year: '2019', confidence: 'official', source: { name: 'Oireachtas, Office of Public Works figures', url: 'https://www.oireachtas.ie/en/debates/question/2023-01-31/286/' } },
     },
     {
       name: 'Glendalough',
