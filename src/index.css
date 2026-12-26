@@ -1967,12 +1967,10 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .intro-body li .layer-icon { justify-self: center; width: 36px; height: 36px; --icon-cut: var(--parchment); }
 .intro-body li .medal { justify-self: center; font-size: 46px; }
 .intro-window:focus { outline: none; }
-/* Engraved gold: fine cut lines, an incised border and letters pressed into the metal */
+/* Engraved gold: an incised border and letters pressed into the metal */
 .intro-body .gold-btn {
   position: relative; min-height: 50px; font-size: 1.05rem; letter-spacing: 0.12em; color: #3d2508; text-shadow: 0 1px 0 rgba(255,244,205,0.75);
-  background:
-    repeating-linear-gradient(115deg, rgba(90,58,14,0.09) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #f0d48a, #d9b157 45%, #c39a41 55%, #d8b362);
+  background: linear-gradient(180deg, #f0d48a, #cfa54b);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(90,58,14,0.4), 0 2px 5px rgba(70,45,15,0.35);
 }
 .intro-body .gold-btn::before { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(90,58,14,0.5); border-radius: 1px; box-shadow: 0 1px 0 rgba(255,244,205,0.55), inset 0 1px 0 rgba(255,244,205,0.35); pointer-events: none; }
