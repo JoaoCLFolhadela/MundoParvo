@@ -4,10 +4,9 @@ import { WORDS } from './eclipseWords';
 
 /*
  * The ending, for whoever zooms out past the oldest light: black, a silence, then the Eclipse. The Sun passes behind
- * the Earth, the cities come on from Europe outwards and the name appears. It plays in full the first time, and a tap
+ * the Earth, the cities come on from Europe outwards and the name appears. It plays in full every time, and a tap
  * skips it. Zooming in on the Earth goes home; zooming in anywhere else, or closing, leads back to the oldest light.
  */
-const KEY = 'mundoparvo.eclipse';
 /** The stage it is drawn on; the Earth is in the middle of it, with this radius */
 const W = 1920;
 const H = 1080;
@@ -27,14 +26,6 @@ export function preload() {
   for (const name of ['stars', 'ring', 'earth', 'lights', 'flare']) new Image().src = src(name);
 }
 
-const seen = () => {
-  try {
-    return localStorage.getItem(KEY) !== null;
-  } catch {
-    return false;
-  }
-};
-
 interface Props {
   /** Back to the oldest light */
   onBack: () => void;
@@ -45,8 +36,6 @@ interface Props {
 export default function Eclipse({ onBack, onHome }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
-  /** Seen on an earlier trip: it opens on the finished logo */
-  const [before] = useState(seen);
   const acts = useRef({ back: () => {}, tap: (_onEarth: boolean) => {} });
   const out = useRef({ onBack, onHome });
   useEffect(() => {
@@ -58,10 +47,7 @@ export default function Eclipse({ onBack, onHome }: Props) {
     const parts = Object.fromEntries([...box.querySelectorAll<HTMLElement>('[data-part]')].map((n) => [n.dataset.part!, n]));
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const opened = performance.now();
-    let start = opened - (calm || before ? DONE + 1 : -SILENCE) * 1000;
-    try {
-      localStorage.setItem(KEY, '1');
-    } catch { /* private browsing: it plays in full each time */ }
+    let start = opened + SILENCE * 1000;
 
     let fit = 1;
     const resize = () => { fit = fitOf(box.clientWidth, box.clientHeight); };
@@ -190,7 +176,7 @@ export default function Eclipse({ onBack, onHome }: Props) {
       box.removeEventListener('pointermove', move);
       window.removeEventListener('keydown', key, true);
     };
-  }, [before]);
+  }, []);
 
   const tap = (e: React.MouseEvent) => {
     const box = root.current!;
