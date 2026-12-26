@@ -1,0 +1,80 @@
+/* The rank, quiz and settings windows and the banners, seen from space: the same black, blue and cyan as the
+   top bar and the world ledgers. Medals, badges and the progress bar keep their own colours. Loaded with SpaceView. */
+.app.in-space :is(.rank-backdrop, .ascension-backdrop, .toasts) {
+  --ink: #e6f0ff; --ink-soft: #a9bddb; --parchment: #0a1530; --parchment-dark: #0f2342; --bronze-dark: #2a5ea8; --wood: #04060d;
+  --sp-cyan: #55e6e6; --sp-line: rgba(85,230,230,0.28); --sp-tint: rgba(85,230,230,0.09); --sp-btn: linear-gradient(180deg, #8df3f0, #45c4d8); --sp-on: #04121f;
+  color: var(--ink); color-scheme: dark;
+}
+.app.in-space .rank-backdrop { background: rgba(2,4,10,0.66); }
+
+/* The windows themselves */
+.app.in-space :is(.rank-window, .ascension) {
+  background: linear-gradient(180deg, #0c1a37, #050a18 70%); border-color: var(--sp-cyan);
+  box-shadow: 0 0 0 1px #04060d, 0 0 26px rgba(40,120,220,0.3), 0 18px 50px rgba(0,0,0,0.7), inset 0 0 22px rgba(85,230,230,0.1);
+}
+.app.in-space :is(.rank-backdrop, .ascension-backdrop) .close { color: var(--ink); background: #081226; border-color: var(--bronze-dark); }
+.app.in-space :is(.rank-backdrop, .ascension-backdrop) .close:hover { border-color: var(--sp-cyan); }
+.app.in-space :is(.rank-backdrop, .ascension-backdrop) :is(button, a, input, select):focus-visible { outline-color: var(--sp-cyan); }
+.app.in-space :is(.rank-backdrop, .ascension-backdrop) { scrollbar-color: #2a4a78 transparent; }
+
+/* Titles */
+.app.in-space :is(.rank-body h2, .rank-card h3, .settings-head h2, .ascension h2) { color: var(--ink); text-shadow: 0 0 14px rgba(85,230,230,0.45); }
+.app.in-space :is(.rank-earn-title, .sources-group h3 button, button.settings-row > span:last-child, .quiz-rise, .rank-toast strong) { color: var(--sp-cyan); }
+.app.in-space .rank-earn-title { border-top-color: var(--sp-line); }
+
+/* Buttons: the chosen or leading one is struck in cyan, the rest are quiet */
+.app.in-space :is(.gold-btn, .ascension-choices .ascend, .settings-view button.active) { color: var(--sp-on); background: var(--sp-btn); box-shadow: 0 0 10px rgba(85,230,230,0.28); }
+.app.in-space .settings-view button.active .layer-icon { --icon-cut: #8df3f0; }
+.app.in-space .settings-view .layer-icon { --icon-cut: #081226; }
+.app.in-space :is(.plain-btn:not(:disabled), .settings-view button:not(.active), .ascension-choices .stay, button.settings-row, .sources-group h3 button:not(:disabled)):hover { background: var(--sp-tint); }
+
+/* Your rank, every rank, the badges */
+.app.in-space .rank-tabs button[aria-selected='true'] { color: var(--sp-cyan); border-bottom-color: var(--sp-cyan); }
+.app.in-space .rank-goal { background: var(--sp-tint); border-color: var(--sp-line); }
+.app.in-space .rank-body .meter { background: rgba(169,189,219,0.2); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
+/* The last round's gain, a brighter red to stand out from the dark */
+.app.in-space .meter b { background: linear-gradient(180deg, #ff8a6c, #d2452f 60%); }
+.app.in-space .rank-grid li.current button { background: radial-gradient(closest-side, rgba(85,230,230,0.42), transparent); }
+.app.in-space .badge-medal.secret { color: var(--ink); background: rgba(85,230,230,0.16); }
+.app.in-space .rank-card-back { background: rgba(2,4,10,0.7); }
+.app.in-space .rank-card { background: radial-gradient(circle at 50% 22%, #16305c, var(--parchment) 75%); box-shadow: inset 0 0 0 4px var(--parchment), inset 0 0 0 5px var(--sp-line), 0 0 26px rgba(40,120,220,0.3), 0 14px 40px rgba(0,0,0,0.7); }
+.app.in-space .rank-card-rule i { background: var(--sp-cyan); }
+
+/* A quiz round */
+.app.in-space .quiz-pips i { background: rgba(169,189,219,0.2); }
+.app.in-space .quiz-pips i.now { background: var(--sp-cyan); }
+.app.in-space .quiz-pips i.right { background: #3fbf92; }
+.app.in-space .quiz-pips i.wrong { background: #d2553f; }
+.app.in-space .quiz-clock circle { stroke: rgba(169,189,219,0.2); }
+.app.in-space .quiz-clock circle + circle { stroke: var(--sp-cyan); }
+.app.in-space .quiz-clock.hurry { color: #ff8a6c; }
+.app.in-space .quiz-clock.hurry circle + circle { stroke: #d2553f; }
+.app.in-space .quiz-ask > .layer-icon { color: var(--sp-cyan); --icon-cut: #0a1530; }
+.app.in-space .quiz-map { background: #03070f; }
+.app.in-space .quiz-map path { fill: #1d3a66; stroke: #5b9bd5; }
+@media (hover: hover) { .app.in-space .quiz-map:not(.done) path:hover { fill: #2f6f9c; } }
+.app.in-space .quiz-map path.right { fill: #2f9e78; }
+.app.in-space .quiz-map path.wrong { fill: #b8482f; }
+.app.in-space .quiz-options button { color: var(--ink); background: linear-gradient(180deg, #122a50, #0b1a34); border-color: var(--bronze-dark); }
+.app.in-space .quiz-options button:enabled:hover { border-color: var(--sp-cyan); background: #163563; }
+.app.in-space .quiz-options button.right { color: #fff; background: #1f7a5a; border-color: #5fd6a8; }
+.app.in-space .quiz-options button.wrong { color: #fff; background: #9c3b2a; border-color: #ff8a6c; }
+.app.in-space .quiz-options button.other { color: var(--ink-soft); background: transparent; box-shadow: none; border-color: var(--sp-line); }
+.app.in-space .quiz-foot b.right { color: #5fd6a8; }
+.app.in-space .quiz-foot b.wrong { color: #ff8a6c; }
+
+/* Settings and its sources */
+.app.in-space .settings-head { border-bottom-color: var(--bronze-dark); }
+.app.in-space .settings-back { color: var(--sp-cyan); }
+.app.in-space .settings-back:hover { background: var(--sp-tint); }
+.app.in-space .settings-row { border-bottom-color: var(--sp-line); }
+.app.in-space .settings-control { background: #081226; }
+.app.in-space .src-search { background: #081226; }
+.app.in-space .settings-body .sources-group h3 { border-bottom-color: var(--sp-line); }
+.app.in-space .settings-body .src-name { color: #8fc4ff; }
+.app.in-space .settings-body a.src-name:hover { color: var(--sp-cyan); }
+
+/* Banners and the offer of God mode */
+.app.in-space .rank-toast { background: linear-gradient(180deg, #11274c, #081226); border-color: var(--sp-cyan); box-shadow: 0 0 0 2px var(--wood), 0 8px 22px rgba(0,0,0,0.6), 0 0 18px rgba(85,230,230,0.3); }
+.app.in-space .ascension-backdrop { background: radial-gradient(ellipse at center, rgba(85,230,230,0.14), rgba(2,4,10,0.8) 60%); }
+.app.in-space .ascension-sun { color: var(--sp-cyan); text-shadow: 0 0 14px rgba(85,230,230,0.9); }
