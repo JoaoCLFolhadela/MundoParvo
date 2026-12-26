@@ -22,6 +22,9 @@ const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 // The station's model and its 3D library come only when it is visited
 const IssStation = lazy(() => import('./IssStation'));
 const Swallowed = lazy(() => import('./Swallowed'));
+// The ending, fetched once the oldest light is in sight
+const loadEclipse = () => import('./Eclipse');
+const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
@@ -49,6 +52,8 @@ const DEG = Math.PI / 180;
 /** How long the fall through the black hole takes to go dark */
 const FALL_MS = 4200;
 const HOME_TILT = 20 * DEG;
+/** Where the ending's Earth sets us down: the middle of its face. No name, so the map doesn't announce a landing */
+const HOME: Landing = { name: '', lon: 12, lat: 40 };
 const smooth = (t: number) => t * t * (3 - 2 * t);
 /** What can be pressed at each stop; the Earth's own are the spacecraft around it */
 const PLACES: Card[][] = LEVELS.map((l, i) => (i === 0 ? FAMOUS : i === 2 ? [...PLANETS, ...l.places] : l.places));
@@ -92,6 +97,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   /** The black hole has taken us */
   const [swallowed, setSwallowed] = useState(false);
   const leaveStation = useCallback(() => setStation(false), []);
+  /** Past the oldest light */
+  const [eclipse, setEclipse] = useState(false);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
   /** The planet or moon that was pressed, on the way there */
@@ -137,6 +144,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     const camera = new GalaxyCamera();
     /** When the black hole took us */
     let fell = 0;
+    /** The ending is up, or has been fetched */
+    let ending = false;
+    let fetched = false;
     /** Planets and moons up close. Null if this device can't draw them */
     let balls: ReturnType<typeof makeBalls> | undefined;
     let at = EARTH;
@@ -339,6 +349,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       last = now;
       choose();
       flight.tick(dt);
+      if (flight.eclipsed !== ending) setEclipse((ending = flight.eclipsed));
+      // Behind the ending nothing needs drawing
+      if (ending && box.dataset.past === 'dark') return;
+      if (flight.past > 0) box.dataset.past = ending ? 'dark' : '';
+      else delete box.dataset.past;
       if (galaxy && !flight.swallowed && stop === 3 && camera.fallen(flight.closeness.now)) flight.swallowed = true;
       if (flight.swallowed && !fell) {
         fell = now;
@@ -476,11 +491,15 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         light = makeLight(lightAt, w > 700);
         light?.resize(w, h);
       }
+      if (!fetched && deep > 5.9) {
+        fetched = true;
+        loadEclipse().then((m) => m.preload(), () => { fetched = false; });
+      }
       if (light && deep > 5.1) {
         const open = smooth(ramp(5 + OPENS + 0.02, 5.99, deep));
         light.draw({
-          x: 0, y: midY - h / 2, radius: unit * sizeAt(6, deep) * (1 - 0.12 * open), spread: Math.min(w * 0.465, ball * 1.7),
-          open, solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)), turn: yaw, tilt: (0.4 - pitch * 0.2) * (1 - open),
+          x: 0, y: midY - h / 2, radius: unit * sizeAt(6, deep) * (1 - 0.12 * open), spread: Math.min(w * 0.465, ball * 1.7) * (1 - 0.7 * flight.past),
+          open, solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)) * (1 - flight.past), turn: yaw, tilt: (0.4 - pitch * 0.2) * (1 - open),
         });
       }
 
@@ -697,10 +716,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         <nav className="space-nav" aria-label="Zoom">
           <button onClick={() => flight.step(-1)} disabled={!level && !home && closest} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
           <button className="space-title" aria-pressed={picked === about.id} onClick={() => pick(about.id)}><b>{title}</b>{line && <small>{line}</small>}</button>
-          <button onClick={() => flight.step(1)} disabled={level === FAR - 1} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
+          <button onClick={() => flight.step(1)} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
       </div>
       {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
+      {eclipse && <Suspense><Eclipse onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}
