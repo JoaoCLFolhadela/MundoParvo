@@ -82,7 +82,6 @@
 /* ---------- The top bar in space ---------- */
 .topbar { transition: border-color 600ms; }
 .app.in-space .topbar { background: linear-gradient(180deg, #0c1a33, #070d1c 60%, #04060d); border-bottom-color: #1b4fa8; box-shadow: inset 0 -1px 0 #55e6e6, 0 4px 18px rgba(40,120,220,0.25); }
-.app.in-space .wordmark { filter: grayscale(1) sepia(1) hue-rotate(165deg) saturate(1.6) brightness(1.15); }
 .app.in-space .tagline { border-left-color: #1b4fa8; }
 .app.in-space .tagline span { color: #e6f0ff; }
 .app.in-space .tagline small { color: #a9bddb; }
