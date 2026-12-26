@@ -13,7 +13,6 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop intro-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={box} tabIndex={-1} className="rank-window intro-window panel-inner" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-        <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <h2 id="intro-title" className="intro-head" aria-label="Mundo Parvo" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <div className="intro-body">
           <p className="intro-lede">
