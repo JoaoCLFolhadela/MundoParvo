@@ -31,6 +31,8 @@ export interface ExplorerState {
   found: string[];
   /** Feats that leave no other trace, such as a perfect quiz round, with the Sapientia they brought */
   feats: Record<string, number>;
+  /** What each perfect quiz round was worth, in the order they were won */
+  perfects: number[];
   /** Map pins whose card has been read, as kind:name */
   pins: string[];
   /** How many times the trends window was opened */
@@ -46,12 +48,16 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...initial, ...JSON.parse(raw), prompt: false } : initial;
+    if (!raw) return initial;
+    const kept: ExplorerState = { ...initial, ...JSON.parse(raw), prompt: false };
+    // A perfect round from before they were counted one by one still counts
+    if (!kept.perfects.length && ('perfect' in kept.feats || kept.best >= 10)) kept.perfects = [kept.feats.perfect ?? 100];
+    return kept;
   } catch {
     return initial;
   }
@@ -107,6 +113,9 @@ export const explorer = {
   },
   recordFeat(id: string, worth: number) {
     if (!(id in state.feats)) set({ feats: { ...state.feats, [id]: worth } });
+  },
+  recordPerfect(worth: number) {
+    set({ perfects: [...state.perfects, worth] });
   },
   recordPin(key: string) {
     if (!state.pins.includes(key)) set({ pins: [...state.pins, key] });

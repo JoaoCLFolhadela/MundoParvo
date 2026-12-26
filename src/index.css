@@ -2003,16 +2003,19 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 
 /* ---------- Badges: a tab of the rank window ---------- */
 .badge-medal { flex: none; display: grid; place-items: center; width: 1em; height: 1em; filter: drop-shadow(0 0.04em 0.05em rgba(0,0,0,0.45)); }
-.badge-medal > img { width: 100%; height: 100%; object-fit: contain; }
+.badge-medal { position: relative; }
+.badge-medal > img { width: 77%; height: 77%; object-fit: contain; }
+/* The laurel is centred on its ring, so it lines up with the badge; a crown rises a little out of the box */
+.badge-medal > .laurels { position: absolute; left: -9%; top: -9%; width: 118%; height: 118%; max-width: none; }
 .badge-medal.unearned { filter: grayscale(1) sepia(0.6); opacity: 0.45; }
-.badge-medal.secret { border-radius: 50%; background: rgba(43,29,18,0.72); font-family: var(--display); color: var(--parchment); }
+.badge-medal.secret { scale: 0.77; border-radius: 50%; background: rgba(43,29,18,0.72); font-family: var(--display); color: var(--parchment); }
 .badge-medal.secret b { font-size: 0.45em; }
 .badge-note { margin: -0.5rem 0 0; font-size: 0.9rem; font-style: italic; color: var(--ink-soft); }
 .badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 0; margin: 0.3rem 0 0; padding: 0; list-style: none; }
 .badge-grid button { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; padding: 0.3rem 0; border: 0; background: none; }
-.badge-grid .badge-medal { font-size: 58px; transition: transform 120ms ease-out; }
+.badge-grid .badge-medal { font-size: 66px; transition: transform 120ms ease-out; }
 .badge-grid button:hover .badge-medal { transform: translateY(-3px); }
 .badge-grid small { min-height: 1.2em; font-size: 0.85rem; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.rank-card .badge-medal { margin: 0 auto 0.6rem; font-size: 120px; }
-.rank-toast .badge-medal { font-size: 52px; }
+.rank-card .badge-medal { margin: 0.6rem auto; font-size: 148px; }
+.rank-toast .badge-medal { font-size: 60px; }
 @media (prefers-reduced-motion: reduce) { .badge-grid .badge-medal { transition: none; } }
