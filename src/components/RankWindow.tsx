@@ -11,7 +11,7 @@ const number = (n: number) => n.toLocaleString('en-GB');
 /** The points so far and the way to the next rank. Given the points from `since` a round, the bar shows the gain in red */
 export function NextRank({ since }: { since?: number }) {
   const { progress, next, points, marks, index, gated } = standing(useExplorer());
-  if (!next) return <p className="rank-next">The highest rank on Earth. Parvo God waits beyond it.</p>;
+  if (!next) return <p className="rank-next">The highest rank there is. Still a parvo.</p>;
   const short = next.mark - points;
   // Where the bar stood before. On a new rank that is its start, so all of it is new
   const was = since === undefined ? progress : Math.min(1, Math.max(0, (since - marks[index]) / (next.mark - marks[index])));
@@ -47,12 +47,22 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
     setCard(null);
     pressed.current?.focus();
   }, []);
-  const earn: [label: string, have: string, each: number | string][] = [
-    ['Countries explored', `${done.explored} of ${done.countries.of}`, POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
-    ['Maps explored', `${done.layers.have} of ${done.layers.of}`, POINTS.layer],
-    ['Pins read', number(done.pins), POINTS.pin],
-    ['Trivia', number(done.quiz), `${WORTH[0]} to ${WORTH[2]}`],
+  const of = (c: { have: number; of: number }) => `${c.have} of ${c.of}`;
+  const each = (n: number | string) => `+${n} each`;
+  const { space } = done;
+  const earn: [label: string, have: string, gain: string][] = [
+    ['Countries explored', of({ have: done.explored, of: done.countries.of }), each(POINTS.country + TABS_PER_COUNTRY * POINTS.tab)],
+    ['Maps and layers', of(done.layers), each(POINTS.layer)],
+    ['Pins read', number(done.pins), each(POINTS.pin)],
+    ['Views of space', of(space.views), each(POINTS.view)],
+    ['Planets and moons', of(space.worlds), each(POINTS.world)],
+    ['Space discoveries', of(space.things), each(POINTS.thing)],
+    ['Space ledger tabs', of(space.tabs), each(POINTS.tab)],
+    ['Trivia', number(done.quiz), each(`${WORTH[0]} to ${WORTH[2]}`)],
   ];
+  // The two secrets are named only once found
+  if (space.fall) earn.push(['Into the black hole', 'Once', `+${POINTS.fall}`]);
+  if (space.ending) earn.push(['The end of it all', 'Once', `+${number(POINTS.ending)}`]);
 
   return (
     <div className="modal-backdrop rank-backdrop" onClick={(e) => { if (e.target === e.currentTarget && !playing) onClose(); }}>
@@ -87,11 +97,11 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
                 </ol>
                 <h3 className="rank-earn-title"><Sapientia /></h3>
                 <dl className="rank-earn">
-                  {earn.map(([label, have, each]) => (
+                  {earn.map(([label, have, gain]) => (
                     <div key={label}>
                       <dt>{label}</dt>
                       <dd>{have}</dd>
-                      <dd>+{each} each</dd>
+                      <dd>{gain}</dd>
                     </div>
                   ))}
                 </dl>

@@ -1,0 +1,26 @@
+/**
+ * Everything out in space that earns Sapientia, by the ids used in src/space. It ships with the map (ranks are
+ * worked out there), while the rest of space does not, so it is a list of its own: add new places here too.
+ */
+/** The stops on the way out, from the Earth to the oldest light */
+export const VIEWS = 7;
+/** Planets and moons seen up close. The Earth is the first stop, so it is not one of them */
+export const WORLD_IDS = [
+  'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'moon', 'phobos', 'deimos', 'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'miranda', 'titania', 'triton',
+];
+/** Spacecraft, landing places, stars and galaxies whose card can be opened */
+export const THING_IDS = [
+  'iss', 'tiangong', 'hubble',
+  'bepi', 'messenger', 'akatsuki', 'mro', 'maven', 'juno', 'clipper', 'juice', 'cassini', 'voyager2u', 'voyager2n',
+  'venera7', 'venera13', 'apollo11', 'apollo17', 'luna9', 'chandrayaan3', 'change4',
+  'perseverance', 'curiosity', 'zhurong', 'opportunity', 'viking1',
+  'sun', 'voyager', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley',
+];
+/** Tabs of the ledgers out there */
+export const SPACE_TABS = [
+  ...['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `mars:${t}`),
+  'iss:modules', 'iss:partners',
+];
+/** Layers around the Earth that are not also layers of the map */
+export const SPACE_LAYERS = ['sats', 'junk', 'belts', 'shield', 'aurora', 'incidents'];

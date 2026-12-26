@@ -1747,10 +1747,10 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-grid button:hover .medal { transform: translateY(-3px); }
 .rank-earn-title { margin: 1.1rem 0 0; padding-top: 0.8rem; border-top: 1px solid rgba(122,90,34,0.35); font-family: var(--display); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color: #6b2a1d; }
 .rank-earn { margin: 0.4rem 0 0; display: grid; gap: 0.2rem; text-align: left; }
-.rank-earn div { display: grid; grid-template-columns: 1fr auto 4.2rem; align-items: baseline; gap: 0.6rem; }
+.rank-earn div { display: grid; grid-template-columns: 1fr auto 5.8rem; align-items: baseline; gap: 0.6rem; }
 .rank-earn dt { font-size: 1rem; }
 .rank-earn dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.rank-earn dd + dd { font-size: 0.92rem; color: var(--ink-soft); }
+.rank-earn dd + dd { font-size: 0.92rem; color: var(--ink-soft); white-space: nowrap; }
 
 /* A rank's own card, over the window */
 .rank-card-back { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 14px; background: rgba(30,18,8,0.55); }
