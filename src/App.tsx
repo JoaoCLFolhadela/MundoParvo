@@ -20,8 +20,13 @@ import { CountrySearch } from './components/CountrySearch';
 import type { CountryProfile } from './data/types';
 import { explorer, useExplorer } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
+import wordmarkPhone from './assets/wordmark-phone.svg';
+import wordmarkPhoneSpace from './assets/wordmark-phone-space.svg';
+import wordmarkSpace from './assets/wordmark-space.svg';
 
 const SECRET = 'olympus';
+/** The bar's phone layout (index.css): the logo has its own smaller drawing there */
+const PHONE = '(max-width: 700px)';
 
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -105,7 +110,11 @@ export default function App() {
     <div className={`app${god ? ' god' : ''}${inSpace ? ' in-space' : ''}`}>
       <header className="topbar">
         <div className="title">
-          <h1><img className="wordmark" src={wordmark} alt="Mundo Parvo" /></h1>
+          {/* Both are always there, so the Sun is at the same point of its lap when one fades into the other */}
+          <h1 className="wordmark">
+            <picture><source media={PHONE} srcSet={wordmarkPhone} /><img src={wordmark} alt="Mundo Parvo" /></picture>
+            <picture className="wordmark-space"><source media={PHONE} srcSet={wordmarkPhoneSpace} /><img src={wordmarkSpace} alt="" /></picture>
+          </h1>
           <p className="tagline">
             <span>{inSpace ? 'Seen from space' : god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
             <small>{today}</small>
