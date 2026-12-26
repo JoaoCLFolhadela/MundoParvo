@@ -1,5 +1,5 @@
 import type { Vec } from './craft';
-import { CLOSEST, HOLE, LENS, eye, makeGalaxy, project, type Camera } from './galaxy3d';
+import { HOLE, LENS, eye, makeGalaxy, project, type Camera } from './galaxy3d';
 import { SUN_AT } from './levels';
 
 /* The 3D Milky Way by itself (galaxy.html), to try it before it goes into the game. */
@@ -25,6 +25,8 @@ window.addEventListener('resize', resize);
 resize();
 
 const start = (): Camera => ({ at: [0, 0, 0], far: whole(), yaw: 0.5, pitch: w < h ? 1.05 : 0.8 });
+/** As close as we go */
+const CLOSEST = HOLE * 11;
 /** Where the view is going, and where it is: it eases after */
 let goal = start();
 const now: Camera = { ...goal, at: [...goal.at], far: goal.far * 1.6 };

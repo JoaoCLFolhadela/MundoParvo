@@ -180,7 +180,7 @@ function* build() {
 
 const SOFT_VS = `#version 300 es
 layout(location=0) in vec4 place; layout(location=1) in vec4 colour;
-uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float weight;
+uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float weight, glare;
 out vec2 spot; out vec4 tone;
 void main() {
   vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
@@ -189,7 +189,8 @@ void main() {
   // What we are about to fly into fades away, so that it never fills the screen
   float near = smoothstep(place.w * 1.5, place.w * 5.0 + 0.04, z);
   spot = corner;
-  tone = vec4(colour.rgb, colour.a * near * weight);
+  // The glow in the very middle can be eased off by itself
+  tone = vec4(colour.rgb, colour.a * near * weight * mix(glare, 1.0, smoothstep(0.15, 0.45, length(place.xy))));
   gl_Position = near <= 0.0 ? vec4(2.0, 2.0, 2.0, 1.0)
     : vec4((dot(d, right) + corner.x * place.w) / lens.x + shift.x * z, (dot(d, up) + corner.y * place.w) / lens.y + shift.y * z, 0.0, z);
 }`;
@@ -247,11 +248,9 @@ void main() {
  * so the far side of the glowing gas shows above and below the shadow. Lengths are in radii of the hole itself.
  */
 export const HOLE = 0.0008;
-/** As close as we go */
-export const CLOSEST = HOLE * 11;
 const HOLE_FS = `#version 300 es
 precision highp float;
-in vec2 uv; uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float seconds, appear, behind; out vec4 paint;
+in vec2 uv; uniform vec3 from, right, up, forward; uniform vec2 lens, shift; uniform float seconds, appear, behind, tall; out vec4 paint;
 float hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.17, 0.23)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise(vec3 p) {
   vec3 i = floor(p), f = fract(p);
@@ -259,19 +258,18 @@ float noise(vec3 p) {
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
     mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
-/* Clumps of gas, drawn out into wisps by their turning: those further in go round faster. Left to go on, that would
- * wind them ever finer into grooves, so two lots take turns, each starting afresh while it is out of sight */
-float clumps(float q, float a, float age, float which) {
-  float turned = a - age * 2.6 / pow(q, 1.5) + 5.0 / sqrt(q) + which * 2.4;
-  vec3 p = vec3(cos(turned) * 2.1, sin(turned) * 2.1, q * 0.85 + which * 9.0);
-  return noise(p) * 0.6 + noise(p * 2.4 + 7.0) * 0.3 + noise(p * 5.0 + 13.0) * 0.1;
+/* The gas is combed into fine bright lines that follow its turning, of every width: how bright it is depends mostly on
+ * how far out, and only gently on where round the circle, so that each line is a long arc that fades in and out */
+float arcs(float q, float a, float age, float which) {
+  float turned = a - age * 2.2 / pow(q, 1.5) + which * 2.4;
+  return noise(vec3(cos(turned) * 1.3, sin(turned) * 1.3, q * 2.3 + which * 9.0));
 }
 float gas(float q, float a) {
   float one = fract(seconds / 9.0), two = fract(seconds / 9.0 + 0.5);
   float share = abs(one * 2.0 - 1.0);
-  float both = mix(clumps(q, a, one * 9.0 - 2.0, 0.0), clumps(q, a, two * 9.0 - 2.0, 1.0), share);
-  // Mixed, two lots look paler than one: the contrast is put back
-  return 0.5 + (both - 0.5) / sqrt(share * share + (1.0 - share) * (1.0 - share));
+  float along = mix(arcs(q, a, one * 9.0 - 2.0, 0.0), arcs(q, a, two * 9.0 - 2.0, 1.0), share);
+  float lines = noise(vec3(q * 2.1, 3.0, 1.0)) * 0.3 + noise(vec3(q * 5.3, 7.0, 2.0)) * 0.4 + noise(vec3(q * 11.0, 1.0, 5.0)) * 0.3;
+  return lines + (along - 0.5) * 0.55;
 }
 /* The stars behind, seen along a direction: crowded, as they are in the middle of a galaxy */
 vec3 sky(vec3 d) {
@@ -314,28 +312,34 @@ void main() {
     float step = clamp((r - 0.9) * 0.09, 0.025, 2.0);
     v -= 1.5 * h2 * p / (r2 * r2 * r) * step;
     vec3 next = p + v * step;
-    // A faint warm breath around the gas, which softens its edges
-    float flat_ = length(p.xy);
-    lit += clear * vec3(1.0, 0.45, 0.14) * step * 0.035 * exp(-abs(p.z) * 2.4) * smoothstep(2.2, 3.6, flat_) * smoothstep(12.5, 4.0, flat_);
     if (p.z * next.z < 0.0) {
       // Through the flat ring of hot gas
       vec3 hit = mix(p, next, p.z / (p.z - next.z));
       float q = length(hit.xy);
-      if (q > 2.4 && q < 12.5) {
-        float wisps = gas(q, atan(hit.y, hit.x));
-        float body = smoothstep(2.4, 3.6, q) * smoothstep(12.5, 4.5, q) * smoothstep(0.18, 0.85, wisps) * 1.15;
-        vec3 hot = mix(vec3(0.9, 0.26, 0.05), vec3(1.0, 0.62, 0.24), smoothstep(8.5, 5.0, q));
-        hot = mix(hot, vec3(1.0, 0.93, 0.78), smoothstep(5.2, 2.9, q));
+      if (q > 2.6 && q < 12.0) {
+        float line = smoothstep(0.34, 0.7, gas(q, atan(hit.y, hit.x)));
+        float reach = smoothstep(2.6, 2.75, q) * smoothstep(12.0, 6.0, q);
+        float body = reach * (0.12 + 0.88 * line);
+        vec3 hot = mix(vec3(0.95, 0.3, 0.05), vec3(1.0, 0.64, 0.26), smoothstep(8.5, 5.0, q));
+        hot = mix(hot, vec3(1.0, 0.94, 0.82), smoothstep(5.4, 2.9, q));
         // The side coming towards us is brighter
         vec3 flow = vec3(-hit.y, hit.x, 0.0) / q;
         float coming = 1.0 + 0.55 * dot(flow, -normalize(v)) * sqrt(3.0 / q);
-        lit += clear * hot * body * (0.7 + wisps * wisps * 1.4) * coming * coming * 1.25;
-        clear *= 1.0 - min(0.88, body);
+        // A keen bright rim where the gas ends on the inside
+        float rim = exp(-pow((q - 2.85) / 0.12, 2.0));
+        lit += clear * hot * (body * (0.55 + line * 1.1) + rim * 0.9) * coming * coming * 1.2;
+        clear *= 1.0 - min(0.92, body + rim * 0.5);
       }
     }
     p = next;
   }
-  if (!gone) lit += clear * behind * sky(normalize(v));
+  if (!gone) {
+    lit += clear * behind * sky(normalize(v));
+    // Light that went round the hole before reaching us: a hair of a ring just outside the shadow, however close we are
+    float passes = sqrt(h2);
+    float wide = max(0.035, length(from) * lens.y * 2.0 / tall);
+    lit += vec3(1.0, 0.82, 0.55) * exp(-pow((passes - 2.66) / wide, 2.0)) * 0.9;
+  }
   // Bright places level off instead of turning flat white
   vec3 c = mix(lit, 1.0 - exp(-lit * 1.3), smoothstep(0.2, 0.7, max(lit.r, lit.g)));
   float solid = gone ? 1.0 : 1.0 - clear * (1.0 - behind);
@@ -360,7 +364,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(p);
     const at = (n: string) => gl.getUniformLocation(p, n);
-    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), seconds: at('seconds'), appear: at('appear'), behind: at('behind'), shift: at('shift'), plain: at('plain'), faint: at('faint'), sky: at('sky') };
+    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), glare: at('glare'), seconds: at('seconds'), appear: at('appear'), behind: at('behind'), shift: at('shift'), tall: at('tall'), plain: at('plain'), faint: at('faint'), sky: at('sky') };
   };
   const soft = program(SOFT_VS, SOFT_FS);
   const points = program(STAR_VS, STAR_FS);
@@ -480,6 +484,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
       gl.uniform1f(hole.seconds, seconds);
       gl.uniform1f(hole.appear, appear);
       gl.uniform1f(hole.behind, behind);
+      gl.uniform1f(hole.tall, fine[1]);
       gl.bindVertexArray(none);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.disable(gl.SCISSOR_TEST);
@@ -505,9 +510,9 @@ export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
     gl.viewport(0, 0, ...small);
     gl.clear(gl.COLOR_BUFFER_BIT);
     bind(soft);
+    gl.uniform1f(soft.weight, 1);
     // Going into the middle, its glow eases off instead of turning everything white
-    const glare = Math.min(1, Math.max(0.16, c.far / 1.4));
-    gl.uniform1f(soft.weight, Math.hypot(...c.at) < 0.3 ? glare : 1);
+    gl.uniform1f(soft.glare, Math.min(1, Math.max(0.16, 500 / scale)));
     // Far side of the disc, then the dust in its middle, then the near side
     const [far, near] = from[2] >= 0 ? [below, above] : [above, below];
     add();

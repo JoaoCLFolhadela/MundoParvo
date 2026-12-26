@@ -68,6 +68,8 @@ export class Flight {
   private close = 0;
   private lens = 0;
   private closeAt = 0;
+  /** Flying in by itself, which takes its time */
+  private gliding = false;
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -81,19 +83,28 @@ export class Flight {
 
   /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
   private look(by: number) {
+    this.gliding = false;
     // All but arrived counts as resting there
     const stop = Math.round(this.goal) - 1;
-    if (stop < 0 || stop > 2 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
+    if (stop < 0 || stop > 3 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
     const here = this.closeAt === stop ? this.close : 0;
     const max = by > 0 ? this.room(stop) : here;
     if (by > 0 ? here > max - 0.001 : here <= 0) return false;
     if (this.closeAt !== stop) this.lens = 0;
     this.closeAt = stop;
-    this.close = Math.max(0, Math.min(max, here + by));
+    // The galaxy has much further to go: each pinch carries twice as far there
+    this.close = Math.max(0, Math.min(max, here + (stop === 3 ? by * 2 : by)));
     this.goal = stop + 1;
     this.aim = null;
     this.pace = 0;
     return true;
+  }
+
+  /** All the way into what there is to see at the stop we rest at */
+  dive() {
+    if (!this.look(1e-6)) return;
+    this.close = this.room(this.closeAt);
+    this.gliding = true;
   }
 
   get active() {
@@ -142,7 +153,7 @@ export class Flight {
   step(by: 1 | -1) {
     this.pointer = null;
     // Two presses from the usual view to the closest
-    const stop = Math.max(0, Math.min(2, Math.round(this.goal) - 1));
+    const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
     if (this.look((-by * this.room(stop)) / 2)) return;
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
@@ -207,7 +218,7 @@ export class Flight {
       this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
     }
 
-    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / 90));
+    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / (this.gliding ? 800 : 90)));
     if (Math.abs(this.t - 1 - this.closeAt) >= 1) this.close = this.lens = 0;
 
     if (this.still && this.heading) this.goal = this.t = this.heading === 'out' ? 1 : 0;
