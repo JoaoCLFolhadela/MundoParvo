@@ -196,7 +196,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     /** How far the night lights have come on, 0–1 */
     let dusk = mapNight ? 1 : 0;
     /** How strongly each look of the Earth shows, each 0–1 */
-    const paints = { natural: mapNight ? 0 : 1, clouds: 0, daynight: 0, seasons: 0 };
+    const paints = { natural: 0, clouds: 0, daynight: 0, seasons: 0 };
     /** How far the Earth is drawn back, as last drawn (1 not at all) */
     let drawnBack = 1;
     /** The map below has its night lights on: always, once we have been out here */
@@ -387,7 +387,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (!flight.still) {
         wind += dt;
         seconds += dt / 1000;
-        if (t > THERE && !drag && !live.current.picked && !live.current.ledger && !live.current.station) {
+        // The Earth goes on turning beside its own ledger
+        const reading = live.current.ledger && live.current.ledger !== 'earth';
+        if (t > THERE && !drag && !live.current.picked && !reading && !live.current.station) {
           if (t < 3) spin += dt * 0.00004;
           turning += dt / 1000;
           if (t > 1.5 || !flight.grounded) yaw += dt * 0.00002;
@@ -532,10 +534,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         const fold = 1 - (1 - ramp(0.44, 0.9, t)) ** 1.4;
         // Out of the clouds the Earth fills the view, then keeps shrinking for as long as you zoom out
         const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit * lens;
-        const look = layers.current?.look ?? (mapNight ? 'night' : 'natural');
+        const look = layers.current?.look ?? (mapNight ? 'night' : null);
         const lamps = look === 'night';
         for (const id of ['natural', 'clouds', 'daynight', 'seasons'] as const) {
-          const goal = look === id ? 1 : 0;
+          // With no look picked the atlas turns into the photograph on the way out to the Moon
+          const goal = look ? Number(look === id) : id === 'natural' ? smooth(ramp(0.1, 0.7, deep)) : 0;
           paints[id] += (goal - paints[id]) * (flight.still ? 1 : 1 - Math.exp(-dt / 220));
           if (Math.abs(goal - paints[id]) < 0.005) paints[id] = goal;
         }
