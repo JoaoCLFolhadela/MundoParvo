@@ -584,7 +584,10 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
           if (isEarth) earth.under = z > 0;
         }
         for (const p of world.probes) {
-          const [x, y, z] = view(turned(across, side, p.start + o.seconds * 0.02).map((v) => v * p.far * world.r) as Vec);
+          // Webb goes round the Sun with us, always on our night side; the others round their planet
+          const sunward = planets.find((q) => q.id === 'earth')!.at;
+          const way = p.id === 'webb' ? sunward.map((v) => v / Math.hypot(...sunward)) as Vec : turned(across, side, p.start + o.seconds * 0.02);
+          const [x, y, z] = view(way.map((v) => v * p.far * world.r) as Vec);
           spots.set(p.id, { x: at.x + x * u, y: at.y + y * u, hidden: z < 0 && Math.hypot(x, y) < world.r });
         }
         // Landers and rovers, on the ground of what we are close to

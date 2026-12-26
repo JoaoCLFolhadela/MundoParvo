@@ -38,3 +38,8 @@
 }
 /* Four figures make two even rows */
 .iss-box .sl-tiles { grid-template-columns: repeat(2, 1fr); }
+/* A spacecraft's life, by year */
+.craft-journey { margin: 0; }
+.craft-journey div { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--sp-line); }
+.craft-journey dt { font-family: var(--display); font-weight: 700; color: var(--sp-cyan); }
+.craft-journey dd { margin: 0; }
