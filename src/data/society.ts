@@ -2,7 +2,7 @@ import raw from './society.json';
 import type { CountryProfile, Stat, StatSection } from './types';
 
 /**
- * God mode's society maps (Faith and society tab): what the law says, one group per country rather
+ * God mode's society maps (Society and Faith tabs): what the law says, one group per country rather
  * than a number, so each is painted from its own short list of colours.
  * Snapshot in society.json, gathered from the Wikipedia pages it names.
  * Adding one: a snapshot in society.json and an entry in SOCIETY, then a MAP_MODES line.

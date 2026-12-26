@@ -195,12 +195,6 @@ for (const [iso, s] of Object.entries(births)) {
 }
 add('naturalChange', 'Births minus deaths', 'count', 'Population',
   { name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN' }, natural);
-const medianAge = yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates');
-// The UN series has no EU-27 total, so the EU line is Eurostat's own
-const euMedianAge = (await eurostat('demo_pjanind', 'indic_de=MEDAGEPOP')).EUU;
-if (!euMedianAge) throw new Error('medianAge: no EU line');
-medianAge.EUU = euMedianAge.map(([y, v]) => [y, Math.round(v * 100) / 100]).filter(([y]) => y <= TO);
-add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'), medianAge);
 // The three age groups the ledger's "Age structure" bar is drawn from (`npm run scaffold`)
 const groups = await Promise.all(['SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS'].map(worldBank));
 const age = {};
@@ -254,7 +248,7 @@ eu.energyPerPerson = yearly(use, 'Total energy supply').EUU;
 if (!eu.energyPerPerson) throw new Error('energyPerPerson: no EU line');
 
 // Eurostat's own count where it is a year or more ahead of the world series
-for (const [key, dataset, query] of [['naturalChange', 'demo_gind', 'indic_de=NATGROW'], ['medianAge', 'demo_pjanind', 'indic_de=MEDAGEPOP']]) {
+for (const [key, dataset, query] of [['naturalChange', 'demo_gind', 'indic_de=NATGROW']]) {
   let n = 0;
   for (const [iso, s] of Object.entries(await eurostat(dataset, query))) {
     const [year, v] = s.at(-1) ?? [];
@@ -295,6 +289,7 @@ for (const [key, series, weight] of [
   ['cleanGovernment', snapshot.indicators.cleanGovernment.series, 'population'],
   ['rain', snapshot.indicators.rain.series, 'area'],
   ['temperature', indicators.temperature.series, 'area'],
+  ...['obesity', 'tobacco', 'height', 'hours', 'democracy', 'womenParliament', 'meat'].map((key) => [key, snapshot.indicators[key].series, 'population']),
 ]) {
   eu[key] = euAverage(series, snapshot.indicators[weight].series);
   if (!eu[key].length) throw new Error(`${key}: no EU line`);
