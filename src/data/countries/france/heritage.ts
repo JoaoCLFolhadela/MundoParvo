@@ -47,7 +47,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Notre-Dame_de_Paris,_4_October_2017.jpg'),
       detail: 'The river from the Louvre and Notre-Dame to the Eiffel Tower, with the old islands, bridges and quays. Notre-Dame, begun in 1163, reopened in December 2024 after the 2019 fire.',
       wiki: 'https://en.wikipedia.org/wiki/Paris,_Banks_of_the_Seine',
-      visitors: { count: 8700000, qualifier: 'about', year: '2024', confidence: 'official', covers: 'Louvre', source: { name: 'Louvre', url: 'https://presse.louvre.fr/8-7-million-visitors-to-the-louvre-in-2024' } },
+      visitors: { count: 9000000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'Louvre', source: { name: 'Louvre, via L’Echo touristique', url: 'https://www.lechotouristique.com/article/le-louvre-atteint-9-millions-de-visiteurs-en-2025' } },
     },
     {
       name: 'Reims Cathedral, Palace of Tau and Saint-Remi',
@@ -89,6 +89,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Chambord_Castle_Northwest_facade.jpg'),
       detail: 'A cultural landscape of vineyards, towns and Renaissance châteaux between Sully-sur-Loire and Chalonnes; Chambord was begun in 1519 for François I.',
       wiki: 'https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chambord',
+      visitors: { count: 1220000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'Chambord', source: { name: 'Château de Chambord, via L’Echo touristique', url: 'https://www.lechotouristique.com/article/le-louvre-atteint-9-millions-de-visiteurs-en-2025' } },
     },
     {
       name: 'Pont du Gard',
@@ -99,6 +100,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Pont_du_Gard_BLS.jpg'),
       detail: 'A three-tier Roman aqueduct bridge, 49 m high, built in the first century AD to carry water to Nîmes.',
       wiki: 'https://en.wikipedia.org/wiki/Pont_du_Gard',
+      visitors: { count: 923000, qualifier: 'about', year: '2024', confidence: 'official', source: { name: 'Gard Tourisme', url: 'https://www.protourismegard.com/uploads/2025/07/enquete-de-frequentation-sites-monuments-2024.pdf' } },
     },
   ],
 };

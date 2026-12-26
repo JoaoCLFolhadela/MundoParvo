@@ -24,6 +24,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Комплекс_Мирского_замка.JPG'),
       detail: 'A Gothic castle begun in the early 16th century by the Ilyinich family and later rebuilt in Renaissance and Baroque style by the Radziwiłłs, with five towers and a landscaped park. It stood in ruins after the Napoleonic wars and was restored in the 2000s.',
       wiki: 'https://en.wikipedia.org/wiki/Mir_Castle_Complex',
+      visitors: { count: 405000, qualifier: 'about', year: '2024', confidence: 'estimate', source: { name: 'Hrodna.life, citing BelTA', url: 'https://ru.hrodna.life/2026/05/18/turysty-mirski-zamak/' } },
     },
     {
       name: 'Nesvizh Castle & Radziwiłł complex',

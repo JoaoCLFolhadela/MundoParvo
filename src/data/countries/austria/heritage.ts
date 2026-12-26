@@ -33,6 +33,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Wien_-_Stephansdom_(1).JPG'),
       detail: 'Medieval, baroque and Ringstrasse Vienna around St Stephen\'s Cathedral, the Hofburg and the Opera. Placed on UNESCO\'s danger list in 2017 over a planned high-rise near the Ringstrasse.',
       wiki: 'https://en.wikipedia.org/wiki/Historic_Centre_of_Vienna',
+      visitors: { count: 2129677, year: '2025', confidence: 'estimate', covers: 'Kunsthistorisches Museum', source: { name: 'Wien Kultur', url: 'https://wienkultur.info/wien-besucherzahlen/' } },
     },
     {
       name: 'Historic Centre of Salzburg',
@@ -43,6 +44,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('SalzburgerAltstadt02b.jpg'),
       detail: 'A baroque old town below the Hohensalzburg fortress, once ruled by prince-archbishops. Mozart was born here in 1756.',
       wiki: 'https://en.wikipedia.org/wiki/Salzburg',
+      visitors: { count: 1400000, qualifier: 'over', year: '2025', confidence: 'official', covers: 'Hohensalzburg Fortress', source: { name: 'MeinBezirk', url: 'https://www.meinbezirk.at/salzburg/c-freizeit/2025-war-rekordjahr-fuer-salzburger-burgen_a8035522' } },
     },
     {
       name: 'Hallstatt–Dachstein / Salzkammergut Cultural Landscape',
