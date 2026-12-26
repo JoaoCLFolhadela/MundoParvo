@@ -5,6 +5,8 @@ import { dress } from './dress';
 import graflax from './dishes/graflax.jpg';
 import hangikjot from './dishes/hangikjot.jpg';
 import vinarterta from './dishes/vinarterta.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkBrennivin from './drinks/brennivin.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Iceland',
@@ -51,7 +53,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Vínarterta', detail: 'The "Vienna cake", layers of thin cardamom biscuit with prune filling, a Christmas favourite brought to Canada by Icelandic emigrants', image: vinarterta, imageCredit: 'Navaro, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Brennivín', kind: 'Spirit', detail: 'Caraway schnapps nicknamed \'Black Death\', drunk with fermented shark' },
+      { name: 'Brennivín', kind: 'Spirit', detail: 'Caraway schnapps nicknamed \'Black Death\', drunk with fermented shark', imageCredit: 'No machine-readable author provided. Paglop~commonswiki assu, CC BY 2.5', image: drinkBrennivin },
       { name: 'Jólaöl', kind: 'Soft drink', detail: 'Christmas mix of malt drink and orange soda' },
       { name: 'Coffee', kind: 'Hot drink', detail: 'Icelanders are among the world\'s biggest coffee drinkers' },
     ],

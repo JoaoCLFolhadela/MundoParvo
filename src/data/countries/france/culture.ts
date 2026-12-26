@@ -8,6 +8,7 @@ import brulee from './dishes/creme-brulee.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkChampagne from './drinks/champagne.jpg';
 import drinkCognac from './drinks/cognac.jpg';
+import drinkBordeaux from './drinks/bordeaux.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -49,7 +50,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere', image: drinkChampagne, imageCredit: 'bgvjpe, CC BY 2.0' },
-      { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux' },
+      { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux', imageCredit: 'Tomas e, CC BY-SA 3.0', image: drinkBordeaux },
       { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak', image: drinkCognac, imageCredit: 'Didier Descouens, CC BY-SA 3.0' },
     ],
   },

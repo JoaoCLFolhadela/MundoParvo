@@ -5,6 +5,8 @@ import { dress } from './dress';
 import prsut from './dishes/prsut.jpg';
 import kacamak from './dishes/kacamak.jpg';
 import priganice from './dishes/priganice.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkVranac from './drinks/vranac.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Montenegro',
@@ -51,7 +53,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Priganice', detail: 'Montenegrin fried dough balls, served warm with honey, jam or kajmak; a breakfast and festival treat, especially at village fairs', image: priganice, imageCredit: 'BuhaM, CC BY-SA 4.0' },
     ],
     drinks: [
-      { name: 'Vranac', kind: 'Wine', detail: 'Dark red from the local Vranac grape' },
+      { name: 'Vranac', kind: 'Wine', detail: 'Dark red from the local Vranac grape', imageCredit: 'Wikiarius, CC BY-SA 4.0', image: drinkVranac },
       { name: 'Lozovača', kind: 'Spirit', detail: 'Grape brandy offered to guests' },
       { name: 'Nikšićko', kind: 'Beer', detail: 'Lager brewed in Nikšić since 1896' },
     ],

@@ -165,8 +165,8 @@ async function find(wantedFile, dir) {
       const res = await request(c.thumb, 4000);
       fs.writeFileSync(c.preview, Buffer.from(await res.arrayBuffer()));
     }
-    // Left out of the record when a search failed and nothing turned up, so a rerun tries again
-    if (failed && !list.length) continue;
+    // Nothing found: left out of the record, so a rerun with other queries tries again
+    if (!list.length) continue;
     done[key] = { ...w, list };
     fs.writeFileSync(out, JSON.stringify(done, null, 1));
     console.log(`${key}: ${list.length}`);

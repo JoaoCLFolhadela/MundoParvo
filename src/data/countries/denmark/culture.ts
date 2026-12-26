@@ -7,6 +7,7 @@ import stegtFlaesk from './dishes/stegt-flaesk.jpg';
 import aebleskiver from './dishes/aebleskiver.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkGlogg from './drinks/glogg.jpg';
+import drinkAkvavit from './drinks/akvavit.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Denmark', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json' };
 
@@ -49,7 +50,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Æbleskiver', detail: 'Round, fluffy pancake balls cooked in a special pan and dusted with sugar, served with jam; eaten at Christmas', image: aebleskiver, imageCredit: 'Christian Ursilva, CC BY-SA 4.0' },
     ],
     drinks: [
-      { name: 'Akvavit', kind: 'Spirit', detail: 'Caraway spirit taken as an ice-cold snaps with herring and a skål' },
+      { name: 'Akvavit', kind: 'Spirit', detail: 'Caraway spirit taken as an ice-cold snaps with herring and a skål', imageCredit: 'Alex P. Kok, CC BY-SA 4.0', image: drinkAkvavit },
       { name: 'Gløgg', kind: 'Hot drink', detail: 'Mulled wine with raisins and almonds, the drink of December', image: drinkGlogg, imageCredit: 'Tiia Monto, CC BY-SA 4.0' },
       { name: 'Carlsberg', kind: 'Beer', detail: 'Copenhagen lager; its lab first isolated pure lager yeast in 1883' },
     ],

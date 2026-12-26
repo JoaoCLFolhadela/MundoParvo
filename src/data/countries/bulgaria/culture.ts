@@ -7,6 +7,8 @@ import gyuvech from './dishes/gyuvech.jpg';
 import mekitsa from './dishes/mekitsa.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkMavrud from './drinks/mavrud.jpg';
+import drinkRakia from './drinks/rakia.jpg';
+import drinkAyran from './drinks/ayran.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Bulgaria',
@@ -53,8 +55,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Mekitsa', detail: 'Fried dough puffs eaten warm with jam, honey, white cheese or powdered sugar; a village breakfast that doubles as a sweet', image: mekitsa, imageCredit: 'Biso (Biser Todorov), CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Rakia', kind: 'Spirit', detail: 'Grape or plum brandy, drunk slowly with salad at the start of a meal' },
-      { name: 'Ayran', kind: 'Soft drink', detail: 'Cold salted yoghurt drink, the partner of banitsa at breakfast' },
+      { name: 'Rakia', kind: 'Spirit', detail: 'Grape or plum brandy, drunk slowly with salad at the start of a meal', imageCredit: 'Matti Blume, CC BY-SA 4.0', image: drinkRakia },
+      { name: 'Ayran', kind: 'Soft drink', detail: 'Cold salted yoghurt drink, the partner of banitsa at breakfast', imageCredit: 'E4024, CC BY-SA 4.0', image: drinkAyran },
       { name: 'Mavrud', kind: 'Wine', detail: 'Dark, tannic red from an old grape of the Thracian plain', image: drinkMavrud, imageCredit: 'Petar Milošević, CC BY-SA 3.0' },
     ],
   },

@@ -7,6 +7,7 @@ import zlikrofi from './dishes/zlikrofi.jpg';
 import gibanica from './dishes/gibanica.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkLasko from './drinks/lasko.jpg';
+import drinkCvicek from './drinks/cvicek.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -54,7 +55,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Prekmurska gibanica', detail: 'A layered pastry from the north-east with poppy seeds, walnuts, apples and cottage cheese between thin sheets of dough, topped with soured cream. Often called the national cake, with protected status in the EU', image: gibanica, imageCredit: 'Superchilum, CC BY-SA 4.0' },
     ],
     drinks: [
-      { name: 'Cviček', kind: 'Wine', detail: 'Light red blend from Dolenjska, low in alcohol' },
+      { name: 'Cviček', kind: 'Wine', detail: 'Light red blend from Dolenjska, low in alcohol', imageCredit: 'ModriDirkac, CC0', image: drinkCvicek },
       { name: 'Teran', kind: 'Wine', detail: 'Deep red from the Karst\'s red soil' },
       { name: 'Laško', kind: 'Beer', detail: 'Lager brewed in Laško since 1825', image: drinkLasko, imageCredit: 'Isiwal, CC BY-SA 4.0' },
     ],

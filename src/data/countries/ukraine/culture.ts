@@ -7,6 +7,7 @@ import varenyky from './dishes/varenyky.jpg';
 import kyivCake from './dishes/kyiv-cake.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkNalyvka from './drinks/nalyvka.jpg';
+import drinkHorilka from './drinks/horilka.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Ukraine', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json' };
 
@@ -50,7 +51,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Kyiv cake', detail: 'A layered cake of airy hazelnut meringue and buttercream, created in Kyiv in 1956 at the Karl Marx confectionery factory, now a Roshen product and a classic gift', image: kyivCake, imageCredit: 'Mrnotwo, public domain' },
     ],
     drinks: [
-      { name: 'Horilka', kind: 'Spirit', detail: 'Ukrainian vodka, often with honey and pepper (z pertsem)' },
+      { name: 'Horilka', kind: 'Spirit', detail: 'Ukrainian vodka, often with honey and pepper (z pertsem)', imageCredit: 'Nemiroff, CC BY-SA 2.5', image: drinkHorilka },
       { name: 'Uzvar', kind: 'Soft drink', detail: 'Smoked dried-fruit drink served at Christmas Eve supper' },
       { name: 'Nalyvka', kind: 'Liqueur', detail: 'Sweet home-made fruit liqueur of cherry or plum', image: drinkNalyvka, imageCredit: 'Unknown author, CC BY-SA 3.0' },
     ],

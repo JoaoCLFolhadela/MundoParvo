@@ -8,6 +8,7 @@ import dobos from './dishes/dobos.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkTokaji from './drinks/tokaji.jpg';
 import drinkPalinka from './drinks/palinka.jpg';
+import drinkUnicum from './drinks/unicum.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Hungary', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hu.json' };
 
@@ -53,7 +54,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Tokaji Aszú', kind: 'Wine', detail: 'Golden sweet wine from noble-rot grapes, \'wine of kings, king of wines\'', image: drinkTokaji, imageCredit: 'SzentTamas86, CC BY-SA 4.0' },
       { name: 'Pálinka', kind: 'Spirit', detail: 'Fruit brandy (apricot, plum, pear) protected by EU law', image: drinkPalinka, imageCredit: 'Traumrune, CC BY-SA 3.0' },
-      { name: 'Unicum', kind: 'Liqueur', detail: 'Dark herbal bitter from a 1790 recipe, matured in oak casks' },
+      { name: 'Unicum', kind: 'Liqueur', detail: 'Dark herbal bitter from a 1790 recipe, matured in oak casks', imageCredit: 'Unknown author, CC BY-SA 3.0', image: drinkUnicum },
     ],
   },
   music: [

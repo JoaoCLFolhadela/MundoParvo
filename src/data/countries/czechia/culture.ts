@@ -8,6 +8,7 @@ import frgal from './dishes/frgal.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkBecherovka from './drinks/becherovka.jpg';
 import drinkKofola from './drinks/kofola.jpg';
+import drinkPilsnerUrquell from './drinks/pilsner-urquell.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Czechia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ez.json' };
 
@@ -51,7 +52,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Valašský frgál', detail: 'A huge round pastry from Wallachia in eastern Moravia, topped with poppy seed, plum jam, curd cheese or pear; the best-rated Czech sweet on TasteAtlas and a cousin of the koláč', image: frgal, imageCredit: 'Tombart, CC BY 3.0' },
     ],
     drinks: [
-      { name: 'Pilsner Urquell', kind: 'Beer', detail: 'The first pale lager, brewed in Plzeň since 1842' },
+      { name: 'Pilsner Urquell', kind: 'Beer', detail: 'The first pale lager, brewed in Plzeň since 1842', imageCredit: 'Miguel Andrade, CC0', image: drinkPilsnerUrquell },
       { name: 'Becherovka', kind: 'Liqueur', detail: 'Herbal bitters from Karlovy Vary, its recipe known to two people', image: drinkBecherovka, imageCredit: 'BrokenSphere, CC BY-SA 3.0' },
       { name: 'Kofola', kind: 'Soft drink', detail: 'Herbal cola created in 1960 when Western cola was out of reach', image: drinkKofola, imageCredit: 'Martin Strachoň, CC BY-SA 3.0' },
     ],

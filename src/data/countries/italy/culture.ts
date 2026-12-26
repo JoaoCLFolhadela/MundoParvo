@@ -8,6 +8,7 @@ import tiramisu from './dishes/tiramisu.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkEspresso from './drinks/espresso.jpg';
 import drinkChianti from './drinks/chianti.jpg';
+import drinkLimoncello from './drinks/limoncello.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Italy', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/it.json' };
 
@@ -52,7 +53,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Espresso', kind: 'Hot drink', detail: 'Short strong coffee drunk standing at the bar; Italy made the machine', image: drinkEspresso, imageCredit: 'Lemone, CC BY-SA 4.0' },
       { name: 'Chianti', kind: 'Wine', detail: 'Sangiovese red from the hills of Tuscany', image: drinkChianti, imageCredit: 'giulio nepi, CC BY 2.0' },
-      { name: 'Limoncello', kind: 'Liqueur', detail: 'Lemon peel liqueur from the Amalfi coast, served ice cold' },
+      { name: 'Limoncello', kind: 'Liqueur', detail: 'Lemon peel liqueur from the Amalfi coast, served ice cold', imageCredit: 'Alessio Damato, CC BY-SA 3.0', image: drinkLimoncello },
     ],
   },
   music: [
