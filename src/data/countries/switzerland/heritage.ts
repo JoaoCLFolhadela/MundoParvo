@@ -24,6 +24,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Bern_luftaufnahme.png'),
       detail: 'A medieval town on a loop of the Aare, rebuilt in sandstone after the fire of 1405, with six kilometres of arcades and the Zytglogge clock tower.',
       wiki: 'https://en.wikipedia.org/wiki/Old_City_(Bern)',
+      visitors: { count: 623942, year: '2025', confidence: 'official', covers: 'overnight guests, whole city', source: { name: 'City of Bern, hotel statistics 2025', url: 'https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_sta/stadtberner-hotellerie-2025-weiterhin-ueber-eine-million-logiernaechte' } },
     },
     {
       name: 'Convent of St Gall',

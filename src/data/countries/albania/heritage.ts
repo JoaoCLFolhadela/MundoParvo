@@ -33,6 +33,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Berat_57.jpg'),
       detail: 'The "town of a thousand windows": Ottoman houses stacked up a hillside below a citadel, with Byzantine churches and mosques. Added in 2008 as an extension of the Gjirokastra listing of 2005.',
       wiki: 'https://en.wikipedia.org/wiki/Berat',
+      visitors: { count: 1000000, qualifier: 'over', year: '2026', confidence: 'official', covers: 'whole city, to October', source: { name: 'Municipality of Berat, via Paparaci', url: 'https://paparaci.com/611682/mbi-nje-milion-turiste-ne-berat-per-dhjete-muaj-vjeshta-sjell-ture-degustimi-te-veres/' } },
     },
     {
       name: 'Historic Centre of Gjirokastra',
