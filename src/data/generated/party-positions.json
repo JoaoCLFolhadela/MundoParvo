@@ -2336,6 +2336,34 @@
    ]
   }
  },
+ "XKX": {
+  "parties": {
+   "LVV": [
+    3,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Vet%C3%ABvendosje"
+   ],
+   "PDK": [
+    7,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_of_Kosovo"
+   ],
+   "LDK": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_League_of_Kosovo"
+   ],
+   "AAK": [
+    7,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Alliance_for_the_Future_of_Kosovo"
+   ]
+  }
+ },
  "CHN": {
   "source": {
    "name": "V-Party (V-Dem Institute)",

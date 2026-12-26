@@ -1773,5 +1773,45 @@
    ],
    "url": "https://en.wikipedia.org/wiki/RETE_Movement"
   }
+ },
+ "XKX": {
+  "LVV": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Social democracy",
+    "Democratic socialism",
+    "Albanian nationalism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Vet%C3%ABvendosje"
+  },
+  "PDK": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "National conservatism",
+    "Social conservatism",
+    "Economic liberalism",
+    "Kosovo–Albania unionism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_of_Kosovo"
+  },
+  "LDK": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Social conservatism",
+    "Economic liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_League_of_Kosovo"
+  },
+  "AAK": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "National conservatism",
+    "Economic liberalism",
+    "Kosovo–Albania unionism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Alliance_for_the_Future_of_Kosovo"
+  }
  }
 }

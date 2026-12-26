@@ -31,7 +31,7 @@ export const geography: Geography = {
       intro:
         'A landlocked country on the Pannonian plain and the central Balkans: flat Vojvodina in the north, hills and river valleys in the centre, high mountains in the south and east. The Danube, Sava and Morava make it a crossroads.',
       stats: [
-        { ...shared['Area'], note: 'Includes Kosovo, which Serbia claims but does not govern.' },
+        { ...shared['Area'], note: 'Without Kosovo, which Serbia claims but does not govern.' },
         {
           label: 'Neighbours',
           value: '7 countries',

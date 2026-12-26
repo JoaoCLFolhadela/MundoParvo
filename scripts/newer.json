@@ -94,5 +94,13 @@
       "name": "San Marino Statistics Office, quarterly bulletin, June 2026",
       "url": "https://www.statistica.sm/pub2/StatisticaSM/dam/jcr:206e5eb2-a3d7-42a9-9477-c7663de7827f/Bollettino_202606.pdf"
     }
+  },
+  "cleanGovernment": {
+    "XKX": {
+      "year": 2025,
+      "value": 43,
+      "name": "Transparency International, Corruption Perceptions Index 2025, via Prishtina Insight",
+      "url": "https://prishtinainsight.com/kosovo-marks-a-slight-decline-in-global-corruption-index/"
+    }
   }
 }

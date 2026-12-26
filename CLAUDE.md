@@ -29,7 +29,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 - **Quiz questions**: `data/quiz.ts`, made from the ledgers plus handwritten curiosities (`data/quizFacts.json`). Each has a level worth 5, 10 or 20 (`WORTH` in `data/ranks.ts`); how well known a country is is the `KNOWN` list, so a new well-known country goes there.
 - **Quiz map**: `data/quizMaps.ts` holds the fixed regional frames of "Tap … on the map" (never centred on the answer). A country is asked for only if one frame holds its mainland.
-- **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use.
+- **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use. Kosovo has no code in the map file, so `worldShapes.ts` gives it `983`.
 - **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,night,eez,timezones,stars}.mjs` draw layers ahead of time and must use the same turn.
 - **Colours**: the `fills` memo picks each country's colour for the current mode. `Countries` is the painted layer.
 - **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
