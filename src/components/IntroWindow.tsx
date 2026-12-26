@@ -5,6 +5,7 @@ import compass from '../assets/intro/compass.webp';
 import planet from '../assets/intro/planet.webp';
 import { RankMedal } from './RankMedal';
 import { Sapientia } from './Sapientia';
+import { SwayingEarth } from './SwayingEarth';
 
 /** What the game is, told to a newcomer before their first move (hooks/useIntro). */
 export function IntroWindow({ onClose }: { onClose: () => void }) {
@@ -14,7 +15,12 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop intro-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={box} tabIndex={-1} className="rank-window intro-window panel-inner" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-        <h2 id="intro-title" className="intro-head" aria-label="Mundo Parvo" dangerouslySetInnerHTML={{ __html: wordmark }} />
+        <h2 id="intro-title" className="intro-head" aria-label="Mundo Parvo">
+          <span className="intro-logo">
+            <span dangerouslySetInnerHTML={{ __html: wordmark }} />
+            <SwayingEarth look="ivory" />
+          </span>
+        </h2>
         <div className="intro-body">
           <p className="intro-lede">
             <em>Mundo</em> is world. <em>Parvo</em> is small, or foolish. This is an atlas of our small, foolish world.
