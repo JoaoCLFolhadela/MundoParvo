@@ -587,12 +587,22 @@ code { font-family: ui-monospace, monospace; background: rgba(90,70,50,0.12); pa
   .stat-label { white-space: normal; }
   .trends-window { width: 100vw; height: 100dvh; box-shadow: none; }
   .trend-main { padding: 0.6rem 0.7rem; }
+  /* The whole chart on one screen: it (or the table) fills what is left, with the years below */
+  .trends-body { grid-template-rows: 34% 1fr; }
+  .trend-main > * { flex-shrink: 0; }
+  .trend-main > .trend-chart, .trend-main > .trend-table { flex: 1 1 0; min-height: 170px; max-height: none; }
+  .trend-main > .trend-chart svg { position: absolute; inset: 0; height: 100%; }
+  .trend-main > .chart-controls.range { order: 1; margin: 0.4rem 0 0; }
   .trend-head { flex-direction: column; flex-wrap: nowrap; }
   /* Chart, Table and World ranks share the whole width */
   .trend-head .view-switch { align-self: stretch; }
   .trend-head .view-switch button { flex: 1; padding-block: 0.55rem; font-size: 0.75rem; }
   .panel { top: auto; height: 70%; left: 8px; right: 8px; bottom: 8px; width: auto; }
   .ruler { grid-template-columns: 1fr; }
+}
+/* Short phones: a shorter list, so the chart still fits */
+@media (max-width: 700px) and (max-height: 600px) {
+  .trends-body { grid-template-rows: 24% 1fr; }
 }
 
 /* ---------- Layers: glance card, headlines, folds ---------- */
