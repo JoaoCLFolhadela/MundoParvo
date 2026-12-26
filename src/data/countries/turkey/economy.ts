@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. Germany is the largest buyer of Turkish goods.' },
 { ...shared['Public debt'], note: 'Gross general government debt as measured by the IMF.' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'BB- (Fitch)', year: '2026', note: 'Three steps below investment grade. Affirmed with a stable outlook in July 2026.', confidence: 'official', source: { name: 'Hürriyet Daily News: Fitch affirms BB- rating', url: 'https://www.hurriyetdailynews.com/fitch-affirms-turkiyes-bb-rating-with-stable-outlook-224514' } },
+{ label: 'Credit rating', value: 'BB−', year: '2026', note: 'Fitch’s grade, three steps below investment grade. Affirmed with a stable outlook in July 2026.', confidence: 'official', source: { name: 'Hürriyet Daily News: Fitch affirms BB- rating', url: 'https://www.hurriyetdailynews.com/fitch-affirms-turkiyes-bb-rating-with-stable-outlook-224514' } },
 { label: 'Currency', value: 'Turkish lira', note: 'Six zeros were cut from the old lira in 2005. Key interest rate 36% (December 2026). Converted at 44.58 lira per euro, the 2025 average used across this atlas; the lira has weakened since.', confidence: 'official', source: { name: 'Turkish Minute: central bank holds rate at 36%', url: 'https://www.turkishminute.com/2026/12/10/turkeys-central-bank-holds-key-interest-rate-at-36-percent/' } }
 ] },
 { title: 'Spending', stats: [

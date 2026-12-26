@@ -18,7 +18,7 @@ export const culture: Culture = {
         confidence: 'official',
         source: { name: 'INSTAT, Census of Population and Housing 2023, main results', url: 'https://www.instat.gov.al/media/14303/cens-2023.pdf' },
       },
-      { label: 'National day', value: '28 November, Independence Day', note: 'Marks the 1912 declaration of independence in Vlorë by Ismail Qemali. Liberation Day (29 November) follows, a second holiday for the end of German occupation in 1944.', confidence: 'official' },
+      { label: 'National day', value: '28 November', note: 'Marks the 1912 declaration of independence (Independence Day) in Vlorë by Ismail Qemali. Liberation Day (29 November) follows, a second holiday for the end of German occupation in 1944.', confidence: 'official' },
       {
         label: 'UNESCO World Heritage sites',
         value: '4',

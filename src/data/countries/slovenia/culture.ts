@@ -14,7 +14,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Slovene; Italian and Hungarian locally',
+        value: 'Slovene, Italian, Hungarian',
         note: 'Slovene is the only national language, and Italian and Hungarian are co-official in the municipalities where those minorities live. Mother tongues in the 2002 census: Slovene 87.7%, Croatian 2.8%, Serbo-Croatian 1.8%, Bosnian 1.6%, Serbian 1.6%, Hungarian 0.4%, Italian 0.2%. Slovene keeps a dual number for two things and has many dialects.',
         confidence: 'estimate',
         source: { name: 'CIA World Factbook (final edition, Jan 2026)', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/si.json' },

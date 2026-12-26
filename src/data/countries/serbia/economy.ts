@@ -52,7 +52,7 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'BB+ (Fitch)',
+        value: 'BB+',
         year: '2026',
         confidence: 'official',
         note: 'Fitch BB+ with a positive outlook (affirmed July 2026). S&P rates Serbia BBB\u2212 (investment grade, stable, since October 2024); Moody\u2019s Ba2, stable (confirmed March 2026). The agencies split on the investment-grade line.',

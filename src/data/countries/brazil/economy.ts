@@ -15,7 +15,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. China is the largest buyer of Brazilian goods.' },
 { ...shared['Public debt'], note: 'Brazil\'s central bank counts it differently and gets a lower figure.' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'BB (S&P)', year: '2023', note: 'Two steps below investment grade. Raised from BB− in December 2023.', confidence: 'official', source: { name: 'S&P Global Ratings, via Diário do Comércio', url: 'https://diariodocomercio.com.br/economia/sp-global-melhora-rating-do-brasil' } },
+{ label: 'Credit rating', value: 'BB', year: '2023', note: 'Two steps below investment grade. S&P raised it from BB− in December 2023.', confidence: 'official', source: { name: 'S&P Global Ratings, via Diário do Comércio', url: 'https://diariodocomercio.com.br/economia/sp-global-melhora-rating-do-brasil' } },
 { label: 'Currency', value: 'Real', note: `Introduced in 1994 to end very high inflation. Key rate 13.75% (December 2026). ${FX}`, confidence: 'official', source: { name: 'Banco Central do Brasil: Copom', url: 'https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf' } },
 ] },
 { title: 'Spending', stats: [

@@ -50,7 +50,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'The state ran on an extended budget through much of the political turmoil of 2025–26.' },
       {
         label: 'Credit rating',
-        value: 'BBB+ (positive)',
+        value: 'BBB+',
         year: '2026',
         confidence: 'official',
         note: 'Fitch kept BBB+ and moved the outlook to positive in September 2026, citing lower political risk after the election and the benefits of euro membership. S&P also has BBB+ (positive); Moody’s is one step below the A category (grade not checked).',
