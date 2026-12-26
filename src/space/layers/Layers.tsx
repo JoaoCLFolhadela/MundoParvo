@@ -28,7 +28,8 @@ export interface LayersHandle {
   /** A card of ours is up */
   readonly open: boolean;
   /** The globe itself draws this */
-  readonly look: Look;
+  /** The look picked from the menu, or null while the game chooses: the atlas up close, the photograph with the Moon */
+  readonly look: Look | null;
   /** The month the seasons show, moved on if they are playing: 0 is January, 11 December */
   month(dt: number): number;
 }
@@ -101,7 +102,10 @@ interface Props {
 
 export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   const [on, setOn] = useState<Partial<Record<Id, boolean>>>({ sats: true });
-  const [look, setLook] = useState<Look>(night ? 'night' : 'natural');
+  const [chosen, setLook] = useState<Look | null>(night ? 'night' : null);
+  /** Whether we have moved out from the Earth alone towards the Moon */
+  const [away, setAway] = useState(false);
+  const look = chosen ?? (away ? 'natural' : 'atlas');
   /** The group whose list is up */
   const [open, setOpen] = useState<string | null>(null);
   const dock = useRef<HTMLDivElement>(null);
@@ -123,9 +127,9 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   const linesAt = useRef<HTMLCanvasElement>(null);
   const pins = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const live = useRef({ on, only, look, open: false });
+  const live = useRef({ on, only, look: chosen, open: false });
   useEffect(() => {
-    live.current = { on, only, look, open: !!card && !busy };
+    live.current = { on, only, look: chosen, open: !!card && !busy };
   });
   useEffect(() => () => window.clearTimeout(hold.current.timer), []);
 
@@ -178,6 +182,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     draw(look) {
       const { on, only } = live.current;
       const { w, h, shown, close } = look;
+      setAway(close < 0.5);
       const s = state.current;
       const lines = linesAt.current!;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -189,7 +194,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       const g = lines.getContext('2d')!;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
-      if (shown && (on.belts || on.shield)) drawShields(g, look, { belts: on.belts ? shown : 0, shield: on.shield ? shown : 0 });
+      if (shown && (on.belts || on.shield)) drawShields(g, look, { belts: on.belts ? shown : 0, shield: on.shield ? shown : 0 }, close);
       if (shown && on.aurora) drawAurora(g, look, shown);
 
       const wanted = shown > 0 && !!(on.sats || on.junk);

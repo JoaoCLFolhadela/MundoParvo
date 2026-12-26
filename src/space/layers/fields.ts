@@ -33,7 +33,7 @@ export function see(view: View, lon: number, lat: number, high = 1): V {
 export const sunAbove = (w: number, h: number) => h > w * 1.15;
 
 /** The shield and the belts, centred on the Earth with the magnetic axis as it now leans on screen */
-export function drawShields(g: CanvasRenderingContext2D, view: View, show: { belts: number; shield: number }) {
+export function drawShields(g: CanvasRenderingContext2D, view: View, show: { belts: number; shield: number }, close: number) {
   const { x, y, radius: r, seconds, w, h } = view;
   const [nx, ny] = see(view, POLE[0], POLE[1]);
   const lean = Math.atan2(nx, ny);
@@ -114,35 +114,87 @@ export function drawShields(g: CanvasRenderingContext2D, view: View, show: { bel
     }
   }
 
+  // Up close the belts are a slice, which reads at a glance; further out, with the Moon, the whole rings
+  if (show.belts && close > 0) sliceBelts(g, view, show.belts * close, above ? lean - Math.PI / 2 : lean);
   g.restore();
 
-  if (show.belts) drawBelts(g, view, show.belts);
+  if (show.belts && close < 1) drawBelts(g, view, show.belts * (1 - close));
   if (show.shield) drawSun(g, view, show.shield);
 }
 
-/** Where the wind comes from: the Sun, just off the edge of the screen, level with the Earth */
-function drawSun(g: CanvasRenderingContext2D, { x, y, w, h }: View, shown: number) {
+/**
+ * Where the wind comes from. The Sun is 109 times as wide as the Earth, far too big to fit, so only the edge of it
+ * shows at the side of the screen: a curve so wide that it is nearly straight.
+ */
+function drawSun(g: CanvasRenderingContext2D, { y, x, w, h }: View, shown: number) {
   const above = sunAbove(w, h);
-  // Under the back button on a tall screen
-  const [sx, sy] = above ? [x, 0] : [0, y];
+  const across = above ? w : h;
+  const radius = across * 1.1;
+  /** How far it reaches into the screen */
+  const reach = above ? 58 : Math.min(72, w * 0.06);
+  const [sx, sy] = above ? [x, reach - radius] : [reach - radius, y];
   g.save();
   g.globalAlpha = shown;
-  const glow = g.createRadialGradient(sx, sy, 0, sx, sy, 74);
+  const glow = g.createRadialGradient(sx, sy, radius - reach, sx, sy, radius + 54);
+  const edge = reach / (reach + 54);
   glow.addColorStop(0, '#fff6da');
-  glow.addColorStop(0.32, '#ffd27a');
-  glow.addColorStop(0.4, 'rgba(255,170,70,.45)');
+  glow.addColorStop(edge * 0.8, '#ffd27a');
+  glow.addColorStop(edge, '#ff9f3c');
+  glow.addColorStop(edge + 0.03, 'rgba(255,160,65,.42)');
   glow.addColorStop(1, 'rgba(255,150,60,0)');
   g.fillStyle = glow;
   g.beginPath();
-  g.arc(sx, sy, 74, 0, TAU);
+  g.arc(sx, sy, radius + 54, 0, TAU);
   g.fill();
   g.font = '600 15px "EB Garamond", serif';
   g.fillStyle = '#ffdfa8';
   g.textAlign = above ? 'center' : 'left';
-  if (above) g.fillText('The Sun and its wind', sx, 94);
+  if (above) g.fillText('The Sun and its wind', sx, reach + 74);
   else {
-    g.fillText('The Sun', 8, sy + 92);
-    g.fillText('and its wind', 8, sy + 108);
+    g.fillText('The Sun', reach + 14, sy - 4);
+    g.fillText('and its wind', reach + 14, sy + 14);
+  }
+  g.restore();
+}
+
+/** The belts cut through, one crescent each side between two field lines. Drawn about the Earth's middle, leaned by `lean` */
+function sliceBelts(g: CanvasRenderingContext2D, { radius: r, seconds }: View, shown: number, lean: number) {
+  g.save();
+  g.rotate(lean);
+  // Pointed where it comes down towards the poles
+  const shell = (side: number, far: number, back: boolean) => {
+    // As high in latitude as the line goes before it reaches the air
+    const end = Math.acos(Math.sqrt(1.05 / far));
+    for (let i = 0; i <= 24; i++) {
+      const lat = (back ? 1 - i / 12 : i / 12 - 1) * end;
+      const c = Math.cos(lat);
+      g.lineTo(side * far * c ** 3 * r, -far * c * c * Math.sin(lat) * r);
+    }
+  };
+  const random = seeded(23);
+  for (const [from, to, rgb, dot] of [[1.2, 2.9, '255,110,90', '#ffb0a0'], [3.6, 7, '185,125,255', '#dcc2ff']] as const) {
+    for (const side of [1, -1]) {
+      g.globalAlpha = shown;
+      g.fillStyle = `rgba(${rgb},.052)`;
+      // Thickest in the middle, fading out at both edges
+      for (let step = 0; step < 9; step++) {
+        const inset = ((to - from) / 2) * (step / 10);
+        g.beginPath();
+        shell(side, from + inset, false);
+        shell(side, to - inset, true);
+        g.closePath();
+        g.fill();
+      }
+      g.fillStyle = dot;
+      for (let i = 0; i < 130; i++) {
+        // Trapped particles bounce from north to south and back
+        const lat = 34 * DEG * Math.sin(random() * TAU + seconds * (0.7 + random() * 0.8));
+        const far = from + (to - from) * (0.15 + random() * 0.7);
+        const c = Math.cos(lat);
+        g.globalAlpha = shown * 0.75;
+        g.fillRect(side * far * c ** 3 * r - 0.8, -far * c * c * Math.sin(lat) * r - 0.8, 1.6, 1.6);
+      }
+    }
   }
   g.restore();
 }
