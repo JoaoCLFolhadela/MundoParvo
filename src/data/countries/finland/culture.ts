@@ -21,7 +21,7 @@ export const culture: Culture = {
         confidence: 'official',
         source: { name: 'CIA World Factbook (final edition, Jan 2026)', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fi.json' },
       },
-      { label: 'National day', value: '6 December, Independence Day', note: 'Marks the 1917 declaration of independence from Russia. Families light two blue-and-white candles in the window and the president hosts a reception at the Presidential Palace.', confidence: 'official' },
+      { label: 'National day', value: '6 December', note: 'Marks the 1917 declaration of independence (Independence Day) from Russia. Families light two blue-and-white candles in the window and the president hosts a reception at the Presidential Palace.', confidence: 'official' },
       {
         label: 'UNESCO World Heritage sites',
         value: '8',

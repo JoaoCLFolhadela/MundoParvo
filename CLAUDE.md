@@ -20,7 +20,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 - `levels.ts` holds what is at each stop, `bodies.ts` what is around each planet (moons, spacecraft, landing places). What a zoom in goes to is the `Focus`, chosen in `SpaceView`; pressing a planet or moon flies straight to its close-up.
 - Drawing: `globe.ts` (Earth, and its night lights), `ball.ts` (other planets and moons, surfaces in `maps/`, tiny copies in `maps/far/`; the Solar System view draws its planets with it and `globe.ts` too, so nothing changes look on the way in), `cosmos.ts` (everything between), `galaxy3d.ts` (our galaxy in 3D with the black hole to dive into at the Milky Way stop, `npm run dev` + `/galaxy.html` shows it alone; `cosmos.ts` keeps a flat one for devices without WebGL2 and takes its arm shape), `light.ts` (oldest light), `clouds.ts`, `orbits.ts` + `craft.ts` (spacecraft near the Earth). No 3D library.
 - What can be switched on around the Earth is in `layers/`: `data.ts` (figures and cards), `dots.ts` (satellites and junk), `fields.ts` (belts, magnetic field, auroras), `Layers.tsx` (a seal dock like the map's, one seal per group and several layers on at once, plus the pins; spaceports and telescopes come from `landmarks.ts`). Shown only at the Earth itself (`atEarth`).
-- **World ledgers** (`ledger/`): a planet's or the Moon's counterpart of the country ledger, opened by pressing the planet, and by zooming in on it except on phones; only Mars so far. Overview plus Geography, Life, Satellites, Exploration, Stories. `WorldLedger.tsx` is the panel, `Blocks.tsx` the block kinds of `types.ts`, `planets.ts` the six figures and ranks for all eight, `habitability.ts` our own score (`Life.tsx` draws it; that it is ours is said only in Sources). As with countries, charts and comparisons with other worlds live in `PlanetWindow.tsx`, never in the ledger, and sentences open on a press, `worlds/<id>.ts` the content, `photos/<id>/` public domain photos (a `Photo` without `src` is a placeholder). To add one: its `worlds/` file and its id in `LEDGERS` in `SpaceView.tsx`; the Moon also needs overview tiles of its own.
+- **World ledgers** (`ledger/`): a planet's or the Moon's counterpart of the country ledger, opened by pressing the planet, and by zooming in on it except on phones; only Mars so far. Overview plus Geography, Life, Satellites, Exploration, Stories. `WorldLedger.tsx` is the panel, `Blocks.tsx` the block kinds of `types.ts`, `planets.ts` the six figures and ranks for all eight, `habitability.ts` our own score (`Life.tsx` draws it; that it is ours is said only in Sources). As with countries, charts and comparisons with other worlds live in `PlanetWindow.tsx`, never in the ledger, and sentences open on a press, `worlds/<id>.ts` the content, `photos/<id>/` public domain photos (a `Photo` without `src` shows nothing yet). To add one: its `worlds/` file and its id in `LEDGERS` in `SpaceView.tsx`; the Moon also needs overview tiles of its own.
 - Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
 
 ## World map (`components/WorldMap.tsx`)
@@ -38,7 +38,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
 
 **Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:
-- World Bank/IMF series: `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest.
+- World Bank/IMF series: `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest. Countries it lacks are filled by `scripts/second-sources.mjs` + `found.json`; give a new stat a range in `plausible.mjs`.
 - Hand-collected totals: `data/trivia.ts` + `trivia.json`.
 - One group per country (e.g. death penalty): `data/society.ts` + `society.json`. These also appear in the ledger's Society tab under Rights.
 
@@ -56,7 +56,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 | Land (`geography`) | `GeographyView` (`ClimateChart`) | `geography.ts` |
 | Culture | `CultureView` | `culture.ts`, `heritage.ts`, `dress.ts` |
 
-`Section` and `StatRow` draw most rows. A pop-up opened by a press closes on a press elsewhere (`hooks/useTapAway.ts`), so only one is up at a time. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
+`Section` and `StatRow` draw most rows. A pop-up opened by a press closes on a press elsewhere (`hooks/useTapAway.ts`), so only one is up at a time. One hung inside the ledger (`role="tooltip"`) also spreads `popPlacement` (`hooks/placePop.ts`), so it is never cut off by the ledger's edge. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
 
@@ -83,6 +83,7 @@ Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Thre
 - Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
 - Sources show in the Sources view or Settings, not inline, unless the data licence requires it.
 - Unverified rankings are hidden (`ranking.hidden`), not shown.
+- A stat's one-line definition lives in `data/definitions.ts`, keyed by the row's name, and shows from that name (`components/Term.tsx`) in the ledger, overview and Trends. A new row gets one unless the name says it all.
 - Don't repeat a figure or phrase that is already nearby. Keep it simple: extra depth is opt-in.
 - Original art only; grand-strategy atlas look, not a tech site. It must work on a phone.
 

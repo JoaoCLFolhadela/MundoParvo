@@ -128,12 +128,26 @@ So one ranking can mix sources and years, and every country is ranked on its lat
 figures are added by the fetch scripts; newer national ones are typed in `scripts/newer.json` and drop out
 by themselves once a series catches up. A country the main series lacks is filled the same way (`FILLS` in
 `fetch-indicators.mjs`, `fill` in `fetch-trends.mjs`).
+A figure that is plainly wrong is left out by year in `DROPPED` in `scripts/newer.mjs`, so a refresh doesn't
+bring it back; one worked out from two good series in its place goes in `WORKED_OUT`.
 
 Exceptions (Dec 2026):
 
 - Net migration and born abroad are Eurostat's: the UN's worldwide figures differ widely from official counts.
   They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
 - GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
+
+### Filling gaps
+
+A country the main series lacks takes the newest figure of the same measure from a second source
+(`scripts/second-sources.mjs`, run by the fetch scripts): Our World in Data, the IMF, the figures in
+`scripts/found.json`, then the CIA World Factbook's final edition. `found.json` holds what was looked up by
+hand or by an agent, with year, source and link: only the publisher or an official body, never an
+aggregator, and never a different measure (central government debt for general government, say). Europe-only
+stats stay Europe-only. A main source that catches up replaces a filled figure by itself.
+
+`npm run numbers` lists figures that look impossible (`scripts/plausible.mjs`) and what is still missing; the
+weekly refresh puts both in its pull request. The refresh cannot search the web, so ask an agent to.
 
 ### EU lines
 

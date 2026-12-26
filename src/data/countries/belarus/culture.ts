@@ -15,8 +15,8 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Belarusian and Russian (both official)',
-        note: 'In the 2019 census, 71.4% said they speak Russian at home and 26% Belarusian (Factbook). Belarusian is the older national language but Russian dominates daily life, media and schools. Small Polish- and Ukrainian-speaking minorities exist.',
+        value: 'Belarusian, Russian',
+        note: 'In the 2019 census, 71.4% said they speak Russian at home and 26% Belarusian (Factbook). Belarusian is the older national language but Russian dominates daily life, media and schools. Small Polish- and Ukrainian-speaking minorities exist. Both are official.',
         confidence: 'official',
         source: { name: 'CIA World Factbook, Belarus (final edition, Jan 2026)', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json' },
       },

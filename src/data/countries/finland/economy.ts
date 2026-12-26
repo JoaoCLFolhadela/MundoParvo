@@ -52,10 +52,10 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'Above the EU deficit limit of 3%, so Finland is under the excessive deficit procedure.' },
       {
         label: 'Credit rating',
-        value: 'AA+ (S&P), Aa1 (Moody\'s), AA (Fitch)',
+        value: 'AA+',
         year: '2026',
         confidence: 'official',
-        note: 'Moody\'s moved the outlook to negative on 11 December 2026 and S&P has held a negative outlook since April 2026; Fitch is stable at AA after a downgrade from AA+.',
+        note: 'S&P, with a negative outlook since April 2026. Moody’s rates it Aa1 and turned negative on 11 December 2026; Fitch is stable at AA after a downgrade from AA+.',
         source: TREASURY,
       },
       {

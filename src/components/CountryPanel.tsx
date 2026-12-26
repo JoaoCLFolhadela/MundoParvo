@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
-import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { formatValue, latest, latestRank, type IndicatorKey, type Point } from '../data/indicators';
 import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -19,6 +19,8 @@ import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { Tip } from './Tip';
+import { Term } from './Term';
+import { DEFINITIONS, definitionOf } from '../data/definitions';
 import { hasFigure } from '../data/microstates';
 import { useUncounted } from '../hooks/useUncounted';
 import { ReligionToken } from './ReligionIcons';
@@ -26,6 +28,7 @@ import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
 import { isLandlocked, realmOf, seaZoneRank, useSeaZones } from '../data/eez';
 import { useSheetDrag } from '../hooks/useSheetDrag';
+import { popPlacement } from '../hooks/placePop';
 import { useTapAway } from '../hooks/useTapAway';
 import type { LedgerTab } from '../hooks/useCountryLink';
 import { ShareButton } from './ShareButton';
@@ -35,6 +38,8 @@ import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
+/** Opens the Trends window on one figure */
+const OpenTrends = createContext<(key: IndicatorKey) => void>(() => {});
 
 type Tab = LedgerTab;
 
@@ -71,7 +76,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
         /* A row with no figure has no source to grade */
         : stat.value === 'No comparable figure' ? <span aria-hidden />
         : <SourceDot c={stat.confidence} label={stat.label} />}
-      <span className="stat-label">{stat.label}</span>
+      <span className="stat-label"><Term text={DEFINITIONS[stat.label]}>{stat.label}</Term></span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
     </div>
   );
@@ -108,7 +113,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className="share">
-      <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
+      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
@@ -161,7 +166,7 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   return (
     <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`}>
       {side ? (
-        <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
+        <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       ) : (
         <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <SourceDot c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
@@ -370,6 +375,7 @@ function LeaderCard({ leader, detail }: { leader: Leader; detail?: string }) {
       ref={ref}
       className={`leader${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
@@ -737,7 +743,7 @@ function GeographyView({ country }: { country: CountryProfile }) {
 const km2 = (n: number) => `${Math.round(n).toLocaleString('en')} km²`;
 
 /** Overview card for land and sea zone together; opening it shows each part with its own rank. The parts add up to the total. */
-function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?: Stat; name: string; open: boolean; onToggle: () => void }) {
+function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat; open: boolean; onToggle: () => void }) {
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
   const zones = useSeaZones();
@@ -753,7 +759,7 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
-        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className="tile-label"><Term text={DEFINITIONS.Realm} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className="tile-value">{value}</span>
           {realm?.rank && <RankLaurel rank={realm.rank.rank} of={realm.rank.of} />}
@@ -763,8 +769,8 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
         <dl className="realm-parts">
           <div><dt>Land</dt><dd>{km2(land)}</dd><RankTag indicator="area" /></div>
           {realm.overseas > 0 && <div><dt>Territories</dt><dd>{km2(realm.overseas)}</dd></div>}
-          <div title={isLandlocked(iso3) ? undefined : `The sea up to 200 nautical miles off its coasts, where ${name} alone may fish, drill and mine`}>
-            <dt>Sea zone</dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
+          <div>
+            <dt><Term text={DEFINITIONS['Sea zone']}>Sea zone</Term></dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
             {sea && <RankLaurel rank={sea.rank} of={sea.of} />}
           </div>
           {/* Where the land is the whole realm, its own row has the figure already */}
@@ -776,21 +782,13 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
-/** Change on the previous year: % for money and counts, plain points for rates and indexes. */
-function changeText(points: Point[], unit: Unit) {
+/** Change on the previous year, in per cent: every figure charted here is a positive amount. */
+function changeText(points: Point[]) {
   if (points.length < 2) return null;
-  const [y1, v1] = points[points.length - 1];
-  const [y0, v0] = points[points.length - 2];
-  const d = v1 - v0;
-  const sign = d >= 0 ? '+' : '−';
-  const abs = Math.abs(d);
-  const text =
-    unit === 'eur' || unit === 'count' ? `${sign}${((abs / Math.abs(v0)) * 100).toFixed(1)}%`
-    : unit === 'index' ? `${sign}${abs.toFixed(3)}`
-    : unit === 'score' ? `${sign}${abs.toFixed(2)} pts`
-    : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
-    : `${sign}${abs.toFixed(1)} pts`;
-  return { text, up: d >= 0, since: y0, year: y1 };
+  const v1 = points[points.length - 1][1];
+  const v0 = points[points.length - 2][1];
+  const up = v1 >= v0;
+  return { text: `${up ? '+' : '−'}${((Math.abs(v1 - v0) / v0) * 100).toFixed(1)}%`, up };
 }
 
 const OVERVIEW: { key: IndicatorKey; label: string }[] = [
@@ -804,7 +802,7 @@ const OVERVIEW: { key: IndicatorKey; label: string }[] = [
 
 /**
  * Overview card: the ledger's own figure where it has one (national sources), else the world series.
- * Clicking shows a 15-year sparkline and the change on the previous year.
+ * Clicking shows a 15-year sparkline, which opens the Trends window on this figure, and the change on the previous year.
  */
 function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; label: string; stat?: Stat; open: boolean; onToggle: () => void }) {
   const iso3 = useContext(CountryCode);
@@ -813,29 +811,29 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const series = ind?.series[iso3] ?? [];
   const last = series[series.length - 1];
   const money = useMoney();
+  const openTrends = useContext(OpenTrends);
   const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
-  const change = ind ? changeText(series, ind.unit) : null;
+  const change = ind ? changeText(series) : null;
   const short = roundFigure(k, brief(value));
+  const definition = definitionOf(k, label);
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
-        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className="tile-label"><Term text={definition} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className={`tile-value${short.length > 14 ? ' long' : ''}`}>{short}</span>
           {ind && <RankTag indicator={k} />}
         </span>
       </button>
       {open && ind && (
-        <div className="tile-more">
+        <button className="tile-more" onClick={() => openTrends(k)} aria-label={`Open the ${label} trend`}>
           <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
           {change && (
             <span className={`tile-change ${change.up ? 'up' : 'down'}`}>
-              {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
+              {change.up ? '▲' : '▼'} {change.text}
             </span>
           )}
-          {/* The figure in full, where the card rounds it */}
-          {last && <small className="tile-src">{short === brief(value) ? last[0] : `${brief(value)} · ${last[0]}`}</small>}
-        </div>
+        </button>
       )}
     </div>
   );
@@ -846,6 +844,9 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
   const [open, setOpen] = useState<IndicatorKey | null>(null);
   const all = ledgerStats(country);
   const byLabel = (l: string) => all.find((s) => s.label === l);
+  const data = useIndicators();
+  // A card with no figure from either side (Monaco has no human development index) is left out, not shown empty
+  const shown = OVERVIEW.filter((o) => !data || o.key === 'area' || all.some((s) => s.indicator === o.key) || data.indicators[o.key]?.series[country.iso3]?.length);
   const p = country.politics;
   const facts: [string, string][] = [
     ['Capital', country.capital],
@@ -857,13 +858,13 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
     <>
       <div className="headlines">
         <div className="tiles">
-          {OVERVIEW.map((o) => {
+          {shown.map((o) => {
             const card = {
               label: o.label, stat: all.find((s) => s.indicator === o.key),
               open: open === o.key, onToggle: () => setOpen(open === o.key ? null : o.key),
             };
             return o.key === 'area'
-              ? <RealmCard key={o.key} name={country.name} {...card} />
+              ? <RealmCard key={o.key} {...card} />
               : <OverviewCard key={o.key} k={o.key} {...card} />;
           })}
         </div>
@@ -894,7 +895,8 @@ interface Props {
   tab: LedgerTab | null;
   onTab: (tab: LedgerTab | null) => void;
   onClose: () => void;
-  onOpenTrends: () => void;
+  /** Opens the Trends window, on one figure if named */
+  onOpenTrends: (key?: IndicatorKey) => void;
 }
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
@@ -908,6 +910,7 @@ function NoteTag({ icon, value, detail, label }: { icon: string; value: string; 
       ref={ref}
       className={`note-tag${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       role="button"
       aria-expanded={open}
       aria-label={label}
@@ -1034,7 +1037,7 @@ export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, o
         {(country || fact) && (
           <div className="head-actions">
             {country && (
-              <button className="trends-btn" onClick={onOpenTrends}>
+              <button className="trends-btn" onClick={() => onOpenTrends()}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
                 <span className="trends-open">Open </span>trends &amp; world ranks
               </button>
@@ -1073,7 +1076,11 @@ export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, o
             <CountryCode.Provider value={country.iso3}>
               <div className="ledger" ref={ledgerRef} onScroll={place} key={(sources ? 'sources' : tab ?? 'overview') + modeKey + id}>
                 {sources && <SourcesView country={country} tab={tab} onClose={() => setSources(false)} />}
-                {!sources && tab === null && <OverviewView country={country} id={id} />}
+                {!sources && tab === null && (
+                  <OpenTrends.Provider value={onOpenTrends}>
+                    <OverviewView country={country} id={id} />
+                  </OpenTrends.Provider>
+                )}
                 {!sources && tab === 'economy' && (
                   <>
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}

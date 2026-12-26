@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. China is the largest single buyer.' },
 { ...shared['Public debt'], note: 'Gross general government debt as measured by the IMF.' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'BB+ (S&P)', year: '2026', note: 'Foreign-currency rating, one step below investment grade, after an upgrade in November 2026. The rand rating is investment grade.', confidence: 'official', source: { name: 'South African government: response to S&P rating action', url: 'https://www.gov.za/news/media-statements/government%E2%80%99s-response-rating-action-sp-global-ratings-28-nov-2026' } },
+{ label: 'Credit rating', value: 'BB+', year: '2026', note: 'S&P foreign-currency rating, one step below investment grade, after an upgrade in November 2026. The rand rating is investment grade.', confidence: 'official', source: { name: 'South African government: response to S&P rating action', url: 'https://www.gov.za/news/media-statements/government%E2%80%99s-response-rating-action-sp-global-ratings-28-nov-2026' } },
 { label: 'Currency', value: 'Rand', note: 'Introduced in 1961. Also used in Lesotho, Eswatini and Namibia alongside their own money. Converted at 20.21 rand per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Wikipedia: South African rand', url: 'https://en.wikipedia.org/wiki/South_African_rand' } },
 ] },
 { title: 'Spending', stats: [

@@ -3,16 +3,12 @@ import type { Block, Item, Photo } from './types';
 
 const num = (v: number) => v.toLocaleString('en-GB');
 
-/** A photo, or a frame saying what belongs there */
+/** A photo. One still waiting for its file (no `src`) shows nothing, rather than an empty frame */
 export function Picture({ photo, className = '' }: { photo: Photo; className?: string }) {
+  if (!photo.src) return null;
   return (
-    <figure className={`sl-photo ${className}${photo.src ? '' : ' empty'}`}>
-      {photo.src ? <img src={photo.src} alt={photo.alt} loading="lazy" /> : (
-        <span>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M3 7h4l2-2h6l2 2h4v12H3zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" /></svg>
-          {photo.alt}
-        </span>
-      )}
+    <figure className={`sl-photo ${className}`}>
+      <img src={photo.src} alt={photo.alt} loading="lazy" />
       {photo.credit && <figcaption>{photo.credit}</figcaption>}
     </figure>
   );
@@ -22,7 +18,7 @@ export function Picture({ photo, className = '' }: { photo: Photo; className?: s
 function Items({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <ul className={items.some((i) => i.photo) ? 'sl-items photos' : 'sl-items'}>
+    <ul className={items.some((i) => i.photo?.src) ? 'sl-items photos' : 'sl-items'}>
       {items.map((i) => (
         <li key={i.name}>
           {i.photo && <Picture photo={i.photo} />}

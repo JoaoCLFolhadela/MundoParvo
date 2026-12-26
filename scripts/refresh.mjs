@@ -204,6 +204,8 @@ for (const folder of folders) {
 const check = node(['scripts/check-ledgers.mjs']);
 const gaps = node(['scripts/data-gaps.mjs']);
 if (gaps.status !== 0) failed.push('gaps report: could not be written');
+const numbers = node(['scripts/check-numbers.mjs']);
+if (numbers.status !== 0) failed.push('number check: could not be run');
 const undatedGaps = (t) => t?.replace(/on \d{4}-\d{2}-\d{2}/, '');
 if (undatedGaps(read('DATA-GAPS.md')) === undatedGaps(before.get('DATA-GAPS.md'))) writeFileSync('DATA-GAPS.md', before.get('DATA-GAPS.md'));
 
@@ -217,6 +219,7 @@ const report =
   list('World series', notes) +
   list('Ledger figures updated (re-read their notes, which may quote the old number)', updated) +
   list('National figures to look up again by hand', newer) +
+  numbers.stdout +
   (check.status === 0 ? '' : `\n## Ledger check\n\n\`\`\`\n${check.stderr.trim()}\n\`\`\`\n`) +
   '\nNot covered by this command: hand-researched ledger rows and their notes, leaders, companies, laws, photos, ' +
   'dishes, curiosities (trivia.json), social law maps (society.json), and the map pins and war zones.\n';

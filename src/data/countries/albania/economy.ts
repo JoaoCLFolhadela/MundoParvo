@@ -5,10 +5,6 @@ const EUROSTAT_SIZE: Source = {
   name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
-const MOODYS_SEP: Source = {
-  name: 'Moody\'s Ratings, Albania outlook changed to positive (18 September 2026)',
-  url: 'https://shqiptarja.com/uploads/ckeditor/6aae8aa8a60c3Rating_Action-Moodys-Ratings-changes-18Sep2026-PR_527736_watermark%20(1).pdf',
-};
 const FX_NOTE = 'Converted at the 2025 average of 98.086 lek per euro (ECB reference rates, via the project FX table), so 1 lek = €0.0102.';
 
 const INSTAT_GDP: Source = {
@@ -59,11 +55,11 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'Ba3 (Moody\'s)',
+        value: 'BB',
         year: '2026',
         confidence: 'official',
-        note: 'Moody\'s changed the outlook to positive and affirmed Ba3 on 18 September 2026. That is three notches below investment grade. S&P rates Albania BB (date not checked).',
-        source: MOODYS_SEP,
+        note: 'S&P affirmed it with a stable outlook in March 2026, two notches below investment grade. Moody’s rates it Ba3 and turned the outlook positive on 18 September 2026.',
+        source: { name: 'RTSH: S&P reaffirms Albania’s BB rating (23 Mar 2026)', url: 'https://rtsh.al/rti/en/sp-reaffirms-albanias-bb-rating-with-a-stable-outlook/' },
       },
       {
         label: 'Currency',

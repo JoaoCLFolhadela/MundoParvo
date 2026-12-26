@@ -16,7 +16,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. Most goods exports go to the United States.' },
 { ...shared['Public debt'], note: 'Gross debt of federal, provincial and local government (IMF). Net debt, after large pension and other financial assets, is far lower.' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'AAA (S&P)', year: '2026', note: 'The top grade, confirmed in December 2026. S&P warned it could fall if public finances or the economy weaken.', confidence: 'official', source: { name: 'S&P Global Ratings, December 2026, via BNN Bloomberg', url: 'https://www.bnnbloomberg.ca/business/politics/2026/12/15/sp-global-reaffirms-canadas-aaa-long-term-credit-rating/' } },
+{ label: 'Credit rating', value: 'AAA', year: '2026', note: 'The top grade, confirmed by S&P in December 2026. S&P warned it could fall if public finances or the economy weaken.', confidence: 'official', source: { name: 'S&P Global Ratings, December 2026, via BNN Bloomberg', url: 'https://www.bnnbloomberg.ca/business/politics/2026/12/15/sp-global-reaffirms-canadas-aaa-long-term-credit-rating/' } },
 { label: 'Currency', value: 'Canadian dollar', note: `Nicknamed the loonie after the bird on the one-dollar coin. Key rate 2.75% (9 December 2026). ${FX}`, confidence: 'official', source: { name: 'Bank of Canada, rate decision of 9 December 2026', url: 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/' } },
 ] },
 { title: 'Spending', stats: [

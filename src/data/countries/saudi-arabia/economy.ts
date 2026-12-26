@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared["Exports"], note: "Goods and services, mostly crude oil, fuels and chemicals." },
 shared['Public debt'],
 shared['Budget balance'],
-{ label: "Credit rating", value: "A+ (S&P)", year: "2026", note: "Stable outlook, affirmed in 2026. A+ is a high investment grade.", confidence: "official", source: { name: "Saudi Ministry of Finance: S&P affirms A+ with stable outlook", url: "https://www.mof.gov.sa/en/w/-s-p-global-ratings-affirms-saudi-arabia-credit-rating-at-a-with-a-stable-outlook" } },
+{ label: "Credit rating", value: "A+", year: "2026", note: "Affirmed by S&P in 2026 with a stable outlook. A+ is a high investment grade.", confidence: "official", source: { name: "Saudi Ministry of Finance: S&P affirms A+ with stable outlook", url: "https://www.mof.gov.sa/en/w/-s-p-global-ratings-affirms-saudi-arabia-credit-rating-at-a-with-a-stable-outlook" } },
 { label: "Currency", value: "Riyal", note: "Pegged at 3.75 riyals to the US dollar. Converted at 4.2375 riyals per euro, the 2025 average used across this atlas.", confidence: "official", source: { name: "Saudi Central Bank (SAMA)", url: "https://www.sama.gov.sa/en-US" } },
 ] },
 { title: "Spending", stats: [

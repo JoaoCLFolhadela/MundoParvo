@@ -47,7 +47,7 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'A (Fitch), A1, A+',
+        value: 'A',
         year: '2026',
         confidence: 'official',
         note: 'Fitch A, stable (affirmed June 2026, after a cut from A+ in 2025); Moody’s A1, outlook raised to stable in April 2026; S&P A+, stable. All are upper-medium grades.',

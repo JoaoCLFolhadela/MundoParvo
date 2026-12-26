@@ -104,7 +104,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo' },
   { id: 'sheep', icon: 'sheep', label: 'Sheep', category: 'parvo' },
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
-  { id: 'timezones', icon: 'clock', label: 'Time zones', category: 'parvo' },
+  { id: 'timezones', icon: 'clock', label: 'Time zone count', category: 'parvo' },
   { id: 'islands', icon: 'island', label: 'Islands', category: 'parvo' },
   { id: 'holidays', icon: 'calendar', label: 'Holidays', category: 'parvo' },
 ];

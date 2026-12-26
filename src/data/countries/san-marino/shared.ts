@@ -35,6 +35,17 @@ export const shared: Record<string, Stat> = {
       "url": "https://finanze.sm/pub1/FinanzeSM/dam/jcr:4a2e82e1-246b-4c63-b935-3e0bf73f620a/Programma%20Economico%202027.pdf"
     }
   },
+  "Unemployment": {
+    "label": "Unemployment",
+    "indicator": "unemployment",
+    "value": "4.6%",
+    "year": "2026",
+    "confidence": "official",
+    "source": {
+      "name": "San Marino Statistics Office, June 2026",
+      "url": "https://www.statistica.sm/pub2/dam/jcr:57923015-1185-4642-9656-fe0521563289/comunicato_Boll_graf_202606.pdf"
+    }
+  },
   "Inflation": {
     "label": "Inflation",
     "indicator": "inflation",

@@ -2,7 +2,6 @@ import type { StatSection, Source } from '../../types';
 import { shared } from './shared';
 import { POWER_SOURCES } from '../../energy';
 
-const IMF_2026: Source = { name: 'IMF, Liechtenstein: 2026 Article IV consultation', url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1lieea2026001-source-pdf.pdf' };
 const SP_2026: Source = { name: 'S&P Global Ratings, Liechtenstein (25 May 2026)', url: 'https://www.regierung.li/files/attachments/ratingsdirect-liechtenstein-3568250-may-25-2026.pdf' };
 const FIGURES: Source = { name: 'Amt für Statistik, Liechtenstein in Figures 2026', url: 'https://www.statistikportal.li/statistikportal/publications/103-liechtenstein-in-figures/2026/01/1/102.2026.01.1_02_liechtenstein-in-figures-2026.pdf' };
 const TRADE_2025: Source = { name: 'Amt für Statistik, goods trade 2025', url: 'https://www.statistikportal.li/de/publikation/warenhandel-2025/2025/17/v-1/p47383/pdf' };
@@ -23,8 +22,8 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'National figures lag by about two years: 7.4 billion francs in 2023.' },
       { ...shared['GDP per capita'], note: 'Flattered by commuters: more than half of those who work here live abroad.' },
       { ...shared['GDP growth'], note: 'The latest year in the world series. The IMF puts growth at −0.3% in 2024 and 0.0% in 2025.' },
-      { label: 'Unemployment', value: '2.0%', year: '2025', confidence: 'estimate', note: 'Registered jobless were 1.9%. The wider survey measure in the IMF report is 3.5%.', source: SP_2026 },
-      { label: 'Inflation', value: '0.2%', year: '2025', confidence: 'estimate', note: 'Swiss consumer prices are used, as the two countries share a currency and market.', source: IMF_2026 },
+      shared['Unemployment'],
+      { ...shared['Inflation'], note: 'Swiss consumer prices are used, as the two countries share a currency and market.' },
       { label: 'Exports', value: '€3.2 bn', year: '2025', confidence: 'official', note: 'Goods only, and not counting sales to Switzerland: 3,052 million francs, at 0.939 francs to the euro. Germany takes 34%, the United States and Austria 11% each.', source: TRADE_2025 },
       { ...shared['Public debt'], note: 'The state holds far more in reserves than it owes.' },
       shared['Budget balance'],

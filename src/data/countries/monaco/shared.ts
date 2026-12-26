@@ -35,6 +35,17 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
     }
   },
+  "Inflation": {
+    "label": "Inflation",
+    "indicator": "inflation",
+    "value": "5.9%",
+    "year": "2022",
+    "confidence": "official",
+    "source": {
+      "name": "CIA World Factbook (2026), via factbook.json",
+      "url": "https://github.com/factbook/factbook.json"
+    }
+  },
   "Population": {
     "label": "Population",
     "indicator": "population",
@@ -77,6 +88,17 @@ export const shared: Record<string, Stat> = {
     "source": {
       "name": "FAO, via Our World in Data",
       "url": "https://ourworldindata.org/grapher/forest-area-as-share-of-land-area"
+    }
+  },
+  "Agricultural land": {
+    "label": "Agricultural land",
+    "indicator": "farmland",
+    "value": "0.0% of land",
+    "year": "2022",
+    "confidence": "official",
+    "source": {
+      "name": "CIA World Factbook (2026), via factbook.json",
+      "url": "https://github.com/factbook/factbook.json"
     }
   },
   "Protected land": {

@@ -13,7 +13,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. Semiconductors and cars lead.' },
 { ...shared['Public debt'], note: 'General government debt as measured by the IMF.' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'AA (S&P)', year: '2026', note: 'Third-highest grade, held since 2016 and confirmed in April 2026.', confidence: 'official', source: { name: 'Korea Times: S&P maintains Korea’s rating at AA', url: 'https://www.koreatimes.co.kr/economy/20260429/sp-maintains-koreas-rating-at-aa-with-stable-outlook' } },
+{ label: 'Credit rating', value: 'AA', year: '2026', note: 'Third-highest grade on S&P’s scale, held since 2016 and confirmed in April 2026.', confidence: 'official', source: { name: 'Korea Times: S&P maintains Korea’s rating at AA', url: 'https://www.koreatimes.co.kr/economy/20260429/sp-maintains-koreas-rating-at-aa-with-stable-outlook' } },
 { label: 'Currency', value: 'Won', note: 'The Bank of Korea raised its key rate to 3.25% on 26 November 2026. Converted at 1,607 won per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Asiae: Bank of Korea base rate decision', url: 'https://view.asiae.co.kr/en/article/2026112610564805865' } },
 ] },
 { title: 'Spending', stats: [

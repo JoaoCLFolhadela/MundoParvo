@@ -382,7 +382,8 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   const openCat = cats.find((c) => c.id === open);
   // The legend box names what the map shows; the plain political map with nothing to compare needs none
   const boxed = mode !== 'political' || compare.on;
-  const title = `${layerName(mode, shown)}${shown === 'share' ? ', % of GDP' : ''}`;
+  // A rise means nothing without the year it is counted from (the hover card's figure says it itself)
+  const title = `${layerName(mode, shown)}${shown === 'share' ? ', % of GDP' : unit === 'rise' ? ' since 2015' : ''}`;
   useEffect(() => {
     if (!open) return;
     // Captured, as the map's zoom behaviour swallows the events that follow
@@ -402,10 +403,10 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       window.removeEventListener('keydown', key, true);
     };
   }, [open]);
-  /** One layer's Total / Per capita / % of GDP switch; comparing, only the views it has */
+  /** One layer's Total / Per capita / % of GDP switch. All three always, so two of them line up when comparing */
   const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
     <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
-      {VIEWS.filter(([v]) => !compare.on || viewsOf(id).includes(v)).map(([v, label]) => (
+      {VIEWS.map(([v, label]) => (
         <button key={v} role="radio" aria-checked={on === v} disabled={!viewsOf(id).includes(v)} onClick={() => view.set(slot, v)}>{label}</button>
       ))}
     </div>
@@ -1275,17 +1276,38 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     ledgerOpensRef.current = ledgerOpens;
     flyRef.current = flyTo;
   });
+  /** Puts away whatever pin card is up, so none is left over something else */
+  const closeCards = useCallback(() => {
+    setWar(null);
+    setSpot(null);
+    setRoad(null);
+    setCentre(null);
+    setSite(null);
+    setBeltCard(null);
+  }, []);
+  const cardUp = !!(war || spot || road || centre || site || beltCard);
+  useEffect(() => {
+    if (!cardUp) return;
+    // Escape closes the card first, and only the card: captured, ahead of the ledger's own Escape
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      closeCards();
+    };
+    window.addEventListener('keydown', key, true);
+    return () => window.removeEventListener('keydown', key, true);
+  }, [cardUp, closeCards]);
   // Only a new search acts here, never a change of layer or screen
   useEffect(() => {
     if (!find) return;
+    closeCards();
     const at = flyRef.current(find.id, ledgerOpensRef.current);
     if (at) onPickRef.current(find.id, find.name, at.x, at.y);
-  }, [find]);
+  }, [find, closeCards]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       setPicked(null);
-      setCentre(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

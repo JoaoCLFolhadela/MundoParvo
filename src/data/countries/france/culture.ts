@@ -15,8 +15,8 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'French; Breton, Occitan, Alsatian, Corsican, Basque, Catalan',
-        note: 'French is the sole official language (Constitution, Article 2). France has signed but never ratified the European Charter for Regional or Minority Languages, so regional languages have no official status; around 75 languages are spoken in metropolitan and overseas France, from Tahitian to Kanak languages.',
+        value: 'French',
+        note: 'French is the sole official language (Constitution, Article 2). France has signed but never ratified the European Charter for Regional or Minority Languages, so regional languages have no official status; around 75 languages are spoken in metropolitan and overseas France, from Tahitian to Kanak languages. Breton, Occitan, Alsatian, Corsican, Basque and Catalan are the best-known regional languages.',
         confidence: 'official',
         source: { name: 'Council of Europe, Charter for Regional or Minority Languages: France', url: 'https://www.coe.int/en/web/european-charter-regional-or-minority-languages/france' },
       },

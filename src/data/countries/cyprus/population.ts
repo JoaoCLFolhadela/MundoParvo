@@ -87,7 +87,7 @@ export const population: StatSection[] = [
     stats: [
       { label: 'Foreign residents', value: '243,289 (24.8%)', year: '2025', confidence: 'official', note: 'Share of residents who are foreign nationals (Eurostat, 1 January 2025), third highest in the EU. Naturalised Cypriots are not counted.', source: EUROSTAT_FOREIGN },
       { ...shared['Born abroad'], note: '89,587 were born in another EU country and 181,234 elsewhere. One of the highest shares in the EU.' },
-      { label: 'Largest foreign group', value: 'Greeks (EU), Russians (non-EU)', year: '2025', confidence: 'estimate', note: 'No clean ranking of all citizenships was found. Among third-country residence-permit holders (Eurostat), Russians lead with 44,794, followed by Nepalese (19,351) and Britons (18,198). In the 2021 census Greeks were 4.7% of residents, Romanians 2.2% and Bulgarians 1.8%.', source: PERMITS },
+      { label: 'Largest foreign group', value: 'Greeks', year: '2025', confidence: 'estimate', note: 'No clean ranking of all citizenships was found. Among third-country residence-permit holders (Eurostat), Russians lead with 44,794, followed by Nepalese (19,351) and Britons (18,198). In the 2021 census Greeks were 4.7% of residents, Romanians 2.2% and Bulgarians 1.8%.', source: PERMITS },
     ],
     items: [
       { name: 'Greece', detail: 'Largest EU group, 4.7% of residents (2021 census)' },

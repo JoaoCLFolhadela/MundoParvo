@@ -43,6 +43,14 @@ export type IndicatorKey =
   | 'budgetBalance' | 'powerImports' | 'naturalChange' | 'netMigration' | 'bornAbroad' | 'medianAge' | 'minimumWage' | 'poverty' | 'temperature' | 'farmland' | 'protected'
   | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment';
 
+/** World Bank names that read badly in a list. */
+const SHORT: Record<string, string> = {
+  BHS: 'Bahamas', COD: 'DR Congo', COG: 'Congo', EGY: 'Egypt', FSM: 'Micronesia', GMB: 'Gambia', HKG: 'Hong Kong',
+  IRN: 'Iran', KOR: 'South Korea', PRK: 'North Korea', LAO: 'Laos', MAC: 'Macao', MMR: 'Myanmar', RUS: 'Russia',
+  SVK: 'Slovakia', SOM: 'Somalia', SYR: 'Syria', TUR: 'Turkey', VEN: 'Venezuela', VNM: 'Vietnam', YEM: 'Yemen',
+  PSE: 'Palestine', CZE: 'Czechia', KGZ: 'Kyrgyzstan', TWN: 'Taiwan',
+};
+
 let cache: Promise<IndicatorData | null> | null = null;
 
 /**
@@ -54,7 +62,8 @@ export function loadIndicators(): Promise<IndicatorData | null> {
     .then(([m, energy]) => {
       const d = m.default as unknown as IndicatorData;
       if (!d?.indicators || !Object.keys(d.indicators).length) return null;
-      return energy ? { ...d, indicators: { ...d.indicators, ...energy.indicators } } : d;
+      const named = { ...d, countries: { ...d.countries, ...SHORT } };
+      return energy ? { ...named, indicators: { ...d.indicators, ...energy.indicators } } : named;
     })
     .catch(() => null);
   return cache;

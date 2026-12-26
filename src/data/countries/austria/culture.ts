@@ -15,7 +15,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'German; Croatian, Slovene, Hungarian, Czech, Slovak, Romani',
+        value: 'German, Croatian, Slovene, Hungarian',
         note: 'German is the official language. Burgenland Croatian, Slovene (in Carinthia and Styria) and Hungarian are regional official languages; Czech, Slovak and Romani are recognised minority languages. The Factbook lists Turkish and Serbian as the largest immigrant languages.',
         confidence: 'official',
         source: { name: 'CIA World Factbook, Austria (final edition, Jan 2026)', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json' },

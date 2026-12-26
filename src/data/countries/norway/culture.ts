@@ -16,7 +16,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Norwegian (Bokmål, Nynorsk)',
+        value: 'Norwegian',
         note: 'Two written standards of Norwegian are official: Bokmål, used by most, and Nynorsk, built on rural dialects. Sámi languages are recognised in the north, and Finnish (Kven) is spoken by a small minority. Dialects are strong and widely used, even on television.',
         confidence: 'official',
         source: FACTBOOK,

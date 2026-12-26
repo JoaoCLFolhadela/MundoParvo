@@ -48,7 +48,7 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
-  timezones: { label: 'Time zones', unit: 'count', absentIsNone: false },
+  timezones: { label: 'Time zone count', unit: 'count', absentIsNone: false },
   religiosity: { label: 'Say religion is important in their life', unit: 'pct', absentIsNone: false },
   islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },
   holidays: { label: 'Public holidays a year', unit: 'count', absentIsNone: false },
