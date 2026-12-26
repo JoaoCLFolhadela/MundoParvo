@@ -242,6 +242,11 @@ button { font: inherit; cursor: pointer; }
 .dot-grade .seal::after { opacity: 1; }
 /* Pointing at a dot shows its own card, not the row's description too */
 .tip:has(.seal:hover) > .tip-pop { display: none; }
+/* A stat's name that explains itself (Term): a faint dotted line says it can be pressed */
+.term { cursor: help; text-decoration: underline dotted rgba(107,42,29,0.35); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.term:hover, .term.on { color: #6b2a1d; text-decoration-color: currentColor; }
+/* In a tile a tap opens the tile, so the name only explains itself to a mouse */
+@media (hover: none) { .tile-label .term { text-decoration: none; } }
 .seal-official { --dot: var(--official); }
 .seal-computed { --dot: var(--computed); }
 .seal-estimate { --dot: var(--estimate); }
@@ -1003,13 +1008,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   padding: 0.45rem 0.6rem; text-align: left; color: inherit; background: none; border: none; cursor: pointer;
 }
 .tile-label .stat-toggle { font-size: 0.6rem; }
-.tile-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; padding: 0 0.6rem 0.5rem; animation: fade 160ms ease-out; }
+.tile-more { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; width: 100%; padding: 0 0.6rem 0.5rem; color: inherit; background: none; border: none; cursor: pointer; animation: fade 160ms ease-out; }
 .tile-more .spark { width: 100%; height: 30px; }
 .tile-change { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
 .tile-change.up { color: #2f6b5a; }
 .tile-change.down { color: #8a2f22; }
-.tile-change small { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--ink-soft); }
-.tile-src { width: 100%; font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
 .headlines .tiles { align-items: start; }
 /* Every closed card is the same size: the label and figure each keep to one line, shrinking on narrow phones */
 .headlines .tile-label, .headlines .tile-value { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
