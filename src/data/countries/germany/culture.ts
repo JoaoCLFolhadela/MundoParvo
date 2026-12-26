@@ -15,7 +15,7 @@ export const culture: Culture = {
       stats: [
         {
           label: 'Languages',
-          value: 'German; Danish, Sorbian, Frisian, Romani, Low German',
+          value: 'German',
           note: 'Protected under the European Charter for Regional or Minority Languages (in force 1999): Danish, Upper and Lower Sorbian, North and Saterland Frisian, Romani (minority languages) and Low German (regional language).',
           confidence: 'official',
           source: { name: 'Council of Europe, European Charter for Regional or Minority Languages', url: 'https://rm.coe.int/revised-table-languages-covered-english/1680a7659a' },

@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. A huge home market means trade is small next to the size of the economy.' },
 { ...shared['Public debt'], note: 'Gross debt of federal, state and local government (IMF).' },
 shared['Budget balance'],
-{ label: 'Credit rating', value: 'AA+ (S&P)', year: '2026', note: 'S&P kept the rating with a stable outlook in June 2026. Fitch also rates the country AA+ and Moody’s Aa1, one step below the top, since May 2025.', confidence: 'official', source: { name: 'S&P Global Ratings, June 2026, via Fortune', url: 'https://fortune.com/2026/06/27/sp-global-us-sovereign-credit-rating-aa-stable-outlook-debt-deficits/' } },
+{ label: 'Credit rating', value: 'AA+', year: '2026', note: 'S&P kept the rating with a stable outlook in June 2026. Fitch also rates the country AA+ and Moody’s Aa1, one step below the top, since May 2025.', confidence: 'official', source: { name: 'S&P Global Ratings, June 2026, via Fortune', url: 'https://fortune.com/2026/06/27/sp-global-us-sovereign-credit-rating-aa-stable-outlook-debt-deficits/' } },
 { label: 'Currency', value: 'US dollar ($)', note: 'The main reserve currency of the world. The Federal Reserve’s key rate was raised to 4–4.25% on 9 December 2026. Converted at 1.13 dollars per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Federal Reserve, statement of 9 December 2026', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm' } },
 ] },
 { title: 'Spending', stats: [

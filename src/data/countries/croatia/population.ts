@@ -89,7 +89,7 @@ export const population: StatSection[] = [
     stats: [
       { label: 'Foreign residents', value: '153,756 (4.0%)', year: '2025', confidence: 'official', note: 'People without Croatian citizenship on 1 January 2025, including 558 stateless. Naturalised citizens are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
       { ...shared['Born abroad'], note: '66,952 were born in another EU country and 479,670 elsewhere, many of them ethnic Croats born in Bosnia and Herzegovina or Serbia, and returnees. Most hold Croatian citizenship.' },
-      { label: 'Largest foreign group', value: 'Bosnia & Herzegovina, 31,740', year: '2025', confidence: 'official', note: 'Valid residence permits held by citizens of Bosnia and Herzegovina, 31 December 2025. Eurostat’s population tables give no country breakdown for Croatia, so the five groups are non-EU permit holders (total 135,075, which counts permits not residents); EU citizens, 23,448 in all, are too few to rank.', source: EUROSTAT_PERMITS_2025 },
+      { label: 'Largest foreign group', value: 'Bosnians, 31,740', year: '2025', confidence: 'official', note: 'Valid residence permits held by citizens of Bosnia and Herzegovina, 31 December 2025. Eurostat’s population tables give no country breakdown for Croatia, so the five groups are non-EU permit holders (total 135,075, which counts permits not residents); EU citizens, 23,448 in all, are too few to rank.', source: EUROSTAT_PERMITS_2025 },
     ],
     items: [
       { name: 'Bosnia and Herzegovina', detail: '31,740 residence permits (Eurostat, end 2025)' },

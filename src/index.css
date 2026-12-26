@@ -242,6 +242,11 @@ button { font: inherit; cursor: pointer; }
 .dot-grade .seal::after { opacity: 1; }
 /* Pointing at a dot shows its own card, not the row's description too */
 .tip:has(.seal:hover) > .tip-pop { display: none; }
+/* A stat's name that explains itself (Term): a faint dotted line says it can be pressed */
+.term { cursor: help; text-decoration: underline dotted rgba(107,42,29,0.35); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.term:hover, .term.on { color: #6b2a1d; text-decoration-color: currentColor; }
+/* In a tile a tap opens the tile, so the name only explains itself to a mouse */
+@media (hover: none) { .tile-label .term { text-decoration: none; } }
 .seal-official { --dot: var(--official); }
 .seal-computed { --dot: var(--computed); }
 .seal-estimate { --dot: var(--estimate); }
@@ -765,6 +770,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
   display: flex; flex-direction: column; gap: 7px; padding: 10px 13px; border-radius: 8px;
 }
+/* Two layers, each with its switch, want a little more room */
+.mode-key:has(.compare-bar) { width: 340px; }
 .mode-key > * { flex: none; }
 .mode-key h5 {
   display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin: 0;
@@ -1003,13 +1010,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   padding: 0.45rem 0.6rem; text-align: left; color: inherit; background: none; border: none; cursor: pointer;
 }
 .tile-label .stat-toggle { font-size: 0.6rem; }
-.tile-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; padding: 0 0.6rem 0.5rem; animation: fade 160ms ease-out; }
+.tile-more { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; width: 100%; padding: 0 0.6rem 0.5rem; color: inherit; background: none; border: none; cursor: pointer; animation: fade 160ms ease-out; }
 .tile-more .spark { width: 100%; height: 30px; }
 .tile-change { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
 .tile-change.up { color: #2f6b5a; }
 .tile-change.down { color: #8a2f22; }
-.tile-change small { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--ink-soft); }
-.tile-src { width: 100%; font-size: 0.72rem; font-style: italic; color: var(--ink-soft); }
 .headlines .tiles { align-items: start; }
 /* Every closed card is the same size: the label and figure each keep to one line, shrinking on narrow phones */
 .headlines .tile-label, .headlines .tile-value { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1170,7 +1175,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .layer-dock button:not(.open) .cat-label { visibility: hidden; }
   .layer-dock button.holds::after { right: 2px; }
   /* The legend is docked over the seals */
-  .mode-key { left: 8px; right: 8px; bottom: 86px; width: auto; max-height: 42%; padding: 8px 12px; gap: 5px; }
+  .mode-key, .mode-key:has(.compare-bar) { left: 8px; right: 8px; bottom: 86px; width: auto; max-height: 42%; padding: 8px 12px; gap: 5px; }
   .key-grip { display: none; }
   .mode-key .pair-key { padding-top: 0; }
   .mode-key .pair-square, .mode-key .pair-key { --square: 38px; }
@@ -1243,6 +1248,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
   animation: fade 120ms ease-out;
 }
+/* A ledger pop-up with no room on its usual side (hooks/placePop.ts) */
+[data-pop='up'] > :is(.tip-pop, .leader-pop, .note-tag-pop) { top: auto; bottom: calc(100% + 2px); }
+[data-pop='down'] > :is(.note-tag-pop, .laurel-note) { bottom: auto; top: calc(100% + 2px); }
 .uncharted .note-tag-pop { right: auto; left: 50%; bottom: auto; top: calc(100% - 1.2rem); translate: -50% 0; }
 .note-tag.open > .note-tag-pop, .note-tag:focus-visible > .note-tag-pop { display: block; }
 @media (hover: hover) { .note-tag:hover > .note-tag-pop { display: block; } }
@@ -1429,21 +1437,29 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   color: var(--bronze-light); background: transparent; border: 1px dashed var(--bronze-dark);
 }
 .compare-open { margin-left: auto; font-style: normal; }
-.compare-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 6px 3px; }
-/* A layer's name, and its own switch beside it or under it */
-.compare-side { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
-.compare-side .amount-switch { margin: 0; align-self: auto; }
-.compare-bar > .stop { grid-column: 2; grid-row: 1; }
+.compare-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; }
+/* One row per layer: its name, wrapping if it must, then its switch. The two rows share the columns, so the
+   switches stand one under the other */
+.compare-side { display: contents; }
+.compare-side > button { grid-column: 1; }
+/* A layer with no switch takes its room too */
+.compare-side > button:only-child { grid-column: 1 / span 2; }
+.compare-side .amount-switch { grid-column: 2; margin: 0; align-self: stretch; }
+.compare-side .amount-switch button { flex: 1; padding-inline: 0.3rem; }
+/* The way out runs down the side of both rows, so it pushes neither out of line */
+.compare-bar > .stop { grid-column: 3; grid-row: 1 / span 2; justify-content: center; }
 .compare-side > button, .compare-bar > .stop {
   display: flex; align-items: center; gap: 0.35rem; min-width: 0; padding: 0.25rem 0.55rem;
   font-family: var(--display); font-size: 0.68rem; font-weight: 600; text-align: left;
   color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
 }
 .compare-side > button.picking { border-color: var(--bronze-light); box-shadow: inset 0 0 0 1px var(--bronze-light); color: var(--bronze-light); }
-.compare-bar i { width: 10px; height: 10px; flex: none; }
+.compare-side > button { gap: 0.3rem; padding: 0.2rem 0.2rem 0.2rem 0.25rem; line-height: 1.2; }
+/* The layer's colour: a thin upright strip as tall as its box */
+.compare-bar i { width: 4px; align-self: stretch; flex: none; }
 .compare-bar .side0 i { background: #2b86cf; }
 .compare-bar .side1 i { background: #dd4527; }
-.compare-bar > .stop { font-size: 0.95rem; line-height: 1; }
+.compare-bar > .stop { padding-inline: 0.2rem; font-size: 0.95rem; line-height: 1; }
 .compare-key { display: flex; align-items: flex-end; gap: 0.25rem 1.4rem; color: var(--parchment-dark); font-size: 0.74rem; }
 /* The square in the middle, one label beside it and one below; the equal sides keep the lower label centred on it */
 .pair-key { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0.3rem 0.7rem; padding: 0.25rem 0.2rem 0; }
@@ -1496,6 +1512,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (max-width: 700px) {
   .compare-graph { left: 8px; right: 8px; top: 8px; width: auto; max-width: 340px; margin: 0 auto; }
   .compare-side > button, .compare-bar > .stop { font-size: 0.62rem; }
+  .compare-side .amount-switch button { font-size: 0.76rem; }
   .compare-key { flex-direction: column; align-items: stretch; }
   .pair-key.with-graph { display: none; }
 }

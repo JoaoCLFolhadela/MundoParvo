@@ -403,10 +403,10 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       window.removeEventListener('keydown', key, true);
     };
   }, [open]);
-  /** One layer's Total / Per capita / % of GDP switch; comparing, only the views it has */
+  /** One layer's Total / Per capita / % of GDP switch. All three always, so two of them line up when comparing */
   const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
     <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
-      {VIEWS.filter(([v]) => !compare.on || viewsOf(id).includes(v)).map(([v, label]) => (
+      {VIEWS.map(([v, label]) => (
         <button key={v} role="radio" aria-checked={on === v} disabled={!viewsOf(id).includes(v)} onClick={() => view.set(slot, v)}>{label}</button>
       ))}
     </div>

@@ -20,17 +20,7 @@ export const economy: StatSection[] = [
       shared['GDP'],
       shared['GDP per capita'],
       shared['GDP growth'],
-      {
-        label: 'Unemployment',
-        value: '4.6%',
-        year: '2026',
-        confidence: 'official',
-        note: 'June 2026, counting everyone registered as out of work. Counting only those free to start at once, it is 2.7%.',
-        source: {
-          name: 'San Marino Statistics Office, bulletin summary, June 2026',
-          url: 'https://www.statistica.sm/pub2/dam/jcr:57923015-1185-4642-9656-fe0521563289/comunicato_Boll_graf_202606.pdf',
-        },
-      },
+      { ...shared['Unemployment'], note: 'Everyone registered as out of work.' },
       shared['Inflation'],
       shared['Exports'],
       shared['Public debt'],

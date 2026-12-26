@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. Soya products, maize, vehicles and oil lead.' },
 { ...shared['Public debt'], note: 'Gross general government debt as measured by the IMF. Much of it is in foreign currency, and Argentina is the IMF’s largest borrower.' },
 shared['Budget balance'],
-{ label: "Credit rating", value: "B- (S&P)", year: "2026", note: "Well below investment grade. Raised from CCC+ in June 2026; Fitch and Moody’s also raised their ratings in 2026.", confidence: "official", source: { name: "Buenos Aires Times: S&P upgrade", url: "https://batimes.com.ar/news/economy/caputo-cheers-as-s.phtml" } },
+{ label: "Credit rating", value: "B−", year: "2026", note: "Well below investment grade. S&P raised it from CCC+ in June 2026; Fitch and Moody’s also raised their ratings in 2026.", confidence: "official", source: { name: "Buenos Aires Times: S&P upgrade", url: "https://batimes.com.ar/news/economy/caputo-cheers-as-s.phtml" } },
 { label: "Currency", value: "Peso", note: "The peso has lost most of its value many times. Many people save in US dollars. Converted at 1,402 pesos per euro, the 2025 average used across this atlas.", confidence: "official", source: { name: "Wikipedia: Argentine peso", url: "https://en.wikipedia.org/wiki/Argentine_peso" } },
 ] },
 { title: "Spending", stats: [

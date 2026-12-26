@@ -50,7 +50,7 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'BB-',
+        value: 'BB−',
         year: '2025',
         confidence: 'official',
         note: 'S&P Global assigned Moldova its first sovereign rating, BB- with a stable outlook, in October 2025: below investment grade. No later change was found.',

@@ -80,7 +80,10 @@ export default function App() {
     setSelected(to.selected);
     setTab(to.tab);
   });
-  const openTrends = () => {
+  // The figure the Trends window opens on; none is its usual first one
+  const [trendsOn, setTrendsOn] = useState<string>();
+  const openTrends = (key?: string) => {
+    setTrendsOn(key);
     setTrendsOpen(true);
     explorer.recordTrends();
   };
@@ -153,7 +156,7 @@ export default function App() {
           />
         )}
         {trendsOpen && profile && (
-          <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
+          <TrendsWindow iso3={profile.iso3} name={profile.name} start={trendsOn} onClose={() => setTrendsOpen(false)} />
         )}
         <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
         <FirstPoints points={points} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />

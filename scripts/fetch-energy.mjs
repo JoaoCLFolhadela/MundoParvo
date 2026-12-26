@@ -8,6 +8,7 @@
 // Run with: npm run energy   (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1 npm run energy)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { addNational } from './newer.mjs';
+import { iso3 } from './second-sources.mjs';
 
 const OUT = new URL('../src/data/generated/energy.json', import.meta.url);
 const FROM = 1985;
@@ -54,7 +55,7 @@ async function main() {
     if (i < 0) throw new Error(`OWID column ${name} missing`);
     return i;
   };
-  const [ci, yi] = [col('iso_code'), col('year')];
+  const [ci, yi, ni] = [col('iso_code'), col('year'), col('country')];
   const indicators = Object.fromEntries(SERIES.map((s) => [s.key, {
     label: s.label, unit: s.unit, group: 'Energy', source: OWID_SOURCE, series: {},
   }]));
@@ -62,7 +63,8 @@ async function main() {
   const mixByYear = {};
   for (const line of rows) {
     const c = cells(line);
-    const iso = c[ci];
+    // The dataset leaves Kosovo without a code
+    const iso = c[ni] === 'Kosovo' ? 'XKX' : c[ci];
     const year = Number(c[yi]);
     // Real countries only (aggregates have no code or an OWID_ one), and EU/World are not needed here
     if (!/^[A-Z]{3}$/.test(iso ?? '') || year < FROM) continue;
@@ -83,7 +85,8 @@ async function main() {
   });
   const [, ...useRows] = (await (await get(USE_CSV)).text()).trim().split('\n');
   for (const line of useRows) {
-    const [, iso, year, v] = cells(line);
+    const [, code, year, v] = cells(line);
+    const iso = iso3(code);
     if (/^[A-Z]{3}$/.test(iso ?? '') && Number(year) >= FROM && v !== '') (use.series[iso] ??= []).push([Number(year), round(v)]);
   }
   // Each country keeps its newest year, however few have reported it

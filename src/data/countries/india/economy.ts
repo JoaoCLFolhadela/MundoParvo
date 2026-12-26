@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared["Exports"], note: "Goods and services, including a large trade in software and business services." },
 { ...shared["Public debt"], note: "General government debt as measured by the IMF, centre and states together." },
 shared['Budget balance'],
-{ label: "Credit rating", value: "BBB (S&P)", year: "2025", note: "Investment grade. Raised from BBB− in August 2025, the first upgrade in 18 years.", confidence: "official", source: {"name": "The National: S&P raises India’s rating", "url": "https://www.thenationalnews.com/business/economy/2025/08/14/sp-raises-indias-credit-rating-to-bbb-in-first-upgrade-for-18-years"} },
+{ label: "Credit rating", value: "BBB", year: "2025", note: "Investment grade on S&P’s scale. Raised from BBB− in August 2025, the first upgrade in 18 years.", confidence: "official", source: {"name": "The National: S&P raises India’s rating", "url": "https://www.thenationalnews.com/business/economy/2025/08/14/sp-raises-indias-credit-rating-to-bbb-in-first-upgrade-for-18-years"} },
 { label: "Currency", value: "Rupee", note: "The rupee sign ₹ was adopted in 2010. The central bank’s key rate was raised to 6% in December 2026. Converted at 98.49 rupees per euro, the 2025 average used across this atlas.", confidence: "official", source: {"name": "Moneylife: RBI raises repo rate to 6%", "url": "https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html"} },
 ] },
 { title: 'Spending', stats: [

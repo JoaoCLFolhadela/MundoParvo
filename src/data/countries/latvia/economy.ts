@@ -50,7 +50,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'Defence spending is rising above 5% of GDP.' },
       {
         label: 'Credit rating',
-        value: 'A (S&P)',
+        value: 'A',
         year: '2026',
         confidence: 'official',
         note: 'S&P: A, stable (29 May 2026). Moody’s: A3, stable (16 Jan 2026). Fitch: A-, stable (24 Apr 2026). All three are upper-medium grade.',

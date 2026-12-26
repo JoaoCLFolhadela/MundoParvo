@@ -5,6 +5,7 @@
 // (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1 npm run trends)
 import { readFile, writeFile } from 'node:fs/promises';
 import { addNational, addNewer } from './newer.mjs';
+import { fillGaps, iso3 } from './second-sources.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year
@@ -79,7 +80,7 @@ function euAverage(series, weights) {
 // --- Our World in Data grapher CSVs ---
 async function owid(slug) {
   const rows = await csvRows(`https://ourworldindata.org/grapher/${slug}.csv?v=1&csvType=full&useColumnShortNames=true`);
-  return rows.map((r) => ({ ...r, iso: r.entity === 'European Union (27)' ? 'EUU' : r.code, year: Number(r.year ?? r.month?.slice(0, 4)) }));
+  return rows.map((r) => ({ ...r, iso: r.entity === 'European Union (27)' ? 'EUU' : iso3(r.code), year: Number(r.year ?? r.month?.slice(0, 4)) }));
 }
 function yearly(rows, column) {
   const series = {};
@@ -273,6 +274,8 @@ for (const [iso, s] of Object.entries(shares[1])) {
   over.series[iso] = [...(over.series[iso] ?? []).filter((p) => p[0] < year), [year, elderly]];
   (over.fills ??= {})[iso] = { year: String(year), source: estat('demo_pjanind') };
 }
+const previous = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => ({}));
+await fillGaps(indicators, { countries, iso3Of: { ...iso2to3, TW: 'TWN' }, lastYear: TO, previous: previous.indicators });
 addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
 
 // --- EU lines the sources above lack ---

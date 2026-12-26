@@ -15,7 +15,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Romanian (Moldovan), Russian',
+        value: 'Romanian',
         note: 'The state language is Romanian, which the Constitution called "Moldovan" until a 2023 law and a 2013 court ruling settled the name. In the 2024 census 48.1% named Moldovan as their mother tongue, 31.8% Romanian, 11.6% Russian, 3.6% Gagauz, 3.0% Ukrainian and 1.2% Bulgarian. Russian is the common language between ethnic groups and is widely spoken in Chișinău, Bălți and the Transnistrian region; Gagauz is official in Gagauzia.',
         confidence: 'official',
         source: CENSUS,

@@ -164,6 +164,14 @@ function checkSection(where: string, s: StatSection, t: SectionTemplate, out: st
 }
 
 /** Every way `c` departs from the ledger template; empty when it matches. */
+/** A credit rating is one bare grade ("AA−"): the agency and its rivals' grades belong in the note. */
+const RATING = /^(AAA|(AA|A|BBB|BB|B|CCC)[+−]?|CC|C|D|Not rated|No Western rating|No comparable figure)$/;
+
+function checkRating(sections: StatSection[], out: string[]) {
+  const value = sections.flatMap((s) => s.stats ?? []).find((s) => s.label === 'Credit rating')?.value;
+  if (value && !RATING.test(value)) out.push(`Economy › Credit rating: "${value}" must be one bare grade, with a true minus sign (−)`);
+}
+
 export function checkLedger(c: CountryProfile): string[] {
   const out: string[] = [];
   const atLeast = (what: string, n: number, min: number) => n < min && out.push(`${what}: ${n}, need at least ${min}`);
@@ -172,6 +180,7 @@ export function checkLedger(c: CountryProfile): string[] {
   checkSections('Population', c.population, L.population, out);
   checkSections('Land', c.geography.sections, L.geography, out);
   checkClimate(c.geography.sections, out);
+  checkRating(c.economy, out);
   checkSection('Culture › Customs', c.culture.customs, L.customs, out);
 
   const p = c.politics;

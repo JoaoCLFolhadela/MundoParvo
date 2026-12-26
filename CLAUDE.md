@@ -38,7 +38,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
 
 **Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:
-- World Bank/IMF series: `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest.
+- World Bank/IMF series: `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest. Countries it lacks are filled by `scripts/second-sources.mjs` + `found.json`; give a new stat a range in `plausible.mjs`.
 - Hand-collected totals: `data/trivia.ts` + `trivia.json`.
 - One group per country (e.g. death penalty): `data/society.ts` + `society.json`. These also appear in the ledger's Society tab under Rights.
 
@@ -56,7 +56,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 | Land (`geography`) | `GeographyView` (`ClimateChart`) | `geography.ts` |
 | Culture | `CultureView` | `culture.ts`, `heritage.ts`, `dress.ts` |
 
-`Section` and `StatRow` draw most rows. A pop-up opened by a press closes on a press elsewhere (`hooks/useTapAway.ts`), so only one is up at a time. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
+`Section` and `StatRow` draw most rows. A pop-up opened by a press closes on a press elsewhere (`hooks/useTapAway.ts`), so only one is up at a time. One hung inside the ledger (`role="tooltip"`) also spreads `popPlacement` (`hooks/placePop.ts`), so it is never cut off by the ledger's edge. `SourcesView.tsx` is the bibliography, `SourceDot.tsx` the confidence dot, `hooks/useSheetDrag.ts` the phone's bottom sheet.
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
 
@@ -83,6 +83,7 @@ Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Thre
 - Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
 - Sources show in the Sources view or Settings, not inline, unless the data licence requires it.
 - Unverified rankings are hidden (`ranking.hidden`), not shown.
+- A stat's one-line definition lives in `data/definitions.ts`, keyed by the row's name, and shows from that name (`components/Term.tsx`) in the ledger, overview and Trends. A new row gets one unless the name says it all.
 - Don't repeat a figure or phrase that is already nearby. Keep it simple: extra depth is opt-in.
 - Original art only; grand-strategy atlas look, not a tech site. It must work on a phone.
 

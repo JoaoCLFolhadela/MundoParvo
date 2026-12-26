@@ -45,7 +45,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'One of the highest surpluses in the EU for 2025.' },
       {
         label: 'Credit rating',
-        value: 'A (Fitch)',
+        value: 'A',
         year: '2026',
         confidence: 'official',
         note: 'Fitch upgraded Cyprus from A- to A in November 2026, stable outlook. Morningstar DBRS confirmed A with a positive trend in September 2026 and Scope upgraded to A in February 2026. Cyprus lost investment grade in 2013 and regained it in 2014 to 2016.',

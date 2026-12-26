@@ -16,7 +16,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Greek, Turkish; English widely',
+        value: 'Greek, Turkish',
         note: 'Greek and Turkish are the official languages. English is widely spoken in business, law and tourism, a legacy of British rule. Armenian and Cypriot Maronite Arabic are recognised minority languages. In the north, Turkish is used in daily life.',
         confidence: 'official',
         source: FACTBOOK,
