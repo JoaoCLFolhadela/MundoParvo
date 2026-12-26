@@ -773,6 +773,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button .layer-icon { width: 18px; height: 18px; color: #6b4a1e; --icon-cut: #eadfc3; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 :where(.layer-pop) .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
+/* A long list (ten layers or more) stands two abreast, so little of it hides below the fold */
+@media (min-width: 701px) {
+  .layer-pop:has(.mode-buttons > :nth-child(10)) { width: 472px; }
+  .layer-pop .mode-buttons:has(> :nth-child(10)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; max-height: min(calc(var(--row) * 9), 62vh); }
+}
 
 .mode-key {
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
@@ -1196,7 +1201,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   /* The list takes the width of the screen and lays its layers two abreast, so none hides below a fold */
   .layer-pop { width: 100%; padding: 8px 10px 10px; }
   .layer-pop .list-tabs button { min-height: 40px; }
-  .layer-pop .mode-buttons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; max-height: 46dvh; mask-image: none; }
+  .layer-pop .mode-buttons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; max-height: 58dvh; mask-image: none; }
+  .layer-pop .mode-buttons.more { mask-image: linear-gradient(#000 calc(100% - 22px), rgba(0,0,0,0.25)); }
   .layer-pop .mode-buttons button { height: 44px; min-width: 0; padding: 0 6px; gap: 8px; white-space: normal; line-height: 1.1; font-size: 0.72rem; border-bottom: 1px dotted rgba(90,70,50,0.45); border-radius: 0; }
   .key-actions .amount-switch { margin: 0; }
   .mode-key .faith-legend { flex-wrap: wrap; }

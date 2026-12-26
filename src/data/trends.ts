@@ -19,20 +19,21 @@ const loadExtra = () =>
 
 /** The list, grouped and ordered like the ledger's tabs. Keys with no data are skipped. */
 export const TREND_GROUPS: { title: string; keys: string[] }[] = [
-  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance', 'military', 'education', 'health'] },
+  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance', 'military', 'education', 'health', 'hours', 'tourists'] },
   { title: 'Energy', keys: ['power', 'powerPerPerson', 'renewableShare', 'energyPerPerson', 'powerImports', 'co2'] },
   {
     title: 'Population',
     keys: [
       'population', 'naturalChange', 'netMigration', 'medianAge', 'over65', 'bornAbroad', 'fertility',
       'hdi', 'lifeExpectancy', 'happiness', 'minimumWage', 'poverty', 'calories', 'gap', 'murder', 'housePrices', 'cleanGovernment',
+      'obesity', 'tobacco', 'height', 'meat', 'democracy', 'womenParliament',
     ],
   },
   { title: 'Land', keys: ['area', 'seaZone', 'peak', 'river', 'temperature', 'rain', 'forest', 'farmland', 'protected'] },
 ];
 
 /** A single figure with no history: shown as a world ranking only. */
-export const isFixed = (key: string) => key === 'seaZone' || key === 'river' || key === 'peak';
+export const isFixed = (key: string) => key === 'seaZone' || key === 'height' || key === 'river' || key === 'peak';
 
 function seaZoneIndicator(zones: SeaZones): Indicator {
   const series: Indicator['series'] = {};

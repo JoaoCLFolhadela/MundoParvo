@@ -44,6 +44,26 @@ const OWID = [
     source: { name: 'Global Carbon Project (fossil fuels and industry), via Our World in Data', url: 'https://ourworldindata.org/grapher/co-emissions-per-capita' } },
   { key: 'cleanGovernment', slug: 'corruption-perceptions-index', column: 'cpi_score', label: 'Corruption', unit: 'score100', group: 'Population',
     source: { name: 'Transparency International Corruption Perceptions Index, via Our World in Data', url: 'https://ourworldindata.org/grapher/corruption-perceptions-index' } },
+  { key: 'medianAge', slug: 'median-age', column: 'median_age__sex_all__age_all__variant_estimates', label: 'Median age', unit: 'years', group: 'Population',
+    source: { name: 'UN, via Our World in Data', url: 'https://ourworldindata.org/grapher/median-age' } },
+  { key: 'obesity', slug: 'share-of-adults-defined-as-obese', column: 'obesity_among_adults__bmi__gt__30_kg_m2__crude_estimate__pct__sex_both_sexes__age_group_18plus__years_of_age', label: 'Obesity', unit: 'pct', group: 'Population',
+    source: { name: 'World Health Organization, via Our World in Data', url: 'https://ourworldindata.org/grapher/share-of-adults-defined-as-obese' } },
+  { key: 'tobacco', slug: 'share-of-adults-who-smoke', column: 'tobacco_use_pct_age_std__sex_both_sexes', label: 'Tobacco use', unit: 'pct', group: 'Population',
+    source: { name: 'World Health Organization, via Our World in Data', url: 'https://ourworldindata.org/grapher/share-of-adults-who-smoke' } },
+  // Heights are by year of birth, and the study ends with those born in 1996
+  { key: 'height', slug: 'average-height-of-men', column: 'mean_male_height__cm', label: 'Men’s height', unit: 'cm', group: 'Population', latestOnly: true,
+    source: { name: 'NCD Risk Factor Collaboration, via Our World in Data, CC BY 4.0', url: 'https://ourworldindata.org/grapher/average-height-of-men' } },
+  { key: 'hours', slug: 'annual-working-hours-per-worker', column: 'working_hours_omm', label: 'Hours worked a year', unit: 'hours', group: 'Economy',
+    source: { name: 'Penn World Table, via Our World in Data, CC BY 4.0', url: 'https://ourworldindata.org/grapher/annual-working-hours-per-worker' } },
+  // 2020 and 2021 are left out: a closed border says nothing about where people travel
+  { key: 'tourists', slug: 'international-tourist-trips', column: 'in_tour_arrivals_trips_total_overnight_vis_tourists', label: 'Tourists a year', unit: 'count', group: 'Economy', since: 2015, skip: [2020, 2021],
+    source: { name: 'UN Tourism, via Our World in Data', url: 'https://ourworldindata.org/grapher/international-tourist-trips' } },
+  { key: 'democracy', slug: 'electoral-democracy-index', column: 'electdem_vdem__estimate_best', label: 'Democracy', unit: 'index', group: 'Population',
+    source: { name: 'V-Dem, via Our World in Data, CC BY-SA 4.0', url: 'https://ourworldindata.org/grapher/electoral-democracy-index' } },
+  { key: 'womenParliament', slug: 'share-of-women-in-parliament', column: 'wom_parl_vdem__estimate_best', label: 'Women in parliament', unit: 'pct', group: 'Population',
+    source: { name: 'V-Dem, via Our World in Data, CC BY-SA 4.0', url: 'https://ourworldindata.org/grapher/share-of-women-in-parliament' } },
+  { key: 'meat', slug: 'meat-supply-per-person', column: 'meat__total__00002943__food_available_for_consumption__0645pc__kilograms_per_year_per_capita', label: 'Meat eaten', unit: 'kgPerPerson', group: 'Population',
+    source: { name: 'FAO, via Our World in Data', url: 'https://ourworldindata.org/grapher/meat-supply-per-person' } },
 ];
 const IMF = [{ key: 'debt', code: 'GGXWDG_NGDP', label: 'Public debt', unit: 'pctGdp', group: 'Economy' }];
 
@@ -88,6 +108,7 @@ const NEWER = {
   population: ['demo_gind', 'indic_de=JAN'],
   lifeExpectancy: ['demo_mlexpec', 'sex=T&age=Y_LT1'],
   fertility: ['demo_find', 'indic_de=TOTFERRT'],
+  medianAge: ['demo_pjanind', 'indic_de=MEDAGEPOP'],
 };
 async function addEurostatNewer(indicators, list, keys) {
   const iso2to3 = Object.fromEntries(list.map((c) => [c.iso2Code, c.id]));
@@ -209,11 +230,18 @@ async function main() {
       const code = iso3(cells[ci]);
       const year = Number(cells[yi]);
       const v = cells[vi];
-      if (!(code in countries) || v === '' || year < FROM || year > TO) continue;
+      if (!(code in countries) || v === '' || year < (ind.since ?? FROM) || year > TO || ind.skip?.includes(year)) continue;
       (series[code] ??= []).push([year, round(v)]);
     }
     for (const s of Object.values(series)) s.sort((a, b) => a[0] - b[0]);
-    indicators[ind.key] = { label: ind.label, unit: ind.unit, group: ind.group, source: ind.source, series };
+    // The UN series has no EU-27 total, so median age's EU line is Eurostat's own (the other EU lines are in fetch-trends.mjs)
+    if (ind.key === 'medianAge') {
+      const js = await getJson('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?format=JSON&indic_de=MEDAGEPOP&geo=EU27_2020');
+      series.EUU = Object.entries(js.dimension.time.category.index)
+        .flatMap(([year, t]) => (js.value[t] !== undefined && Number(year) <= TO ? [[Number(year), round(js.value[t])]] : []))
+        .sort((a, b) => a[0] - b[0]);
+    }
+    indicators[ind.key] = { label: ind.label, unit: ind.unit, group: ind.group, source: ind.source, series: ind.latestOnly ? lastPoint(series) : series };
     console.log(`${ind.key}: ${Object.keys(series).length} countries (OWID)`);
   }
 

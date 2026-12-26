@@ -67,6 +67,9 @@ const TWINS: Record<string, { total: string; perCapita: string }> = {
   power: { total: 'power', perCapita: 'powerPerPerson' },
   // The World Bank gives CO2 a head; the total is made here (see co2Total)
   co2: { total: 'co2Total', perCapita: 'co2' },
+  // Meat comes a head and tourists as a count; the other figure of each is made here
+  meat: { total: 'meatTotal', perCapita: 'meat' },
+  tourists: { total: 'tourists', perCapita: 'touristsPerPerson' },
 };
 
 /**
@@ -83,6 +86,15 @@ function derived(data: IndicatorData, key: string): Indicator | undefined {
   if (key === 'co2Total') {
     const co2 = combine(data, 'co2', 'population', (perHead, people) => perHead * people);
     return co2 && { ...co2, label: 'CO2 emissions', unit: 'tonnes' };
+  }
+  // Meat: kilos a head make tonnes in all
+  if (key === 'meatTotal') {
+    const meat = combine(data, 'meat', 'population', (perHead, people) => (perHead * people) / 1000);
+    return meat && { ...meat, label: 'Meat eaten', unit: 'tonnes' };
+  }
+  if (key === 'touristsPerPerson') {
+    const tourists = combine(data, 'tourists', 'population', (all, people) => all / people);
+    return tourists && { ...tourists, unit: 'perPerson' };
   }
   const [, share, kind] = /^(\w+?)(Total|PerPerson)$/.exec(key) ?? [];
   if (!isShare(share)) return undefined;
