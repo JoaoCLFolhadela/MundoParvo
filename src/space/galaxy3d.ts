@@ -258,18 +258,24 @@ float noise(vec3 p) {
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
     mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
-/* The gas is combed into fine bright lines that follow its turning, of every width: how bright it is depends mostly on
- * how far out, and only gently on where round the circle, so that each line is a long arc that fades in and out */
-float arcs(float q, float a, float age, float which) {
-  float turned = a - age * 2.2 / pow(q, 1.5) + which * 2.4;
-  return noise(vec3(cos(turned) * 1.3, sin(turned) * 1.3, q * 2.3 + which * 9.0));
+/* The gas is combed into fine lines that follow its turning, of every width: these stand still, as a ring looks the same
+ * however it turns. What shows the movement is the light that runs along them: bright streaks going round, faster further in */
+float lines(float q) {
+  return noise(vec3(q * 2.1, 3.0, 1.0)) * 0.3 + noise(vec3(q * 5.3, 7.0, 2.0)) * 0.4 + noise(vec3(q * 11.0, 1.0, 5.0)) * 0.3;
 }
-float gas(float q, float a) {
-  float one = fract(seconds / 9.0), two = fract(seconds / 9.0 + 0.5);
+/* x is long soft arcs, y short keen streaks */
+vec2 runners(float q, float a, float age, float which) {
+  float turned = a - age * 5.5 / pow(q, 1.5) + which * 2.4;
+  vec2 round = vec2(cos(turned), sin(turned));
+  return vec2(noise(vec3(round * 1.4, q * 2.3 + which * 9.0)), noise(vec3(round * 2.6, q * 9.0 + which * 17.0)));
+}
+/* Left to go on, the faster inside would wind the streaks up ever finer, so two lots take turns, each starting afresh
+ * while it is out of sight */
+vec2 running(float q, float a) {
+  float one = fract(seconds / 6.0), two = fract(seconds / 6.0 + 0.5);
   float share = abs(one * 2.0 - 1.0);
-  float along = mix(arcs(q, a, one * 9.0 - 2.0, 0.0), arcs(q, a, two * 9.0 - 2.0, 1.0), share);
-  float lines = noise(vec3(q * 2.1, 3.0, 1.0)) * 0.3 + noise(vec3(q * 5.3, 7.0, 2.0)) * 0.4 + noise(vec3(q * 11.0, 1.0, 5.0)) * 0.3;
-  return lines + (along - 0.5) * 0.55;
+  vec2 first = runners(q, a, one * 6.0 - 3.0, 0.0), second = runners(q, a, two * 6.0 - 3.0, 1.0);
+  return vec2(mix(first.x, second.x, share), max(smoothstep(0.62, 0.86, first.y) * (1.0 - share), smoothstep(0.62, 0.86, second.y) * share));
 }
 /* The stars behind, seen along a direction: crowded, as they are in the middle of a galaxy */
 vec3 sky(vec3 d) {
@@ -317,7 +323,8 @@ void main() {
       vec3 hit = mix(p, next, p.z / (p.z - next.z));
       float q = length(hit.xy);
       if (q > 2.6 && q < 12.0) {
-        float line = smoothstep(0.34, 0.7, gas(q, atan(hit.y, hit.x)));
+        vec2 run = running(q, atan(hit.y, hit.x));
+        float line = smoothstep(0.34, 0.7, lines(q) + (run.x - 0.5) * 0.6);
         float reach = smoothstep(2.6, 2.75, q) * smoothstep(12.0, 6.0, q);
         float body = reach * (0.12 + 0.88 * line);
         vec3 hot = mix(vec3(0.95, 0.3, 0.05), vec3(1.0, 0.64, 0.26), smoothstep(8.5, 5.0, q));
@@ -327,8 +334,8 @@ void main() {
         float coming = 1.0 + 0.55 * dot(flow, -normalize(v)) * sqrt(3.0 / q);
         // A keen bright rim where the gas ends on the inside
         float rim = exp(-pow((q - 2.85) / 0.12, 2.0));
-        lit += clear * hot * (body * (0.55 + line * 1.1) + rim * 0.9) * coming * coming * 1.2;
-        clear *= 1.0 - min(0.92, body + rim * 0.5);
+        lit += clear * mix(hot, vec3(1.0, 0.9, 0.7), run.y * 0.55) * (body * (0.2 + line * 0.5) + reach * run.y * 2.6 + rim * (0.6 + run.x * 0.6)) * coming * coming * 1.2;
+        clear *= 1.0 - min(0.92, body + rim * 0.5 + reach * run.y * 0.5);
       }
     }
     p = next;
