@@ -25,6 +25,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Palace_of_Versailles_June_2010.jpg'),
       detail: 'Louis XIV’s palace and seat of the French court from 1682 to 1789, with the Hall of Mirrors and gardens by André Le Nôtre. The Treaty of Versailles was signed here in 1919.',
       wiki: 'https://en.wikipedia.org/wiki/Palace_of_Versailles',
+      visitors: { count: 8400000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'palace and park', source: { name: 'Palace of Versailles, via News Tank Culture', url: 'https://culture.newstank.fr/article/view/425286/chateau-versailles-8-4-millions-visiteurs-2025-stable-81-visiteurs.html' } },
     },
     {
       name: 'Mont-Saint-Michel and its Bay',
