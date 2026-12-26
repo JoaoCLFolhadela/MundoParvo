@@ -129,6 +129,19 @@ async function main() {
     sites.set(key, s);
     if (r.LastUpdatedAt && r.LastUpdatedAt > asOf) asOf = r.LastUpdatedAt;
   }
+  // The database lags behind: reactors.json sets the sites that have changed since (ISO3 → site → counts, as of Dec 2026)
+  const newer = JSON.parse(await readFile(new URL('reactors.json', import.meta.url), 'utf8'));
+  for (const [iso, list] of Object.entries(newer.sites)) {
+    for (const [name, now] of Object.entries(list)) {
+      const key = `${iso}|${name}`;
+      const s = sites.get(key) ?? { n: name, c: iso, x: now.x, y: now.y, op: 0, uc: 0, mw: 0, ucmw: 0, k: 1 };
+      // Capacity follows the count, at the site's average per reactor where one is known
+      for (const [count, mw] of [['op', 'mw'], ['uc', 'ucmw']]) s[mw] = s[count] && now[count] <= s[count] ? Math.round((s[mw] / s[count]) * now[count]) : 0;
+      Object.assign(s, { op: now.op, uc: now.uc });
+      if (s.op + s.uc) sites.set(key, s);
+      else sites.delete(key);
+    }
+  }
   const siteList = [...sites.values()].map(({ k, ...s }) => ({ ...s, x: round(s.x / k, 6), y: round(s.y / k, 6) }));
   const count = (f) => siteList.reduce((a, s) => a + s[f], 0);
   console.log(`nuclear: ${siteList.length} sites, ${count('op')} reactors operating, ${count('uc')} under construction (data to ${asOf.slice(0, 10)})`);
@@ -141,7 +154,7 @@ async function main() {
     indicators,
     mix: { source: OWID_SOURCE, countries: mix },
     nuclear: {
-      asOf: asOf.slice(0, 7),
+      asOf: newer.asOf,
       source: { name: 'GeoNuclearData (from IAEA PRIS), ODbL', url: 'https://github.com/cristianst85/GeoNuclearData' },
       sites: siteList,
     },

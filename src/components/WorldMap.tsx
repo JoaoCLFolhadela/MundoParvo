@@ -279,7 +279,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
       {nuclear && ready && <NuclearGlance {...nuclear} says={book ? ledgerStats(book).find((x) => x.label === 'Nuclear reactors')?.value : undefined} />}
       {mode === 'religion' && faith && ready && (
         <div className="glance-mode glance-faith">
-          {/* A charted land shows its ledger's own shares (its census); the colour stays the 2020 world survey's */}
+          {/* A charted land shows its ledger's own shares, by their own names */}
           <span>{creed ? 'Faith' : 'Faith, 2020'}</span>
           {creed
             ? [...creed.segments].sort((x, y) => y.value - x.value).filter((f) => f.value >= 1).slice(0, 3).map((f) => (
@@ -2244,8 +2244,8 @@ function SiteCard({ s, x, y, onClose }: PlacedSite & { onClose: () => void }) {
         <strong>{s.n}</strong>
         <button onClick={onClose} aria-label="Close">×</button>
       </div>
-      {s.op > 0 && <p><b>{s.op}</b> {s.op === 1 ? 'reactor' : 'reactors'} working, {gw(s.mw)}</p>}
-      {s.uc > 0 && <p><b>{s.uc}</b> being built, {gw(s.ucmw)}</p>}
+      {s.op > 0 && <p><b>{s.op}</b> {s.op === 1 ? 'reactor' : 'reactors'} working{s.mw > 0 && `, ${gw(s.mw)}`}</p>}
+      {s.uc > 0 && <p><b>{s.uc}</b> being built{s.ucmw > 0 && `, ${gw(s.ucmw)}`}</p>}
     </div>
   );
 }
