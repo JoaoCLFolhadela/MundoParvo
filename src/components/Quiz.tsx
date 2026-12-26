@@ -15,7 +15,7 @@ const rightAnswer = (q: Question) => (q.kind === 'map' ? q.target : q.answer);
 
 /** The drawing over a question that has no picture, by what its id says it tests */
 const ICONS: [start: string, icon: LayerIconId][] = [
-  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'coins'], ['most:life', 'hourglass'], ['year', 'hourglass'],
+  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'sack'], ['most:life', 'hourglass'], ['year', 'hourglass'],
 ];
 const iconFor = (id: string) => ICONS.find(([start]) => id.startsWith(start))?.[1] ?? 'parvo';
 
