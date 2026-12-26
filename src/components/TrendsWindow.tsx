@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { RankLaurel } from './RankLaurel';
+import { useUncounted } from '../hooks/useUncounted';
 import { formatValue, latest, latestRank, medianSeries, ordinal, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
@@ -73,6 +74,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
   const ranked = Boolean(ind && !ind.europeOnly);
   const view: View = fixed ? 'ranking' : wanted === 'ranking' && !ranked ? 'chart' : wanted;
   const money = useMoney();
+  const uncounted = useUncounted();
 
   // Year range: limited to the years this country has data for
   const own = ind?.series[iso3] ?? [];
@@ -111,7 +113,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
             const it = data.indicators[k];
             const s = it.series[iso3];
             const l = latest(s);
-            const r = latestRank(data, k, iso3);
+            const r = latestRank(data, k, iso3, uncounted);
             return (
               <button
                 key={k}

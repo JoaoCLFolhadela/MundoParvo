@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { setCurrency, useCurrency } from '../hooks/useCurrency';
+import { setLeaveOutTiny, useUncounted } from '../hooks/useUncounted';
 import { currencyName, symbolOf } from '../data/money';
 import { explorer, useExplorer } from '../hooks/useExplorer';
 import { AppSources } from './AppSources';
@@ -27,6 +28,7 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
             <>
               <ViewSetting />
               <MoneySetting />
+              <RankingSetting />
               <button className="settings-row" onClick={() => setSources(true)}>
                 <span>Sources</span>
                 <span aria-hidden>›</span>
@@ -57,6 +59,23 @@ function ViewSetting() {
         <button role="radio" aria-checked={god} className={god ? 'active' : ''} onClick={() => explorer.setMode('god')}>
           <LayerIcon id="crown" />God
         </button>
+      </div>
+    </div>
+  );
+}
+
+/** Whether the tiniest places take part in world rankings. */
+function RankingSetting() {
+  const out = useUncounted().size > 0;
+  return (
+    <div className="settings-row">
+      <span>
+        Microstates
+        <small>Like Monaco or Nauru</small>
+      </span>
+      <div className="settings-control settings-view" role="radiogroup" aria-label="Microstates in world rankings">
+        <button role="radio" aria-checked={!out} className={out ? '' : 'active'} onClick={() => setLeaveOutTiny(false)}>Ranked</button>
+        <button role="radio" aria-checked={out} className={out ? 'active' : ''} onClick={() => setLeaveOutTiny(true)}>Left out</button>
       </div>
     </div>
   );
