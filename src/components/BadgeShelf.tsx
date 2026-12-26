@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BADGE_GROUPS, badges, earned, type Badge } from '../data/badges';
+import { BADGE_GROUPS, badges, LAURELS, type Badge } from '../data/badges';
 import { useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
 import { Sapientia } from './Sapientia';
@@ -8,8 +8,14 @@ const number = (n: number) => n.toLocaleString('en-GB');
 
 /** One badge up close. A press outside it or Escape closes it. */
 function BadgeCard({ badge, onClose }: { badge: Badge; onClose: () => void }) {
-  const got = earned(badge);
+  const got = badge.level > 0;
   const hidden = badge.secret && !got;
+  const { have, steps, level } = badge;
+  const goal = steps[level];
+  // What comes next: a count towards it, or for a single feat whether it is done
+  const status = steps.length === 1 ? (got ? 'Earned' : 'Not yet')
+    : goal === undefined ? 'The highest laurel'
+    : `${number(have)} of ${number(goal)}${level ? ` for ${LAURELS[level].toLowerCase()}` : ''}`;
   // Escape closes the card alone, not the window under it
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -30,7 +36,7 @@ function BadgeCard({ badge, onClose }: { badge: Badge; onClose: () => void }) {
         <div className="rank-card-rule" aria-hidden><i /></div>
         <p className="rank-card-about">{hidden ? 'Some things are only found by wandering.' : badge.how}</p>
         {got && <p className="rank-card-points">{number(badge.worth)} <Sapientia /></p>}
-        {!hidden && <p className="rank-card-status">{got ? 'Earned' : badge.of > 1 ? `${number(badge.have)} of ${number(badge.of)}` : 'Not yet'}</p>}
+        {!hidden && <p className="rank-card-status">{status}</p>}
       </div>
     </div>
   );
@@ -49,13 +55,13 @@ export function BadgeShelf() {
 
   return (
     <>
-      <p className="badge-note">{all.filter(earned).length} of {all.length} found</p>
+      <p className="badge-note">{all.filter((b) => b.level).length} of {all.length} found</p>
       {BADGE_GROUPS.map(([group, label]) => (
         <section key={group}>
           <h3 className="rank-earn-title">{label}</h3>
           <ul className="badge-grid">
             {all.filter((b) => b.group === group).map((b) => {
-              const got = earned(b);
+              const got = b.level > 0;
               const name = b.secret && !got ? 'Secret badge' : b.name;
               return (
                 <li key={b.id}>

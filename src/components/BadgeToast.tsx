@@ -1,26 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { badges, earned } from '../data/badges';
+import { badges, LAURELS } from '../data/badges';
 import { useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
 import { Sapientia } from './Sapientia';
 
 /**
- * A small banner for each badge as it is won, one after another. Those already earned on arrival stay
- * quiet, and one won inside the rank window (in the quiz) waits until that closes.
+ * A small banner for each badge or laurel as it is won, one after another. Those already held on arrival
+ * stay quiet, and one won inside the rank window (in the quiz) waits until that closes.
  */
 export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => void }) {
   const all = badges(useExplorer());
-  const got = all.filter(earned).map((b) => b.id).join(' ');
+  // Each step of each badge is news once
+  const got = all.flatMap((b) => Array.from({ length: b.level }, (_, i) => `${b.id}:${i + 1}`)).join(' ');
   const known = useRef(new Set(got.split(' ')));
   const [queue, setQueue] = useState<string[]>([]);
   useEffect(() => {
     const fresh = got.split(' ').filter((id) => id && !known.current.has(id));
     if (!fresh.length) return;
     for (const id of fresh) known.current.add(id);
-    setQueue((q) => [...q, ...fresh]);
+    // One banner a badge, at the highest of its new steps
+    setQueue((q) => [...q, ...fresh.filter((key, i) => fresh[i + 1]?.split(':')[0] !== key.split(':')[0])]);
   }, [got]);
-  const next = all.find((b) => b.id === queue[0]);
-  const id = next?.id;
+  const id = queue[0];
+  // However many steps came at once, the banner shows where the badge stands now
+  const next = all.find((b) => b.id === id?.split(':')[0]);
   useEffect(() => {
     if (!id || hidden) return;
     const t = setTimeout(() => setQueue((q) => q.slice(1)), 5000);
@@ -33,7 +36,7 @@ export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => 
         <button className="rank-toast" onClick={() => { setQueue([]); onOpen(); }}>
           <BadgeMedal badge={next} />
           <span>
-            <small>New badge · {next.worth.toLocaleString('en-GB')} <Sapientia /></small>
+            <small>{next.level > 1 ? `${LAURELS[next.level - 1]} laurel` : 'New badge'} · {next.worth.toLocaleString('en-GB')} <Sapientia /></small>
             <strong>{next.name}</strong>
           </span>
         </button>

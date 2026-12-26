@@ -123,7 +123,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   const next = () => {
     if (round && at + 1 === round.length) {
       explorer.recordRound(score);
-      if (score === ROUND) explorer.recordFeat('perfect', round.reduce((sum, q) => sum + WORTH[q.level - 1], 0));
+      if (score === ROUND) explorer.recordPerfect(round.reduce((sum, q) => sum + WORTH[q.level - 1], 0));
       if (score === 0) explorer.recordFeat('blank', 0);
     }
     answered.current = false;
