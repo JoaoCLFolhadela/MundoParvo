@@ -13,7 +13,7 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
         <h2 id="intro-title" className="intro-head" aria-label="Mundo Parvo" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <div className="intro-body">
           <p className="intro-lede">
-            <em>Mundo</em> is world. <em>Parvo</em> is small in Latin and foolish in Portuguese. This is an atlas of our small, foolish world.
+            <em>Mundo</em> is world. <em>Parvo</em> is small, or foolish. This is an atlas of our small, foolish world.
           </p>
           <ul>
             <li>
@@ -27,7 +27,7 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
               <RankMedal index={0} />
               <div>
                 <strong>Earn <Sapientia /></strong>
-                Exploring and answering the quiz raise your rank.
+                Exploring and solving quizzes raise your standing.
               </div>
             </li>
             <li>
