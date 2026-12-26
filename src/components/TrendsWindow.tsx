@@ -6,6 +6,8 @@ import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
 import { isFixed, TREND_GROUPS, useTrendData } from '../data/trends';
 import { WorldLadder } from './WorldLadder';
+import { Term } from './Term';
+import { definitionOf } from '../data/definitions';
 
 const COUNTRY_COLOR = '#a3321f';
 const EU_COLOR = '#1f63a8';
@@ -146,7 +148,7 @@ function Body({ data, iso3, name, start }: { data: IndicatorData; iso3: string; 
         <div className="trend-head">
           {/* The figure itself is on the highlighted row of the list */}
           <div className="trend-title">
-            <h3>{ind.label}</h3>
+            <h3><Term text={definitionOf(key, ind.label)}>{ind.label}</Term></h3>
             {MEASURE[ind.unit] && <span className="measure">{MEASURE[ind.unit]}</span>}
             {last && last[0] > 0 && <span className="year">{last[0]}</span>}
           </div>
