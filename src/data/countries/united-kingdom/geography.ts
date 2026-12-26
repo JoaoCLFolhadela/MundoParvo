@@ -1,14 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, United Kingdom (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json',
-};
-
-const WIKI_SEVERN: Source = {
-  name: 'Wikipedia: River Severn',
-  url: 'https://en.wikipedia.org/wiki/River_Severn',
 };
 
 const WIKI_BEN_NEVIS: Source = {
@@ -86,13 +82,7 @@ export const geography: Geography = {
           note: 'Holme Fen, Cambridgeshire, drained peat fen whose ground level has sunk since the 1850s. The Factbook gives the Fens at −4 m.',
           source: WIKI_HOLME_FEN,
         },
-        {
-          label: 'Longest river',
-          value: 'Severn, 354 km',
-          confidence: 'estimate',
-          note: 'From the Welsh hills to the Bristol Channel. The Thames (346 km) is the longest river wholly in England.',
-          source: WIKI_SEVERN,
-        },
+        longestRiver('GBR', 'From the Welsh hills to the Bristol Channel. The Thames is the longest river wholly in England.'),
       ],
     },
     {

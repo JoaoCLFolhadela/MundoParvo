@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Romania',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ro.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Romania',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Romania',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Romania (Bucharest Băneasa, 1991–2020 normals)',
@@ -76,13 +73,7 @@ export const geography: Geography = {
           note: 'The Black Sea shore.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Danube, 2,850 km',
-          confidence: 'estimate',
-          note: 'Total length from Germany to the Black Sea; about 1,075 km flows along or through Romania, more than through any other country. The longest river that stays inside Romania is the Olt (615 km); the Siret and Mureș are longer but cross the border.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ROU', 'Whole river, from Germany to the Black Sea; it flows along or through Romania further than any other country.'),
       ],
     },
     {

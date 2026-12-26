@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
@@ -68,13 +69,7 @@ export const geography: Geography = {
           note: 'The Vardar river where it leaves the country at Gevgelija, on the Greek border.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Vardar, 388 km',
-          confidence: 'estimate',
-          note: 'Flows from near Gostivar through Skopje to Greece and the Aegean; 388 km in all, 301 km of them in the country. Skopje lies on the Vardar. The Treska and Crna reka are tributaries.',
-          source: WIKI_GEO,
-        },
+        longestRiver('MKD', 'Flows from near Gostivar through Skopje to Greece and the Aegean.'),
       ],
     },
     {

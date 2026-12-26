@@ -1,9 +1,9 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook, Andorra', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json' };
 const WIKI: Source = { name: 'Wikipedia, Andorra', url: 'https://en.wikipedia.org/wiki/Andorra' };
-const WIKI_VALIRA: Source = { name: 'Wikipedia, Gran Valira', url: 'https://en.wikipedia.org/wiki/Gran_Valira' };
 const WIKI_CITY: Source = { name: 'Andorra la Vella (Roc de Sant Pere) normals 1971–2000, via Wikipedia', url: 'https://en.wikipedia.org/wiki/Andorra_la_Vella#Climate' };
 const AEX: Source = { name: 'Government of Andorra, Andorra in Figures 2025', url: 'https://www.ccis.ad/wp-content/uploads/2026/12/AeX_2025_202601216_ENG.pdf' };
 
@@ -20,7 +20,7 @@ export const geography: Geography = {
         { label: 'Sea zone', value: 'None', confidence: 'official', note: 'No coast, so no maritime claim.', source: FACTBOOK },
         { label: 'Highest point', value: '2,942 m', confidence: 'official', note: 'Coma Pedrosa, in the north-west. Other sources give 2,943 or 2,946 m.', source: WIKI },
         { label: 'Lowest point', value: '840 m', confidence: 'official', note: 'Where the Runer stream meets the Gran Valira on the Spanish border.', source: WIKI },
-        { label: 'Longest river', value: 'Gran Valira, 35 km', confidence: 'estimate', note: 'Length of the Valira river system. It joins the Segre in Spain, which flows to the Ebro.', source: WIKI_VALIRA },
+        longestRiver('AND', 'Part of the Valira river system. It joins the Segre in Spain, which flows to the Ebro.'),
       ],
     },
     {

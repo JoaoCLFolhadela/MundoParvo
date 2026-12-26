@@ -1,14 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
   url: 'https://www.indexmundi.com/portugal/geography_profile.html',
-};
-
-const INFOPEDIA_TEJO: Source = {
-  name: 'Infopédia (Porto Editora): Rio Tejo',
-  url: 'https://www.infopedia.pt/artigos/$rio-tejo',
 };
 
 const IPMA_EXTREMES: Source = {
@@ -26,13 +22,10 @@ const IPMA_LISBON_9120: Source = {
   url: 'https://www.ipma.pt/bin/file.data/climate-normal/cn_91-20_LISBOA_GAGO_COUTINHO.pdf',
 };
 
-
 const IFN6_DN: Source = {
   name: '6th National Forest Inventory, via Diário de Notícias / Lusa',
   url: 'https://www.dn.pt/lusa/interior/sobreiro-e-azinheira-ocupam-a-maior-area-de-floresta-em-portugal---inventario-11056705.html',
 };
-
-
 
 export const geography: Geography = {
   sections: [
@@ -84,13 +77,7 @@ export const geography: Geography = {
           note: 'The Atlantic Ocean.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Tagus, 1,009 km',
-          confidence: 'estimate',
-          note: 'Total length, most of it in Spain. It reaches the sea at Lisbon; 24,900 km² of its 79,800 km² basin lies in Portugal.',
-          source: INFOPEDIA_TEJO,
-        },
+        longestRiver('PRT', 'Whole river, most of it in Spain. It reaches the sea at Lisbon.'),
       ],
     },
     {

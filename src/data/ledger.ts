@@ -259,7 +259,8 @@ export function checkSeries(c: CountryProfile, data: IndicatorData): string[] {
       continue;
     }
     // "Net exporter, 3.9% of use" is −3.9 in the series
-    const n = key === 'powerImports' && s.value.startsWith('Net exporter') ? -shown.n : shown.n;
+    // and a river under 1 km is written in metres
+    const n = key === 'powerImports' && s.value.startsWith('Net exporter') ? -shown.n : key === 'river' && s.value.endsWith(' m') ? shown.n / 1000 : shown.n;
     // The series figure itself, rounded for the ledger (series keep 4 significant digits)
     if (Math.abs(n - world) > shown.half * 1.001 + Math.abs(world) * 0.0005) out.push(`${s.label}: shows ${s.value}, the chart says ${world} (${year}), so ${use}`);
     // Long-term averages and figures filled from another source carry their own period

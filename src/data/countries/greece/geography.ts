@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Greece',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Greece',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Greece',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Greece (downtown Athens, 1991–2020 normals from the Hellenic National Meteorological Service)',
@@ -71,13 +68,7 @@ export const geography: Geography = {
           note: 'The Mediterranean Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Haliacmon, 297 km',
-          confidence: 'estimate',
-          note: 'Flows from the Pindus to the Thermaic Gulf near Thessaloniki, the longest river wholly inside Greece. The Evros (Maritsa) is 480 km in all, but it runs through Bulgaria and forms the border with Turkey.',
-          source: WIKI_GEO,
-        },
+        longestRiver('GRC', 'Also called the Evros, it forms the border with Turkey. The longest river wholly inside Greece is the Haliacmon.'),
       ],
     },
     {

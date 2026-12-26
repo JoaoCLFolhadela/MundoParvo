@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Ukraine',
@@ -72,13 +73,7 @@ export const geography: Geography = {
           note: 'The Black Sea shore, per the Factbook. Some sources give −5 m at the Kuyalnik Estuary near Odesa.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Dnipro, 2,201 km',
-          confidence: 'estimate',
-          note: 'From Russia through Belarus and across Ukraine to the Black Sea; 981 km flow through Ukraine, making it the country’s longest. Kyiv, Dnipro and Kherson lie on it, and the front line follows it near Kherson.',
-          source: WIKI_GEO,
-        },
+        longestRiver('UKR', 'Whole river; it forms part of the south-western border. The Dnipro is the great river through the country.'),
       ],
     },
     {

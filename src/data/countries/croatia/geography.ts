@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Croatia',
@@ -12,10 +13,6 @@ const WIKI_CLIMATE: Source = {
 const WIKI_ZAGREB: Source = {
   name: 'Wikipedia: Zagreb (Maksimir station, 1991–2020 normals, Croatian Meteorological and Hydrological Service)',
   url: 'https://en.wikipedia.org/wiki/Zagreb',
-};
-const WIKI_SAVA: Source = {
-  name: 'Wikipedia: Sava',
-  url: 'https://en.wikipedia.org/wiki/Sava',
 };
 const WIKI_EARTHQUAKE: Source = {
   name: 'Wikipedia: 2020 Petrinja earthquake',
@@ -76,13 +73,7 @@ export const geography: Geography = {
           note: 'The Adriatic Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Sava, 945 km',
-          confidence: 'estimate',
-          note: 'Total length from Slovenia to the Danube at Belgrade; 562 km flow through or along Croatia, which makes it the longest river inside the country. The Danube forms the border with Serbia for 188 km, and the Drava flows 323 km in the north.',
-          source: WIKI_SAVA,
-        },
+        longestRiver('HRV', 'Whole river; it forms part of the border with Serbia. The Sava is the river with the longest course through Croatia.'),
       ],
     },
     {

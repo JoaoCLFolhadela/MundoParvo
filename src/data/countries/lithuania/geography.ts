@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Lithuania',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json',
-};
-const WIKI_NEMAN: Source = {
-  name: 'Wikipedia: Neman River',
-  url: 'https://en.wikipedia.org/wiki/Neman_(river)',
 };
 const LHMT_EXTREMES: Source = {
   name: 'Lithuanian Hydrometeorological Service: extreme events',
@@ -72,13 +69,7 @@ export const geography: Geography = {
           note: 'The Baltic Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Nemunas, 937 km',
-          confidence: 'estimate',
-          note: 'Total length from its source in Belarus to the Curonian Lagoon; about half runs through Lithuania, and its lower reach forms the border with Kaliningrad. Some sources give 917 km. Kaunas lies where the Neris joins it.',
-          source: WIKI_NEMAN,
-        },
+        longestRiver('LTU', 'Whole river, from Belarus to the Curonian Lagoon; its lower reach forms the border with Kaliningrad.'),
       ],
     },
     {

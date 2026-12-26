@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Ireland (final edition, Jan 2026)',
@@ -8,10 +9,6 @@ const FACTBOOK: Source = {
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Ireland (Met Éireann records)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Ireland',
-};
-const WIKI_SHANNON: Source = {
-  name: 'Wikipedia: River Shannon',
-  url: 'https://en.wikipedia.org/wiki/River_Shannon',
 };
 const WIKI_CARRA: Source = {
   name: 'Wikipedia: Carrauntoohil (Ordnance Survey Ireland height)',
@@ -80,13 +77,7 @@ export const geography: Geography = {
           note: 'The Atlantic Ocean. Some inland bogs and polders lie slightly below sea level.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Shannon, 360 km',
-          confidence: 'estimate',
-          note: 'The longest river in Ireland and the British Isles, 360.5 km from its source at the Shannon Pot in Cavan to the Atlantic at Limerick; older sources say 390 km.',
-          source: WIKI_SHANNON,
-        },
+        longestRiver('IRL', 'Flows from the Shannon Pot in Cavan to the Atlantic beyond Limerick.'),
       ],
     },
     {

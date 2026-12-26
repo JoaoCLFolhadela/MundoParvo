@@ -1,14 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), France: Geography',
   url: 'https://www.cia.gov/the-world-factbook/countries/france/#geography',
-};
-
-const WIKI_RIVERS: Source = {
-  name: 'Wikipedia: List of rivers of France',
-  url: 'https://en.wikipedia.org/wiki/List_of_rivers_of_France',
 };
 
 const WIKI_MONT_BLANC: Source = {
@@ -91,13 +87,7 @@ export const geography: Geography = {
           note: 'Rhône delta, in the Camargue.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Loire, 1,006 km',
-          confidence: 'estimate',
-          note: 'The longest river wholly in France, from the Massif Central to the Atlantic. Next: the Seine (777 km), the Garonne and the Rhône. The Rhine and the Meuse are shared with neighbours.',
-          source: WIKI_RIVERS,
-        },
+        longestRiver('FRA', 'Whole river; it forms part of the border with Germany. The longest river wholly in France is the Loire.'),
       ],
     },
     {

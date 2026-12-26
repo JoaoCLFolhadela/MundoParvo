@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Czechia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ez.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of the Czech Republic',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_the_Czech_Republic',
 };
 const WIKI_PRAGUE: Source = {
   name: 'Wikipedia: Prague (Klementinum station, 1991–2020 normals from the Czech Hydrometeorological Institute)',
@@ -80,13 +77,7 @@ export const geography: Geography = {
           note: 'The Elbe (Labe) where it leaves the country at Hřensko, near Germany.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Vltava, 433 km',
-          confidence: 'estimate',
-          note: 'The Vltava (Moldau) rises in the Bohemian Forest, runs through Český Krumlov and Prague and joins the Elbe at Mělník. The Elbe, which carries it to the North Sea, is 1,094 km long, 370 km of it in Czechia.',
-          source: WIKI_GEO,
-        },
+        longestRiver('CZE', 'Whole river, which reaches the North Sea through Germany. The Vltava, which joins it at Mělník, is the longest river within Czechia.'),
       ],
     },
     {

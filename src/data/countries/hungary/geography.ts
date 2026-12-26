@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Hungary',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hu.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Hungary',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Hungary',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Budapest (station 12840, 1991–2020 normals, HungaroMet)',
@@ -68,13 +65,7 @@ export const geography: Geography = {
           note: 'The Tisza river near Szeged, in the far south.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Danube, 2,850 km',
-          confidence: 'estimate',
-          note: 'Total length of Europe’s second-longest river; 417 km runs through or along Hungary, splitting Buda from Pest. Inside the country the Tisza is longer (about 597 km), the great river of the Plain. The figure for the Hungarian part is from memory of Hungarian water-agency data, not rechecked.',
-          source: WIKI_GEO,
-        },
+        longestRiver('HUN', 'Whole river; it splits Buda from Pest. Inside the country the Tisza runs further, the great river of the Plain.'),
       ],
     },
     {

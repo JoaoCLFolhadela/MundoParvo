@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Serbia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ri.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Serbia',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Serbia',
 };
 const RHMZ_EXTREMES: Source = {
   name: 'Republic Hydrometeorological Service of Serbia: temperature regime in Serbia',
@@ -76,13 +73,7 @@ export const geography: Geography = {
           note: 'Where the Danube and the Timok river leave Serbia, at the Romanian and Bulgarian border.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Danube, 2,850 km',
-          confidence: 'estimate',
-          note: 'Total length of the Danube; 588 km of it flows through Serbia or along its border. About 92% of the country drains to the Danube. Within Serbia the Sava, Tisza, Drina and Morava feed it, and Belgrade stands at the Sava confluence.',
-          source: WIKI_GEO,
-        },
+        longestRiver('SRB', 'Whole river; Belgrade stands where the Sava joins it.'),
       ],
     },
     {

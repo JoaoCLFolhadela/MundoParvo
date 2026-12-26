@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Slovakia',
@@ -68,13 +69,7 @@ export const geography: Geography = {
           note: 'The Bodrok river on the Hungarian border in the south-east.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Váh, 403 km',
-          confidence: 'official',
-          note: 'Rises in the Tatras and joins the Danube at Komárno; the longest river wholly inside Slovakia. The Danube is far bigger but runs through Slovakia for only 172 km, past Bratislava.',
-          source: WIKI_GEO,
-        },
+        longestRiver('SVK', 'Whole river; it passes Bratislava. The longest river wholly inside Slovakia is the Váh.'),
       ],
     },
     {

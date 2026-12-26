@@ -1,5 +1,6 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'An island chain off East Asia. The four main islands are Hokkaido, Honshu, Shikoku and Kyushu; the Ryukyu and Ogasawara islands stretch far to the south.', stats: [
@@ -10,7 +11,7 @@ export const geography: Geography = { sections: [
 { label: 'Sea zone', value: '4.07M km²', note: 'Exclusive economic zone, more than ten times the land area. Parts are disputed with neighbours.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
 { label: 'Highest point', value: '3,776 m', note: 'Mount Fuji, a dormant volcano that last erupted in 1707–08.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
 { label: 'Lowest point', value: '−4 m', note: 'Hachirogata, a largely drained lagoon in Akita.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
-{ label: 'Longest river', value: 'Shinano, 367 km', note: 'Flows from the Japanese Alps to the Sea of Japan at Niigata.', confidence: 'official', source: { name: 'Wikipedia: Geography of Japan', url: 'https://en.wikipedia.org/wiki/Geography_of_Japan' } },
+longestRiver('JPN', 'Flows from the Japanese Alps to the Sea of Japan at Niigata.'),
 ] },
 { title: 'Climate', intro: 'From snowy Hokkaido to subtropical Okinawa. A summer monsoon and autumn typhoons bring heavy rain; winter winds bury the Sea of Japan coast in snow.', stats: [
 { label: 'Type', value: 'Subtropical, Continental', note: 'Humid subtropical (Cfa) over most of Honshu, Shikoku and Kyushu; humid continental (Dfa/Dfb) in Hokkaido and the north; tropical rainforest in the southernmost Ryukyus.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Japan', url: 'https://en.wikipedia.org/wiki/Climate_of_Japan' } },

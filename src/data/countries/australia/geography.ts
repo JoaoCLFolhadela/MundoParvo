@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook: Australia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json' };
 const EXTREMES: Source = { name: 'Wikipedia: List of extreme temperatures in Australia', url: 'https://en.wikipedia.org/wiki/List_of_extreme_temperatures_in_Australia' };
@@ -19,7 +20,7 @@ export const geography: Geography = {
         { label: 'Sea zone', value: '9.00M km²', confidence: 'computed', note: 'Waters up to 200 nautical miles from the coast and islands, one of the largest sea zones in the world.', source: { name: 'Marine Regions, Maritime Boundaries (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
         { label: 'Highest point', value: '2,228 m', confidence: 'official', note: 'Mount Kosciuszko in the Snowy Mountains, the highest on the mainland. Mawson Peak on remote Heard Island is higher, at about 2,745 m.', source: FACTBOOK },
         { label: 'Lowest point', value: '−15 m', confidence: 'official', note: 'Kati Thanda–Lake Eyre in South Australia, a salt lake that is usually dry.', source: FACTBOOK },
-        { label: 'Longest river', value: 'Murray, 2,508 km', confidence: 'official', note: 'Rises in the Australian Alps and reaches the sea in South Australia. With its tributary the Darling it drains much of the south-east.', source: FACTBOOK },
+        longestRiver('AUS', 'Rises in the Australian Alps and reaches the sea in South Australia. With its tributary the Darling it drains much of the south-east.'),
       ],
     },
     {

@@ -1,5 +1,6 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 export const geography: Geography = { sections: [
 { title: "Territory", intro: "Twenty-three provinces and the city of Buenos Aires, stretching from the tropics to the far south.", stats: [
@@ -10,7 +11,7 @@ export const geography: Geography = { sections: [
 { label: "Sea zone", value: "1.07M km²", note: "Exclusive economic zone off the mainland. Waters around the Falkland Islands, claimed by Argentina and run by Britain, are not counted.", confidence: "computed", source: { name: "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", url: "https://www.marineregions.org/" } },
 { label: "Highest point", value: "6,962 m", note: "Aconcagua, in Mendoza, the highest peak outside Asia.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 { label: "Lowest point", value: "−105 m", note: "Laguna del Carbón, a salt lake basin in Patagonia.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
-{ label: "Longest river", value: "Paraná, 4,880 km", note: "Full length, from Brazil to the Río de la Plata; it does not all lie in Argentina.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
+longestRiver('ARG', 'Full length, from Brazil to the Río de la Plata; it does not all lie in Argentina.'),
 ] },
 { title: "Climate", intro: "Mild and humid on the Pampas, hot in the north, dry in the west and in Patagonia, cold in the far south.", stats: [
 { label: "Type", value: "Subtropical, Semi-arid, Desert", note: "Humid subtropical in the north-east and Pampas, dry across much of the west and Patagonia; mountain and tundra climates in the Andes and far south.", confidence: "estimate", source: { name: "Wikipedia: Climate of Argentina", url: "https://en.wikipedia.org/wiki/Climate_of_Argentina" } },

@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Russia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Russia',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Russia',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Moscow (VDNKh station, 1991–2020 normals)',
@@ -80,13 +77,7 @@ export const geography: Geography = {
           note: 'The Caspian Sea shore. Lake levels vary with the Volga flow.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Lena, 4,294 km',
-          confidence: 'estimate',
-          note: 'Flows entirely inside Russia into the Laptev Sea. The Ob–Irtysh system is longer (5,410 km) but runs through Kazakhstan and China, and the Volga (3,530 km) is the longest river in Europe.',
-          source: WIKI_GEO,
-        },
+        longestRiver('RUS', 'Flows entirely inside Russia into the Laptev Sea. The combined Ob–Irtysh system is longer.'),
       ],
     },
     {

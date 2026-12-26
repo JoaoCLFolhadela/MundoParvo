@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const WIKI_HEAT_2026: Source = {
   name: 'Wikipedia: 2026 European heatwaves (citing BelTA)',
@@ -32,7 +33,7 @@ export const geography: Geography = {
         { label: 'Sea zone', value: 'None', confidence: 'official', note: 'No maritime claims: Belarus is landlocked.', source: FACTBOOK },
         { label: 'Highest point', value: '346 m', confidence: 'official', note: 'Dzyarzhynskaya Hara (Dzerzhinskaya) near Minsk, in the Belarusian Ridge.', source: FACTBOOK },
         { label: 'Lowest point', value: '90 m', confidence: 'official', note: 'Where the Neman (Nyoman) River leaves the country.', source: FACTBOOK },
-        { label: 'Longest river', value: 'Dnieper, 2,287 km', confidence: 'estimate', note: 'Length of the whole river, which rises in Russia and ends in Ukraine; the Belarusian stretch is shorter. The Neman, Western Dvina and Pripyat also cross the country.', source: FACTBOOK },
+        longestRiver('BLR', 'Whole river, which rises in Russia and ends in Ukraine. The Neman, Western Dvina and Pripyat also cross the country.'),
       ],
     },
     {

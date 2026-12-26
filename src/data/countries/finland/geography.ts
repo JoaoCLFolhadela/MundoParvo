@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -71,13 +72,7 @@ export const geography: Geography = {
           note: 'The Baltic Sea. The land is still rising from the sea by about 0.8 cm a year in the north-west, a rebound since the Ice Age.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Kemijoki, 550 km',
-          confidence: 'estimate',
-          note: 'Rises in Lapland and flows into the Gulf of Bothnia at Kemi. Finland\'s many rivers are short, since its lakes drain slowly.',
-          source: WIKI_GEOGRAPHY,
-        },
+        longestRiver('FIN', 'Rises in Lapland and flows into the Gulf of Bothnia at Kemi.'),
       ],
     },
     {

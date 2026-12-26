@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -12,10 +13,6 @@ const WIKI_TIRANA: Source = {
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Albania',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Albania',
-};
-const WIKI_DRIN: Source = {
-  name: 'Wikipedia: Drin',
-  url: 'https://en.wikipedia.org/wiki/Drin',
 };
 const WIKI_TREES: Source = {
   name: 'Wikipedia: Forestry in Albania',
@@ -72,13 +69,7 @@ export const geography: Geography = {
           note: 'The Adriatic Sea. Parts of the coastal plain lie below sea level near Divjakë and Lushnjë.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Drin, 285 km',
-          confidence: 'estimate',
-          note: 'The Black Drin and White Drin join near Kukës and flow to the Adriatic. The Vjosa (272 km, 192 km in Albania) is one of Europe\'s last big unregulated rivers and was made a national park in 2023.',
-          source: WIKI_DRIN,
-        },
+        longestRiver('ALB', "The Black Drin and White Drin join near Kukës and flow to the Adriatic. The Vjosa is one of Europe's last big unregulated rivers and was made a national park in 2023."),
       ],
     },
     {

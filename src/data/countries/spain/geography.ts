@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Spain',
@@ -76,13 +77,7 @@ export const geography: Geography = {
           note: 'Sea level, the Atlantic and the Mediterranean.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Tagus, 1,007 km',
-          confidence: 'estimate',
-          note: 'Total length; about 716 km are in Spain before it enters Portugal and reaches the sea at Lisbon. The Ebro, 930 km, is the longest river that stays entirely in Spain and empties into the Mediterranean.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ESP', 'Whole river, which leaves Spain to reach the sea at Lisbon. The Ebro is the longest river that stays in Spain.'),
       ],
     },
     {

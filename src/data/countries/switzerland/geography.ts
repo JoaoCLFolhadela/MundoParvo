@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -14,11 +15,6 @@ const WIKI_CLIMATE: Source = {
 const WIKI_GEOGRAPHY: Source = {
   name: 'Wikipedia: Geography of Switzerland',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Switzerland',
-};
-
-const WIKI_RHINE: Source = {
-  name: 'Wikipedia: Rhine',
-  url: 'https://en.wikipedia.org/wiki/Rhine',
 };
 
 const WIKI_ZURICH: Source = {
@@ -81,13 +77,7 @@ export const geography: Geography = {
           note: 'Lake Maggiore, on the course of the Ticino. The Factbook gives 195 m.',
           source: WIKI_GEOGRAPHY,
         },
-        {
-          label: 'Longest river',
-          value: 'Rhine, 1,230 km',
-          confidence: 'estimate',
-          note: 'Total length from the Alpine Rhine source to the North Sea; 375 km of it flow through or along Switzerland. The longest river wholly in Switzerland is the Aare, 288 km.',
-          source: WIKI_RHINE,
-        },
+        longestRiver('CHE', 'Whole river, from the Alps to the North Sea. The longest river wholly in Switzerland is the Aare.'),
       ],
     },
     {

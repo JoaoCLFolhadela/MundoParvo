@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FB: Source = { name: 'CIA World Factbook: Canada', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json' };
 
@@ -12,7 +13,7 @@ export const geography: Geography = { sections: [
 { label: 'Sea zone', value: '5.71M km²', note: 'Exclusive economic zone on three oceans.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
 { label: 'Highest point', value: '5,959 m', note: 'Mount Logan in the Saint Elias Mountains of Yukon.', confidence: 'official', source: FB },
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the Atlantic, Pacific and Arctic coasts.', confidence: 'official', source: FB },
-{ label: 'Longest river', value: 'Mackenzie, 4,241 km', note: 'Measured with its headwaters, it flows north to the Arctic Ocean.', confidence: 'official', source: FB },
+longestRiver('CAN', 'Measured with its headwaters, it flows north to the Arctic Ocean.'),
 ] },
 { title: 'Climate', intro: 'Long cold winters over most of the country, milder on the Pacific coast and in the far south.', stats: [
 { label: 'Type', value: 'Subarctic, Continental, Tundra', note: 'Subarctic (Dfc) covers the largest part; humid continental (Dfb) holds most of the people; the far north is tundra. Coastal British Columbia is oceanic.', confidence: 'estimate', source: { name: 'Wikipedia: Temperature in Canada', url: 'https://en.wikipedia.org/wiki/Temperature_in_Canada' } },

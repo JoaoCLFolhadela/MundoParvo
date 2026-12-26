@@ -1,13 +1,10 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Latvia',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lg.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Latvia',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Latvia',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Latvia (Riga, 1991–2020 normals)',
@@ -76,13 +73,7 @@ export const geography: Geography = {
           note: 'The Baltic Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Daugava, 1,020 km',
-          confidence: 'estimate',
-          note: 'Total length from the Valdai Hills in Russia through Belarus to the Gulf of Riga; 352 km run through Latvia. The Gauja (452 km) is the longest river entirely inside Latvia.',
-          source: WIKI_GEO,
-        },
+        longestRiver('LVA', 'Whole river, from the Valdai Hills in Russia through Belarus to the Gulf of Riga. The Gauja is the longest river mainly inside Latvia.'),
       ],
     },
     {

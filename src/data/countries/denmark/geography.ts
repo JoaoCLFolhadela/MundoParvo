@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Denmark',
@@ -72,13 +73,7 @@ export const geography: Geography = {
           note: 'Lammefjord, northwest Zealand, reclaimed from the sea in the 1940s and kept dry by drainage. The Factbook value is −7 m.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Gudenå, 149 km',
-          confidence: 'estimate',
-          note: 'Flows from the Tinnet Krat hills to the Randers Fjord. It is a gentle lowland stream, and no Danish river is navigable for large ships. Lakes such as Mossø and Furesø are on its course.',
-          source: WIKI_GEO,
-        },
+        longestRiver('DNK', 'Flows from the Tinnet Krat hills to the Randers Fjord. It is a gentle lowland stream.'),
       ],
     },
     {

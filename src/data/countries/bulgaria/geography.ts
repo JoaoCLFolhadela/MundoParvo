@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Bulgaria',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'The Black Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Iskar, 368 km',
-          confidence: 'estimate',
-          note: 'The longest river wholly inside Bulgaria; it rises in the Rila and cuts through the Balkan range north of Sofia. The Danube, Europe’s second-longest, forms 470 km of the northern border with Romania.',
-          source: WIKI_GEO,
-        },
+        longestRiver('BGR', 'Whole river; it forms much of the northern border with Romania. The longest river wholly inside Bulgaria is the Iskar.'),
       ],
     },
     {

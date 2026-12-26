@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Netherlands',
@@ -86,13 +87,7 @@ export const geography: Geography = {
           note: 'Zuidplaspolder near Gouda, a drained lake bed in South Holland.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Rhine, 1,233 km',
-          confidence: 'estimate',
-          note: 'Total length, from the Swiss Alps to the North Sea; the Dutch stretch splits into the Waal, Lek, IJssel and others. The Meuse (Maas) runs through the south and east, the Scheldt through Zeeland.',
-          source: FACTBOOK,
-        },
+        longestRiver('NLD', 'Whole river, from the Swiss Alps to the North Sea; the Dutch stretch splits into the Waal, Lek, IJssel and others.'),
       ],
     },
     {

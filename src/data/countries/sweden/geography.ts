@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Sweden',
@@ -68,13 +69,7 @@ export const geography: Geography = {
           note: 'The drained bay of Lake Hammarsjön, near Kristianstad in Scania.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Klarälven–Göta älv, 720 km',
-          confidence: 'estimate',
-          note: 'It rises in Norway as the Trysilelva, flows south as the Klarälven to Lake Vänern and leaves it as the Göta älv at Gothenburg. Other lengths depend on whether a river is counted with its Norwegian or Finnish source or border stretch.',
-          source: WIKI_GEO,
-        },
+        longestRiver('SWE', 'It rises in Norway as the Trysilelva, flows south as the Klarälven to Lake Vänern and leaves it as the Göta älv at Gothenburg.'),
       ],
     },
     {

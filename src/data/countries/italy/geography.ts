@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Italy',
@@ -80,13 +81,7 @@ export const geography: Geography = {
           note: 'Near Jolanda di Savoia in the Po delta (Ferrara), on drained land below sea level. The Factbook gives 0 m at the Mediterranean.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Longest river',
-          value: 'Po, 652 km',
-          confidence: 'estimate',
-          note: 'Italy\u2019s longest river rises in the Alps at Monviso and crosses the northern plain to the Adriatic, draining about a quarter of the country\u2019s area. The Adige (410 km) and the Tiber (405 km, through Rome) follow.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ITA', 'Whole river; it rises in South Tyrol and leaves eastwards for the Danube. The Po is the longest river that runs mainly in Italy.'),
       ],
     },
     {

@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook (final edition), Liechtenstein', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ls.json' };
 const WIKI: Source = { name: 'Wikipedia, Liechtenstein', url: 'https://en.wikipedia.org/wiki/Liechtenstein' };
@@ -19,7 +20,7 @@ export const geography: Geography = {
         { label: 'Sea zone', value: 'None', confidence: 'official', source: FACTBOOK },
         { label: 'Highest point', value: '2,599 m', confidence: 'official', note: 'Vorder Grauspitz, on the Swiss border.', source: FACTBOOK },
         { label: 'Lowest point', value: '430 m', confidence: 'official', note: 'Ruggeller Riet, a marsh in the far north.', source: FACTBOOK },
-        { label: 'Longest river', value: 'Rhine, 27 km', confidence: 'estimate', note: 'The stretch that forms the western border. The longest wholly inland stream is the Samina, 10 km.', source: WIKI },
+        longestRiver('LIE', 'Whole river; it forms the western border. The longest wholly inland stream is the Samina.'),
       ],
     },
     {

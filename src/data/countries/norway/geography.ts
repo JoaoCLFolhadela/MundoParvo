@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Norway',
@@ -26,7 +27,7 @@ export const geography: Geography = {
         { label: 'Sea zone', value: '2.01M km²', confidence: 'computed', note: 'Includes Svalbard and Jan Mayen. Norway’s own statistics give 2,385,178 km², a little more than the map does.', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
         { label: 'Highest point', value: '2,469 m', confidence: 'official', note: 'Galdhøpiggen in the Jotunheimen mountains. On Svalbard, Newtontoppen reaches 1,713 m.', source: FACTBOOK },
         { label: 'Lowest point', value: '0 m', confidence: 'official', note: 'The Norwegian Sea. Several fjords are deeper than 1,000 m below the surface; Sognefjord drops to 1,308 m.', source: FACTBOOK },
-        { label: 'Longest river', value: 'Glomma, 604 km', confidence: 'official', note: 'Rises near Røros and flows south-east through Østlandet to the Oslofjord at Fredrikstad. Its basin is the largest in Norway.', source: WIKI_GEO },
+        longestRiver('NOR', 'Rises near Røros and flows south-east through Østlandet to the Oslofjord at Fredrikstad.'),
       ],
     },
     {

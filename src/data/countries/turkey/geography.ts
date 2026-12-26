@@ -1,5 +1,6 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'A large peninsula, Anatolia, with a small corner in Europe across the Bosporus.', stats: [
@@ -10,7 +11,7 @@ export const geography: Geography = { sections: [
 { label: 'Sea zone', value: '262,000 km²', note: 'Waters in the Black Sea, Mediterranean and straits. Limits with Greece and Cyprus are disputed.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
 { label: 'Highest point', value: '5,137 m', note: 'Mount Ararat, in the far east.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the Mediterranean.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
-{ label: 'Longest river', value: 'Kızılırmak, 1,355 km', note: 'The longest river wholly inside Turkey. It flows to the Black Sea. The Euphrates is longer in total.', confidence: 'official', source: { name: 'Wikipedia: K%C4%B1z%C4%B1l%C4%B1rmak River', url: 'https://en.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak_River' } }
+longestRiver('TUR', 'Whole river; it rises in eastern Turkey. The longest river wholly inside Turkey is the Kızılırmak.')
 ] },
 { title: 'Climate', intro: 'Mild, wet winters and dry summers on the coasts; harsher, drier weather inland.', stats: [
 { label: 'Type', value: 'Mediterranean, Semi-arid, Continental', note: 'Mediterranean (Csa) on the south and west coasts, semi-arid (BSk) on the central plateau, continental in the east; the Black Sea coast is wet and mild.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Turkey', url: 'https://en.wikipedia.org/wiki/Climate_of_Turkey' } },

@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FB: Source = { name: 'CIA World Factbook (final edition): China', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json' };
 const CLIMATE: Source = { name: 'Wikipedia: Climate of China', url: 'https://en.wikipedia.org/wiki/Climate_of_China' };
@@ -13,7 +14,7 @@ export const geography: Geography = { sections: [
 { label: 'Sea zone', value: '1.31M km²', note: 'Exclusive economic zone as drawn by Marine Regions, without the areas China disputes. China claims far more, about 3 million km², including most of the South China Sea; neighbours reject this, and a 2016 arbitration tribunal ruled against its historic-rights claim.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
 { label: 'Highest point', value: '8,849 m', note: 'Mount Everest (Qomolangma), on the border with Nepal; height agreed by both countries in 2020.', confidence: 'official', source: FB },
 { label: 'Lowest point', value: '−154 m', note: 'Turpan Depression, Xinjiang.', confidence: 'official', source: FB },
-{ label: 'Longest river', value: 'Yangtze, 6,300 km', note: 'Rises on the Tibetan Plateau and reaches the sea at Shanghai, wholly inside China.', confidence: 'official', source: FB },
+longestRiver('CHN', 'Rises on the Tibetan Plateau and reaches the sea at Shanghai, wholly inside China.'),
 ] },
 { title: 'Climate', intro: 'From tropical Hainan to the subarctic far north. The summer monsoon soaks the south and east, while the northwest stays dry.', stats: [
 { label: 'Type', value: 'Subtropical, Continental, Desert', note: 'Humid subtropical over much of the south and east, continental in the north and northeast, desert in the northwest. The Tibetan Plateau has a cold mountain climate and large areas are semi-arid.', confidence: 'estimate', source: CLIMATE },

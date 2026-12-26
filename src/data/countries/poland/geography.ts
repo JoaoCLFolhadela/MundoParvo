@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Poland',
@@ -76,13 +77,7 @@ export const geography: Geography = {
           note: 'Near Raczki Elbląskie in the Vistula delta (Żuławy), a polder below sea level.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Vistula, 1,047 km',
-          confidence: 'estimate',
-          note: 'From the Beskids to the Gulf of Gdańsk, running through Kraków and Warsaw; it is the longest river in the Baltic basin and flows entirely in Poland. The Oder is 854 km, of which 742 km are in Poland.',
-          source: WIKI_GEO,
-        },
+        longestRiver('POL', 'From the Beskids to the Gulf of Gdańsk, running through Kraków and Warsaw.'),
       ],
     },
     {

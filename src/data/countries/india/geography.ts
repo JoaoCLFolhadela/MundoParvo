@@ -1,5 +1,6 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'Twenty-eight states and eight union territories, from the Himalayas to the Indian Ocean.', stats: [
@@ -10,7 +11,7 @@ export const geography: Geography = { sections: [
 { label: "Sea zone", value: "2.33M km²", note: "Exclusive economic zone, including waters around the Andaman, Nicobar and Lakshadweep islands.", confidence: "computed", source: {"name": "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", "url": "https://www.marineregions.org/"} },
 { label: "Highest point", value: "8,586 m", note: "Kanchenjunga, on the border with Nepal, the third highest mountain on Earth.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
 { label: "Lowest point", value: "0 m", note: "Sea level on the Indian Ocean.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
-{ label: "Longest river", value: "Ganges, 2,525 km", note: "Its main stem runs from the Himalayas to the Bay of Bengal through Bangladesh. The Brahmaputra and Indus are longer but lie largely abroad.", confidence: "estimate", source: {"name": "Wikipedia: Ganges", "url": "https://en.wikipedia.org/wiki/Ganges"} },
+longestRiver('IND', 'Whole river, from Tibet through India to Bangladesh. The Ganges is the longest river that runs mainly in India.'),
 ] },
 { title: 'Climate', intro: 'Ruled by the monsoon: hot, dry spring months, heavy summer rains and a mild winter.', stats: [
 { label: "Type", value: "Tropical savanna, Subtropical, Semi-arid", note: "Savanna over much of the peninsula, humid subtropical with dry winters in the north, semi-arid and desert in the west; mountain climates in the Himalayas.", confidence: "estimate", source: {"name": "Wikipedia: Climate of India", "url": "https://en.wikipedia.org/wiki/Climate_of_India"} },

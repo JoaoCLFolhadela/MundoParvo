@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Malta',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'The Mediterranean Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'None',
-          confidence: 'estimate',
-          note: 'Malta has no permanent rivers or natural lakes. Rainwater runs off in dry valleys (wieden) that flow only after storms; water comes from groundwater and desalination.',
-          source: WIKI_GEO,
-        },
+        longestRiver('MLT', 'Malta has no permanent rivers or natural lakes. Rainwater runs off in dry valleys that flow only after storms.'),
       ],
     },
     {

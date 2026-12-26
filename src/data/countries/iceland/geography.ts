@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Iceland',
@@ -68,13 +69,7 @@ export const geography: Geography = {
           note: 'Sea level, the Atlantic Ocean.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Þjórsá, 230 km',
-          confidence: 'estimate',
-          note: 'Rises under the Hofsjökull ice cap and flows south to the Atlantic. Several hydropower stations stand on it. Ölfusá–Hvítá is the river with the largest flow.',
-          source: WIKI_GEO,
-        },
+        longestRiver('ISL', 'Rises under the Hofsjökull ice cap and flows south to the Atlantic. Several hydropower stations stand on it.'),
       ],
     },
     {

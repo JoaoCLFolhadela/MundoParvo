@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
@@ -9,11 +10,6 @@ const FACTBOOK: Source = {
 const DE_NEIGHBOURS: Source = {
   name: 'deutschland.de: Germany’s nine neighbours',
   url: 'https://www.deutschland.de/en/topic/politics/germany-nine-neighbours-facts',
-};
-
-const RIVERS: Source = {
-  name: 'kurz-mal-weg.de: Germany’s ten longest rivers',
-  url: 'https://www.kurz-mal-weg.de/reisemagazin/reiseziele/zum-internationalen-tag-der-fluesse-die-zehn-laengsten-fliessgewaesser-deutschlands',
 };
 
 const RECORD_2026: Source = {
@@ -35,11 +31,6 @@ const KOPPEN: Source = {
   name: 'Climate-Data.org, Germany',
   url: 'https://en.climate-data.org/europe/germany-232/',
 };
-
-
-
-
-
 
 const BERLIN_9120: Source = {
   name: 'DWD climate normals 1991–2020, Berlin-Tempelhof, via WetterKontor',
@@ -104,13 +95,7 @@ export const geography: Geography = {
           note: 'Neuendorf bei Wilster, reclaimed marshland in Schleswig-Holstein.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Rhine, 865 km',
-          confidence: 'estimate',
-          note: 'Length within Germany; about 1,230 km in total, from the Swiss Alps to the North Sea. Next come the Elbe (727 km in Germany) and the Danube (647 km), which rises in the Black Forest and runs over 2,800 km to the Black Sea.',
-          source: RIVERS,
-        },
+        longestRiver('DEU', 'Whole river, which rises in the Black Forest and runs to the Black Sea. The Rhine and Elbe are the other great rivers.'),
       ],
     },
     {

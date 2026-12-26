@@ -1,5 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Luxembourg',
@@ -66,13 +67,7 @@ export const geography: Geography = {
           note: 'The Moselle at Wasserbillig, on the German border.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Longest river',
-          value: 'Sûre, 173 km',
-          confidence: 'estimate',
-          note: 'Rises in Belgium, cuts the country from west to east and joins the Moselle at Wasserbillig. The Moselle (544 km) has only 31 km on the border; the Alzette, which runs through the capital, is 73 km.',
-          source: WIKI_GEO,
-        },
+        longestRiver('LUX', 'Whole river; it forms part of the border with Germany. The longest river through the country is the Sûre.'),
       ],
     },
     {
