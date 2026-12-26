@@ -54,6 +54,12 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
 
 type View = 'chart' | 'table' | 'ranking';
 
+/** What a percentage or a ratio is measured against: the list shows the bare figure. */
+const MEASURE: Partial<Record<string, string>> = {
+  pctGdp: '% of GDP', pctLand: '% of land', perMillion: 'per million',
+  perPerson: 'per capita', kgPerPerson: 'per capita', litresPerPerson: 'per capita',
+};
+
 function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: string }) {
   const groups = TREND_GROUPS.map((g) => ({ ...g, keys: g.keys.filter((k) => data.indicators[k]?.series[iso3]) })).filter((g) => g.keys.length);
   const [group, setGroup] = useState(groups[0]?.title);
@@ -127,9 +133,11 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
       </div>
       <section className="trend-main">
         <div className="trend-head">
-          <div>
+          {/* The figure itself is on the highlighted row of the list */}
+          <div className="trend-title">
             <h3>{ind.label}</h3>
-            {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} {last[0] > 0 && <span className="year">{last[0]}</span>}</div>}
+            {MEASURE[ind.unit] && <span className="measure">{MEASURE[ind.unit]}</span>}
+            {last && last[0] > 0 && <span className="year">{last[0]}</span>}
           </div>
           {!fixed && (
             <div className="view-switch" role="radiogroup" aria-label="Show as">
