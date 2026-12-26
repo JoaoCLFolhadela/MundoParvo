@@ -73,7 +73,8 @@ const COMPARE: { key: IndicatorKey; text: string; clear: (first: number, second:
   { key: 'population', text: 'Which of these has the most people?', clear: (a, b) => a >= b * 1.3 },
   { key: 'area', text: 'Which of these is the largest by area?', clear: (a, b) => a >= b * 1.3 },
   { key: 'gdpPerCapita', text: 'Which of these has the highest GDP per capita?', clear: (a, b) => a >= b * 1.3 },
-  { key: 'lifeExpectancy', text: 'Where do people live longest?', clear: (a, b) => a - b >= 3 },
+  // Longer lives than a few years apart and one rich country among three poor ones gives itself away
+  { key: 'lifeExpectancy', text: 'Where do people live longest?', clear: (a, b) => a - b >= 3 && a - b <= 8 },
 ];
 
 /** The World Bank's formal names, said the everyday way */
@@ -155,7 +156,7 @@ function capitals(rank: Rank, wanted: Level[]): Question[] {
 
 /** How far ahead the winner of a comparison is tells how hard it is */
 const gapLevel = (key: IndicatorKey, first: number, second: number): Level => {
-  const [easy, medium] = key === 'lifeExpectancy' ? [10, 5] : [3, 1.7];
+  const [easy, medium] = key === 'lifeExpectancy' ? [6, 4.5] : [3, 1.7];
   const gap = key === 'lifeExpectancy' ? first - second : first / second;
   return gap >= easy ? 1 : gap >= medium ? 2 : 3;
 };

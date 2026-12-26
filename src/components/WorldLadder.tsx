@@ -2,14 +2,6 @@ import { formatValue, latestRank, latestValues, LOWER_IS_BETTER, ordinal, type I
 import type { Money } from '../data/money';
 import { useUncounted } from '../hooks/useUncounted';
 
-/** World Bank names that read badly in a list. */
-const SHORT: Record<string, string> = {
-  BHS: 'Bahamas', COD: 'DR Congo', COG: 'Congo', EGY: 'Egypt', FSM: 'Micronesia', GMB: 'Gambia', HKG: 'Hong Kong',
-  IRN: 'Iran', KOR: 'South Korea', PRK: 'North Korea', LAO: 'Laos', MAC: 'Macao', MMR: 'Myanmar', RUS: 'Russia',
-  SVK: 'Slovakia', SOM: 'Somalia', SYR: 'Syria', TUR: 'Turkey', VEN: 'Venezuela', VNM: 'Vietnam', YEM: 'Yemen',
-  PSE: 'Palestine', CZE: 'Czechia', KGZ: 'Kyrgyzstan', TWN: 'Taiwan',
-};
-
 const TOP = 5;
 const AROUND = 2;
 
@@ -41,7 +33,7 @@ export function WorldLadder({ data, indicator, iso3, name, money }: { data: Indi
             const row = (
               <tr key={c.iso} className={c.iso === iso3 ? 'self' : ''}>
                 <td>{rankOf(c.v)}</td>
-                <td>{c.iso === iso3 ? name : (SHORT[c.iso] ?? data.countries[c.iso])}</td>
+                <td>{c.iso === iso3 ? name : data.countries[c.iso]}</td>
                 <td>{formatValue(c.v, ind.unit, false, money)}</td>
               </tr>
             );

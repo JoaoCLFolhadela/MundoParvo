@@ -40,9 +40,6 @@
 .sl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sl-photo.hero { aspect-ratio: auto; height: 210px; border: 0; background: #000; }
 .sl-photo.hero img { object-fit: contain; }
-.sl-photo.empty { display: grid; place-items: center; border-style: dashed; background: rgba(85,230,230,0.04); }
-.sl-photo.empty span { padding: 0.4rem 0.6rem; text-align: center; font-size: 0.85rem; font-style: italic; color: var(--sp-soft); }
-.sl-photo.empty svg { display: block; width: 22px; height: 22px; margin: 0 auto 0.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .sl-photo figcaption { position: absolute; right: 4px; bottom: 2px; font-size: 0.7rem; color: var(--sp-soft); }
 
 .sl-actions { display: flex; gap: 0.4rem; padding: 0 0.6rem 0.6rem; }

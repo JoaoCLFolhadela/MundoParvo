@@ -844,6 +844,9 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
   const [open, setOpen] = useState<IndicatorKey | null>(null);
   const all = ledgerStats(country);
   const byLabel = (l: string) => all.find((s) => s.label === l);
+  const data = useIndicators();
+  // A card with no figure from either side (Monaco has no human development index) is left out, not shown empty
+  const shown = OVERVIEW.filter((o) => !data || o.key === 'area' || all.some((s) => s.indicator === o.key) || data.indicators[o.key]?.series[country.iso3]?.length);
   const p = country.politics;
   const facts: [string, string][] = [
     ['Capital', country.capital],
@@ -855,7 +858,7 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
     <>
       <div className="headlines">
         <div className="tiles">
-          {OVERVIEW.map((o) => {
+          {shown.map((o) => {
             const card = {
               label: o.label, stat: all.find((s) => s.indicator === o.key),
               open: open === o.key, onToggle: () => setOpen(open === o.key ? null : o.key),
