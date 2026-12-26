@@ -8,6 +8,8 @@ Read this before opening source files, then open only what your task needs. Vite
 
 `src/App.tsx` holds the selected country and the open windows. It renders `WorldMap` and `CountryPanel` (the "ledger"), plus Trends, Rank/quiz and Settings windows. Escape closes the top-most one. `src/hooks/useExplorer.ts` holds what the visitor has seen, their rank and Observer/God mode (kept in localStorage). Ranks above Curious Parvo stay shut until space has been zoomed out to its farthest (`SPACE_GATE` in `data/ranks.ts`). A newcomer (nothing stored) gets two one-time hints: `FirstPoints.tsx` on their first points and, via `hooks/spaceHint.ts`, "Keep going" on pulling back to the whole map. A new kind of map pin card calls `usePinRead` so reading it earns its point. On screen, points are called *Sapientia*, always through `components/Sapientia.tsx` (the code still says points).
 
+**World ranks**: Settings can leave microstates out (`data/tiny.ts`, `hooks/useUncounted.ts`). Anything that works out a rank takes that set.
+
 **Search and links**: `components/CountrySearch.tsx` (top bar) matches names from `data/nations.ts` (every land on the map, charted or not). A pick reaches `WorldMap` as `find` and acts like a press on that country. The camera (`flyTo`) frames the mainland when the rest is small. `hooks/useCountryLink.ts` keeps the address in step with the open ledger and tab (`#/portugal/economy`); `ShareButton.tsx` sends it.
 
 ## Space (`src/space/`)

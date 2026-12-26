@@ -81,11 +81,14 @@ export function latestValues(data: IndicatorData, key: string) {
   return all.filter((x) => x.year >= newest - 10);
 }
 
-/** World rank of a country's latest figure: highest value = 1, or lowest for LOWER_IS_BETTER. */
-export function latestRank(data: IndicatorData, key: string, iso3: string) {
+/**
+ * World rank of a country's latest figure: highest value = 1, or lowest for LOWER_IS_BETTER.
+ * `uncounted` (from useUncounted) get no rank and do not count in anyone else's.
+ */
+export function latestRank(data: IndicatorData, key: string, iso3: string, uncounted: ReadonlySet<string>) {
   const ind = data.indicators[key];
   if (!ind || ind.europeOnly) return undefined;
-  const vals = latestValues(data, key);
+  const vals = latestValues(data, key).filter((x) => !uncounted.has(x.iso));
   const own = vals.find((x) => x.iso === iso3);
   if (!own) return undefined;
   // Ties share a rank (two countries on 0.892 are both 43rd)

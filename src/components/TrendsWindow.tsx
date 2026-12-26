@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { RankLaurel } from './RankLaurel';
+import { useUncounted } from '../hooks/useUncounted';
 import { formatValue, latest, latestRank, medianSeries, ordinal, valueAt, type IndicatorData, type Point } from '../data/indicators';
 import { TrendChart, type Line } from './TrendChart';
 import { useMoney } from '../hooks/useCurrency';
@@ -55,11 +56,17 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
 
 type View = 'chart' | 'table' | 'ranking';
 
-function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: string }) {
+/** What a percentage or a ratio is measured against: the list shows the bare figure. */
+const MEASURE: Partial<Record<string, string>> = {
+  pctGdp: '% of GDP', pctLand: '% of land', perMillion: 'per million',
+  perPerson: 'per capita', kgPerPerson: 'per capita', litresPerPerson: 'per capita',
+};
+
+function Body({ data, iso3, name, start }: { data: IndicatorData; iso3: string; name: string; start?: string }) {
   const groups = TREND_GROUPS.map((g) => ({ ...g, keys: g.keys.filter((k) => data.indicators[k]?.series[iso3]) })).filter((g) => g.keys.length);
-  const [group, setGroup] = useState(groups[0]?.title);
+  const [group, setGroup] = useState(() => (groups.find((g) => start && g.keys.includes(start)) ?? groups[0])?.title);
   const shownKeys = (groups.find((g) => g.title === group) ?? groups[0])?.keys ?? [];
-  const [picked, setPicked] = useState('gdpGrowth');
+  const [picked, setPicked] = useState(start ?? 'gdpGrowth');
   const key = shownKeys.includes(picked) ? picked : shownKeys[0];
   const [wanted, setView] = useState<View>('chart');
   const [showEU, setShowEU] = useState(false);
@@ -69,6 +76,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
   const ranked = Boolean(ind && !ind.europeOnly);
   const view: View = fixed ? 'ranking' : wanted === 'ranking' && !ranked ? 'chart' : wanted;
   const money = useMoney();
+  const uncounted = useUncounted();
 
   // Year range: limited to the years this country has data for
   const own = ind?.series[iso3] ?? [];
@@ -89,6 +97,17 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
     return out;
   }, [data, ind, iso3, key, name, showEU, showWorld, ranked, from, to]);
 
+  // Opened on one figure: bring its row into the list's view, which may be further down or along
+  const list = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = list.current;
+    const row = el?.querySelector('.active');
+    if (!el || !row) return;
+    const a = row.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    el.scrollBy(a.left + a.width / 2 - (b.left + b.width / 2), a.top + a.height / 2 - (b.top + b.height / 2));
+  }, []);
+
   if (!ind) return null;
   const last = latest(ind.series[iso3]);
 
@@ -102,12 +121,12 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
             </button>
           ))}
         </div>
-        <nav className="trend-list">
+        <nav className="trend-list" ref={list}>
           {shownKeys.map((k) => {
             const it = data.indicators[k];
             const s = it.series[iso3];
             const l = latest(s);
-            const r = latestRank(data, k, iso3);
+            const r = latestRank(data, k, iso3, uncounted);
             return (
               <button
                 key={k}
@@ -127,9 +146,11 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
       </div>
       <section className="trend-main">
         <div className="trend-head">
-          <div>
+          {/* The figure itself is on the highlighted row of the list */}
+          <div className="trend-title">
             <h3><Term text={definitionOf(key, ind.label)}>{ind.label}</Term></h3>
-            {last && <div className="big-value">{formatValue(last[1], ind.unit, false, money)} {last[0] > 0 && <span className="year">{last[0]}</span>}</div>}
+            {MEASURE[ind.unit] && <span className="measure">{MEASURE[ind.unit]}</span>}
+            {last && last[0] > 0 && <span className="year">{last[0]}</span>}
           </div>
           {!fixed && (
             <div className="view-switch" role="radiogroup" aria-label="Show as">
@@ -197,7 +218,7 @@ function Body({ data, iso3, name }: { data: IndicatorData; iso3: string; name: s
   );
 }
 
-export function TrendsWindow({ iso3, name, onClose }: { iso3: string; name: string; onClose: () => void }) {
+export function TrendsWindow({ iso3, name, start, onClose }: { iso3: string; name: string; start?: string; onClose: () => void }) {
   const data = useTrendData();
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -208,7 +229,7 @@ export function TrendsWindow({ iso3, name, onClose }: { iso3: string; name: stri
         {data === null && (
           <p className="intro center">No trend data yet. Run <code>npm run data</code> to download it from the World Bank and IMF.</p>
         )}
-        {data && <Body data={data} iso3={iso3} name={name} />}
+        {data && <Body data={data} iso3={iso3} name={name} start={start} />}
       </div>
     </div>
   );

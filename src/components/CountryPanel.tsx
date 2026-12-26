@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
-import { formatValue, latest, latestRank, type IndicatorKey, type Point, type Unit } from '../data/indicators';
+import { formatValue, latest, latestRank, type IndicatorKey, type Point } from '../data/indicators';
 import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -22,6 +22,7 @@ import { Tip } from './Tip';
 import { Term } from './Term';
 import { DEFINITIONS, definitionOf } from '../data/definitions';
 import { hasFigure } from '../data/microstates';
+import { useUncounted } from '../hooks/useUncounted';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
@@ -36,6 +37,8 @@ import { dietPie, loadDiet, type DietEntry } from '../data/diet';
 
 /** ISO3 of the country whose ledger is open, for world ranks. */
 const CountryCode = createContext<string>('');
+/** Opens the Trends window on one figure */
+const OpenTrends = createContext<(key: IndicatorKey) => void>(() => {});
 
 type Tab = LedgerTab;
 
@@ -51,8 +54,9 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 function RankTag({ indicator }: { indicator: string }) {
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
+  const uncounted = useUncounted();
   if (!data) return null;
-  const r = latestRank(data, indicator, iso3);
+  const r = latestRank(data, indicator, iso3, uncounted);
   if (!r) return null;
   return <RankLaurel rank={r.rank} of={r.of} />;
 }
@@ -62,7 +66,8 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   const value = convertText(stat.value, useMoney());
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
-  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3) : null);
+  const uncounted = useUncounted();
+  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3, uncounted) : null);
   // Grid: rank medal, or the dot where nothing is ranked | name | value
   return (
     <div className="stat ranked">
@@ -744,8 +749,9 @@ function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat
   // The ledger's own land figure where it is a plain number, else the world series
   const own = stat && /^[\d,]+ km²$/.test(stat.value) ? Number(stat.value.replace(/\D/g, '')) : undefined;
   const land = own ?? landOf(iso3);
-  const realm = data && zones ? realmOf(zones, landOf, iso3) : null;
-  const sea = zones ? seaZoneRank(zones, iso3) : null;
+  const uncounted = useUncounted();
+  const realm = data && zones ? realmOf(zones, landOf, iso3, uncounted) : null;
+  const sea = zones ? seaZoneRank(zones, iso3, uncounted) : null;
   const total = realm && land !== undefined ? land + realm.overseas + realm.sea : undefined;
   const value = total !== undefined ? roundFigure('area', km2(total)) : '–';
   return (
@@ -754,7 +760,7 @@ function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat
         <span className="tile-label"><Term text={DEFINITIONS.Realm} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className="tile-value">{value}</span>
-          {realm && <RankLaurel rank={realm.rank} of={realm.of} />}
+          {realm?.rank && <RankLaurel rank={realm.rank.rank} of={realm.rank.of} />}
         </span>
       </button>
       {open && realm && land !== undefined && (
@@ -774,21 +780,13 @@ function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat
 }
 
 /** The default view when a country opens: its basic stats at a glance, before any section is picked. */
-/** Change on the previous year: % for money and counts, plain points for rates and indexes. */
-function changeText(points: Point[], unit: Unit) {
+/** Change on the previous year, in per cent: every figure charted here is a positive amount. */
+function changeText(points: Point[]) {
   if (points.length < 2) return null;
-  const [y1, v1] = points[points.length - 1];
-  const [y0, v0] = points[points.length - 2];
-  const d = v1 - v0;
-  const sign = d >= 0 ? '+' : '−';
-  const abs = Math.abs(d);
-  const text =
-    unit === 'eur' || unit === 'count' ? `${sign}${((abs / Math.abs(v0)) * 100).toFixed(1)}%`
-    : unit === 'index' ? `${sign}${abs.toFixed(3)}`
-    : unit === 'score' ? `${sign}${abs.toFixed(2)} pts`
-    : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
-    : `${sign}${abs.toFixed(1)} pts`;
-  return { text, up: d >= 0, since: y0, year: y1 };
+  const v1 = points[points.length - 1][1];
+  const v0 = points[points.length - 2][1];
+  const up = v1 >= v0;
+  return { text: `${up ? '+' : '−'}${((Math.abs(v1 - v0) / v0) * 100).toFixed(1)}%`, up };
 }
 
 const OVERVIEW: { key: IndicatorKey; label: string }[] = [
@@ -802,7 +800,7 @@ const OVERVIEW: { key: IndicatorKey; label: string }[] = [
 
 /**
  * Overview card: the ledger's own figure where it has one (national sources), else the world series.
- * Clicking shows a 15-year sparkline and the change on the previous year.
+ * Clicking shows a 15-year sparkline, which opens the Trends window on this figure, and the change on the previous year.
  */
 function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; label: string; stat?: Stat; open: boolean; onToggle: () => void }) {
   const iso3 = useContext(CountryCode);
@@ -811,8 +809,9 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const series = ind?.series[iso3] ?? [];
   const last = series[series.length - 1];
   const money = useMoney();
+  const openTrends = useContext(OpenTrends);
   const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
-  const change = ind ? changeText(series, ind.unit) : null;
+  const change = ind ? changeText(series) : null;
   const short = roundFigure(k, brief(value));
   const definition = definitionOf(k, label);
   return (
@@ -825,16 +824,14 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
         </span>
       </button>
       {open && ind && (
-        <div className="tile-more">
+        <button className="tile-more" onClick={() => openTrends(k)} aria-label={`Open the ${label} trend`}>
           <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
           {change && (
             <span className={`tile-change ${change.up ? 'up' : 'down'}`}>
-              {change.up ? '▲' : '▼'} {change.text} <small>on {change.since}</small>
+              {change.up ? '▲' : '▼'} {change.text}
             </span>
           )}
-          {/* The figure in full, where the card rounds it */}
-          {last && <small className="tile-src">{short === brief(value) ? last[0] : `${brief(value)} · ${last[0]}`}</small>}
-        </div>
+        </button>
       )}
     </div>
   );
@@ -893,7 +890,8 @@ interface Props {
   tab: LedgerTab | null;
   onTab: (tab: LedgerTab | null) => void;
   onClose: () => void;
-  onOpenTrends: () => void;
+  /** Opens the Trends window, on one figure if named */
+  onOpenTrends: (key?: IndicatorKey) => void;
 }
 
 const CLOCK_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2';
@@ -1033,7 +1031,7 @@ export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, o
         {(country || fact) && (
           <div className="head-actions">
             {country && (
-              <button className="trends-btn" onClick={onOpenTrends}>
+              <button className="trends-btn" onClick={() => onOpenTrends()}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
                 <span className="trends-open">Open </span>trends &amp; world ranks
               </button>
@@ -1072,7 +1070,11 @@ export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, o
             <CountryCode.Provider value={country.iso3}>
               <div className="ledger" ref={ledgerRef} onScroll={place} key={(sources ? 'sources' : tab ?? 'overview') + modeKey + id}>
                 {sources && <SourcesView country={country} tab={tab} onClose={() => setSources(false)} />}
-                {!sources && tab === null && <OverviewView country={country} id={id} />}
+                {!sources && tab === null && (
+                  <OpenTrends.Provider value={onOpenTrends}>
+                    <OverviewView country={country} id={id} />
+                  </OpenTrends.Provider>
+                )}
                 {!sources && tab === 'economy' && (
                   <>
                     {country.economy.map((s) => <SectionFold key={s.title} section={s} />)}

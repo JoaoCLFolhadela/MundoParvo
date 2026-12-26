@@ -62,11 +62,12 @@ export const DEFINITIONS: Record<string, string> = {
   'UNESCO World Heritage sites': 'Places the United Nations lists as worth protecting for all humanity.',
   Cuisine: 'TasteAtlas score of the national food, from ratings of its dishes and ingredients.',
   // Charted in Trends only
+  'Calories per capita a day': 'The food energy available to each person per day, including what is thrown away.',
   'Births per woman': 'How many children a woman would have if today’s birth rates held all her life.',
 };
 
 /** Series whose name in the app differs from the ledger row it stands for. */
-const BY_KEY: Partial<Record<IndicatorKey, string>> = { area: 'Area', hdi: 'Human Development Index', fertility: 'Births per woman' };
+const BY_KEY: Partial<Record<IndicatorKey, string>> = { area: 'Area', hdi: 'Human Development Index', fertility: 'Births per woman', minimumWage: 'Minimum wage', powerImports: 'Power imports' };
 
 /** The definition for a charted series, found by its key or else its name. */
 export const definitionOf = (key: IndicatorKey | string, label: string): string | undefined =>
