@@ -23,7 +23,8 @@ import './menus.css';
 // The long ledgers come only when one is opened
 const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 // The station's model and its 3D library come only when it is visited
-const IssStation = lazy(() => import('./IssStation'));
+const loadStation = () => import('./IssStation');
+const IssStation = lazy(loadStation);
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -316,6 +317,14 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       camera.slide(x - edge.left, y - edge.top, dx, dy, flight.closeness.goal);
     };
     glideTo.current = (id) => { if (galaxy) flight.glide(camera.glide(id)); };
+    flight.dive = (x, y) => {
+      const iss = spots.get('iss');
+      const edge = box.getBoundingClientRect();
+      if (stop !== 0 || !iss || iss.hidden || Math.hypot(iss.x - x + edge.left, iss.y - y + edge.top) > 56) return false;
+      setPicked(null);
+      setStation(true);
+      return true;
+    };
     const turnTo = ({ planet, moon }: Focus, deep: number) => {
       if (planet === at.planet && moon === at.moon) return;
       const left = at.moon;
@@ -386,7 +395,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (!flight.active) return live.current.onHome();
       if (!flight.still) {
         wind += dt;
-        seconds += dt / 1000;
+        // The station waits where we left it
+        if (!live.current.station) seconds += dt / 1000;
         // The Earth goes on turning beside its own ledger
         const reading = live.current.ledger && live.current.ledger !== 'earth';
         if (t > THERE && !drag && !live.current.picked && !reading && !live.current.station) {
@@ -682,6 +692,17 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
 
   // At a planet its ledger opens by itself, except on a phone. Whatever was pressed shows what it has on arrival.
   // The Earth's opens by itself only the first time on a trip out, since every trip passes it
+  useEffect(() => flight.dock(station), [flight, station]);
+  // The station's model is fetched once the Earth has been looked at for a moment, so the way in never waits
+  const byStation = arrived && resting && !level && isEarth(focus);
+  useEffect(() => {
+    if (!byStation || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    // Asking for the station's code brings Three.js along too
+    const soon = setTimeout(() => Promise.all([loadStation(), import('./issModel').then((m) => m.fetchIss())]).catch(() => {}), 1200);
+    return () => clearTimeout(soon);
+  }, [byStation]);
+  const stationSpot = useCallback(() => labels.current.get('iss')?.querySelector('i')?.getBoundingClientRect(), []);
+
   const greeted = useRef(false);
   useEffect(() => {
     if (level || !resting || !arrived) return;
@@ -783,7 +804,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
-    {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}
+    {station && <Suspense><IssStation onClose={leaveStation} earth={root} from={stationSpot} /></Suspense>}
     </>
   );
 }

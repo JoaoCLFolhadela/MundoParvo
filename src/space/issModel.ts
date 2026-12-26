@@ -12,11 +12,23 @@ const PORTS: Record<string, [number, number, number]> = {
   Cygnus: [0, 2, -6],
 }
 
+let file: Promise<ArrayBuffer> | null = null
+
+/** NASA's model, fetched once. Asked for ahead of time, so that there is nothing to wait for on the way in */
+export function fetchIss() {
+  file ??= fetch(`${import.meta.env.BASE_URL}space/iss.glb`).then((r) => {
+    if (!r.ok) throw new Error(String(r.status))
+    return r.arrayBuffer()
+  })
+  file.catch(() => (file = null))
+  return file
+}
+
 export async function loadIss(): Promise<THREE.Group> {
   const own = buildIss()
   let nasa: THREE.Group
   try {
-    nasa = (await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}space/iss.glb`)).scene
+    nasa = (await new GLTFLoader().parseAsync(await fetchIss(), '')).scene
   } catch {
     return own
   }

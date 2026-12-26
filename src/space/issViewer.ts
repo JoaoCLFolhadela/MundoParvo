@@ -4,6 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { IssPart } from './iss'
 import { loadIss } from './issModel'
 
+const smooth = (x: number) => x * x * (3 - 2 * x)
+
 function stars(count: number) {
   const positions = new Float32Array(count * 3)
   const colors = new Float32Array(count * 3)
@@ -21,17 +23,42 @@ function stars(count: number) {
   return new THREE.Points(geometry, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true }))
 }
 
+/** The flight between the Earth and the station. `away` is 0 up close and 1 where the station is a speck by the Earth */
+export interface IssFlight {
+  onFlight: (away: number) => void
+  /** All the way out again */
+  onLeft: () => void
+}
+
+/** How far a zoom out from the whole station goes before the station is a speck: the log of how many times smaller */
+const OUT = Math.log(40)
+/** Let go past this much of the way out and it carries on to the Earth, otherwise back to the station */
+const CARRY_ON = 0.1
+/** And only once the zoom has been quiet this long, so a mouse wheel's clicks add up */
+const LET_GO_MS = 450
+const IN_MS = 1600
+const OUT_MS = 1100
+/** A zoom that has been quiet this long is over */
+const PAUSE_MS = 250
+
 export function showIss(
   canvas: HTMLCanvasElement,
   onPick: (part: IssPart | null) => void,
   onReady?: (parts: IssPart[]) => void,
+  flight?: IssFlight,
+  /** Where the model comes from. Its parts, if any, carry `userData.part`, and a child named `ships` can be hidden */
+  load: () => Promise<THREE.Group> = loadIss,
 ) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+  // With a flight the sky is see-through, for the Earth to show behind on the way
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !!flight })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x03060d)
-  scene.add(stars(1800))
+  if (!flight) scene.background = new THREE.Color(0x03060d)
+  const sky = stars(1800)
+  const starlight = sky.material as THREE.PointsMaterial
+  starlight.transparent = true
+  scene.add(sky)
 
   const sun = new THREE.DirectionalLight(0xfff2de, 3.2)
   sun.position.set(40, 80, 60)
@@ -50,6 +77,8 @@ export function showIss(
   const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true
   controls.enablePan = false
+  // Pinch and scroll are ours, so that a zoom out can carry on back to the Earth
+  controls.enableZoom = false
   controls.minDistance = 25
   controls.maxDistance = 600
   controls.autoRotate = !still
@@ -81,23 +110,37 @@ export function showIss(
   // The station is kept whole in view until the visitor takes hold of it
   let held = false
   controls.addEventListener('start', () => (held = true))
-  /** Seconds left of the arrival, during which the station grows from far off */
-  let coming = still ? 0 : 1.1
+  /** The distance that shows the whole station */
   let distance = 0
-  const place = () => camera.position.copy(view).multiplyScalar(Math.min(590, distance * (1 + 3 * (coming / 1.1) ** 3)))
+  /** The zoom, as the log of the distance over that one: below 0 closer, above 0 on the way out */
+  let z = 0
+  let goal = 0
+  let way: 'in' | 'here' | 'out' = flight && !still ? 'in' : 'here'
+  /** How much of the way in has been flown, 0–1 */
+  let flown = 0
+  let ready = false
+  let left = false
+  /** When the last zoom came, whether it was outwards, and how many fingers are pinching */
+  let zoomed = performance.now()
+  let outwards = false
+  let pinch = 0
+  const place = () => {
+    if (distance) camera.position.setLength(distance * Math.exp(Math.min(0, z)))
+  }
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas
     if (!w || !h) return
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    if (held || !station.children.length) return
+    if (!station.children.length) return
+    if (held) return
     // On a tall screen the long girder is stood up, so the station isn't a thin strip.
     pivot.quaternion.setFromAxisAngle(view, camera.aspect < 0.85 ? -1.05 : 0)
     // Far enough that the whole station fits, on a tall phone too.
     distance = fitDistance()
     controls.autoRotate = false
-    camera.position.copy(view)
+    camera.position.copy(view).multiplyScalar(distance)
     controls.update()
     place()
     controls.autoRotate = !still
@@ -108,11 +151,12 @@ export function showIss(
 
   let shipsOn = true
   let gone = false
-  loadIss().then((model) => {
+  load().then(async (model) => {
     if (gone) return
     model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()))
     station.add(model)
-    model.getObjectByName('ships')!.visible = shipsOn
+    const ships = model.getObjectByName('ships')
+    if (ships) ships.visible = shipsOn
     resize()
     const parts = new Map<string, IssPart>()
     model.traverse((object) => {
@@ -120,7 +164,40 @@ export function showIss(
       if (part) parts.set(part.name, part)
     })
     onReady?.([...parts.values()])
+    // Made ready for the graphics card first, so that the flight doesn't stutter as it appears
+    await renderer.compileAsync(scene, camera).catch(() => {})
+    ready = true
   })
+
+  const leave = () => {
+    if (left || way === 'out') return
+    if (still || !flight) {
+      left = true
+      flight?.onLeft()
+      return
+    }
+    if (way === 'in') z = goal = OUT * away()
+    way = 'out'
+  }
+  /** How far from the station we are, 0–1 */
+  const away = () => (way === 'in' ? 1 - smooth(flown) : Math.max(0, z / OUT))
+  /** Positive zooms out */
+  const zoom = (by: number) => {
+    const now = performance.now()
+    const fresh = now - zoomed > PAUSE_MS
+    zoomed = now
+    if (way === 'in') {
+      // The tail of the zoom that brought us here is not a change of mind, but a new one outwards is
+      if (fresh && by > 0) leave()
+      return
+    }
+    if (way === 'out' || left) return
+    held = true
+    controls.autoRotate = false
+    outwards = by > 0
+    const closest = distance ? Math.log(controls.minDistance / distance) : -2
+    goal = Math.max(closest, Math.min(flight ? OUT : Math.log(600 / (distance || 200)), goal + by))
+  }
 
   // A tap (not a drag) picks a part and lights it up.
   const ray = new THREE.Raycaster()
@@ -155,6 +232,32 @@ export function showIss(
     light(part?.name ?? null)
     onPick(part)
   }
+  // Listened for around the canvas, which shrinks away on the way out
+  const stage = canvas.parentElement ?? canvas
+  const onWheel = (e: WheelEvent) => {
+    e.preventDefault()
+    const px = e.deltaMode ? e.deltaY * 30 : e.deltaY
+    zoom(e.ctrlKey ? px * 0.012 : Math.max(-80, Math.min(80, px)) * 0.004)
+  }
+  let gap = 0
+  const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1
+  const onTouch = (e: TouchEvent) => {
+    pinch = e.touches.length
+    gap = pinch === 2 ? spread(e) : 0
+  }
+  const onPinch = (e: TouchEvent) => {
+    if (!gap || e.touches.length !== 2) return
+    e.preventDefault()
+    const now = spread(e)
+    zoom(Math.log(gap / now) * 1.8)
+    gap = now
+  }
+  stage.addEventListener('wheel', onWheel, { passive: false })
+  stage.addEventListener('touchstart', onTouch)
+  stage.addEventListener('touchmove', onPinch, { passive: false })
+  stage.addEventListener('touchend', onTouch)
+  stage.addEventListener('touchcancel', onTouch)
+
   const onDown = (e: PointerEvent) => (down = [e.clientX, e.clientY])
   const onUp = (e: PointerEvent) => {
     if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) pick(e.clientX, e.clientY)
@@ -164,17 +267,39 @@ export function showIss(
 
   let last = 0
   renderer.setAnimationLoop((now: number) => {
-    if (coming > 0 && !held) {
-      coming = Math.max(0, coming - Math.min(0.05, last ? (now - last) / 1000 : 0))
-      place()
-    }
+    const dt = Math.min(50, last ? now - last : 16)
     last = now
+    if (way === 'in') {
+      // Setting off at once; while the model is on its way we only lean in towards it
+      flown = ready ? Math.min(1, flown + dt / IN_MS) : Math.min(0.2, flown + dt / 4000)
+      if (flown === 1) way = 'here'
+    } else {
+      if (way === 'out') goal = Math.min(OUT, Math.max(goal, z) + (dt / OUT_MS) * OUT)
+      // Let go part of the way out and it finishes one way or the other
+      else if (flight && goal > 0 && !pinch && now - zoomed > LET_GO_MS) {
+        if (outwards && goal > OUT * CARRY_ON) way = 'out'
+        else goal = 0
+      }
+      const next = still ? goal : z + (goal - z) * (1 - Math.exp(-dt / 90))
+      if (next !== z) {
+        z = Math.abs(goal - next) < 0.001 ? goal : next
+        place()
+      }
+    }
+    const gone = away()
+    starlight.opacity = (1 - gone) ** 3
+    flight?.onFlight(gone)
     controls.update()
     renderer.render(scene, camera)
+    if (gone > 0.999 && way !== 'in' && !left) {
+      left = true
+      flight?.onLeft()
+    }
   })
 
   return {
     light,
+    leave,
     showShips(on: boolean) {
       shipsOn = on
       const ships = station.getObjectByName('ships')
@@ -193,6 +318,11 @@ export function showIss(
       renderer.setAnimationLoop(null)
       observer.disconnect()
       controls.dispose()
+      stage.removeEventListener('wheel', onWheel)
+      stage.removeEventListener('touchstart', onTouch)
+      stage.removeEventListener('touchmove', onPinch)
+      stage.removeEventListener('touchend', onTouch)
+      stage.removeEventListener('touchcancel', onTouch)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointerup', onUp)
       renderer.dispose()
