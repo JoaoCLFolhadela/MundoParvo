@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BADGE_GROUPS, badges, LAURELS, type Badge } from '../data/badges';
+import { BADGE_GROUPS, badges, METALS, type Badge } from '../data/badges';
 import { useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
 import { Sapientia } from './Sapientia';
@@ -14,8 +14,8 @@ function BadgeCard({ badge, onClose }: { badge: Badge; onClose: () => void }) {
   const goal = steps[level];
   // What comes next: a count towards it, or for a single feat whether it is done
   const status = steps.length === 1 ? (got ? 'Earned' : 'Not yet')
-    : goal === undefined ? 'The highest laurel'
-    : `${number(have)} of ${number(goal)}${level ? ` for ${LAURELS[level].toLowerCase()}` : ''}`;
+    : goal === undefined ? 'Platinum'
+    : `${number(have)} of ${number(goal)}${level ? ` for ${METALS[level].toLowerCase()}` : ''}`;
   // Escape closes the card alone, not the window under it
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
