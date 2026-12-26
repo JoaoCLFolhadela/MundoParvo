@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 // Inline, not an <img>: index.css brings the Sun round it, afresh each time the window opens
 import wordmark from '../assets/wordmark.svg?raw';
 import { LayerIcon } from './LayerIcons';
@@ -6,9 +7,12 @@ import { Sapientia } from './Sapientia';
 
 /** What the game is, told to a newcomer before their first move (hooks/useIntro). */
 export function IntroWindow({ onClose }: { onClose: () => void }) {
+  // The window takes the focus, not its button, which would arrive wearing a focus ring
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => box.current?.focus(), []);
   return (
     <div className="modal-backdrop intro-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="rank-window intro-window panel-inner" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div ref={box} tabIndex={-1} className="rank-window intro-window panel-inner" role="dialog" aria-modal="true" aria-labelledby="intro-title">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <h2 id="intro-title" className="intro-head" aria-label="Mundo Parvo" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <div className="intro-body">
@@ -19,27 +23,27 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
             <li>
               <LayerIcon id="compass" />
               <div>
-                <strong>Explore the map</strong>
-                Open a coloured country for its economy, politics, society, land and culture.
+                <strong>Explore the world</strong>
+                Discover the people, politics, economies and cultures of nations.
               </div>
             </li>
             <li>
               <RankMedal index={0} />
               <div>
                 <strong>Earn <Sapientia /></strong>
-                Exploring and solving quizzes raise your standing.
+                Explore countries, answer quizzes and rise through the ranks.
               </div>
             </li>
             {/* Hints only: space and God mode are for the visitor to find */}
             <li>
               <LayerIcon id="planet" />
               <div>
-                <strong>There is much to discover</strong>
-                Some wander beyond the Earth. A few are called to Olympus, to see as the gods do.
+                <strong>Beyond the Earth</strong>
+                Some journeys lead beyond our world. A chosen few reach Olympus.
               </div>
             </li>
           </ul>
-          <button className="gold-btn" onClick={onClose} autoFocus>Start exploring</button>
+          <button className="gold-btn" onClick={onClose}>Open the atlas</button>
         </div>
       </div>
     </div>
