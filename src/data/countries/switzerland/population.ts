@@ -33,7 +33,7 @@ export const population: StatSection[] = [
       { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      { ...sharedCharts['Age structure'], note: 'In 2025, for the first time, there were more people aged 65 and over than under 20.' },
+      sharedCharts['Age structure'],
     ],
   },
   {

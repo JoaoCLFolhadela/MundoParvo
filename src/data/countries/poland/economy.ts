@@ -110,7 +110,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in Poland; the biggest producer in Central Europe.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents (population base used by Our World in Data).' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro. Up from 27.7% in 2023, driven by solar and onshore wind.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro. Solar and onshore wind have driven growth.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

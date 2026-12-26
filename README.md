@@ -117,20 +117,22 @@ The check also compares every row the app charts with its series: a different nu
 
 A stat shows the same number everywhere (ledger, overview, hover card, Trends, map layers, ranks), so a
 charted row is always `shared['Label']`, written by `npm run scaffold`, and its `note` never gives a second
-figure for the same thing. The source of a stat is chosen once for all countries:
+figure for the same thing. For each country:
 
-1. The source that covers the most countries for that stat.
-2. Between sources with similar coverage, and to fill a country the main one lacks, the higher tier:
-   Our World in Data; World Bank, IMF, UN, WHO; Eurostat, OECD; national statistics offices; sources cited
-   by Wikipedia. A filled figure is ranked like the others (`FILLS` in `fetch-indicators.mjs`, `fill` in
-   `fetch-trends.mjs`).
+1. **The newest measured figure wins**, whatever its source. Forecasts and projections don't count, and it
+   must measure the same thing (same definition, same coverage).
+2. Between equally recent figures, the higher tier: Our World in Data; World Bank, IMF, UN, WHO; Eurostat,
+   OECD; national statistics offices; sources cited by Wikipedia.
 
-National offices' own figures are for what nobody else publishes (companies, laws, elections) and never
-replace a charted number. Exceptions agreed with João (Dec 2026):
+So one ranking can mix sources and years, and every country is ranked on its latest figure. Newer Eurostat
+figures are added by the fetch scripts; newer national ones are typed in `scripts/newer.json` and drop out
+by themselves once a series catches up. A country the main series lacks is filled the same way (`FILLS` in
+`fetch-indicators.mjs`, `fill` in `fetch-trends.mjs`).
+
+Exceptions (Dec 2026):
 
 - Net migration and born abroad are Eurostat's: the UN's worldwide figures differ widely from official counts.
   They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
-- World Bank is kept for population and farmland, where Our World in Data's copy is older.
 - GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
 
 ### Adding a country

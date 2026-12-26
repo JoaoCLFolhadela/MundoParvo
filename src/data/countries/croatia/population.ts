@@ -24,7 +24,7 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       shared['Population'],
-      { ...shared['Births minus deaths'], note: '32,479 births and 50,007 deaths: deaths have outnumbered births every year since 1991.' },
+      { ...shared['Births minus deaths'], note: 'Deaths have outnumbered births every year since 1991.' },
       { ...shared['Net migration'], note: 'Foreign workers, mostly from Asia and the Balkans, now outweigh emigration to Germany and Ireland, so the population grew by 1,652.' },
       { ...shared['Median age'], note: 'Half the people are older: one of the oldest populations in the EU.' },
     ],

@@ -113,8 +113,8 @@ export const economy: StatSection[] = [
     title: 'Energy',
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated, the highest since 2019 after nuclear and hydro recovered.' },
-      { ...shared['Power per capita'], note: 'Electricity generated divided by residents (66.5 million in the OWID series, which leaves out part of the overseas population).' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 12.7%, wind 8.1%, solar 4.4%, bioenergy 1.9%. Low-carbon nuclear adds 67.7%.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and bioenergy. Low-carbon nuclear adds 67.7%.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

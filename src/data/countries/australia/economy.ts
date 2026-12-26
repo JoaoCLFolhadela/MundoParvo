@@ -75,7 +75,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in a year. Coal still leads, but rooftop and large-scale solar are growing fast.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Solar 17.8%, wind 11.6%, hydro 4.6% and bioenergy 1.1%. The government’s target is 82% renewable power by 2030.' },
+      { ...shared['Renewable electricity'], note: 'Solar, wind, hydro and bioenergy. The government’s target is 82% renewable power by 2030.' },
       { ...shared['Energy use per capita'], note: 'All energy (power, heating, transport and industry) divided by residents. Long distances and energy-hungry industry keep it high.' },
       { ...shared['CO2 per capita'] },
       { label: 'Top power source', value: 'Coal, 45.2%', year: '2024', confidence: 'official', note: 'Solar followed with 17.8% and gas with 17.4%. Coal’s share has been falling for years as old plants close.', source: OWID },

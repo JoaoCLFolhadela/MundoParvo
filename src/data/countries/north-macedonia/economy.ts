@@ -108,7 +108,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in North Macedonia: coal, hydro, gas and a fast-growing solar fleet. Output swings with the water year.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 21.7%, solar 14.1%, wind 2.7% and bioenergy 1.0%.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, solar, wind and bioenergy.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel) divided by residents.' },
       shared['CO2 per capita'],
       {

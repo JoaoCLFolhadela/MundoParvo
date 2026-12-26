@@ -30,7 +30,7 @@ shared['CO2 per capita'],
 { label: 'Nuclear reactors', value: '2 units', year: '2026', note: 'Both at Laguna Verde on the Gulf coast in Veracruz.', confidence: 'official', source: { name: 'Wikipedia: Laguna Verde Nuclear Power Station', url: 'https://en.wikipedia.org/wiki/Laguna_Verde_Nuclear_Power_Station' } },
 shared['Power imports']
 ], bars: [
-{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated. Geothermal and other renewables, under 2%, are left out of the slices.' }
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' }
 ] },
 { title: 'Great companies', companies: [
 { name: 'Pemex', initials: 'PX', color: '#1f6b45', sector: 'State oil and gas', figure: '€70.3 bn', figureLabel: 'sales 2025', detail: 'The state oil company', note: 'Sales of 1,529 billion pesos. Converted at 21.74 pesos per euro, the 2025 average.', confidence: 'computed', source: { name: 'Expansión, Las 500 companies ranking 2026', url: 'https://expansion.mx/empresas/2026/06/03/las-500-empresas-2026-top-10-mexico-ranking' }, sourceName: 'Expansión 500, 2026' },

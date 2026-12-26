@@ -66,27 +66,31 @@ export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => 
 /** Indicators where less is better: the lowest value ranks 1st (least debt, fewest out of work). */
 export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'murder', 'gap', 'co2', 'co2Total', 'debtTotal', 'debtPerPerson', 'housePrices', 'poverty', 'inflation']);
 
-/** Rank of a country among real countries (aggregates excluded) for one year: highest value = 1, or lowest for LOWER_IS_BETTER. */
-export function rankIn(data: IndicatorData, key: string, iso3: string, year: number) {
+/**
+ * Each real country's latest figure. The newest is used for every country, so one ranking can mix years;
+ * a figure more than ten years behind the newest is left out.
+ */
+export function latestValues(data: IndicatorData, key: string) {
+  const ind = data.indicators[key];
+  if (!ind) return [];
+  const all = Object.entries(ind.series).flatMap(([iso, s]) => {
+    const p = latest(s);
+    return p && (iso in data.countries || ind.allCountries) ? [{ iso, year: p[0], v: p[1] }] : [];
+  });
+  const newest = Math.max(...all.map((x) => x.year));
+  return all.filter((x) => x.year >= newest - 10);
+}
+
+/** World rank of a country's latest figure: highest value = 1, or lowest for LOWER_IS_BETTER. */
+export function latestRank(data: IndicatorData, key: string, iso3: string) {
   const ind = data.indicators[key];
   if (!ind || ind.europeOnly) return undefined;
-  const vals: { iso: string; v: number }[] = [];
-  for (const [iso, s] of Object.entries(ind.series)) {
-    if (!(iso in data.countries) && !ind.allCountries) continue;
-    const v = valueAt(s, year);
-    if (v !== undefined) vals.push({ iso, v });
-  }
+  const vals = latestValues(data, key);
   const own = vals.find((x) => x.iso === iso3);
   if (!own) return undefined;
   // Ties share a rank (two countries on 0.892 are both 43rd)
   const low = LOWER_IS_BETTER.has(key);
-  return { rank: 1 + vals.filter((x) => (low ? x.v < own.v : x.v > own.v)).length, of: vals.length, year };
-}
-
-/** Latest-year rank for a country. */
-export function latestRank(data: IndicatorData, key: string, iso3: string) {
-  const p = latest(data.indicators[key]?.series[iso3]);
-  return p ? rankIn(data, key, iso3, p[0]) : undefined;
+  return { rank: 1 + vals.filter((x) => (low ? x.v < own.v : x.v > own.v)).length, of: vals.length, year: own.year };
 }
 
 /** Median across all real countries for each year. */

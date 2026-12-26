@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "96,570 kWh",
-    "year": "2024",
+    "value": "96,630 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",

@@ -83,11 +83,11 @@ export const shared: Record<string, Stat> = {
     "label": "Population",
     "indicator": "population",
     "value": "1.82 million",
-    "year": "2025",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.TOTL)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Life expectancy": {
@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "−4,195",
-    "year": "2024",
+    "value": "−4,437",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Net migration": {
@@ -214,12 +214,12 @@ export const shared: Record<string, Stat> = {
   "Median age": {
     "label": "Median age",
     "indicator": "medianAge",
-    "value": "40.3 years",
-    "year": "2023",
+    "value": "42.1 years",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "UN, via Our World in Data",
-      "url": "https://ourworldindata.org/grapher/median-age"
+      "name": "Eurostat (demo_pjanind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table"
     }
   },
   "Minimum wage": {
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "6.3 TWh",
-    "year": "2024",
+    "value": "6.8 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -258,8 +258,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "3,461 kWh",
-    "year": "2024",
+    "value": "3,760 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -269,8 +269,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "39.5%",
-    "year": "2024",
+    "value": "47.2%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -280,8 +280,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "14,670 kWh",
-    "year": "2024",
+    "value": "15,780 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -388,13 +388,13 @@ export const sharedCharts: Record<string, ShareBar> = {
     "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.0014.TO.ZS, 1564, 65UP)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+      "name": "Eurostat (demo_pjanind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table"
     },
     "segments": [
       {
         "label": "Under 15",
-        "value": 16.5,
+        "value": 16.4,
         "color": "#7da64a"
       },
       {
@@ -404,7 +404,7 @@ export const sharedCharts: Record<string, ShareBar> = {
       },
       {
         "label": "65+",
-        "value": 18.5,
+        "value": 18.6,
         "color": "#8c3b2e"
       }
     ]
@@ -412,7 +412,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -421,37 +421,37 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Coal",
-        "value": 37.4,
+        "value": 30.6,
         "color": "#2f2b28"
       },
       {
+        "label": "Solar",
+        "value": 23.8,
+        "color": "#e6c04a"
+      },
+      {
         "label": "Hydro",
-        "value": 21.7,
+        "value": 19.9,
         "color": "#34698c"
       },
       {
         "label": "Gas",
-        "value": 20.4,
+        "value": 19.6,
         "color": "#d08a3e"
       },
       {
-        "label": "Solar",
-        "value": 14.1,
-        "color": "#e6c04a"
-      },
-      {
-        "label": "Oil",
-        "value": 2.7,
-        "color": "#7a4a2a"
-      },
-      {
         "label": "Wind",
-        "value": 2.7,
+        "value": 2.9,
         "color": "#86b8ae"
       },
       {
+        "label": "Oil",
+        "value": 2.5,
+        "color": "#7a4a2a"
+      },
+      {
         "label": "Bioenergy",
-        "value": 1,
+        "value": 0.6,
         "color": "#6e7f37"
       }
     ]

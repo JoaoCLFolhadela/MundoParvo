@@ -129,7 +129,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated. Mostly coal plants (Tuzla, Kakanj, Gacko, Ugljevik) and hydropower on the Neretva, Vrbas and Drina.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 35.2%, solar 2.5%, wind 2.4%, bioenergy 0.3%. It swings with rainfall.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly hydro, with some solar, wind and bioenergy. It swings with rainfall.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

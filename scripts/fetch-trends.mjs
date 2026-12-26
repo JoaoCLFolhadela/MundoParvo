@@ -4,6 +4,7 @@
 // Run after `npm run data` (it reuses that country list): npm run trends
 // (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1 npm run trends)
 import { readFile, writeFile } from 'node:fs/promises';
+import { addNational, addNewer } from './newer.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year
@@ -212,6 +213,29 @@ const use = (await csvRows('https://ourworldindata.org/grapher/energy-mix.csv?me
   .filter((r) => r.iso === 'EUU' && r.year >= 1985);
 eu.energyPerPerson = yearly(use, 'Total energy supply').EUU;
 if (!eu.energyPerPerson) throw new Error('energyPerPerson: no EU line');
+
+// Eurostat's own count where it is a year or more ahead of the world series
+for (const [key, dataset, query] of [['naturalChange', 'demo_gind', 'indic_de=NATGROW'], ['medianAge', 'demo_pjanind', 'indic_de=MEDAGEPOP']]) {
+  let n = 0;
+  for (const [iso, s] of Object.entries(await eurostat(dataset, query))) {
+    const [year, v] = s.at(-1) ?? [];
+    if (year && addNewer(indicators[key], iso, year, round(v), estat(dataset))) n++;
+  }
+  console.log(`${key}: newer Eurostat figure for ${n} countries`);
+}
+// Age groups: the world figures for recent years are projections, so a measured Eurostat count replaces them
+const shares = await Promise.all(['PC_Y0_14', 'PC_Y65_MAX'].map((g) => eurostat('demo_pjanind', `indic_de=${g}`)));
+for (const [iso, s] of Object.entries(shares[1])) {
+  const [year] = s.at(-1) ?? [];
+  const [young, elderly] = shares.map((g) => g[iso]?.find((p) => p[0] === year)?.[1]);
+  const groups = [young, Math.round((100 - young - elderly) * 10) / 10, elderly];
+  if (!age[iso] || !year || year < age[iso][0] || young === undefined || elderly === undefined) continue;
+  age[iso] = [year, ...groups];
+  const over = indicators.over65;
+  over.series[iso] = [...(over.series[iso] ?? []).filter((p) => p[0] < year), [year, elderly]];
+  (over.fills ??= {})[iso] = { year: String(year), source: estat('demo_pjanind') };
+}
+addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
 
 await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), indicators, eu, age }));
 console.log(`Wrote ${OUT.pathname}`);

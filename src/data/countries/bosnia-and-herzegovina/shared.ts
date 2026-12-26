@@ -82,12 +82,12 @@ export const shared: Record<string, Stat> = {
   "Population": {
     "label": "Population",
     "indicator": "population",
-    "value": "3.14 million",
-    "year": "2025",
+    "value": "3.40 million",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.TOTL)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Life expectancy": {
@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "−18,351",
-    "year": "2024",
+    "value": "−11,050",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Net migration": {
@@ -225,8 +225,8 @@ export const shared: Record<string, Stat> = {
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "15 TWh",
-    "year": "2024",
+    "value": "14 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "4,895 kWh",
-    "year": "2024",
+    "value": "4,599 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "40.4%",
-    "year": "2024",
+    "value": "43.6%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -396,7 +396,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -405,22 +405,22 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Coal",
-        "value": 58.7,
+        "value": 55.4,
         "color": "#2f2b28"
       },
       {
         "label": "Hydro",
-        "value": 35.2,
+        "value": 36.6,
         "color": "#34698c"
       },
       {
         "label": "Solar",
-        "value": 2.5,
+        "value": 4.1,
         "color": "#e6c04a"
       },
       {
         "label": "Wind",
-        "value": 2.4,
+        "value": 2.6,
         "color": "#86b8ae"
       },
       {

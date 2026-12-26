@@ -4,7 +4,7 @@ import { shared, sharedCharts } from './shared';
 export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. Syrians under temporary protection are not counted in the official register.' },
-{ ...shared['Births minus deaths'], note: 'Births of 11.0 and deaths of 5.7 per 1,000 people. Births have fallen quickly.' },
+{ ...shared['Births minus deaths'], note: 'Births have fallen quickly.' },
 shared['Net migration'],
 { ...shared['Median age'], note: 'Half the people are older.' }
 ], bars: [

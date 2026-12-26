@@ -219,8 +219,8 @@ export function shownNumber(value: string): { n: number; half: number } | null {
 }
 
 /**
- * Ledger rows that a world series also carries (Trends, map layers, ranks). One source per stat
- * (CLAUDE.md), so the row must be that series' figure: the same number, for the same year.
+ * Ledger rows that a world series also carries (Trends, map layers, ranks). One number everywhere
+ * (CLAUDE.md), so the row must be that series' latest figure: the same number, for the same year.
  */
 const SERIES_ROWS: Record<string, IndicatorKey> = {
   GDP: 'gdp', 'GDP per capita': 'gdpPerCapita', 'GDP growth': 'gdpGrowth', Unemployment: 'unemployment', Inflation: 'inflation',

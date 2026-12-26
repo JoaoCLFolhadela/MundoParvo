@@ -110,7 +110,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in Sweden; Sweden makes far more than it uses and exports the rest.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents. Among the highest in the EU.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and bioenergy. Nuclear, another 29.4%, is not counted.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and bioenergy. Nuclear is not counted.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel and the large forest and steel industries), divided by residents.' },
       shared['CO2 per capita'],
       {

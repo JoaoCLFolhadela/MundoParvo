@@ -118,7 +118,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in Slovakia; the nuclear fleet supplies most of it.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 16.4%, bioenergy 5.4% and solar 2.3%. There is almost no wind power.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly hydro, with some bioenergy and solar. There is almost no wind power.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, and heavy industry such as steel), divided by residents.' },
       shared['CO2 per capita'],
       {

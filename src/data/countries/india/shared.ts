@@ -214,8 +214,8 @@ export const shared: Record<string, Stat> = {
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "2,037 TWh",
-    "year": "2024",
+    "value": "2,082 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -225,8 +225,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "1,404 kWh",
-    "year": "2024",
+    "value": "1,422 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "19.8%",
-    "year": "2024",
+    "value": "24.1%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "7,432 kWh",
-    "year": "2024",
+    "value": "7,419 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -385,7 +385,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -394,33 +394,33 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Coal",
-        "value": 74.5,
+        "value": 70.8,
         "color": "#2f2b28"
       },
       {
-        "label": "Hydro",
-        "value": 7.7,
-        "color": "#34698c"
-      },
-      {
         "label": "Solar",
-        "value": 7,
+        "value": 9.4,
         "color": "#e6c04a"
       },
       {
+        "label": "Hydro",
+        "value": 8.6,
+        "color": "#34698c"
+      },
+      {
         "label": "Wind",
-        "value": 4,
+        "value": 5,
         "color": "#86b8ae"
       },
       {
-        "label": "Gas",
-        "value": 2.8,
-        "color": "#d08a3e"
+        "label": "Nuclear",
+        "value": 2.6,
+        "color": "#8a64b0"
       },
       {
-        "label": "Nuclear",
-        "value": 2.7,
-        "color": "#8a64b0"
+        "label": "Gas",
+        "value": 2.3,
+        "color": "#d08a3e"
       },
       {
         "label": "Bioenergy",

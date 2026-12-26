@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "−55,793",
-    "year": "2024",
+    "value": "−62,273",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "Wikipedia: Demographics of Belarus (Belstat, 2019 census)",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Belarus"
     }
   },
   "Median age": {
@@ -215,7 +215,7 @@ export const shared: Record<string, Stat> = {
     "label": "Power produced",
     "indicator": "power",
     "value": "46 TWh",
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -225,8 +225,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "5,059 kWh",
-    "year": "2024",
+    "value": "5,154 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "3.1%",
-    "year": "2024",
+    "value": "4.8%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "35,230 kWh",
-    "year": "2024",
+    "value": "34,950 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -280,8 +280,8 @@ export const shared: Record<string, Stat> = {
   "Education spending": {
     "label": "Education spending",
     "indicator": "education",
-    "value": "4.9% of GDP",
-    "year": "2023",
+    "value": "5.1% of GDP",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "World Bank (SE.XPD.TOTL.GD.ZS)",
@@ -385,7 +385,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -394,38 +394,38 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Gas",
-        "value": 58.9,
+        "value": 54.5,
         "color": "#d08a3e"
       },
       {
         "label": "Nuclear",
-        "value": 34.2,
+        "value": 36.6,
         "color": "#8a64b0"
       },
       {
         "label": "Oil",
-        "value": 3.7,
+        "value": 4,
         "color": "#7a4a2a"
       },
       {
-        "label": "Bioenergy",
-        "value": 1.2,
-        "color": "#6e7f37"
-      },
-      {
         "label": "Hydro",
-        "value": 0.9,
+        "value": 2,
         "color": "#34698c"
       },
       {
-        "label": "Solar",
-        "value": 0.6,
-        "color": "#e6c04a"
+        "label": "Wind",
+        "value": 1,
+        "color": "#86b8ae"
       },
       {
-        "label": "Wind",
-        "value": 0.4,
-        "color": "#86b8ae"
+        "label": "Bioenergy",
+        "value": 1,
+        "color": "#6e7f37"
+      },
+      {
+        "label": "Solar",
+        "value": 0.8,
+        "color": "#e6c04a"
       }
     ]
   }

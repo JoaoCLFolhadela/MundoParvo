@@ -82,12 +82,12 @@ export const shared: Record<string, Stat> = {
   "Population": {
     "label": "Population",
     "indicator": "population",
-    "value": "11.41 million",
-    "year": "2025",
+    "value": "11.42 million",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.TOTL)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Life expectancy": {
@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "−36,160",
-    "year": "2024",
+    "value": "−34,050",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Net migration": {
@@ -225,12 +225,12 @@ export const shared: Record<string, Stat> = {
   "Median age": {
     "label": "Median age",
     "indicator": "medianAge",
-    "value": "46.2 years",
-    "year": "2023",
+    "value": "45.6 years",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "UN, via Our World in Data",
-      "url": "https://ourworldindata.org/grapher/median-age"
+      "name": "Eurostat (demo_pjanind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table"
     }
   },
   "Minimum wage": {
@@ -247,19 +247,19 @@ export const shared: Record<string, Stat> = {
   "At risk of poverty": {
     "label": "At risk of poverty",
     "indicator": "poverty",
-    "value": "15.4%",
-    "year": "2025",
+    "value": "16.6%",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "Eurostat (ilc_li02), by survey year",
-      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table"
+      "name": "INE survey on income and living conditions, via RTP (Dec 2026)",
+      "url": "https://www.rtp.pt/noticias/pais/quase-dois-milhoes-de-pessoas-em-risco-de-pobreza-em-portugal_n1784517"
     }
   },
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "47 TWh",
-    "year": "2024",
+    "value": "51 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -269,8 +269,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "4,534 kWh",
-    "year": "2024",
+    "value": "4,911 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -280,8 +280,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "85.2%",
-    "year": "2024",
+    "value": "81.0%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -291,8 +291,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "20,570 kWh",
-    "year": "2024",
+    "value": "20,940 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -335,8 +335,8 @@ export const shared: Record<string, Stat> = {
   "Health spending": {
     "label": "Health spending",
     "indicator": "health",
-    "value": "10.0% of GDP",
-    "year": "2023",
+    "value": "10.2% of GDP",
+    "year": "2024",
     "confidence": "official",
     "note": "Public and private together.",
     "source": {
@@ -412,23 +412,23 @@ export const sharedCharts: Record<string, ShareBar> = {
     "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.0014.TO.ZS, 1564, 65UP)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+      "name": "Eurostat (demo_pjanind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table"
     },
     "segments": [
       {
         "label": "Under 15",
-        "value": 12.7,
+        "value": 12.6,
         "color": "#7da64a"
       },
       {
         "label": "15–64",
-        "value": 62.3,
+        "value": 64.4,
         "color": "#c98b3a"
       },
       {
         "label": "65+",
-        "value": 24.9,
+        "value": 23,
         "color": "#8c3b2e"
       }
     ]
@@ -436,7 +436,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -445,32 +445,32 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Hydro",
-        "value": 31.5,
+        "value": 29.7,
         "color": "#34698c"
       },
       {
         "label": "Wind",
-        "value": 30.3,
+        "value": 26.7,
         "color": "#86b8ae"
       },
       {
         "label": "Solar",
-        "value": 15,
+        "value": 17.3,
         "color": "#e6c04a"
       },
       {
         "label": "Gas",
-        "value": 11.9,
+        "value": 16.4,
         "color": "#d08a3e"
       },
       {
         "label": "Bioenergy",
-        "value": 7.9,
+        "value": 6.8,
         "color": "#6e7f37"
       },
       {
         "label": "Oil",
-        "value": 2.9,
+        "value": 2.6,
         "color": "#7a4a2a"
       },
       {

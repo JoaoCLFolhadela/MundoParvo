@@ -113,7 +113,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in Serbia.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: almost all hydro (27.3%), with wind 3.4%, bioenergy 0.9% and solar 0.4%.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly hydro, with some wind, bioenergy and solar.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

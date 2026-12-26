@@ -121,7 +121,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Dry years and long nuclear outages can cut output sharply.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 32.0%, solar 7.6%, bioenergy 1.5%. The rest is nuclear and coal.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly hydro, with some solar and bioenergy. The rest is nuclear and coal.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

@@ -117,7 +117,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated: fourth in the world after China, the USA and India. Most is burned gas, with large nuclear and hydro fleets. Does not count the Zaporizhzhia nuclear plant in Ukraine, which Russia occupies.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Almost all of it is hydro (17.4%); wind and solar together are under 1%.' },
+      { ...shared['Renewable electricity'], note: 'Almost all of it is hydro; wind and solar together are under 1%.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, and the huge oil and gas sector), divided by residents. Long, cold winters push the figure up.' },
       shared['CO2 per capita'],
       {

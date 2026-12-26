@@ -82,12 +82,12 @@ export const shared: Record<string, Stat> = {
   "Population": {
     "label": "Population",
     "indicator": "population",
-    "value": "69.50 million",
-    "year": "2025",
+    "value": "69.55 million",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.POP.TOTL)",
-      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Life expectancy": {
@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "+13,232",
-    "year": "2024",
+    "value": "−944",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "Eurostat (demo_gind)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
     }
   },
   "Net migration": {
@@ -214,19 +214,19 @@ export const shared: Record<string, Stat> = {
   "Median age": {
     "label": "Median age",
     "indicator": "medianAge",
-    "value": "39.8 years",
-    "year": "2023",
+    "value": "40.9 years",
+    "year": "2025",
     "confidence": "official",
     "source": {
-      "name": "UN, via Our World in Data",
-      "url": "https://ourworldindata.org/grapher/median-age"
+      "name": "ONS, population estimates for the UK, mid-2025 (Oct 2026)",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025"
     }
   },
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "284 TWh",
-    "year": "2024",
+    "value": "292 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "4,110 kWh",
-    "year": "2024",
+    "value": "4,203 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "50.6%",
-    "year": "2024",
+    "value": "52.0%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -258,8 +258,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "25,610 kWh",
-    "year": "2024",
+    "value": "25,130 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -302,8 +302,8 @@ export const shared: Record<string, Stat> = {
   "Health spending": {
     "label": "Health spending",
     "indicator": "health",
-    "value": "11.0% of GDP",
-    "year": "2023",
+    "value": "11.1% of GDP",
+    "year": "2024",
     "confidence": "official",
     "note": "Public and private together.",
     "source": {
@@ -396,7 +396,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -405,18 +405,13 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Gas",
-        "value": 30.4,
+        "value": 31.1,
         "color": "#d08a3e"
       },
       {
         "label": "Wind",
-        "value": 29.3,
+        "value": 29.4,
         "color": "#86b8ae"
-      },
-      {
-        "label": "Nuclear",
-        "value": 14.3,
-        "color": "#8a64b0"
       },
       {
         "label": "Bioenergy",
@@ -424,23 +419,28 @@ export const sharedCharts: Record<string, ShareBar> = {
         "color": "#6e7f37"
       },
       {
+        "label": "Nuclear",
+        "value": 12.4,
+        "color": "#8a64b0"
+      },
+      {
         "label": "Solar",
-        "value": 5.2,
+        "value": 6.6,
         "color": "#e6c04a"
       },
       {
         "label": "Oil",
-        "value": 4,
+        "value": 4.4,
         "color": "#7a4a2a"
       },
       {
         "label": "Hydro",
-        "value": 2,
+        "value": 1.9,
         "color": "#34698c"
       },
       {
         "label": "Coal",
-        "value": 0.7,
+        "value": 0.1,
         "color": "#2f2b28"
       }
     ]

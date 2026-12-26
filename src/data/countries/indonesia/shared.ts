@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "10,730 kWh",
-    "year": "2024",
+    "value": "11,200 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -280,8 +280,8 @@ export const shared: Record<string, Stat> = {
   "Education spending": {
     "label": "Education spending",
     "indicator": "education",
-    "value": "1.3% of GDP",
-    "year": "2023",
+    "value": "1.2% of GDP",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "World Bank (SE.XPD.TOTL.GD.ZS)",

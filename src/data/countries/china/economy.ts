@@ -106,7 +106,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated: the most in the world, about a third of the global total.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Hydro 13.4%, wind 9.9%, solar 8.3% and bioenergy 2.1%. China installs more new wind and solar capacity each year than the rest of the world combined.' },
+      { ...shared['Renewable electricity'], note: 'Hydro, wind, solar and bioenergy. China installs more new wind and solar capacity each year than the rest of the world combined.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Heavy industry pushes the figure up.' },
       { ...shared['CO2 per capita'], note: 'From coal, oil, gas and industry, in one year. China is by far the largest total emitter, about three tenths of the world’s; goods made for export count here. It has pledged to peak emissions before 2030 and reach carbon neutrality before 2060.' },
       {

@@ -86,7 +86,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Output rose as the two Astravets reactors ran fully.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: bioenergy 1.2%, hydro 0.9%, solar 0.6%, wind 0.4%. Among the lowest in Europe.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: bioenergy, hydro, solar and wind. Among the lowest in Europe.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       { label: 'Top power source', value: 'Gas, 58.9%', year: '2024', confidence: 'official', note: 'Nuclear followed with 34.2%, then oil 3.7%, bioenergy 1.2%, hydro 0.9%, solar 0.6% and wind 0.4%. Almost all the gas is imported from Russia.', source: OWID_ENERGY },
@@ -94,7 +94,7 @@ export const economy: StatSection[] = [
       shared['Power imports'],
     ],
     bars: [
-      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Coal is 0.04% and left out.' },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

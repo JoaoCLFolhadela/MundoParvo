@@ -5,6 +5,7 @@
 // Behind an HTTPS proxy on Node >= 22.21, run: NODE_USE_ENV_PROXY=1 npm run data
 // To add or refresh only some World Bank / IMF indicators in the existing snapshot: npm run data -- --only=rain,forest,debt
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
+import { addNational, addNewer } from './newer.mjs';
 
 const FROM = 1960;
 const TO = new Date().getFullYear() - 1; // last complete year; drops IMF forecasts
@@ -27,8 +28,8 @@ const WB = [
   { key: 'rain', code: 'AG.LND.PRCP.MM', label: 'Rainfall', unit: 'mm', group: 'Geography', latestOnly: true },
   { key: 'murder', code: 'VC.IHR.PSRC.P5', label: 'Murder rate', unit: 'per100k', group: 'Population' },
   { key: 'military', code: 'MS.MIL.XPND.GD.ZS', label: 'Military spending', unit: 'pctGdp', group: 'Economy' },
-  { key: 'education', code: 'SE.XPD.TOTL.GD.ZS', label: 'Education spending', unit: 'pctGdp', group: 'Economy', broadYears: true },
-  { key: 'health', code: 'SH.XPD.CHEX.GD.ZS', label: 'Health spending', unit: 'pctGdp', group: 'Economy', broadYears: true },
+  { key: 'education', code: 'SE.XPD.TOTL.GD.ZS', label: 'Education spending', unit: 'pctGdp', group: 'Economy' },
+  { key: 'health', code: 'SH.XPD.CHEX.GD.ZS', label: 'Health spending', unit: 'pctGdp', group: 'Economy' },
 ];
 /** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
 const OWID = [
@@ -54,18 +55,6 @@ const CURRENCY_CSV = 'https://raw.githubusercontent.com/datasets/country-codes/m
 
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 
-/**
- * Drops the newest years while only a few countries have reported them: a rank among the early
- * reporters would call a country 1st in the world when the leaders are simply not in yet.
- */
-function broadYears(series) {
-  const count = {};
-  for (const pts of Object.values(series)) for (const [y] of pts) count[y] = (count[y] ?? 0) + 1;
-  const most = Math.max(...Object.values(count));
-  const last = Math.max(...Object.keys(count).map(Number).filter((y) => count[y] >= most * 0.75));
-  return Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.filter(([y]) => y <= last)]).filter(([, pts]) => pts.length));
-}
-
 /** Keep only each country's latest point (for long-term averages repeated every year). */
 const lastPoint = (series) => Object.fromEntries(Object.entries(series).map(([iso, pts]) => [iso, pts.slice(-1)]));
 
@@ -90,6 +79,32 @@ function fill(key, ind) {
     if (ind.series[iso]) continue;
     ind.series[iso] = [[at, value]];
     (ind.fills ??= {})[iso] = { year: 'Long-term', source: { name, url } };
+  }
+}
+
+/** Eurostat figures used where they are a year or more ahead of the world series, for the same measure. */
+const NEWER = {
+  population: ['demo_gind', 'indic_de=JAN'],
+  lifeExpectancy: ['demo_mlexpec', 'sex=T&age=Y_LT1'],
+  fertility: ['demo_find', 'indic_de=TOTFERRT'],
+};
+async function addEurostatNewer(indicators, list, keys) {
+  const iso2to3 = Object.fromEntries(list.map((c) => [c.iso2Code, c.id]));
+  Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', XK: 'XKX' });
+  for (const key of keys.filter((k) => NEWER[k] && indicators[k])) {
+    const [dataset, query] = NEWER[key];
+    const js = await getJson(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${dataset}?format=JSON&${query}&sinceTimePeriod=${TO}`);
+    const geo = js.dimension.geo.category.index;
+    const time = js.dimension.time.category.index;
+    let n = 0;
+    for (const [code, g] of Object.entries(geo)) {
+      // Only geo and time have more than one category, so the flat index is geo × years + year
+      const [year, t] = Object.entries(time).filter(([, t]) => js.value[g * Object.keys(time).length + t] !== undefined).at(-1) ?? [];
+      if (!year) continue;
+      const source = { name: `Eurostat (${dataset})`, url: `https://ec.europa.eu/eurostat/databrowser/view/${dataset}/default/table` };
+      if (addNewer(indicators[key], iso2to3[code], Number(year), round(js.value[g * Object.keys(time).length + t]), source)) n++;
+    }
+    console.log(`${key}: newer Eurostat figure for ${n} countries`);
   }
 }
 
@@ -206,7 +221,6 @@ async function main() {
       if (ind.usd) throw new Error(`${ind.key} needs exchange rates: run the full script`);
       let series = await worldBankRows(ind.code);
       if (ind.latestOnly) series = lastPoint(series);
-      if (ind.broadYears) series = broadYears(series);
       snapshot.indicators[ind.key] = {
         label: ind.label, unit: ind.unit, group: ind.group,
         source: { name: `World Bank (${ind.code})`, url: `https://data.worldbank.org/indicator/${ind.code}` },
@@ -222,6 +236,8 @@ async function main() {
     if (ONLY.includes('housePrices')) await addHousePrices();
     for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
     for (const key of ONLY) if (snapshot.indicators[key]) fill(key, snapshot.indicators[key]);
+    await addEurostatNewer(snapshot.indicators, list, ONLY);
+    addNational(snapshot.indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
     await writeFile(OUT, JSON.stringify(snapshot));
     console.log(`Updated ${OUT.pathname}`);
     return;
@@ -277,7 +293,6 @@ async function main() {
   async function addWorldBank(ind) {
     let series = await worldBankRows(ind.code);
     if (ind.latestOnly) series = lastPoint(series);
-    if (ind.broadYears) series = broadYears(series);
     indicators[ind.key] = {
       label: ind.label, unit: ind.unit, group: ind.group,
       source: ind.usd
@@ -401,6 +416,8 @@ async function main() {
   await addHousePrices();
 
   for (const [key, ind] of Object.entries(indicators)) fill(key, ind);
+  await addEurostatNewer(indicators, list, Object.keys(indicators));
+  addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
 
   await mkdir(new URL('.', OUT), { recursive: true });
   const out = { generatedAt: new Date().toISOString().slice(0, 10), countries, aggregates: KEEP_AGGREGATES, fx, indicators };

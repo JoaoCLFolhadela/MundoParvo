@@ -215,7 +215,7 @@ export const shared: Record<string, Stat> = {
     "label": "Power produced",
     "indicator": "power",
     "value": "153 TWh",
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -225,8 +225,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "3,337 kWh",
-    "year": "2024",
+    "value": "3,340 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "34.4%",
-    "year": "2024",
+    "value": "34.6%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "19,400 kWh",
-    "year": "2024",
+    "value": "19,110 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -280,8 +280,8 @@ export const shared: Record<string, Stat> = {
   "Education spending": {
     "label": "Education spending",
     "indicator": "education",
-    "value": "5.0% of GDP",
-    "year": "2023",
+    "value": "4.2% of GDP",
+    "year": "2024",
     "confidence": "official",
     "source": {
       "name": "World Bank (SE.XPD.TOTL.GD.ZS)",
@@ -385,7 +385,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -394,42 +394,42 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Gas",
-        "value": 53.7,
+        "value": 52.7,
         "color": "#d08a3e"
       },
       {
         "label": "Hydro",
-        "value": 19.5,
+        "value": 17.1,
         "color": "#34698c"
       },
       {
         "label": "Wind",
-        "value": 10.6,
+        "value": 12.2,
         "color": "#86b8ae"
       },
       {
         "label": "Nuclear",
-        "value": 6.9,
+        "value": 7,
         "color": "#8a64b0"
       },
       {
         "label": "Oil",
-        "value": 4.2,
+        "value": 3.9,
         "color": "#7a4a2a"
       },
       {
         "label": "Solar",
-        "value": 2.6,
+        "value": 3.4,
         "color": "#e6c04a"
       },
       {
         "label": "Bioenergy",
-        "value": 1.7,
+        "value": 1.9,
         "color": "#6e7f37"
       },
       {
         "label": "Coal",
-        "value": 0.9,
+        "value": 1.8,
         "color": "#2f2b28"
       }
     ]

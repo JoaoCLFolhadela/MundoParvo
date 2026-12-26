@@ -130,7 +130,7 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      { ...shared['Power produced'], note: 'Electricity generated in Switzerland. 2024 was a strong hydro year.' },
+      { ...shared['Power produced'], note: 'Electricity generated in Switzerland.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
       { ...shared['Renewable electricity'], note: 'Share of electricity generated; the rest is almost all nuclear (30.7%).' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },

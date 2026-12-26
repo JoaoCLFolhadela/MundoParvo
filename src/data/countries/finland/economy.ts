@@ -119,7 +119,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Electricity generated in Finland. The Olkiluoto 3 reactor, running in full since 2023, raised output sharply.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents. Among the highest in Europe because of heavy industry and cold winters.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind 24.8%, hydro 17.3%, bioenergy 12.6%, solar 1.1%. Nuclear, not counted as renewable, adds a further 39.5%.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, hydro, bioenergy and solar. Nuclear, not counted as renewable, adds a further 39.5%.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, industry), divided by residents. High even by European standards.' },
       shared['CO2 per capita'],
       {

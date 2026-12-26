@@ -105,7 +105,7 @@ export const economy: StatSection[] = [
     stats: [
       { ...shared['Power produced'], note: 'Italy also buys power from abroad.' },
       { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
-      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, solar, wind, biomass and geothermal. A record.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, solar, wind, biomass and geothermal.' },
       { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {

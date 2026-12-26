@@ -192,12 +192,12 @@ export const shared: Record<string, Stat> = {
   "Births minus deaths": {
     "label": "Births minus deaths",
     "indicator": "naturalChange",
-    "value": "+103,757",
-    "year": "2024",
+    "value": "+102,800",
+    "year": "2026",
     "confidence": "official",
     "source": {
-      "name": "World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)",
-      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN"
+      "name": "ABS, Australia’s population up 1.4% to 27.9 million in June 2026",
+      "url": "https://www.abs.gov.au/media-centre/media-releases/australias-population-14-279-million-june"
     }
   },
   "Median age": {
@@ -214,8 +214,8 @@ export const shared: Record<string, Stat> = {
   "Power produced": {
     "label": "Power produced",
     "indicator": "power",
-    "value": "282 TWh",
-    "year": "2024",
+    "value": "286 TWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -225,8 +225,8 @@ export const shared: Record<string, Stat> = {
   "Power per capita": {
     "label": "Power per capita",
     "indicator": "powerPerPerson",
-    "value": "10,540 kWh",
-    "year": "2024",
+    "value": "10,620 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -236,8 +236,8 @@ export const shared: Record<string, Stat> = {
   "Renewable electricity": {
     "label": "Renewable electricity",
     "indicator": "renewableShare",
-    "value": "35.1%",
-    "year": "2024",
+    "value": "38.6%",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -247,8 +247,8 @@ export const shared: Record<string, Stat> = {
   "Energy use per capita": {
     "label": "Energy use per capita",
     "indicator": "energyPerPerson",
-    "value": "57,730 kWh",
-    "year": "2024",
+    "value": "56,930 kWh",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data: primary energy use per person (Energy Institute, EIA), CC BY 4.0",
@@ -385,7 +385,7 @@ export const sharedCharts: Record<string, ShareBar> = {
   "Where power comes from": {
     "title": "Where power comes from",
     "pie": true,
-    "year": "2024",
+    "year": "2025",
     "confidence": "official",
     "source": {
       "name": "Our World in Data energy dataset (Ember, Energy Institute), CC BY 4.0",
@@ -394,32 +394,32 @@ export const sharedCharts: Record<string, ShareBar> = {
     "segments": [
       {
         "label": "Coal",
-        "value": 45.2,
+        "value": 42.7,
         "color": "#2f2b28"
       },
       {
         "label": "Solar",
-        "value": 17.8,
+        "value": 19.6,
         "color": "#e6c04a"
       },
       {
         "label": "Gas",
-        "value": 17.4,
+        "value": 16.4,
         "color": "#d08a3e"
       },
       {
         "label": "Wind",
-        "value": 11.6,
+        "value": 13.7,
         "color": "#86b8ae"
       },
       {
         "label": "Hydro",
-        "value": 4.6,
+        "value": 4.3,
         "color": "#34698c"
       },
       {
         "label": "Oil",
-        "value": 2.3,
+        "value": 2.2,
         "color": "#7a4a2a"
       },
       {

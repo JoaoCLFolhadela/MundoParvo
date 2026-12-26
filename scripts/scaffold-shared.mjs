@@ -57,7 +57,7 @@ const NEEDED = new Set(['military', 'education', 'health', 'co2', 'murder', 'gap
 /** A figure older than this says little about the country today. */
 const OLDEST = 2015;
 /** Bars drawn from the same series as the map and Trends (`sharedCharts` in shared.ts) */
-const { age } = JSON.parse(readFileSync('src/data/generated/trends.json', 'utf8'));
+const { age, indicators: { over65 } } = JSON.parse(readFileSync('src/data/generated/trends.json', 'utf8'));
 const { mix } = JSON.parse(readFileSync('src/data/generated/energy.json', 'utf8'));
 // Labels and inks as in POWER_SOURCES (src/data/energy.ts)
 const POWER = [['coal', 'Coal', '#2f2b28'], ['gas', 'Gas', '#d08a3e'], ['oil', 'Oil', '#7a4a2a'], ['nuclear', 'Nuclear', '#8a64b0'],
@@ -68,7 +68,7 @@ function charts(iso) {
   if (age[iso]) {
     const [year, under, mid, over] = age[iso];
     out['Age structure'] = { title: 'Age structure', year: String(year), confidence: 'official',
-      source: { name: 'World Bank (SP.POP.0014.TO.ZS, 1564, 65UP)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' },
+      source: over65.fills?.[iso]?.source ?? { name: 'World Bank (SP.POP.0014.TO.ZS, 1564, 65UP)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' },
       segments: [{ label: 'Under 15', value: round1(under), color: '#7da64a' }, { label: '15–64', value: round1(mid), color: '#c98b3a' }, { label: '65+', value: round1(over), color: '#8c3b2e' }] };
   }
   const m = mix.countries[iso];
