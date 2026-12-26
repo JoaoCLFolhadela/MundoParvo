@@ -11,6 +11,12 @@
     "uc": 0
    }
   },
+  "CAN": {
+   "Pickering": {
+    "op": 4,
+    "uc": 0
+   }
+  },
   "CHN": {
    "Changjiang": {
     "op": 3,
@@ -83,6 +89,14 @@
    "Rajasthan": {
     "op": 6,
     "uc": 1
+   },
+   "Kalpakkam": {
+    "op": 2,
+    "uc": 1
+   },
+   "Tarapur": {
+    "op": 4,
+    "uc": 0
    }
   },
   "JPN": {

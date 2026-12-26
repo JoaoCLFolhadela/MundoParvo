@@ -47,7 +47,7 @@ shared['Budget balance'],
 { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Among the highest in the world.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Hydro, 53.9%', year: '2024', note: 'Gas is next with 17.2% and nuclear with 13.4%.', confidence: 'official', source: OWID },
-{ label: 'Nuclear reactors', value: '17 units', year: '2026', note: 'Candu reactors in Ontario (16) and New Brunswick (1). Several are offline for long refurbishment, including the older Pickering station, so fewer are generating at any one time.', confidence: 'estimate', source: { name: 'Wikipedia: Nuclear power in Canada', url: 'https://en.wikipedia.org/wiki/Nuclear_power_in_Canada' } },
+{ label: 'Nuclear reactors', value: '17 units', year: '2026', note: 'Candu reactors in Ontario (16) and New Brunswick (1). Several are offline for long refurbishment, including the older Pickering station, so fewer are generating at any one time.', confidence: 'estimate', source: { name: 'World Nuclear Association: Canada', url: 'https://world-nuclear.org/information-library/country-profiles/countries-a-f/canada-nuclear-power' } },
 { ...shared['Power imports'], note: 'All net exports go to the United States.' },
 ], bars: [
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
