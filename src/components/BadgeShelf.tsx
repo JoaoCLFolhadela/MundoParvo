@@ -49,7 +49,7 @@ export function BadgeShelf() {
 
   return (
     <>
-      <p className="badge-note">{all.filter(earned).length} of {all.length} found. Each shows the <Sapientia /> its discoveries earned you.</p>
+      <p className="badge-note">{all.filter(earned).length} of {all.length} found</p>
       {BADGE_GROUPS.map(([group, label]) => (
         <section key={group}>
           <h3 className="rank-earn-title">{label}</h3>

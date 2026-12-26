@@ -2003,7 +2003,7 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .badge-medal.unearned { filter: grayscale(1) sepia(0.6); opacity: 0.45; }
 .badge-medal.secret { border-radius: 50%; background: rgba(43,29,18,0.72); font-family: var(--display); color: var(--parchment); }
 .badge-medal.secret b { font-size: 0.45em; }
-.badge-note { margin: 0; font-size: 0.95rem; line-height: 1.3; color: var(--ink-soft); text-wrap: balance; }
+.badge-note { margin: -0.5rem 0 0; font-size: 0.9rem; font-style: italic; color: var(--ink-soft); }
 .badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 0; margin: 0.3rem 0 0; padding: 0; list-style: none; }
 .badge-grid button { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; padding: 0.3rem 0; border: 0; background: none; }
 .badge-grid .badge-medal { font-size: 58px; transition: transform 120ms ease-out; }

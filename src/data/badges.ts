@@ -8,7 +8,7 @@ import { MODULE_IDS, VIEWS, WORLD_IDS } from './spaceFinds';
  */
 export type BadgeGroup = 'earth' | 'mind' | 'space';
 
-export const BADGE_GROUPS: [BadgeGroup, string][] = [['earth', 'Earth'], ['mind', 'Mind'], ['space', 'Space']];
+export const BADGE_GROUPS: [BadgeGroup, string][] = [['earth', 'Terra'], ['mind', 'Ingenium'], ['space', 'Astra']];
 
 export interface BadgeState extends Progress {
   /** Right answers in the best quiz round */
