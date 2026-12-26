@@ -1,7 +1,7 @@
 name: Refresh data
 
 # Runs `npm run refresh` and opens a pull request with whatever changed. Nothing reaches the site until
-# that pull request is merged. Started by hand only; to run it every week, uncomment the schedule.
+# that pull request is merged. Runs every Monday, and can also be started by hand.
 on:
   workflow_dispatch:
     inputs:
@@ -9,8 +9,8 @@ on:
         description: 'Extra options, e.g. --geo --density'
         required: false
         default: ''
-  # schedule:
-  #   - cron: '0 6 * * 1' # Mondays 06:00 UTC ('0 6 * * *' for daily)
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
 
 # Opening the pull request also needs: Settings > Actions > General >
 # "Allow GitHub Actions to create and approve pull requests".

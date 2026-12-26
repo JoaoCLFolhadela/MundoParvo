@@ -67,8 +67,8 @@ change, `-- --geo` for cities, time zones and sea zones, `-- --density` for the 
 `.cache/refresh-report.md`; exit code 0 is clean, 2 means some source was kept old, 1 means the check failed.
 
 It does not research anything: hand-written ledger rows, notes, leaders, companies, laws, photos, curiosities and
-map pins stay as they are. The **Refresh data** workflow on GitHub runs it on demand and opens a pull request;
-its weekly schedule is written but commented out.
+map pins stay as they are. The **Refresh data** workflow on GitHub runs it every Monday, or on demand, and
+opens a pull request. Nothing reaches the site until that is merged.
 
 ## Deploy
 
