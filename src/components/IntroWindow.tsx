@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 // Inline, not an <img>: index.css brings the Sun round it, afresh each time the window opens
 import wordmark from '../assets/wordmark.svg?raw';
-import { LayerIcon } from './LayerIcons';
+import compass from '../assets/intro/compass.webp';
+import planet from '../assets/intro/planet.webp';
 import { RankMedal } from './RankMedal';
 import { Sapientia } from './Sapientia';
 
@@ -20,7 +21,7 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
           </p>
           <ul>
             <li>
-              <LayerIcon id="compass" />
+              <img src={compass} alt="" />
               <div>
                 <strong>Explore the world</strong>
                 Discover the people, politics, economies and cultures of nations.
@@ -35,7 +36,7 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
             </li>
             {/* Hints only: space and God mode are for the visitor to find */}
             <li>
-              <LayerIcon id="planet" />
+              <img src={planet} alt="" />
               <div>
                 <strong>Beyond the Earth</strong>
                 Some journeys lead beyond our world. A chosen few reach Olympus.

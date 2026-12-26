@@ -536,18 +536,6 @@ const ICONS = {
       <circle cx="10" cy="6.6" r="2" /><circle cx="13.6" cy="4.6" r="2.6" /><circle cx="16.8" cy="6.8" r="1.6" />
     </>
   ),
-  // A ringed planet among stars, for the intro window
-  planet: (
-    <>
-      <g transform="rotate(-24 12 12.6)">
-        <circle cx="12" cy="12.6" r="5.6" />
-        <path d="M16.89 15.34A10.4 3.1 0 0 1 7.11 15.34" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="3" />
-        <path d="M18.22 10.12A10.4 3.1 0 1 1 5.78 10.12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      </g>
-      <path d="M5.4 1.8c.4 2.2 1.1 2.9 3.2 3.3-2.1.4-2.8 1.1-3.2 3.3-.4-2.2-1.1-2.9-3.2-3.3 2.1-.4 2.8-1.1 3.2-3.3Z" />
-      <path d="M19.2 17.4c.25 1.4.7 1.85 2.1 2.1-1.4.25-1.85.7-2.1 2.1-.25-1.4-.7-1.85-2.1-2.1 1.4-.25 1.85-.7 2.1-2.1Z" />
-    </>
-  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;

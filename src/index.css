@@ -1964,7 +1964,8 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .intro-body li { text-wrap: pretty; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px dotted rgba(90,70,50,0.45); }
 .intro-body li:last-child { border-bottom: 1px dotted rgba(90,70,50,0.45); }
 .intro-body li strong { display: block; font-family: var(--display); letter-spacing: 0.05em; color: #6b2a1d; }
-.intro-body li .layer-icon { justify-self: center; width: 36px; height: 36px; --icon-cut: var(--parchment); }
+/* The shield's art has a margin inside its box and the painted icons have none, so they are set smaller to match */
+.intro-body li img:not(.medal) { justify-self: center; width: 42px; height: 42px; }
 .intro-body li .medal { justify-self: center; font-size: 46px; }
 .intro-window:focus { outline: none; }
 /* Engraved gold: an incised border and letters pressed into the metal */
@@ -1982,7 +1983,7 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
   .intro-body { padding: 0.75rem 1rem 0.9rem; gap: 0.65rem; font-size: 0.95rem; line-height: 1.22; }
   .intro-lede { font-size: 1rem; }
   .intro-body li { grid-template-columns: 36px 1fr; gap: 0.65rem; padding: 0.45rem 0; }
-  .intro-body li .layer-icon { width: 31px; height: 31px; }
+  .intro-body li img:not(.medal) { width: 36px; height: 36px; }
   .intro-body li .medal { font-size: 39px; }
   .intro-body .gold-btn { min-height: 46px; font-size: 0.98rem; }
 }
