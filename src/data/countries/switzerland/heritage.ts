@@ -75,6 +75,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('RhB_Ge_4-4_III_UNESCO_Weltkulturerbe_auf_Landwasserviadukt.jpg'),
       detail: 'Narrow-gauge lines built 1904–1910 over 196 bridges and through 55 tunnels, here on the 65 m-high Landwasser Viaduct. The Bernina line climbs to 2,253 m without a rack.',
       wiki: 'https://en.wikipedia.org/wiki/Rhaetian_Railway',
+      visitors: { count: 416000, qualifier: 'over', year: '2025', confidence: 'official', covers: 'Bernina Express', source: { name: 'Rhaetian Railway, via Nau', url: 'https://www.nau.ch/news/schweiz/passagierzunahme-auf-der-bernina-linie-fordert-die-rhatische-bahn-67067187' } },
     },
     {
       name: 'Swiss Tectonic Arena Sardona',

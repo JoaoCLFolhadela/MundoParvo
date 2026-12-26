@@ -58,6 +58,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Cathédrale_Notre-Dame_de_Reims.jpg'),
       detail: 'The Gothic coronation church of French kings: Clovis was baptised here around 496 and 25 kings were crowned in the cathedral from 1027 to 1825.',
       wiki: 'https://en.wikipedia.org/wiki/Reims_Cathedral',
+      visitors: { count: 1700000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'the cathedral', source: { name: 'Reims tourism report 2025, via Journal des Palaces', url: 'https://www.journaldespalaces.com/communique-78056-france-tourisme-reims-bilan-touristique-2025-une-destination-d-exception-qui-confirme-son-attractivite.html' } },
     },
     {
       name: 'Historic Fortified City of Carcassonne',

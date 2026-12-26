@@ -33,6 +33,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Casa_de_la_Vall_-_1.jpg'),
       detail: 'A fortified stone manor built in 1580, bought by the General Council in the early 1700s and for centuries the home of parliament.',
       wiki: 'https://en.wikipedia.org/wiki/Casa_de_la_Vall',
+      visitors: { count: 23000, qualifier: 'about', year: '2024', confidence: 'official', source: { name: 'Government of Andorra, via Altaveu', url: 'https://www.altaveu.com/actualitat/cultura/museus-monuments-tanquen-2025-xifra-record-visitants-freguen-215000_73175_102.html' } },
     },
     {
       name: 'Sant Joan de Caselles',
