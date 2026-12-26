@@ -40,7 +40,7 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'B+ (S&P)',
+        value: 'B+',
         year: '2026',
         confidence: 'official',
         note: 'S&P rates Montenegro B+ with a positive outlook (27 February 2026). Moody’s is reported at Ba2, positive, but no date was found for that rating.',

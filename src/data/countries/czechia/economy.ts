@@ -51,7 +51,7 @@ export const economy: StatSection[] = [
       shared['Budget balance'],
       {
         label: 'Credit rating',
-        value: 'AA-',
+        value: 'AA−',
         year: '2026',
         confidence: 'official',
         note: 'Fitch and S&P rate Czechia AA-, Moody’s Aa3 (the same grade), and Scope AA-, per the central bank’s table of November 2026. S&P moved its outlook to positive in September 2026; Fitch has warned about the budget.',

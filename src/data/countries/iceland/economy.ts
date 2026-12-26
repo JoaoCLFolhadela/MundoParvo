@@ -2,10 +2,6 @@ import type { StatSection, Source } from '../../types';
 import { shared, sharedCharts } from './shared';
 
 
-const MOODYS_2026: Source = {
-  name: 'Government of Iceland: Moody’s affirms Iceland’s A1 ratings, stable outlook (25 September 2026)',
-  url: 'https://www.stjornarradid.is/raduneyti/utanrikisraduneytid/utanrikisradherra/stok-raeda-utanrikirradherra/2026-09-25-moodys-ratings-affirms-icelands-a1-ratings-maintains-stable-outlook/',
-};
 
 const EUROSTAT_GVA_2025: Source = {
   name: 'Eurostat, value added by industry (nama_10_a10), 2025',
@@ -46,11 +42,11 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'A general government deficit of ISK 130.8 bn (about €904 m).' },
       {
         label: 'Credit rating',
-        value: 'A1',
+        value: 'A+',
         year: '2026',
         confidence: 'official',
-        note: 'Moody’s affirmed A1 with a stable outlook in September 2026 (equal to A+). S&P rated Iceland A with a positive outlook in March 2026. Fitch upgraded Iceland to A in February 2026 and then withdrew its rating, as Iceland cut the number of rating agencies it pays.',
-        source: MOODYS_2026,
+        note: 'S&P, with the outlook raised to positive in March 2026. Moody’s rates it A1 (the same grade), stable, since September 2026. Fitch withdrew its rating in 2026, as Iceland cut the number of agencies it pays.',
+        source: { name: 'Yahoo Finance: S&P revises Iceland’s outlook to positive (Mar 2026)', url: 'https://sg.finance.yahoo.com/news/iceland-outlook-revised-positive-strengthening-212300931.html' },
       },
       { label: 'Currency', value: 'Icelandic króna (ISK)', note: 'Not in the euro or the EU. In 2025 the average rate was ISK 145.14 per euro (World Bank), the rate used for every conversion on this page.', confidence: 'official' },
     ],

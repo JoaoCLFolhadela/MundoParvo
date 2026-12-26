@@ -45,7 +45,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'Defence spending is about 5% of GDP.' },
       {
         label: 'Credit rating',
-        value: 'A+ / A1',
+        value: 'A+',
         year: '2026',
         confidence: 'estimate',
         note: 'Fitch A+ (stable) and Moody’s A1 (stable) per the Lithuanian finance ministry’s table of November 2026. S&P, which held Estonia at A+ in 2024, is shown as unrated on that table, and the reason was not found, hence the estimate flag.',

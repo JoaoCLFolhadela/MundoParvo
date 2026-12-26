@@ -51,7 +51,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'Spain has been under the EU excessive-deficit procedure watch in earlier years; the 2027 budget is stuck in the transition to a new government.' },
       {
         label: 'Credit rating',
-        value: 'A (Fitch)',
+        value: 'A',
         year: '2026',
         confidence: 'estimate',
         note: 'S&P A+ (stable), Fitch A (stable), Moody’s A3 (stable), as reported on 13 March 2026. Moody’s had a review due on 27 March that was not checked, and the November 2026 election may prompt new statements; Fitch said on 1 December 2026 that the incoming government should be better placed to pass budgets. Moody’s and Fitch each raised Spain by one notch in September 2025.',

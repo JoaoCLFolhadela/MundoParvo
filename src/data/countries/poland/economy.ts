@@ -50,7 +50,7 @@ export const economy: StatSection[] = [
       { ...shared['Budget balance'], note: 'One of the largest deficits in the EU. Poland is under the EU excessive deficit procedure.' },
       {
         label: 'Credit rating',
-        value: 'A- / A3',
+        value: 'A−',
         year: '2026',
         confidence: 'estimate',
         note: 'A- from S&P and Fitch, both with a negative outlook; Moody’s cut its grade from A2 to A3 in September 2026 (stable).',

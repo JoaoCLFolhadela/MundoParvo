@@ -11,7 +11,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. A large home market means Japan trades less, relative to its size, than most European countries.' },
 { ...shared['Public debt'], note: 'The highest among large economies. Net debt is much lower because the government holds large assets, and most debt is owed at home.' },
 { ...shared['Budget balance'], note: 'The central government’s own budget deficit is larger.' },
-{ label: 'Credit rating', value: 'A+ (S&P)', year: '2026', note: 'Fitch rates Japan A (affirmed December 2026) and Moody’s A1, all with a stable outlook.', confidence: 'official', source: { name: 'S&P Global Ratings: Japan A+/A-1 affirmed, outlook stable', url: 'https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/13458718' } },
+{ label: 'Credit rating', value: 'A+', year: '2026', note: 'The S&P grade. Fitch rates Japan A (affirmed December 2026) and Moody’s A1, all with a stable outlook.', confidence: 'official', source: { name: 'S&P Global Ratings: Japan A+/A-1 affirmed, outlook stable', url: 'https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/13458718' } },
 { label: 'Currency', value: 'Japanese yen (¥)', note: 'Issued by the Bank of Japan, policy rate 1.5% (18 December 2026). Converted at 169.11 yen per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Bank of Japan, statement on monetary policy, 18 December 2026', url: 'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf' } },
 ] },
 { title: 'Spending', stats: [

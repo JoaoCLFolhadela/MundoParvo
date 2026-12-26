@@ -14,7 +14,7 @@ export const economy: StatSection[] = [
 { ...shared["Exports"], note: "Goods and services. China is the largest buyer." },
 { ...shared["Public debt"], note: "General government debt as measured by the IMF." },
 { ...shared['Budget balance'], note: 'The law caps the deficit at 3%.' },
-{"label": "Credit rating", "value": "BBB (S&P)", "year": "2026", "note": "Investment grade, stable outlook in July 2026. Moody’s and Fitch turned their outlooks negative in 2026.", "confidence": "official", "source": {"name": "Bank Indonesia: S&P affirms BBB", "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/sp_2813626_SnP_Indonesia-Ratings_13-Jul-2026.pdf"}},
+{"label": "Credit rating", "value": "BBB", "year": "2026", "note": "Investment grade; S&P kept a stable outlook in July 2026. Moody’s and Fitch turned their outlooks negative in 2026.", "confidence": "official", "source": {"name": "Bank Indonesia: S&P affirms BBB", "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/sp_2813626_SnP_Indonesia-Ratings_13-Jul-2026.pdf"}},
 {"label": "Currency", "value": "Rupiah", "note": "Converted at 18,620 rupiah per euro, the 2025 average used across this atlas.", "confidence": "official", "source": {"name": "CIA World Factbook: Indonesia", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"}},
 ] },
 { title: 'Spending', stats: [
