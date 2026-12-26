@@ -1243,6 +1243,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 6px 14px rgba(0,0,0,0.35);
   animation: fade 120ms ease-out;
 }
+/* A ledger pop-up with no room on its usual side (hooks/placePop.ts) */
+[data-pop='up'] > :is(.tip-pop, .leader-pop, .note-tag-pop) { top: auto; bottom: calc(100% + 2px); }
+[data-pop='down'] > :is(.note-tag-pop, .laurel-note) { bottom: auto; top: calc(100% + 2px); }
 .uncharted .note-tag-pop { right: auto; left: 50%; bottom: auto; top: calc(100% - 1.2rem); translate: -50% 0; }
 .note-tag.open > .note-tag-pop, .note-tag:focus-visible > .note-tag-pop { display: block; }
 @media (hover: hover) { .note-tag:hover > .note-tag-pop { display: block; } }

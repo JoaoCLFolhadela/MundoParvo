@@ -1,4 +1,5 @@
 import { useCallback, useState, type ReactNode, type Ref } from 'react';
+import { popPlacement } from '../hooks/placePop';
 import { useTapAway } from '../hooks/useTapAway';
 
 /**
@@ -13,6 +14,7 @@ export function Tip({ as: Tag = 'div', className = '', text, children }: { as?: 
       ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
       className={`tip ${className}${open ? ' open' : ''}`}
       tabIndex={0}
+      {...popPlacement}
       onClick={() => setOpen((o) => !o)}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen((o) => !o))}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
