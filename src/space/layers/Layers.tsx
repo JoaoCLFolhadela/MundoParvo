@@ -4,6 +4,7 @@ import { LANDMARKS } from '../../data/landmarks';
 import { AURORA, BELTS, FLEETS, INCIDENTS, JUNK, SATELLITES, SHIELD, type Info } from './data';
 import { makeDots } from './dots';
 import { drawAurora, drawShields, see, sunAbove, type View } from './fields';
+import { explorer } from '../../hooks/useExplorer';
 import { useHoverOpen } from '../../hooks/useHoverOpen';
 import './layers.css';
 
@@ -36,6 +37,8 @@ const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: 
 
 interface Pin extends Info {
   layer: Id;
+  /** The same as the map's pin of the same place, so it counts once */
+  key: string;
   at: [number, number];
   colour: string;
   /** Named from afar */
@@ -43,13 +46,13 @@ interface Pin extends Info {
 }
 const ground = (layer: Id, kind: 'spaceport' | 'telescope', colour: string): Pin[] =>
   LANDMARKS.filter((l) => l.kind === kind).map((l) => ({
-    layer, colour, at: l.at, famous: l.tier === 1, title: l.name, about: l.note,
+    layer, colour, key: `${kind}:${l.name}`, at: l.at, famous: l.tier === 1, title: l.name, about: l.note,
     facts: [['Where', l.where], ['Since', l.since]],
   }));
 const PINS: Pin[] = [
   ...ground('spaceports', 'spaceport', '#ffe27a'),
   ...ground('telescopes', 'telescope', '#ffffff'),
-  ...INCIDENTS.map((i): Pin => ({ ...i, layer: 'incidents', colour: '#ff6f5e', famous: true })),
+  ...INCIDENTS.map((i): Pin => ({ ...i, key: `incident:${i.title}`, layer: 'incidents', colour: '#ff6f5e', famous: true })),
 ];
 const DEG = Math.PI / 180;
 /** A phone, either way up: the list and a card can't both be open */
@@ -198,6 +201,8 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     const next = !on[id];
     setOn({ ...on, [id]: next });
     if (id === 'sats') setOnly(-1);
+    // Those that are also layers of the map count once for both
+    if (next) explorer.recordLayer(id === 'spaceports' ? 'pins:spaceport' : id === 'telescopes' ? 'pins:telescope' : id === 'night' ? id : `space:${id}`);
     const about = ABOUT[id];
     // A phone has no room for the card beside the list: the ⓘ on its row opens it
     if (!next && card === about) show(null);
@@ -228,7 +233,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       <canvas ref={linesAt} className="space-layer" />
       <div className="space-pins" inert={!up}>
         {PINS.map((p, i) => on[p.layer] && (
-          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className="space-pin" style={{ color: p.colour }} aria-label={p.title} onClick={() => { show(p); setOpen(null); }}>
+          <button key={`${p.layer} ${p.title}`} ref={(el) => { pins.current[i] = el; }} className="space-pin" style={{ color: p.colour }} aria-label={p.title} onClick={() => { explorer.recordPin(p.key); show(p); setOpen(null); }}>
             <i /><span>{p.title}</span>
           </button>
         ))}

@@ -27,6 +27,8 @@ export interface ExplorerState {
   best: number;
   /** Has zoomed all the way out into space, to the oldest light */
   space: boolean;
+  /** What has been found out there, as "view:3", "world:mars", "thing:sun", "tab:mars:life", "fall" or "ending" */
+  found: string[];
   /** Map pins whose card has been read, as kind:name */
   pins: string[];
   /** How many times the trends window was opened */
@@ -42,7 +44,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -106,6 +108,12 @@ export const explorer = {
   },
   recordSpace() {
     if (!state.space) set({ space: true });
+  },
+  /** True if this is the first time */
+  recordFound(key: string) {
+    if (state.found.includes(key)) return false;
+    set({ found: [...state.found, key] });
+    return true;
   },
   recordTrends() {
     set({ trends: state.trends + 1 });

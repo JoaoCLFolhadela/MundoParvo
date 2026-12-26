@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { explorer } from '../../hooks/useExplorer';
 import { useSheetDrag } from '../../hooks/useSheetDrag';
 import { Blocks, Picture } from './Blocks';
 import { Score } from './Life';
@@ -84,6 +85,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose, trends]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab, sources]);
+  useEffect(() => { if (world && tab && !sources) explorer.recordFound(`tab:${id}:${tab}`); }, [id, world, tab, sources]);
 
   return (
     <div className="space-ledger-box">

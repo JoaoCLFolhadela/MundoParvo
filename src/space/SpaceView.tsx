@@ -15,6 +15,8 @@ import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
 import { explorer } from '../hooks/useExplorer';
+import { POINTS } from '../data/ranks';
+import { THING_IDS, WORLD_IDS } from '../data/spaceFinds';
 import './space.css';
 
 // The long ledgers come only when one is opened
@@ -27,6 +29,14 @@ const loadEclipse = () => import('./Eclipse');
 const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
 const LEDGERS = new Set(['mars']);
+// A place added out here but not to the list would earn nothing
+if (import.meta.env.DEV) {
+  const listed = new Set([...WORLD_IDS, ...THING_IDS, 'earth', 'milky-way']);
+  const cards = [...LEVELS.flatMap((l) => l.places), ...FAMOUS, ...Object.values(WORLDS).flatMap((w) => [...w.moons, ...w.probes, ...w.sites, ...w.moons.flatMap((m) => m.sites ?? [])])];
+  for (const c of cards) if (!listed.has(c.id)) console.warn(`Missing from data/spaceFinds.ts: ${c.id}`);
+}
+/** Counts something found out here; true the first time */
+const found = (kind: 'view' | 'thing' | 'world', id: string | number) => explorer.recordFound(`${kind}:${id}`);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
 const CLOSEST = [2.5, 2.5, 4].map(Math.log);
 
@@ -99,6 +109,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const leaveStation = useCallback(() => setStation(false), []);
   /** Past the oldest light */
   const [eclipse, setEclipse] = useState(false);
+  /** What reaching it has just earned: nothing after the first time */
+  const [bonus, setBonus] = useState(0);
   /** Nothing closer to see here */
   const [closest, setClosest] = useState(false);
   /** The planet or moon that was pressed, on the way there */
@@ -349,7 +361,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       last = now;
       choose();
       flight.tick(dt);
-      if (flight.eclipsed !== ending) setEclipse((ending = flight.eclipsed));
+      if (flight.eclipsed !== ending) {
+        setEclipse((ending = flight.eclipsed));
+        if (ending) setBonus(explorer.recordFound('ending') ? POINTS.ending : 0);
+      }
       // Behind the ending nothing needs drawing
       if (ending && box.dataset.past === 'dark') return;
       if (flight.past > 0) box.dataset.past = ending ? 'dark' : '';
@@ -358,6 +373,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (flight.swallowed && !fell) {
         fell = now;
         setSwallowed(true);
+        explorer.recordFound('fall');
       }
       const t = flight.t;
       // Seen all the way out: that opens the higher ranks
@@ -650,6 +666,18 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     } else if (pressed && id !== 'earth') setPicked(id);
   }, [level, resting, arrived, focus]);
 
+  // Each stop reached is a view discovered, and each planet or moon arrived at up close a world
+  useEffect(() => {
+    if (!arrived) return;
+    const world = level ? focus.planet : focus.moon ?? focus.planet;
+    if (level > 1 || world === 'earth') found('view', level);
+    else if (resting && WORLD_IDS.includes(world)) found('world', world);
+  }, [level, resting, arrived, focus]);
+  useEffect(() => {
+    const id = station ? 'iss' : picked;
+    if (id && THING_IDS.includes(id)) found('thing', id);
+  }, [picked, station]);
+
   /** Down to a planet or one of its moons, up close */
   const fly = (planet: string, moon: string | null) => {
     wish.current = { planet, moon };
@@ -720,7 +748,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         </nav>
       </div>
       {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
-      {eclipse && <Suspense><Eclipse onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
+      {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && <Suspense><IssStation onClose={leaveStation} /></Suspense>}

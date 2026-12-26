@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Sapientia } from '../components/Sapientia';
 import { WORDS } from './eclipseWords';
 
 /*
@@ -27,13 +28,15 @@ export function preload() {
 }
 
 interface Props {
+  /** Sapientia just earned by getting here, or 0 */
+  bonus: number;
   /** Back to the oldest light */
   onBack: () => void;
   /** Into the Earth, and home */
   onHome: () => void;
 }
 
-export default function Eclipse({ onBack, onHome }: Props) {
+export default function Eclipse({ bonus, onBack, onHome }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
   const acts = useRef({ back: () => {}, tap: (_onEarth: boolean) => {} });
@@ -207,7 +210,12 @@ export default function Eclipse({ onBack, onHome }: Props) {
         <img data-part="flare" src={src('flare')} alt="" />
       </div>
       <div data-part="dark" className="eclipse-dark" />
-      {done && <p className="eclipse-hint">Zoom into the Earth to go home</p>}
+      {done && (
+        <p className="eclipse-hint">
+          {bonus > 0 && <b>+{bonus} <Sapientia /></b>}
+          Zoom into the Earth to go home
+        </p>
+      )}
       <button type="button" className="eclipse-close" aria-label="Back to the oldest light" onClick={(e) => { e.stopPropagation(); acts.current.back(); }}>×</button>
     </div>,
     document.body,

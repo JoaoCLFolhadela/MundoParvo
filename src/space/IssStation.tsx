@@ -1,6 +1,7 @@
 /** The International Space Station up close: our 3D model in the sky, with its ledger beside it */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { explorer } from '../hooks/useExplorer';
 import { useMoney } from '../hooks/useCurrency';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 import type { IssPart } from './iss';
@@ -99,6 +100,7 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose, open, trends]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab]);
+  useEffect(() => { if (tab && tab !== 'sources') explorer.recordFound(`tab:iss:${tab}`); }, [tab]);
 
   const choose = (p: IssPart) => {
     const next = part?.name === p.name ? null : p;
