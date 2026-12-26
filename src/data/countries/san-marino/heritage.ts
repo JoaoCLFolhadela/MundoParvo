@@ -13,7 +13,7 @@ const inside = 'Inside the 2008 zone';
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 1,
-  note: 'San Marino has one World Heritage site. The other cards show its best-known parts. No yearly visitor counts per monument were found.',
+  note: 'San Marino has one World Heritage site. The other cards show its best-known parts.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/list/1245' },
   sites: [
     { name: 'Historic Centre and Mount Titano', place: 'City of San Marino', inscribed: '2008', image: centre, imageCredit: 'Commonists, CC BY-SA 4.0, via Wikimedia Commons', imagePage: commons('View_of_Mount_Titano_-_San_Marino.jpg'), detail: 'The mountain, its walls, gates and towers and the old town, listed as a witness to a free republic that has lasted since the Middle Ages.', wiki: 'https://en.wikipedia.org/wiki/Monte_Titano' },

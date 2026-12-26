@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 3,
-  note: 'Only three Cypriot sites are inscribed; the others shown are landmarks not on the list (marked “Not inscribed”) so the page has six pictured places. No yearly visitor counts were checked. The north holds sites such as Salamis and Kyrenia castle, which are not on the list.',
+  note: 'Only three Cypriot sites are inscribed; the others shown are landmarks not on the list (marked “Not inscribed”) so the page has six pictured places. The north holds sites such as Salamis and Kyrenia castle, which are not on the list.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/cy' },
   sites: [
     { name: 'Paphos', place: 'Paphos', inscribed: '1980', image: paphos, imageCredit: 'Sergey Galyonkin, CC BY-SA 2.0', imagePage: commons('Paphos_panorama_-_Cyprus_-_3_May_2015.jpg'), detail: 'The harbour and ruins of Nea Paphos, a Roman provincial capital with fine floor mosaics in the House of Dionysos, plus the nearby Tombs of the Kings; the legendary birthplace of Aphrodite.', wiki: 'https://en.wikipedia.org/wiki/Paphos' },

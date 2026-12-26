@@ -10,7 +10,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 3,
-  note: 'Iceland has three World Heritage sites. The other three cards are its best-known landmarks, which are not on the list. No yearly visitor counts were checked for any of them.',
+  note: 'Iceland has three World Heritage sites. The other three cards are its best-known landmarks, which are not on the list.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/is' },
   sites: [
     { name: 'Þingvellir National Park', place: 'South-west Iceland', inscribed: '2004', image: thingvellir, imageCredit: 'Ivan Sabljak, CC BY-SA 3.0', imagePage: commons('Þingvellir_from_the_information_centre.JPG'), detail: 'The rift valley where the Althing, the world’s oldest surviving parliament, first met in 930 and held its sessions until 1798. Cultural landscape on the boundary of two tectonic plates.', wiki: 'https://en.wikipedia.org/wiki/%C3%9Eingvellir' },

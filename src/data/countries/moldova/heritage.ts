@@ -10,7 +10,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 1,
-  note: 'Moldova has one World Heritage site, the Struve Geodetic Arc (2005), a chain of survey points shared with nine other countries, of which Moldova holds a single marker near Rudi. The cards below are the country’s best-known landmarks: Old Orhei is on its tentative list. No yearly visitor counts were found for any of them.',
+  note: 'Moldova has one World Heritage site, the Struve Geodetic Arc (2005), a chain of survey points shared with nine other countries, of which Moldova holds a single marker near Rudi. The cards below are the country’s best-known landmarks: Old Orhei is on its tentative list.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/md' },
   sites: [
     {

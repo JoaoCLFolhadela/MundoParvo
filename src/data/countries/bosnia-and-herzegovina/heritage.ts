@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 5,
-  note: 'Only five sites are inscribed (three cultural and two natural; two are shared with other countries), so the last two cards show famous places on the national tentative list (marked "Tentative list"). In order of inscription. No yearly visitor counts are published for these sites.',
+  note: 'Only five sites are inscribed (three cultural and two natural; two are shared with other countries), so the last two cards show famous places on the national tentative list (marked "Tentative list"). In order of inscription.',
   source: { name: 'Wikipedia: List of World Heritage Sites in Bosnia and Herzegovina (UNESCO data)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Bosnia_and_Herzegovina' },
   sites: [
     {

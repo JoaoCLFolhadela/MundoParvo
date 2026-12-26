@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'Eight sites in all; the Danube Limes (Roman frontier, 2021) has no photo here. Levoča is the 2009 extension of the Spiš listing. No yearly visitor counts were checked.',
+  note: 'Eight sites in all; the Danube Limes (Roman frontier, 2021) has no photo here. Levoča is the 2009 extension of the Spiš listing.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/sk' },
   sites: [
     { name: 'Spiš Castle and associated monuments', place: 'Spišské Podhradie', inscribed: '1993', image: spis, imageCredit: 'Ximonic (Simo Räsänen), CC BY-SA 4.0', imagePage: commons('Spiš_Castle_from_the_south_in_Spiš,_Slovakia,_2016_June.jpg'), detail: 'One of the largest castle complexes in Central Europe, rising from a travertine hill; begun in the 12th century, it was abandoned after a fire in 1780. The listing also covers the nearby chapter of Spišská Kapitula and the village of Žehra.', wiki: 'https://en.wikipedia.org/wiki/Spi%C5%A1_Castle' },

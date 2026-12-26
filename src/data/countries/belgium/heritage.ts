@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 16,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme.',
+  note: 'Sites are listed by inscription year within each theme.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/be' },
   sites: [
     { name: 'La Grand-Place', place: 'Brussels', inscribed: '1998', image: grandPlace, imageCredit: 'Michielverbeek, CC BY-SA 4.0', imagePage: commons('Brussels,_townhall_oeg2043-00090_foto3_2015-06-07_08.38.jpg'), detail: 'The medieval market square, rebuilt after the French bombardment of 1695, with the Gothic Town Hall (its tower is 96 m) and baroque guildhouses.', wiki: 'https://en.wikipedia.org/wiki/Grand-Place' },

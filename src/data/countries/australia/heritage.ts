@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 21,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year.',
+  note: 'Sites are listed by inscription year.',
   source: { name: 'UNESCO World Heritage Centre: Australia', url: 'https://whc.unesco.org/en/statesparties/au' },
   sites: [
     { name: "Great Barrier Reef", place: "Queensland coast", inscribed: "1981", image: reef, imageCredit: "NASA/Kjell Lindgren, public domain", imagePage: commons("ISS-45_StoryOfWater,_Great_Barrier_Reef,_Australia.jpg"), detail: "The largest coral reef system on Earth, running about 2,300 km along the north-east coast, with hundreds of kinds of coral and about 1,500 species of fish. Pictured from the International Space Station.", wiki: "https://en.wikipedia.org/wiki/Great_Barrier_Reef" },

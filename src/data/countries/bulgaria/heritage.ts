@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 10,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year. Ancient City of Nessebar, the Thracian Tomb of Sveshtari and the Ancient and Primeval Beech Forests are also listed but have no photo here.',
+  note: 'Sites are listed by inscription year. Ancient City of Nessebar, the Thracian Tomb of Sveshtari and the Ancient and Primeval Beech Forests are also listed but have no photo here.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/bg' },
   sites: [
     { name: 'Boyana Church', place: 'Sofia', inscribed: '1979', image: boyana, imageCredit: 'Todor Bozhinov, CC BY-SA 3.0', imagePage: commons('Boyana_Church_2_TB.JPG'), detail: 'A small medieval church on Sofia’s edge whose 1259 frescoes, with lifelike portraits, are among the finest of the Eastern European Middle Ages and predate the Italian Renaissance.', wiki: 'https://en.wikipedia.org/wiki/Boyana_Church' },

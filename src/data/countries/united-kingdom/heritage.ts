@@ -45,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg'),
       detail: 'The Gothic Revival seat of Parliament, rebuilt after the 1834 fire, with Big Ben’s Elizabeth Tower, beside the abbey where monarchs have been crowned since 1066.',
       wiki: 'https://en.wikipedia.org/wiki/Palace_of_Westminster',
+      visitors: { count: 1331050, year: '2025', confidence: 'official', covers: 'Westminster Abbey', source: { name: 'Westminster Abbey, annual report 2025', url: 'https://www.westminster-abbey.org/media/o23brbiw/westminster_abbey_annual_report_2025_digital_21may26.pdf' } },
     },
     {
       name: 'Stonehenge, Avebury and Associated Sites',

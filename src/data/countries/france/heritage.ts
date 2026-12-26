@@ -13,7 +13,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 56,
-  note: 'A selection of the best-known sites. Yearly visitor counts are left out where no firm figure was checked.',
+  note: 'A selection of the best-known sites.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/fr' },
   sites: [
     {
@@ -35,6 +35,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Mont_St_Michel_at_sunrise.jpg'),
       detail: 'A Benedictine abbey on a tidal island, crowned by its spire. The bay has some of Europe’s highest tides; a footbridge replaced the old causeway in 2014 so that the sea can circle the rock again.',
       wiki: 'https://en.wikipedia.org/wiki/Mont-Saint-Michel',
+      visitors: { count: 1627042, year: '2025', confidence: 'estimate', covers: 'abbey', source: { name: 'Centre des monuments nationaux, via TourMaG', url: 'https://www.tourmag.com/2025-annee-record-pour-les-monuments-nationaux-francais_a129906.html' } },
     },
     {
       name: 'Paris, Banks of the Seine',
@@ -45,6 +46,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Notre-Dame_de_Paris,_4_October_2017.jpg'),
       detail: 'The river from the Louvre and Notre-Dame to the Eiffel Tower, with the old islands, bridges and quays. Notre-Dame, begun in 1163, reopened in December 2024 after the 2019 fire.',
       wiki: 'https://en.wikipedia.org/wiki/Paris,_Banks_of_the_Seine',
+      visitors: { count: 8700000, qualifier: 'about', year: '2024', confidence: 'official', covers: 'Louvre', source: { name: 'Louvre', url: 'https://presse.louvre.fr/8-7-million-visitors-to-the-louvre-in-2024' } },
     },
     {
       name: 'Reims Cathedral, Palace of Tau and Saint-Remi',
@@ -65,6 +67,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Cité_de_Carcassonne.jpg'),
       detail: 'A medieval walled town with 52 towers and two rings of ramparts, heavily restored by Viollet-le-Duc in the 19th century.',
       wiki: 'https://en.wikipedia.org/wiki/Carcassonne',
+      visitors: { count: 1861815, year: '2025', confidence: 'estimate', covers: 'walled city', source: { name: 'Aude Tourism', url: 'https://pro.audetourisme.com/uploads/2026/06/2025-bilan-touristique-bd.pdf' } },
     },
     {
       name: 'Strasbourg, Grande-Île and Neustadt',

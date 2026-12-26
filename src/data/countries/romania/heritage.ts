@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 11,
-  note: 'No yearly visitor counts were checked; sites are listed by inscription year within each theme. Nine are cultural and two natural (the Danube Delta and a share of the Carpathian beech forests).',
+  note: 'Sites are listed by inscription year within each theme. Nine are cultural and two natural (the Danube Delta and a share of the Carpathian beech forests).',
   source: { name: 'Wikipedia: List of World Heritage Sites in Romania', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Romania' },
   sites: [
     { name: 'Churches of Moldavia', place: 'Voroneț and other monasteries, Suceava County', inscribed: '1993', image: voronet, imageCredit: 'Dstefanescu, public domain', imagePage: commons('Voronet_Intrare.JPG'), detail: 'Eight 15th and 16th century churches whose outer walls are covered in frescoes: the blue of Voroneț and the Last Judgement on its west wall are the best known. Painted to teach the faith to villagers who could not read.', wiki: 'https://en.wikipedia.org/wiki/Churches_of_Moldavia' },

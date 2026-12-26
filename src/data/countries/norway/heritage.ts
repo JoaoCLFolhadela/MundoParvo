@@ -9,7 +9,7 @@ import struve from './heritage/struve.jpg';
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'No yearly visitor counts were checked; sites are listed with inscription year. Røros Mining Town (inscribed 1980) is the eighth site and has no photo here.',
+  note: 'Sites are listed with inscription year. Røros Mining Town (inscribed 1980) is the eighth site and has no photo here.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/no' },
   sites: [
     { name: 'Bryggen', place: 'Bergen', inscribed: '1979', image: bryggen, imageCredit: 'Diego Delso, CC BY-SA 4.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Bryggen,_Bergen,_Noruega,_2019-09-08,_DD_115-117_PAN.jpg', detail: 'The old wharf of Bergen, a row of gabled wooden merchant houses built by the Hanseatic League and rebuilt after fires; one of the oldest trading ports in northern Europe.', wiki: 'https://en.wikipedia.org/wiki/Bryggen' },

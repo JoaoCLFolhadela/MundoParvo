@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'No yearly visitor counts were checked. Early Christian Necropolis of Pécs (2000) is listed on the UNESCO site but has no photograph here; the Fertő landscape is shown by Fertőd palace, one of its monuments.',
+  note: 'Early Christian Necropolis of Pécs (2000) is listed on the UNESCO site but has no photograph here; the Fertő landscape is shown by Fertőd palace, one of its monuments.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/hu' },
   sites: [
     { name: 'Budapest, Banks of the Danube, Buda Castle Quarter and Andrássy Avenue', place: 'Budapest', inscribed: '1987', image: budapest, imageCredit: 'Kilyann Le Hen, CC BY 4.0, via Wikimedia Commons', imagePage: commons('Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg'), detail: 'The Danube panorama joins Buda’s castle hill and Pest’s Parliament, completed in 1904, and Andrássy Avenue, the boulevard of 1870s Pest that leads to Heroes’ Square. The Danube banks were inscribed in 1987 and Andrássy Avenue added in 2002.', wiki: 'https://en.wikipedia.org/wiki/Budapest' },

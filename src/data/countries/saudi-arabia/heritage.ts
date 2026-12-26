@@ -9,7 +9,7 @@ import hima from './heritage/hima.jpg';
 import uruq from './heritage/uruq.jpg';
 import faw from './heritage/faw.jpg';
 
-export const heritage: NonNullable<Culture['heritage']> = { total: 8, note: "No yearly visitor counts were checked.", source: { name: "Wikipedia: List of World Heritage Sites in Saudi Arabia", url: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Saudi_Arabia" }, sites: [
+export const heritage: NonNullable<Culture['heritage']> = { total: 8, source: { name: "Wikipedia: List of World Heritage Sites in Saudi Arabia", url: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Saudi_Arabia" }, sites: [
 { name: "Hegra (al-Hijr)", place: "AlUla", inscribed: "2008", image: hegra, imageCredit: 'Richard.hargas, CC BY-SA 4.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Qasr_al_Farid.JPG', detail: "Monumental Nabataean tombs carved into sandstone." },
 { name: "At-Turaif District", place: "Diriyah", inscribed: "2010", image: turaif, imageCredit: 'Heritage Commission, CC BY-SA 4.0', imagePage: 'https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%B3%D9%84%D9%88%D9%89.jpg', detail: "Mud-brick palaces of the first Saudi state." },
 { name: "Historic Jeddah", place: "Jeddah", inscribed: "2014", image: jeddah, imageCredit: 'Francisco Anzola, CC BY 2.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg', detail: "Tall coral-stone houses with carved wooden balconies on the old pilgrim route." },

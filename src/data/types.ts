@@ -199,7 +199,7 @@ export interface Drink {
 
 export interface Culture {
   customs: StatSection;
-  /** UNESCO World Heritage: the most visited sites, with pictures */
+  /** UNESCO World Heritage: well-known sites, with pictures */
   heritage?: { total: number; note?: string; source: Source; sites: HeritageSite[] };
   /** Traditional dress, by region: picture cards like heritage */
   dress: Dress[];

@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 1,
-  note: 'Luxembourg has one World Heritage site. The other cards are the next best-known landmarks and one UNESCO intangible tradition; the old town’s palace and cathedral lie inside the inscribed area. No yearly visitor counts were found for any of them.',
+  note: 'Luxembourg has one World Heritage site. The other cards are the next best-known landmarks and one UNESCO intangible tradition; the old town’s palace and cathedral lie inside the inscribed area.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/lu' },
   sites: [
     {

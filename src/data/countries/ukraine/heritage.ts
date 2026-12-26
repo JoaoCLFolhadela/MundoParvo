@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'No yearly visitor counts were checked, and the war has cut tourism. The Carpathian Beech Forests, the eighth site, is a transnational natural site with no photo here.',
+  note: 'The war has cut tourism. The Carpathian Beech Forests, the eighth site, is a transnational natural site with no photo here.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ua' },
   sites: [
     { name: 'Kyiv: Saint-Sophia Cathedral and Kyiv-Pechersk Lavra', place: 'Kyiv', inscribed: '1990', image: sophia, imageCredit: 'Rbrechko, CC BY-SA 4.0', imagePage: commons("80-391-0151_Kyiv_St.Sophia's_Cathedral_RB_18.jpg"), detail: 'The cathedral, begun in 1037 under Yaroslav the Wise, keeps 11th-century mosaics and frescoes; the Lavra monastery, founded in 1051, has gilded domes and catacombs. Both sit on UNESCO’s danger list because of the war.', wiki: 'https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv' },

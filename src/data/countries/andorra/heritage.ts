@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 1,
-  note: 'Andorra has one World Heritage site, the Madriu-Perafita-Claror Valley. The other cards are well-known landmarks that are not inscribed. No yearly visitor counts were found.',
+  note: 'Andorra has one World Heritage site, the Madriu-Perafita-Claror Valley. The other cards are well-known landmarks that are not inscribed.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ad' },
   sites: [
     {

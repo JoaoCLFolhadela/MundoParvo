@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 3,
-  note: 'Malta has three inscriptions: Valletta, the Hypogeum and the Megalithic Temples (seven temples at five sites). The cards below show the main places within them. No yearly visitor counts were checked.',
+  note: 'Malta has three inscriptions: Valletta, the Hypogeum and the Megalithic Temples (seven temples at five sites). The cards below show the main places within them.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/mt' },
   sites: [
     { name: 'City of Valletta', place: 'Valletta', inscribed: '1980', image: valletta, imageCredit: 'Trajcinema, CC BY 4.0', imagePage: commons('Valletta_Grand_Harbour_from_Upper_Barrakka_Gardens.jpg'), detail: 'The capital founded in 1566 by the Knights of St John after the Great Siege, laid out on a grid on a peninsula between two harbours. Its bastions, palaces, churches and auberges make it one of the densest historic areas in the world.', wiki: 'https://en.wikipedia.org/wiki/Valletta' },

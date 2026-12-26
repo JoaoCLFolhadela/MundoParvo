@@ -13,7 +13,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 15,
-  note: 'Nine of the 15 sites are shown; the rest are Laponia, the Agricultural Landscape of Southern Öland, the Decorated Farmhouses of Hälsingland, the Grimeton Radio Station at Varberg, the Struve Geodetic Arc and the High Coast / Kvarken Archipelago. No visitor counts were checked.',
+  note: 'Nine of the 15 sites are shown; the rest are Laponia, the Agricultural Landscape of Southern Öland, the Decorated Farmhouses of Hälsingland, the Grimeton Radio Station at Varberg, the Struve Geodetic Arc and the High Coast / Kvarken Archipelago.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/se' },
   sites: [
     { name: 'Royal Domain of Drottningholm', place: 'Lovön, Stockholm', inscribed: '1991', image: drottningholm, imageCredit: 'Holger.Ellgaard, CC BY-SA 3.0', imagePage: commons('Drottningholm_kollage_2011abc.jpg'), detail: 'The best-preserved royal residence in Sweden, begun in 1662 and modelled on Versailles, with a baroque park and a court theatre of 1766 that still has its original stage machinery. It is the private home of the royal family.', wiki: 'https://en.wikipedia.org/wiki/Drottningholm_Palace' },

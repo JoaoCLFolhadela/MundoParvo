@@ -10,7 +10,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 4,
-  note: 'Four inscriptions: the Kotor region (1979), Durmitor National Park (1980), the Stećci tombstones (2016) and the Venetian Works of Defence (2017). Six sites and parts of them are shown here. No yearly visitor counts were checked.',
+  note: 'Four inscriptions: the Kotor region (1979), Durmitor National Park (1980), the Stećci tombstones (2016) and the Venetian Works of Defence (2017). Six sites and parts of them are shown here.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/me' },
   sites: [
     { name: 'Natural and Culturo-Historical Region of Kotor', place: 'Bay of Kotor', inscribed: '1979', image: kotor, imageCredit: 'Ggia, CC BY-SA 3.0', imagePage: commons('20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg'), detail: 'The deep Adriatic bay with the walled medieval town of Kotor and its Romanesque cathedral. It was one of the first sites on the list, put there after the 1979 earthquake. Shown: the church of Our Lady of Health above the bay.', wiki: 'https://en.wikipedia.org/wiki/Kotor' },

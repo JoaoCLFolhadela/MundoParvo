@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'In order of inscription. Seven are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). Two have no photo here: the Struve Geodetic Arc, a chain of survey points across ten countries, and the Aalto Works, added in 2026. No yearly visitor counts are published for these sites as a whole.',
+  note: 'In order of inscription. Seven are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). Two have no photo here: the Struve Geodetic Arc, a chain of survey points across ten countries, and the Aalto Works, added in 2026.',
   source: { name: 'UNESCO World Heritage Centre: Finland', url: 'https://whc.unesco.org/en/statesparties/fi' },
   sites: [
     {
@@ -23,6 +23,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Suomenlinna aerial.JPG'),
       detail: 'A sea fortress on islands off Helsinki, begun by Sweden in 1748 as Sveaborg and taken by Russia in 1808. It became Finnish in 1918 and is still lived in, a popular day trip for Helsinki residents.',
       wiki: 'https://en.wikipedia.org/wiki/Suomenlinna',
+      visitors: { count: 991000, year: '2024', confidence: 'official', source: { name: 'Suomenlinna Trust, annual report 2024', url: 'https://suomenlinna.fi/wp-content/uploads/2025/03/Toimintakertomus-ja-tilinpaatos-2024-allekirj.pdf' } },
     },
     {
       name: 'Old Rauma',

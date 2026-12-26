@@ -11,7 +11,6 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 12,
-  note: 'No yearly visitor counts are shown: no reliable published figures were found for these sites.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/at' },
   sites: [
     {
@@ -23,6 +22,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Wien_-_Schloss_Schönbrunn.JPG'),
       detail: 'The Habsburgs\' baroque summer palace, with 1,441 rooms, a great garden and the oldest zoo in the world (1752). Maria Theresa shaped it into the form seen today.',
       wiki: 'https://en.wikipedia.org/wiki/Sch%C3%B6nbrunn_Palace',
+      visitors: { count: 3963000, qualifier: 'about', year: '2025', confidence: 'official', source: { name: 'Schönbrunn Group', url: 'https://www.schoenbrunn-group.com/fileadmin/content_group/Presse/Presseaussendungen_DE/20250114_PA_Besucherzahlen_2025.pdf' } },
     },
     {
       name: 'Historic Centre of Vienna',

@@ -10,7 +10,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 4,
-  note: 'Four properties: Butrint, the Historic Centres of Berat and Gjirokastra (one property, shown as two cards), the Ohrid region (shared with North Macedonia) and the Ancient and Primeval Beech Forests (shared). Krujë and Rozafa are shown as well-known sites that are not inscribed. No yearly visitor counts were checked.',
+  note: 'Four properties: Butrint, the Historic Centres of Berat and Gjirokastra (one property, shown as two cards), the Ohrid region (shared with North Macedonia) and the Ancient and Primeval Beech Forests (shared). Krujë and Rozafa are shown as well-known sites that are not inscribed.',
   source: { name: 'UNESCO World Heritage Centre: Albania', url: 'https://whc.unesco.org/en/statesparties/AL' },
   sites: [
     {

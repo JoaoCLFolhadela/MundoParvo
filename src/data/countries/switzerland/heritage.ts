@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 13,
-  note: 'In order of inscription. Nine are cultural and four natural; five are shared with other countries. No yearly visitor counts are published for these sites as a whole.',
+  note: 'In order of inscription. Nine are cultural and four natural; five are shared with other countries.',
   source: { name: 'Wikipedia: List of World Heritage Sites in Switzerland (UNESCO list, as last checked)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Switzerland' },
   sites: [
     {
@@ -54,6 +54,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Aerial_image_of_Finsteraarhorn_(view_from_the_east).jpg'),
       detail: 'The most glaciated part of the Alps, with the Aletsch Glacier (about 23 km long) and peaks such as the Finsteraarhorn, the highest in the Bernese Alps at 4,274 m.',
       wiki: 'https://en.wikipedia.org/wiki/Swiss_Alps_Jungfrau-Aletsch',
+      visitors: { count: 1058600, year: '2024', confidence: 'official', covers: 'Jungfraujoch', source: { name: 'Jungfrau Railway, annual report 2024', url: 'https://www.jungfrau.ch/business-report-2024/assets/pdfs/Jungfraubahn_GB2024_EN_WEB.pdf' } },
     },
     {
       name: 'Lavaux Vineyard Terraces',
