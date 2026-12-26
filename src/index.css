@@ -1931,3 +1931,25 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 /* Sapientia is a name: a capital S and true italics, also inside lines set in Cinzel or in capitals */
 .sapientia { font-family: var(--body); font-style: italic; font-variant: normal; text-transform: none; letter-spacing: 0; }
 .rank-earn-title .sapientia, .rank-card-points .sapientia { font-size: 1.15em; }
+
+/* The introduction a newcomer arrives to */
+.intro-backdrop { z-index: 35; }
+.intro-window { max-height: calc(100dvh - 20px); }
+.intro-head { margin: 0; display: grid; place-items: center; flex: none; padding: 1.1rem 3rem; background: linear-gradient(180deg, var(--wood-light), var(--wood) 55%, var(--wood-dark)); border-bottom: 3px solid var(--bronze-dark); }
+.intro-head img { width: min(280px, 100%); height: auto; }
+.intro-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; line-height: 1.3; }
+.intro-body > * { flex: none; }
+.intro-lede { margin: 0; text-align: center; font-size: 1.15rem; }
+.intro-body ul { margin: 0; padding: 0; list-style: none; }
+.intro-body li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px dotted rgba(90,70,50,0.45); }
+.intro-body li:last-child { border-bottom: 1px dotted rgba(90,70,50,0.45); }
+.intro-body li strong { display: block; font-family: var(--display); letter-spacing: 0.05em; color: #6b2a1d; }
+.intro-body li .layer-icon { justify-self: center; width: 30px; height: 30px; --icon-cut: var(--parchment); }
+.intro-body li .medal { justify-self: center; font-size: 46px; }
+@media (max-height: 640px) {
+  .intro-head { padding-block: 0.7rem; }
+  .intro-head img { width: 200px; }
+  .intro-body { padding-block: 0.7rem; gap: 0.6rem; font-size: 0.92rem; }
+  .intro-lede { font-size: 1rem; }
+  .intro-body li { padding-block: 0.4rem; }
+}

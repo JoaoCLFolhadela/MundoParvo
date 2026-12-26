@@ -7,7 +7,7 @@ import { AppSources } from './AppSources';
 import { LayerIcon } from './LayerIcons';
 
 /** The app's settings, plus the sources that are not tied to one country. Everything is kept on this device. */
-export function SettingsWindow({ onClose }: { onClose: () => void }) {
+export function SettingsWindow({ onClose, onIntro }: { onClose: () => void; onIntro: () => void }) {
   const [sources, setSources] = useState(false);
   return (
     <div className="modal-backdrop rank-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -29,6 +29,10 @@ export function SettingsWindow({ onClose }: { onClose: () => void }) {
               <ViewSetting />
               <MoneySetting />
               <RankingSetting />
+              <button className="settings-row" onClick={onIntro}>
+                <span>Introduction</span>
+                <span aria-hidden>›</span>
+              </button>
               <button className="settings-row" onClick={() => setSources(true)}>
                 <span>Sources</span>
                 <span aria-hidden>›</span>
