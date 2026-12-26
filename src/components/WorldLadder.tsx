@@ -1,4 +1,4 @@
-import { formatValue, latestRank, latestValues, LOWER_IS_BETTER, ordinal, type IndicatorData } from '../data/indicators';
+import { formatValue, latestRank, latestValues, LOWER_IS_BETTER, type IndicatorData } from '../data/indicators';
 import type { Money } from '../data/money';
 import { useUncounted } from '../hooks/useUncounted';
 
@@ -23,9 +23,6 @@ export function WorldLadder({ data, indicator, iso3, name, money }: { data: Indi
 
   return (
     <>
-      <p className="ladder-note">
-        {name} is {ordinal(own.rank)} of {own.of}. {low ? 'Lowest first.' : 'Highest first.'}
-      </p>
       <table className="ladder">
         <tbody>
           {shown.flatMap((i, n) => {

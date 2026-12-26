@@ -487,7 +487,6 @@ a.src-name:hover { color: #a33b25; }
 .ladder-of { margin-left: 0.5rem; font-style: italic; font-weight: 400; color: var(--ink-soft); }
 .ladder tr.self td { background: rgba(243,210,122,0.55); font-weight: 700; color: var(--ink); }
 .ladder tr.gap td { text-align: center; color: var(--ink-soft); padding: 0; }
-.ladder-note { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .trend-list button {
   width: 100%; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; gap: 0 0.5rem; align-items: center;
   padding: 0.35rem 0.5rem; margin-bottom: 3px; text-align: left; color: var(--ink);
