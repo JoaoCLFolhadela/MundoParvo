@@ -15,8 +15,8 @@
 .space-pop { position: absolute; bottom: calc(100% + 12px); left: 0; width: 248px; padding: 7px; cursor: auto; border-radius: 8px; }
 /* The tail points down at the open seal */
 .space-pop::after { content: ''; position: absolute; bottom: -8px; left: calc(12px + var(--at) * (var(--seal) + 6px) + var(--seal) / 2 - 7px); width: 13px; height: 13px; background: #04060d; border: solid var(--sp-line); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-/* Five and a half rows, then it scrolls: the half row says there is more */
-.space-list { max-height: min(198px, 40vh); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #2f5ea8 transparent; }
+/* Six and a half rows, then it scrolls: the half row says there is more */
+.space-list { max-height: min(234px, 40vh); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #2f5ea8 transparent; }
 .space-list.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
 .space-row { display: flex; }
 .space-row button { display: flex; align-items: center; gap: 0.6rem; height: 36px; padding: 0 0.5rem; font-size: 1rem; text-align: left; background: none; border: 0; border-radius: 4px; cursor: pointer; }

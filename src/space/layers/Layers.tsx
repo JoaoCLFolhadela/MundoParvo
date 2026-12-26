@@ -147,7 +147,12 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     },
     month(dt) {
       const y = year.current;
-      if (y.playing && live.current.look === 'seasons') {
+      // Leaving the seasons stops the year where it was
+      if (y.playing && live.current.look !== 'seasons') {
+        y.playing = false;
+        y.at = Math.floor(y.at);
+        setPlaying(false);
+      } else if (y.playing) {
         const next = (y.at + dt / MONTH_MS) % 12;
         if (Math.floor(next) !== Math.floor(y.at)) setMonth(Math.floor(next));
         y.at = next;
@@ -275,7 +280,6 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   };
   const paint = (id: Look) => {
     setLook(id);
-    if (id !== 'seasons') play(false);
     if (id === 'night') explorer.recordLayer('night');
   };
   const pickFleet = (i: number) => {
