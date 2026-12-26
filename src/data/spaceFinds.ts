@@ -19,7 +19,7 @@ export const THING_IDS = [
 ];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
-  ...['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `mars:${t}`),
+  ...['earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
   'iss:modules', 'iss:partners',
 ];
 /** The station's pressurised modules, by the names in space/iss.ts. Trusses, wings and ships earn nothing */

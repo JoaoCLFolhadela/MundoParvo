@@ -1,11 +1,12 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react';
-import { LayerIcon, type LayerIconId } from '../../components/LayerIcons';
 import { LANDMARKS } from '../../data/landmarks';
 import { AURORA, BELTS, FLEETS, INCIDENTS, JUNK, SATELLITES, SHIELD, type Info } from './data';
 import { makeDots } from './dots';
 import { drawAurora, drawShields, see, sunAbove, type View } from './fields';
 import { explorer } from '../../hooks/useExplorer';
 import { useHoverOpen } from '../../hooks/useHoverOpen';
+import { useFloating } from '../../hooks/useFloating';
+import { SpaceIcon, type SpaceIconId } from './icons';
 import './layers.css';
 
 export interface LayerLook extends View {
@@ -13,26 +14,43 @@ export interface LayerLook extends View {
   turn: number;
   /** 0–1, fading in on arrival and out as we leave */
   shown: number;
+  /** 0–1, whether we are close enough for what is on the ground */
+  close: number;
 }
 
+/** How the Earth is painted out here: one at a time */
+export type Look = 'atlas' | 'natural' | 'clouds' | 'daynight' | 'night';
+
 export interface LayersHandle {
-  /** How far the camera should draw back for what is switched on: 1 not at all */
-  fit(dt: number, w: number, h: number, radius: number, still: boolean): number;
+  /** How far the camera draws the Earth back for what is switched on (1 not at all): up close, and seen with the Moon */
+  fit(dt: number, w: number, h: number, radius: number, still: boolean): [near: number, far: number];
   draw(look: LayerLook): void;
   /** A card of ours is up */
   readonly open: boolean;
-  /** The night lights are switched on (the globe itself draws them) */
-  readonly night: boolean;
+  /** The globe itself draws this */
+  readonly look: Look;
 }
 
-type Id = 'night' | 'sats' | 'junk' | 'belts' | 'shield' | 'aurora' | 'spaceports' | 'telescopes' | 'incidents';
+type Id = 'sats' | 'junk' | 'belts' | 'shield' | 'aurora' | 'spaceports' | 'telescopes' | 'incidents';
 const GROUPS: [string, [Id, string, string][]][] = [
   ['In orbit', [['sats', 'Satellites', '#7db4ff'], ['junk', 'Space junk', '#b9a58c']]],
   ['Unseen', [['belts', 'Radiation belts', '#be78ff'], ['shield', 'Magnetic shield', '#55e6e6'], ['aurora', 'Auroras', '#5aff96']]],
-  ['Places', [['spaceports', 'Spaceports', '#ffe27a'], ['telescopes', 'Telescopes', '#ffffff'], ['incidents', 'Incidents', '#ff6f5e'], ['night', 'Night lights', '#ffc46b']]],
+  ['Places', [['spaceports', 'Spaceports', '#ffe27a'], ['telescopes', 'Telescopes', '#ffffff'], ['incidents', 'Incidents', '#ff6f5e']]],
 ];
-/** Each group is a seal on the dock */
-const SEALS: Record<string, LayerIconId> = { 'In orbit': 'orbit', Unseen: 'field', Places: 'pin' };
+/** Ways of painting the Earth */
+const LOOKS: [Look, string, Info][] = [
+  ['natural', 'Natural', { title: 'Natural', about: 'The land and sea in their own colours, with the clouds taken away.', facts: [] }],
+  ['clouds', 'Clouds', { title: 'Clouds', about: 'As astronauts see it, with weather. About two thirds of the Earth is under cloud at any moment.', facts: [] }],
+  ['daynight', 'Day and night', { title: 'Day and night', about: 'Lit from where the Sun really is at this moment, with city lights on the side that is in the dark.', facts: [] }],
+  ['night', 'Night lights', { title: 'Night lights', about: 'The whole world after dark at once: where the lamps are, the people and the money are.', facts: [] }],
+  ['atlas', 'Atlas', { title: 'Atlas', about: 'The map’s own countries and borders, wrapped round the globe.', facts: [] }],
+];
+/** Each group is a seal on the dock, and the looks have one too */
+const LOOK = 'Look';
+const SEALS: Record<string, SpaceIconId> = { [LOOK]: 'look', 'In orbit': 'orbit', Unseen: 'unseen', Places: 'places' };
+const DOCK = [LOOK, ...GROUPS.map(([title]) => title)];
+/** How long a finger rests on a row to read about it */
+const HOLD_MS = 450;
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
 interface Pin extends Info {
@@ -55,6 +73,8 @@ const PINS: Pin[] = [
   ...INCIDENTS.map((i): Pin => ({ ...i, key: `incident:${i.title}`, layer: 'incidents', colour: '#ff6f5e', famous: true })),
 ];
 const DEG = Math.PI / 180;
+/** The drawn distance of the Moon's orbit, in Earth radii (bodies.ts): what the shield and belts are squeezed inside */
+const MOON_FAR = 3.7;
 /** A phone, either way up: the list and a card can't both be open */
 const small = () => window.matchMedia('(max-width: 700px), (max-height: 510px)').matches;
 
@@ -72,7 +92,8 @@ interface Props {
 }
 
 export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
-  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({ night });
+  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({ sats: true });
+  const [look, setLook] = useState<Look>(night ? 'night' : 'natural');
   /** The group whose list is up */
   const [open, setOpen] = useState<string | null>(null);
   const dock = useRef<HTMLDivElement>(null);
@@ -81,16 +102,22 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   /** The one fleet picked out, by its place in FLEETS */
   const [only, setOnly] = useState(-1);
   const [card, setCard] = useState<Info | null>(null);
+  /** What the mouse is resting on, told about while it does */
+  const [peek, setPeek] = useState<{ info: Info; legend: boolean } | null>(null);
+  /** A finger resting on a row, and whether it has been there long enough */
+  const hold = useRef({ timer: 0, done: false });
+  const legend = useFloating('space', true);
   const dotsAt = useRef<HTMLCanvasElement>(null);
   const linesAt = useRef<HTMLCanvasElement>(null);
   const pins = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const live = useRef({ on, only, open: false });
+  const live = useRef({ on, only, look, open: false });
   useEffect(() => {
-    live.current = { on, only, open: !!card && !busy };
+    live.current = { on, only, look, open: !!card && !busy };
   });
+  useEffect(() => () => window.clearTimeout(hold.current.timer), []);
 
-  const state = useRef({ fit: 1, dots: undefined as ReturnType<typeof makeDots> | undefined, size: '' });
+  const state = useRef({ fit: 1, far: 1, dots: undefined as ReturnType<typeof makeDots> | undefined, size: '' });
   useEffect(() => {
     const s = state.current;
     return () => {
@@ -103,8 +130,8 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     get open() {
       return live.current.open;
     },
-    get night() {
-      return !!live.current.on.night;
+    get look() {
+      return live.current.look;
     },
     fit(dt, w, h, radius, still) {
       const { on } = live.current;
@@ -114,13 +141,17 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       if (on.sats || on.junk) goal = 0.64;
       if (on.belts) goal = Math.min(goal, half / 7.2);
       if (on.shield) goal = Math.min(goal, half / 12);
+      // With the Moon in view they must stay well inside its orbit
+      const far = on.shield ? MOON_FAR / 14 : on.belts ? MOON_FAR / 10 : 1;
       const s = state.current;
-      s.fit = still ? goal : s.fit * (goal / s.fit) ** (1 - Math.exp(-dt / 280));
-      return s.fit;
+      const ease = still ? 1 : 1 - Math.exp(-dt / 280);
+      s.fit *= (goal / s.fit) ** ease;
+      s.far *= (far / s.far) ** ease;
+      return [s.fit, s.far];
     },
     draw(look) {
       const { on, only } = live.current;
-      const { w, h, shown } = look;
+      const { w, h, shown, close } = look;
       const s = state.current;
       const lines = linesAt.current!;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -141,7 +172,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       if (wanted) s.dots?.draw(look, { sats: !!on.sats, junk: !!on.junk }, only);
 
       // Pins on the ground, gone once the Earth is too small to hold them
-      const room = shown * Math.min(1, Math.max(0, (look.radius - 55) / 30));
+      const room = shown * close * Math.min(1, Math.max(0, (look.radius - 55) / 30));
       const named: [number, number, number][] = [];
       PINS.forEach((p, i) => {
         const el = pins.current[i];
@@ -191,10 +222,11 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     setMore(!!l && l.scrollTop + l.clientHeight < l.scrollHeight - 2);
   };
   // The list's length changes with the group, and with the satellites' owners
-  useEffect(checkMore, [open, on.sats]);
+  useEffect(checkMore, [open]);
 
   const show = (info: Info | null) => {
     setCard(info);
+    setPeek(null);
     if (info) onOpen();
   };
   const toggle = (id: Id) => {
@@ -202,21 +234,45 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     setOn({ ...on, [id]: next });
     if (id === 'sats') setOnly(-1);
     // Those that are also layers of the map count once for both
-    if (next) explorer.recordLayer(id === 'spaceports' ? 'pins:spaceport' : id === 'telescopes' ? 'pins:telescope' : id === 'night' ? id : `space:${id}`);
-    const about = ABOUT[id];
-    // A phone has no room for the card beside the list: the ⓘ on its row opens it
-    if (!next && card === about) show(null);
-    else if (next && about && !small()) show(about);
+    if (next) explorer.recordLayer(id === 'spaceports' ? 'pins:spaceport' : id === 'telescopes' ? 'pins:telescope' : `space:${id}`);
   };
-  /** A card asked for from the list, which makes way for it on a phone */
-  const read = (info: Info) => {
-    show(info);
-    if (small()) setOpen(null);
+  const paint = (id: Look) => {
+    setLook(id);
+    if (id === 'night') explorer.recordLayer('night');
   };
   const pickFleet = (i: number) => {
-    const next = only === i ? -1 : i;
-    setOnly(next);
-    read(next < 0 ? SATELLITES : FLEETS[i]);
+    setOnly(only === i ? -1 : i);
+    setCard(null);
+  };
+  /**
+   * What a row or a fleet says about itself: shown while a mouse rests on it, or the keyboard is there, and after a
+   * finger has been held on it. A short press only switches it.
+   */
+  const read = (info: Info | undefined, press: () => void, fromLegend = false) => {
+    const drop = () => window.clearTimeout(hold.current.timer);
+    const tell = () => setPeek(info ? { info, legend: fromLegend } : null);
+    return {
+      onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') tell(); },
+      onPointerLeave: () => { drop(); setPeek(null); },
+      onPointerDown: (e: React.PointerEvent) => {
+        hold.current.done = false;
+        if (e.pointerType === 'mouse' || !info) return;
+        hold.current.timer = window.setTimeout(() => {
+          hold.current.done = true;
+          show(info);
+          if (small()) setOpen(null);
+        }, HOLD_MS);
+      },
+      onPointerUp: drop,
+      onPointerCancel: drop,
+      onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+      onFocus: (e: React.FocusEvent) => { if (e.target.matches(':focus-visible')) tell(); },
+      onBlur: () => setPeek(null),
+      onClick: () => {
+        if (!hold.current.done) press();
+        hold.current.done = false;
+      },
+    };
   };
   /** The dock's own press, and on a phone the card makes way for the list */
   const press = (title: string) => {
@@ -225,7 +281,16 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   };
   const up = atEarth && arrived;
   const about = card && !busy && atEarth ? card : null;
-  const group = GROUPS.findIndex(([title]) => title === open);
+  const tip = !about && !busy && atEarth && peek && (peek.legend || open) ? peek : null;
+  const group = open ? DOCK.indexOf(open) : -1;
+  const items = GROUPS.find(([title]) => title === open)?.[1];
+  const info = (i: Info) => (
+    <>
+      <h2>{i.title}</h2>
+      <p>{i.about}</p>
+      {i.facts.length > 0 && <dl>{i.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    </>
+  );
 
   return (
     <>
@@ -239,39 +304,49 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
         ))}
       </div>
       <div className={`space-ui space-layers-ui${open ? ' with-menu' : ''}${busy ? ' busy' : ''}`} inert={!up}>
+        {atEarth && on.sats && (
+          <div className="space-key" role="group" aria-label="Whose satellites" {...legend.box}>
+            {legend.grip}
+            <h3>Whose satellites{legend.toggle}</h3>
+            {!legend.min && (
+              <div className="space-fleets">
+                {FLEETS.map((f, i) => (
+                  <button key={f.id} aria-pressed={only === i} {...read(f, () => pickFleet(i), true)}>
+                    <i style={{ background: f.colour }} />{f.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         {atEarth && (
           <div className="space-toggles">
             <div className="space-dock" ref={dock} {...hover.area}>
               {group >= 0 && (
                 <section className="space-pop" aria-label={open!} style={{ '--at': group } as CSSProperties} {...hover.list}>
-                  <div key={open} ref={list} className={`space-list${more ? ' more' : ''}`} onScroll={checkMore}>
-                    {GROUPS[group][1].map(([id, name, colour]) => (
-                      <div key={id} className="space-row">
-                        <button role="switch" aria-checked={!!on[id]} onClick={() => toggle(id)}><i style={{ color: colour }} />{name}</button>
-                        {on[id] && ABOUT[id] && <button className="space-info" aria-label={`About ${name}`} onClick={() => read(ABOUT[id]!)}>ⓘ</button>}
-                      </div>
-                    ))}
-                    {open === 'In orbit' && on.sats && (
-                      <div role="group" aria-label="Whose satellites">
-                        <h3>Whose satellites</h3>
-                        <div className="space-fleets">
-                          {FLEETS.map((f, i) => (
-                            <button key={f.id} aria-pressed={only === i} onClick={() => pickFleet(i)}>
-                              <i style={{ background: f.colour }} />{f.name}
-                            </button>
-                          ))}
+                  <div key={open} ref={list} className={`space-list${more ? ' more' : ''}`} onScroll={checkMore} role={open === LOOK ? 'radiogroup' : undefined}>
+                    {open === LOOK
+                      ? LOOKS.map(([id, name, what]) => (
+                        <div key={id} className="space-row">
+                          <button role="radio" aria-checked={look === id} {...read(what, () => paint(id))}><SpaceIcon id={id} />{name}</button>
                         </div>
-                      </div>
-                    )}
+                      ))
+                      : items!.map(([id, name, colour]) => (
+                        <div key={id} className="space-row" style={{ '--tint': colour } as CSSProperties}>
+                          <button role="switch" aria-checked={!!on[id]} {...read(ABOUT[id], () => toggle(id))}><SpaceIcon id={id} />{name}</button>
+                        </div>
+                      ))}
                   </div>
+                  {/* Only fingers need telling */}
+                  <p className="space-hold">Hold one to read about it</p>
                 </section>
               )}
               <div className="space-seals" role="toolbar" aria-label="Layers around the Earth">
-                {GROUPS.map(([title, items]) => {
-                  const lit = items.filter(([id]) => on[id]).length;
+                {DOCK.map((title) => {
+                  const lit = GROUPS.find(([t]) => t === title)?.[1].filter(([id]) => on[id]).length ?? 0;
                   return (
                     <button key={title} aria-expanded={open === title} {...press(title)}>
-                      <span className="dock-seal"><LayerIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
+                      <span className="dock-seal"><SpaceIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
                       <span>{title}</span>
                     </button>
                   );
@@ -280,12 +355,11 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
             </div>
           </div>
         )}
+        {tip && <div className={`space-card peek${tip.legend ? '' : ' by-menu'}`} role="tooltip">{info(tip.info)}</div>}
         {about && (
           <section className="space-card" aria-label={about.title}>
             <button className="space-close" onClick={() => show(null)} aria-label="Close">×</button>
-            <h2>{about.title}</h2>
-            <p>{about.about}</p>
-            <dl>{about.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            {info(about)}
           </section>
         )}
       </div>

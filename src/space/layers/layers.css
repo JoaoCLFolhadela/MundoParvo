@@ -3,19 +3,18 @@
 .space-dock { position: relative; --seal: 64px; pointer-events: auto; }
 .space-layers-ui > .space-toggles { pointer-events: none; }
 .space-seals, .space-pop { background: linear-gradient(180deg, #0c1830, #04060d); border: 1.5px solid var(--sp-line); box-shadow: inset 0 0 0 3px #04060d, inset 0 0 0 4px rgba(75,134,255,0.35), 0 10px 26px rgba(0,0,0,0.6); }
-.space-seals { display: flex; gap: 8px; padding: 8px 14px 6px; border-radius: 40px; }
+.space-seals { display: flex; gap: 6px; padding: 8px 12px 6px; border-radius: 40px; }
 .space-seals button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: var(--seal); padding: 0; font-size: 0.78rem; line-height: 1.1; white-space: nowrap; color: var(--sp-soft); background: none; border: 0; cursor: pointer; }
 .space-seals .dock-seal { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sp-ink); background: radial-gradient(circle at 40% 28%, #1d3a6b, #050b18 75%); border: 2px solid #4b86ff; box-shadow: 0 3px 5px rgba(0,0,0,0.65); }
-.space-seals .layer-icon { width: 24px; height: 24px; --icon-cut: #10213f; }
+.space-seals .space-icon { width: 24px; height: 24px; }
 .space-seals button[aria-expanded='true'] { color: var(--sp-cyan); }
 .space-seals button[aria-expanded='true'] .dock-seal { color: #04121f; background: radial-gradient(circle at 40% 28%, #e8ffff, #55e6e6 50%, #2a7fbf); border-color: #cffcff; box-shadow: 0 0 0 3px rgba(85,230,230,0.5), 0 0 18px rgba(85,230,230,0.7); }
-.space-seals button[aria-expanded='true'] .layer-icon { --icon-cut: #55e6e6; }
 /* How many of the group are switched on: several can be at once out here */
 .space-seals b { position: absolute; right: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-size: 0.75rem; line-height: 15px; color: #04121f; background: var(--sp-cyan); border: 1px solid #04060d; border-radius: 9px; }
 
 .space-pop { position: absolute; bottom: calc(100% + 12px); left: 0; width: 248px; padding: 7px; cursor: auto; border-radius: 8px; }
 /* The tail points down at the open seal */
-.space-pop::after { content: ''; position: absolute; bottom: -8px; left: calc(14px + var(--at) * (var(--seal) + 8px) + var(--seal) / 2 - 7px); width: 13px; height: 13px; background: #04060d; border: solid var(--sp-line); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.space-pop::after { content: ''; position: absolute; bottom: -8px; left: calc(12px + var(--at) * (var(--seal) + 6px) + var(--seal) / 2 - 7px); width: 13px; height: 13px; background: #04060d; border: solid var(--sp-line); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 /* Five and a half rows, then it scrolls: the half row says there is more */
 .space-list { max-height: min(198px, 40vh); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #2f5ea8 transparent; }
 .space-list.more { mask-image: linear-gradient(#000 calc(100% - 12px), rgba(0,0,0,0.3)); }
@@ -23,15 +22,31 @@
 .space-row button { display: flex; align-items: center; gap: 0.6rem; height: 36px; padding: 0 0.5rem; font-size: 1rem; text-align: left; background: none; border: 0; border-radius: 4px; cursor: pointer; }
 .space-row button[role='switch'] { flex: 1; color: var(--sp-soft); }
 .space-row button[role='switch'][aria-checked='true'] { color: var(--sp-ink); background: #0f2a4d; }
-/* A light in the layer's colour: hollow when off, lit when on */
-.space-row i { flex: none; width: 11px; height: 11px; box-sizing: border-box; border: 2px solid currentColor; border-radius: 50%; }
-.space-row [aria-checked='true'] i { background: currentColor; box-shadow: 0 0 8px currentColor; }
-.space-row .space-info { flex: none; width: 36px; justify-content: center; color: var(--sp-cyan); }
-.space-list h3 { margin: 0.5rem 0.5rem 0.25rem; font-family: var(--body); font-size: 0.88rem; font-weight: 400; color: var(--sp-soft); }
-.space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; }
-.space-fleets button { display: flex; align-items: center; gap: 0.45rem; min-height: 30px; padding: 0 0.4rem; font-size: 0.92rem; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+/* Each row's drawing, in the layer's colour once it is on */
+.space-row .space-icon { flex: none; width: 20px; height: 20px; opacity: 0.75; }
+.space-row [aria-checked='true'] .space-icon { color: var(--tint, var(--sp-cyan)); opacity: 1; filter: drop-shadow(0 0 4px var(--tint, var(--sp-cyan))); }
+.space-row button { user-select: none; -webkit-touch-callout: none; }
+.space-hold { display: none; margin: 4px 0 0; text-align: center; font-size: 0.82rem; color: var(--sp-soft); }
+@media (pointer: coarse) { .space-hold { display: block; } }
+
+/* Whose satellites: a legend that can be dragged elsewhere, and folded to its title */
+.space-key { position: absolute; right: 16px; top: 16px; width: 270px; padding: 6px 8px 8px; font-family: var(--body); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 8px; pointer-events: auto; -webkit-touch-callout: none; }
+.space-key[data-floats] { cursor: grab; touch-action: none; }
+.space-key[data-floats][data-dragging] { cursor: grabbing; }
+.space-key[data-min] { width: auto; min-width: 180px; }
+.space-key .key-grip i { border-color: #2f5ea8; }
+.space-key .key-grip button { color: var(--sp-soft); }
+.space-key h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 2px 0 0; padding-left: 0.4rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.06em; }
+.space-key .key-min { color: var(--sp-cyan); }
+.space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; margin-top: 4px; }
+.space-fleets button { display: flex; align-items: center; gap: 0.45rem; min-height: 30px; padding: 0 0.4rem; font-size: 0.92rem; line-height: 1.1; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
 .space-fleets button[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-fleets i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+
+/* What the mouse rests on: by the menu if it is in the menu, else in the usual corner */
+.space-ui .space-card.peek { pointer-events: none; }
+.space-ui .space-card.peek h2 { margin-right: 0; }
+.space-ui .space-card.by-menu { left: 280px; right: auto; bottom: 104px; }
 
 /* Above the names of the spacecraft, letting presses elsewhere through */
 .space-layers-ui { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -46,12 +61,17 @@
 
 @media (max-width: 700px) {
   .space-pop { left: 50%; transform: translateX(-50%); }
-  .space-pop::after { left: calc(50% - 7px + (var(--at) - 1) * (var(--seal) + 8px)); }
+  .space-pop::after { left: calc(50% - 7px + (var(--at) - 1.5) * (var(--seal) + 6px)); }
   .space-ui.with-menu .space-card { display: none; }
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
+  /* A finger drags nothing here: the legend keeps the corner under the top */
+  .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); overflow-y: auto; }
+  .space-layers-ui.with-menu .space-key, .space-layers-ui:has(.space-card) .space-key, .space-layers-ui.busy .space-key { visibility: hidden; }
 }
 /* A phone on its side: less height for the list */
 @media (max-height: 510px) {
   .space-list { max-height: calc(100vh - 190px); }
+  .space-key { top: 12px; max-height: calc(100% - 100px); overflow-y: auto; }
+  .space-layers-ui:has(.space-card) .space-key { visibility: hidden; }
   .space-ui.with-menu .space-card { display: none; }
 }

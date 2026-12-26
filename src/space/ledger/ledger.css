@@ -10,7 +10,10 @@
 }
 .space-view.with-ledger { right: var(--sl-width, 500px); }
 /* The narrowed sky has no room for a second card or the layer menu */
-.space-view.with-ledger .space-card, .space-view.with-ledger .space-panel, .space-view.with-ledger .space-toggles { display: none; }
+.space-view.with-ledger:not(.of-earth) .space-card, .space-view.with-ledger .space-panel, .space-view.with-ledger:not(.of-earth) .space-toggles { display: none; }
+/* Narrowed by the ledger, the menu goes above the zoom bar. On a tablet there is no room for the legend */
+@media (min-width: 701px) { .space-view.with-ledger .space-toggles { bottom: 86px; } }
+@media (max-width: 1100px) { .space-view.with-ledger .space-key, .space-view.with-ledger .space-card.peek { display: none; } }
 .space-slot { --sl-width: min(500px, 52%); }
 :is(.space-ledger, .sl-window) button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :is(.space-ledger, .sl-window) button:focus-visible, .space-ledger a:focus-visible, .space-ledger input:focus-visible { outline: 2px solid var(--sp-cyan); outline-offset: 2px; }

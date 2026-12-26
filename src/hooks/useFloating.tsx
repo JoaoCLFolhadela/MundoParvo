@@ -19,32 +19,54 @@ const watchPhone = (fn: () => void) => {
 
 const stageOf = (area: Element) => area.closest('.stage') ?? area;
 
-function stored(): Spot | null {
+function stored(key: string): Spot | null {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    const s = JSON.parse(localStorage.getItem(key) ?? 'null');
     return typeof s?.x === 'number' && typeof s?.y === 'number' ? s : null;
   } catch {
     return null;
   }
 }
 
-function keep(s: Spot | null) {
+function keep(key: string, s: Spot | null) {
   try {
-    if (s) localStorage.setItem(KEY, JSON.stringify(s));
-    else localStorage.removeItem(KEY);
+    if (s) localStorage.setItem(key, JSON.stringify(s));
+    else localStorage.removeItem(key);
   } catch {
     // No storage: the box stays put for this visit only
   }
 }
 
+function storedMin(key: string): boolean | null {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? null : v === '1';
+  } catch {
+    return null;
+  }
+}
+
 /**
  * A box over the map that can be dragged elsewhere and stays there on later visits. It never leaves the
- * map, nor hides under an open ledger. On a phone it is docked, and none of this applies.
+ * map, nor hides under an open ledger. On a phone it is docked and can't be dragged. Anywhere it can be folded
+ * away to its title, and stays so. `name` tells the boxes apart; `foldOnPhone` starts one folded there.
  */
-export function useFloating() {
+export function useFloating(name = '', foldOnPhone = false) {
+  const spotKey = name ? `${KEY}.${name}` : KEY;
+  const minKey = `${spotKey}.min`;
   const docked = useSyncExternalStore(watchPhone, onPhone);
   // Where the visitor put it; null is its own corner. What is shown may be nudged to fit
-  const [spot, setSpot] = useState(stored);
+  const [spot, setSpot] = useState(() => stored(spotKey));
+  const [chosen, setChosen] = useState(() => storedMin(minKey));
+  const min = chosen ?? (foldOnPhone && docked);
+  const fold = () => {
+    setChosen(!min);
+    try {
+      localStorage.setItem(minKey, min ? '0' : '1');
+    } catch {
+      // No storage: folded for this visit only
+    }
+  };
   const [dragging, setDragging] = useState(false);
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const press = useRef<{ x: number; y: number; dx: number; dy: number; moved: boolean; at: Spot | null } | null>(null);
@@ -68,6 +90,7 @@ export function useFloating() {
     box.style.left = at ? `${at.x}px` : '';
     box.style.top = at ? `${at.y}px` : '';
     box.style.bottom = at ? 'auto' : '';
+    box.style.right = at ? 'auto' : '';
   }, [fit]);
 
   // Again whenever the box, the map or what is beside it changes size
@@ -88,23 +111,32 @@ export function useFloating() {
   }, [el, spot, docked, place]);
 
   const home = () => {
-    keep(null);
+    keep(spotKey, null);
     setSpot(null);
   };
   const drop = () => {
     const p = press.current;
     press.current = null;
     if (!p?.moved || !p.at) return;
-    keep(p.at);
+    keep(spotKey, p.at);
     setSpot(p.at);
     setDragging(false);
   };
 
   return {
+    /** Folded to its title */
+    min,
+    /** The button that folds and unfolds it */
+    toggle: (
+      <button className="key-min" onClick={fold} aria-expanded={!min} aria-label={min ? 'Open the legend' : 'Minimise the legend'} title={min ? 'Open the legend' : 'Minimise the legend'}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden><path d={min ? 'M3 8h10M8 3v10' : 'M3 8h10'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+      </button>
+    ),
     /** Spread on the box itself */
     box: {
       ref: setEl,
       'data-floats': docked ? undefined : '',
+      'data-min': min ? '' : undefined,
       'data-dragging': dragging ? '' : undefined,
       onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
         if (docked || e.button !== 0 || (e.target as Element).closest(CONTROLS)) return;

@@ -535,7 +535,9 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
         // The press that works a control in the box must not be read as a press on the map
         <div className="mode-key" {...float.box}>
           {float.grip}
-          {compare.on ? compareBar : <h5>{title}{year && <small>{year}</small>}</h5>}
+          {float.toggle}
+          {compare.on && !float.min ? compareBar : <h5>{compare.on ? 'Comparing two layers' : title}{year && !compare.on && <small>{year}</small>}</h5>}
+          {!float.min && <>
           {compareKey}
           {scaleLegend(true)}
           {special}
@@ -545,6 +547,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
               {compareStart('+ Compare')}
             </div>
           )}
+          </>}
         </div>
       )}
       <LayerDock ref={dock} cats={cats} open={openCat} onOpen={setOpen} current={current} catState={catState} count={count}>

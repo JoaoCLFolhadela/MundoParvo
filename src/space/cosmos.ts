@@ -45,6 +45,8 @@ export interface Outlook {
   solid?: boolean;
   /** The spot of our galaxy that is looked at, while we are at it */
   pan?: Vec;
+  /** Below 1 when the Earth is drawn back to make room for its shield: our Moon shrinks with it, though not as much */
+  moonSize?: number;
 }
 
 const DEG = Math.PI / 180;
@@ -559,7 +561,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
           const to = moonAt(m);
           const [x, y, z] = view(to);
           const [px, py] = [at.x + x * u, at.y + y * u];
-          const q = m.size * world.r * u;
+          const q = m.size * world.r * u * (isEarth ? o.moonSize ?? 1 : 1);
           g.strokeStyle = '#cfe0ff';
           g.lineWidth = 1;
           g.globalAlpha = 0.28 * near * ramp(0.2, 0.7, deep);
@@ -571,7 +573,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
             }
             g.stroke();
           }
-          const behind = z < 0 && Math.hypot(x, y) < world.r;
+          const behind = z < 0 && Math.hypot(x, y) < world.r * (isEarth ? (o.moonSize ?? 1) ** 2 : 1);
           spots.set(m.id, { x: px, y: py, hidden: behind, gap: q + 5 });
           // A moon always turns the same side to its planet
           const inward = to.map((v) => -v / (m.far * world.r)) as Vec;

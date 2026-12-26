@@ -57,21 +57,26 @@ export function makeOrbits(canvas: HTMLCanvasElement) {
           const [c, s] = [Math.cos(a) * o.r, Math.sin(a) * o.r];
           return [p[0] * c + q[0] * s, p[1] * c + q[1] * s, p[2] * c + q[2] * s];
         };
-        // The far side of the orbit is fainter, and gone where the Earth is in the way
-        g.strokeStyle = '#55e6e6';
-        g.lineWidth = id === picked ? 1.8 : 1.1;
-        for (const near of [false, true]) {
-          g.globalAlpha = shown * (near ? 0.5 : 0.2) * (id === picked ? 1.8 : 1);
-          g.beginPath();
-          let pen = false;
-          for (let i = 0; i <= 180; i++) {
-            const [px, py, pz] = at((i / 180) * Math.PI * 2);
-            const draw = near ? pz >= 0 : pz < 0 && px * px + py * py > 1;
-            if (draw && pen) g.lineTo(x + px * radius, y - py * radius);
-            else if (draw) g.moveTo(x + px * radius, y - py * radius);
-            pen = draw;
+        // A trail: brightest just behind the craft and faintest just ahead of it. The far side is fainter, and gone
+        // where the Earth is in the way
+        const now = o.start + seconds * o.speed;
+        g.strokeStyle = '#8ff2f2';
+        g.lineCap = 'butt';
+        const STEPS = 120;
+        let [ax, ay, az] = at(now);
+        for (let i = 1; i <= STEPS; i++) {
+          const behind = i / STEPS;
+          const [bx, by, bz] = at(now - behind * Math.PI * 2);
+          const near = az + bz >= 0;
+          if (near || (ax * ax + ay * ay > 1 && bx * bx + by * by > 1)) {
+            g.globalAlpha = Math.min(1, shown * (near ? 1 : 0.4) * (0.07 + 0.75 * (1 - behind) ** 2.5) * (id === picked ? 1.7 : 1));
+            g.lineWidth = (id === picked ? 1.1 : 0.6) + 1.3 * (1 - behind) ** 3;
+            g.beginPath();
+            g.moveTo(x + ax * radius, y - ay * radius);
+            g.lineTo(x + bx * radius, y - by * radius);
+            g.stroke();
           }
-          g.stroke();
+          [ax, ay, az] = [bx, by, bz];
         }
         const [px, py, pz] = at(o.start + seconds * o.speed);
         return { x: x + px * radius, y: y - py * radius, hidden: pz < 0 && px * px + py * py < 1.02 };
