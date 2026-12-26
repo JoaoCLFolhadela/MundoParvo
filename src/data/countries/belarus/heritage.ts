@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 4,
-  note: 'Four sites are inscribed (three cultural, one natural, shared with Poland). The cards also show three famous sites that are not on the UNESCO list (marked "Not inscribed" or "Tentative list"). No yearly visitor counts were found for any of them.',
+  note: 'Four sites are inscribed (three cultural, one natural, shared with Poland). The cards also show three famous sites that are not on the UNESCO list (marked "Not inscribed" or "Tentative list").',
   source: { name: 'UNESCO World Heritage Centre, Belarus', url: 'https://whc.unesco.org/en/statesparties/by' },
   sites: [
     {
@@ -24,6 +24,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Комплекс_Мирского_замка.JPG'),
       detail: 'A Gothic castle begun in the early 16th century by the Ilyinich family and later rebuilt in Renaissance and Baroque style by the Radziwiłłs, with five towers and a landscaped park. It stood in ruins after the Napoleonic wars and was restored in the 2000s.',
       wiki: 'https://en.wikipedia.org/wiki/Mir_Castle_Complex',
+      visitors: { count: 405000, qualifier: 'about', year: '2024', confidence: 'estimate', source: { name: 'Hrodna.life, citing BelTA', url: 'https://ru.hrodna.life/2026/05/18/turysty-mirski-zamak/' } },
     },
     {
       name: 'Nesvizh Castle & Radziwiłł complex',
@@ -64,6 +65,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Brest_Brest_Fortress_Kholm_Gate_9209_2150.jpg'),
       detail: 'A 19th-century Russian fortress on the Polish border, the site of a famous Soviet defence against the German attack of 22 June 1941. It is now a memorial complex.',
       wiki: 'https://en.wikipedia.org/wiki/Brest_Fortress',
+      visitors: { count: 723000, year: '2025', confidence: 'official', source: { name: 'Soyuz.by', url: 'https://soyuz.by/en/society/brest-fortress-draws-2-8m-visitors-in-five-years' } },
     },
     {
       name: 'St Sophia Cathedral, Polotsk',
@@ -84,6 +86,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Hrodna_Old_Castle_2023-06-25_5509.jpg'),
       detail: 'A hilltop castle on the Neman, once a residence of the Grand Dukes of Lithuania and Polish kings, rebuilt in the 20th century. Hrodna has the most intact historic centre in western Belarus.',
       wiki: 'https://en.wikipedia.org/wiki/Old_Grodno_Castle',
+      visitors: { count: 196000, qualifier: 'about', year: '2024', confidence: 'official', covers: 'Old Castle', source: { name: 'Belarus Ministry of Culture', url: 'https://kultura.gov.by/en/news/nearly-200-000-people-visit-grodno-s-old-castle-in-2024/' } },
     },
   ],
 };

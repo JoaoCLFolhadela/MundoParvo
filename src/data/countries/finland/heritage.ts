@@ -11,7 +11,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 8,
-  note: 'In order of inscription. Seven are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). Two have no photo here: the Struve Geodetic Arc, a chain of survey points across ten countries, and the Aalto Works, added in 2026. No yearly visitor counts are published for these sites as a whole.',
+  note: 'In order of inscription. Seven are cultural and one natural (the Kvarken Archipelago, shared with Sweden as the High Coast / Kvarken Archipelago). Two have no photo here: the Struve Geodetic Arc, a chain of survey points across ten countries, and the Aalto Works, added in 2026.',
   source: { name: 'UNESCO World Heritage Centre: Finland', url: 'https://whc.unesco.org/en/statesparties/fi' },
   sites: [
     {
@@ -23,6 +23,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Suomenlinna aerial.JPG'),
       detail: 'A sea fortress on islands off Helsinki, begun by Sweden in 1748 as Sveaborg and taken by Russia in 1808. It became Finnish in 1918 and is still lived in, a popular day trip for Helsinki residents.',
       wiki: 'https://en.wikipedia.org/wiki/Suomenlinna',
+      visitors: { count: 991000, year: '2024', confidence: 'official', source: { name: 'Suomenlinna Trust, annual report 2024', url: 'https://suomenlinna.fi/wp-content/uploads/2025/03/Toimintakertomus-ja-tilinpaatos-2024-allekirj.pdf' } },
     },
     {
       name: 'Old Rauma',
@@ -33,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Hauenguano.jpg'),
       detail: 'The best-preserved wooden town in the Nordic countries, with about 600 buildings in a medieval street plan from the 15th century and a Franciscan church. Rauma is also known for its bobbin lace and its own dialect.',
       wiki: 'https://en.wikipedia.org/wiki/Old_Rauma',
+      visitors: { count: 500000, qualifier: 'about', year: '2022', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'Petäjävesi Old Church',
@@ -43,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Petäjävesi Old Church 2018.jpg'),
       detail: 'A log church built in 1763-1764 on the pattern of a Greek cross, mixing Lutheran plan with Karelian log-building craft and baroque decoration. It was built by the local peasant-carpenters Jaakko and Erkki Leppänen.',
       wiki: 'https://en.wikipedia.org/wiki/Pet%C3%A4j%C3%A4vesi_Old_Church',
+      visitors: { count: 11000, qualifier: 'about', year: '2022', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'Verla Groundwood and Board Mill',
@@ -63,6 +66,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Sammallahdenmäki Bronze age burial site Huilu Long ruin.jpg'),
       detail: 'Thirty-six granite burial cairns from about 1500 to 500 BC, the best surviving group of Bronze Age graves in Finland. The site stands on a former coastline that has since risen from the sea.',
       wiki: 'https://en.wikipedia.org/wiki/Sammallahdenm%C3%A4ki',
+      visitors: { count: 11500, qualifier: 'about', year: '2023', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'High Coast / Kvarken Archipelago',

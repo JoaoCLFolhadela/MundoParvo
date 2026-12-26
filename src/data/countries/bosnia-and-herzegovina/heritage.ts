@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 5,
-  note: 'Only five sites are inscribed (three cultural and two natural; two are shared with other countries), so the last two cards show famous places on the national tentative list (marked "Tentative list"). In order of inscription. No yearly visitor counts are published for these sites.',
+  note: 'Only five sites are inscribed (three cultural and two natural; two are shared with other countries), so the last two cards show famous places on the national tentative list (marked "Tentative list"). In order of inscription.',
   source: { name: 'Wikipedia: List of World Heritage Sites in Bosnia and Herzegovina (UNESCO data)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Bosnia_and_Herzegovina' },
   sites: [
     {
@@ -74,6 +74,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Baščaršija_2014.jpg'),
       detail: 'The Ottoman market quarter of the capital, with the Sebilj fountain, mosques, coppersmiths\' lanes and, within a short walk, a Catholic cathedral, an Orthodox church and a synagogue. Sarajevo has been on the tentative list since 1997.',
       wiki: 'https://en.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija',
+      visitors: { count: 135248, year: '2025', confidence: 'official', covers: 'overnight guests, Stari Grad', source: { name: 'Sarajevo Canton Planning Institute', url: 'https://zpr.ks.gov.ba/sites/zpr.ks.gov.ba/files/2026-06/turizam-ks-2020-2025.pdf' } },
     },
     {
       name: 'Počitelj',

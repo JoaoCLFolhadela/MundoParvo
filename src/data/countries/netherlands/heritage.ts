@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 13,
-  note: 'Seven of the thirteen sites, mostly the water-management ones the country is known for. No yearly visitor counts are shown: none could be checked against a published source.',
+  note: 'Seven of the thirteen sites, mostly the water-management ones the country is known for.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/nl' },
   sites: [
     {
@@ -34,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('KinderdijkMolens02.jpg'),
       detail: 'Nineteen windmills of the 18th century, built to pump the Alblasserwaard polder dry. The mills still turn on summer days.',
       wiki: 'https://en.wikipedia.org/wiki/Kinderdijk',
+      visitors: { count: 370000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'paying museum visitors', source: { name: 'Kinderdijk World Heritage', url: 'https://kinderdijk.com/news/world-heritage-kinderdijk-looks-back-on-2025' } },
     },
     {
       name: 'Dutch Water Defence Lines',

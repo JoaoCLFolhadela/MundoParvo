@@ -10,7 +10,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 1,
-  note: 'Moldova has one World Heritage site, the Struve Geodetic Arc (2005), a chain of survey points shared with nine other countries, of which Moldova holds a single marker near Rudi. The cards below are the country’s best-known landmarks: Old Orhei is on its tentative list. No yearly visitor counts were found for any of them.',
+  note: 'Moldova has one World Heritage site, the Struve Geodetic Arc (2005), a chain of survey points shared with nine other countries, of which Moldova holds a single marker near Rudi. The cards below are the country’s best-known landmarks: Old Orhei is on its tentative list.',
   source: { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/md' },
   sites: [
     {
@@ -22,6 +22,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Stanca_deasupra_Rautului_Butuceni.jpg'),
       detail: 'A bend of the Răut river under limestone cliffs, with a cave monastery dug into the rock in the 13th century, the remains of a Golden Horde town and a village museum. It is the country’s main tourist draw.',
       wiki: 'https://en.wikipedia.org/wiki/Old_Orhei',
+      visitors: { count: 100000, qualifier: 'over', year: '2025', confidence: 'official', source: { name: 'Orheiul Vechi reserve, via ziar.md', url: 'https://ziar.md/rezervatia-orheiul-vechi-vizitata-de-peste-100-000-de-turisti-in-primele-noua-luni-ale-anului-2025/' } },
     },
     {
       name: 'Soroca Fortress',

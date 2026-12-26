@@ -291,9 +291,13 @@ function shortCount(n: number) {
   return `${Math.round(n / 1e3)}K`;
 }
 
+/** The cards are a pick of well-known places: not every one has a visitor count to rank it by */
+const heritageIntro = (total: number) =>
+  total === 0 ? 'The best-known sites' : `${total} UNESCO site${total === 1 ? '' : 's'} · the best known`;
+
 /** Visitors a year: a short line on the card */
 function VisitorLine({ v }: { v?: Visitors }) {
-  if (!v) return <span className="heritage-visitors none">No visitor count</span>;
+  if (!v) return null;
   return (
     <span className="heritage-visitors">
       <SourceDot c={v.confidence} />
@@ -302,11 +306,11 @@ function VisitorLine({ v }: { v?: Visitors }) {
   );
 }
 
-/** Once the card is open: the year (source and notes live in the Sources view) */
+/** Once the card is open: the year, and what was counted when it isn't the whole site */
 function VisitorDetail({ v }: { v: Visitors }) {
   return (
     <span className="heritage-visitors-detail">
-      {v.year}
+      {[v.year, v.covers].filter(Boolean).join(' · ')}
     </span>
   );
 }
@@ -703,7 +707,7 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       {c.heritage && (
         <Fold title="World Heritage">
-          <p className="heritage-intro">{c.heritage.total ? `${c.heritage.total} UNESCO sites · the most visited` : 'The best-known sites'}</p>
+          <p className="heritage-intro">{heritageIntro(c.heritage.total)}</p>
           <div className="heritage-grid">
             {c.heritage.sites.map((h) => <HeritageCard key={h.name} site={h} {...card(h.name)} />)}
           </div>

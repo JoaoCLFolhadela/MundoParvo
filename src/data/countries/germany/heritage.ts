@@ -78,6 +78,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Berlin_Museumsinsel_Fernsehturm.jpg'),
       detail: 'Five museums built from 1830 to 1930 on an island in the Spree, among them the Pergamon Museum and the Neues Museum with the bust of Nefertiti.',
       wiki: 'https://en.wikipedia.org/wiki/Museum_Island',
+      visitors: { count: 1800000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'all museums', source: { name: 'Prussian Cultural Heritage Foundation, via Kunst-News', url: 'https://www.kunst-news.de/museen-der-stiftung-preussischer-kulturbesitz-mit-rund-36-mio-besuchen' } },
     },
   ],
 };

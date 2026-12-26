@@ -45,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg'),
       detail: 'The Gothic Revival seat of Parliament, rebuilt after the 1834 fire, with Big Ben’s Elizabeth Tower, beside the abbey where monarchs have been crowned since 1066.',
       wiki: 'https://en.wikipedia.org/wiki/Palace_of_Westminster',
+      visitors: { count: 1610182, year: '2025', confidence: 'official', covers: 'Westminster Abbey', source: { name: 'ALVA', url: 'https://www.alva.org.uk/details.cfm?p=423' } },
     },
     {
       name: 'Stonehenge, Avebury and Associated Sites',
@@ -55,6 +56,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Stonehenge2007_07_30.jpg'),
       detail: 'A ring of standing stones raised about 5,000 years ago, with giant sarsens brought from nearby and smaller bluestones from Wales, set beside the larger Avebury stone circle.',
       wiki: 'https://en.wikipedia.org/wiki/Stonehenge',
+      visitors: { count: 1253397, year: '2025', confidence: 'official', covers: 'Stonehenge', source: { name: 'ALVA', url: 'https://www.alva.org.uk/details.cfm?p=423' } },
     },
     {
       name: 'City of Bath',
@@ -65,6 +67,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Roman_Baths_in_Bath_Spa,_England_-_July_2006.jpg'),
       detail: 'A Roman spa town built around hot springs, later reshaped with Georgian crescents of honey-coloured stone. The Roman Baths lie below the street.',
       wiki: 'https://en.wikipedia.org/wiki/Roman_Baths_(Bath)',
+      visitors: { count: 1034160, year: '2025', confidence: 'official', covers: 'Roman Baths', source: { name: 'ALVA', url: 'https://www.alva.org.uk/details.cfm?p=423' } },
     },
     {
       name: 'Giant’s Causeway and Causeway Coast',
@@ -75,6 +78,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Causeway-code_poet-4.jpg'),
       detail: 'About 40,000 interlocking basalt columns formed by volcanic activity 50–60 million years ago, and said in legend to be a road built by the giant Finn McCool.',
       wiki: 'https://en.wikipedia.org/wiki/Giant%27s_Causeway',
+      visitors: { count: 678233, year: '2025', confidence: 'official', covers: 'Giant’s Causeway', source: { name: 'ALVA', url: 'https://www.alva.org.uk/details.cfm?p=423' } },
     },
   ],
 };

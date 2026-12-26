@@ -12,7 +12,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 13,
-  note: 'In order of inscription. Nine are cultural and four natural; five are shared with other countries. No yearly visitor counts are published for these sites as a whole.',
+  note: 'In order of inscription. Nine are cultural and four natural; five are shared with other countries.',
   source: { name: 'Wikipedia: List of World Heritage Sites in Switzerland (UNESCO list, as last checked)', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Switzerland' },
   sites: [
     {
@@ -34,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('StGallen_asv2022-10_Fürstabtei_img1.jpg'),
       detail: 'A Carolingian monastery founded in 719, with a baroque cathedral and the Abbey Library with manuscripts a thousand years old, including the 9th-century St Gall plan.',
       wiki: 'https://en.wikipedia.org/wiki/Abbey_of_Saint_Gall',
+      visitors: { count: 196229, year: '2025', confidence: 'official', covers: 'the library', source: { name: 'Abbey Library of St Gall, annual report 2025', url: 'https://stiftsbezirk.ch/userdata/Stiftsbibliothek/Freundeskreis/jahresbericht-2025-.pdf' } },
     },
     {
       name: 'Three Castles of Bellinzona',
@@ -44,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Town_and_Castelgrande_castle_of_Bellinzona.jpg'),
       detail: 'Castelgrande, Montebello and Sasso Corbaro, joined by walls across the valley floor, which guarded the Alpine passes to the north.',
       wiki: 'https://en.wikipedia.org/wiki/Bellinzona',
+      visitors: { count: 120000, qualifier: 'about', year: '2025', confidence: 'computed', source: { name: 'City of Bellinzona, via RSI', url: 'https://www.rsi.ch/info/ticino-grigioni-e-insubria/Fortezza-di-Bellinzona-richiesto-un-credito-di-circa-20-milioni--3293780.html' } },
     },
     {
       name: 'Swiss Alps Jungfrau-Aletsch',
@@ -54,6 +56,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Aerial_image_of_Finsteraarhorn_(view_from_the_east).jpg'),
       detail: 'The most glaciated part of the Alps, with the Aletsch Glacier (about 23 km long) and peaks such as the Finsteraarhorn, the highest in the Bernese Alps at 4,274 m.',
       wiki: 'https://en.wikipedia.org/wiki/Swiss_Alps_Jungfrau-Aletsch',
+      visitors: { count: 1058600, year: '2024', confidence: 'official', covers: 'Jungfraujoch', source: { name: 'Jungfrau Railway, annual report 2024', url: 'https://www.jungfrau.ch/business-report-2024/assets/pdfs/Jungfraubahn_GB2024_EN_WEB.pdf' } },
     },
     {
       name: 'Lavaux Vineyard Terraces',
@@ -74,6 +77,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('RhB_Ge_4-4_III_UNESCO_Weltkulturerbe_auf_Landwasserviadukt.jpg'),
       detail: 'Narrow-gauge lines built 1904–1910 over 196 bridges and through 55 tunnels, here on the 65 m-high Landwasser Viaduct. The Bernina line climbs to 2,253 m without a rack.',
       wiki: 'https://en.wikipedia.org/wiki/Rhaetian_Railway',
+      visitors: { count: 416000, qualifier: 'over', year: '2025', confidence: 'official', covers: 'Bernina Express', source: { name: 'Rhaetian Railway, via Nau', url: 'https://www.nau.ch/news/schweiz/passagierzunahme-auf-der-bernina-linie-fordert-die-rhatische-bahn-67067187' } },
     },
     {
       name: 'Swiss Tectonic Arena Sardona',
