@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -55,13 +56,7 @@ export const geography: Geography = {
           note: 'Albania claims a 12-mile territorial sea; the area is what the Marine Regions maritime map gives it.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,764 m',
-          confidence: 'official',
-          note: 'Maja e Korabit (Golem Korab), on the border with North Macedonia.',
-          source: FACTBOOK,
-        },
+        highestPoint('ALB', 'Also called Maja e Korabit or Golem Korab, on the border with North Macedonia.'),
         {
           label: 'Lowest point',
           value: '0 m',

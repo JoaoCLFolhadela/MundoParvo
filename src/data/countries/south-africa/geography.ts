@@ -1,6 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'Nine provinces at the southern tip of Africa, between the Atlantic and Indian Oceans.', stats: [
@@ -9,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: '5,244 km', note: 'The longest stretch, 1,969 km, is with Botswana.', confidence: 'official', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
 { label: 'Coastline', value: '2,798 km', note: 'Atlantic in the west, Indian Ocean in the east.', confidence: 'official', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
 { label: 'Sea zone', value: '1.55M km²', note: 'Exclusive economic zone, including waters around the Prince Edward Islands.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '3,450 m', note: 'Mafadi, in the Drakensberg on the Lesotho border.', confidence: 'official', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
+highestPoint('ZAF', 'On the Lesotho border.'),
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the coast.', confidence: 'official', source: { name: 'CIA World Factbook: South Africa', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json' } },
 longestRiver('ZAF', 'Full length, from Lesotho to the Atlantic. Sources give different lengths.'),
 ] },

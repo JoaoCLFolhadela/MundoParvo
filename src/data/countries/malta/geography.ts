@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Malta',
@@ -50,13 +51,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone and shelf as drawn in the Marine Regions dataset. Malta claims a 12-nm territorial sea and a 25-nm fishing zone; boundaries with Italy, Libya and Tunisia are partly disputed.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '253 m',
-          confidence: 'official',
-          note: 'Ta’ Dmejrek, on the Dingli Cliffs in the south-west of Malta island.',
-          source: FACTBOOK,
-        },
+        highestPoint('MLT', 'On the Dingli Cliffs in the south-west of Malta island.'),
         {
           label: 'Lowest point',
           value: '0 m',

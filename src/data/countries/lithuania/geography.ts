@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Lithuania',
@@ -55,13 +56,7 @@ export const geography: Geography = {
           note: 'A small zone in the Baltic, shared with Sweden, Latvia, Poland and Russia, and crowded with shipping to Klaipėda.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '294 m',
-          confidence: 'estimate',
-          note: 'Aukštojas Hill in the eastern highlands near Medininkai, east of Vilnius. One source gives 297.84 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('LTU', 'In the eastern highlands near Medininkai, east of Vilnius.'),
         {
           label: 'Lowest point',
           value: '0 m',

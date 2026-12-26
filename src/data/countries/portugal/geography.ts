@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'About 19 times the land area, one of the largest in Europe. A continental-shelf claim under UN review could take Portuguese jurisdiction to about 4.1 million km².',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,351 m',
-          confidence: 'estimate',
-          note: 'Mount Pico (Ponta do Pico), a volcano on Pico island in the Azores. On the mainland: Torre, 1,993 m, the summit plateau of the Serra da Estrela.',
-          source: FACTBOOK,
-        },
+        highestPoint('PRT', 'A volcano on Pico island in the Azores, also called Ponta do Pico. On the mainland the highest point is Torre, the summit plateau of the Serra da Estrela.'),
         {
           label: 'Lowest point',
           value: '0 m',

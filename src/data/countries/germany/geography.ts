@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, via IndexMundi',
@@ -78,16 +79,7 @@ export const geography: Geography = {
           note: 'Includes the 12-mile coastal sea. The economic zone beyond it, the figure often quoted, is 32,982 km².',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,962 m',
-          confidence: 'estimate',
-          note: 'Zugspitze, Wetterstein range on the Austrian border (the Factbook rounds to 2,963 m).',
-          source: {
-            name: 'Wikipedia: List of mountains in Germany',
-            url: 'https://en.wikipedia.org/wiki/List_of_mountains_in_Germany',
-          },
-        },
+        highestPoint('DEU', 'In the Wetterstein range on the Austrian border.'),
         {
           label: 'Lowest point',
           value: '−3.5 m',

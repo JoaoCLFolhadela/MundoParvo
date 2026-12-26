@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'No sea, so no exclusive economic zone. Yet Switzerland owns a sizeable ocean-going merchant fleet under flags of convenience.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '4,634 m',
-          confidence: 'official',
-          note: 'Dufourspitze on Monte Rosa, on the Italian border. The highest mountain wholly inside Switzerland is the Dom, 4,545 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('CHE', 'On Monte Rosa, on the Italian border. The highest mountain wholly inside Switzerland is the Dom.'),
         {
           label: 'Lowest point',
           value: '193 m',

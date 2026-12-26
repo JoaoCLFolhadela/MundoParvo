@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const IMSEE: Source = {
   name: 'IMSEE (Monaco Statistics), Monaco in Figures, 2026 edition',
@@ -21,7 +22,7 @@ export const geography: Geography = {
         { label: 'Land border', value: '5.5 km', year: '2025', confidence: 'official', note: 'All with France. Streets cross it with no checks.', source: IMSEE },
         { label: 'Coastline', value: '4.9 km', year: '2025', confidence: 'official', note: 'Measured along the outer edge of the harbours and beaches.', source: IMSEE },
         { label: 'Sea zone', value: '287 km²', confidence: 'computed', note: 'A narrow corridor running out to sea between French waters.', source: { name: 'Marine Regions, maritime boundaries', url: 'https://www.marineregions.org/' } },
-        { label: 'Highest point', value: '164.5 m', year: '2025', confidence: 'official', note: 'Highest natural ground, on the slope below Mont Agel by the French border.', source: IMSEE },
+        highestPoint('MCO', 'Highest natural ground, on the slope below the summit of Mont Agel by the French border.'),
         { label: 'Lowest point', value: '0 m', confidence: 'official', note: 'The Mediterranean shore.', source: WIKI },
         longestRiver('MCO', 'A brook, the longest flowing water in the country.'),
       ],

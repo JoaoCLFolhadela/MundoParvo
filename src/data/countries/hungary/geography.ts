@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Hungary',
@@ -51,13 +52,7 @@ export const geography: Geography = {
           note: 'Landlocked: no territorial sea or economic zone.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '1,014 m',
-          confidence: 'official',
-          note: 'Kékes in the Mátra hills, north-east of Budapest.',
-          source: FACTBOOK,
-        },
+        highestPoint('HUN', 'In the Mátra hills, north-east of Budapest.'),
         {
           label: 'Lowest point',
           value: '78 m',

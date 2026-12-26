@@ -34,9 +34,12 @@ export function longestRiver(iso3: string, note?: string): Stat {
 /** The same figures as a series with no history, for the world ranks. */
 export function riverIndicator(): Indicator {
   const series: Indicator['series'] = {};
+  const names: Record<string, string> = {};
   for (const iso of Object.keys(COUNTRIES)) {
     const r = riverOf(iso);
-    if (r) series[iso] = [[0, r.km]];
+    if (!r) continue;
+    series[iso] = [[0, r.km]];
+    names[iso] = r.name;
   }
-  return { label: 'Longest river', unit: 'km', group: 'Geography', source: { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/List_of_rivers_by_length' }, series };
+  return { label: 'Longest river', unit: 'km', group: 'Geography', source: { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/List_of_rivers_by_length' }, series, names };
 }

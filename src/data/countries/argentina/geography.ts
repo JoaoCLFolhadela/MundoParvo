@@ -1,6 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: "Territory", intro: "Twenty-three provinces and the city of Buenos Aires, stretching from the tropics to the far south.", stats: [
@@ -9,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: "Land border", value: "11,968 km", note: "The longest stretch, 6,691 km, is with Chile.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 { label: "Coastline", value: "4,989 km", note: "All on the Atlantic.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 { label: "Sea zone", value: "1.07M km²", note: "Exclusive economic zone off the mainland. Waters around the Falkland Islands, claimed by Argentina and run by Britain, are not counted.", confidence: "computed", source: { name: "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", url: "https://www.marineregions.org/" } },
-{ label: "Highest point", value: "6,962 m", note: "Aconcagua, in Mendoza, the highest peak outside Asia.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
+highestPoint('ARG', 'In Mendoza, the highest peak outside Asia.'),
 { label: "Lowest point", value: "−105 m", note: "Laguna del Carbón, a salt lake basin in Patagonia.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 longestRiver('ARG', 'Full length, from Brazil to the Río de la Plata; it does not all lie in Argentina.'),
 ] },

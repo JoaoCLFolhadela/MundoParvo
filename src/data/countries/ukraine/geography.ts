@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Ukraine',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone in the Black Sea and Azov Sea, including waters around Crimea, which Russia disputes. The Danube delta forms the border with Romania.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,061 m',
-          confidence: 'official',
-          note: 'Hoverla in the Chornohora range of the Ukrainian Carpathians.',
-          source: FACTBOOK,
-        },
+        highestPoint('UKR', 'In the Chornohora range of the Ukrainian Carpathians.'),
         {
           label: 'Lowest point',
           value: '0 m',

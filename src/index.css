@@ -483,6 +483,8 @@ a.src-name:hover { color: #a33b25; }
 .ladder td { padding: 0.22rem 0.5rem; border-bottom: 1px dotted rgba(90,70,50,0.35); }
 .ladder td:first-child { width: 3.2rem; font-family: var(--display); font-size: 0.8rem; color: var(--ink-soft); }
 .ladder td:last-child { text-align: right; white-space: nowrap; }
+/* The river or peak a figure is of */
+.ladder-of { margin-left: 0.5rem; font-style: italic; font-weight: 400; color: var(--ink-soft); }
 .ladder tr.self td { background: rgba(243,210,122,0.55); font-weight: 700; color: var(--ink); }
 .ladder tr.gap td { text-align: center; color: var(--ink-soft); padding: 0; }
 .ladder-note { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }

@@ -28,11 +28,11 @@ export const TREND_GROUPS: { title: string; keys: string[] }[] = [
       'hdi', 'lifeExpectancy', 'happiness', 'minimumWage', 'poverty', 'calories', 'gap', 'murder', 'housePrices', 'cleanGovernment',
     ],
   },
-  { title: 'Land', keys: ['area', 'seaZone', 'river', 'temperature', 'rain', 'forest', 'farmland', 'protected'] },
+  { title: 'Land', keys: ['area', 'seaZone', 'peak', 'river', 'temperature', 'rain', 'forest', 'farmland', 'protected'] },
 ];
 
 /** A single figure with no history: shown as a world ranking only. */
-export const isFixed = (key: string) => key === 'seaZone' || key === 'river';
+export const isFixed = (key: string) => key === 'seaZone' || key === 'river' || key === 'peak';
 
 function seaZoneIndicator(zones: SeaZones): Indicator {
   const series: Indicator['series'] = {};

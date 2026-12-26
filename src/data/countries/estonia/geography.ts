@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Estonia',
@@ -51,13 +52,7 @@ export const geography: Geography = {
           note: 'Exclusive economic zone in the Baltic, shared by median lines with Finland, Sweden, Latvia and Russia. The territorial sea is 12 nautical miles.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '318 m',
-          confidence: 'estimate',
-          note: 'Suur Munamägi (Egg Mountain) in the south-east, near Haanja, also the highest point in the Baltic states.',
-          source: FACTBOOK,
-        },
+        highestPoint('EST', 'The name means Egg Mountain. In the south-east near Haanja, also the highest point in the Baltic states.'),
         {
           label: 'Lowest point',
           value: '0 m',

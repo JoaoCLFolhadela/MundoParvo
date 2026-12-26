@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Sweden',
@@ -55,13 +56,7 @@ export const geography: Geography = {
           note: 'Mostly in the Baltic Sea and the Gulf of Bothnia; boundaries are agreed with neighbours or follow the midline.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,100 m',
-          confidence: 'estimate',
-          note: 'Kebnekaise South in Lapland. The summit is a glacier that melts, so the height changes from year to year and has dropped by several metres since the 1990s.',
-          source: FACTBOOK,
-        },
+        highestPoint('SWE', 'The south summit, in Lapland. It is a glacier that melts, so the height changes from year to year and has dropped since the 1990s.'),
         {
           label: 'Lowest point',
           value: '−2.4 m',

@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Latvia',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'Exclusive Economic Zone in the Baltic Sea and Gulf of Riga, shared by agreed lines with Estonia, Lithuania, Sweden and Russia.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '312 m',
-          confidence: 'estimate',
-          note: 'Gaiziņkalns in the Vidzeme Upland, east of Riga. Latvia has no mountains.',
-          source: FACTBOOK,
-        },
+        highestPoint('LVA', 'In the Vidzeme Upland, east of Riga. Latvia has no mountains.'),
         {
           label: 'Lowest point',
           value: '0 m',

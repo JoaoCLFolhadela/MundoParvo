@@ -1,6 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'An island chain off East Asia. The four main islands are Hokkaido, Honshu, Shikoku and Kyushu; the Ryukyu and Ogasawara islands stretch far to the south.', stats: [
@@ -9,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: 'None', note: 'Japan is made up entirely of islands.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
 { label: 'Coastline', value: '29,751 km', note: 'Factbook figure. Japan counts 14,125 islands of at least 100 m around, about 260 of them inhabited.', confidence: 'estimate', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
 { label: 'Sea zone', value: '4.07M km²', note: 'Exclusive economic zone, more than ten times the land area. Parts are disputed with neighbours.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '3,776 m', note: 'Mount Fuji, a dormant volcano that last erupted in 1707–08.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
+highestPoint('JPN', 'A dormant volcano that last erupted in 1707–08.'),
 { label: 'Lowest point', value: '−4 m', note: 'Hachirogata, a largely drained lagoon in Akita.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
 longestRiver('JPN', 'Flows from the Japanese Alps to the Sea of Japan at Niigata.'),
 ] },

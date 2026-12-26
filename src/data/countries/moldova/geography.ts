@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Moldova',
@@ -51,13 +52,7 @@ export const geography: Geography = {
           note: 'No territorial sea or exclusive economic zone.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '430 m',
-          confidence: 'estimate',
-          note: 'Bălănești Hill (Dealul Bălănești) in the central Codri hills, one of the lowest national high points in Europe.',
-          source: FACTBOOK,
-        },
+        highestPoint('MDA', 'In the central Codri hills, one of the lowest national high points in Europe.'),
         {
           label: 'Lowest point',
           value: '2 m',

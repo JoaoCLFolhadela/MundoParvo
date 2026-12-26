@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Montenegro',
@@ -28,7 +29,7 @@ export const geography: Geography = {
         { label: 'Land border', value: '680 km', confidence: 'official', note: 'Factbook total for the five neighbours.', source: FACTBOOK },
         { label: 'Coastline', value: '293.5 km', confidence: 'official', note: 'A heavily indented Adriatic coast from the Bay of Kotor in the north-west to the Albanian border at Ulcinj, with a long beach at Velika Plaža.', source: FACTBOOK },
         { label: 'Sea zone', value: '6,378 km²', confidence: 'computed', note: 'Marine Regions economic zone in the southern Adriatic, measured to median lines with Croatia, Italy and Albania.', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-        { label: 'Highest point', value: '2,534 m', confidence: 'official', note: 'Zla Kolata (Kolata) on the Albanian border in the Prokletije. The highest summit wholly inside Montenegro is Bobotov Kuk in Durmitor, 2,523 m.', source: FACTBOOK },
+        highestPoint('MNE', 'Also called Kolata, on the Albanian border. The highest summit wholly inside Montenegro is Bobotov Kuk in Durmitor.'),
         { label: 'Lowest point', value: '0 m', confidence: 'official', note: 'The Adriatic Sea.', source: FACTBOOK },
         longestRiver('MNE', 'Rises in Montenegro and flows east into Serbia and Kosovo. The Tara, with its deep canyon, is the best known.'),
       ],

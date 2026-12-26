@@ -26,6 +26,7 @@ export const DEFINITIONS: Record<string, string> = {
   'CO2 per capita': 'Carbon dioxide from fossil fuels and industry in a year, divided by the number of people.',
   'Top power source': 'What generates the most electricity, and its share.',
   'Nuclear reactors': 'Reactors that split atoms to make electricity.',
+  'Highest point': 'The highest ground in the country, measured from sea level.',
   'Longest river': 'The longest river that flows through or along the country, measured from its source to its mouth.',
   'Power imports': 'Electricity bought from abroad minus electricity sold, compared with what is used.',
   'Top 5 firms': 'The yearly sales of the five biggest companies, compared with GDP.',
@@ -68,7 +69,7 @@ export const DEFINITIONS: Record<string, string> = {
 };
 
 /** Series whose name in the app differs from the ledger row it stands for. */
-const BY_KEY: Partial<Record<IndicatorKey, string>> = { area: 'Area', hdi: 'Human Development Index', fertility: 'Births per woman', minimumWage: 'Minimum wage', powerImports: 'Power imports', river: 'Longest river' };
+const BY_KEY: Partial<Record<IndicatorKey, string>> = { area: 'Area', hdi: 'Human Development Index', fertility: 'Births per woman', minimumWage: 'Minimum wage', powerImports: 'Power imports', river: 'Longest river', peak: 'Highest point' };
 
 /** The definition for a charted series, found by its key or else its name. */
 export const definitionOf = (key: IndicatorKey | string, label: string): string | undefined =>

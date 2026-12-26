@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Denmark',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'The whole Kingdom: Greenland and the Faroes make up most of it. Denmark’s own waters are about 106,000 km².',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '171 m',
-          confidence: 'estimate',
-          note: 'Møllehøj in east Jutland, about 170.9 m. Yding Skovhøj, nearby, is 170.8 m; both sit near Aarhus. Greenland’s Gunnbjørn Fjeld (3,694 m) is not counted.',
-          source: FACTBOOK,
-        },
+        highestPoint('DNK', 'In east Jutland, near Aarhus; Yding Skovhøj nearby is very slightly lower. Greenland’s higher mountains are not counted.'),
         {
           label: 'Lowest point',
           value: '−7 m',

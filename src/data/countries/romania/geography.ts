@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Romania',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'Marine Regions’ economic zone in the Black Sea, with a 12-mile territorial sea. The 2009 International Court of Justice ruling settled the border with Ukraine around Snake Island, and the shelf holds the Neptun Deep gas field.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,544 m',
-          confidence: 'estimate',
-          note: 'Moldoveanu Peak in the Făgăraș Mountains of the southern Carpathians.',
-          source: FACTBOOK,
-        },
+        highestPoint('ROU', 'In the Făgăraș Mountains of the southern Carpathians.'),
         {
           label: 'Lowest point',
           value: '0 m',

@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Croatia',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'Marine Regions’ economic zone in the Adriatic, measured to median lines with Italy, Slovenia, Montenegro and Bosnia. Croatia declared an ecological and fisheries protection zone in 2003, applied to EU states from 2021.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '1,831 m',
-          confidence: 'estimate',
-          note: 'Dinara (summit Sinjal), in the Dinaric Alps close to the Bosnian border.',
-          source: FACTBOOK,
-        },
+        highestPoint('HRV', 'Its summit is called Sinjal, close to the Bosnian border.'),
         {
           label: 'Lowest point',
           value: '0 m',

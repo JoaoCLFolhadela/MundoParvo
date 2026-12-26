@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Netherlands',
@@ -10,11 +11,6 @@ const FACTBOOK: Source = {
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of the Netherlands (KNMI normals 1991–2020, De Bilt; national records)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_the_Netherlands',
-};
-
-const WIKI_MOUNTAINS: Source = {
-  name: 'Wikipedia: Vaalserberg; Mount Scenery',
-  url: 'https://en.wikipedia.org/wiki/Vaalserberg',
 };
 
 const KOPPEN: Source = {
@@ -73,13 +69,7 @@ export const geography: Geography = {
           note: 'Includes the Caribbean islands and the 12-mile coastal sea. The Dutch part of the North Sea beyond that coastal sea is 64,292 km².',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '323 m',
-          confidence: 'estimate',
-          note: 'Vaalserberg (322.7 m) in the south-east of Limburg, where the borders of Belgium, Germany and the Netherlands meet. Higher is Mount Scenery on Saba in the Caribbean, 887 m (the Factbook gives 862 m).',
-          source: WIKI_MOUNTAINS,
-        },
+        highestPoint('NLD', 'In the south-east of Limburg, where the borders of Belgium, Germany and the Netherlands meet. Mount Scenery on Saba in the Caribbean is higher.'),
         {
           label: 'Lowest point',
           value: '−7 m',

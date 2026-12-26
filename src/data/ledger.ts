@@ -253,7 +253,8 @@ export function checkSeries(c: CountryProfile, data: IndicatorData): string[] {
     if (!key || !last || s.value === 'No comparable figure') continue;
     const [year, world] = last;
     const use = `use shared['${s.label}']`;
-    const shown = shownNumber(s.value);
+    // A river or peak is written after its name, which may hold digits (K2)
+    const shown = shownNumber(key === 'river' || key === 'peak' ? s.value.slice(s.value.lastIndexOf(', ') + 1) : s.value);
     if (!shown || s.indicator !== key) {
       out.push(`${s.label}: the app charts ${world} (${year}), so ${use}`);
       continue;

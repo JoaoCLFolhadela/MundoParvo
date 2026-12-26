@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Czechia',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'Landlocked, so no territorial sea or exclusive economic zone.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '1,602 m',
-          confidence: 'estimate',
-          note: 'Sněžka, on the Polish border in the Giant Mountains (Krkonoše). The Factbook gives 1,602 m; Czech surveys give 1,603 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('CZE', 'On the Polish border, in the Krkonoše.'),
         {
           label: 'Lowest point',
           value: '115 m',

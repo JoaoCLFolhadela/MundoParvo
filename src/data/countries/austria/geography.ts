@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const WIKI_HEAT_2026: Source = {
   name: 'Wikipedia: 2026 European heatwaves (record table)',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'No sea claims, as the country is landlocked.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '3,798 m',
-          confidence: 'estimate',
-          note: 'Grossglockner in the High Tauern on the Carinthia–Tyrol border (the Factbook gives 3,798 m; Wikipedia 3,797 m).',
-          source: FACTBOOK,
-        },
+        highestPoint('AUT', 'In the High Tauern on the Carinthia–Tyrol border.'),
         {
           label: 'Lowest point',
           value: '115 m',

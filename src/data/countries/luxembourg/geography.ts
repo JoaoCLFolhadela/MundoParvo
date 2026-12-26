@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Luxembourg',
@@ -53,13 +54,7 @@ export const geography: Geography = {
           note: 'No coast, so no maritime claim.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '560 m',
-          confidence: 'estimate',
-          note: 'Kneiff near Wilwerdange in the Ösling (the Factbook lists Buurgplaatz at 559 m, the same hilltop area).',
-          source: WIKI_GEO,
-        },
+        highestPoint('LUX', 'Near Wilwerdange in the Ösling.'),
         {
           label: 'Lowest point',
           value: '133 m',

@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook (final edition), Liechtenstein', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ls.json' };
 const WIKI: Source = { name: 'Wikipedia, Liechtenstein', url: 'https://en.wikipedia.org/wiki/Liechtenstein' };
@@ -18,7 +19,7 @@ export const geography: Geography = {
         { label: 'Land border', value: '78 km', confidence: 'estimate', note: 'From the 2006 survey; the Factbook gives 75 km.', source: WIKI },
         { label: 'Coastline', value: '0 km', confidence: 'official', note: 'Doubly landlocked, like only Uzbekistan.', source: FACTBOOK },
         { label: 'Sea zone', value: 'None', confidence: 'official', source: FACTBOOK },
-        { label: 'Highest point', value: '2,599 m', confidence: 'official', note: 'Vorder Grauspitz, on the Swiss border.', source: FACTBOOK },
+        highestPoint('LIE', 'Also called Vorder Grauspitz, on the Swiss border.'),
         { label: 'Lowest point', value: '430 m', confidence: 'official', note: 'Ruggeller Riet, a marsh in the far north.', source: FACTBOOK },
         longestRiver('LIE', 'Whole river; it forms the western border. The longest wholly inland stream is the Samina.'),
       ],

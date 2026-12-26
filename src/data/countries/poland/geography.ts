@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Poland',
@@ -63,13 +64,7 @@ export const geography: Geography = {
           note: 'Includes the 12-mile territorial sea. The southern Baltic is shared with Germany, Denmark, Sweden, Lithuania and Russia by treaty lines.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,499 m',
-          confidence: 'estimate',
-          note: 'Rysy in the High Tatras on the Slovak border: the Polish side of the ridge is 2,499 m, while the true summit, 2,503 m, is in Slovakia.',
-          source: FACTBOOK,
-        },
+        highestPoint('POL', 'On the Slovak border: this is the Polish side of the ridge, and the true summit is in Slovakia.'),
         {
           label: 'Lowest point',
           value: '−2 m',

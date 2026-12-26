@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook, Andorra', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json' };
 const WIKI: Source = { name: 'Wikipedia, Andorra', url: 'https://en.wikipedia.org/wiki/Andorra' };
@@ -18,7 +19,7 @@ export const geography: Geography = {
         { label: 'Land border', value: '118 km', confidence: 'estimate', note: 'Spain 63 km, France 55 km. Newer surveys give a little over 120 km.', source: FACTBOOK },
         { label: 'Coastline', value: '0 km', confidence: 'official', note: 'Landlocked. The Mediterranean is about 150 km away.', source: FACTBOOK },
         { label: 'Sea zone', value: 'None', confidence: 'official', note: 'No coast, so no maritime claim.', source: FACTBOOK },
-        { label: 'Highest point', value: '2,942 m', confidence: 'official', note: 'Coma Pedrosa, in the north-west. Other sources give 2,943 or 2,946 m.', source: WIKI },
+        highestPoint('AND', 'In the north-west.'),
         { label: 'Lowest point', value: '840 m', confidence: 'official', note: 'Where the Runer stream meets the Gran Valira on the Spanish border.', source: WIKI },
         longestRiver('AND', 'Part of the Valira river system. It joins the Segre in Spain, which flows to the Ebro.'),
       ],

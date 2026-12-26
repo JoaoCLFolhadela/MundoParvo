@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Serbia',
@@ -59,13 +60,7 @@ export const geography: Geography = {
           note: 'No sea claims, as the country is landlocked.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '2,169 m',
-          confidence: 'estimate',
-          note: 'Midžor in the Stara Planina (Balkan Mountains) on the Bulgarian border. Higher peaks such as Đeravica (2,656 m) lie in Kosovo.',
-          source: FACTBOOK,
-        },
+        highestPoint('SRB', 'In the Stara Planina (Balkan Mountains) on the Bulgarian border. Higher peaks lie in Kosovo.'),
         {
           label: 'Lowest point',
           value: '35 m',

@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Slovakia',
@@ -55,13 +56,7 @@ export const geography: Geography = {
           note: 'No maritime claims.',
           source: FACTBOOK,
         },
-        {
-          label: 'Highest point',
-          value: '2,655 m',
-          confidence: 'official',
-          note: 'Gerlachovský štít in the High Tatras, the highest summit in the whole Carpathian arc.',
-          source: FACTBOOK,
-        },
+        highestPoint('SVK', 'The highest summit in the whole Carpathian arc.'),
         {
           label: 'Lowest point',
           value: '94 m',

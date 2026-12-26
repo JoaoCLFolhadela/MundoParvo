@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Greece',
@@ -54,13 +55,7 @@ export const geography: Geography = {
           note: 'Area of the exclusive economic zone in the Marine Regions dataset, nearly four times the land area. Greece claims a 6-nautical-mile territorial sea, and its EEZ limits with Turkey and Libya are disputed.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,917 m',
-          confidence: 'official',
-          note: 'Mytikas on Mount Olympus, in the myths the home of the twelve gods.',
-          source: FACTBOOK,
-        },
+        highestPoint('GRC', 'On Mount Olympus, in the myths the home of the twelve gods.'),
         {
           label: 'Lowest point',
           value: '0 m',

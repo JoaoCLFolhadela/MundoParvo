@@ -1,6 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'Twenty-eight states and eight union territories, from the Himalayas to the Indian Ocean.', stats: [
@@ -9,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: "Land border", value: "13,888 km", note: "The longest stretch, 4,142 km, is with Bangladesh.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
 { label: "Coastline", value: "7,000 km", note: "Arabian Sea, Indian Ocean and Bay of Bengal. A newer survey method gives over 11,000 km.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
 { label: "Sea zone", value: "2.33M km²", note: "Exclusive economic zone, including waters around the Andaman, Nicobar and Lakshadweep islands.", confidence: "computed", source: {"name": "Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)", "url": "https://www.marineregions.org/"} },
-{ label: "Highest point", value: "8,586 m", note: "Kanchenjunga, on the border with Nepal, the third highest mountain on Earth.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
+highestPoint('IND', 'On the border with Nepal, the third highest mountain on Earth.'),
 { label: "Lowest point", value: "0 m", note: "Sea level on the Indian Ocean.", confidence: "official", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
 longestRiver('IND', 'Whole river, from Tibet through India to Bangladesh. The Ganges is the longest river that runs mainly in India.'),
 ] },

@@ -1,6 +1,7 @@
 import type { Geography } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 export const geography: Geography = { sections: [
 { title: 'Territory', intro: 'A large peninsula, Anatolia, with a small corner in Europe across the Bosporus.', stats: [
@@ -9,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: 'Land border', value: '2,816 km', note: 'The longest stretch, 899 km, is with Syria.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 { label: 'Coastline', value: '7,200 km', note: 'On the Black, Aegean and Mediterranean seas and the Sea of Marmara.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 { label: 'Sea zone', value: '262,000 km²', note: 'Waters in the Black Sea, Mediterranean and straits. Limits with Greece and Cyprus are disputed.', confidence: 'computed', source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' } },
-{ label: 'Highest point', value: '5,137 m', note: 'Mount Ararat, in the far east.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
+highestPoint('TUR', 'In the far east.'),
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the Mediterranean.', confidence: 'official', source: { name: 'CIA World Factbook: Turkey', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json' } },
 longestRiver('TUR', 'Whole river; it rises in eastern Turkey. The longest river wholly inside Turkey is the Kızılırmak.')
 ] },

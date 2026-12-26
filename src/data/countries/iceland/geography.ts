@@ -1,6 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Iceland',
@@ -55,13 +56,7 @@ export const geography: Geography = {
           note: 'A 200-mile belt more than seven times the land area, holding the fishing grounds on which the economy long depended.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,110 m',
-          confidence: 'official',
-          note: 'Hvannadalshnúkur, the peak on the rim of the Öræfajökull volcano under the Vatnajökull ice cap.',
-          source: FACTBOOK,
-        },
+        highestPoint('ISL', 'A peak on the rim of the Öræfajökull volcano under the Vatnajökull ice cap.'),
         {
           label: 'Lowest point',
           value: '0 m',

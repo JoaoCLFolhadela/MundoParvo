@@ -1,8 +1,9 @@
+import { peakIndicator } from './peaks';
 import { riverIndicator } from './rivers';
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -14,6 +15,8 @@ export interface Indicator {
   europeOnly?: boolean;
   /** Every series in it is a country, listed in the World Bank's or not (the sea zones include Taiwan) */
   allCountries?: boolean;
+  /** What each country's figure is of (its river, its peak), named beside it in the world ranks */
+  names?: Record<string, string>;
   /** Countries the main source lacks, filled from another: what the ledger cites for them */
   fills?: Record<string, { year: string; source: { name: string; url: string } }>;
   /** ISO3 code → [year, value][], oldest first. Includes EUU (EU) and WLD (World) aggregates. */
@@ -42,7 +45,7 @@ export type IndicatorKey =
   | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'rain' | 'hdi' | 'happiness'
   | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson'
   | 'budgetBalance' | 'powerImports' | 'naturalChange' | 'netMigration' | 'bornAbroad' | 'medianAge' | 'minimumWage' | 'poverty' | 'temperature' | 'farmland' | 'protected'
-  | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment' | 'river';
+  | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment' | 'river' | 'peak';
 
 /** World Bank names that read badly in a list. */
 const SHORT: Record<string, string> = {
@@ -63,8 +66,8 @@ export function loadIndicators(): Promise<IndicatorData | null> {
     .then(([m, energy]) => {
       const d = m.default as unknown as IndicatorData;
       if (!d?.indicators || !Object.keys(d.indicators).length) return null;
-      // The longest river is a fixed figure kept in rivers.json, ranked like the rest
-      const indicators = { ...d.indicators, ...energy?.indicators, river: riverIndicator() };
+      // The longest river and highest point are fixed figures (rivers.json, peaks.json), ranked like the rest
+      const indicators = { ...d.indicators, ...energy?.indicators, river: riverIndicator(), peak: peakIndicator() };
       return { ...d, countries: { ...d.countries, ...SHORT }, indicators };
     })
     .catch(() => null);
@@ -171,6 +174,7 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'co2': return short ? `${v.toFixed(1)} t` : `${v.toFixed(1)} tonnes`;
     case 'score100': return short ? `${v.toFixed(0)} clean` : `${v.toFixed(0)}/100 clean`;
     case 'rise': { const t = `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}%`; return short ? t : `${t} since 2015`; }
+    case 'm': return `${v.toLocaleString('en-US', { maximumFractionDigits: 1 })} m`;
     case 'km': return v < 1 ? `${Math.round(v * 1000)} m` : `${Math.round(v).toLocaleString('en-US')} km`;
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);
