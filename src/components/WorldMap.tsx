@@ -790,7 +790,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const [nightSheet, setNightSheet] = useState<'up' | 'lifting' | 'lifting late' | null>(null);
   const energy = useEnergy();
   const energyFill = mode === 'powerMix' || mode === 'reactors';
-  const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number } | null>(null);
+  const [site, setSite] = useState<{ s: NuclearSite; x: number; y: number; pressed: boolean } | null>(null);
   const [region, setRegion] = useState<Megaregion | null>(null);
   /** Full-size density tiles on screen ("col-row" keys), kept up to date while the density layer is on */
   const [tiles, setTiles] = useState('');
@@ -1467,7 +1467,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             {sites.length > 0 && (
               <NuclearSites
                 sites={sites}
-                onPick={(s, x, y) => setSite(s ? { s, x, y } : null)}
+                onPick={(s, x, y, pressed) => setSite(s ? { s, x, y, pressed } : null)}
               />
             )}
             {density && (
@@ -2030,7 +2030,7 @@ const wikiLink = (title: string) => `https://en.wikipedia.org/wiki/${encodeURICo
 
 /** A war's ledger: who fights whom, since when, and what it has cost so far. */
 function WarCard({ c, x, y, pinned, onClose }: { c: Conflict; x: number; y: number; pinned: boolean; onClose: () => void }) {
-  usePinRead(`war:${c.name}`);
+  usePinRead(`war:${c.name}`, pinned);
   const { width, left, above, top } = cardSpot(x, y, 320, 300);
   return (
     <div className={`map-tooltip belt-card landmark-card ledger-card${above ? ' above' : ''}`} style={{ left, width, top }} role="dialog" aria-label={c.name}>
@@ -2087,7 +2087,7 @@ function BattleLedgerTable({ b }: { b: NonNullable<Landmark['battle']> }) {
 
 /** A pilgrim road's story card, beside the pointer. */
 function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: number; pinned: boolean; onClose: () => void }) {
-  usePinRead(`road:${p.name}`);
+  usePinRead(`road:${p.name}`, pinned);
   const width = Math.min(290, window.innerWidth - 24);
   const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
   const above = y + 220 > window.innerHeight - 120;
@@ -2105,9 +2105,16 @@ function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: n
   );
 }
 
+/** Some names are shared (several Presidential Palaces), so those are told apart by place */
+const sharedNames = new Set(LANDMARKS.map((l) => `${l.kind}:${l.name}`).filter((key, i, all) => all.indexOf(key) !== i));
+const pinKey = (l: Landmark) => {
+  const key = `${l.kind}:${l.name}`;
+  return sharedNames.has(key) ? `${key}:${l.where}` : key;
+};
+
 /** A landmark's story card, beside its pin. */
 function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y: number; pinned: boolean; onClose: () => void }) {
-  usePinRead(`${l.kind}:${l.name}`);
+  usePinRead(pinKey(l), pinned);
   const kind = LANDMARK_LAYERS.find((k) => k.kind === l.kind);
   if (l.battle) return <BattleCard l={l} b={l.battle} x={x} y={y} pinned={pinned} onClose={onClose} />;
   const width = Math.min(290, window.innerWidth - 24);
@@ -2289,7 +2296,7 @@ type PlacedSite = { s: NuclearSite; x: number; y: number };
  * Nuclear sites as engraved seals: a solid gold disc for reactors at work (bigger with more units),
  * a dashed ring for those being built. Sizes stay constant on screen whatever the zoom.
  */
-const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: PlacedSite[]; onPick: (s: NuclearSite | null, x: number, y: number) => void }) {
+const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: PlacedSite[]; onPick: (s: NuclearSite | null, x: number, y: number, pressed: boolean) => void }) {
   return (
     <g className="nuclear-sites">
       {sites.map(({ s, x, y }) => {
@@ -2300,9 +2307,9 @@ const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: Plac
             style={screenSized(x, y)}
             className="site"
             // Hover is for a mouse only; a tap opens the card through the click below and keeps it open
-            onPointerEnter={(e) => e.pointerType === 'mouse' && onPick(s, e.clientX, e.clientY)}
-            onPointerLeave={(e) => e.pointerType === 'mouse' && onPick(null, 0, 0)}
-            onClick={(e) => { e.stopPropagation(); onPick(s, e.clientX, e.clientY); }}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && onPick(s, e.clientX, e.clientY, false)}
+            onPointerLeave={(e) => e.pointerType === 'mouse' && onPick(null, 0, 0, false)}
+            onClick={(e) => { e.stopPropagation(); onPick(s, e.clientX, e.clientY, true); }}
             role="button"
             aria-label={s.n}
           >
@@ -2317,8 +2324,8 @@ const NuclearSites = memo(function NuclearSites({ sites, onPick }: { sites: Plac
   );
 });
 
-function SiteCard({ s, x, y, onClose }: PlacedSite & { onClose: () => void }) {
-  usePinRead(`reactor:${s.c}:${s.n}`);
+function SiteCard({ s, x, y, pressed, onClose }: PlacedSite & { pressed: boolean; onClose: () => void }) {
+  usePinRead(`reactor:${s.c}:${s.n}`, pressed);
   const left = Math.max(12, Math.min(x + 14, window.innerWidth - 252));
   const top = y + 150 > window.innerHeight ? y - 14 : y + 14;
   const gw = (mw: number) => (mw >= 1000 ? `${(mw / 1000).toFixed(1)} GW` : `${mw} MW`);
