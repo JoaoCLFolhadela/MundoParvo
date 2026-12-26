@@ -215,12 +215,90 @@ void main() {
 }`;
 const COPY_FS = `#version 300 es
 precision mediump float;
-in vec2 uv; uniform sampler2D picture; out vec4 paint;
+in vec2 uv; uniform sampler2D picture; uniform float fade; out vec4 paint;
 void main() {
+  // The black hole's picture is finished already: it only fades in over the galaxy
+  if (fade > 0.0) { paint = vec4(texture(picture, uv).rgb, 1.0) * fade; return; }
   vec3 c = texture(picture, uv).rgb;
   // Bright places level off instead of turning flat white
   c = 1.0 - exp(-c * 1.25);
   paint = vec4(c, max(c.r, max(c.g, c.b)));
+}`;
+
+/*
+ * The black hole in the middle, much bigger than it is: at true size it would be nothing at all beside the galaxy.
+ * Each pixel follows its ray of light back as the hole bends it (the usual shortcut for a hole that does not spin),
+ * so the far side of the glowing gas shows above and below the shadow. Lengths are in radii of the hole itself.
+ */
+export const HOLE = 0.0008;
+/** As close as we go */
+export const CLOSEST = HOLE * 11;
+const HOLE_FS = `#version 300 es
+precision highp float;
+in vec2 uv; uniform vec3 from, right, up, forward; uniform vec2 lens; uniform float seconds; out vec4 paint;
+float hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.17, 0.23)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+/* The stars behind, seen along a direction: crowded, as they are in the middle of a galaxy */
+vec3 sky(vec3 d) {
+  vec3 c = vec3(0.012, 0.018, 0.038) + vec3(0.16, 0.11, 0.07) * exp(-d.z * d.z * 14.0);
+  for (int i = 0; i < 2; i++) {
+    vec3 q = d * (i == 0 ? 55.0 : 130.0);
+    vec3 cell = floor(q);
+    float k = hash(cell);
+    if (k > 0.82) {
+      vec3 spot = cell + 0.25 + 0.5 * vec3(hash(cell + 1.0), hash(cell + 2.0), hash(cell + 3.0));
+      float far = length(q - spot);
+      float tint = hash(cell + 4.0);
+      vec3 colour = tint < 0.4 ? vec3(1.0, 0.84, 0.62) : tint < 0.7 ? vec3(1.0) : vec3(0.7, 0.8, 1.0);
+      c += colour * smoothstep(0.24, 0.0, far) * (k - 0.82) * 5.5;
+    }
+  }
+  return c;
+}
+void main() {
+  vec2 s = uv * 2.0 - 1.0;
+  vec3 v = normalize(forward + right * s.x * lens.x + up * s.y * lens.y);
+  vec3 p = from;
+  // Far out light goes straight, so start where the bending begins
+  const float EDGE = 34.0;
+  float b = dot(p, v);
+  float miss = b * b - dot(p, p) + EDGE * EDGE;
+  if (miss <= 0.0) { paint = vec4(sky(v), 1.0); return; }
+  p += v * max(0.0, -b - sqrt(miss));
+  vec3 turn = cross(p, v);
+  float h2 = dot(turn, turn);
+  vec3 lit = vec3(0.0);
+  float clear = 1.0;
+  bool gone = false;
+  for (int i = 0; i < 160; i++) {
+    float r2 = dot(p, p);
+    float r = sqrt(r2);
+    if (r < 1.0) { gone = true; break; }
+    if (r > EDGE + 1.0 && dot(p, v) > 0.0) break;
+    float step = clamp((r - 0.9) * 0.14, 0.03, 2.5);
+    v -= 1.5 * h2 * p / (r2 * r2 * r) * step;
+    vec3 next = p + v * step;
+    if (p.z * next.z < 0.0) {
+      // Through the flat ring of hot gas
+      vec3 hit = mix(p, next, p.z / (p.z - next.z));
+      float q = length(hit.xy);
+      if (q > 2.6 && q < 11.0) {
+        float a = atan(hit.y, hit.x) - seconds * 5.0 / pow(q, 1.5);
+        float streak = 0.62 + 0.2 * sin(a * 3.0 + q * 2.3) + 0.18 * sin(a * 7.0 - q * 5.1) * sin(q * 3.7);
+        float body = smoothstep(2.6, 3.4, q) * smoothstep(11.0, 5.0, q) * streak;
+        vec3 hot = mix(vec3(1.0, 0.36, 0.08), vec3(1.0, 0.9, 0.68), smoothstep(7.0, 2.8, q));
+        // The side coming towards us is brighter
+        vec3 flow = vec3(-hit.y, hit.x, 0.0) / q;
+        float coming = 1.0 + 0.55 * dot(flow, -normalize(v)) * sqrt(3.0 / q);
+        lit += clear * hot * body * coming * coming * 1.5;
+        clear *= 1.0 - min(0.9, body);
+      }
+    }
+    p = next;
+  }
+  if (!gone) lit += clear * sky(normalize(v));
+  // Bright places level off instead of turning flat white
+  vec3 c = mix(lit, 1.0 - exp(-lit * 1.3), smoothstep(0.2, 0.7, max(lit.r, lit.g)));
+  paint = vec4(c, 1.0);
 }`;
 
 /** Null if this device can't draw it */
@@ -240,11 +318,15 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(p);
     const at = (n: string) => gl.getUniformLocation(p, n);
-    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), faint: at('faint'), sky: at('sky') };
+    return { p, from: at('from'), right: at('right'), up: at('up'), forward: at('forward'), lens: at('lens'), px: at('px'), weight: at('weight'), seconds: at('seconds'), fade: at('fade'), faint: at('faint'), sky: at('sky') };
   };
   const soft = program(SOFT_VS, SOFT_FS);
   const points = program(STAR_VS, STAR_FS);
   const copy = program(COPY_VS, COPY_FS);
+  const hole = program(COPY_VS, HOLE_FS);
+  const dark = gl.createTexture();
+  const darkFrame = gl.createFramebuffer();
+  let fine: [number, number] = [1, 1];
 
   const data = build();
   const list = (items: Cloud, each: number) => {
@@ -278,7 +360,9 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
   let small: [number, number] = [1, 1];
   let sharp = 1;
 
-  const draw = (c: Camera) => {
+  const draw = (c: Camera, seconds = 0) => {
+    // How much of the view is the black hole's own picture: only close in, and only looking at it
+    const dive = Math.hypot(...c.at) > 0.02 ? 0 : Math.min(1, Math.max(0, Math.log(0.11 / c.far) / Math.log(0.11 / 0.045)));
     const { from, right, up, forward } = eye(c);
     const lens: [number, number] = [LENS * (w / h), LENS];
     const bind = (s: typeof soft) => {
@@ -289,6 +373,25 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
       gl.uniform3fv(s.forward, forward);
       gl.uniform2fv(s.lens, lens);
     };
+    const fall = () => {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, darkFrame);
+      gl.viewport(0, 0, ...fine);
+      gl.disable(gl.BLEND);
+      bind(hole);
+      gl.uniform3fv(hole.from, from.map((v) => v / HOLE));
+      gl.uniform1f(hole.seconds, seconds);
+      gl.bindVertexArray(none);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(copy.p);
+      gl.uniform1f(copy.fade, dive);
+      gl.bindTexture(gl.TEXTURE_2D, dark);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    if (dive >= 1) return fall();
     const squares = (l: { vao: WebGLVertexArrayObject; n: number }) => {
       gl.bindVertexArray(l.vao);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, l.n);
@@ -323,6 +426,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(copy.p);
+    gl.uniform1f(copy.fade, 0);
     gl.bindTexture(gl.TEXTURE_2D, picture);
     gl.bindVertexArray(none);
     add();
@@ -341,6 +445,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
     gl.uniform1f(points.faint, Math.min(1, 0.62 + 0.25 / (c.far + 0.3)));
     gl.bindVertexArray(stars.vao);
     gl.drawArrays(gl.POINTS, 0, stars.n);
+    if (dive > 0) fall();
     gl.bindVertexArray(null);
   };
 
@@ -360,6 +465,15 @@ export function makeGalaxy(canvas: HTMLCanvasElement) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
+      const by = Math.min(1.25, sharp);
+      fine = [Math.max(1, Math.round(w * by)), Math.max(1, Math.round(h * by))];
+      gl.bindTexture(gl.TEXTURE_2D, dark);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ...fine, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, darkFrame);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dark, 0);
     },
     draw,
     dispose() {

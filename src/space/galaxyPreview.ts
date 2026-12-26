@@ -1,5 +1,5 @@
 import type { Vec } from './craft';
-import { LENS, eye, makeGalaxy, project, type Camera } from './galaxy3d';
+import { CLOSEST, HOLE, LENS, eye, makeGalaxy, project, type Camera } from './galaxy3d';
 import { SUN_AT } from './levels';
 
 /* The 3D Milky Way by itself (galaxy.html), to try it before it goes into the game. */
@@ -24,7 +24,6 @@ const resize = () => {
 window.addEventListener('resize', resize);
 resize();
 
-const NEAR = 0.07;
 const start = (): Camera => ({ at: [0, 0, 0], far: whole(), yaw: 0.5, pitch: w < h ? 1.05 : 0.8 });
 /** Where the view is going, and where it is: it eases after */
 let goal = start();
@@ -44,13 +43,23 @@ const NAMES: { name: string; at: Vec; about: string; key?: boolean }[] = [
   { name: 'Perseus Arm', at: onArm(BAR + Math.PI, 0.3, 0.83), about: 'One of the two great arms, outside us.' },
   { name: 'Scutum–Centaurus Arm', at: onArm(BAR, 0.3, 0.55), about: 'The other great arm, starting at the near end of the bar.' },
 ];
+/** Set while flying down to the black hole, which goes slower than other moves */
+let diving = false;
+const fall = () => {
+  stopTour();
+  diving = true;
+  note.textContent = 'Sagittarius A*, as heavy as 4.3 million Suns. We know it is there because stars whip around it, one of them in just 16 years. Drag to look around it.';
+  goal = { at: [0, 0, 0], far: Math.max(CLOSEST * 1.8, Math.min(0.043, (HOLE * 9) / (LENS * (w / h)))), yaw: goal.yaw, pitch: 0.16 };
+};
 const marks = NAMES.map((n) => {
   const b = document.createElement('button');
   b.className = n.key ? 'mark key' : 'mark';
   b.innerHTML = '<i></i><span></span>';
   b.querySelector('span')!.textContent = n.name;
   b.addEventListener('click', () => {
+    if (n.name === 'Black hole') return fall();
     stopTour();
+    diving = false;
     note.textContent = n.about;
     goal = { ...goal, at: [...n.at], far: n.key && n.name === 'You are here' ? 0.45 : 0.9, pitch: Math.min(goal.pitch, 0.6) };
   });
@@ -75,17 +84,21 @@ const tourAt = (s: number): Camera => {
 };
 tour.addEventListener('click', () => {
   if (touring) return stopTour();
+  diving = false;
   touring = performance.now();
   note.textContent = 'Along the Perseus Arm. Touch anywhere to take over.';
   tour.textContent = 'Stop';
 });
+document.querySelector('#hole')!.addEventListener('click', fall);
 document.querySelector('#whole')!.addEventListener('click', () => {
   stopTour();
   note.textContent = '';
+  diving = false;
   goal = { ...start(), yaw: goal.yaw };
 });
 document.querySelector('#side')!.addEventListener('click', () => {
   stopTour();
+  diving = false;
   note.textContent = 'From the side: a thin disc with a bulge in the middle and a lane of dust across it.';
   goal = { ...start(), yaw: goal.yaw, pitch: 0.04, far: whole() * 0.85 };
 });
@@ -98,7 +111,15 @@ const slide = (dx: number, dy: number) => {
 };
 /** Closer by a factor, towards the point under (x, y), so that any arm can be flown into */
 const zoom = (by: number, x = w / 2, y = h / 2) => {
-  const far = Math.max(NEAR, Math.min(whole() * 1.5, goal.far * by));
+  diving = false;
+  // Over the middle we can go all the way down to the black hole; elsewhere we stop among the stars
+  const middle = Math.hypot(...goal.at) < 0.12;
+  const far = Math.max(middle ? CLOSEST : Math.min(0.07, goal.far), Math.min(whole() * 1.5, goal.far * by));
+  if (middle && far < 0.3) {
+    goal.at = [0, 0, 0];
+    goal.far = far;
+    return;
+  }
   const k = 1 - far / goal.far;
   if (k > 0) slide((w / 2 - x) * k, (h / 2 - y) * k);
   // Drawing back brings the middle of the galaxy back to the middle
@@ -147,16 +168,17 @@ const frame = (t: number) => {
   last = t;
   const want = touring ? tourAt((t - touring) / 40000) : goal;
   const k = 1 - Math.exp(-dt / (touring ? 500 : 130));
-  now.at = now.at.map((v, i) => v + (want.at[i] - v) * k) as Vec;
-  now.far *= (want.far / now.far) ** k;
+  const slow = diving ? 1 - Math.exp(-dt / 800) : k;
+  now.at = now.at.map((v, i) => v + (want.at[i] - v) * (diving ? 1 - Math.exp(-dt / 250) : k)) as Vec;
+  now.far *= (want.far / now.far) ** slow;
   const round = want.yaw - now.yaw;
   now.yaw += (touring ? Math.atan2(Math.sin(round), Math.cos(round)) : round) * k;
   now.pitch += (want.pitch - now.pitch) * k;
-  galaxy.draw(now);
+  galaxy.draw(now, t / 1000);
   for (const m of marks) {
     const p = project(m.at, now, w, h);
     // Arm names only while the arm is seen as a whole
-    const on = p && p.x > 0 && p.x < w && p.y > 0 && p.y < h && (m.key || (now.far > 0.7 && Math.abs(now.pitch) > 0.3));
+    const on = now.far > 0.09 && p && p.x > 0 && p.x < w && p.y > 0 && p.y < h && (m.key || (now.far > 0.7 && Math.abs(now.pitch) > 0.3));
     m.b.style.display = on ? '' : 'none';
     if (on) m.b.style.transform = `translate(${p.x}px, ${p.y}px)`;
   }
