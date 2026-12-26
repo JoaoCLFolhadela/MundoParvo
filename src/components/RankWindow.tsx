@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { useExplorer } from '../hooks/useExplorer';
 import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY, WORTH } from '../data/ranks';
+import { BadgeShelf } from './BadgeShelf';
 import { Quiz } from './Quiz';
 import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
@@ -35,11 +36,11 @@ export function NextRank({ since }: { since?: number }) {
 }
 
 /** Your rank, every rank and its points, or the quiz. Everything is kept on this device. */
-export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClose: () => void }) {
+export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badges'; onClose: () => void }) {
   const ex = useExplorer();
   const { points, marks, done, index, rank } = standing(ex);
   const [playing, setPlaying] = useState(start === 'quiz');
-  const [tab, setTab] = useState<'mine' | 'all'>('mine');
+  const [tab, setTab] = useState<'mine' | 'all' | 'badges'>(start === 'badges' ? 'badges' : 'mine');
   /** The rank whose card is up */
   const [card, setCard] = useState<number | null>(null);
   const pressed = useRef<HTMLButtonElement>(null);
@@ -58,6 +59,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
     ['Planets and moons', of(space.worlds), each(POINTS.world)],
     ['Space discoveries', of(space.things), each(POINTS.thing)],
     ['Space ledger tabs', of(space.tabs), each(POINTS.tab)],
+    ['ISS modules', of(space.modules), each(POINTS.module)],
     ['Trivia', number(done.quiz), each(`${WORTH[0]} to ${WORTH[2]}`)],
   ];
   // The two secrets are named only once found
@@ -75,6 +77,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
             <div className="rank-tabs" role="tablist">
               <button role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>Your rank</button>
               <button role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>All ranks</button>
+              <button role="tab" aria-selected={tab === 'badges'} onClick={() => setTab('badges')}>Badges</button>
             </div>
             {/* Both pages share one cell, so the window keeps its size from tab to tab */}
             <div className="rank-pages">
@@ -107,6 +110,9 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz'; onClos
                 </dl>
                 {/* Accounts and the leaderboard are still to be built */}
                 <button className="plain-btn rank-board" disabled>Leaderboard <small>Coming soon</small></button>
+              </div>
+              <div className="rank-page" role="tabpanel" hidden={tab !== 'badges'}>
+                <BadgeShelf />
               </div>
             </div>
           </div>

@@ -22,5 +22,10 @@ export const SPACE_TABS = [
   ...['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `mars:${t}`),
   'iss:modules', 'iss:partners',
 ];
+/** The station's pressurised modules, by the names in space/iss.ts. Trusses, wings and ships earn nothing */
+export const MODULE_IDS = [
+  'Unity', 'Destiny', 'Harmony', 'Columbus', 'Kibo', 'Tranquility', 'Cupola', 'Leonardo', 'BEAM', 'Quest',
+  'Zarya', 'Zvezda', 'Poisk', 'Nauka', 'Prichal', 'Rassvet',
+];
 /** Layers around the Earth that are not also layers of the map */
 export const SPACE_LAYERS = ['sats', 'junk', 'belts', 'shield', 'aurora', 'incidents'];

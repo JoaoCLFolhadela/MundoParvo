@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { explorer } from '../hooks/useExplorer';
+import { MODULE_IDS } from '../data/spaceFinds';
 import { useMoney } from '../hooks/useCurrency';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 import type { IssPart } from './iss';
@@ -101,6 +102,11 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
   }, [onClose, open, trends]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab]);
   useEffect(() => { if (tab && tab !== 'sources') explorer.recordFound(`tab:iss:${tab}`); }, [tab]);
+
+  // Picked from the list or tapped on the model
+  useEffect(() => {
+    if (part && MODULE_IDS.includes(part.name)) explorer.recordFound(`module:${part.name}`);
+  }, [part]);
 
   const choose = (p: IssPart) => {
     const next = part?.name === p.name ? null : p;
