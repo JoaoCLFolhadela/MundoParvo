@@ -54,7 +54,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
   { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree', ramp: ['#efe8c8', '#d9dcae', '#b9c78f', '#93ad70', '#6c9055', '#46703e', '#27502b'] },
   { id: 'rain', label: 'Rainfall', category: 'land', icon: 'rain', ramp: ['#f2e8c9', '#d9dcc8', '#b6c9cb', '#8eaec2', '#6690b0', '#3f6e96', '#21486d'] },
-  { id: 'zones', label: 'Time zones', category: 'land', icon: 'clock' },
+  { id: 'zones', label: 'Time zones', category: 'land', icon: 'meridians' },
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
   { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
@@ -74,13 +74,13 @@ export const MAP_MODES: MapMode[] = [
   { id: 'samesex', label: 'Same-sex marriage', category: 'people', icon: 'rings' },
   { id: 'deathPenalty', label: 'Death penalty', category: 'people', icon: 'gavel' },
 
-  { id: 'gdp', label: 'GDP', category: 'economy', icon: 'bars' },
+  { id: 'gdp', label: 'GDP', category: 'economy', icon: 'sack' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
-  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'crowd' },
-  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'coins' },
-  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'bank' },
+  { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'idle' },
+  { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'balloon' },
+  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'flyingMoney' },
   // The score counts cleanliness (100 = cleanest), so the ink runs the other way: darker = more corrupt
-  { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'seal', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
+  { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'bribe', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
   { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'scales' },
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
   { id: 'hours', label: 'Hours worked', category: 'economy', icon: 'anvil' },
@@ -97,7 +97,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'reactors', label: 'Nuclear reactors', category: 'energy', icon: 'cooling' },
   { id: 'co2', label: 'CO2 emissions', category: 'energy', icon: 'chimney' },
 
-  { id: 'military', label: 'Military spending', category: 'military', icon: 'swords' },
+  { id: 'military', label: 'Military spending', category: 'military', icon: 'cannon' },
 
   { id: 'stars', label: 'Stargazing', category: 'science', icon: 'stars' },
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
@@ -113,7 +113,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo' },
   { id: 'sheep', icon: 'sheep', label: 'Sheep', category: 'parvo' },
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
-  { id: 'timezones', icon: 'clock', label: 'Time zone count', category: 'parvo' },
+  { id: 'timezones', icon: 'clocks', label: 'Time zone count', category: 'parvo' },
   { id: 'islands', icon: 'island', label: 'Islands', category: 'parvo' },
   { id: 'holidays', icon: 'calendar', label: 'Holidays', category: 'parvo' },
 ];

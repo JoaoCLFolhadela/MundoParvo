@@ -70,12 +70,12 @@ export function LandmarkGlyph({ kind }: { kind: LandmarkKind }) {
         </g>
       );
     case 'fortress':
-      // A crenellated tower with a gate
+      // A castle tower: a wide crenellated head on a tapering shaft, with an arrow slit and an arched door
       return (
         <g>
-          <path d="M-5,6 L-5,-4.4 L-3.4,-4.4 L-3.4,-6.2 L-1.6,-6.2 L-1.6,-4.4 L1.6,-4.4 L1.6,-6.2 L3.4,-6.2 L3.4,-4.4 L5,-4.4 L5,6Z" fill={GLYPH} />
-          <path d="M-1.7,6 L-1.7,2.4 A1.7,1.7 0 0 1 1.7,2.4 L1.7,6Z" fill="#55524a" />
-          <rect x={-0.5} y={-2.4} width={1} height={2.2} fill="#55524a" />
+          <path d="M-5,-6.4 L-2.9,-6.4 L-2.9,-4.8 L-1.1,-4.8 L-1.1,-6.4 L1.1,-6.4 L1.1,-4.8 L2.9,-4.8 L2.9,-6.4 L5,-6.4 L5,-2.6 L3.4,-1.6 L4.2,5.4 L5,5.4 L5,6.6 L-5,6.6 L-5,5.4 L-4.2,5.4 L-3.4,-1.6 L-5,-2.6Z" fill={GLYPH} />
+          <path d="M-1.6,6.6 L-1.6,3.8 A1.6,1.6 0 0 1 1.6,3.8 L1.6,6.6Z" fill="#55524a" />
+          <rect x={-0.55} y={-0.6} width={1.1} height={2.4} rx={0.5} fill="#55524a" />
         </g>
       );
     case 'holy':
