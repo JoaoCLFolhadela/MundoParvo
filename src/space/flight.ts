@@ -27,6 +27,8 @@ const DEEP_GAIN = 1.7;
 export const PAUSE_MS = 250;
 /** How far a zoom that ran on from the map may get ahead of the bar */
 const LEAD = 0.1;
+/** A zoom out that keeps coming rests at the Earth this long before it flies on */
+const EARTH_HOLD_MS = 900;
 /** How briskly the picture settles at a stop, per millisecond */
 const SETTLE = 0.0034;
 /** Let go past this much of the way and it goes on to the next stop, otherwise back */
@@ -63,9 +65,12 @@ export class Flight {
   private pushed = 0;
   /** This same zoom out has drawn back from inside the galaxy: it ends at the whole of it, and only the next one goes on */
   private drawnBack = false;
-  /** A zoom never runs through the Earth: it stops there, and only after a pause can it go on, either way */
+  /** A zoom never runs straight through the Earth: it stops there. After a pause it can go on either way, and
+   * one that keeps zooming out goes on by itself after a short hold */
   private low = 0;
   private high = 1;
+  /** When the Earth was reached, or 0 away from it */
+  private arrived = 0;
   /**
    * The first four stops can be looked at closer before the zoom moves on. `room` says how much closer (the log of
    * how many times bigger) a zoom in may go at a stop, or 0 when it is aimed at something to fly to instead
@@ -275,6 +280,10 @@ export class Flight {
       this.low = 0;
       this.high = FAR;
     }
+    if (this.goal === 1 && this.t > 0.97) {
+      this.arrived ||= performance.now();
+      if (this.outwards && performance.now() - this.arrived > EARTH_HOLD_MS) this.high = FAR;
+    } else this.arrived = 0;
     const held = this.t > CLEAR && (this.touching || this.idle < 160);
     if (this.heading === 'out') {
       if (!held && this.goal < 1) this.goal = Math.min(1, this.goal + dt / OUT_MS);
