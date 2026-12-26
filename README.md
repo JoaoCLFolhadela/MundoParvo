@@ -140,7 +140,10 @@ Exceptions (Dec 2026):
 1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
 2. Fill `meta.ts`; set `id` to the ISO numeric code (see `node_modules/world-atlas/countries-50m.json`).
    A folder made the old way (everything in `index.ts`) is converted by `node scripts/split-meta.mjs`.
-4. Run `npm run check` until it reports that the country matches the ledger template.
+3. Check its national statistics office for figures newer than the downloaded ones (same definition, no
+   forecasts) and add them to `scripts/newer.json`, with the year, source name and link.
+4. Run `npm run refresh`, which downloads the figures and writes the country's `shared.ts`.
+5. Run `npm run check` until it reports that the country matches the ledger template.
 
 ## Ideas for next steps
 
