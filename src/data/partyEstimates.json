@@ -1604,5 +1604,174 @@
    ],
    "url": "https://en.wikipedia.org/wiki/Prosperous_Justice_Party"
   }
+ },
+ "AND": {
+  "DA": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Civic nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democrats_for_Andorra"
+  },
+  "CC": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social liberalism",
+    "La Massana localism",
+    "Environmentalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Committed_Citizens"
+  },
+  "Concòrdia": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Progressivism",
+    "Environmentalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Concord_(political_party)"
+  },
+  "PS": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Social_Democratic_Party_(Andorra)"
+  },
+  "AE": {
+   "position": "Right-wing",
+   "ideology": [
+    "Conservatism",
+    "Populism",
+    "Souverainism",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Andorra_Forward"
+  },
+  "Acció": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social liberalism",
+    "Pro-Europeanism",
+    "Social progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Action_for_Andorra"
+  }
+ },
+ "LIE": {
+  "VU": {
+   "position": "Centre to centre-right",
+   "ideology": [
+    "Conservatism",
+    "Liberal conservatism",
+    "Christian democracy",
+    "Economic liberalism",
+    "Constitutional monarchism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Patriotic_Union_(Liechtenstein)"
+  },
+  "FBP": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism",
+    "National conservatism",
+    "Economic liberalism",
+    "Constitutional monarchism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Progressive_Citizens%27_Party"
+  },
+  "DpL": {
+   "position": "Right-wing to far-right",
+   "ideology": [
+    "Conservative liberalism",
+    "National conservatism",
+    "Economic liberalism",
+    "Right-wing populism",
+    "Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democrats_for_Liechtenstein"
+  },
+  "FL": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Social democracy",
+    "Green politics",
+    "Secularism",
+    "Multiculturalism",
+    "Constitutional monarchism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Free_List_(Liechtenstein)"
+  }
+ },
+ "MCO": {
+  "L’Union": {
+   "position": "Centre to right-wing",
+   "ideology": [
+    "Conservatism",
+    "Liberalism",
+    "Euroscepticism",
+    "Monarchism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Monegasque_National_Union"
+  },
+  "NIM": {
+   "position": "Centre-left",
+   "ideology": [
+    "Environmentalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/New_Ideas_for_Monaco"
+  }
+ },
+ "SMR": {
+  "PDCS": {
+   "position": "Centre-right",
+   "ideology": [
+    "Christian democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Sammarinese_Christian_Democratic_Party"
+  },
+  "Libera–PS": {
+   "position": "Centre-left",
+   "ideology": [
+    "Democratic socialism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Libera_San_Marino"
+  },
+  "PSD": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Democratic socialism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Party_of_Socialists_and_Democrats"
+  },
+  "RF": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism",
+    "Pro-Europeanism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Future_Republic"
+  },
+  "DML": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism",
+    "Liberalism",
+    "Soft Euroscepticism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Domani_Motus_Liberi"
+  },
+  "RETE": {
+   "position": "Left-wing",
+   "ideology": [
+    "Social democracy",
+    "Progressivism",
+    "Environmentalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/RETE_Movement"
+  }
  }
 }

@@ -12,6 +12,8 @@ import { standing } from './data/ranks';
 import { countries } from './data';
 import { AntarcticaPanel } from './components/AntarcticaPanel';
 import { ANTARCTICA_ID } from './data/antarctica';
+import { VaticanPanel } from './components/VaticanPanel';
+import { VATICAN_ID } from './data/vatican/id';
 import { useCountry } from './hooks/useCountry';
 import { readLink, useCountryLink, type LedgerTab } from './hooks/useCountryLink';
 import { CountrySearch } from './components/CountrySearch';
@@ -22,6 +24,9 @@ import wordmark from './assets/wordmark.svg';
 const SECRET = 'olympus';
 
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Lands with a ledger of their own shape: they stay out of ranks and explorer progress */
+const OWN_LEDGER = new Set([ANTARCTICA_ID, VATICAN_ID]);
 
 export default function App() {
   // A country's own link opens straight on its ledger
@@ -67,9 +72,9 @@ export default function App() {
     setTab(null);
   }, []);
   // However a ledger was opened (map, search or link), it counts as a land seen.
-  // Antarctica is no nation, so it does not.
+  // Antarctica is no nation and Vatican City has its own ledger outside the ranks, so neither does.
   useEffect(() => {
-    if (selected && selected.id !== ANTARCTICA_ID) explorer.recordCountry(selected.id);
+    if (selected && !OWN_LEDGER.has(selected.id)) explorer.recordCountry(selected.id);
   }, [selected]);
   useCountryLink({ selected, tab }, inSpace, (to) => {
     setSelected(to.selected);
@@ -135,7 +140,8 @@ export default function App() {
       <main className="stage">
         <WorldMap selectedId={selected?.id ?? null} onSelect={select} onClose={closeLedger} god={god} find={found} inSpace={inSpace} onSpace={setInSpace} />
         {selected?.id === ANTARCTICA_ID && <AntarcticaPanel onClose={closeLedger} />}
-        {selected && selected.id !== ANTARCTICA_ID && shown && shown.id !== ANTARCTICA_ID && (
+        {selected?.id === VATICAN_ID && <VaticanPanel onClose={closeLedger} />}
+        {selected && !OWN_LEDGER.has(selected.id) && shown && !OWN_LEDGER.has(shown.id) && (
           <CountryPanel
             country={shown.profile}
             id={shown.id}

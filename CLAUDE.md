@@ -58,6 +58,8 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 
 **Antarctica** (id `010`) is no nation: it has its own ledger, `components/AntarcticaPanel.tsx` + `PolarChart.tsx`, with data in `data/antarctica/`. It stays out of ranks, map values, the quiz and explorer progress.
 
+**Vatican City** (id `336`) likewise: `components/VaticanPanel.tsx`, data in `data/vatican/`, out of ranks, quiz and progress. A press near its speck counts (`countryAt`). The other microstates use the normal ledger, leave out rows with no figure (`data/microstates.ts`) and show `unusual` ("Like nowhere else") on the overview.
+
 ## Country data (`src/data/`)
 
 - `countries/<slug>/meta.ts` loads with the map (keep it small). `index.ts` and the section files load only on hover or click. `data/index.ts` finds folders by itself.

@@ -198,7 +198,7 @@ function compare(data: IndicatorData, rank: Rank, wanted: Level[]): Question[] {
 }
 
 /** Names that give the answer away ("Irish stew") are never asked */
-const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales|americ|united states|canad|mexic|brazil|brasil|chin(a|ese)|peking|japan|austral|argentin|korea|india|indonesi|saudi|arabia|africa|turk/i;
+const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|danish|denmark|eston|finnish|finland|french|france|german|greek|greece|hungar|iceland|irish|ireland|ital|latvia|lithuan|luxemb|malt(a|ese)|moldov|montenegr|dutch|netherland|macedon|norw|polish|poland|portug|romania|russia|serbia|slovak|sloven|spanish|spain|swed|swiss|switzerland|ukrain|brit|english|england|scot|welsh|wales|americ|united states|canad|mexic|brazil|brasil|chin(a|ese)|peking|japan|austral|argentin|korea|india|indonesi|saudi|arabia|africa|turk|andorr|monac|monegasq|liechtenstein|marino|sammarin|vatican|papal/i;
 
 type Pictured = { name: string; image: string; credit?: string };
 type PictureKind = 'dish' | 'site' | 'drink';

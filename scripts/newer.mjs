@@ -17,3 +17,19 @@ export function addNational(indicators, table) {
     for (const [iso, f] of Object.entries(countries)) addNewer(indicators[key], iso, f.year, f.value, { name: f.name, url: f.url });
   }
 }
+
+/** Series that are simply wrong for a place: key → ISO3 → the right figure, used for every year. */
+const WRONG = {
+  // The World Bank's figure takes in the sea
+  area: { MCO: { value: 2.08, year: 2025, name: 'IMSEE, Monaco in Figures 2026', url: 'https://www.imsee.mc' } },
+};
+export function correct(indicators) {
+  for (const [key, countries] of Object.entries(WRONG)) {
+    const ind = indicators[key];
+    for (const [iso, f] of Object.entries(countries)) {
+      if (!ind?.series[iso]) continue;
+      ind.series[iso] = ind.series[iso].map(([year]) => [year, f.value]);
+      (ind.fills ??= {})[iso] = { year: String(f.year), source: { name: f.name, url: f.url } };
+    }
+  }
+}
