@@ -63,8 +63,8 @@ const FUN: [country: string, text: string, level: Level][] = [
   ['752', 'Which country has not been at war since 1814?', 3],
   ['040', 'Which country has the oldest zoo in the world?', 3],
   ['246', 'Which country was first in Europe to give women the vote?', 3],
-  ['616', 'In which of these countries was Copernicus born?', 1],
-  ['380', 'Which country has the most UNESCO World Heritage sites?', 1],
+  ['616', 'In which of these countries was Copernicus born?', 2],
+  ['380', 'Which country has the most UNESCO World Heritage sites?', 2],
   ['300', 'Which country held the first modern Olympic Games?', 1],
   ...FACTS.map((f): [string, string, Level] => [f.c, f.q, f.level as Level]),
 ];
