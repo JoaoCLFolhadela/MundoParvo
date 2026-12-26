@@ -44,6 +44,38 @@ async function worldBank(code) {
   return sorted(series);
 }
 
+// --- EU average of the member countries ---
+const EU27 = 'AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' ');
+/**
+ * All 27 in every year, so the line never jumps when a country joins the data: a missing year is read off the
+ * country's years either side, or held at its nearest one. Years measured for under 90% of the weight are left out.
+ */
+function euAverage(series, weights) {
+  const at = (pts, year) => {
+    const next = pts.findIndex(([y]) => y >= year);
+    if (next === -1) return pts.at(-1)[1];
+    const [y1, v1] = pts[next];
+    if (y1 === year || next === 0) return v1;
+    const [y0, v0] = pts[next - 1];
+    return v0 + ((v1 - v0) * (year - y0)) / (y1 - y0);
+  };
+  const years = [...new Set(EU27.flatMap((c) => (series[c] ?? []).map(([y]) => y)))].sort((a, b) => a - b);
+  return years.flatMap((year) => {
+    let sum = 0;
+    let all = 0;
+    let measured = 0;
+    for (const c of EU27) {
+      const w = at(weights[c], year);
+      all += w;
+      if (!series[c]) continue;
+      sum += at(series[c], year) * w;
+      if (series[c].some(([y]) => y === year)) measured += w;
+    }
+    const covered = EU27.reduce((n, c) => n + (series[c] ? at(weights[c], year) : 0), 0);
+    return measured >= 0.9 * all ? [[year, Math.round((sum / covered) * 1000) / 1000]] : [];
+  });
+}
+
 // --- Our World in Data grapher CSVs ---
 async function owid(slug) {
   const rows = await csvRows(`https://ourworldindata.org/grapher/${slug}.csv?v=1&csvType=full&useColumnShortNames=true`);
@@ -78,6 +110,8 @@ function annualMean(rows, column) {
 const [, wbList] = await (await get('https://api.worldbank.org/v2/country?format=json&per_page=400')).json();
 const iso2to3 = Object.fromEntries(wbList.map((c) => [c.iso2Code, c.id]));
 Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', XK: 'XKX', EU27_2020: 'EUU' });
+// The World Bank's code for the EU is Eurostat's for the EU as it was in each year: only today's 27 make the EU line
+delete iso2to3.EU;
 
 /** One value per country and period; every dimension but geo and time must be pinned by `query`. */
 async function eurostat(dataset, query) {
@@ -160,8 +194,12 @@ for (const [iso, s] of Object.entries(births)) {
 }
 add('naturalChange', 'Births minus deaths', 'count', 'Population',
   { name: 'World Bank (SP.DYN.CBRT.IN, SP.DYN.CDRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN' }, natural);
-add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'),
-  yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates'));
+const medianAge = yearly(await owid('median-age'), 'median_age__sex_all__age_all__variant_estimates');
+// The UN series has no EU-27 total, so the EU line is Eurostat's own
+const euMedianAge = (await eurostat('demo_pjanind', 'indic_de=MEDAGEPOP')).EUU;
+if (!euMedianAge) throw new Error('medianAge: no EU line');
+medianAge.EUU = euMedianAge.map(([y, v]) => [y, Math.round(v * 100) / 100]).filter(([y]) => y <= TO);
+add('medianAge', 'Median age', 'years', 'Population', grapher('UN', 'median-age'), medianAge);
 // The three age groups the ledger's "Age structure" bar is drawn from (`npm run scaffold`)
 const groups = await Promise.all(['SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS'].map(worldBank));
 const age = {};
@@ -236,6 +274,31 @@ for (const [iso, s] of Object.entries(shares[1])) {
   (over.fills ??= {})[iso] = { year: String(year), source: estat('demo_pjanind') };
 }
 addNational(indicators, JSON.parse(await readFile(new URL('newer.json', import.meta.url), 'utf8')));
+
+// --- EU lines the sources above lack ---
+// Our World in Data publishes its own EU-27 total for these
+for (const [key, slug, column] of [
+  ['forest', 'forest-area-as-share-of-land-area', 'forest_share'],
+  ['hdi', 'human-development-index', 'hdi__sex_total'],
+  ['co2', 'co-emissions-per-capita', 'emissions_total_per_capita'],
+]) {
+  eu[key] = yearly(await owid(slug), column).EUU;
+  if (!eu[key]) throw new Error(`${key}: no EU line`);
+}
+// The rest are worked out from the 27 countries, weighted by people or by land (README, "EU lines")
+for (const [key, series, weight] of [
+  ['murder', snapshot.indicators.murder.series, 'population'],
+  ['happiness', snapshot.indicators.happiness.series, 'population'],
+  ['cleanGovernment', snapshot.indicators.cleanGovernment.series, 'population'],
+  ['rain', snapshot.indicators.rain.series, 'area'],
+  ['temperature', indicators.temperature.series, 'area'],
+]) {
+  eu[key] = euAverage(series, snapshot.indicators[weight].series);
+  if (!eu[key].length) throw new Error(`${key}: no EU line`);
+}
+// The EU figure for temperature is part of its own series, like the other lines fetched above
+indicators.temperature.series.EUU = eu.temperature;
+delete eu.temperature;
 
 await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), indicators, eu, age }));
 console.log(`Wrote ${OUT.pathname}`);
