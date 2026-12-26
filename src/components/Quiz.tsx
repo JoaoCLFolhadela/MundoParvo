@@ -121,7 +121,11 @@ export function Quiz({ onDone }: { onDone: () => void }) {
 
   const score = results.filter(Boolean).length;
   const next = () => {
-    if (round && at + 1 === round.length) explorer.recordRound(score);
+    if (round && at + 1 === round.length) {
+      explorer.recordRound(score);
+      if (score === ROUND) explorer.recordFeat('perfect', round.reduce((sum, q) => sum + WORTH[q.level - 1], 0));
+      if (score === 0) explorer.recordFeat('blank', 0);
+    }
     answered.current = false;
     setGiven(null);
     setReady(false);

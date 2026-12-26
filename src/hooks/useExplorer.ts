@@ -29,6 +29,8 @@ export interface ExplorerState {
   space: boolean;
   /** What has been found out there, as "view:3", "world:mars", "thing:sun", "tab:mars:life", "fall" or "ending" */
   found: string[];
+  /** Feats that leave no other trace, such as a perfect quiz round, with the Sapientia they brought */
+  feats: Record<string, number>;
   /** Map pins whose card has been read, as kind:name */
   pins: string[];
   /** How many times the trends window was opened */
@@ -44,7 +46,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -102,6 +104,9 @@ export const explorer = {
   },
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
+  },
+  recordFeat(id: string, worth: number) {
+    if (!(id in state.feats)) set({ feats: { ...state.feats, [id]: worth } });
   },
   recordPin(key: string) {
     if (!state.pins.includes(key)) set({ pins: [...state.pins, key] });

@@ -7,6 +7,7 @@ import { SettingsWindow } from './components/SettingsWindow';
 import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
+import { BadgeToast } from './components/BadgeToast';
 import { FirstPoints } from './components/FirstPoints';
 import { IntroWindow } from './components/IntroWindow';
 import { useIntro } from './hooks/useIntro';
@@ -55,7 +56,7 @@ export default function App() {
   const ex = useExplorer();
   const god = ex.mode === 'god';
   /** The rank window, opened on the ranks (the shield) or on the quiz */
-  const [rankOpen, setRankOpen] = useState<'ranks' | 'quiz' | null>(null);
+  const [rankOpen, setRankOpen] = useState<'ranks' | 'quiz' | 'badges' | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [inSpace, setInSpace] = useState(false);
   const intro = useIntro();
@@ -171,8 +172,11 @@ export default function App() {
         {trendsOpen && profile && (
           <TrendsWindow iso3={profile.iso3} name={profile.name} start={trendsOn} onClose={() => setTrendsOpen(false)} />
         )}
-        <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
-        <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+        <div className="toasts">
+          <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+          <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+          <BadgeToast hidden={rankOpen !== null} onOpen={() => setRankOpen('badges')} />
+        </div>
         {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
         {settingsOpen && (
           <SettingsWindow
