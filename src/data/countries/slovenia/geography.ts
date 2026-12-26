@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -9,11 +11,6 @@ const FACTBOOK: Source = {
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Slovenia (ARSO records)',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Slovenia',
-};
-
-const WIKI_SAVA: Source = {
-  name: 'Wikipedia: Sava',
-  url: 'https://en.wikipedia.org/wiki/Sava',
 };
 
 const WIKI_LJUBLJANA: Source = {
@@ -62,13 +59,7 @@ export const geography: Geography = {
           note: 'Territorial sea of 12 nautical miles claimed (Factbook), as far as the borders in the gulf allow. The area is the map\u2019s sea-zone figure and the boundary is contested with Croatia.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,864 m',
-          confidence: 'official',
-          note: 'Triglav in the Julian Alps, the national symbol and the centre of the flag\u2019s coat of arms. Climbing it is a national custom.',
-          source: FACTBOOK,
-        },
+        highestPoint('SVN', 'In the Julian Alps, the national symbol and the centre of the flag’s coat of arms. Climbing it is a national custom.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -76,13 +67,7 @@ export const geography: Geography = {
           note: 'The Adriatic Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Sava, 221 km in Slovenia',
-          confidence: 'estimate',
-          note: 'Slovenia\u2019s longest river by length inside the country; the Sava is 945 km long in all and joins the Danube at Belgrade. The Mura and Drava also drain the north.',
-          source: WIKI_SAVA,
-        },
+        longestRiver('SVN', 'Whole river, from Slovenia to the Danube at Belgrade.'),
       ],
     },
     {

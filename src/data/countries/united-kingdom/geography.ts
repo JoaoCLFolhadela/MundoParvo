@@ -1,19 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, United Kingdom (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json',
-};
-
-const WIKI_SEVERN: Source = {
-  name: 'Wikipedia: River Severn',
-  url: 'https://en.wikipedia.org/wiki/River_Severn',
-};
-
-const WIKI_BEN_NEVIS: Source = {
-  name: 'Wikipedia: Ben Nevis',
-  url: 'https://en.wikipedia.org/wiki/Ben_Nevis',
 };
 
 const WIKI_HOLME_FEN: Source = {
@@ -72,13 +64,7 @@ export const geography: Geography = {
           note: 'Includes the overseas territories and Crown dependencies. The waters around the UK itself are about 773,700 km².',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '1,345 m',
-          confidence: 'estimate',
-          note: 'Ben Nevis, in the Scottish Highlands: the highest mountain in the British Isles. Wales’s highest is Snowdon (1,085 m); England’s Scafell Pike (978 m).',
-          source: WIKI_BEN_NEVIS,
-        },
+        highestPoint('GBR', 'In the Scottish Highlands: the highest mountain in the British Isles. Wales’s highest is Snowdon and England’s is Scafell Pike.'),
         {
           label: 'Lowest point',
           value: '−2.75 m',
@@ -86,13 +72,7 @@ export const geography: Geography = {
           note: 'Holme Fen, Cambridgeshire, drained peat fen whose ground level has sunk since the 1850s. The Factbook gives the Fens at −4 m.',
           source: WIKI_HOLME_FEN,
         },
-        {
-          label: 'Longest river',
-          value: 'Severn, 354 km',
-          confidence: 'estimate',
-          note: 'From the Welsh hills to the Bristol Channel. The Thames (346 km) is the longest river wholly in England.',
-          source: WIKI_SEVERN,
-        },
+        longestRiver('GBR', 'From the Welsh hills to the Bristol Channel. The Thames is the longest river wholly in England.'),
       ],
     },
     {

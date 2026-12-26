@@ -346,6 +346,50 @@ void main() {
   paint = vec4(c, solid) * max(appear, behind);
 }`;
 
+/*
+ * Inside the black hole. Nobody knows what that looks like, so this is ours: down a throat of drawn-out light, faster and
+ * faster, from ember to white to blue, until it all shrinks to a point and goes out.
+ */
+const PLUNGE_FS = `#version 300 es
+precision highp float;
+in vec2 uv; uniform vec2 lens, shift; uniform float seconds; out vec4 paint;
+float hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.17, 0.23)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+void main() {
+  float p = seconds;
+  vec2 s = (uv * 2.0 - 1.0 - shift) * lens;
+  float r = length(s) + 1e-4;
+  // How far down the throat we see here, and how far we have come
+  float deep = 0.45 / r;
+  float come = p * 1.5 + p * p * 7.0;
+  float a = atan(s.y, s.x) + deep * 0.22 + p * p * 2.5;
+  vec2 round = vec2(cos(a), sin(a));
+  float pull = mix(1.6, 0.22, smoothstep(0.1, 0.7, p));
+  float broad = noise(vec3(round * 3.0, (deep + come) * pull));
+  float fine = noise(vec3(round * 15.0, (deep + come) * pull * 1.4 + 9.0));
+  float hair = noise(vec3(round * 42.0, (deep + come) * pull * 0.8 + 20.0));
+  float light = smoothstep(0.45, 0.95, broad) * 0.55 + pow(fine, 4.0) * 1.7 + pow(hair, 7.0) * 2.6;
+  vec3 ember = mix(vec3(1.0, 0.2, 0.02), vec3(1.0, 0.6, 0.2), fine);
+  vec3 cold = mix(vec3(0.24, 0.5, 1.0), vec3(0.95, 0.98, 1.0), smoothstep(0.35, 0.9, fine));
+  vec3 c = light * mix(ember, cold, smoothstep(0.42, 0.74, p));
+  // Dark down the middle, and coming in from the edges at first
+  c *= smoothstep(0.02, 0.5, r) * smoothstep(1.3 - p * 5.0, 1.9 - p * 5.0, r + 0.25);
+  c *= 0.75 + p * 1.1;
+  // The end: everything draws in to a point
+  float end = smoothstep(0.74, 0.95, p);
+  float rim = 2.3 * (1.0 - end) * (1.0 - end);
+  c *= mix(1.0, smoothstep(rim + 0.02, rim * 0.75, r), step(0.0001, end));
+  c += vec3(0.8, 0.9, 1.0) * end * exp(-pow((r - rim) / (0.01 + rim * 0.022), 2.0)) * 1.2;
+  c *= 1.0 - smoothstep(0.93, 0.985, p);
+  c = 1.0 - exp(-c * 1.5);
+  paint = vec4(c, 1.0) * smoothstep(0.02, 0.18, p);
+}`;
+
 /** Null if this device can't draw it */
 /** `withSky` adds far stars of its own, where there are none behind it */
 export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
@@ -370,6 +414,7 @@ export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
   const points = program(STAR_VS, STAR_FS);
   const copy = program(COPY_VS, COPY_FS);
   const hole = program(COPY_VS, HOLE_FS);
+  const throat = program(COPY_VS, PLUNGE_FS);
   const dark = gl.createTexture();
   const darkFrame = gl.createFramebuffer();
   let fine: [number, number] = [1, 1];
@@ -593,6 +638,21 @@ export function makeGalaxy(canvas: HTMLCanvasElement, withSky = true) {
     },
     step,
     draw,
+    /** The fall, from 0 to 1, over whatever is drawn. `down` is how far below the screen's middle it goes */
+    plunge(p: number, down: number) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      if (p >= 0.18) gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(throat.p);
+      gl.uniform2f(throat.lens, w / h, 1);
+      gl.uniform2f(throat.shift, 0, (-down * 2) / h);
+      gl.uniform1f(throat.seconds, Math.min(1, p));
+      gl.bindVertexArray(none);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindVertexArray(null);
+    },
     get lost() {
       return gl.isContextLost();
     },

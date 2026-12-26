@@ -7,6 +7,7 @@ import { Layers, type LayersHandle } from './layers/Layers';
 import { OPENS, makeCosmos, sizeAt } from './cosmos';
 import { FAR, FULL, SWAP, type Flight } from './flight';
 import { HOLE, LENS, makeGalaxy } from './galaxy3d';
+import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
@@ -43,8 +44,8 @@ export interface SpaceViewProps {
 /** From here on the craft and buttons are up */
 const THERE = 0.94;
 const DEG = Math.PI / 180;
-/** Across the galaxy from far off we look through a long glass, which is all but flat, so it sits where the names say */
-const FLAT = Math.tan(5 * DEG);
+/** How long the fall through the black hole takes to go dark */
+const FALL_MS = 4200;
 const HOME_TILT = 20 * DEG;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 /** What can be pressed at each stop; the Earth's own are the spacecraft around it */
@@ -95,6 +96,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
   const asked = useRef<string | null>(null);
   /** A tap on the planet in the middle */
   const tapBall = useRef(() => {});
+  /** Flies to a place in our galaxy */
+  const glideTo = useRef<(id: 'sgr' | 'here') => void>(() => {});
 
   const layers = useRef<LayersHandle>(null);
 
@@ -127,8 +130,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     const cosmos = makeCosmos(cosmosAt);
     /** Our galaxy in 3D, made on the way there. Null if this device can't, and cosmos draws it flat instead */
     let galaxy: ReturnType<typeof makeGalaxy> | undefined;
-    /** How many times closer the black hole is than the galaxy around it, as a logarithm */
-    let deepest = 0;
+    const camera = new GalaxyCamera();
+    /** When the black hole took us */
+    let fell = 0;
     /** Planets and moons up close. Null if this device can't draw them */
     let balls: ReturnType<typeof makeBalls> | undefined;
     let at = EARTH;
@@ -200,8 +204,6 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       light?.resize(w, h);
       balls?.resize(w, h);
       galaxy?.resize(w, h);
-      // Close enough for the gas around the black hole to fill the view
-      deepest = Math.log(Math.max(20, (0.4 * Math.min(w, h)) / (11 * HOLE) / Math.min(w * 0.45, disc)));
       orbits.resize(w, h);
       globe?.resize(w, h);
       drawStars(starsAt, w, h, seeded(17));
@@ -258,9 +260,29 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (stop === 2 && aimedAt(PLANETS.map((p) => p.id), 16)) return 0;
       if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
       if (stop < 3) return CLOSEST[stop];
-      // In the galaxy only the black hole is somewhere to zoom into. Once on the way, zooming carries on there
-      return flight.diving || flight.magnified > 1.2 || aimedAt(['sgr'], 30) ? deepest : 0;
+      return galaxy ? camera.limit : 0;
     };
+    // At the galaxy the zoom roams freely. Only close to the Sun, and aimed at it, does it lead on to the planets
+    const onScreen = () => {
+      const edge = box.getBoundingClientRect();
+      return flight.pointer ? { x: flight.pointer.x - edge.left, y: flight.pointer.y - edge.top } : { x: w / 2, y: midY };
+    };
+    flight.homeward = () => {
+      if (!galaxy) return true;
+      const sun = spots.get('here');
+      const p = onScreen();
+      return stop === 3 && !!sun && camera.bySun(flight.closeness.goal) && Math.hypot(sun.x - p.x, sun.y - p.y) < 80;
+    };
+    flight.onZoom = (was, now) => {
+      const p = onScreen();
+      camera.zoomed(was, now, p.x, p.y);
+    };
+    flight.onTake = () => camera.hold();
+    flight.onSlide = (x, y, dx, dy) => {
+      const edge = box.getBoundingClientRect();
+      camera.slide(x - edge.left, y - edge.top, dx, dy, flight.closeness.goal);
+    };
+    glideTo.current = (id) => { if (galaxy) flight.glide(camera.glide(id)); };
     const turnTo = ({ planet, moon }: Focus, deep: number) => {
       if (planet === at.planet && moon === at.moon) return;
       const left = at.moon;
@@ -311,7 +333,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       last = now;
       choose();
       flight.tick(dt);
-      if (flight.swallowed) setSwallowed(true);
+      if (galaxy && !flight.swallowed && stop === 3 && camera.fallen(flight.closeness.now)) flight.swallowed = true;
+      if (flight.swallowed && !fell) {
+        fell = now;
+        setSwallowed(true);
+      }
       const t = flight.t;
       // Seen all the way out: that opens the higher ranks
       if (t > FAR - 0.05) explorer.recordSpace();
@@ -365,8 +391,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (galaxy?.lost) galaxy = null;
       // A little of it is made each frame on the way
       if (galaxy && deep > 1.4 && !galaxy.step() && deep > 2.3) while (!galaxy.step());
-      // Low enough there to see the galaxy from its side, and not beyond
-      if (deep > 3.4 && pitch < 0.15) pitch += (0.15 - pitch) * (1 - Math.exp(-dt / 160));
+      // There the galaxy can be seen from its side and from below, but nothing else can
+      if (Math.abs(deep - 3) > 0.4 && pitch < 0.15) pitch += (0.15 - pitch) * (1 - Math.exp(-dt / 160));
 
       const unit = disc + (ball - disc) * smooth(ramp(4, 5, deep));
       const tall = deep < 0.5 ? radius * 1.42 : deep > 5.5 ? unit * 0.6 : unit * 0.9;
@@ -406,24 +432,32 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         balls?.resize(w, h);
         balls?.load(WORLDS.earth.moons[0]);
       }
+      if (deep < 2.02 || deep > 3.98) camera.reset();
+      camera.frame(w, h, midY, disc, yaw, pitch);
+      camera.tick(dt, flight.still);
       if (beyond) {
         const drawn = cosmos.draw({
           w, h, x: w / 2, y: midY, unit: unit * lens, earth: radius * lens, lens, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
-          solid: !!galaxy,
+          solid: !!galaxy, pan: camera.at,
         });
         ({ spots, earth } = drawn);
         if (deep < 2.62) balls?.draw(drawn.shapes);
         const g = drawn.galaxy;
         galaxyAt.style.visibility = g && g.shown > 0 ? 'visible' : 'hidden';
         if (galaxy && g && g.shown > 0) {
-          // Diving in, the view widens to take in the hole and the sky around it
-          const dive = stop === 3 ? smooth(ramp(0, 0.6, Math.log(lens) / deepest)) : 0;
-          const glass = FLAT + (LENS - FLAT) * dive;
           galaxyAt.style.opacity = String(g.shown);
-          galaxy.draw({ at: [0, 0, 0], far: h / 2 / glass / g.size, yaw, pitch, lens: glass, shift: [g.x - w / 2, g.y - h / 2] }, seconds);
-          // Its name makes way for the thing itself
-          const sgr = spots.get('sgr');
-          if (sgr) sgr.hidden = dive > 0.3;
+          const gone = fell ? (now - fell) / FALL_MS : 0;
+          // Going in: the last stretch to the edge of the hole
+          const size = g.size * (1 + 2 * smooth(ramp(0, 0.2, gone)));
+          if (gone < 0.2) galaxy.draw({ at: g.at, far: h / 2 / LENS / size, yaw, pitch, shift: deep > 3 ? [g.x - w / 2, g.y - h / 2] : [0, midY - h / 2] }, seconds);
+          if (fell) galaxy.plunge(flight.still ? 1 : gone, (midY - h / 2) * (1 - ramp(0, 0.3, gone)));
+          if (stop === 3 && Math.abs(deep - 3) < 0.05) {
+            for (const p of LEVELS[3].places) {
+              const at = camera.spot(p.at, g.size);
+              // The black hole's name makes way for the thing itself
+              spots.set(p.id, { x: at?.x ?? 0, y: at?.y ?? 0, hidden: !at || !!fell || (p.id === 'sgr' && 11 * HOLE * g.size > 16) });
+            }
+          }
         }
       } else galaxyAt.style.visibility = 'hidden';
       globeAt.style.opacity = String(earth.shown);
@@ -527,7 +561,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
         nearPitch = upTo(nearPitch + dy);
       } else if (!near) {
         yaw += (e.clientX - drag.x) / disc;
-        pitch = Math.max(stop === 3 ? 0.04 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
+        pitch = Math.max(stop === 3 && galaxy ? -1.5 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
       }
       drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
       drag.x = e.clientX;
@@ -607,7 +641,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level === 1 && LEDGERS.has(id)) fly(id, null);
     else if (!level && LEDGERS.has(id)) setLedger(id);
-    else if (level === 3 && id === 'sgr') { setPicked(id); flight.dive(); }
+    else if (level === 3 && (id === 'sgr' || id === 'here') && picked !== id) { setPicked(id); glideTo.current(id); }
     else setPicked(picked === id ? null : id);
   };
   useEffect(() => {

@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -49,13 +51,7 @@ export const geography: Geography = {
           note: 'Neum\'s waters are enclosed by Croatia\'s, so the claim is very small. The Factbook gives no maritime claims.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,386 m',
-          confidence: 'official',
-          note: 'Maglić, on the border with Montenegro, in Sutjeska National Park.',
-          source: FACTBOOK,
-        },
+        highestPoint('BIH', 'On the border with Montenegro, in Sutjeska National Park.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -63,13 +59,7 @@ export const geography: Geography = {
           note: 'The Adriatic Sea at Neum. The lowest inland point lies on the Sava in the far north.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Sava, 945 km',
-          confidence: 'estimate',
-          note: 'Total length of the Sava, which forms the northern border for about 330 km. The longest river wholly in the country is the Bosna, about 270 km. The Neretva, Drina, Una and Vrbas are the other main rivers.',
-          source: WIKI_GEOGRAPHY,
-        },
+        longestRiver('BIH', 'Whole river; it forms the northern border. The longest river wholly in the country is the Bosna.'),
       ],
     },
     {

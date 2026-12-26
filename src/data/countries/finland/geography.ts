@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -57,13 +59,7 @@ export const geography: Geography = {
           note: 'A 12-mile territorial sea (3 miles in the Gulf of Finland) and a fishing zone reaching the lines shared with Sweden, Estonia and Russia.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '1,328 m',
-          confidence: 'official',
-          note: 'Halti, on the Norwegian border in Lapland. The highest point wholly in Finland is Ridnitšohkka, 1,316 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('FIN', 'A point on the side of Halti in Lapland, whose summit is in Norway.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -71,13 +67,7 @@ export const geography: Geography = {
           note: 'The Baltic Sea. The land is still rising from the sea by about 0.8 cm a year in the north-west, a rebound since the Ice Age.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Kemijoki, 550 km',
-          confidence: 'estimate',
-          note: 'Rises in Lapland and flows into the Gulf of Bothnia at Kemi. Finland\'s many rivers are short, since its lakes drain slowly.',
-          source: WIKI_GEOGRAPHY,
-        },
+        longestRiver('FIN', 'Rises in Lapland and flows into the Gulf of Bothnia at Kemi.'),
       ],
     },
     {

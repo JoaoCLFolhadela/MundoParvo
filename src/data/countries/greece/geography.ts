@@ -1,13 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Greece',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json',
-};
-const WIKI_GEO: Source = {
-  name: 'Wikipedia: Geography of Greece',
-  url: 'https://en.wikipedia.org/wiki/Geography_of_Greece',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Greece (downtown Athens, 1991–2020 normals from the Hellenic National Meteorological Service)',
@@ -57,13 +55,7 @@ export const geography: Geography = {
           note: 'Area of the exclusive economic zone in the Marine Regions dataset, nearly four times the land area. Greece claims a 6-nautical-mile territorial sea, and its EEZ limits with Turkey and Libya are disputed.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '2,917 m',
-          confidence: 'official',
-          note: 'Mytikas on Mount Olympus, in the myths the home of the twelve gods.',
-          source: FACTBOOK,
-        },
+        highestPoint('GRC', 'On Mount Olympus, in the myths the home of the twelve gods.'),
         {
           label: 'Lowest point',
           value: '0 m',
@@ -71,13 +63,7 @@ export const geography: Geography = {
           note: 'The Mediterranean Sea.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Haliacmon, 297 km',
-          confidence: 'estimate',
-          note: 'Flows from the Pindus to the Thermaic Gulf near Thessaloniki, the longest river wholly inside Greece. The Evros (Maritsa) is 480 km in all, but it runs through Bulgaria and forms the border with Turkey.',
-          source: WIKI_GEO,
-        },
+        longestRiver('GRC', 'Also called the Evros, it forms the border with Turkey. The longest river wholly inside Greece is the Haliacmon.'),
       ],
     },
     {

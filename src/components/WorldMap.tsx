@@ -1063,8 +1063,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     if (!svg || !behaviour) return;
     const [x, y] = projection([lon, lat])!;
     const over = (k: number) => zoomIdentity.translate(WIDTH / 2, HEIGHT / 2).scale(k).translate(-x, -y);
-    select(svg).call(behaviour.transform, over(24));
-    select(svg).transition().duration(1800).call(behaviour.transform, over(10));
+    select(svg).call(behaviour.transform, over(60));
+    select(svg).transition().duration(2800).call(behaviour.transform, over(10));
     setThrownOver(name);
   }, [projection]);
   useEffect(() => {
@@ -1378,6 +1378,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
       <SpaceGate svgRef={svgRef} viewRef={viewRef} mapCentre={-projection.rotate()[0]} night={night} atEdge={atEdge} onLeaving={onLeaving} onAway={onAway} onThrown={onThrown} />
       {keepGoing && !inSpace && <p className="keep-going" role="status">Keep going, there is more out there</p>}
+      {thrownOver && !inSpace && <div className="thrown-out" aria-hidden />}
       {thrownOver && !inSpace && <p className="keep-going" role="status">You landed over {thrownOver}</p>}
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>

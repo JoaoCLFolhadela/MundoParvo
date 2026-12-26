@@ -1,5 +1,7 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Belgium',
@@ -66,13 +68,7 @@ export const geography: Geography = {
           note: 'Belgian part of the North Sea, with a 12-mile territorial sea and a shelf shared by median lines with neighbours. One of the smallest zones in the EU, yet crowded with wind farms and shipping lanes.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '694 m',
-          confidence: 'estimate',
-          note: 'Signal de Botrange in the High Fens (Hautes Fagnes), near Eupen. Some sources give 695 m.',
-          source: FACTBOOK,
-        },
+        highestPoint('BEL', 'In the High Fens (Hautes Fagnes), near Eupen.'),
         {
           label: 'Lowest point',
           value: '−3 m',
@@ -80,13 +76,7 @@ export const geography: Geography = {
           note: 'De Moeren polder, near the French border. The Factbook gives 0 m at the North Sea.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Longest river',
-          value: 'Meuse, 925 km',
-          confidence: 'estimate',
-          note: 'Total length from France to the Dutch delta; only 183 km runs through Belgium. The Scheldt is 350 km in all, 200 km in Belgium, so it is the longer of the two inside the country. Antwerp lies on the Scheldt.',
-          source: WIKI_GEO,
-        },
+        longestRiver('BEL', 'Whole river, from France to the Dutch delta. Inside Belgium the Scheldt, with Antwerp on it, runs slightly further.'),
       ],
     },
     {

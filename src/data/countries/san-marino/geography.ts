@@ -1,5 +1,6 @@
 import type { Geography, Source, Stat } from '../../types';
 import { shared } from './shared';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition), San Marino',
@@ -21,7 +22,7 @@ export const geography: Geography = {
         { label: 'Land border', value: '37 km', confidence: 'estimate', note: 'Some sources give 39 km.', source: FACTBOOK },
         { label: 'Coastline', value: '0 km', confidence: 'official', note: 'Landlocked.', source: FACTBOOK },
         { label: 'Sea zone', value: 'None', confidence: 'official', note: 'No coast, so no maritime claim.', source: FACTBOOK },
-        { label: 'Highest point', value: '739 m', confidence: 'official', note: 'Monte Titano.', source: FACTBOOK },
+        highestPoint('SMR'),
         { label: 'Lowest point', value: '55 m', confidence: 'official', note: 'The Ausa stream.', source: FACTBOOK },
         none('Longest river', 'Only short streams: the Ausa, the Marano and the San Marino. No reliable length inside the country was found.'),
       ],

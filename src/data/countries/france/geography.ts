@@ -1,19 +1,11 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
+import { longestRiver } from '../../rivers';
+import { highestPoint } from '../../peaks';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), France: Geography',
   url: 'https://www.cia.gov/the-world-factbook/countries/france/#geography',
-};
-
-const WIKI_RIVERS: Source = {
-  name: 'Wikipedia: List of rivers of France',
-  url: 'https://en.wikipedia.org/wiki/List_of_rivers_of_France',
-};
-
-const WIKI_MONT_BLANC: Source = {
-  name: 'Wikipedia: Mont Blanc (measurement of the summit)',
-  url: 'https://en.wikipedia.org/wiki/Mont_Blanc',
 };
 
 const METEO_RECORD: Source = {
@@ -77,13 +69,7 @@ export const geography: Geography = {
           note: 'About 97% of it is around the overseas territories (Polynesia, New Caledonia, the Indian Ocean islands). The second largest in the world.',
           source: { name: 'Marine Regions, Maritime Boundaries v11 (Flanders Marine Institute)', url: 'https://www.marineregions.org/' },
         },
-        {
-          label: 'Highest point',
-          value: '4,806 m',
-          confidence: 'estimate',
-          note: 'Mont Blanc, on the Italian border. The ice cap changes with the snow, so the summit has been measured between 4,805 and 4,810 m (the Factbook gives 4,810 m); the rock beneath is 4,792 m. Disputed between France and Italy.',
-          source: WIKI_MONT_BLANC,
-        },
+        highestPoint('FRA', 'On the Italian border. The height of the ice cap changes with the snow. The summit is disputed between France and Italy.'),
         {
           label: 'Lowest point',
           value: '−2 m',
@@ -91,13 +77,7 @@ export const geography: Geography = {
           note: 'Rhône delta, in the Camargue.',
           source: FACTBOOK,
         },
-        {
-          label: 'Longest river',
-          value: 'Loire, 1,006 km',
-          confidence: 'estimate',
-          note: 'The longest river wholly in France, from the Massif Central to the Atlantic. Next: the Seine (777 km), the Garonne and the Rhône. The Rhine and the Meuse are shared with neighbours.',
-          source: WIKI_RIVERS,
-        },
+        longestRiver('FRA', 'Whole river; it forms part of the border with Germany. The longest river wholly in France is the Loire.'),
       ],
     },
     {
