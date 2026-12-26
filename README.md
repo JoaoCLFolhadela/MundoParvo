@@ -135,6 +135,14 @@ Exceptions (Dec 2026):
   They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
 - GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
 
+### EU lines
+
+Trends shows the EU-27 as published wherever a source gives a full series. Where none does, `npm run trends`
+works it out from the 27 countries: murder rate, happiness and corruption weighted by people, rainfall and
+temperature by land area. All 27 count in every year (a missing one is read from its nearest years), and a year
+measured for under 90% of the weight is left out. The rich-poor gap and minimum wage have no EU line: an average
+of national gaps misses the gaps between countries, and several countries have no national minimum wage.
+
 ### Adding a country
 
 1. Copy `src/data/countries/portugal/` to `<country>/` and fill in each section file.
