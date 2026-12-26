@@ -1944,7 +1944,18 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .intro-backdrop { z-index: 35; }
 .intro-window { max-height: calc(100dvh - 20px); }
 .intro-head { margin: 0; display: grid; place-items: center; flex: none; padding: 1.1rem 3rem; background: linear-gradient(180deg, var(--wood-light), var(--wood) 55%, var(--wood-dark)); border-bottom: 3px solid var(--bronze-dark); }
-.intro-head img { width: min(280px, 100%); height: auto; }
+.intro-head svg { width: min(280px, 100%); height: auto; }
+/* Sunrise, once: the Sun comes round the Earth and lights each half of the name, then laps on as in the bar */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-head .ws { animation: intro-orbit 2.2s cubic-bezier(.45,0,.25,1) both, wt 360s steps(720) 2.2s infinite; }
+  .intro-head circle[fill="url(#wf)"] { transform-box: fill-box; transform-origin: center; animation: intro-flare 0.9s ease-in-out 1.7s; }
+  .intro-head svg > circle:first-of-type { animation: fade 1.6s ease-in both; }
+  .intro-head path[fill^="url(#wl"] { animation: intro-lit 0.8s ease-out 0.7s both; }
+  .intro-head path[fill^="url(#wl"]:last-of-type { animation-delay: 1.5s; }
+}
+@keyframes intro-orbit { from { transform: rotate(-300deg); opacity: 0; } 25% { opacity: 1; } to { transform: rotate(0); } }
+@keyframes intro-flare { 50% { transform: scale(1.5); } }
+@keyframes intro-lit { from { opacity: 0.1; } }
 .intro-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; line-height: 1.3; }
 .intro-body > * { flex: none; }
 .intro-lede { margin: 0; text-align: center; font-size: 1.15rem; }
@@ -1956,7 +1967,7 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .intro-body li .medal { justify-self: center; font-size: 46px; }
 @media (max-height: 640px) {
   .intro-head { padding-block: 0.7rem; }
-  .intro-head img { width: 200px; }
+  .intro-head svg { width: 200px; }
   .intro-body { padding-block: 0.7rem; gap: 0.6rem; font-size: 0.92rem; }
   .intro-lede { font-size: 1rem; }
   .intro-body li { padding-block: 0.4rem; }
