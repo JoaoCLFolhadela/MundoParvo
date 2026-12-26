@@ -196,7 +196,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     /** How far the night lights have come on, 0–1 */
     let dusk = mapNight ? 1 : 0;
     /** How strongly each look of the Earth shows, each 0–1 */
-    const paints = { natural: mapNight ? 0 : 1, clouds: 0, daynight: 0 };
+    const paints = { natural: mapNight ? 0 : 1, clouds: 0, daynight: 0, seasons: 0 };
     /** How far the Earth is drawn back, as last drawn (1 not at all) */
     let drawnBack = 1;
     /** The map below has its night lights on: always, once we have been out here */
@@ -534,7 +534,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         const size = (1 + 0.7 * (1 - ramp(SWAP, 0.98, t)) ** 2) * earth.size * fit * lens;
         const look = layers.current?.look ?? (mapNight ? 'night' : 'natural');
         const lamps = look === 'night';
-        for (const id of ['natural', 'clouds', 'daynight'] as const) {
+        for (const id of ['natural', 'clouds', 'daynight', 'seasons'] as const) {
           const goal = look === id ? 1 : 0;
           paints[id] += (goal - paints[id]) * (flight.still ? 1 : 1 - Math.exp(-dt / 220));
           if (Math.abs(goal - paints[id]) < 0.005) paints[id] = goal;
@@ -552,6 +552,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           natural: paints.natural * painted,
           clouds: paints.clouds * painted,
           daynight: paints.daynight * painted,
+          seasons: paints.seasons * painted,
+          month: layers.current?.month(dt) ?? 0,
           radius: radius * size,
           halfWidth: flat.half * 0.86 * size,
           x: flat.x * (1 - fold) + earth.x - w / 2,
