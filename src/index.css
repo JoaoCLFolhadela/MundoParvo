@@ -242,6 +242,12 @@ button { font: inherit; cursor: pointer; }
 .dot-grade .seal::after { opacity: 1; }
 /* Pointing at a dot shows its own card, not the row's description too */
 .tip:has(.seal:hover) > .tip-pop { display: none; }
+/* A stat's name that explains itself (Term): a faint dotted line says it can be pressed */
+.term { cursor: help; text-decoration: underline dotted rgba(107,42,29,0.35); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+.term:hover, .term.on { color: #6b2a1d; text-decoration-color: currentColor; }
+/* In a tile a tap opens the tile, so on touch screens the definition is read inside it */
+.tile-def { display: none; margin: 0; padding: 0 0.6rem 0.4rem; font-size: 0.85rem; line-height: 1.3; text-align: left; color: var(--ink-soft); }
+@media (hover: none) { .tile-def { display: block; } .realm-parts .tile-def { padding-inline: 0; } .tile-label .term { text-decoration: none; } }
 .seal-official { --dot: var(--official); }
 .seal-computed { --dot: var(--computed); }
 .seal-estimate { --dot: var(--estimate); }

@@ -81,6 +81,7 @@ Pressing the ISS at the Earth opens `IssStation.tsx` (loaded on demand with Thre
 - Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
 - Sources show in the Sources view or Settings, not inline, unless the data licence requires it.
 - Unverified rankings are hidden (`ranking.hidden`), not shown.
+- A stat's one-line definition lives in `data/definitions.ts`, keyed by the row's name, and shows from that name (`components/Term.tsx`) in the ledger, overview and Trends. A new row gets one unless the name says it all.
 - Don't repeat a figure or phrase that is already nearby. Keep it simple: extra depth is opt-in.
 - Original art only; grand-strategy atlas look, not a tech site. It must work on a phone.
 

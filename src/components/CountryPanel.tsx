@@ -19,6 +19,8 @@ import { mustCredit } from '../data/photoCredit';
 import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { Tip } from './Tip';
+import { Term } from './Term';
+import { DEFINITIONS, definitionOf } from '../data/definitions';
 import { hasFigure } from '../data/microstates';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
@@ -68,7 +70,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
         /* A row with no figure has no source to grade */
         : stat.value === 'No comparable figure' ? <span aria-hidden />
         : <SourceDot c={stat.confidence} label={stat.label} />}
-      <span className="stat-label">{stat.label}</span>
+      <span className="stat-label"><Term text={DEFINITIONS[stat.label]}>{stat.label}</Term></span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
     </div>
   );
@@ -105,7 +107,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className="share">
-      <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
+      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
@@ -158,7 +160,7 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   return (
     <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`}>
       {side ? (
-        <div className="share-title"><SourceDot c={bar.confidence} /> {bar.title}</div>
+        <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       ) : (
         <button className="share-title" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <SourceDot c={bar.confidence} /> {bar.title}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span>
@@ -734,7 +736,7 @@ function GeographyView({ country }: { country: CountryProfile }) {
 const km2 = (n: number) => `${Math.round(n).toLocaleString('en')} km²`;
 
 /** Overview card for land and sea zone together; opening it shows each part with its own rank. The parts add up to the total. */
-function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?: Stat; name: string; open: boolean; onToggle: () => void }) {
+function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat; open: boolean; onToggle: () => void }) {
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
   const zones = useSeaZones();
@@ -749,7 +751,7 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
-        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className="tile-label"><Term text={DEFINITIONS.Realm} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className="tile-value">{value}</span>
           {realm && <RankLaurel rank={realm.rank} of={realm.of} />}
@@ -757,10 +759,11 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
       </button>
       {open && realm && land !== undefined && (
         <dl className="realm-parts">
+          <p className="tile-def">{DEFINITIONS.Realm}</p>
           <div><dt>Land</dt><dd>{km2(land)}</dd><RankTag indicator="area" /></div>
           {realm.overseas > 0 && <div><dt>Territories</dt><dd>{km2(realm.overseas)}</dd></div>}
-          <div title={isLandlocked(iso3) ? undefined : `The sea up to 200 nautical miles off its coasts, where ${name} alone may fish, drill and mine`}>
-            <dt>Sea zone</dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
+          <div>
+            <dt><Term text={DEFINITIONS['Sea zone']}>Sea zone</Term></dt><dd>{isLandlocked(iso3) ? 'None, landlocked' : km2(realm.sea)}</dd>
             {sea && <RankLaurel rank={sea.rank} of={sea.of} />}
           </div>
           {/* Where the land is the whole realm, its own row has the figure already */}
@@ -812,15 +815,17 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const value = stat ? convertText(stat.value, money) : last && ind ? formatValue(last[1], ind.unit, false, money) : '–';
   const change = ind ? changeText(series, ind.unit) : null;
   const short = roundFigure(k, brief(value));
+  const definition = definitionOf(k, label);
   return (
     <div className={`tile${open ? ' active' : ''}`}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
-        <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
+        <span className="tile-label"><Term text={definition} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className={`tile-value${short.length > 14 ? ' long' : ''}`}>{short}</span>
           {ind && <RankTag indicator={k} />}
         </span>
       </button>
+      {open && definition && <p className="tile-def">{definition}</p>}
       {open && ind && (
         <div className="tile-more">
           <Sparkline points={series.slice(-15)} color="#a3321f" stretch />
@@ -859,7 +864,7 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
               open: open === o.key, onToggle: () => setOpen(open === o.key ? null : o.key),
             };
             return o.key === 'area'
-              ? <RealmCard key={o.key} name={country.name} {...card} />
+              ? <RealmCard key={o.key} {...card} />
               : <OverviewCard key={o.key} k={o.key} {...card} />;
           })}
         </div>
