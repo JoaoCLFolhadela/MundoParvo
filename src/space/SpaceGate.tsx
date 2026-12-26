@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
-import { Flight } from './flight';
+import { Flight, PAUSE_MS } from './flight';
 import type { SpaceViewProps } from './SpaceView';
 import type { Landing } from './Swallowed';
-
-/** A scroll that was zooming the map must pause this long before it can start leaving the Earth */
-const PAUSE_MS = 250;
 
 interface Props {
   svgRef: RefObject<SVGSVGElement | null>;
@@ -45,12 +42,16 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
     if (!frame) return;
     let lastWheel = 0;
     let gap = 0;
+    /** These two fingers were zooming the map before they reached its edge */
+    let fromMap = false;
     let mid = { x: 0, y: 0 };
     const between = (e: TouchEvent) => ({ x: (e.touches[0].clientX + e.touches[1].clientX) / 2, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 });
     const onMap = (e: Event) => svgRef.current?.contains(e.target as Node) ?? false;
 
-    const push = (d: number, x: number, y: number) => {
+    /** `ranOn`: the zoom that starts the trip was already zooming the map */
+    const push = (d: number, x: number, y: number, ranOn = false) => {
       if (broken.current) return;
+      const leaving = !flight.current;
       if (!flight.current) {
         const f = new Flight();
         flight.current = f;
@@ -63,28 +64,32 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
         });
       }
       flight.current.push(d, x, y);
+      if (leaving && ranOn) flight.current.carried = true;
     };
 
     const onWheel = (e: WheelEvent) => {
       // The ledger and the layer list scroll and the station zooms; none of them flies
       if ((e.target as Element).closest?.('.space-ledger, .space-pop, .iss-stage')) return;
       const away = flight.current;
+      let ranOn = false;
       if (!away) {
         if (!onMap(e)) return;
-        const waited = e.timeStamp - lastWheel > PAUSE_MS;
-        if (!atEdge() || !waited) { lastWheel = e.timeStamp; return; }
-        if (e.deltaY <= 0) return;
+        // One scroll zooms the map out and, without stopping, carries on into space
+        ranOn = e.timeStamp - lastWheel <= PAUSE_MS;
+        lastWheel = e.timeStamp;
+        if (!atEdge() || e.deltaY <= 0) return;
       } else if (!onMap(e) && !slot.current!.contains(e.target as Node)) return;
       e.preventDefault();
       e.stopPropagation();
       const px = e.deltaMode ? e.deltaY * 30 : e.deltaY;
-      push(e.ctrlKey ? px * 0.006 : Math.max(-80, Math.min(80, px)) * 0.0005, e.clientX, e.clientY);
+      push(e.ctrlKey ? px * 0.006 : Math.max(-80, Math.min(80, px)) * 0.0005, e.clientX, e.clientY, ranOn);
     };
 
     const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
     const onTouchStart = (e: TouchEvent) => {
       if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) { gap = 0; return; }
-      gap = e.touches.length === 2 && (flight.current || (onMap(e) && atEdge())) ? spread(e) : 0;
+      gap = e.touches.length === 2 && (flight.current || onMap(e)) ? spread(e) : 0;
+      fromMap = false;
       if (gap) mid = between(e);
       if (!flight.current) return;
       const on = e.target as Node;
@@ -98,13 +103,13 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
       const d = Math.log(gap / now) * 0.28;
       if (!flight.current) {
         // Fingers apart is an ordinary zoom in: that is the map's own business
-        if (d <= 0 || !atEdge()) { gap = now; return; }
+        if (d <= 0 || !atEdge()) { fromMap ||= !atEdge(); gap = now; return; }
         // A few pixels of wobble while resting two fingers doesn't count
         if (gap - now < 8) return;
       }
       gap = now;
       const at = between(e);
-      push(d, at.x, at.y);
+      push(d, at.x, at.y, fromMap);
       flight.current?.slide(at.x, at.y, at.x - mid.x, at.y - mid.y);
       mid = at;
       if (flight.current) flight.current.touching = true;
