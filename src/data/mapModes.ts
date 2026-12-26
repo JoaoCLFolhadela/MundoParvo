@@ -21,8 +21,8 @@ export interface LayerCategory {
 
 export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'land', label: 'Land', icon: 'land' },
-  { id: 'people', label: 'People', icon: 'people' },
-  { id: 'faith', label: 'Faith and society', short: 'Faith', icon: 'faith' },
+  { id: 'people', label: 'Society', icon: 'people' },
+  { id: 'faith', label: 'Faith', icon: 'faith' },
   { id: 'economy', label: 'Economy', icon: 'economy' },
   { id: 'energy', label: 'Energy', icon: 'energy' },
   { id: 'military', label: 'Military and power', short: 'Military', icon: 'military' },
@@ -58,13 +58,21 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
   { id: 'density', label: 'Where people live', category: 'people', icon: 'dots' },
-  { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
+  { id: 'medianAge', label: 'Median age', category: 'people', icon: 'cake' },
   { id: 'fertility', label: 'Births per woman', category: 'people', icon: 'cradle' },
-  { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
-  { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
+  { id: 'lifeExpectancy', label: 'Life expectancy', category: 'people', icon: 'hourglass' },
+  { id: 'height', label: 'Men’s height', category: 'people', icon: 'ruler' },
+  { id: 'obesity', label: 'Obesity', category: 'people', icon: 'tape' },
+  { id: 'tobacco', label: 'Tobacco use', category: 'people', icon: 'pipe' },
   { id: 'health', label: 'Health spending', category: 'people', icon: 'mortar' },
   { id: 'education', label: 'Education spending', category: 'people', icon: 'book' },
+  { id: 'hdi', label: 'Human development', category: 'people', icon: 'temple' },
+  { id: 'happiness', label: 'Happiness', category: 'people', icon: 'sun' },
   { id: 'murder', label: 'Murder rate', category: 'people', icon: 'dagger' },
+  { id: 'democracy', label: 'Democracy', category: 'people', icon: 'ballot' },
+  { id: 'womenParliament', label: 'Women in parliament', category: 'people', icon: 'chamber' },
+  { id: 'samesex', label: 'Same-sex marriage', category: 'people', icon: 'rings' },
+  { id: 'deathPenalty', label: 'Death penalty', category: 'people', icon: 'gavel' },
 
   { id: 'gdp', label: 'GDP', category: 'economy', icon: 'bars' },
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
@@ -75,10 +83,10 @@ export const MAP_MODES: MapMode[] = [
   { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'seal', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
   { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'scales' },
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
+  { id: 'hours', label: 'Hours worked', category: 'economy', icon: 'anvil' },
+  { id: 'tourists', label: 'Tourists', category: 'economy', icon: 'suitcase' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
-  { id: 'samesex', label: 'Same-sex marriage', category: 'faith', icon: 'rings' },
-  { id: 'deathPenalty', label: 'Death penalty', category: 'faith', icon: 'gavel' },
   { id: 'religiousFreedom', label: 'Religious freedom', category: 'faith', icon: 'dove' },
   { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },
@@ -98,6 +106,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
 
   { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'parvo' },
+  { id: 'meat', icon: 'drumstick', label: 'Meat eaten', category: 'parvo' },
   { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'parvo' },
   { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo' },
   { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo' },
@@ -185,7 +194,8 @@ export function glance(data: IndicatorData, key: string, iso3: string, uncounted
   // Every country's latest figure, as in the ledger's rank
   const all = trivia
     ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q ? [{ iso, v: q[1] }] : []; })
-    : latestValues(data, key);
+    // A layer made from two series (CO2 in all, spending per capita) is not among the data's own
+    : latestValues({ ...data, indicators: { ...data.indicators, [key]: ind } }, key);
   for (const { iso, v } of all) {
     if (uncounted.has(iso)) continue;
     if (trivia && v === 0) continue;

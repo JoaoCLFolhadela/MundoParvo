@@ -37,10 +37,11 @@ function Delta({ points, unit }: { points: Point[]; unit: string }) {
   const sign = diff >= 0 ? '+' : '−';
   const abs = Math.abs(diff);
   // Percent change only makes sense between two positive amounts (net migration can cross zero)
-  const amount = unit === 'eur' || unit === 'count' || unit === 'km2' || unit === 'twh' || unit === 'kwh' || unit === 'kcal' || unit === 'mm';
+  const amount = unit === 'eur' || unit === 'count' || unit === 'km2' || unit === 'twh' || unit === 'kwh' || unit === 'kcal' || unit === 'mm' || unit === 'hours';
   const rel = unit === 'index' ? `${sign}${abs.toFixed(3)}`
     : unit === 'score' ? `${sign}${abs.toFixed(2)}`
     : unit === 'years' ? `${sign}${abs.toFixed(1)} yrs`
+    : unit === 'kgPerPerson' ? `${sign}${abs.toFixed(1)} kg`
     : unit === 'celsius' ? `${sign}${abs.toFixed(1)} °C`
     : !amount ? `${sign}${abs.toFixed(1)}${unit === 'number' ? '' : ' pts'}`
     : then > 0 && last[1] > 0 ? `${sign}${((abs / then) * 100).toFixed(0)}%`

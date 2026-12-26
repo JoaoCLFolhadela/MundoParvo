@@ -774,6 +774,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 :where(.layer-pop) .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
 
+/* About eight rows on a laptop or tablet, the half row showing there is more */
+@media (min-width: 701px) {
+  .layer-pop .mode-buttons { max-height: min(calc(var(--row) * 8.5), 48vh); }
+}
+
 .mode-key {
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
   display: flex; flex-direction: column; gap: 7px; padding: 10px 13px; border-radius: 8px;
@@ -1193,10 +1198,10 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .mode-key .pair-key { grid-template-columns: 1fr var(--square) 1fr; row-gap: 1px; }
   .mode-key .pair-square { height: var(--square); }
 
-  /* The list takes the width of the screen and lays its layers two abreast, so none hides below a fold */
+  /* The list takes the width of the screen and scrolls in one column */
   .layer-pop { width: 100%; padding: 8px 10px 10px; }
   .layer-pop .list-tabs button { min-height: 40px; }
-  .layer-pop .mode-buttons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; max-height: 46dvh; mask-image: none; }
+  .layer-pop .mode-buttons { max-height: min(46dvh, calc(44px * 8.5)); }
   .layer-pop .mode-buttons button { height: 44px; min-width: 0; padding: 0 6px; gap: 8px; white-space: normal; line-height: 1.1; font-size: 0.72rem; border-bottom: 1px dotted rgba(90,70,50,0.45); border-radius: 0; }
   .key-actions .amount-switch { margin: 0; }
   .mode-key .faith-legend { flex-wrap: wrap; }

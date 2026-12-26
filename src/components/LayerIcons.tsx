@@ -26,6 +26,80 @@ const ICONS = {
       <circle cx="12" cy="9.2" r="2.8" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
+  // A birthday cake with one candle
+  cake: (
+    <>
+      <path d="M12 2.6c1 1.2 1.4 2 1.4 2.700a1.400 1.4 0 0 1-2.800 0c0-.7.4-1.500 1.400-2.700z" />
+      <path d="M11.2 7.6h1.6v3.400h-1.6z" />
+      <path d="M4.6 12.2h14.800v3c-1.2 0-1.800 1.100-3 1.100s-1.400-1.100-2.2-1.100-1.1 1.100-2.200 1.1-1.4-1.1-2.2-1.1-1 1.100-2.200 1.100-1.800-1.100-3-1.100z" />
+      <path d="M4.6 17.4c1.2.4 2 .6 3 .6s1.400-1 2.200-1 1.100 1 2.200 1 1.400-1 2.2-1 1.200 1 2.200 1 1.8-.2 3-.6v3.800H4.6z" />
+    </>
+  ),
+  // A tailor's tape, rolled, with its end pulled out
+  tape: (
+    <>
+      <circle cx="10" cy="11" r="7.4" />
+      <circle cx="10" cy="11" r="2.4" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M10 15.400h12v4.600H10z" />
+      <path d="M13 15.6v2.2M16 15.6v2.200M19 15.600v2.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.1" />
+    </>
+  ),
+  // A smoker's pipe and a curl of smoke
+  pipe: (
+    <>
+      <path d="M2.4 10.6h7.200v5.200a3.6 3.600 0 0 1-7.2 0z" />
+      <path d="M9 15c3 1.600 6 .6 8-1.400l4.600.200v2.600l-3.4.1c-2.800 3-6.400 3.700-9.8 2z" />
+      <path d="M6 8.4c-2-1.600 1.6-2.800 0-4.6M10.2 8.4c-1.4-1.2 1-2.200 0-3.4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </>
+  ),
+  // A measuring rod
+  ruler: (
+    <>
+      <path d="M7.4 2h9.200v20H7.4z" />
+      <path d="M7.4 5.400h4M7.4 8.700h2.600M7.4 12h4M7.400 15.300h2.6M7.400 18.600h4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" />
+    </>
+  ),
+  // A smith's anvil
+  anvil: (
+    <>
+      <path d="M7.6 6.400h14v2.200c-2.6.4-4 1.800-4.6 3.800h-6.400c-.400-2-3.4-3.200-8.200-3.400V7.4z" />
+      <path d="M11.600 13h4.800l.6 3.600 2.4 2v2H8.600v-2l2.400-2z" />
+    </>
+  ),
+  // A traveller's case with its handle and straps
+  suitcase: (
+    <>
+      <path d="M8.600 7V4.800c0-.8.600-1.400 1.400-1.4h4c.8 0 1.400.6 1.4 1.4V7" fill="none" stroke="currentColor" strokeWidth="1.700" />
+      <path d="M2.600 7.400h18.800v13H2.600z" />
+      <path d="M7.400 7.400v13M16.600 7.400v13" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.300" />
+    </>
+  ),
+  // A voting paper going into its box
+  ballot: (
+    <>
+      <path d="M8 2.400h8v8.800H8z" />
+      <path d="m9.800 6.400 1.600 1.600 3-3.2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.3" />
+      <path d="M3 12.400h18v9.200H3z" />
+      <path d="M6.400 12.600h11.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.600" />
+    </>
+  ),
+  // A half-round chamber of seats
+  chamber: (
+    <>
+      {[[3, 18], [4.6, 12.400], [8.4, 8.600], [13.6, 7.4], [18.2, 9.800], [20.600, 14], [21, 18], [8, 17.600], [9.800, 14], [14.200, 14], [16, 17.600]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.900" />
+      ))}
+    </>
+  ),
+  // A leg of meat on the bone
+  drumstick: (
+    <>
+      <path d="M13.800 2.600c4.200 0 7.600 3.200 7.600 7.200 0 4.6-4 7-8 6.400l-2.200 2.200-4.600-4.6 2.200-2.200c-.6-4.4 1-9 5-9z" />
+      <path d="m8.800 16-3.2 3.200" fill="none" stroke="currentColor" strokeWidth="2.400" />
+      <circle cx="3.800" cy="18.600" r="1.900" />
+      <circle cx="6" cy="20.800" r="1.900" />
+    </>
+  ),
   // ── Categories ──────────────────────────────────────────────
   // A globe with its meridians
   land: (
