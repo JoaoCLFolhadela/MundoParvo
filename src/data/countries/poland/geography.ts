@@ -21,10 +21,6 @@ const WIKI_FLOODS: Source = {
   name: 'Wikipedia: 1997 Central European flood',
   url: 'https://en.wikipedia.org/wiki/1997_Central_European_flood',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const GUS_FOREST: Source = {
   name: 'Statistics Poland (GUS): Forestry 2023, area of forests by species',
   url: 'https://stat.gov.pl/en/topics/environment-energy/forestry/',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'A broad plain in the middle of Europe, open to invasion from east and west: a Baltic coast in the north, lakes and rolling lowlands, then uplands and the Tatra mountains along the southern border.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 312,685 km² (304,255 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '7 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Warm, humid-continental across most of the country and oceanic influence in the north-west; the Tatras have a mountain climate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Mean temperature',
-          value: '9.0 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Warsaw (Chopin Airport), the reference station. January is −1.5 °C and July 19.7 °C.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '550 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Warsaw; most falls in summer. The Tatras get over 1,500 mm.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'At Warsaw, January averages −1.5 °C and July 19.7 °C.' },
+        { ...shared['Rainfall'], note: 'Most rain falls in summer. The Tatras get over 1,500 mm.' },
         {
           label: 'Record high',
           value: '40.2 °C',
@@ -167,7 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Scots pine',
@@ -176,22 +158,8 @@ export const geography: Geography = {
           note: 'Pine makes up well over half of the forest area (about 58% in Statistics Poland’s forest inventories), mostly in sandy lowland stands; oak, birch and beech follow. The exact share was not rechecked, hence the estimate.',
           source: GUS_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '47.6%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 36.6%, permanent pasture 9.8%, permanent crops 1.1%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '39.6%',
-          year: '2024',
-          confidence: 'official',
-          note: '123,510 km² under Natura 2000 or national protection, counted once. Poland has 23 national parks, including the Białowieża primeval forest.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land.' },
+        { ...shared['Protected land'], note: 'Poland has 23 national parks, including the Białowieża primeval forest.' },
       ],
       items: [
         { name: 'Hard coal', detail: 'Mined in Upper Silesia and Lublin; Poland is the EU’s largest coal producer, but output is falling.' },

@@ -1,25 +1,13 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const WB_AGE: Source = {
-  name: 'World Bank (SP.POP.0014.TO.ZS, SP.POP.65UP.TO.ZS), UN population estimates, 2025',
-  url: 'https://data.worldbank.org/indicator/SP.POP.0014.TO.ZS?locations=UA',
-};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Ukraine',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json',
 };
-const OPENDATABOT: Source = {
-  name: 'Opendatabot, birth and death registrations 2025 (Ministry of Justice registers)',
-  url: 'https://opendatabot.ua/en/analytics/birth-death-2025-12',
-};
 const EU_PROTECTION: Source = {
   name: 'Brussels Times, citing Eurostat: Ukraine war refugees in Europe, 31 July 2026',
   url: 'https://www.brusselstimes.com/2312031/ukraine-war-refugees-in-europe-rise-to-4-43-million-germany-hosts-most',
-};
-const UNN_PAY: Source = {
-  name: 'UNN, citing the State Statistics Service: average salary in Ukraine, April 2026',
-  url: 'https://unn.ua/en/news/average-salary-in-ukraine-how-incomes-changed-in-2026',
 };
 const SLOVOIDILO_PAY: Source = {
   name: 'Slovo i Dilo, citing the State Statistics Service: average salary, October 2026',
@@ -44,19 +32,8 @@ export const population: StatSection[] = [
     intro:
       'Ukraine has not held a census since 2001 (48.2 million people, including Crimea). All current figures are modelled estimates, and war displacement, occupation and emigration make them uncertain.',
     stats: [
-      {
-        ...shared['Population'],
-        confidence: 'estimate',
-        note: 'World Bank figure based on UN estimates for the whole country within its 1991 borders. Ukrainian demographers give far lower numbers for the people actually living in the areas Kyiv controls: the Ptukha Institute’s director put it at 28.5 million in mid-2026, down from 29 million in July 2026. Millions live abroad (4.43 million under EU temporary protection in July 2026).',
-      },
-      {
-        label: 'Births minus deaths',
-        value: '−316,518',
-        year: '2025',
-        confidence: 'computed',
-        note: '168,778 births and 485,296 deaths registered in 2025: roughly three deaths for each birth. Registrations cover Ukrainian-controlled territory only.',
-        source: OPENDATABOT,
-      },
+      { ...shared['Population'], note: 'Counts the whole country within its 1991 borders. Far fewer people live in the areas Kyiv controls, and millions live abroad (4.43 million under EU temporary protection in July 2026).' },
+      shared['Births minus deaths'],
       {
         label: 'Net migration',
         value: 'Net outflow, not counted',
@@ -65,28 +42,10 @@ export const population: StatSection[] = [
         note: 'No official net figure exists. Eurostat counts 4.43 million Ukrainian citizens under EU temporary protection on 31 July 2026 (Germany 1.29 million, Poland 0.95 million, Czechia 0.40 million). The UN model behind the World Bank series shows +1.70 million for 2025, a sign that does not match the displacement reports and is not used here.',
         source: EU_PROTECTION,
       },
-      {
-        label: 'Median age',
-        value: '44.6 years',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'Half the people are older. Men 41.4, women 49.2: the war has widened the gap. Factbook estimate.',
-        source: FACTBOOK,
-      },
+      { ...shared['Median age'], note: 'Half the people are older. The war has widened the gap between men and women.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'estimate',
-        source: WB_AGE,
-        note: 'UN-based estimate, before war losses and displacement of women, children and older people are fully counted. Ages 15–64 are what is left after under-15s (13.7%) and 65+ (19.0%).',
-        segments: [
-          { label: 'Under 15', value: 13.7, color: '#7da64a' },
-          { label: '15–64', value: 67.3, color: '#c98b3a' },
-          { label: '65+', value: 19.0, color: '#8c3b2e' },
-        ],
-      },
+      { ...sharedCharts['Age structure'], note: 'War losses and the displacement of women, children and older people are not fully counted.' },
     ],
   },
   {
@@ -95,14 +54,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'], note: 'UNDP index. Scores fell after 2022 and are partly modelled.' },
       { ...shared['Life expectancy'], note: 'Modelled for the whole country; war deaths, frontline conditions and displacement make this uncertain.' },
-      {
-        label: 'Minimum wage',
-        value: '€184 / month',
-        year: '2026',
-        confidence: 'official',
-        note: '₴8,647 a month (₴52 an hour) from 1 January 2026 under the 2026 State Budget Law, converted at ₴47.1 per euro (2025 average; the hryvnia has since lost value).',
-        source: UNN_PAY,
-      },
+      { ...shared['Minimum wage'], note: 'Set at ₴8,647 a month (₴52 an hour) from 1 January 2026.' },
       {
         label: 'Monthly pay',
         value: '€711',

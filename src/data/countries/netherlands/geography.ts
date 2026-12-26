@@ -1,4 +1,5 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026), Netherlands',
@@ -25,11 +26,6 @@ const KNMI_NORMALS: Source = {
   url: 'https://en.wikipedia.org/wiki/Climate_of_the_Netherlands',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 const PROBOS: Source = {
   name: 'Probos, Dutch forest statistics (not re-checked; see note)',
   url: 'https://www.probos.nl',
@@ -47,15 +43,7 @@ export const geography: Geography = {
       intro:
         'A low delta on the North Sea where the Rhine, Meuse and Scheldt meet: about a quarter of the land lies below sea level, and much of it was won from water as polders. Figures are for the European Netherlands; the Caribbean islands of Bonaire, Sint Eustatius and Saba belong to it too.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '41,543 km²',
-          year: '2025',
-          confidence: 'estimate',
-          note: 'Land 33,893 km² and inland and coastal water 7,650 km² (Factbook). Excludes the Caribbean Netherlands and the other countries of the Kingdom.',
-          source: FACTBOOK,
-        },
+        { ...shared['Area'], note: 'Includes inland and coastal water. Excludes the Caribbean Netherlands and the other countries of the Kingdom.' },
         {
           label: 'Neighbours',
           value: '2 countries',
@@ -119,22 +107,8 @@ export const geography: Geography = {
           note: 'Marine west-coast (oceanic) climate throughout.',
           source: KOPPEN,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.5 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Daily mean at De Bilt, the reference station; the average high is 14.5 °C and the average low 6.0 °C.',
-          source: KNMI_NORMALS,
-        },
-        {
-          label: 'Rainfall',
-          value: '855 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Yearly total at De Bilt, spread through the year with slightly more in autumn and winter.',
-          source: KNMI_NORMALS,
-        },
+        shared['Mean temperature'],
+        { ...shared['Rainfall'], note: 'Rain is spread through the year, with slightly more in autumn and winter.' },
         {
           label: 'Record high',
           value: '40.7 °C',
@@ -186,15 +160,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '10.9%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'One of the lowest in Europe; most woods are on the sandy soils of the Veluwe and the south-east.',
-          source: FACTBOOK,
-        },
+        { ...shared['Forest cover'], note: 'One of the lowest in Europe; most woods are on the sandy soils of the Veluwe and the south-east.' },
         {
           label: 'Commonest tree',
           value: 'Scots pine',
@@ -202,22 +168,8 @@ export const geography: Geography = {
           note: 'Pine plantations on the sandy soils were planted in the 19th and 20th centuries and still cover the largest forest area, followed by oak and beech. Not checked against the most recent national forest inventory.',
           source: PROBOS,
         },
-        {
-          label: 'Agricultural land',
-          value: '53.5%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 30%, permanent pasture 22.5% and permanent crops 1.1%. Most of the rest is built-up land, water and nature; the Netherlands is the world’s second-largest farm exporter.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '26.5%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once. At sea the protected share is 31.6% (2023).',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Most of the rest is built-up land, water and nature. The Netherlands is the world’s second-largest farm exporter.' },
+        { ...shared['Protected land'], note: 'At sea the protected share is 31.6% (2023).' },
       ],
       items: [
         { name: 'Natural gas', detail: 'The giant Groningen field, found in 1959, once supplied much of Europe; its quake damage ended production, and it was closed permanently in 2024.' },

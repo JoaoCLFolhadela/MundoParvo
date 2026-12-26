@@ -23,7 +23,6 @@ const WB = [
   { key: 'lifeExpectancy', code: 'SP.DYN.LE00.IN', label: 'Life expectancy', unit: 'years', group: 'Population' },
   { key: 'fertility', code: 'SP.DYN.TFRT.IN', label: 'Births per woman', unit: 'number', group: 'Population' },
   { key: 'area', code: 'AG.SRF.TOTL.K2', label: 'Surface area', unit: 'km2', group: 'Geography' },
-  { key: 'forest', code: 'AG.LND.FRST.ZS', label: 'Forest cover', unit: 'pctLand', group: 'Geography' },
   // A long-term average the World Bank repeats every year, not a yearly measurement
   { key: 'rain', code: 'AG.LND.PRCP.MM', label: 'Rainfall', unit: 'mm', group: 'Geography', latestOnly: true },
   { key: 'murder', code: 'VC.IHR.PSRC.P5', label: 'Murder rate', unit: 'per100k', group: 'Population' },
@@ -33,6 +32,8 @@ const WB = [
 ];
 /** Our World in Data grapher CSVs (indexes the World Bank does not carry). Column = value column. */
 const OWID = [
+  { key: 'forest', slug: 'forest-area-as-share-of-land-area', column: 'forest_share', label: 'Forest cover', unit: 'pctLand', group: 'Geography',
+    source: { name: 'FAO, via Our World in Data', url: 'https://ourworldindata.org/grapher/forest-area-as-share-of-land-area' } },
   { key: 'hdi', slug: 'human-development-index', column: 'hdi__sex_total', label: 'Human Development Index', unit: 'index', group: 'Population',
     source: { name: 'UNDP Human Development Report, via Our World in Data', url: 'https://ourworldindata.org/grapher/human-development-index' } },
   { key: 'happiness', slug: 'happiness-cantril-ladder', column: 'cantril_ladder_score', label: 'Happiness', unit: 'score', group: 'Population',
@@ -74,6 +75,22 @@ async function getJson(url) {
   const res = await fetch(url, { headers: { 'user-agent': 'mundoparvo-data-script' } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
+}
+
+/** Countries a main source lacks, filled from the next one, so they are ranked with the rest. */
+const FILLS = {
+  rain: {
+    MNE: [1693, 'Podgorica climate normals, via Wikipedia', 'https://en.wikipedia.org/wiki/Podgorica'],
+    SRB: [699, 'Republic Hydrometeorological Service (Belgrade normals), via Wikipedia', 'https://en.wikipedia.org/wiki/Belgrade'],
+  },
+};
+function fill(key, ind) {
+  const at = Math.max(...Object.values(ind.series).map((pts) => pts.at(-1)[0]));
+  for (const [iso, [value, name, url]] of Object.entries(FILLS[key] ?? {})) {
+    if (ind.series[iso]) continue;
+    ind.series[iso] = [[at, value]];
+    (ind.fills ??= {})[iso] = { year: 'Long-term', source: { name, url } };
+  }
 }
 
 async function main() {
@@ -204,6 +221,7 @@ async function main() {
     if (ONLY.includes('gap')) await addGap();
     if (ONLY.includes('housePrices')) await addHousePrices();
     for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
+    for (const key of ONLY) if (snapshot.indicators[key]) fill(key, snapshot.indicators[key]);
     await writeFile(OUT, JSON.stringify(snapshot));
     console.log(`Updated ${OUT.pathname}`);
     return;
@@ -381,6 +399,8 @@ async function main() {
   for (const ind of OWID) await addOwid(ind);
   await addGap();
   await addHousePrices();
+
+  for (const [key, ind] of Object.entries(indicators)) fill(key, ind);
 
   await mkdir(new URL('.', OUT), { recursive: true });
   const out = { generatedAt: new Date().toISOString().slice(0, 10), countries, aggregates: KEEP_AGGREGATES, fx, indicators };

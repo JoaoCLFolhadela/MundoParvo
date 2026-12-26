@@ -1,18 +1,7 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (public domain), where a free file exists
 import zijinLogo from './logos/zijin.png';
-
-const MOF_DEFICIT_2025: Source = {
-  name: 'Serbian Ministry of Finance, 2025 budget result (via BTA/Tanjug, Feb 2026)',
-  url: 'https://www.bta.bg/en/news/1057576-serbia-recorded-2-6-budget-deficit-in-2025',
-};
-
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
 
 const RATINGS: Source = {
   name: 'Public Debt Administration of Serbia: credit ratings (S&P, Fitch, Moody\u2019s)',
@@ -49,9 +38,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -59,25 +45,11 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. Serbia\u2019s statistics do not include Kosovo, which Serbia claims and the World Bank counts as a separate economy.' },
       shared['GDP per capita'],
       shared['GDP growth'],
-      { ...shared['Unemployment'], note: 'International (ILO) measure; it has fallen from 17.7% in 2015 and 24% in 2012.' },
-      { ...shared['Inflation'], note: 'Consumer prices, yearly average. Down from 12.4% in 2023.' },
+      { ...shared['Unemployment'], note: 'It has fallen a long way since 2012.' },
+      { ...shared['Inflation'], note: 'Consumer prices, yearly average.' },
       { ...shared['Exports'], note: 'Goods and services. Cars, electrical equipment, copper and tyres are leading goods, and the EU is the main market.' },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '42.2% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government gross debt (IMF series built on Serbian Ministry of Finance data). Low for the region and below the 60% fiscal rule; Fitch expects about 44% in 2026\u20132028. Not in the pre-filled World Bank set, so filled from the IMF.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '\u22122.6% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'Budget deficit of RSD 271.4 bn (about \u20ac2.3 bn at 117.5 dinars per euro) against a plan of 3%. The wider general government deficit was RSD 252.8 bn.',
-        source: MOF_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Low for the region and below the 60% fiscal rule.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'BB+ (Fitch)',
@@ -139,38 +111,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '37.0 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Serbia; 39.3 TWh in 2023, when Serbia was a net exporter.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,487 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '32.1%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: almost all hydro (27.3%), with wind 3.4%, bioenergy 0.9% and solar 0.4%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '25,220 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Serbia.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: almost all hydro (27.3%), with wind 3.4%, bioenergy 0.9% and solar 0.4%.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -188,33 +132,10 @@ export const economy: StatSection[] = [
         note: 'Serbia has no nuclear power plant. A small research reactor at Vin\u010da, near Belgrade, is shut down. The 1989 moratorium on building reactors is being reconsidered, but no project is under way.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '1.4% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 0.52 TWh of 37.5 TWh used. In 2023 Serbia exported a net 2.2 TWh. Drought years cut hydro and raise imports.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Drought years cut hydro and raise imports.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Coal', value: 62.9, color: POWER.coal },
-          { label: 'Hydro', value: 27.3, color: POWER.hydro },
-          { label: 'Gas', value: 4.7, color: POWER.gas },
-          { label: 'Wind', value: 3.4, color: POWER.wind },
-          { label: 'Bioenergy', value: 0.9, color: POWER.bio },
-          { label: 'Solar', value: 0.4, color: POWER.solar },
-          { label: 'Oil', value: 0.4, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

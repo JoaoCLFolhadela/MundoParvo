@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const RATINGS_2026: Source = {
   name: 'Lithuanian Ministry of Finance: sovereign ratings of Central and Eastern Europe (updated 10 Nov 2026)',
@@ -37,28 +31,18 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      { ...shared['GDP'], note: 'World Bank figure converted to euros. A small, open, digital economy, in the euro since 2011.' },
+      { ...shared['GDP'], note: 'A small, open, digital economy, in the euro since 2011.' },
       shared['GDP per capita'],
       { ...shared['GDP growth'], note: 'Weak recovery after output fell in 2022–2024, one of the longest slumps in the EU. Tax rises and weak demand in the Nordic neighbours held growth back.' },
-      { ...shared['Unemployment'], note: 'International (ILO) measure. Up sharply since 2022, well above the 2019 level of about 4.4%.' },
+      { ...shared['Unemployment'], note: 'Up sharply since 2022.' },
       { ...shared['Inflation'], note: 'Among the highest in the euro area, driven by the 2024–2025 rises in VAT (to 24%) and excise duties.' },
       { ...shared['Exports'], note: 'Goods and services. Electronics, machinery, wood products and ICT services lead; Finland, Sweden and Latvia are the main customers.' },
-      { ...shared['Public debt'], note: 'Among the lowest in the EU, though rising fast from 6% of GDP in 2019 because of defence spending and deficits.' },
-      {
-        label: 'Budget balance',
-        value: '−2.0% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit (Eurostat, ESA 2010), after −1.6% in 2024. Defence spending is about 5% of GDP (OSW, Sept 2026).',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Among the lowest in the EU, though rising fast because of defence spending and deficits.' },
+      { ...shared['Budget balance'], note: 'Defence spending is about 5% of GDP.' },
       {
         label: 'Credit rating',
         value: 'A+ / A1',
@@ -119,38 +103,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '6.26 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Estonia; the output of the Narva oil-shale plants has fallen from about 12 TWh in the early 2010s, as the EU carbon price made them uncompetitive.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,601 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '55.8%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wood and biomass, solar, wind and a little hydro. It was 31% in 2022.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '38,920 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel and the shale-oil industry), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Estonia; the output of the Narva oil-shale plants has fallen from about 12 TWh in the early 2010s, as the EU carbon price made them uncompetitive.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wood and biomass, solar, wind and a little hydro.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel and the shale-oil industry), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -168,32 +124,10 @@ export const economy: StatSection[] = [
         note: 'Estonia has never had a nuclear plant on its own soil. The Russian-built Sillamäe uranium works and the Paldiski naval training reactors (closed 1994) are the only nuclear legacy.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '32% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 2.92 TWh of 9.18 TWh used, mostly from Finland, Latvia and Lithuania, after the Baltic grid left the Russian system in February 2025.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Mostly from Finland, Latvia and Lithuania, after the Baltic grid left the Russian system in February 2025.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Oil is oil shale. Gas 1.3% and hydro 0.5% are not shown separately.',
-        segments: [
-          { label: 'Oil shale', value: 43.0, color: POWER.oil },
-          { label: 'Bioenergy', value: 21.4, color: POWER.bio },
-          { label: 'Solar', value: 17.1, color: POWER.solar },
-          { label: 'Wind', value: 16.8, color: POWER.wind },
-          { label: 'Gas', value: 1.3, color: POWER.gas },
-          { label: 'Hydro', value: 0.5, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Oil is oil shale.' },
     ],
   },
   {

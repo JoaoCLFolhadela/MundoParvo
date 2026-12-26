@@ -1,14 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (tessi010), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/tessi010/default/table',
-};
 const WIKI_IMMIGRATION: Source = {
   name: 'Wikipedia: Immigration to Finland (Statistics Finland, 2025)',
   url: 'https://en.wikipedia.org/wiki/Immigration_to_Finland',
@@ -30,36 +22,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'Statistics Finland counted 5,652,881 people at the end of 2025.' },
-      {
-        label: 'Births minus deaths', value: '−13,377', year: '2025', confidence: 'official',
-        note: '45,832 births and 59,209 deaths in 2025. The total fertility rate was 1.30, among the lowest in Europe.',
-        source: { name: 'Statistics Finland, Finland in Figures 2026', url: 'https://toolbox.finland.fi/wp-content/uploads/sites/2/2026/08/finland-in-figures-2026.pdf' },
-      },
-      {
-        label: 'Net migration', value: '+31,233', year: '2025', confidence: 'official',
-        note: '51,121 people moved in and 19,888 moved out in 2025. Migration alone keeps the population growing.',
-        source: { name: 'Statistics Finland, Finland in Figures 2026', url: 'https://toolbox.finland.fi/wp-content/uploads/sites/2/2026/08/finland-in-figures-2026.pdf' },
-      },
-      {
-        label: 'Median age', value: '43.5 years', year: '2025', confidence: 'official',
-        note: 'Half the people are older. Finland is among the oldest populations in the EU.',
-        source: EUROSTAT_AGE_2025,
-      },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'The total fertility rate was 1.30, among the lowest in Europe.' },
+      { ...shared['Net migration'], note: 'Migration alone keeps the population growing.' },
+      { ...shared['Median age'], note: 'Half the people are older. Finland is among the oldest populations in the EU.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: '15–64 is 100% − 14.6% (under 15) − 23.6% (65+).',
-        segments: [
-          { label: 'Under 15', value: 14.6, color: '#7da64a' },
-          { label: '15–64', value: 61.8, color: '#c98b3a' },
-          { label: '65+', value: 23.6, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -75,11 +44,7 @@ export const population: StatSection[] = [
         source: OWN_WAGE_LAW,
       },
       { label: 'Monthly pay', value: '€4,247', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €50,960 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      {
-        label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official',
-        note: 'After social transfers, below 60% of median income (EU definition).',
-        source: EUROSTAT_POVERTY_2025,
-      },
+      { ...shared['At risk of poverty'], note: 'After social transfers, below 60% of median income (EU definition).' },
     ],
   },
   {
@@ -131,11 +96,7 @@ export const population: StatSection[] = [
         note: '432,654 people hold only a foreign citizenship; another 197,944 Finnish citizens hold a second one.',
         source: WIKI_IMMIGRATION,
       },
-      {
-        label: 'Born abroad', value: '614,000 (10.9%)', year: '2025', confidence: 'official',
-        note: '614,401 people were born abroad. Including those with a foreign background (both parents born abroad), the count is about 660,800 (11.7%).',
-        source: WIKI_DEMOGRAPHICS,
-      },
+      shared['Born abroad'],
       {
         label: 'Largest foreign group', value: 'Ukrainian, 49,369', year: '2025', confidence: 'official',
         note: 'By sole citizenship. Ukrainians have overtaken Estonians (48,894) since 2022 because of refugees under EU temporary protection. By birthplace, the former Soviet Union (84,504) is largest.',

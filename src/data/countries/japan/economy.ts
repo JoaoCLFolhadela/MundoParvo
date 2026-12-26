@@ -1,9 +1,5 @@
 import type { StatSection } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
@@ -13,13 +9,13 @@ export const economy: StatSection[] = [
 { ...shared['Unemployment'], note: 'International measure. Labour shortages are widespread.' },
 { ...shared['Inflation'], note: 'Consumer prices, annual average. After decades of flat or falling prices, inflation returned from 2022. The Bank of Japan raised its rate to 1.5% on 18 December 2026.' },
 { ...shared['Exports'], note: 'Goods and services. A large home market means Japan trades less, relative to its size, than most European countries.' },
-{ ...shared['Public debt'], note: 'Gross government debt (IMF), the highest among large economies. Net debt is much lower because the government holds large assets, and most debt is owed at home.' },
-{ label: 'Budget balance', value: '−1.1% deficit', year: '2025', note: 'IMF staff figure for general government (central, local and social security) in 2025. The central government’s own budget deficit is larger.', confidence: 'estimate', source: { name: 'IMF Country Report 26/75: Japan, Article IV consultation', url: 'https://www.imf.org/-/media/files/publications/cr/2026/english/1jpnea2026001.pdf' } },
+{ ...shared['Public debt'], note: 'The highest among large economies. Net debt is much lower because the government holds large assets, and most debt is owed at home.' },
+{ ...shared['Budget balance'], note: 'The central government’s own budget deficit is larger.' },
 { label: 'Credit rating', value: 'A+ (S&P)', year: '2026', note: 'Fitch rates Japan A (affirmed December 2026) and Moody’s A1, all with a stable outlook.', confidence: 'official', source: { name: 'S&P Global Ratings: Japan A+/A-1 affirmed, outlook stable', url: 'https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/13458718' } },
 { label: 'Currency', value: 'Japanese yen (¥)', note: 'Issued by the Bank of Japan, policy rate 1.5% (18 December 2026). Converted at 169.11 yen per euro, the 2025 average used across this atlas.', confidence: 'official', source: { name: 'Bank of Japan, statement on monetary policy, 18 December 2026', url: 'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf' } },
 ] },
 { title: 'Spending', stats: [
-{ ...shared['Military spending'], note: 'World Bank series. The government’s own wider measure of defence-related spending is higher, with a target of 2% of GDP.' },
+shared['Military spending'],
 shared['Education spending'],
 { ...shared['Health spending'], note: 'Public and private together.' },
 ] },
@@ -44,25 +40,16 @@ shared['Education spending'],
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: 'Power produced', indicator: 'power', value: '1,016 TWh', year: '2024', note: 'Electricity generated. Among the five largest producers in the world.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Power per capita', indicator: 'powerPerPerson', value: '8,213 kWh', year: '2024', note: 'Electricity generated divided by residents.', confidence: 'computed', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Renewable electricity', indicator: 'renewableShare', value: '22.9%', year: '2024', note: 'Mostly solar, hydro and bioenergy; very little wind.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
-{ label: 'Energy use per capita', indicator: 'energyPerPerson', value: '37,280 kWh', year: '2024', note: 'All primary energy (power, heating, transport and industry), divided by residents. Most of it is imported.', confidence: 'computed', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+{ ...shared['Power produced'], note: 'Electricity generated. Among the five largest producers in the world.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Mostly solar, hydro and bioenergy; very little wind.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Most of it is imported.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Gas, 34.1%', year: '2024', note: 'Coal follows closely with 32.2%. Both are almost entirely imported.', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
 { label: 'Nuclear reactors', value: '15 restarted', year: '2026', note: 'Reactors restarted since the 2011 Fukushima disaster, counting Kashiwazaki-Kariwa unit 6 in January 2026. More are licensed to operate but still offline, and some restarted units stop for inspections or court cases.', confidence: 'official', source: { name: 'Nippon.com: Japan’s nuclear power plants in 2026', url: 'https://www.nippon.com/en/japan-data/h02901/' } },
-{ label: 'Power imports', value: 'None', year: '2024', note: 'An island grid with no power links to other countries. Fuel for power stations is imported instead.', confidence: 'computed', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' } },
+{ ...shared['Power imports'], note: 'An island grid with no power links to other countries. Fuel for power stations is imported instead.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2024', confidence: 'official', source: { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' }, note: 'Share of electricity generated, by source.', segments: [
-{ label: 'Gas', value: 34.1, color: POWER.gas },
-{ label: 'Coal', value: 32.2, color: POWER.coal },
-{ label: 'Solar', value: 9.5, color: POWER.solar },
-{ label: 'Nuclear', value: 8.4, color: POWER.nuclear },
-{ label: 'Hydro', value: 7.8, color: POWER.hydro },
-{ label: 'Bioenergy', value: 4.5, color: POWER.bio },
-{ label: 'Oil', value: 2.5, color: POWER.oil },
-{ label: 'Wind', value: 1.1, color: POWER.wind },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: 'Toyota', initials: 'TY', color: '#c8102e', sector: 'Cars', figure: '€299.7 bn', figureLabel: 'revenue, year to March 2026', detail: 'World’s largest carmaker by vehicles sold', note: 'Revenue ¥50.68 trillion, up 5.5%; net profit ¥3.85 trillion. Converted at 169.11 yen per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'Toyota results, year to March 2026', url: 'https://pressroom.toyota.com/tmc-announces-april-through-march-2026-financial-results/' }, sourceName: 'Toyota results, year to March 2026' },

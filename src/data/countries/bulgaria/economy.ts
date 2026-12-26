@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: 'Capital.bg: Fitch revises Bulgaria’s rating outlook to positive (Sep 2026)',
@@ -42,9 +36,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -56,14 +47,7 @@ export const economy: StatSection[] = [
       { ...shared['Inflation'], note: 'Bulgaria adopted the euro on 1 January 2026; price rises after the switch are a political issue.' },
       { ...shared['Exports'], note: 'Goods and services. Refined fuels, copper, machinery and clothing lead.' },
       { ...shared['Public debt'], note: 'One of the lowest in the EU, kept low by a long currency-board tradition.' },
-      {
-        label: 'Budget balance',
-        value: '−4.0% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €4.66 bn for general government (Eurostat, ESA 2010). The state ran on an extended budget through much of the political turmoil of 2025–26.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Budget balance'], note: 'The state ran on an extended budget through much of the political turmoil of 2025–26.' },
       {
         label: 'Credit rating',
         value: 'BBB+ (positive)',
@@ -124,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '38.3 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Bulgaria; down from 50.3 TWh in 2022 as exports to a tight regional market fell back.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,668 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '29.9%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: solar, hydro, wind and biomass.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '28,050 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Bulgaria; output has fallen since 2022 as exports to a tight regional market fell back.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: solar, hydro, wind and biomass.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,34 +129,10 @@ export const economy: StatSection[] = [
         note: 'Kozloduy units 5 and 6 (1,956 MW together), on the Danube. Units 1–4, Soviet VVER-440s, shut between 2002 and 2006 as a condition of EU entry. New units at Kozloduy are planned but not built.',
         source: { name: 'GeoNuclearData (from IAEA PRIS), ODbL', url: 'https://github.com/cristianst85/GeoNuclearData' },
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 1.0 TWh, 2.7% of the 37.3 TWh used. Net exports were 12.2 TWh in 2022 and 3.3 TWh in 2023.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 41.2, color: POWER.nuclear },
-          { label: 'Coal', value: 22.9, color: POWER.coal },
-          { label: 'Solar', value: 14.3, color: POWER.solar },
-          { label: 'Hydro', value: 7.3, color: POWER.hydro },
-          { label: 'Gas', value: 5.3, color: POWER.gas },
-          { label: 'Bioenergy', value: 4.5, color: POWER.bio },
-          { label: 'Wind', value: 3.8, color: POWER.wind },
-          { label: 'Oil', value: 0.7, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

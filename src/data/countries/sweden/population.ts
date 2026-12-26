@@ -1,25 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Sweden, religions',
@@ -36,24 +20,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 10,587,710 on 1 January 2025 and 10,605,529 on 1 January 2026.' },
-      { label: 'Births minus deaths', value: '+5,279', year: '2025', confidence: 'official', note: 'Natural increase, down from +7,183 in 2024. Fertility has fallen sharply, so the gap is closing.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+12,540', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat), down from +28,820 in 2024. Total population rose by about 17,800 (1.7 per 1,000).', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '41.2 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Natural increase. Fertility has fallen sharply, so the gap is closing.' },
+      { ...shared['Net migration'], note: 'Total population rose by about 17,800.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (16.8%) and 65+ (20.8%).',
-        segments: [
-          { label: 'Under 15', value: 16.8, color: '#7da64a' },
-          { label: '15–64', value: 62.4, color: '#c98b3a' },
-          { label: '65+', value: 20.8, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -64,7 +37,7 @@ export const population: StatSection[] = [
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Sweden has no statutory minimum wage. Pay floors are set by collective agreements that cover roughly nine in ten employees.', source: MIN_WAGE_SOURCE },
       { label: 'Monthly pay', value: '€4,135', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €49,622 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '15.6%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 18.6% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 18.6% are at risk (AROPE).' },
     ],
   },
   {
@@ -110,7 +83,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '823,000 (7.8%)', year: '2025', confidence: 'official', note: '822,876 foreign citizens and stateless people on 1 January 2025. Another 8,937 residents have no known citizenship and are not counted. Naturalised Swedes are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '2.20 M (20.8%)', year: '2025', confidence: 'official', note: '2,199,046 people were born outside Sweden: 552,988 in another EU country, the rest elsewhere. Most hold Swedish citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '2,199,046 people were born outside Sweden: 552,988 in another EU country, the rest elsewhere. Most hold Swedish citizenship.' },
       { label: 'Largest foreign group', value: 'Poles, 54,617', year: '2025', confidence: 'official', note: 'Polish citizens, 0.5% of residents, ahead of Afghans, Syrians, Indians and Finns. By birth, Syria, Iraq and Finland are the largest countries of origin.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

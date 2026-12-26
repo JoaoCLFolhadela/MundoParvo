@@ -1,22 +1,13 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 
 const EUROSTAT_SIZE: Source = {
   name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
-const EUROSTAT_POWER: Source = {
-  name: 'Eurostat (nrg_cb_e), electricity imports, exports and production',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
-};
 const MOODYS_SEP: Source = {
   name: 'Moody\'s Ratings, Albania outlook changed to positive (18 September 2026)',
   url: 'https://shqiptarja.com/uploads/ckeditor/6aae8aa8a60c3Rating_Action-Moodys-Ratings-changes-18Sep2026-PR_527736_watermark%20(1).pdf',
-};
-const IMF_BALANCE: Source = {
-  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
 };
 const FX_NOTE = 'Converted at the 2025 average of 98.086 lek per euro (ECB reference rates, via the project FX table), so 1 lek = €0.0102.';
 
@@ -27,10 +18,6 @@ const INSTAT_GDP: Source = {
 const INSTAT_TRADE: Source = {
   name: 'INSTAT, Foreign trade in goods 2025',
   url: 'https://www.instat.gov.al/media/ojph5m2i/tregtia-e-jashtme-2025-anglisht.pdf',
-};
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP)',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
 };
 const BOA: Source = {
   name: 'ECB euro reference rates, 2025 average (lek)',
@@ -57,7 +44,6 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
   {
@@ -68,23 +54,9 @@ export const economy: StatSection[] = [
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
-      { ...shared['Exports'] },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '53.8% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government gross debt (IMF series). Moody\'s puts it at 52.6% for 2025. Down from 75.1% in 2020 as the economy grew and the euro share of debt was managed.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '−1.8% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net borrowing (IMF series), up from 0.7% in 2024.',
-        source: IMF_BALANCE,
-      },
+      shared['Exports'],
+      { ...shared['Public debt'], note: 'Falling since 2020 as the economy grew and the euro share of debt was managed.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'Ba3 (Moody\'s)',
@@ -151,38 +123,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '8.3 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Albania. Output swings with rainfall: 9.0 TWh in 2023, 4.5 TWh in 2017.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,987 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '100%',
-        year: '2024',
-        confidence: 'official',
-        note: 'All power is hydro and solar; there are no fossil or nuclear plants running (the Vlorë gas plant is idle).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '9,168 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Albania. Output swings with rainfall.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'All power is hydro and solar; there are no fossil or nuclear plants running (the Vlorë gas plant is idle).' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -200,28 +144,10 @@ export const economy: StatSection[] = [
         note: 'No power reactors. A small research reactor in Tirana was shut down in 2002.',
         source: FACTBOOK_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '4% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports of 0.33 TWh: 2.67 TWh imported and 2.33 TWh exported against 8.6 TWh used. Dry years force heavy imports (about 10% of use in 2025), wet years allow exports.',
-        source: EUROSTAT_POWER,
-      },
+      { ...shared['Power imports'], note: 'Dry years force heavy imports, wet years allow exports.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 95.9, color: POWER.hydro },
-          { label: 'Solar', value: 4.1, color: POWER.solar },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

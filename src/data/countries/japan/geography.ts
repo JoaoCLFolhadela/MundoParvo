@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'From snowy Hokkaido to subtropical Okinawa. A summer monsoon and autumn typhoons bring heavy rain; winter winds bury the Sea of Japan coast in snow.', stats: [
 { label: 'Type', value: 'Subtropical, Continental', note: 'Humid subtropical (Cfa) over most of Honshu, Shikoku and Kyushu; humid continental (Dfa/Dfb) in Hokkaido and the north; tropical rainforest in the southernmost Ryukyus.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Japan', url: 'https://en.wikipedia.org/wiki/Climate_of_Japan' } },
-{ label: 'Mean temperature', value: '11.8 °C', year: '1991–2020', note: 'National average over the whole territory, from gridded data (World Bank and Climatic Research Unit). Tokyo itself averages 15.8 °C.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', value: '1,668 mm', year: '2022', note: 'Average annual precipitation over the whole country.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM' } },
+{ ...shared['Mean temperature'], note: 'National average over the whole territory, from gridded data (World Bank and Climatic Research Unit). Tokyo itself averages 15.8 °C.' },
+{ ...shared['Rainfall'], note: 'Average annual precipitation over the whole country.' },
 { label: 'Record high', value: '41.8 °C', year: '2025', note: 'Set on 5 August 2025, the national record.', confidence: 'official', source: { name: 'Wikipedia: Climate of Japan', url: 'https://en.wikipedia.org/wiki/Climate_of_Japan' } },
 { label: 'Record low', value: '−41.0 °C', year: '1902', note: 'Asahikawa, Hokkaido, 25 January 1902.', confidence: 'official', source: { name: 'Wikipedia: Climate of Japan', url: 'https://en.wikipedia.org/wiki/Climate_of_Japan' } },
 { label: 'Main hazard', value: 'Earthquakes', note: 'About 1,500 quakes are felt or recorded a year, with tsunamis, volcanoes and typhoons besides. The 2011 Tohoku earthquake and tsunami left about 18,000 dead or missing.', confidence: 'official', source: { name: 'CIA World Factbook (final edition): Japan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json' } },
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it is planted conifer forest from the decades after 1945.' },
 { label: 'Commonest tree', value: 'Japanese cedar', note: 'Sugi is the most planted tree; its pollen causes widespread hay fever. Based on planted forest, not a count of every species.', confidence: 'estimate', source: { name: 'Wikipedia: Cryptomeria', url: 'https://en.wikipedia.org/wiki/Cryptomeria' } },
-{ label: 'Agricultural land', value: '12.6%', year: '2024', note: 'Share of land area. Rice paddies dominate.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS' } },
-{ label: 'Protected land', value: '29.7%', year: '2025', note: 'Share of land under protection, as reported to international databases; many areas allow farming and building.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS' } },
+{ ...shared['Agricultural land'], note: 'Share of land area. Rice paddies dominate.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases; many areas allow farming and building.' },
 ], items: [
 { name: 'Fish', detail: 'Rich seas where warm and cold currents meet.' },
 { name: 'Timber', detail: 'Large forests, though much wood is still imported.' },

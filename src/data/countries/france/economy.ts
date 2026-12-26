@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import axaLogo from './logos/axa.svg';
 import edfLogo from './logos/edf.png';
@@ -9,11 +8,6 @@ import lvmhLogo from './logos/lvmh.png';
 const EUROSTAT_GDP_2025: Source = {
   name: 'Eurostat, GDP and main components (nama_10_gdp), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
-};
-
-const INSEE_APU_2025: Source = {
-  name: 'Insee, public finances 2025 (Informations Rapides, Mar 2026)',
-  url: 'https://www.insee.fr/en/statistiques/9008766',
 };
 
 const DOUANE_PRODUCTS_2025: Source = {
@@ -46,9 +40,6 @@ const GND: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -59,15 +50,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure of people aged 15–74 in the labour force.' },
       { ...shared['Inflation'] },
       { ...shared['Exports'], note: 'Goods and services. Goods alone were €614.7 bn in 2025 (Customs), a trade deficit of €69.2 bn.' },
-      { ...shared['Public debt'], note: 'General government gross debt, IMF figure: about €3.46 trillion.' },
-      {
-        label: 'Budget balance',
-        value: '−5.1% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €152.5 bn, down from 5.8% (€169.1 bn) in 2024.',
-        source: INSEE_APU_2025,
-      },
+      { ...shared['Public debt'], note: 'About €3.46 trillion of gross debt.' },
+      { ...shared['Budget balance'], note: 'A deficit of €152.5 bn.' },
       {
         label: 'Credit rating',
         value: 'A+',
@@ -128,38 +112,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '562 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated, the highest since 2019 after nuclear and hydro recovered.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '8,442 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents (66.5 million in the OWID series, which leaves out part of the overseas population).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '27.2%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro 12.7%, wind 8.1%, solar 4.4%, bioenergy 1.9%. Low-carbon nuclear adds 67.7%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '37,580 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated, the highest since 2019 after nuclear and hydro recovered.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents (66.5 million in the OWID series, which leaves out part of the overseas population).' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 12.7%, wind 8.1%, solar 4.4%, bioenergy 1.9%. Low-carbon nuclear adds 67.7%.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -177,33 +133,10 @@ export const economy: StatSection[] = [
         note: 'Run by EDF at 18 plants, the most in Europe. The IAEA-based database lists 56 operating plus Flamanville 3, which joined the grid in December 2024; the Fessenheim reactors closed in 2020.',
         source: GND,
       },
-      {
-        label: 'Power imports',
-        value: 'None: net exporter',
-        year: '2024',
-        confidence: 'official',
-        note: 'Net exports of 90.0 TWh, a record and the largest in Europe, to Italy, Britain, Switzerland and Germany.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Net exports of 90.0 TWh, a record and the largest in Europe, to Italy, Britain, Switzerland and Germany.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Coal is 0.2%.',
-        segments: [
-          { label: 'Nuclear', value: 67.7, color: POWER.nuclear },
-          { label: 'Hydro', value: 12.7, color: POWER.hydro },
-          { label: 'Wind', value: 8.1, color: POWER.wind },
-          { label: 'Solar', value: 4.4, color: POWER.solar },
-          { label: 'Gas', value: 3.2, color: POWER.gas },
-          { label: 'Bioenergy', value: 1.9, color: POWER.bio },
-          { label: 'Oil', value: 1.7, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

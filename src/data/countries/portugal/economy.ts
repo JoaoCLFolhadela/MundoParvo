@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons / Wikipedia, shown to identify each firm
 import galpLogo from './logos/galp.svg';
 import edpLogo from './logos/edp.png';
@@ -10,24 +9,9 @@ const INE_GDP_2025: Source = {
   url: 'https://www.rtp.pt/noticias/economia/ine-confirma-que-economia-portuguesa-cresceu-19-em-2025_n1721966',
 };
 
-const INE_JOBS_2025: Source = {
-  name: 'INE via ECO (Feb 2026)',
-  url: 'https://eco.sapo.pt/2026/02/04/desemprego-recua-para-6-em-2025-abaixo-de-todas-as-previsoes/',
-};
-
-const INE_CPI_2025: Source = {
-  name: 'INE via Dinheiro Vivo (Jan 2026)',
-  url: 'https://dinheirovivo.dn.pt/economia/taxa-de-inflao-baixa-para-23-em-2025',
-};
-
 const FITCH_2026: Source = {
   name: 'Portuguese Government (Sep 2026)',
   url: 'https://portugal.gov.pt/pt/gc25/comunicacao/noticias/fitch-sobe-rating-de-portugal-para-a-1',
-};
-
-const GOV_ACCOUNTS_2025: Source = {
-  name: 'Portuguese Government (Mar 2026)',
-  url: 'https://portugal.gov.pt/en/gc25/communication/news/national-accounts-with-a-two-billion-euro-surplus',
 };
 
 
@@ -68,56 +52,18 @@ const GND: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
     {
       title: 'Treasury',
       stats: [
-        { ...shared['GDP'], note: 'Current prices, up 6.0% on 2024 (€291.2 bn). INE’s first estimate was €306.7 billion.' },
-        { ...shared['GDP per capita'], note: 'GDP divided by residents in mid-2025 (11.41 million).' },
-        {
-          label: 'GDP growth', indicator: 'gdpGrowth',
-          value: '+1.9%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Third year in a row of slowing growth.',
-          source: INE_GDP_2025,
-        },
-        {
-          label: 'Unemployment', indicator: 'unemployment',
-          value: '6.0%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Lowest yearly rate since 2011. Youth (under 25): 19.5%.',
-          source: INE_JOBS_2025,
-        },
-        {
-          label: 'Inflation', indicator: 'inflation',
-          value: '2.3%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Yearly average of the national CPI, down from 2.4% in 2024. The EU-harmonised index (HICP) averaged about 2.2% (bank estimate, not checked against Eurostat).',
-          source: INE_CPI_2025,
-        },
+        { ...shared['GDP'], note: 'Current prices.' },
+        { ...shared['GDP per capita'], note: 'GDP divided by the number of residents.' },
+        { ...shared['GDP growth'], note: 'Third year in a row of slowing growth.' },
+        { ...shared['Unemployment'], note: 'Lowest yearly rate since 2011. Youth (under 25): 19.5%.' },
+        shared['Inflation'],
         { ...shared['Exports'], note: 'Goods and services.' },
-        {
-          label: 'Public debt', indicator: 'debt',
-          value: '89.7% of GDP',
-          year: '2025',
-          confidence: 'official',
-          note: 'Below 90% of GDP for the first time in 16 years.',
-          source: GOV_ACCOUNTS_2025,
-        },
-        {
-          label: 'Budget balance',
-          value: '+0.7% surplus',
-          year: '2025',
-          confidence: 'official',
-          note: 'A surplus of more than €2 bn.',
-          source: GOV_ACCOUNTS_2025,
-        },
+        { ...shared['Public debt'], note: 'Below 90% of GDP for the first time in 16 years.' },
+        { ...shared['Budget balance'], note: 'A surplus of more than €2 bn.' },
         {
           label: 'Credit rating',
           value: 'A+',
@@ -178,38 +124,10 @@ export const economy: StatSection[] = [
     {
       title: 'Energy',
       stats: [
-        {
-          label: 'Power produced', indicator: 'power',
-          value: '47.3 TWh',
-          year: '2024',
-          confidence: 'official',
-          note: 'Electricity generated in Portugal. 2025 rose to 51.1 TWh.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Power per capita', indicator: 'powerPerPerson',
-          value: '4,534 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Electricity generated divided by residents.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Renewable electricity', indicator: 'renewableShare',
-          value: '85.2%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of electricity generated. A dry 2025 fell to 81.0%; APREN puts mainland 2025 at 75.6%.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Energy use per capita', indicator: 'energyPerPerson',
-          value: '20,570 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-          source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-        },
+        { ...shared['Power produced'], note: 'Electricity generated in Portugal.' },
+        { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+        { ...shared['Renewable electricity'], note: 'Share of electricity generated.' },
+        { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
         shared['CO2 per capita'],
         {
           label: 'Top power source',
@@ -227,33 +145,10 @@ export const economy: StatSection[] = [
           note: 'Portugal has never built a nuclear power plant; a 1970s plan at Ferrel was dropped after protests.',
           source: GND,
         },
-        {
-          label: 'Power imports',
-          value: '18% of use',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Net imports, mostly from Spain: 10.5 TWh of 57.7 TWh used.',
-          source: OWID_ENERGY,
-        },
+        { ...shared['Power imports'], note: 'Mostly from Spain.' },
       ],
       bars: [
-        {
-          title: 'Where power comes from',
-          pie: true,
-          year: '2024',
-          confidence: 'official',
-          source: OWID_ENERGY,
-          note: 'Share of electricity generated, by source.',
-          segments: [
-            { label: 'Hydro', value: 31.5, color: POWER.hydro },
-            { label: 'Wind', value: 30.3, color: POWER.wind },
-            { label: 'Solar', value: 15.0, color: POWER.solar },
-            { label: 'Gas', value: 11.9, color: POWER.gas },
-            { label: 'Bioenergy', value: 7.9, color: POWER.bio },
-            { label: 'Oil', value: 2.9, color: POWER.oil },
-            { label: 'Geothermal & other', value: 0.4, color: POWER.other },
-          ],
-        },
+        { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
       ],
     },
     {

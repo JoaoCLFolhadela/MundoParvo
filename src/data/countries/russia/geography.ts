@@ -17,10 +17,6 @@ const WIKI_CLIMATE_RU: Source = {
   name: 'Wikipedia: Climate of Russia',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Russia',
 };
-const WB_RAIN: Source = {
-  name: 'World Bank / FAO AQUASTAT: average precipitation in depth (mm per year)',
-  url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM',
-};
 const WIKI_RECORDS: Source = {
   name: 'Wikipedia: List of weather records (Russia: Utta 2010, Oymyakon 1933)',
   url: 'https://en.wikipedia.org/wiki/List_of_extreme_temperatures_in_Russia',
@@ -41,7 +37,7 @@ export const geography: Geography = {
       intro:
         'The largest country on Earth, spanning eleven time zones from the Baltic to the Pacific and from the Arctic Ocean to the Caucasus. About three quarters of its area lies in Asia, but roughly three quarters of its people live in the European part. All figures here cover the whole country within internationally recognised borders: Crimea and the other Ukrainian territory occupied since 2014 and 2022 are not counted as Russian.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure, 11% of the world’s land. Russia’s own total of about 17.1 million km² includes Crimea (about 27,000 km²), which most countries and the UN General Assembly regard as Ukrainian; the World Bank series does not state which it uses, so a difference of 0.2% is possible.' },
+        { ...shared['Area'], note: 'About 11% of the world’s land.' },
         {
           label: 'Neighbours',
           value: '14 countries',
@@ -105,22 +101,8 @@ export const geography: Geography = {
           note: 'Humid continental in the European west, subarctic across most of Siberia and the Far East, tundra and ice cap in the Arctic north, and humid subtropical on the Black Sea coast.',
           source: WIKI_CLIMATE_RU,
         },
-        {
-          label: 'Mean temperature',
-          value: '−5.5 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Rough national mean over the whole territory; Moscow averages 6.3 °C, Yakutsk −8.8 °C and Sochi 14 °C. Not found as an official figure, hence the estimate.',
-          source: WIKI_CLIMATE_RU,
-        },
-        {
-          label: 'Rainfall',
-          value: '460 mm',
-          year: '2022',
-          confidence: 'official',
-          note: 'Average annual precipitation over the whole country. Moscow gets 713 mm; the arid Caspian lowlands under 300 mm.',
-          source: WB_RAIN,
-        },
+        { ...shared['Mean temperature'], note: 'Moscow averages 6.3 °C, Yakutsk −8.8 °C and Sochi 14 °C.' },
+        { ...shared['Rainfall'], note: 'Average annual precipitation over the whole country. Moscow gets 713 mm; the arid Caspian lowlands under 300 mm.' },
         {
           label: 'Record high',
           value: '45.4 °C',
@@ -180,22 +162,8 @@ export const geography: Geography = {
           note: 'Siberian and Dahurian larch cover the largest forest area, followed by Scots pine, spruce and birch. The boreal forest is mostly conifer in the north and mixed forest in the south. No national species ranking was checked, so this is an estimate.',
           source: WIKI_TREES,
         },
-        {
-          label: 'Agricultural land',
-          value: '13.2%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Mainly in the black-earth belt of the south and the Volga region. Russia is nevertheless among the top wheat exporters.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '12%',
-          year: '2024',
-          confidence: 'estimate',
-          note: 'Strictly protected zapovedniks, national parks and other reserves. Share is rounded from international databases and not re-verified.',
-          source: WIKI_GEO,
-        },
+        { ...shared['Agricultural land'], note: 'Mainly in the black-earth belt of the south and the Volga region. Russia is nevertheless among the top wheat exporters.' },
+        { ...shared['Protected land'], note: 'Strictly protected zapovedniks, national parks and other reserves.' },
       ],
       items: [
         { name: 'Oil & gas', detail: 'Western Siberia, the Arctic shelf and the Volga–Urals fields; Russia holds some of the world’s largest gas reserves.' },

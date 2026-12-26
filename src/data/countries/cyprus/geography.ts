@@ -93,22 +93,8 @@ export const geography: Geography = {
           note: 'Mediterranean (Csa) on the coast and Troodos; hot semi-arid (BSh) on the central Mesaoria plain around Nicosia.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '20.1 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Annual mean at Athalassa, Nicosia: about 11 °C in January and 30 °C in July and August.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '344 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Athalassa, Nicosia, mostly from November to March. The island has had repeated drought and runs desalination plants.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'Nicosia averages about 11 °C in January and 30 °C in July and August.' },
+        { ...shared['Rainfall'], note: 'Mostly from November to March. The island has had repeated drought and runs desalination plants.' },
         {
           label: 'Record high',
           value: '46.2 °C',
@@ -158,7 +144,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Calabrian pine',
@@ -166,22 +152,8 @@ export const geography: Geography = {
           note: 'Calabrian pine (Pinus brutia) makes up most of the Troodos and Paphos forests; Cyprus cedar, golden oak and Aleppo pine are local species. No national tally was checked.',
           source: FACTBOOK,
         },
-        {
-          label: 'Agricultural land',
-          value: '14%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 10.6%, permanent crops 3.1%, permanent pasture 0.2% (CIA Factbook).',
-          source: { name: 'CIA World Factbook (final edition, Jan 2026): Cyprus, land use', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/cy.json' },
-        },
-        {
-          label: 'Protected land',
-          value: '37.5%',
-          year: '2024',
-          confidence: 'official',
-          note: '3,473 km² of land under Natura 2000 or national protection, counted once (Eurostat).',
-          source: { name: 'Eurostat, protected areas (env_bio4)', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with very little permanent pasture.' },
+        shared['Protected land'],
       ],
       items: [
         { name: 'Copper', detail: 'The island gave copper its Latin name (cuprum, from Cyprus); mines at Skouriotissa and Troodos were worked for 4,000 years.' },

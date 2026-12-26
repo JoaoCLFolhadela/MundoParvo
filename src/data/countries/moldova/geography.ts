@@ -13,14 +13,6 @@ const WIKI_CHISINAU: Source = {
   name: 'Wikipedia: Chișinău (climate table, 1991–2020 normals, Moldova State Hydrometeorological Service)',
   url: 'https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u',
 };
-const WB_PROTECTED: Source = {
-  name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas, from the World Database on Protected Areas',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
-};
-const WB_AGRI: Source = {
-  name: 'World Bank (AG.LND.AGRI.ZS), agricultural land',
-  url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS',
-};
 
 export const geography: Geography = {
   sections: [
@@ -29,7 +21,7 @@ export const geography: Geography = {
       intro:
         'A small landlocked country of rolling hills between the Prut and the Dniester, squeezed between Romania and Ukraine. The area figure includes the Transnistrian region on the left bank of the Dniester, an internationally recognised part of Moldova that its de facto authorities run on their own.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure for the whole internationally recognised territory. The Factbook gives 33,851 km² (32,891 km² of land and 960 km² of water). The Transnistrian region covers about 4,200 km² of it.' },
+        { ...shared['Area'], note: 'The whole internationally recognised territory, including the Transnistrian region (about 4,200 km²).' },
         {
           label: 'Neighbours',
           value: '2 countries',
@@ -93,22 +85,8 @@ export const geography: Geography = {
           note: 'Warm summers and moderate winters (Factbook); the south is drier and warmer, almost steppe, and the northern hills cooler and wetter.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.7 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Annual mean in Chișinău. The south is a degree or two warmer.',
-          source: WIKI_CHISINAU,
-        },
-        {
-          label: 'Rainfall',
-          value: '555 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average in Chișinău. The north is wetter and the south drier.',
-          source: WIKI_CHISINAU,
-        },
+        { ...shared['Mean temperature'], note: 'The south is a degree or two warmer than Chișinău.' },
+        { ...shared['Rainfall'], note: 'The north is wetter and the south drier.' },
         {
           label: 'Record high',
           value: '42.4 °C',
@@ -158,7 +136,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'World Bank figure; Wikipedia counts about 12.5% of the land as forest. Forests are concentrated in the Codri hills, where cover reaches 27%.' },
+        { ...shared['Forest cover'], note: 'Forests are concentrated in the Codri hills, where cover reaches 27%.' },
         {
           label: 'Commonest tree',
           value: 'Oak',
@@ -167,22 +145,8 @@ export const geography: Geography = {
           note: 'Oaks and hornbeam dominate the old Codri forests, but a large share of the country’s tree cover is planted black locust (robinia). No national ranking table was found, so this is an estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '73.2%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Arable land 56.8%, permanent pasture 9.4% and permanent crops 8.1% in the Factbook split (74.1% in 2023). One of the highest shares in Europe.',
-          source: WB_AGRI,
-        },
-        {
-          label: 'Protected land',
-          value: '11.5%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Terrestrial protected areas as a share of land, from the World Database on Protected Areas. The national list is short: five scientific reserves (about 19,400 ha) and Orhei National Park.',
-          source: WB_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land. One of the highest shares in Europe.' },
+        { ...shared['Protected land'], note: 'Terrestrial protected areas as a share of land, from the World Database on Protected Areas. The national list is short: five scientific reserves (about 19,400 ha) and Orhei National Park.' },
       ],
       items: [
         { name: 'Black earth', detail: 'Chernozem soils cover about three quarters of the land and underpin farming.' },

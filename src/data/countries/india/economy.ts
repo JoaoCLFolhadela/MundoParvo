@@ -1,9 +1,5 @@
 import type { StatSection } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
@@ -11,10 +7,10 @@ export const economy: StatSection[] = [
 { ...shared["GDP per capita"], note: "GDP divided by population, in euros. The south and west are far richer than states such as Bihar." },
 { ...shared["GDP growth"], note: "Change in output after inflation. Among the fastest of the large economies." },
 { ...shared["Unemployment"], note: "International figure. Much work is informal or on family farms." },
-{ ...shared["Inflation"], note: "Consumer prices, 2025 average. Prices rose faster in 2026." },
+{ ...shared['Inflation'], note: 'Consumer prices, 2025 average.' },
 { ...shared["Exports"], note: "Goods and services, including a large trade in software and business services." },
 { ...shared["Public debt"], note: "General government debt as measured by the IMF, centre and states together." },
-{ label: "Budget balance", value: "−4.4% deficit", year: "2025/26", note: "Central government only, financial year to March 2026. State deficits come on top.", confidence: "official", source: {"name": "Deccan Herald: fiscal deficit target of 4.4% met", "url": "https://www.deccanherald.com/business/economy/government-achieves-fiscal-deficit-target-of-44-for-fy26-4023562"} },
+shared['Budget balance'],
 { label: "Credit rating", value: "BBB (S&P)", year: "2025", note: "Investment grade. Raised from BBB− in August 2025, the first upgrade in 18 years.", confidence: "official", source: {"name": "The National: S&P raises India’s rating", "url": "https://www.thenationalnews.com/business/economy/2025/08/14/sp-raises-indias-credit-rating-to-bbb-in-first-upgrade-for-18-years"} },
 { label: "Currency", value: "Rupee", note: "The rupee sign ₹ was adopted in 2010. The central bank’s key rate was raised to 6% in December 2026. Converted at 98.49 rupees per euro, the 2025 average used across this atlas.", confidence: "official", source: {"name": "Moneylife: RBI raises repo rate to 6%", "url": "https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html"} },
 ] },
@@ -40,25 +36,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: "Power produced", indicator: "power", value: "2,037 TWh", year: "2024", note: "Electricity generated.", confidence: "official", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
-{ label: "Power per capita", indicator: "powerPerPerson", value: "1,404 kWh", year: "2024", note: "Electricity generated divided by residents.", confidence: "computed", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
-{ label: "Renewable electricity", indicator: "renewableShare", value: "19.8%", year: "2024", note: "Hydro and solar lead. Solar is growing fast.", confidence: "official", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
-{ label: "Energy use per capita", indicator: "energyPerPerson", value: "7,432 kWh", year: "2024", note: "All primary energy (power, heating, transport and industry), divided by residents.", confidence: "computed", source: {"name": "Our World in Data: primary energy use per person (Energy Institute, EIA)", "url": "https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total"} },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Hydro and solar lead. Solar is growing fast.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents.' },
 shared['CO2 per capita'],
 { label: "Top power source", value: "Coal, 74.5%", year: "2024", note: "Hydro is next with 7.7%, then solar with 7.0%.", confidence: "official", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
 { label: "Nuclear reactors", value: "25 reactors", year: "2025", note: "In operation at seven plants in April 2025.", confidence: "estimate", source: {"name": "Wikipedia: Nuclear power in India", "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_India"} },
-{ label: "Power imports", value: "Net exporter", year: "2024", note: "Sells more power to neighbours such as Bangladesh and Nepal than it buys, mainly from Bhutan.", confidence: "computed", source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"} },
+{ ...shared['Power imports'], note: 'Sells power to neighbours such as Bangladesh and Nepal, and buys mainly from Bhutan.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2024', confidence: 'official', source: {"name": "Our World in Data energy dataset (Ember, Energy Institute)", "url": "https://github.com/owid/energy-data"}, note: 'Share of electricity generated, by source.', segments: [
-{ label: "Coal", value: 74.5, color: POWER.coal },
-{ label: "Hydro", value: 7.7, color: POWER.hydro },
-{ label: "Solar", value: 7.0, color: POWER.solar },
-{ label: "Wind", value: 4.0, color: POWER.wind },
-{ label: "Gas", value: 2.8, color: POWER.gas },
-{ label: "Nuclear", value: 2.7, color: POWER.nuclear },
-{ label: "Bioenergy", value: 1.1, color: POWER.bio },
-{ label: "Oil", value: 0.2, color: POWER.oil },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: "Reliance Industries", initials: "RI", color: "#1f4e8c", sector: "Oil, retail and telecom", figure: "€107 bn", figureLabel: "revenue 2025/26", detail: "India’s largest private company, from refineries to mobile phones", note: "10.57 lakh crore rupees. Year to March 2026. Converted at 98.49 rupees per euro, the 2025 average used across this atlas.", confidence: "computed", source: {"name": "Upstox: companies with the highest revenue in FY26", "url": "https://upstox.com/news/market-news/stocks/reliance-to-sbi-top-10-companies-with-highest-fy-26-revenue/article-194874/"}, sourceName: "Upstox" },

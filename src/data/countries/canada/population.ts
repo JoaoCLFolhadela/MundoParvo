@@ -1,22 +1,17 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const CENSUS_CIT: Source = { name: 'Statistics Canada, 2021 Census: overview of Canadian citizenship', url: 'https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2022070-eng.htm' };
 const CENSUS_BIRTH: Source = { name: 'Statistics Canada, 2021 Census, via Wikipedia: Canada immigration statistics', url: 'https://en.wikipedia.org/wiki/Canada_immigration_statistics' };
-const WB_AGE: Source = { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=CA' };
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared['Population'], note: 'World Bank mid-year figure. Statistics Canada estimated 41.86 million on 1 October 2026.' },
-{ label: 'Births minus deaths', value: '+41,650', year: '2024', note: 'Births of 8.9 and deaths of 7.9 per 1,000 people. The gap is close to closing: deaths outnumbered births in the last quarter of 2025.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=CA' } },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'The gap is close to closing: deaths outnumbered births in the last quarter of 2025.' },
 { label: 'Net migration', value: 'Net outflow', year: '2025', note: 'The population fell by about 102,000 in 2025 (preliminary) as temporary residents left, with births and deaths nearly level. This follows years of very large inflows. The World Bank still shows a net gain of 326,000, which predates this.', confidence: 'computed', source: { name: 'Statistics Canada, population figures, fourth quarter 2025', url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/260318/dq260318b-eng.htm' } },
-{ label: 'Median age', value: '40.9 years', year: '2026', note: 'Half the people are older. Figure for 1 July 2026.', confidence: 'official', source: { name: 'Statistics Canada, weekly review, September 2026', url: 'https://www.statcan.gc.ca/o1/en/plus/9334-weekly-review-september-21-25-2026' } },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 15.0, color: '#7da64a' },
-{ label: '15–64', value: 64.7, color: '#c98b3a' },
-{ label: '65+', value: 20.3, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

@@ -1,5 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const ISTAT_DEMO: Source = {
   name: 'Istat, demographic indicators, year 2025',
@@ -8,10 +8,6 @@ const ISTAT_DEMO: Source = {
 const EUROFOUND_WAGE: Source = {
   name: 'Eurofound: minimum wage country profile, Italy',
   url: 'https://www.eurofound.europa.eu/en/countries/italy/minimum-wage',
-};
-const ISTAT_POVERTY: Source = {
-  name: 'Istat, living conditions and household income, year 2025',
-  url: 'https://www.istat.it/en/press-release/living-conditions-and-household-income-year-2025/',
 };
 const ISTAT_FOREIGN: Source = {
   name: 'Wikipedia: Immigration to Italy (Istat figures, foreign citizens, 2025)',
@@ -30,24 +26,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Istat counts 58.94 million residents on 1 January 2026, a small fall from the year before. The CIA Factbook estimate of 60.9 million is higher because it adds undocumented residents.' },
-      { label: 'Births minus deaths', value: '−296,000', year: '2025', confidence: 'official', note: '355,000 births and 652,000 deaths, the lowest number of births since unification (about 1.14 children per woman). Italy has lost people through natural decline every year since 2015.', source: ISTAT_DEMO },
-      { label: 'Net migration', value: '+296,000', year: '2025', confidence: 'official', note: 'Net international migration (Istat). Without it the population would be falling by about 0.5% a year; the total was steady at 58.9 million.', source: ISTAT_DEMO },
-      { label: 'Median age', value: '49.1 years', year: '2025', confidence: 'official', note: 'Half the people are older. Italy has the oldest population in the EU together with Bulgaria and Portugal. The mean age is 47.1 (1 January 2026), and 25.1% of residents are aged 65 or over (14.8 million).', source: ISTAT_DEMO },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Births are the lowest since unification (about 1.14 children per woman). Italy has lost people through natural decline every year since 2015.' },
+      { ...shared['Net migration'], note: 'Without it the population would be falling by about 0.5% a year. The total was steady at 58.9 million.' },
+      { ...shared['Median age'], note: 'Half the people are older. One of the oldest populations in the EU: 25.1% of residents are aged 65 or over (14.8 million).' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2026',
-        confidence: 'official',
-        source: ISTAT_DEMO,
-        note: 'On 1 January 2026: 6.85 million under 15, 37.27 million aged 15\u201364 and 14.82 million aged 65 and over.',
-        segments: [
-          { label: 'Under 15', value: 11.6, color: '#7da64a' },
-          { label: '15\u201364', value: 63.2, color: '#c98b3a' },
-          { label: '65+', value: 25.1, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -55,10 +40,10 @@ export const population: StatSection[] = [
     livingTier: true,
     stats: [
       { ...shared['Human Development Index'] },
-      { ...shared['Life expectancy'], note: 'World Bank figure. Istat\u2019s own estimate for 2025 is 81.7 years for men and 85.7 for women, among the highest in Europe.' },
+      shared['Life expectancy'],
       { label: 'Minimum wage', value: 'None by law', year: '2026', confidence: 'official', note: 'Italy has no statutory minimum wage. Pay floors are set by sector collective agreements, which cover most employees; a bill to set a legal floor has stalled for years.', source: EUROFOUND_WAGE },
       { label: 'Monthly pay', value: '€2,851', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €34,213 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '18.6%', year: '2025', confidence: 'official', note: 'About 10.9 million people below 60% of median income (Istat). Counting material deprivation and low work intensity too, 22.6% (13.3 million) are at risk of poverty or social exclusion. The south is far worse off than the north.', source: ISTAT_POVERTY },
+      { ...shared['At risk of poverty'], note: 'About 10.9 million people below 60% of median income (Istat). Counting material deprivation and low work intensity too, 22.6% (13.3 million) are at risk of poverty or social exclusion. The south is far worse off than the north.' },
     ],
   },
   {
@@ -103,7 +88,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '5.56 M (9.4%)', year: '2026', confidence: 'official', note: '5.56 million people without Italian citizenship on 1 January 2026, up 188,000 in a year. Around 200,000 people a year acquire citizenship, so many more residents are foreign-born.', source: ISTAT_DEMO },
-      { label: 'Born abroad', value: '6.93 M (11.8%)', year: '2025', confidence: 'official', note: '6,928,045 residents born outside Italy on 1 January 2025: 1.59 million in another EU country and 5.34 million elsewhere. Many hold Italian citizenship.', source: { name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table' } },
+      { ...shared['Born abroad'], note: '6,928,045 residents born outside Italy on 1 January 2025: 1.59 million in another EU country and 5.34 million elsewhere. Many hold Italian citizenship.' },
       { label: 'Largest foreign group', value: 'Romanians, 1.05 M', year: '2025', confidence: 'official', note: 'Romanian citizens, about one in five foreign residents. Albanians (415,000) and Moroccans (412,000) follow; Chinese (311,000) and Ukrainians (287,000) complete the top five.', source: ISTAT_FOREIGN },
     ],
     items: [

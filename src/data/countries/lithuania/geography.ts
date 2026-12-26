@@ -9,10 +9,6 @@ const WIKI_NEMAN: Source = {
   name: 'Wikipedia: Neman River',
   url: 'https://en.wikipedia.org/wiki/Neman_(river)',
 };
-const LHMT_NORMALS: Source = {
-  name: 'Lithuanian Hydrometeorological Service: standard climate normals 1991–2020',
-  url: 'https://meteo.lt/en/climate/lithuanian-climate/standard-climate-normals',
-};
 const LHMT_EXTREMES: Source = {
   name: 'Lithuanian Hydrometeorological Service: extreme events',
   url: 'https://meteo.lt/en/climate/extreme-events',
@@ -20,10 +16,6 @@ const LHMT_EXTREMES: Source = {
 const WIKI_VILNIUS: Source = {
   name: 'Wikipedia: Vilnius (1991–2020 normals from the Lithuanian Hydrometeorological Service)',
   url: 'https://en.wikipedia.org/wiki/Vilnius',
-};
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
 };
 const WIKI_FORESTS: Source = {
   name: 'Wikipedia: Forests in Lithuania',
@@ -37,7 +29,7 @@ export const geography: Geography = {
       intro:
         'A flat, glaciated lowland on the south-eastern shore of the Baltic Sea: a short sandy coast, thousands of lakes and low morainic hills, with forest and farmland in between.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 65,300 km² (62,680 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -101,22 +93,8 @@ export const geography: Geography = {
           note: 'Köppen Dfb (warm summer, no dry season) over most of the country; the coast is milder and more maritime.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '7.4 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'National mean air temperature, from about −2.9 °C in January to 18.3 °C in July. Recent years, including 2019 and 2024, were the warmest on record.',
-          source: LHMT_NORMALS,
-        },
-        {
-          label: 'Rainfall',
-          value: '695 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'National yearly average, with a summer peak and more on the western uplands than in the lowlands.',
-          source: LHMT_NORMALS,
-        },
+        { ...shared['Mean temperature'], note: 'Long-run monthly means run from about −2.9 °C in January to 18.3 °C in July. 2019 and 2024 were among the warmest years on record.' },
+        { ...shared['Rainfall'], note: 'Rain peaks in summer, with more on the western uplands than in the lowlands.' },
         {
           label: 'Record high',
           value: '37.5 °C',
@@ -166,7 +144,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Scots pine',
@@ -174,22 +152,8 @@ export const geography: Geography = {
           note: 'About 42% of forest area, followed by Norway spruce (22.8%) and birch. The year of the figures is not stated.',
           source: WIKI_FORESTS,
         },
-        {
-          label: 'Agricultural land',
-          value: '45.9%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 36.8%, permanent pasture 8.6%, permanent crops 0.5%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '18%',
-          year: '2024',
-          confidence: 'official',
-          note: '11,693 km² under Natura 2000 or national protection, counted once, including sea areas.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with some permanent pasture.' },
+        shared['Protected land'],
       ],
       items: [
         { name: 'Peat', detail: 'Bogs across the country supply fuel, garden peat and horticulture exports.' },

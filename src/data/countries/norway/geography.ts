@@ -11,7 +11,6 @@ const WIKI_OSLO: Source = {
   name: 'Wikipedia: Oslo (Blindern station, 1991–2020 normals, Norwegian Meteorological Institute)',
   url: 'https://en.wikipedia.org/wiki/Oslo',
 };
-const WIKI_NP: Source = { name: 'Wikipedia: National parks of Norway', url: 'https://en.wikipedia.org/wiki/National_parks_of_Norway' };
 
 export const geography: Geography = {
   sections: [
@@ -20,7 +19,7 @@ export const geography: Geography = {
       intro:
         'A long, narrow country on the western edge of Scandinavia, cut by fjords and fringed by islands, stretching from the North Sea past the Arctic Circle to the Barents Sea.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure, which counts Svalbard and Jan Mayen with the mainland. The Factbook gives 323,802 km² for the mainland (304,282 km² of land). About two thirds is mountains.' },
+        { ...shared['Area'], note: 'Includes Svalbard and Jan Mayen.' },
         { label: 'Neighbours', value: '3 countries', confidence: 'official', note: 'Sweden (1,666 km), Finland (709 km) and Russia (191 km). Sweden and Finland are in the EU, Russia is not. Norway’s borders with Finland and Russia lie in the Arctic.', source: FACTBOOK },
         { label: 'Land border', value: '2,566 km', confidence: 'official', note: 'Factbook total for the three neighbours.', source: FACTBOOK },
         { label: 'Coastline', value: '25,148 km', confidence: 'official', note: 'Among the longest in the world: 2,650 km along the mainland plus 22,498 km of fjords, inlets and small islands. Counting all island shores it reaches 58,133 km.', source: FACTBOOK },
@@ -36,8 +35,8 @@ export const geography: Geography = {
         'Milder than its latitude suggests, thanks to the North Atlantic Current: temperate and wet on the west coast, colder and drier inland, tundra and polar nights in the far north.',
       stats: [
         { label: 'Type', value: 'Subarctic, Oceanic, Tundra', confidence: 'estimate', note: 'Factbook: temperate along the coast, colder interior with colder summers, rainy year round on the west coast, arctic tundra in the north.', source: FACTBOOK },
-        { label: 'Mean temperature', value: '7.0 °C', year: '1991–2020', confidence: 'estimate', note: 'Daily mean at Oslo Blindern. The Arctic is far colder; Bergen on the west coast is milder in winter.', source: WIKI_OSLO },
-        { label: 'Rainfall', value: '835 mm', year: '1991–2020', confidence: 'estimate', note: 'Yearly average at Oslo Blindern. Bergen on the west coast gets over 2,000 mm.', source: WIKI_OSLO },
+        { ...shared['Mean temperature'], note: 'The Arctic is far colder. Bergen on the west coast is milder in winter than Oslo.' },
+        { ...shared['Rainfall'], note: 'Bergen on the west coast gets over 2,000 mm.' },
         { label: 'Record high', value: '35.6 °C', confidence: 'official', note: 'Nesbyen in Buskerud. The date was not checked on the source page. Oslo Blindern’s record is 35.0 °C (July).', source: WIKI_CLIMATE },
         { label: 'Record low', value: '−51.4 °C', confidence: 'official', note: 'Karasjok in Finnmark, the coldest temperature measured in Norway. Oslo Blindern’s record is −26.0 °C.', source: WIKI_CLIMATE },
         { label: 'Main hazard', value: 'Landslides', confidence: 'official', note: 'Rockslides and avalanches are the main natural hazards (Factbook); more winter rain is raising erosion and landslide risk. Quick clay slides, rockfalls into fjords and floods follow heavy rain or snow melt.', source: FACTBOOK },
@@ -60,10 +59,10 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'World Bank figure. National counts that include sparse woodland give about 38% (21% conifer, 17% deciduous).' },
+        shared['Forest cover'],
         { label: 'Commonest tree', value: 'Norway spruce', confidence: 'estimate', note: 'Spruce dominates large interior areas of the middle boreal zone, birch the north and the tree line, and Scots pine the drier east. No national volume ranking was found, hence the estimate.', source: WIKI_GEO },
-        { label: 'Agricultural land', value: '2.7%', year: '2023', confidence: 'official', note: 'Arable land 2.2%, permanent pasture 0.5%. Very little land can be farmed: mountains, forest and bog cover the rest. Grass and fodder dominate.', source: FACTBOOK },
-        { label: 'Protected land', value: '12.1%', confidence: 'official', note: 'Of the mainland area under national parks, nature reserves and other protection. The government aims for 15%. Norway has 48 national parks, 41 on the mainland and 7 on Svalbard.', source: WIKI_NP },
+        { ...shared['Agricultural land'], note: 'Arable land 2.2%, permanent pasture 0.5%. Very little land can be farmed: mountains, forest and bog cover the rest. Grass and fodder dominate.' },
+        { ...shared['Protected land'], note: 'Norway has 48 national parks, 41 on the mainland and 7 on Svalbard.' },
       ],
       items: [
         { name: 'Oil & gas', detail: 'Offshore fields in the North Sea, Norwegian Sea and Barents Sea; about 2 million barrels a day in 2023.' },

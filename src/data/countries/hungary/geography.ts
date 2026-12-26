@@ -13,10 +13,6 @@ const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Budapest (station 12840, 1991–2020 normals, HungaroMet)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_Budapest',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FOREST: Source = {
   name: 'Wikipedia: Forestry in Hungary (National Forestry Database, black locust about a quarter of forest area)',
   url: 'https://en.wikipedia.org/wiki/Black_locust',
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A landlocked basin ringed by the Carpathians and the Alps: a flat country where the Danube and the Tisza run south across the Great Plain.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 93,028 km² (89,608 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '7 countries',
@@ -93,22 +89,8 @@ export const geography: Geography = {
           note: 'Warm to hot summers, cold cloudy winters. The Great Plain is the driest and most extreme part; the hills and the south-west are milder and wetter.',
           source: FACTBOOK,
         },
-        {
-          label: 'Mean temperature',
-          value: '12.5 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Annual mean at the Budapest station; the Wikipedia geography page gives about 10 °C for the whole country.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '526 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at the Budapest station (571 mm at Pestszentlőrinc); about 600 mm nationally, with the west and the Mátra wetter.',
-          source: WIKI_CLIMATE,
-        },
+        shared['Mean temperature'],
+        { ...shared['Rainfall'], note: 'The west and the Mátra hills are wetter.' },
         {
           label: 'Record high',
           value: '42.0 °C',
@@ -158,7 +140,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Black locust',
@@ -166,22 +148,8 @@ export const geography: Geography = {
           note: 'The North American black locust ("acacia"), planted since the 18th century on sandy soils and now about a quarter of Hungarian forest by area. Oak, Turkey oak, hornbeam and poplar follow. The share is from memory and not rechecked.',
           source: WIKI_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '55.7%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 45.4%, permanent pasture 8.6%, permanent crops 1.6%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '22.2%',
-          year: '2024',
-          confidence: 'official',
-          note: '20,691 km² under Natura 2000 or national protection, counted once.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once.' },
       ],
       items: [
         { name: 'Fertile soil', detail: 'Black chernozem on the Plain makes wheat, maize and sunflower farming a major business.' },

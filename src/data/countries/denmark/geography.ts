@@ -9,10 +9,6 @@ const WIKI_GEO: Source = {
   name: 'Wikipedia: Geography of Denmark',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Denmark',
 };
-const DMI_2025: Source = {
-  name: 'DMI (Danish Meteorological Institute): Weather in Denmark, 2025 summary (1991–2020 normals)',
-  url: 'https://www.dmi.dk/fileadmin/user_upload/Afrapportering/Aarssammendrag/Sammendrag_2025.pdf',
-};
 const WIKI_COPENHAGEN: Source = {
   name: 'Wikipedia: Copenhagen, climate table (Copenhagen airport, 1991–2020 normals from DMI)',
   url: 'https://en.wikipedia.org/wiki/Copenhagen',
@@ -25,10 +21,6 @@ const RECORD_2026: Source = {
   name: 'Asharq Al-Awsat (AFP), quoting DMI: Denmark records hottest day on record at 37°C (27 Jun 2026)',
   url: 'https://english.aawsat.com/node/5289288',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 
 export const geography: Geography = {
   sections: [
@@ -37,7 +29,7 @@ export const geography: Geography = {
       intro:
         'A low, flat country of one peninsula and over 400 islands, wedged between the North Sea and the Baltic. Nowhere is more than 52 km from the sea. The Kingdom also includes Greenland and the Faroe Islands, which are not counted below.',
       stats: [
-        { ...shared['Area'], note: 'Denmark proper, World Bank figure; the Factbook gives 43,094 km² (42,434 km² of land). Greenland (2.17 million km²) and the Faroe Islands (1,393 km²) are separate and excluded.' },
+        { ...shared['Area'], note: 'Denmark proper only. Greenland (2.17 million km²) and the Faroe Islands (1,393 km²) are separate and excluded.' },
         {
           label: 'Neighbours',
           value: '1 by land (Germany)',
@@ -101,22 +93,8 @@ export const geography: Geography = {
           note: 'Köppen types Cfb and Cfa meet in Denmark: damp, cloudy and windy, with the sea moderating winter cold.',
           source: WIKI_CLIMATE_DK,
         },
-        {
-          label: 'Mean temperature',
-          value: '8.7 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'National average from DMI’s 1991–2020 normal. 2025 was far warmer at 9.7 °C. January averages about 1 °C and July about 16.5 °C.',
-          source: DMI_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '759 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'National yearly normal from DMI; 2025 was drier with 687 mm. West Jutland gets more than the east.',
-          source: DMI_2025,
-        },
+        { ...shared['Mean temperature'], note: 'January averages about 1 °C and July about 16.5 °C.' },
+        { ...shared['Rainfall'], note: 'West Jutland gets more than the east.' },
         {
           label: 'Record high',
           value: '37.0 °C',
@@ -166,7 +144,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Norway spruce',
@@ -174,22 +152,8 @@ export const geography: Geography = {
           note: 'Spruce plantations, much of them Christmas trees and timber, cover the most forest area, followed by beech and oak. Beech is the classic native forest tree. No national forest inventory was checked, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '65.5%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 59.1%, permanent pasture 5.6%, permanent crops 0.7%: one of the most intensively farmed countries in Europe.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '15.7%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once (Eurostat). Marine protection is higher.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land: one of the most intensively farmed countries in Europe.' },
+        { ...shared['Protected land'], note: 'Share of land under Natura 2000 or national protection, counted once. Marine protection is higher.' },
       ],
       items: [
         { name: 'Farmland', detail: 'Two-thirds of the land is farmed, mostly barley, wheat and rapeseed, and feed for pigs and cattle.' },

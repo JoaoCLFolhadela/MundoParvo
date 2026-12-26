@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (public domain or simple text logos), shown to identify each firm
 import accentureLogo from './logos/accenture.svg';
 import crhLogo from './logos/crh.svg';
@@ -13,27 +12,12 @@ const CSO_ANA_2025: Source = {
   url: 'https://www.cso.ie/en/releasesandpublications/ep/p-ana/annualnationalaccounts2025/keyfindings/',
 };
 
-const CSO_GFS_2025: Source = {
-  name: 'CSO, Government Finance Statistics 2025 (Apr 2026)',
-  url: 'https://www.cso.ie/en/releasesandpublications/ep/p-gfsa/governmentfinancestatistics2025april2026/keyfindings/',
-};
-
 const CSO_POP_2025: Source = {
   name: 'CSO, Ireland 2025: The Year in Numbers',
   url: 'https://www.cso.ie/en/releasesandpublications/ep/p-yin/ireland2025theyearinnumbers/2025highlights/',
 };
 
 const EUROSTAT_SIZE_2024: Source = { name: 'Eurostat, enterprise statistics by size class (sbs_sc_ovw), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table' };
-
-const WB_UNEMPLOYMENT: Source = {
-  name: 'World Bank (SL.UEM.TOTL.ZS), from ILO and CSO',
-  url: 'https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IE',
-};
-
-const WB_CPI: Source = {
-  name: 'World Bank (FP.CPI.TOTL.ZG)',
-  url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IE',
-};
 
 const EUROSTAT_GVA_2025: Source = { name: 'Eurostat, value added by industry (nama_10_a10) and GDP, 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table' };
 
@@ -51,63 +35,18 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', services: '#c98b3a', taxes: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      {
-        label: 'GDP', indicator: 'gdp',
-        value: '€602 bn',
-        year: '2025',
-        confidence: 'official',
-        note: '€602.4 billion at current prices, up 8.0% in real terms. Inflated by multinationals that book profits and intellectual property in Ireland: the CSO’s modified measure, GNI*, is €334.0 billion, 55% of GDP.',
-        source: CSO_ANA_2025,
-      },
-      {
-        label: 'GDP per capita', indicator: 'gdpPerCapita',
-        value: '€110,360',
-        year: '2025',
-        confidence: 'computed',
-        note: '€602.4 billion ÷ 5,458,600 people (April 2025). Overstated for the same reason as GDP; GNI* per capita is €61,200 (€334.0 bn ÷ 5.46 M).',
-        source: CSO_POP_2025,
-      },
-      {
-        label: 'GDP growth', indicator: 'gdpGrowth',
-        value: '+8.0%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Driven by multinational sectors (+14.5%); domestic sectors grew 2.2% and GNI* 4.7%.',
-        source: CSO_ANA_2025,
-      },
-      {
-        label: 'Unemployment', indicator: 'unemployment',
-        value: '4.6%',
-        year: '2025',
-        confidence: 'official',
-        note: 'ILO measure, yearly average. The CSO’s seasonally adjusted monthly rate was 5.0% in December 2025.',
-        source: WB_UNEMPLOYMENT,
-      },
-      {
-        label: 'Inflation', indicator: 'inflation',
-        value: '2.2%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Yearly average of consumer prices. It rose through the year: the CSO’s CPI was 1.9% in January and 3.2% in November.',
-        source: WB_CPI,
-      },
+      { ...shared['GDP'], note: '€602.4 billion at current prices, up 8.0% in real terms. Inflated by multinationals that book profits and intellectual property in Ireland: the CSO’s modified measure, GNI*, is €334.0 billion, 55% of GDP.' },
+      { ...shared['GDP per capita'], note: 'Overstated for the same reason as GDP; GNI* per person is far lower, at €61,200.' },
+      { ...shared['GDP growth'], note: 'Driven by multinational sectors (+14.5%); domestic sectors grew 2.2% and GNI* 4.7%.' },
+      { ...shared['Unemployment'], note: 'ILO measure, yearly average.' },
+      { ...shared['Inflation'], note: 'It rose through the year.' },
       { ...shared['Exports'], note: 'Goods and services, so more than GDP itself. Goods alone were €228 bn in January–October 2025, of which 55% were medical and pharmaceutical products.' },
-      { ...shared['Public debt'], note: 'IMF figure, the same as Eurostat’s: €209.9 billion of gross debt. The CSO first published 32.9% in April 2026, before GDP was revised down. Against GNI* the ratio is 62.8% (209.9 ÷ 334.0), the figure many Irish analysts prefer.' },
-      {
-        label: 'Budget balance',
-        value: '+1.8% surplus',
-        year: '2025',
-        confidence: 'official',
-        note: 'A general government surplus of €11.2 billion (€11,222 million), helped by corporation tax from multinationals.',
-        source: CSO_GFS_2025,
-      },
+      { ...shared['Public debt'], note: '€209.9 billion of gross debt. Many Irish analysts prefer to compare it with GNI*, a narrower measure of the economy, which gives a much higher ratio.' },
+      { ...shared['Budget balance'], note: 'A general government surplus of €11.2 billion (€11,222 million), helped by corporation tax from multinationals.' },
       {
         label: 'Credit rating',
         value: 'AA',
@@ -162,38 +101,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '31.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Ireland, down from 31.6 TWh in 2023.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,914 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '46.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated, from 45.3% in 2023: mostly wind, with some solar, hydro and biomass.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '30,410 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      shared['Power produced'],
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: mostly wind, with some solar, hydro and biomass.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -211,33 +122,10 @@ export const economy: StatSection[] = [
         note: 'Ireland has never had a nuclear power station; a 1970s plan for one at Carnsore Point, Wexford, was dropped after protests.',
         source: { name: 'Our World in Data energy dataset: nuclear share 0%', url: 'https://github.com/owid/energy-data' },
       },
-      {
-        label: 'Power imports',
-        value: '14% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 5.06 TWh of 36.14 TWh used, up from 9% in 2023. Comes mainly through the interconnectors to Great Britain; a link to France (Celtic Interconnector) is under construction.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Comes mainly through the interconnectors to Great Britain; a link to France (Celtic Interconnector) is under construction.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Gas', value: 48.6, color: POWER.gas },
-          { label: 'Wind', value: 37.3, color: POWER.wind },
-          { label: 'Solar', value: 3.5, color: POWER.solar },
-          { label: 'Bioenergy', value: 3.2, color: POWER.bio },
-          { label: 'Oil', value: 2.9, color: POWER.oil },
-          { label: 'Hydro', value: 2.5, color: POWER.hydro },
-          { label: 'Coal', value: 2.0, color: POWER.coal },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

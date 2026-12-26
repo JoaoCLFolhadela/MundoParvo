@@ -1,9 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 const FX = 'Converted at 1.58 Canadian dollars per euro, the 2025 average used across this atlas.';
 const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' };
@@ -19,12 +15,12 @@ export const economy: StatSection[] = [
 { ...shared['Inflation'], note: 'Consumer prices, annual average. The Bank of Canada raised its key rate to 2.75% in December 2026, warning of higher prices.' },
 { ...shared['Exports'], note: 'Goods and services. Most goods exports go to the United States.' },
 { ...shared['Public debt'], note: 'Gross debt of federal, provincial and local government (IMF). Net debt, after large pension and other financial assets, is far lower.' },
-{ label: 'Budget balance', value: '−2.1% deficit', year: '2025', note: 'Federal government only, year to March 2026: a deficit of about 67 billion Canadian dollars (€42 billion) divided by 2025 GDP. The 2026 budget forecasts 65 billion for 2026–27. Provinces have their own budgets.', confidence: 'computed', source: { name: 'Government of Canada: 2026 budget, overview', url: 'https://budget.canada.ca/update-miseajour/2026/report-rapport/overview-apercu-en.html' } },
+shared['Budget balance'],
 { label: 'Credit rating', value: 'AAA (S&P)', year: '2026', note: 'The top grade, confirmed in December 2026. S&P warned it could fall if public finances or the economy weaken.', confidence: 'official', source: { name: 'S&P Global Ratings, December 2026, via BNN Bloomberg', url: 'https://www.bnnbloomberg.ca/business/politics/2026/12/15/sp-global-reaffirms-canadas-aaa-long-term-credit-rating/' } },
 { label: 'Currency', value: 'Canadian dollar', note: `Nicknamed the loonie after the bird on the one-dollar coin. Key rate 2.75% (9 December 2026). ${FX}`, confidence: 'official', source: { name: 'Bank of Canada, rate decision of 9 December 2026', url: 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/' } },
 ] },
 { title: 'Spending', stats: [
-{ ...shared['Military spending'], note: 'Rising quickly, after years below the NATO target of 2% of GDP (this series is measured its own way).' },
+{ ...shared['Military spending'], note: 'Rising quickly, after years below the NATO target of 2% of GDP.' },
 { ...shared['Education spending'], note: 'Public spending on schools and universities, run by the provinces.' },
 { ...shared['Health spending'], note: 'Public and private together. Each province runs its own public health insurance.' },
 ] },
@@ -45,25 +41,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: 'Energy', stats: [
-{ label: 'Power produced', indicator: 'power', value: '637 TWh', year: '2024', note: 'Electricity generated.', confidence: 'official', source: OWID },
-{ label: 'Power per capita', indicator: 'powerPerPerson', value: '16,020 kWh', year: '2024', note: 'Electricity generated divided by residents. Cheap hydro power and cold winters mean heavy use.', confidence: 'computed', source: OWID },
-{ label: 'Renewable electricity', indicator: 'renewableShare', value: '64.3%', year: '2024', note: 'Mostly hydro, especially in Quebec, British Columbia and Manitoba.', confidence: 'official', source: OWID },
-{ label: 'Energy use per capita', indicator: 'energyPerPerson', value: '83,030 kWh', year: '2024', note: 'All primary energy (power, heating, transport and industry), divided by residents. Among the highest in the world.', confidence: 'computed', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents. Cheap hydro power and cold winters mean heavy use.' },
+{ ...shared['Renewable electricity'], note: 'Mostly hydro, especially in Quebec, British Columbia and Manitoba.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Among the highest in the world.' },
 shared['CO2 per capita'],
 { label: 'Top power source', value: 'Hydro, 53.9%', year: '2024', note: 'Gas is next with 17.2% and nuclear with 13.4%.', confidence: 'official', source: OWID },
 { label: 'Nuclear reactors', value: '17 units', year: '2026', note: 'Candu reactors in Ontario (16) and New Brunswick (1). Several are offline for long refurbishment, including the older Pickering station, so fewer are generating at any one time.', confidence: 'estimate', source: { name: 'Wikipedia: Nuclear power in Canada', url: 'https://en.wikipedia.org/wiki/Nuclear_power_in_Canada' } },
-{ label: 'Power imports', value: 'Net exporter', year: '2024', note: 'Net exports of 12.4 TWh, about 2% of output, all to the United States.', confidence: 'computed', source: OWID },
+{ ...shared['Power imports'], note: 'All net exports go to the United States.' },
 ], bars: [
-{ title: 'Where power comes from', pie: true, year: '2024', confidence: 'official', source: OWID, note: 'Share of electricity generated, by source.', segments: [
-{ label: 'Hydro', value: 53.9, color: POWER.hydro },
-{ label: 'Gas', value: 17.2, color: POWER.gas },
-{ label: 'Nuclear', value: 13.4, color: POWER.nuclear },
-{ label: 'Wind', value: 7.4, color: POWER.wind },
-{ label: 'Coal', value: 3.9, color: POWER.coal },
-{ label: 'Solar', value: 1.5, color: POWER.solar },
-{ label: 'Bioenergy', value: 1.5, color: POWER.bio },
-{ label: 'Oil', value: 1.2, color: POWER.oil },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
 { name: 'Alimentation Couche-Tard', initials: 'CT', color: '#c4413a', sector: 'Convenience stores and fuel', figure: '€67.7 bn', figureLabel: 'revenue, year to April 2026', detail: 'Owner of the Circle K chain, based near Montreal', note: 'Revenue 76.5 billion US dollars; net earnings 3.1 billion. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'Couche-Tard annual financial statements, fiscal 2026', url: 'https://filecache.investorroom.com/mr5ircnw_alimentationcouchetard/1492/download/2026%20-%20Annual%20Consolidated%20Financial%20Statements%20-%20En.pdf' }, sourceName: 'Couche-Tard annual statements 2026' },

@@ -20,7 +20,7 @@ export const geography: Geography = {
       intro:
         'A small limestone archipelago in the middle of the Mediterranean, 93 km south of Sicily and 290 km from Libya. Only Malta, Gozo and Comino are inhabited.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 316 km². Malta island is about 246 km², Gozo 67 km² and Comino 3.5 km².' },
+        { ...shared['Area'], note: 'The country is made up of the islands of Malta, Gozo and Comino.' },
         {
           label: 'Neighbours',
           value: 'None by land',
@@ -84,22 +84,8 @@ export const geography: Geography = {
           note: 'Köppen class Csa, tempered by the sea. The sirocco, a hot wind from Africa, occasionally pushes heat up in summer.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '19.5 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Daily mean at Luqa airport; August highs average 32.0 °C and January lows 10.1 °C.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '581 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Yearly total at Luqa, about 61 days with rain; nearly all falls from September to March, with July almost dry.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'Daily mean at Luqa airport; August highs average 32.0 °C and January lows 10.1 °C.' },
+        { ...shared['Rainfall'], note: 'Nearly all rain falls from September to March, with July almost dry.' },
         {
           label: 'Record high',
           value: '43.8 °C',
@@ -150,7 +136,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'], note: 'Almost no natural woodland; the remaining patches, such as Buskett Gardens, are small. The Factbook gives 1.5%.' },
+        { ...shared['Forest cover'], note: 'Almost no natural woodland; the remaining patches, such as Buskett Gardens, are small.' },
         {
           label: 'Commonest tree',
           value: 'Carob',
@@ -158,22 +144,8 @@ export const geography: Geography = {
           note: 'No national forest ranking exists. Carob, olive, Aleppo pine and holm oak are the commonest trees in the few wooded areas and terraced fields; no survey was found, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '25.9%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 22.8%, permanent crops 3.2%, essentially no permanent pasture. Fields are tiny and terraced.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '29.0%',
-          year: '2024',
-          confidence: 'official',
-          note: '92 km² of land under Natura 2000 or national protection, counted once (Eurostat). A further 4,190 km² of sea is protected.',
-          source: { name: 'Eurostat, protected areas (env_bio4), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
-        },
+        { ...shared['Agricultural land'], note: 'Mostly arable land, with essentially no permanent pasture. Fields are tiny and terraced.' },
+        { ...shared['Protected land'], note: 'A further 4,190 km² of sea is protected.' },
       ],
       items: [
         { name: 'Limestone', detail: 'Globigerina (soft) and coralline (hard) limestone are the main building stone and Malta’s only significant mineral.' },

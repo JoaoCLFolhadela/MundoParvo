@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: "Census", stats: [
-{ ...shared['Population'], note: "World Bank mid-year figure. The 2022 census counted about 46 million." },
-{ label: "Births minus deaths", value: "+154,000", year: "2024", note: "Births of 11.1 and deaths of 7.7 per 1,000 people. Births have fallen very fast in the last decade.", confidence: "computed", source: { name: "World Bank (SP.DYN.CBRT.IN): birth and death rates", url: "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=AR" } },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'Births of 11.1 and deaths of 7.7 per 1,000 people. Births have fallen very fast in the last decade.' },
 { label: "Net migration", value: "+3,000", year: "2025", note: "Arrivals minus departures. A modelled international figure.", confidence: "estimate", source: { name: "World Bank (SM.POP.NETM): net migration", url: "https://data.worldbank.org/indicator/SM.POP.NETM?locations=AR" } },
-{ label: "Median age", value: "34.6 years", year: "2025", note: "Half the people are older.", confidence: "estimate", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: "Age structure", year: "2025", confidence: "estimate", source: { name: "World Bank (SP.POP.65UP.TO.ZS): population by age group", url: "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=AR" }, note: "World Bank figures from UN projections.", segments: [
-{ label: "Under 15", value: 21.0, color: "#7da64a" },
-{ label: "15–64", value: 66.4, color: "#c98b3a" },
-{ label: "65+", value: 12.6, color: "#8c3b2e" },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: "Standard of living", livingTier: true, stats: [
 shared['Human Development Index'],

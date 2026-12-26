@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: 'LRT: Fitch affirms Lithuania’s A+ rating with stable outlook (Oct 2026)',
@@ -42,9 +36,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -55,15 +46,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure. Rates are higher in the eastern and northern districts than in Vilnius and Kaunas.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Includes re-exports: Lithuania is a transit and logistics hub, and its trucking firms earn large service exports.' },
-      { ...shared['Public debt'], note: 'Moderate for the euro area, but rising fast as defence spending climbs. Fitch projects 54.3% of GDP in 2029.' },
-      {
-        label: 'Budget balance',
-        value: '−1.8% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €1.50 bn for general government (Eurostat, ESA 2010). The government plans deficits above the 3% Maastricht limit while it raises defence spending above 5% of GDP.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Moderate for the euro area, but rising fast as defence spending climbs.' },
+      { ...shared['Budget balance'], note: 'The government plans deficits above the 3% Maastricht limit while it raises defence spending above 5% of GDP.' },
       {
         label: 'Credit rating',
         value: 'A+',
@@ -124,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '7.4 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Lithuania; up from 4.0 TWh in 2022 as wind and solar grew. The Ignalina nuclear plant closed in 2009.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,585 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '84.3%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wind, solar, biomass and hydro.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '22,970 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Wind and solar have grown. The Ignalina nuclear plant closed in 2009.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,32 +129,10 @@ export const economy: StatSection[] = [
         note: 'The two Soviet-built RBMK units at Ignalina closed in 2004 and 2009 as a condition of joining the EU. A new plant has been discussed but nothing is under construction.',
         source: { name: 'Wikipedia: Ignalina Nuclear Power Plant', url: 'https://en.wikipedia.org/wiki/Ignalina_Nuclear_Power_Plant' },
       },
-      {
-        label: 'Power imports',
-        value: '42% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 5.4 TWh of 12.8 TWh used, down from 57% in 2023; 28% in 2025. Lithuania left the Russian-run BRELL grid and joined the continental European grid in February 2025.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Lithuania left the Russian-run BRELL grid and joined the continental European grid in February 2025.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Wind', value: 46.1, color: POWER.wind },
-          { label: 'Solar', value: 18.9, color: POWER.solar },
-          { label: 'Bioenergy', value: 13.3, color: POWER.bio },
-          { label: 'Gas', value: 11.4, color: POWER.gas },
-          { label: 'Hydro', value: 6.0, color: POWER.hydro },
-          { label: 'Oil', value: 4.3, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

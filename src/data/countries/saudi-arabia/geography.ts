@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: "Climate", intro: "Mostly very hot and dry, with cooler and wetter mountains in the southwest.", stats: [
 { label: "Type", value: "Desert, Semi-arid", note: "Hot desert (BWh) almost everywhere; semi-arid and milder in the southwestern highlands.", confidence: "estimate", source: { name: "Wikipedia: Climate of Saudi Arabia", url: "https://en.wikipedia.org/wiki/Climate_of_Saudi_Arabia" } },
-{ label: "Mean temperature", value: "25.94 °C", note: "Average over the whole territory.", confidence: "estimate", source: { name: "Wikipedia: List of countries by average yearly temperature", url: "https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature" } },
-{ label: "Rainfall", indicator: "rain", value: "59 mm", year: "2022", note: "Average annual rainfall over the whole country.", confidence: "official", source: { name: "World Bank / FAO AQUASTAT: average precipitation in depth", url: "https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=SA" } },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory.' },
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: "Record high", value: "52.0 °C", year: "2010", note: "Jeddah, 22 June 2010.", confidence: "estimate", source: { name: "Wikipedia: List of countries and territories by extreme temperatures", url: "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_extreme_temperatures" } },
 { label: "Record low", value: "−12.0 °C", note: "Turaif, near the Jordanian border. The date is not given.", confidence: "estimate", source: { name: "Wikipedia: List of countries and territories by extreme temperatures", url: "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_extreme_temperatures" } },
 { label: "Main hazard", value: "Sandstorms", note: "Dust and sand storms are frequent. Sudden floods and extreme heat also kill.", confidence: "estimate", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: "Land & resources", stats: [
 { ...shared["Forest cover"], note: "Juniper woods in the southwest and mangroves on the coasts are among the few forests." },
 { label: "Commonest tree", value: "Date palm", note: "Tens of millions are grown in oases and farms. No count of wild trees was found.", confidence: "estimate", source: { name: "Wikipedia: Agriculture in Saudi Arabia", url: "https://en.wikipedia.org/wiki/Agriculture_in_Saudi_Arabia" } },
-{ label: "Agricultural land", value: "81.7%", year: "2024", note: "Share of land area, nearly all very dry rough grazing.", confidence: "official", source: { name: "World Bank (AG.LND.AGRI.ZS)", url: "https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=SA" } },
-{ label: "Protected land", value: "18.5%", year: "2025", note: "Share of land under protection, as reported to international databases.", confidence: "official", source: { name: "World Bank (ER.LND.PTLD.ZS)", url: "https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=SA" } },
+{ ...shared['Agricultural land'], note: 'Share of land area, nearly all very dry rough grazing.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: "Oil", detail: "Among the largest reserves and output in the world." },
 { name: "Natural gas", detail: "Large fields, used mostly at home." },

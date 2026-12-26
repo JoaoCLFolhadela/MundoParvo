@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import aholdLogo from './logos/ahold-delhaize.svg';
 import asmlLogo from './logos/asml.svg';
@@ -11,21 +10,6 @@ import philipsLogo from './logos/philips.svg';
 const EUROSTAT_GDP: Source = {
   name: 'Eurostat, GDP and main components (nama_10_gdp), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
-};
-
-const EUROSTAT_UNEMP: Source = {
-  name: 'Eurostat, unemployment by sex and age (une_rt_a), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table',
-};
-
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, government deficit and debt (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
-
-const CBS_POP_2026: Source = {
-  name: 'Statistics Netherlands (CBS), population by nationality, 1 January 2026',
-  url: 'https://www.cbs.nl/en-gb/figures/detail/85510eng',
 };
 
 const FITCH_2026: Source = {
@@ -63,70 +47,18 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
-      {
-        label: 'GDP', indicator: 'gdp',
-        value: '€1,171 bn',
-        year: '2025',
-        confidence: 'official',
-        note: '€1,170.6 billion at current prices, up 5.0% on 2024 (€1,115.3 billion).',
-        source: EUROSTAT_GDP,
-      },
-      {
-        label: 'GDP per capita', indicator: 'gdpPerCapita',
-        value: '€64,570',
-        year: '2025',
-        confidence: 'computed',
-        note: '€1,170.6 billion ÷ 18.13 million residents (1 January 2026).',
-        source: CBS_POP_2026,
-      },
-      {
-        label: 'GDP growth', indicator: 'gdpGrowth',
-        value: '+1.6%',
-        year: '2025',
-        confidence: 'official',
-        note: 'Volume growth on the previous year; 2024 was +1.1%.',
-        source: EUROSTAT_GDP,
-      },
-      {
-        label: 'Unemployment', indicator: 'unemployment',
-        value: '3.9%',
-        year: '2025',
-        confidence: 'official',
-        note: 'International (ILO) measure for ages 15–74, up from 3.7% in 2024.',
-        source: EUROSTAT_UNEMP,
-      },
-      { ...shared['Inflation'], note: 'World Bank figure, from the national price index. The harmonised EU index (HICP) gives 3.0%.' },
-      {
-        label: 'Exports', indicator: 'exports',
-        value: '81.6% of GDP',
-        year: '2025',
-        confidence: 'computed',
-        note: 'Goods and services: €955.3 bn ÷ GDP of €1,170.6 bn. Inflated by re-exports: goods that enter through Rotterdam and Schiphol and leave again are counted.',
-        source: EUROSTAT_GDP,
-      },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '44.7% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: '€523.7 billion of general-government gross debt, against 44.0% in 2024. Low for the euro area.',
-        source: EUROSTAT_GOV,
-      },
-      {
-        label: 'Budget balance',
-        value: '−1.6% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €18.9 bn, wider than €8.1 bn (−0.7%) in 2024.',
-        source: EUROSTAT_GOV,
-      },
+      shared['GDP'],
+      shared['GDP per capita'],
+      { ...shared['GDP growth'], note: 'Volume growth on the previous year.' },
+      { ...shared['Unemployment'], note: 'International (ILO) measure for ages 15–74.' },
+      shared['Inflation'],
+      { ...shared['Exports'], note: 'Goods and services. Inflated by re-exports: goods that enter through Rotterdam and Schiphol and leave again are counted.' },
+      { ...shared['Public debt'], note: 'Low for the euro area.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -187,38 +119,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '122 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in the Netherlands. 2025: 135 TWh.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '6,711 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '50.7%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated. 2025: 51.2%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '48,020 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel, and the oil and gas that feed the Rotterdam chemical and refining cluster), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in the Netherlands.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, and the oil and gas that feed the Rotterdam chemical and refining cluster), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -236,34 +140,10 @@ export const economy: StatSection[] = [
         note: 'One reactor of 0.48 GW, giving 3.2% of electricity in 2023. The older Dodewaard reactor was shut in 1997.',
         source: FACTBOOK,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 4 TWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 4.2 TWh against 118 TWh used (−3.6% of use). In 2025 net exports rose to 13.9 TWh.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Bioenergy includes the small remainder of other renewables.',
-        segments: [
-          { label: 'Gas', value: 36.2, color: POWER.gas },
-          { label: 'Wind', value: 27.4, color: POWER.wind },
-          { label: 'Solar', value: 17.8, color: POWER.solar },
-          { label: 'Coal', value: 6.1, color: POWER.coal },
-          { label: 'Bioenergy', value: 5.5, color: POWER.bio },
-          { label: 'Oil', value: 4.0, color: POWER.oil },
-          { label: 'Nuclear', value: 2.9, color: POWER.nuclear },
-          { label: 'Hydro', value: 0.1, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Bioenergy includes the small remainder of other renewables.' },
     ],
   },
   {

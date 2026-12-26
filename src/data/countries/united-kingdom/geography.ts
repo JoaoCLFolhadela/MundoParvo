@@ -1,4 +1,5 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, United Kingdom (final edition, Jan 2026)',
@@ -25,24 +26,9 @@ const WIKI_CLIMATE: Source = {
   url: 'https://en.wikipedia.org/wiki/Climate_of_the_United_Kingdom',
 };
 
-const MET_2025: Source = {
-  name: 'Met Office, 2025 is a double record breaker (Jan 2026)',
-  url: 'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2025-is-double-record-breaker-uks-warmest-and-sunniest-year-on-record',
-};
-
 const MET_ENGLAND: Source = {
   name: 'Met Office, England climate series 1991–2020 (via Wikipedia)',
   url: 'https://en.wikipedia.org/wiki/Climate_of_the_United_Kingdom',
-};
-
-const WB_FOREST: Source = {
-  name: 'World Bank, forest area (AG.LND.FRST.ZS)',
-  url: 'https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=GB',
-};
-
-const WB_PROTECTED: Source = {
-  name: 'World Bank / UNEP-WCMC, terrestrial protected areas (ER.LND.PTLD.ZS)',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=GB',
 };
 
 const WIKI_FORESTRY: Source = {
@@ -57,15 +43,7 @@ export const geography: Geography = {
       intro:
         'An archipelago off north-west Europe: Great Britain and the north-east of Ireland, with 12,000 km of coast and a single land border, on the island of Ireland.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '243,610 km²',
-          year: '2025',
-          confidence: 'estimate',
-          note: 'Land 241,930 km² and water 1,680 km². England covers 53%, Scotland 32%, Wales 9% and Northern Ireland 6%. Includes Rockall and the Shetland Islands.',
-          source: FACTBOOK,
-        },
+        { ...shared['Area'], note: 'England covers 53%, Scotland 32%, Wales 9% and Northern Ireland 6%. Includes Rockall and the Shetland Islands.' },
         {
           label: 'Neighbours',
           value: '1 country',
@@ -129,22 +107,8 @@ export const geography: Geography = {
           note: 'Temperate oceanic: mild winters, cool summers, no dry season. The Scottish Highlands are cooler still.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.1 °C',
-          year: '2025',
-          confidence: 'official',
-          note: 'The UK’s warmest year in the record, 0.95 °C above the 1991–2020 average. Summer 2025 (17.2 °C) was the warmest on record, until summer 2026 beat it.',
-          source: MET_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,041 mm',
-          year: '2025',
-          confidence: 'official',
-          note: '90% of the 1991–2020 average. Also the sunniest year in the record: 1,648 hours, 118% of average.',
-          source: MET_2025,
-        },
+        { ...shared['Mean temperature'], note: '2025 was the UK’s warmest year in the record. Summer 2025 was the warmest on record, until summer 2026 beat it.' },
+        shared['Rainfall'],
         {
           label: 'Record high',
           value: '40.3 °C',
@@ -194,15 +158,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '13.5%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Low by European standards (EU average about 39%); the forest fell below 5% of Britain in 1919 and has recovered by planting. The government plans 30,000 ha of new trees a year.',
-          source: WB_FOREST,
-        },
+        { ...shared['Forest cover'], note: 'Low by European standards (EU average about 39%); the forest fell below 5% of Britain in 1919 and has recovered by planting. The government plans 30,000 ha of new trees a year.' },
         {
           label: 'Commonest tree',
           value: 'Sitka spruce',
@@ -210,22 +166,8 @@ export const geography: Geography = {
           note: 'A North American conifer planted widely for timber, mainly in Scotland. Conifers cover 51% of UK woodland (about 74% in Scotland, 26% in England). Oak and birch lead among native trees.',
           source: WIKI_FORESTRY,
         },
-        {
-          label: 'Agricultural land',
-          value: '70.3%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 25%, permanent crops 0.2% and permanent pasture 45.2%: grazing for sheep and cattle dominates, especially in the uplands.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '28.4%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Share of land in terrestrial protected areas (national parks, Areas of Outstanding Natural Beauty, SSSIs and others), as reported to the World Database on Protected Areas.',
-          source: WB_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Grazing for sheep and cattle dominates, especially in the uplands.' },
+        { ...shared['Protected land'], note: 'Share of land in terrestrial protected areas (national parks, Areas of Outstanding Natural Beauty, SSSIs and others), as reported to the World Database on Protected Areas.' },
       ],
       items: [
         { name: 'Oil & gas', detail: 'The North Sea fields made the UK a net energy exporter from the 1970s; output is now in long decline.' },

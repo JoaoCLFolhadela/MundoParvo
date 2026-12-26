@@ -26,11 +26,6 @@ const SFS_FOREST: Source = {
   url: 'https://www.zgs.si/en/',
 };
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
-
 export const geography: Geography = {
   sections: [
     {
@@ -102,22 +97,8 @@ export const geography: Geography = {
           note: 'Continental on the plateaus and in the east, with hot summers and cold winters (Köppen Cfb/Cfa); mountain climate in the Alps (Dfb and colder); Mediterranean influence on the short coast.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.4 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Ljubljana (Bežigrad). The coast at Portorož is warmer, about 14 °C; mountain stations are far colder.',
-          source: WIKI_LJUBLJANA,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,368 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Ljubljana (Bežigrad). The Julian Alps are among the wettest areas in Europe, with Bovec and Kredarica receiving 3,000 mm or more; the north-east gets under 1,000 mm.',
-          source: WIKI_LJUBLJANA,
-        },
+        { ...shared['Mean temperature'], note: 'The coast at Portorož is warmer, about 14 °C; mountain stations are far colder.' },
+        { ...shared['Rainfall'], note: 'The Julian Alps are among the wettest areas in Europe, with Bovec and Kredarica receiving 3,000 mm or more; the north-east gets under 1,000 mm.' },
         {
           label: 'Record high',
           value: '40.8 °C',
@@ -175,22 +156,8 @@ export const geography: Geography = {
           note: 'Beech and Norway spruce are each about a third of the growing stock, with fir, oak and pine behind; which comes first depends on whether trees or timber volume are counted, and the exact shares were not checked.',
           source: SFS_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '30.4%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Mostly pasture: permanent pasture 18.8%, arable land 8.9%, permanent crops 2.7%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '40.4%',
-          year: '2024',
-          confidence: 'official',
-          note: '8,193 km² of terrestrial protected areas as counted by Eurostat, mostly Natura 2000 sites. Triglav National Park alone is 840 km².',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly pasture: permanent pasture 18.8%, arable land 8.9%, permanent crops 2.7%.' },
+        { ...shared['Protected land'], note: 'Mostly Natura 2000 sites. Triglav National Park alone is 840 km².' },
       ],
       items: [
         { name: 'Forests', detail: 'Beech, spruce and fir cover most of the country; timber and wood are a quiet export.' },

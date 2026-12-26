@@ -13,10 +13,6 @@ const WIKI_SARAJEVO: Source = {
   name: 'Wikipedia: Sarajevo (climate table, 1991–2020 normals)',
   url: 'https://en.wikipedia.org/wiki/Sarajevo',
 };
-const WB_LAND: Source = {
-  name: 'World Bank (AG.LND.AGRI.ZS, ER.LND.PTLD.ZS)',
-  url: 'https://data.worldbank.org/country/bosnia-and-herzegovina',
-};
 export const geography: Geography = {
   sections: [
     {
@@ -88,22 +84,8 @@ export const geography: Geography = {
           note: 'Humid continental (Dfb) in much of the north and mountains, oceanic (Cfb) around Sarajevo, and hot-summer Mediterranean (Csa) in the Neretva valley around Mostar and on the coast.',
           source: WIKI_GEOGRAPHY,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.9 °C',
-          year: '1991–2020',
-          confidence: 'computed',
-          note: 'Sarajevo (518 m): average of the mean daily maximum (16.4 °C) and minimum (5.4 °C). Banja Luka is warmer at 12.1 °C and Mostar warmest at 14.6 °C (older averages).',
-          source: WIKI_SARAJEVO,
-        },
-        {
-          label: 'Rainfall',
-          value: '950 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Sarajevo. Mostar gets about 1,520 mm and Banja Luka about 1,040 mm; the mountains behind the Adriatic are among the wettest in Europe.',
-          source: WIKI_SARAJEVO,
-        },
+        { ...shared['Mean temperature'], note: 'Mostar is the warmest of the main cities, and Sarajevo is cooler than Banja Luka.' },
+        { ...shared['Rainfall'], note: 'Mostar gets about 1,520 mm and Banja Luka about 1,040 mm; the mountains behind the Adriatic are among the wettest in Europe.' },
         {
           label: 'Record high',
           value: '46.2 °C',
@@ -159,22 +141,8 @@ export const geography: Geography = {
           note: 'Beech dominates the mountain forests, mixed with fir and spruce. Its share was not found in a published figure.',
           source: WIKI_GEOGRAPHY,
         },
-        {
-          label: 'Agricultural land',
-          value: '22.4%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Mostly pasture (about 12.8%) and arable land (7.2%), with permanent crops 1.4% (Factbook, 2023).',
-          source: WB_LAND,
-        },
-        {
-          label: 'Protected land',
-          value: '9.5%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Terrestrial protected areas, including Sutjeska, Kozara and Una national parks and Hutovo Blato.',
-          source: WB_LAND,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly pasture and arable land.' },
+        { ...shared['Protected land'], note: 'Terrestrial protected areas, including Sutjeska, Kozara and Una national parks and Hutovo Blato.' },
       ],
       items: [
         { name: 'Coal', detail: 'Brown coal and lignite at Tuzla, Kakanj, Gacko and Ugljevik feed most of the country\'s power.' },

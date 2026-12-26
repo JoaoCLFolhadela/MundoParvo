@@ -21,10 +21,6 @@ const WIKI_EARTHQUAKE: Source = {
   name: 'Wikipedia: 2020 Petrinja earthquake',
   url: 'https://en.wikipedia.org/wiki/2020_Petrinja_earthquake',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const WIKI_FOREST: Source = {
   name: 'Wikipedia: Forestry in Croatia / Geography of Croatia',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Croatia',
@@ -37,7 +33,7 @@ export const geography: Geography = {
       intro:
         'A crescent-shaped country wrapped around Bosnia and Herzegovina: the Pannonian plain in the east, the Dinaric mountains in the middle, and a long, island-strewn Adriatic coast in the south-west.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure, which appears to include the territorial sea. The Factbook gives 56,594 km² (55,974 km² of land and 620 km² of inland water).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -101,22 +97,8 @@ export const geography: Geography = {
           note: 'Inland is rainy all year with cold winters (Köppen Cfb/Cfa); the central and southern coast is Mediterranean (Csa/Csb); the high Dinaric peaks are cold mountain climate.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.9 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Zagreb-Maksimir, the capital’s station (1991–2020 normals). The Adriatic coast is several degrees warmer.',
-          source: WIKI_ZAGREB,
-        },
-        {
-          label: 'Rainfall',
-          value: '874 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Zagreb-Maksimir. Across the country the average ranges from 600 mm on outer islands to over 3,500 mm in the Gorski Kotar mountains.',
-          source: WIKI_ZAGREB,
-        },
+        { ...shared['Mean temperature'], note: 'The Adriatic coast is several degrees warmer than Zagreb.' },
+        { ...shared['Rainfall'], note: 'Across the country the average ranges from 600 mm on outer islands to over 3,500 mm in the Gorski Kotar mountains.' },
         {
           label: 'Record high',
           value: '42.4 °C',
@@ -167,7 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Beech',
@@ -176,22 +158,8 @@ export const geography: Geography = {
           note: 'European beech dominates the mountains and covers a large share of the growing stock, followed by pedunculate oak in the Slavonian lowlands, silver fir and hornbeam. No national ranking table was checked, hence the estimate.',
           source: WIKI_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '26.6%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 15.5%, permanent pasture 9.6%, permanent crops 1.4%. Most of the arable land is in Slavonia.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '38.2%',
-          year: '2024',
-          confidence: 'official',
-          note: '21,579 km² of land under Natura 2000 or national protection, counted once; 9.8% of the sea is protected too (2023). One of the highest shares in the EU.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Most of the arable land is in Slavonia.' },
+        { ...shared['Protected land'], note: '9.8% of the sea is protected too (2023). One of the highest shares of protected land in the EU.' },
       ],
       items: [
         { name: 'Oil & gas', detail: 'Wells in Slavonia and gas fields in the northern Adriatic feed INA, the national oil company.' },

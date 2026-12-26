@@ -1,4 +1,5 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const WIKI_HEAT_2026: Source = {
   name: 'Wikipedia: 2026 European heatwaves (record table)',
@@ -20,10 +21,6 @@ const WIKI_CLIMATE_AT: Source = {
   name: 'Wikipedia: Climate of Austria',
   url: 'https://en.wikipedia.org/wiki/Geography_of_Austria#Climate',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const BFW: Source = {
   name: 'Austrian Research Centre for Forests (BFW), Austrian Forest Inventory',
   url: 'https://www.bfw.gv.at/en/',
@@ -36,15 +33,7 @@ export const geography: Geography = {
       intro:
         'A landlocked Alpine republic: two-thirds mountains in the west and south, opening to the Danube lowlands and the Pannonian plain in the east.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '83,871 km²',
-          year: '2026',
-          confidence: 'official',
-          note: 'Land 82,445 km² and inland water 1,426 km² (Factbook).',
-          source: FACTBOOK,
-        },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '8 countries',
@@ -108,22 +97,8 @@ export const geography: Geography = {
           note: 'Oceanic (Cfb) in the north-west and south, humid continental (Dfb) in the east, e.g. Vienna, and subarctic and alpine types (Dfc, ET) above about 1,500 m.',
           source: WIKI_CLIMATE_AT,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.5 °C (Vienna)',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Annual mean at Vienna Hohe Warte; the Alps are far colder. No single national mean could be sourced here.',
-          source: WIKI_VIENNA,
-        },
-        {
-          label: 'Rainfall',
-          value: '673 mm (Vienna)',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Vienna sits in the dry east; the northern Alpine edge gets several times more.',
-          source: WIKI_VIENNA,
-        },
+        { ...shared['Mean temperature'], note: 'The Alps are far colder than the lowlands.' },
+        { ...shared['Rainfall'], note: 'The east is dry; the northern Alpine edge is far wetter.' },
         {
           label: 'Record high',
           value: '41.2 °C',
@@ -174,15 +149,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '47.2%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Factbook share of land area; national forest inventory figures are close to 47–48%.',
-          source: FACTBOOK,
-        },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Norway spruce',
@@ -190,22 +157,8 @@ export const geography: Geography = {
           note: 'The most widespread species in Austria\'s forests, though its share is falling as the bark beetle and warming push foresters toward beech, fir and oak.',
           source: BFW,
         },
-        {
-          label: 'Agricultural land',
-          value: '31.5%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 16.0%, permanent pasture 14.7% and permanent crops 0.8%; much of the rest is Alpine rock or forest.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '29.3%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land under Natura 2000 or national protection, counted once: 24,603 km². National parks include Hohe Tauern, Gesäuse, Donau-Auen and Neusiedler See–Seewinkel.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Much of the rest of the country is Alpine rock or forest.' },
+        { ...shared['Protected land'], note: 'National parks include Hohe Tauern, Gesäuse, Donau-Auen and Neusiedler See–Seewinkel.' },
       ],
       items: [
         { name: 'Hydropower', detail: 'The Alps and the Danube give Austria its biggest power source, 58% of electricity in 2024.' },

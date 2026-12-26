@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared['Population'], note: 'World Bank mid-year figure, all residents. The population peaked around 2008–2010 and has been shrinking since.' },
-{ label: 'Births minus deaths', value: '−938,000', year: '2024', note: 'Computed from 2024 birth and death rates for all residents. Births of Japanese nationals fell to a record low of about 671,000 in 2025.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CDRT.IN' } },
+{ ...shared['Population'], note: 'The population peaked around 2008–2010 and has been shrinking since.' },
+{ ...shared['Births minus deaths'], note: 'Births of Japanese nationals fell to a record low of about 671,000 in 2025.' },
 { label: 'Net migration', value: '+141,000', year: '2025', note: 'Arrivals minus departures (World Bank / UN figure). Far too few to offset the natural decrease.', confidence: 'estimate', source: { name: 'World Bank, net migration (SM.POP.NETM)', url: 'https://data.worldbank.org/indicator/SM.POP.NETM' } },
-{ label: 'Median age', value: '50.2 years', year: '2026', note: 'Half the people are older (UN projection). One of the oldest populations in the world.', confidence: 'estimate', source: { name: 'UN World Population Prospects, via Our World in Data', url: 'https://ourworldindata.org/grapher/median-age' } },
+{ ...shared['Median age'], note: 'Half the people are older. One of the oldest populations in the world.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' }, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 11.2, color: '#7da64a' },
-{ label: '15–64', value: 58.8, color: '#c98b3a' },
-{ label: '65+', value: 30.0, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

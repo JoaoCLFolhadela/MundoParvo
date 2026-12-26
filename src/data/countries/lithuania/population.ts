@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Lithuania, religions (2021 census)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 2,890,664 on 1 January 2025. The population has fallen from 3.5 million in 1990, mostly through emigration.' },
-      { label: 'Births minus deaths', value: '−19,849', year: '2025', confidence: 'official', note: '17,642 births and 37,491 deaths: about two deaths for every birth. Migration only partly offsets the fall.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+16,777', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). Total population fell by 3,072. Arrivals from Ukraine and Belarus have more than made up for continuing emigration.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '44.3 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has fallen since 1990, mostly through emigration.' },
+      { ...shared['Births minus deaths'], note: 'About two deaths for every birth. Migration only partly offsets the fall.' },
+      { ...shared['Net migration'], note: 'Arrivals from Ukraine and Belarus have more than made up for continuing emigration. Total population still fell by 3,072.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (14.1%) and 65+ (20.9%).',
-        segments: [
-          { label: 'Under 15', value: 14.1, color: '#7da64a' },
-          { label: '15–64', value: 65.0, color: '#c98b3a' },
-          { label: '65+', value: 20.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€1,153 / month', year: '2026', confidence: 'official', note: 'Gross monthly minimum for a full-time worker, set by the government after talks with unions and employers (Eurostat, first half of 2026).', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross monthly minimum for a full-time worker, set by the government after talks with unions and employers (Eurostat, first half of 2026).' },
       { label: 'Monthly pay', value: '€2,681', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €32,170 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '22.6%', year: '2025', confidence: 'official', note: 'About 650,000 people below 60% of median income, one of the highest rates in the EU. Counting social exclusion and material deprivation too, 26.3% are at risk (AROPE). Older people are hit hardest.', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'About 650,000 people below 60% of median income, one of the highest rates in the EU. Counting social exclusion and material deprivation too, 26.3% are at risk (AROPE). Older people are hit hardest.' },
     ],
   },
   {
@@ -115,7 +84,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '150,000 (5.2%)', year: '2025', confidence: 'official', note: '149,752 people without Lithuanian citizenship on 1 January 2025 (2,890,664 minus 2,740,912), including stateless people. Naturalised citizens are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '281,000 (9.7%)', year: '2025', confidence: 'official', note: '280,950 people were born outside Lithuania: 20,764 in another EU country, 260,186 elsewhere (mostly former Soviet republics). Many hold Lithuanian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '280,950 people were born outside Lithuania: 20,764 in another EU country, 260,186 elsewhere (mostly former Soviet republics). Many hold Lithuanian citizenship.' },
       { label: 'Largest foreign group', value: 'Ukrainians, 54,741', year: '2025', confidence: 'official', note: 'Ukrainian citizens, 1.9% of residents, mostly arrivals since 2022. Belarusians follow with 37,286, many of them political exiles and workers.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

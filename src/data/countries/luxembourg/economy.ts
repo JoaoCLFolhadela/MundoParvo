@@ -1,15 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 
 const EUROSTAT_GDP: Source = {
   name: 'Eurostat, GDP and main components (nama_10_gdp)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table',
-};
-
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, government deficit and debt (gov_10dd_edpt1)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
 };
 
 const FITCH_2026: Source = {
@@ -56,9 +50,6 @@ const CARGOLUX_2025: Source = {
   url: 'https://logistics.public.lu/en/actualites/2026/cargolux-results-2026.html',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -70,14 +61,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       shared['Exports'],
       shared['Public debt'],
-      {
-        label: 'Budget balance',
-        value: '−1.8% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net borrowing as a share of GDP, after +0.6% in 2024 and −0.7% in 2023.',
-        source: EUROSTAT_GOV,
-      },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -138,38 +122,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '1.51 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Luxembourg. 2025: 1.54 TWh. The country uses far more than it makes (6.8 TWh in 2024).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,244 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '90.7%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated at home (not of what is used, most of which is imported). 2025: 91.6%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '53,290 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. Among the highest in Europe: cheap fuel sold to drivers from neighbouring countries and a big steel industry count here.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'The country uses far more electricity than it makes.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated at home, not of what is used, most of which is imported.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents. Among the highest in Europe: cheap fuel sold to drivers from neighbouring countries and a big steel industry count here.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -187,32 +143,10 @@ export const economy: StatSection[] = [
         note: 'A 1,200 MW plant at Remerschen on the Moselle was negotiated with RWE in 1972 and cancelled in 1977 after protests. France’s Cattenom plant, built just across the border from 1979, still sparks tension.',
         source: WIKI_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '78% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports of 5.25 TWh out of 6.76 TWh used, mostly from Germany and Belgium.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Mostly from Germany and Belgium.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated in Luxembourg, by source (not of the imports).',
-        segments: [
-          { label: 'Wind', value: 30.5, color: POWER.wind },
-          { label: 'Bioenergy', value: 29.1, color: POWER.bio },
-          { label: 'Solar', value: 23.8, color: POWER.solar },
-          { label: 'Hydro', value: 7.3, color: POWER.hydro },
-          { label: 'Gas', value: 4.6, color: POWER.gas },
-          { label: 'Oil', value: 4.6, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated in Luxembourg, by source (not of the imports).' },
     ],
   },
   {

@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook, general government gross debt (GGXWDG_NGDP)',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: 'MIA: Fitch affirms North Macedonia at BB+, stable outlook (Ministry of Finance, 9 Apr 2026)',
@@ -38,8 +32,6 @@ const SECTOR_COLORS = {
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 const BIZ = 'https://biznismreza.mk/en/top-500-prihodi/';
 
 export const economy: StatSection[] = [
@@ -49,25 +41,11 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. A small, open, upper-middle-income economy that is an EU candidate.' },
       shared['GDP per capita'],
       shared['GDP growth'],
-      { ...shared['Unemployment'], note: 'International (ILO) measure. Down from over 30% in the 2000s, still high for Europe; a large informal sector and emigration both shape it.' },
+      { ...shared['Unemployment'], note: 'Still high for Europe. A large informal sector and emigration both shape it.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Much of it is foreign-owned industry in free-trade zones near Skopje: catalytic converters, wiring and car parts.' },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '52.6% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'IMF general government gross debt. Moderate by European standards; the national definition (central government only) was 39.3% in 2017 according to the Factbook.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '−4.0% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'Government deficit held at 4% of GDP in 2025 according to the Ministry of Finance; Fitch expects it to fall to 3.4% by 2027.',
-        source: FITCH_2026,
-      },
+      { ...shared['Public debt'], note: 'Moderate by European standards.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'BB+',
@@ -128,38 +106,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '6.31 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in North Macedonia: coal, hydro, gas and a fast-growing solar fleet. Output swings with the water year.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '3,461 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '39.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro 21.7%, solar 14.1%, wind 2.7% and bioenergy 1.0%.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '14,670 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel) divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in North Macedonia: coal, hydro, gas and a fast-growing solar fleet. Output swings with the water year.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 21.7%, solar 14.1%, wind 2.7% and bioenergy 1.0%.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel) divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -177,33 +127,10 @@ export const economy: StatSection[] = [
         note: 'The country has no nuclear plant and no reactor under construction.',
         source: OWID_ENERGY,
       },
-      {
-        label: 'Power imports',
-        value: '10% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports of 0.71 TWh against 7.02 TWh used. In 2025 they rose to 1.53 TWh of 8.35 TWh.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Coal', value: 37.4, color: POWER.coal },
-          { label: 'Hydro', value: 21.7, color: POWER.hydro },
-          { label: 'Gas', value: 20.4, color: POWER.gas },
-          { label: 'Solar', value: 14.1, color: POWER.solar },
-          { label: 'Oil', value: 2.7, color: POWER.oil },
-          { label: 'Wind', value: 2.7, color: POWER.wind },
-          { label: 'Bioenergy', value: 1.0, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

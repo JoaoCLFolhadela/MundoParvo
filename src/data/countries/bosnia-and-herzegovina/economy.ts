@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 
 const EUROSTAT_SIZE: Source = {
   name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
@@ -9,18 +8,6 @@ const EUROSTAT_SIZE: Source = {
 const EUROSTAT_GVA: Source = {
   name: 'Eurostat (nama_10_a10), gross value added by sector, 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table',
-};
-const EUROSTAT_POWER: Source = {
-  name: 'Eurostat (nrg_cb_e), electricity imports, exports and production',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
-};
-const IMF_BALANCE: Source = {
-  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
-};
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP), general government gross debt',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
 };
 
 const SP_RATING: Source = {
@@ -57,9 +44,6 @@ const TOP_COMPANIES: Source = {
 };
 
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 const SECTOR_COLORS = {
   farming: '#6f7a5a', manufacturing: '#8c3b2e', otherIndustry: '#a8a27a', services: '#c98b3a',
 };
@@ -75,23 +59,9 @@ export const economy: StatSection[] = [
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
-      { ...shared['Exports'] },
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '28.8% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government gross debt (IMF series). The debt is split between the state, the two entities, the Brčko District and municipalities; the state owes mostly external loans from the World Bank, the EU and the IMF.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '−2.5% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net borrowing (IMF series). The IMF expects 4.2% for 2026. Budgets are set separately by the state, the Federation, Republika Srpska and Brčko.',
-        source: IMF_BALANCE,
-      },
+      shared['Exports'],
+      { ...shared['Public debt'], note: 'General government gross debt (IMF series). The debt is split between the state, the two entities, the Brčko District and municipalities; the state owes mostly external loans from the World Bank, the EU and the IMF.' },
+      { ...shared['Budget balance'], note: 'Budgets are set separately by the state, the Federation, Republika Srpska and Brčko.' },
       {
         label: 'Credit rating',
         value: 'B+',
@@ -157,38 +127,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '15.5 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated. Mostly coal plants (Tuzla, Kakanj, Gacko, Ugljevik) and hydropower on the Neretva, Vrbas and Drina.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,895 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '40.4%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro 35.2%, solar 2.5%, wind 2.4%, bioenergy 0.3%. It swings with rainfall (29% in 2020, 43% in 2023).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '27,660 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated. Mostly coal plants (Tuzla, Kakanj, Gacko, Ugljevik) and hydropower on the Neretva, Vrbas and Drina.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 35.2%, solar 2.5%, wind 2.4%, bioenergy 0.3%. It swings with rainfall.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -206,32 +148,10 @@ export const economy: StatSection[] = [
         note: 'No nuclear plant.',
         source: FACTBOOK_ELEC,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 18% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Exports of 7.2 TWh minus imports of 4.7 TWh = 2.5 TWh net, against 13.5 TWh used. Electricity is among the country\'s main exports.',
-        source: EUROSTAT_POWER,
-      },
+      { ...shared['Power imports'], note: 'Electricity is among the country\'s main exports.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Coal', value: 58.7, color: POWER.coal },
-          { label: 'Hydro', value: 35.2, color: POWER.hydro },
-          { label: 'Solar', value: 2.5, color: POWER.solar },
-          { label: 'Wind', value: 2.4, color: POWER.wind },
-          { label: 'Oil', value: 1.0, color: POWER.oil },
-          { label: 'Bioenergy', value: 0.3, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

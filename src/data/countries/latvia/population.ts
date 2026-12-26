@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), first half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Latvia, religions (2017 estimate)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 1,860,565 on 1 January 2025. Latvia has lost about a fifth of its people since 1990.' },
-      { label: 'Births minus deaths', value: '−14,178', year: '2025', confidence: 'official', note: '11,931 births and 26,109 deaths: more than two deaths for every birth, one of the widest gaps in the EU.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '−1,291', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat). Total population fell by 15,469, almost all of it from deaths exceeding births.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '44.4 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 48.2, men 40.9.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has been shrinking since 1990.' },
+      { ...shared['Births minus deaths'], note: 'Deaths far outnumber births, one of the widest gaps in the EU.' },
+      { ...shared['Net migration'], note: 'Total population fell by 15,469, almost all of it from deaths exceeding births.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (15.1%) and 65+ (21.9%).',
-        segments: [
-          { label: 'Under 15', value: 15.1, color: '#7da64a' },
-          { label: '15–64', value: 63.0, color: '#c98b3a' },
-          { label: '65+', value: 21.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'], note: 'Among the lowest in the EU, mainly because of high deaths from heart disease, accidents and alcohol among men.' },
-      { label: 'Minimum wage', value: '€780 / month', year: '2026', confidence: 'official', note: 'Gross national monthly minimum for a full-time worker (Eurostat, first half of 2026).', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Gross national monthly minimum for a full-time worker (Eurostat, first half of 2026).' },
       { label: 'Monthly pay', value: '€1,891', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €22,688 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '22.0%', year: '2025', confidence: 'official', note: 'About 404,000 people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 24.7% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'About 404,000 people below 60% of median income, among the highest in the EU. Counting social exclusion and material deprivation too, 24.7% are at risk (AROPE).' },
     ],
   },
   {
@@ -115,7 +84,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '230 k (12.3%)', year: '2025', confidence: 'official', note: '229,681 people without Latvian citizenship on 1 January 2025 (1,860,565 minus 1,630,884). 165,895 of them are Latvia’s own recognised non-citizens; the rest are foreign nationals (63,786, or 3.4%).', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '216 k (11.6%)', year: '2025', confidence: 'official', note: '215,606 people were born outside Latvia: 21,182 in another EU country, 194,424 elsewhere (92,834 in Russia, 43,028 in Ukraine, 34,163 in Belarus). Many hold Latvian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '215,606 people were born outside Latvia: 21,182 in another EU country, 194,424 elsewhere (92,834 in Russia, 43,028 in Ukraine, 34,163 in Belarus). Many hold Latvian citizenship.' },
       { label: 'Largest foreign group', value: 'Russians, 31,059', year: '2025', confidence: 'official', note: 'Russian citizens, 1.7% of residents, ahead of Ukrainians. Recognised non-citizens (165,895) are a larger group but are long-term residents rather than foreigners. 2026 laws restrict new residence permits for Russians and Belarusians.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

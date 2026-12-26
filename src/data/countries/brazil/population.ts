@@ -1,22 +1,17 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const FX = 'Converted at 6.31 reais per euro, the 2025 average used across this atlas.';
 const CENSUS: Source = { name: 'IBGE 2022 Census, via Agência Brasil', url: 'https://agenciabrasil.ebc.com.br/geral/noticia/2025-06/venezuelanos-sao-maior-grupo-de-imigrantes-do-brasil' };
-const WB_AGE: Source = { name: 'World Bank, population by age group', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=BR' };
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared['Population'], note: 'World Bank mid-year figure. The 2022 census counted 203.1 million.' },
-{ label: 'Births minus deaths', value: '+1,078,000', year: '2024', note: 'Births of 12.1 and deaths of 7.1 per 1,000 people. The gap is narrowing as families get smaller.', confidence: 'computed', source: { name: 'World Bank birth and death rates', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=BR' } },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'The gap is narrowing as families get smaller.' },
 { label: 'Net migration', value: '−217,000', year: '2025', note: 'More people left than arrived. A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN population figures', url: 'https://data.worldbank.org/indicator/SM.POP.NETM?locations=BR' } },
-{ label: 'Median age', value: '35.4 years', year: '2025', note: 'Half the people are older.', confidence: 'estimate', source: { name: 'CIA World Factbook: Brazil', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json' } },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: WB_AGE, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 19.4, color: '#7da64a' },
-{ label: '15–64', value: 69.1, color: '#c98b3a' },
-{ label: '65+', value: 11.5, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

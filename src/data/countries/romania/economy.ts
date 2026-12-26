@@ -1,15 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (public domain wordmarks), where a free file exists
 import lidlLogo from './logos/lidl.png';
 import kauflandLogo from './logos/kaufland.png';
 import fordOtosanLogo from './logos/ford-otosan.png';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
 
 const SP_2026: Source = {
   name: 'AGERPRES: S&P affirms Romania at BBB-/A-3, outlook negative (2 Oct 2026)',
@@ -51,9 +45,6 @@ const NUCLEAR_SRC: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -64,15 +55,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure; low by EU standards, but many Romanians work abroad.' },
       { ...shared['Inflation'], note: 'Jumped in 2025 after the end of the energy-price cap, VAT rises in August 2025 and a weak leu.' },
       { ...shared['Exports'], note: 'Goods and services. Cars, car parts and machinery lead; most trade is with the EU.' },
-      { ...shared['Public debt'], note: 'Moderate by EU standards but rising fast because of the deficit. S&P expects net debt to reach 60% by 2027.' },
-      {
-        label: 'Budget balance',
-        value: '−7.8% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €29.7 bn for general government (Eurostat, ESA 2010), the largest in the EU in 2025. S&P projects 6.25% for 2026, and closing the gap is the new government’s first task.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Moderate by EU standards but rising fast because of the deficit.' },
+      { ...shared['Budget balance'], note: 'The largest deficit in the EU in 2025. Closing the gap is the new government’s first task.' },
       {
         label: 'Credit rating',
         value: 'BBB−',
@@ -133,38 +117,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '52.7 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Romania; down from 57.0 TWh in 2023 when hydro output fell in a dry year.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '2,773 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '46.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, wind, solar and biomass.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '16,960 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents. One of the lowest in the EU.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Output falls in dry years, when there is less hydropower.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and biomass.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents. One of the lowest in the EU.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -182,34 +138,10 @@ export const economy: StatSection[] = [
         note: 'Cernavodă 1 and 2 (CANDU, 1,300 MW together) on the Danube; units 3 and 4 are planned, and a small modular reactor project is being developed at Doicești.',
         source: NUCLEAR_SRC,
       },
-      {
-        label: 'Power imports',
-        value: '5% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 3.0 TWh of 55.7 TWh used. In 2023 Romania was a net exporter (3.0 TWh).',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 26.9, color: POWER.hydro },
-          { label: 'Nuclear', value: 20.7, color: POWER.nuclear },
-          { label: 'Gas', value: 19.0, color: POWER.gas },
-          { label: 'Coal', value: 13.4, color: POWER.coal },
-          { label: 'Wind', value: 12.2, color: POWER.wind },
-          { label: 'Solar', value: 6.5, color: POWER.solar },
-          { label: 'Bioenergy', value: 0.9, color: POWER.bio },
-          { label: 'Oil', value: 0.3, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

@@ -1,10 +1,8 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const ABS_POP: Source = { name: 'ABS, Australia’s population up 1.4% to 27.9 million in June 2026', url: 'https://www.abs.gov.au/media-centre/media-releases/australias-population-14-279-million-june' };
 const ABS_BIRTH: Source = { name: 'ABS, Australia’s population by country of birth, June 2025', url: 'https://www.abs.gov.au/statistics/people/population/australias-population-country-birth/jun-2025' };
-const FACTBOOK: Source = { name: 'CIA World Factbook: Australia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json' };
-const WB_AGE: Source = { name: 'World Bank, population by age group, 2025', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS' };
 const FWC: Source = { name: 'Fair Work Ombudsman: minimum wage increase from 1 July 2026', url: 'https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release' };
 const AWE: Source = { name: 'ABS, Average Weekly Earnings, May 2026', url: 'https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/sort' };
 const PIP: Source = { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' };
@@ -15,21 +13,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure for 2025. The statistics office (ABS) counted 27.99 million on 30 June 2026.' },
-      { label: 'Births minus deaths', value: '+102,800', year: '2025-26', confidence: 'official', note: 'Year to June 2026. Births rose slightly, deaths rose faster.', source: ABS_POP },
+      shared['Population'],
+      shared['Births minus deaths'],
       { label: 'Net migration', value: '+286,400', year: '2025-26', confidence: 'official', note: 'More people moved in than out, year to June 2026; the third fall in a row from the 2022-23 peak. World Bank series use a different method and show a much lower figure.', source: ABS_POP },
-      { label: 'Median age', value: '38.5 years', year: '2025', confidence: 'estimate', note: 'Half the people are older than this (CIA figure).', source: FACTBOOK },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure', year: '2025', confidence: 'official', source: WB_AGE,
-        note: 'Share of residents by age.',
-        segments: [
-          { label: 'Under 15', value: 17.7, color: '#7da64a' },
-          { label: '15–64', value: 64.2, color: '#c98b3a' },
-          { label: '65+', value: 18.1, color: '#8c3b2e' },
-        ],
-      },
+      { ...sharedCharts['Age structure'], note: 'Share of residents by age.' },
     ],
   },
   {

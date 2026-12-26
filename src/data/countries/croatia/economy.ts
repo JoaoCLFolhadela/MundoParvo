@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const SP_2026: Source = {
   name: 'FXStreet: Croatia’s rating upgraded by S&P (16 Mar 2026); Fitch A- stable confirmed (HRT, 1 Aug 2026)',
@@ -27,11 +21,6 @@ const EUROSTAT_TRADE_2025: Source = {
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ext_lt_intratrd/default/table',
 };
 
-const EUROSTAT_ENERGY_2024: Source = {
-  name: 'Eurostat, supply, transformation and consumption of electricity (nrg_cb_e), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
-};
-
 const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
@@ -47,9 +36,6 @@ const KRSKO: Source = {
   url: 'https://en.wikipedia.org/wiki/Krško_Nuclear_Power_Plant',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -60,15 +46,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure; the lowest on record for Croatia, with labour shortages filled by foreign workers.' },
       { ...shared['Inflation'], note: 'Well above the euro-area average since the euro changeover in January 2023; services and food led the rise.' },
       { ...shared['Exports'], note: 'Goods and services. Tourism spending by foreign visitors counts as a service export.' },
-      { ...shared['Public debt'], note: 'Down from over 85% of GDP in 2020, helped by growth and inflation.' },
-      {
-        label: 'Budget balance',
-        value: '−3.0% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit (Eurostat, ESA 2010), at the EU’s 3% limit. The 2024 deficit was 2.5%.',
-        source: EUROSTAT_DEFICIT,
-      },
+      { ...shared['Public debt'], note: 'Down sharply since 2020, helped by growth and inflation.' },
+      { ...shared['Budget balance'], note: 'At the EU’s 3% limit.' },
       {
         label: 'Credit rating',
         value: 'A',
@@ -129,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '15.3 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Croatia, much of it from Dinaric hydropower; output swings with rainfall (17.4 TWh in 2023).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '3,945 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '73.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, wind, solar and biomass; among the highest in the EU.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '22,250 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Croatia, much of it from Dinaric hydropower; output swings with rainfall.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and biomass; among the highest in the EU.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -178,33 +129,10 @@ export const economy: StatSection[] = [
         note: 'Croatia has no reactor on its soil, but the state utility HEP owns half of the Krško plant in Slovenia (696 MW) and takes half its power. Krško’s licence runs to 2043.',
         source: KRSKO,
       },
-      {
-        label: 'Power imports',
-        value: '25% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 13.0 TWh imported minus 8.7 TWh exported = 4.4 TWh of 17.1 TWh used. The imports include Croatia’s half of Krško’s output.',
-        source: EUROSTAT_ENERGY_2024,
-      },
+      { ...shared['Power imports'], note: 'The imports include Croatia’s half of Krško’s output.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 44.0, color: POWER.hydro },
-          { label: 'Gas', value: 21.3, color: POWER.gas },
-          { label: 'Wind', value: 17.5, color: POWER.wind },
-          { label: 'Bioenergy', value: 6.5, color: POWER.bio },
-          { label: 'Solar', value: 5.4, color: POWER.solar },
-          { label: 'Coal', value: 5.2, color: POWER.coal },
-          { label: 'Oil', value: 0.1, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

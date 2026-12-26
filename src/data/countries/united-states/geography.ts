@@ -14,8 +14,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Almost every climate on Earth, from Arctic Alaska to tropical Hawaii and the deserts of the southwest.', stats: [
 { label: 'Type', value: 'Continental, Subtropical, Semi-arid', note: 'Humid continental in the north and east, humid subtropical in the southeast and semi-arid to desert in the west. Alaska is subarctic and tundra; Hawaii and southern Florida are tropical.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of the United States', url: 'https://en.wikipedia.org/wiki/Climate_of_the_United_States' } },
-{ label: 'Mean temperature', value: '9.46 °C', year: '1991–2020', note: 'Average over the whole territory, pulled down by Alaska.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', indicator: 'rain', value: '715 mm', year: '2022', note: 'Average annual precipitation over the whole country; the east is far wetter than the west.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM' } },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory, pulled down by Alaska.' },
+{ ...shared['Rainfall'], note: 'Average annual precipitation over the whole country; the east is far wetter than the west.' },
 { label: 'Record high', value: '56.7 °C', year: '1913', note: 'Furnace Creek, Death Valley, 10 July 1913: the official world record, though some researchers doubt it.', confidence: 'official', source: { name: 'Wikipedia: Death Valley', url: 'https://en.wikipedia.org/wiki/Death_Valley' } },
 { label: 'Record low', value: '−62.2 °C', year: '1971', note: 'Prospect Creek, Alaska, 23 January 1971 (−80 °F).', confidence: 'official', source: { name: 'Wikipedia: Climate of the United States', url: 'https://en.wikipedia.org/wiki/Climate_of_the_United_States' } },
 { label: 'Main hazard', value: 'Hurricanes', note: 'Along the Atlantic and Gulf coasts. Tornadoes, floods, wildfires, earthquakes and volcanoes also strike.', confidence: 'official', source: { name: 'CIA World Factbook: United States', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json' } },
@@ -33,8 +33,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Large forests in the east, the Pacific northwest and Alaska.' },
 { label: 'Commonest tree', value: 'Red maple', note: 'Usually named as the most numerous tree in the eastern forests; counts by wood volume put conifers such as Douglas fir first.', confidence: 'estimate', source: { name: 'Wikipedia: Acer rubrum', url: 'https://en.wikipedia.org/wiki/Acer_rubrum' } },
-{ label: 'Agricultural land', value: '46.1%', year: '2024', note: 'Share of land area; more of it is pasture than cropland.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS' } },
-{ label: 'Protected land', value: '12.9%', year: '2025', note: 'Share of land under protection, as reported to international databases.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS' } },
+{ ...shared['Agricultural land'], note: 'Share of land area; more of it is pasture than cropland.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: 'Oil and gas', detail: 'The world’s largest producer of both.' },
 { name: 'Coal', detail: 'Among the largest reserves in the world.' },

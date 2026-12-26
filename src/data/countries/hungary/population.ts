@@ -1,29 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_MIN_WAGE: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur), second half of 2026',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate by threshold (ilc_li02) and AROPE (ilc_peps01n), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_BIRTH_2025: Source = {
-  name: 'Eurostat, population by country of birth (migr_pop3ctb), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table',
 };
 const FACTBOOK_RELIGION: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Hungary, religions (2022 census)',
@@ -39,24 +19,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Eurostat counts 9,539,502 on 1 January 2025. The population has fallen since 1980, when it peaked near 10.7 million.' },
-      { label: 'Births minus deaths', value: '−51,567', year: '2025', confidence: 'official', note: 'About 73,300 births and 124,831 deaths (births worked out as the natural change plus deaths). A record low for births; the decline is steady.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+493', year: '2025', confidence: 'official', note: 'Net migration including statistical adjustment (Eurostat): arrivals barely exceed departures. Total population fell by 51,074.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Median age', value: '44.8 years', year: '2025', confidence: 'official', note: 'Half the people are older.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The population has fallen since 1980.' },
+      { ...shared['Births minus deaths'], note: 'Births are at a record low and falling steadily.' },
+      { ...shared['Net migration'], note: 'Arrivals barely exceed departures. Total population fell by 51,074.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (14.3%) and 65+ (20.9%).',
-        segments: [
-          { label: 'Under 15', value: 14.3, color: '#7da64a' },
-          { label: '15–64', value: 64.8, color: '#c98b3a' },
-          { label: '65+', value: 20.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -65,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'] },
       { ...shared['Life expectancy'] },
-      { label: 'Minimum wage', value: '€906 / month', year: '2026', confidence: 'official', note: 'Gross national minimum for a full-time worker in the second half of 2026, up from €838 in the first half as the forint strengthened (Eurostat’s conversion; HUF 322,800 in forint). A higher guaranteed minimum applies to skilled workers.', source: EUROSTAT_MIN_WAGE },
+      { ...shared['Minimum wage'], note: 'Set at HUF 322,800 a month. A higher guaranteed minimum applies to skilled workers.' },
       { label: 'Monthly pay', value: '€1,678', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €20,138 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      { label: 'At risk of poverty', value: '14.0%', year: '2025', confidence: 'official', note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 19.5% are at risk (AROPE).', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'People below 60% of median income after transfers. Counting social exclusion and material deprivation too, 19.5% are at risk (AROPE).' },
     ],
   },
   {
@@ -116,7 +85,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '255,443 (2.7%)', year: '2025', confidence: 'official', note: '255,443 people without Hungarian citizenship on 1 January 2025 (9,539,502 minus 9,284,059), including stateless people. Hungarians who naturalised are not counted.', source: EUROSTAT_CITIZENSHIP_2025 },
-      { label: 'Born abroad', value: '693,156 (7.3%)', year: '2025', confidence: 'official', note: '693,156 people were born outside Hungary: 349,414 in another EU country (mostly Romania and Slovakia, many of them ethnic Hungarians) and 343,742 elsewhere. Most hold Hungarian citizenship.', source: EUROSTAT_BIRTH_2025 },
+      { ...shared['Born abroad'], note: '693,156 people were born outside Hungary: 349,414 in another EU country (mostly Romania and Slovakia, many of them ethnic Hungarians) and 343,742 elsewhere. Most hold Hungarian citizenship.' },
       { label: 'Largest foreign group', value: 'Germans, 25,381', year: '2025', confidence: 'official', note: 'German citizens, 0.3% of residents, narrowly ahead of Chinese (24,343) and Ukrainians (20,458). Many Germans work for car makers or retire near Lake Balaton.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

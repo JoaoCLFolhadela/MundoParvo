@@ -1,25 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_BALANCE_2025: Source = {
-  name: 'Eurostat, demographic balance 2025 (demo_gind)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (tessi010), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/tessi010/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const EUROSTAT_MW: Source = {
-  name: 'Eurostat, minimum wages (earn_mw_cur)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table',
 };
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
@@ -34,35 +18,12 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'] },
-      {
-        label: 'Births minus deaths', value: '−4,262', year: '2025', confidence: 'official',
-        note: '16,961 births minus 21,223 deaths. Deaths have outnumbered births for years; the population grows only through migration.',
-        source: EUROSTAT_BALANCE_2025,
-      },
-      {
-        label: 'Net migration', value: '+8,519', year: '2025', confidence: 'official',
-        note: 'Net migration including statistical adjustment. It was +11,532 in 2024. Most newcomers come from Bosnia and Herzegovina and other Balkan states.',
-        source: EUROSTAT_BALANCE_2025,
-      },
-      {
-        label: 'Median age', value: '45.5 years', year: '2025', confidence: 'official',
-        note: 'Half the people are older; one of the older populations in the EU.',
-        source: EUROSTAT_AGE_2025,
-      },
+      { ...shared['Births minus deaths'], note: 'Deaths have outnumbered births for years; the population grows only through migration.' },
+      { ...shared['Net migration'], note: 'Most newcomers come from Bosnia and Herzegovina and other Balkan states.' },
+      { ...shared['Median age'], note: 'Half the people are older; one of the older populations in the EU.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: '15–64 is 100% − 14.5% (under 15) − 22.1% (65+).',
-        segments: [
-          { label: 'Under 15', value: 14.5, color: '#7da64a' },
-          { label: '15–64', value: 63.4, color: '#c98b3a' },
-          { label: '65+', value: 22.1, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -71,17 +32,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'], note: 'Very high.' },
       { ...shared['Life expectancy'], note: 'Women live about five years longer than men.' },
-      {
-        label: 'Minimum wage', value: '€1,482 a month', year: '2026', confidence: 'official',
-        note: 'Gross monthly national minimum, from January 2026, up from €1,278 in 2025. Full-time worker.',
-        source: EUROSTAT_MW,
-      },
+      { ...shared['Minimum wage'], note: 'Gross monthly national minimum for a full-time worker, from January 2026.' },
       { label: 'Monthly pay', value: '€3,132', year: '2025', confidence: 'computed', note: 'Average gross salary per full-time worker, €37,586 a year ÷ 12 (Eurostat). A mean, so most people earn less. The same measure for every EU country.', source: { name: 'Eurostat, average full-time adjusted salary (nama_10_fte)', url: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table' } },
-      {
-        label: 'At risk of poverty', value: '14.3%', year: '2025', confidence: 'official',
-        note: 'After social transfers, below 60% of median income (EU definition). Provisional; it was 13.2% in 2024.',
-        source: EUROSTAT_POVERTY_2025,
-      },
+      shared['At risk of poverty'],
     ],
   },
   {
@@ -132,11 +85,7 @@ export const population: StatSection[] = [
         note: '214,931 people with a foreign passport on 1 January 2025; 90% are from outside the EU, mostly the western Balkans.',
         source: EUROSTAT_CITIZENSHIP_2025,
       },
-      {
-        label: 'Born abroad', value: '330,000 (15.5%)', year: '2025', confidence: 'official',
-        note: '329,515 of 2,130,850 residents on 1 January 2025, Slovenian citizens born abroad included. Many were born in other Yugoslav republics.',
-        source: EUROSTAT_CITIZENSHIP_2025,
-      },
+      { ...shared['Born abroad'], note: '329,515 of 2,130,850 residents on 1 January 2025, Slovenian citizens born abroad included. Many were born in other Yugoslav republics.' },
       {
         label: 'Largest foreign group', value: 'Bosnian, 97,752', year: '2025', confidence: 'official',
         note: 'Citizens of Bosnia and Herzegovina, 45% of all foreign residents.',

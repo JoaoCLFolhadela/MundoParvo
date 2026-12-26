@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
-{ ...shared["Population"], note: "World Bank mid-year figure. The last completed census, in 2011, counted 1.21 billion." },
-{ label: "Births minus deaths", value: "+13.8 million", year: "2024", note: "Births of 16.0 and deaths of 6.6 per 1,000 people. Families now have about two children.", confidence: "computed", source: {"name": "World Bank birth and death rates", "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=IN"} },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'Births of 16.0 and deaths of 6.6 per 1,000 people. Families now have about two children.' },
 { label: "Net migration", value: "−496,000", year: "2025", note: "More people left than arrived. A modelled international figure.", confidence: "estimate", source: {"name": "World Bank / UN population figures", "url": "https://data.worldbank.org/indicator/SM.POP.NETM?locations=IN"} },
-{ label: "Median age", value: "30.1 years", year: "2025", note: "Half the people are older.", confidence: "estimate", source: {"name": "CIA World Factbook: India", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"} },
+{ ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: {"name": "World Bank, population by age group", "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=IN"}, note: 'World Bank figures from UN projections.', segments: [
-{ label: "Under 15", value: 24.2, color: '#7da64a' },
-{ label: "15–64", value: 68.4, color: '#c98b3a' },
-{ label: "65+", value: 7.4, color: '#8c3b2e' },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],

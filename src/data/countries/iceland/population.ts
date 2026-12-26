@@ -1,18 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const STATICE_BIRTHS_2025: Source = {
-  name: 'Statistics Iceland, births 2025 and deaths 2025 (May and June 2026)',
-  url: 'https://old.statice.is/publications/news-archive/inhabitants/births-2025/',
-};
-const STATICE_MIGRATION_2025: Source = {
-  name: 'Statistics Iceland, migration 2025 (19 March 2026)',
-  url: 'https://statice.is/publications/news-archive/inhabitants/migration-2025',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 1 January 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
 const STATICE_POVERTY: Source = {
   name: 'Statistics Iceland, at-risk-of-poverty rate 2023 (8 January 2025)',
   url: 'https://www.statice.is/publications/news-archive/quality-of-life/at-risk-of-poverty-rate-2023/',
@@ -20,10 +8,6 @@ const STATICE_POVERTY: Source = {
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, population by citizenship (migr_pop1ctz), 1 January 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
-};
-const STATICE_ORIGIN_2026: Source = {
-  name: 'Statistics Iceland, population by origin (10 June 2026)',
-  url: 'https://statice.is/publications/news-archive/inhabitants/population-by-origin/',
 };
 const STATICE_Q4_2025: Source = {
   name: 'Statistics Iceland, population at the end of the fourth quarter 2025 (10 February 2026)',
@@ -43,24 +27,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'World Bank mid-year figure. Statistics Iceland counts 394,324 on 1 January 2026, up 1.3% in a year.' },
-      { label: 'Births minus deaths', value: '+1,729', year: '2025', confidence: 'official', note: '4,387 births and 2,658 deaths. The fertility rate was 1.56 children per woman (1.78 for women with Icelandic citizenship), a record low and below the 2.1 needed to keep the population steady.', source: STATICE_BIRTHS_2025 },
-      { label: 'Net migration', value: '+3,167', year: '2025', confidence: 'official', note: '18,674 arrivals and 15,507 departures. Foreign citizens added 3,512, while Icelandic citizens had a net loss of 345, mostly to Denmark. Net migration peaked at 8,660 in 2022.', source: STATICE_MIGRATION_2025 },
-      { label: 'Median age', value: '37.2 years', year: '2025', confidence: 'official', note: 'Half the people are older. Women 37.9, men 36.7. One of the youngest populations in Europe. The CIA Factbook gives 38.2 for 2025.', source: EUROSTAT_AGE_2025 },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'The fertility rate was 1.56 children per woman (1.78 for women with Icelandic citizenship), a record low and below the 2.1 needed to keep the population steady.' },
+      { ...shared['Net migration'], note: 'Foreign citizens drove the gain, while Icelandic citizens had a net loss, mostly to Denmark.' },
+      { ...shared['Median age'], note: 'Half the people are older. One of the youngest populations in Europe.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025. Ages 15–64 are what is left after under-15s (17.9%) and 65+ (15.9%).',
-        segments: [
-          { label: 'Under 15', value: 17.9, color: '#7da64a' },
-          { label: '15–64', value: 66.2, color: '#c98b3a' },
-          { label: '65+', value: 15.9, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -118,7 +91,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '70,420 (17.8%)', year: '2025', confidence: 'official', note: 'People without Icelandic citizenship at the end of 2025. Eurostat counted 67,554 (17.3%) on 1 January 2025. Naturalised citizens are not counted.', source: STATICE_Q4_2025 },
-      { label: 'Born abroad', value: '77,226 (19.6%)', year: '2026', confidence: 'official', note: 'Immigrants on 1 January 2026, up from 73,795 (18.9%) a year earlier. A further 8,351 people are born in Iceland to two immigrant parents.', source: STATICE_ORIGIN_2026 },
+      { ...shared['Born abroad'], note: 'Another 8,351 people were born in Iceland to two immigrant parents.' },
       { label: 'Largest foreign group', value: 'Poles, 23,268', year: '2025', confidence: 'official', note: 'Polish citizens, 6.0% of residents and about a third of all foreign citizens. By country of birth, 23,055 immigrants (29.9%) come from Poland.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

@@ -16,8 +16,8 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Climate', intro: 'Mostly tropical: wet in the Amazon, with a dry season in the centre, and milder in the south.', stats: [
 { label: 'Type', value: 'Tropical savanna, Tropical rainforest, Subtropical', note: 'Savanna (Aw) in the centre, rainforest and monsoon in the Amazon, humid subtropical (Cfa) in the south; the northeast interior is semi-arid.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Brazil', url: 'https://en.wikipedia.org/wiki/Climate_of_Brazil' } },
-{ label: 'Mean temperature', value: '24.95 °C', year: '1961–1990', note: 'Average over the whole territory.', confidence: 'estimate', source: { name: 'Wikipedia: List of countries by average yearly temperature', url: 'https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature' } },
-{ label: 'Rainfall', indicator: 'rain', value: '1,761 mm', year: '2022', note: 'Average annual rainfall over the whole country.', confidence: 'official', source: { name: 'World Bank / FAO AQUASTAT: average precipitation in depth', url: 'https://data.worldbank.org/indicator/AG.LND.PRCP.MM?locations=BR' } },
+{ ...shared['Mean temperature'], note: 'Average over the whole territory.' },
+{ ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: 'Record high', value: '44.8 °C', year: '2023', note: 'Araçuaí, Minas Gerais, November 2023.', confidence: 'official', source: { name: 'Wikipedia: Araçuaí', url: 'https://en.wikipedia.org/wiki/Ara%C3%A7ua%C3%AD' } },
 { label: 'Record low', value: '−14.0 °C', year: '1952', note: 'Caçador, Santa Catarina. Colder readings on southern peaks come from stations outside the official series.', confidence: 'estimate', source: { name: 'Wikipedia: Caçador', url: 'https://en.wikipedia.org/wiki/Ca%C3%A7ador' } },
 { label: 'Main hazard', value: 'Floods', note: 'Great floods hit Rio Grande do Sul in 2024. Droughts, landslides and forest fires also strike.', confidence: 'estimate', source: { name: 'Wikipedia: 2024 Rio Grande do Sul floods', url: 'https://en.wikipedia.org/wiki/2024_Rio_Grande_do_Sul_floods' } },
@@ -35,8 +35,8 @@ export const geography: Geography = { sections: [
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Most of it is the Amazon rainforest.' },
 { label: 'Commonest tree', value: 'Açaí palm', note: 'A wild açaí palm (Euterpe precatoria) is counted as the most numerous tree in the Amazon.', confidence: 'estimate', source: { name: 'Wikipedia: Euterpe precatoria', url: 'https://en.wikipedia.org/wiki/Euterpe_precatoria' } },
-{ label: 'Agricultural land', value: '28.4%', year: '2024', note: 'Share of land area, mostly pasture.', confidence: 'official', source: { name: 'World Bank (AG.LND.AGRI.ZS)', url: 'https://data.worldbank.org/indicator/AG.LND.AGRI.ZS?locations=BR' } },
-{ label: 'Protected land', value: '30.6%', year: '2025', note: 'Share of land under protection, as reported to international databases.', confidence: 'official', source: { name: 'World Bank (ER.LND.PTLD.ZS)', url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS?locations=BR' } },
+{ ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
+{ ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [
 { name: 'Iron ore', detail: 'Among the largest producers, from Pará and Minas Gerais.' },
 { name: 'Oil', detail: 'Large deep-sea fields beneath a layer of salt.' },

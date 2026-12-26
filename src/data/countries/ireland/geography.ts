@@ -1,16 +1,9 @@
 import type { Geography, Source } from '../../types';
+import { shared } from './shared';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Ireland (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ei.json',
-};
-const WB_AREA: Source = {
-  name: 'World Bank (AG.SRF.TOTL.K2)',
-  url: 'https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=IE',
-};
-const WB_FOREST: Source = {
-  name: 'World Bank (AG.LND.FRST.ZS)',
-  url: 'https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=IE',
 };
 const WIKI_CLIMATE: Source = {
   name: 'Wikipedia: Climate of Ireland (Met Éireann records)',
@@ -44,15 +37,7 @@ export const geography: Geography = {
       intro:
         'An island on the Atlantic edge of Europe: the Republic covers five-sixths of it, with a ring of coastal hills around a flat, boggy, lake-dotted middle.',
       stats: [
-        {
-          label: 'Area',
-          indicator: 'area',
-          value: '70,280 km²',
-          year: '2024',
-          confidence: 'official',
-          note: 'Including inland waters (1,390 km² in the Factbook). Northern Ireland, part of the United Kingdom, takes the rest of the island.',
-          source: WB_AREA,
-        },
+        { ...shared['Area'], note: 'Including inland waters (1,390 km² in the Factbook). Northern Ireland, part of the United Kingdom, takes the rest of the island.' },
         {
           label: 'Neighbours',
           value: '1 country',
@@ -116,22 +101,8 @@ export const geography: Geography = {
           note: 'Oceanic: cool summers, mild winters, rain all year. Mean daily temperatures run 4–7 °C in January and 14–16 °C in July.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '11.14 °C',
-          year: '2025',
-          confidence: 'official',
-          note: 'National mean, 1.59 °C above 1961–1990; second warmest year since 1900 after 2023 (11.21 °C). Spring and summer were the warmest on record.',
-          source: METEIREANN_2025,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,339 mm',
-          year: '2025',
-          confidence: 'official',
-          note: 'Average over the Met Éireann stations (1,338.7 mm), provisionally the 15th wettest year since 1941. Wexford had its second wettest year on record.',
-          source: METEIREANN_2025,
-        },
+        { ...shared['Mean temperature'], note: 'Spring and summer 2025 were the warmest on record.' },
+        shared['Rainfall'],
         {
           label: 'Record high',
           value: '33.3 °C',
@@ -182,15 +153,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        {
-          label: 'Forest cover',
-          indicator: 'forest',
-          value: '12.0%',
-          year: '2024',
-          confidence: 'official',
-          note: 'About 808,848 ha in the National Forest Inventory 2022; it was 80% forest before human settlement. Among the lowest in the EU, but rising with state planting.',
-          source: WB_FOREST,
-        },
+        { ...shared['Forest cover'], note: 'Forest covered most of the island before human settlement. Among the lowest in the EU, but rising with state planting.' },
         {
           label: 'Commonest tree',
           value: 'Sitka spruce',
@@ -199,22 +162,8 @@ export const geography: Geography = {
           note: 'A North American conifer planted for timber, mostly in state-owned Coillte forests; it makes about half of all forest by area. Native woodland (oak, birch, ash) is a small share.',
           source: WIKI_FORESTRY,
         },
-        {
-          label: 'Agricultural land',
-          value: '60.8%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable 6.4%; permanent pasture 54.4%. Grass feeds the dairy and beef herds.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '14.0%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Protected land, counted once; share as reported by Eurostat. Ireland has six national parks.',
-          source: { name: 'Eurostat, protected areas (env_bio4), 2024', url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table' },
-        },
+        { ...shared['Agricultural land'], note: 'Mostly permanent pasture. Grass feeds the dairy and beef herds.' },
+        { ...shared['Protected land'], note: 'Protected land, counted once. Ireland has six national parks.' },
       ],
       items: [
         { name: 'Peat', detail: 'Bogs were cut for fuel and power for a century; Bord na Móna ended peat for electricity in 2020.' },

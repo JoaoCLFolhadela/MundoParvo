@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (public domain), where a free file exists
 import kbcLogo from './logos/kbc.svg';
 import colruytLogo from './logos/colruyt.svg';
@@ -8,10 +7,6 @@ import colruytLogo from './logos/colruyt.svg';
 const EUROSTAT_SIZE_2024: Source = {
   name: 'Eurostat (sbs_sc_ovw), business economy by size class, 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
-};
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
 };
 
 const FITCH_2026: Source = {
@@ -45,9 +40,6 @@ const WNN_NUCLEAR: Source = {
   url: 'https://world-nuclear-news.org/articles/nuclear-agreement-still-pending-as-belgian-government-collapses',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -59,14 +51,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Includes re-exports: much of what Belgium ships abroad passes through its ports and was made elsewhere.' },
       { ...shared['Public debt'], note: 'Among the highest in the euro area. Fitch calls it very high and rising.' },
-      {
-        label: 'Budget balance',
-        value: '−5.2% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €33.4 bn for general government (Eurostat, ESA 2010), the largest in the euro area according to Belgian press.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Budget balance'], note: 'A deficit of €33.4 bn for general government (Eurostat, ESA 2010), the largest in the euro area according to Belgian press.' },
       {
         label: 'Credit rating',
         value: 'A+',
@@ -127,38 +112,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '76.0 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Belgium; down from 99.4 TWh in 2021 as old reactors closed.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '6,475 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '35.2%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: wind, solar, biomass and hydro.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '53,430 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel, and the large oil and chemical sector), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Belgium; output has fallen since 2021 as old reactors closed.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, biomass and hydro.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, and the large oil and chemical sector), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -176,33 +133,10 @@ export const economy: StatSection[] = [
         note: 'Doel 4 and Tihange 3, both extended to 2035. Doel 3, Tihange 2, Doel 1, Tihange 1 and Doel 2 have shut since 2022. The 2003 phase-out law was repealed in 2025, and the state is negotiating to take over Engie’s reactors (letter of intent valid to 30 June 2027).',
         source: WNN_NUCLEAR,
       },
-      {
-        label: 'Power imports',
-        value: '12% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 10.3 TWh of 86.4 TWh used, up from 2% in 2023.',
-        source: OWID_ENERGY,
-      },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 41.1, color: POWER.nuclear },
-          { label: 'Gas', value: 18.6, color: POWER.gas },
-          { label: 'Wind', value: 18.5, color: POWER.wind },
-          { label: 'Solar', value: 11.3, color: POWER.solar },
-          { label: 'Oil', value: 5.0, color: POWER.oil },
-          { label: 'Bioenergy', value: 4.7, color: POWER.bio },
-          { label: 'Hydro', value: 0.7, color: POWER.hydro },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

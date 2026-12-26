@@ -1,11 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const TREASURY_RATINGS: Source = {
   name: 'Malta Ministry for Finance, Credit Ratings (May 2026), with Fitch affirmation of 21 Aug 2026',
@@ -37,14 +31,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-const EUROSTAT_IMPORTS: Source = {
-  name: 'Eurostat, electricity imports (nrg_ti_eh), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_eh/default/table',
-};
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -55,15 +41,8 @@ export const economy: StatSection[] = [
       { ...shared['Unemployment'], note: 'International (ILO) measure; one of the lowest in the EU, helped by a large foreign workforce.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Very high for a small island: services such as gaming, tourism and finance, plus re-exports, make up most of it.' },
-      { ...shared['Public debt'], note: 'Moderate for the euro area. Fitch expects it to settle around 46% of GDP through 2028.' },
-      {
-        label: 'Budget balance',
-        value: '−2.1% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit as a share of GDP (Eurostat, ESA 2010), down from 3.5% in 2024. Fitch cites 2.2% on its own vintage of the data and expects about 2% in coming years.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      { ...shared['Public debt'], note: 'Moderate for the euro area.' },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'A+ (Fitch)',
@@ -124,38 +103,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '2.19 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Malta, almost all in gas plants at Delimara. Since 2015 a 200 MW cable to Sicily also supplies power.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,058 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents. Air-conditioning in summer is the main driver of demand.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '15.5%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: nearly all rooftop and ground solar. No hydro or wind of any size.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '67,320 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy, divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Malta, almost all in gas plants at Delimara. Since 2015 a 200 MW cable to Sicily also supplies power.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents. Air-conditioning in summer is the main driver of demand.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: nearly all rooftop and ground solar. No hydro or wind of any size.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy, divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -173,30 +124,10 @@ export const economy: StatSection[] = [
         note: 'Malta has never had a nuclear power station and has none planned.',
         source: { name: 'GeoNuclearData (from IAEA PRIS), ODbL', url: 'https://github.com/cristianst85/GeoNuclearData' },
       },
-      {
-        label: 'Power imports',
-        value: '31% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports via the Malta–Sicily interconnector: 0.97 TWh of about 3.16 TWh used (2.19 TWh generated plus imports, minus 0.003 TWh exported).',
-        source: EUROSTAT_IMPORTS,
-      },
+      { ...shared['Power imports'], note: 'Imports arrive through the cable to Sicily.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated in Malta, by source; imports from Sicily are not included.',
-        segments: [
-          { label: 'Gas', value: 84.0, color: POWER.gas },
-          { label: 'Solar', value: 15.1, color: POWER.solar },
-          { label: 'Oil', value: 0.5, color: POWER.oil },
-          { label: 'Bioenergy', value: 0.5, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated in Malta, by source; imports from Sicily are not included.' },
     ],
   },
   {

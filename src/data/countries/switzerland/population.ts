@@ -1,18 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const EUROSTAT_BALANCE_2025: Source = {
-  name: 'Eurostat, demographic balance 2025 (demo_gind)',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const EUROSTAT_POVERTY_2024: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (tessi010), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/tessi010/default/table',
-};
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb)',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table',
@@ -40,35 +28,12 @@ export const population: StatSection[] = [
     title: 'Census',
     stats: [
       { ...shared['Population'] },
-      {
-        label: 'Births minus deaths', value: '+6,249', year: '2025', confidence: 'official',
-        note: '78,153 births minus 71,904 deaths.',
-        source: EUROSTAT_BALANCE_2025,
-      },
-      {
-        label: 'Net migration', value: '+67,010', year: '2025', confidence: 'official',
-        note: 'Migration drives population growth. The Federal Statistical Office counts net immigration of foreign residents alone at 74,675, down 10.5%.',
-        source: EUROSTAT_BALANCE_2025,
-      },
-      {
-        label: 'Median age', value: '42.9 years', year: '2025', confidence: 'official',
-        note: 'Half the people are older.',
-        source: EUROSTAT_AGE_2025,
-      },
+      shared['Births minus deaths'],
+      { ...shared['Net migration'], note: 'Migration drives population growth.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'computed',
-        source: EUROSTAT_AGE_2025,
-        note: '15–64 is 100% − 14.8% (under 15) − 19.5% (65+). For the first time there are more people aged 65 and over than under 20 (FSO, 2025).',
-        segments: [
-          { label: 'Under 15', value: 14.8, color: '#7da64a' },
-          { label: '15–64', value: 65.7, color: '#c98b3a' },
-          { label: '65+', value: 19.5, color: '#8c3b2e' },
-        ],
-      },
+      { ...sharedCharts['Age structure'], note: 'In 2025, for the first time, there were more people aged 65 and over than under 20.' },
     ],
   },
   {
@@ -76,7 +41,7 @@ export const population: StatSection[] = [
     // Overall tier medallion (HDI × 100) leads the section
     livingTier: true,
     stats: [
-      { ...shared['Human Development Index'], note: 'Very high; 3rd in the world (UNDP HDR 2026).' },
+      { ...shared['Human Development Index'], note: 'Very high.' },
       { ...shared['Life expectancy'], note: 'Among the longest in the world.' },
       {
         label: 'Minimum wage', value: 'None nationwide', year: '2026', confidence: 'official',
@@ -84,11 +49,7 @@ export const population: StatSection[] = [
         source: FSO_WAGES,
       },
       { label: 'Monthly pay', value: '€8,723', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, CHF 98,334 a year ÷ 12 (OECD, from national accounts), converted at CHF 0.9394 per euro (2025 average, World Bank). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
-      {
-        label: 'At risk of poverty', value: '16.2%', year: '2024', confidence: 'official',
-        note: 'After social transfers, below 60% of median income (EU definition).',
-        source: EUROSTAT_POVERTY_2024,
-      },
+      { ...shared['At risk of poverty'], note: 'After social transfers, below 60% of median income (EU definition).' },
     ],
   },
   {
@@ -140,11 +101,7 @@ export const population: StatSection[] = [
         note: '2,477,226 people with a foreign passport on 1 January 2025 (stateless excluded); 63% are EU citizens.',
         source: EUROSTAT_CITIZENSHIP_2025,
       },
-      {
-        label: 'Born abroad', value: '2.9 M (31.7%)', year: '2025', confidence: 'official',
-        note: '2,870,124 of 9,051,029 residents on 1 January 2025, Swiss citizens born abroad included.',
-        source: EUROSTAT_CITIZENSHIP_2025,
-      },
+      { ...shared['Born abroad'], note: '2,870,124 of 9,051,029 residents on 1 January 2025, Swiss citizens born abroad included.' },
       {
         label: 'Largest foreign group', value: 'Italian, 350,958', year: '2025', confidence: 'official',
         note: 'EU/EFTA nationals at the end of 2025 (FSO): Italians 350,958, Germans 338,584, Portuguese 264,341, French 181,501. Fifth place, Kosovo, is the end-2023 FSO count (115,302, via IamExpat), the latest checked.',

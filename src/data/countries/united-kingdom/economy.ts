@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import hsbcLogo from './logos/hsbc.svg';
 
@@ -9,19 +8,9 @@ const ONS_GDP_2025: Source = {
   url: 'https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ybha/ukea',
 };
 
-const ONS_POP_2025: Source = {
-  name: 'ONS, population estimates for the UK, mid-2025 (Oct 2026)',
-  url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025',
-};
-
 const WIKI_ECONOMY: Source = {
   name: 'Wikipedia, Economy of the United Kingdom (citing ONS trade figures)',
   url: 'https://en.wikipedia.org/wiki/Economy_of_the_United_Kingdom',
-};
-
-const ONS_PSF_MARCH_2026: Source = {
-  name: 'ONS, Public sector finances, UK: March 2026',
-  url: 'https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/march2026',
 };
 
 const FITCH_2026: Source = {
@@ -49,42 +38,18 @@ const GND: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
     {
       title: 'Treasury',
       stats: [
-        {
-          label: 'GDP', indicator: 'gdp',
-          value: '€3,548 bn',
-          year: '2025',
-          confidence: 'computed',
-          note: '£3,044.6 billion at current market prices, up 4.8% on 2024 (£2,905.0 bn), converted at £0.858 per euro (2025 average).',
-          source: ONS_GDP_2025,
-        },
-        {
-          label: 'GDP per capita', indicator: 'gdpPerCapita',
-          value: '€51,060',
-          year: '2025',
-          confidence: 'computed',
-          note: '€3,548 billion ÷ 69.48 million people (mid-2025).',
-          source: ONS_POP_2025,
-        },
-        { ...shared['GDP growth'], note: 'World Bank figure. The ONS Blue Book 2026 revised growth to 1.2%, and to 0.9% per head.' },
-        { ...shared['Unemployment'], note: 'World Bank (ILO) figure. The ONS rate for ages 16 and over was 4.9%, up from 4.3% in 2024, and ended the year at 5.2% (October to December 2025).' },
-        { ...shared['Inflation'], note: 'World Bank figure. The ONS consumer price index (CPI) rose 3.4% in 2025, up from 2.5% in 2024.' },
+        shared['GDP'],
+        shared['GDP per capita'],
+        shared['GDP growth'],
+        shared['Unemployment'],
+        shared['Inflation'],
         { ...shared['Exports'], note: 'Goods and services. Services are a large part of it; financial services alone sold £105.1 bn abroad.' },
-        { ...shared['Public debt'], note: 'IMF figure for gross debt, counted the same way for every country. The UK usually quotes net debt, which is lower: 93.8% of GDP, or £2,910.8 billion, at the end of March 2026 (provisional, excluding public sector banks).' },
-        {
-          label: 'Budget balance',
-          value: '−4.3% deficit',
-          year: '2025/26',
-          confidence: 'official',
-          note: 'Public sector net borrowing of £132.0 bn in the financial year to March 2026 (initial estimate; later revisions put it slightly lower).',
-          source: ONS_PSF_MARCH_2026,
-        },
+        { ...shared['Public debt'], note: 'The UK usually quotes net debt, which is lower.' },
+        shared['Budget balance'],
         {
           label: 'Credit rating',
           value: 'AA−',
@@ -145,38 +110,10 @@ export const economy: StatSection[] = [
     {
       title: 'Energy',
       stats: [
-        {
-          label: 'Power produced', indicator: 'power',
-          value: '284 TWh',
-          year: '2024',
-          confidence: 'official',
-          note: 'Electricity generated in the UK; net imports of 33 TWh came on top.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Power per capita', indicator: 'powerPerPerson',
-          value: '4,110 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Electricity generated divided by residents.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Renewable electricity', indicator: 'renewableShare',
-          value: '50.6%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of electricity generated: wind, solar, bioenergy and hydro. Up from 46.4% in 2023.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Energy use per capita', indicator: 'energyPerPerson',
-          value: '25,610 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-          source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-        },
+        { ...shared['Power produced'], note: 'Electricity generated in the UK; net imports come on top.' },
+        { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+        { ...shared['Renewable electricity'], note: 'Share of electricity generated: wind, solar, bioenergy and hydro.' },
+        { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
         shared['CO2 per capita'],
         {
           label: 'Top power source',
@@ -194,34 +131,10 @@ export const economy: StatSection[] = [
           note: 'At Hartlepool (2), Heysham (4), Torness (2) and Sizewell B (1). Two more are under construction at Hinkley Point C. Nuclear made 14.3% of power in 2024. Listing as of March 2024.',
           source: GND,
         },
-        {
-          label: 'Power imports',
-          value: '10% of use',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Net imports over interconnectors (France, Norway, Belgium and others): 33.2 TWh of 317.4 TWh used.',
-          source: OWID_ENERGY,
-        },
+        { ...shared['Power imports'], note: 'Power comes in over interconnectors from France, Norway, Belgium and others.' },
       ],
       bars: [
-        {
-          title: 'Where power comes from',
-          pie: true,
-          year: '2024',
-          confidence: 'official',
-          source: OWID_ENERGY,
-          note: 'Share of electricity generated, by source.',
-          segments: [
-            { label: 'Gas', value: 30.4, color: POWER.gas },
-            { label: 'Wind', value: 29.3, color: POWER.wind },
-            { label: 'Nuclear', value: 14.3, color: POWER.nuclear },
-            { label: 'Bioenergy', value: 14.1, color: POWER.bio },
-            { label: 'Solar', value: 5.2, color: POWER.solar },
-            { label: 'Oil', value: 4.0, color: POWER.oil },
-            { label: 'Hydro', value: 2.0, color: POWER.hydro },
-            { label: 'Coal', value: 0.7, color: POWER.coal },
-          ],
-        },
+        { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
       ],
     },
     {

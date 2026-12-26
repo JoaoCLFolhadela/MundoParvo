@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import volkswagenLogo from './logos/volkswagen.svg';
 import allianzLogo from './logos/allianz.svg';
@@ -10,21 +9,6 @@ import mercedesLogo from './logos/mercedes-benz.svg';
 const DESTATIS_GDP_2025: Source = {
   name: 'Destatis (Aug 2026)',
   url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/08/PD26_303_811.html',
-};
-
-const DESTATIS_GROWTH_2025: Source = {
-  name: 'Destatis (Jan 2026)',
-  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_017_811.html',
-};
-
-const DESTATIS_CPI_2025: Source = {
-  name: 'Destatis (Jan 2026)',
-  url: 'https://www.destatis.de/EN/Press/2026/01/PE26_019_611.html',
-};
-
-const DESTATIS_POP_2025: Source = {
-  name: 'Destatis (Jun 2026)',
-  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_203_124.html',
 };
 
 const FITCH_2026: Source = {
@@ -63,56 +47,18 @@ const GND: Source = {
   url: 'https://github.com/cristianst85/GeoNuclearData',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
     {
       title: 'Treasury',
       stats: [
-        {
-          label: 'GDP', indicator: 'gdp',
-          value: '€4,530 bn',
-          year: '2025',
-          confidence: 'official',
-          note: '€4,529.7 billion at current prices, up 3.3% on 2024 (after the summer 2026 revision).',
-          source: DESTATIS_GDP_2025,
-        },
-        {
-          label: 'GDP per capita', indicator: 'gdpPerCapita',
-          value: '€54,250',
-          year: '2025',
-          confidence: 'computed',
-          note: '€4,529.7 billion ÷ 83.5 million people (end of 2025).',
-          source: DESTATIS_POP_2025,
-        },
-        {
-          label: 'GDP growth', indicator: 'gdpGrowth',
-          value: '+0.2%',
-          year: '2025',
-          confidence: 'official',
-          note: 'First growth after two weak years; 2024 was revised to zero growth.',
-          source: DESTATIS_GROWTH_2025,
-        },
-        { ...shared['Unemployment'], note: 'World Bank (ILO) figure. Destatis gives 3.5%, about 1.7 million people, up from 3.1%. The national register counts more: 6.3% (2.95 million, Federal Employment Agency).' },
-        {
-          label: 'Inflation', indicator: 'inflation',
-          value: '2.2%',
-          year: '2025',
-          confidence: 'official',
-          note: 'Yearly average of the national consumer price index.',
-          source: DESTATIS_CPI_2025,
-        },
-        { ...shared['Exports'], note: 'Goods and services. Goods alone are 35.0% of GDP (Destatis), down from 41.1% in 2022.' },
-        { ...shared['Public debt'], note: 'General government gross debt, IMF figure. Eurostat gives 62.8% (October 2026).' },
-        {
-          label: 'Budget balance',
-          value: '−2.9% deficit',
-          year: '2025',
-          confidence: 'official',
-          note: 'A deficit of €132.1 bn, up from 2.7% (€119.1 bn) in 2024 (Eurostat; the first Destatis estimate for 2025 was 2.7%).',
-          source: { name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table' },
-        },
+        { ...shared['GDP'], note: '€4,529.7 billion at current prices, up 3.3% on 2024 (after the summer 2026 revision).' },
+        shared['GDP per capita'],
+        { ...shared['GDP growth'], note: 'First growth after two weak years.' },
+        shared['Unemployment'],
+        { ...shared['Inflation'], note: 'Yearly average of the national consumer price index.' },
+        { ...shared['Exports'], note: 'Goods and services. Goods make up most of it.' },
+        shared['Public debt'],
+        { ...shared['Budget balance'], note: 'A deficit of €132.1 bn.' },
         {
           label: 'Credit rating',
           value: 'AAA',
@@ -173,38 +119,10 @@ export const economy: StatSection[] = [
     {
       title: 'Energy',
       stats: [
-        {
-          label: 'Power produced', indicator: 'power',
-          value: '496 TWh',
-          year: '2024',
-          confidence: 'official',
-          note: 'Electricity generated in Germany. 2025: 500.5 TWh; Destatis counts 509.8 TWh gross.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Power per capita', indicator: 'powerPerPerson',
-          value: '5,866 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Electricity generated divided by residents.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Renewable electricity', indicator: 'renewableShare',
-          value: '58.6%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of electricity generated. 2025: 59.1%; Destatis puts 2025 at 57.2% of gross generation.',
-          source: OWID_ENERGY,
-        },
-        {
-          label: 'Energy use per capita', indicator: 'energyPerPerson',
-          value: '33,060 kWh',
-          year: '2024',
-          confidence: 'computed',
-          note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-          source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-        },
+        { ...shared['Power produced'], note: 'Electricity generated in Germany.' },
+        { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+        { ...shared['Renewable electricity'], note: 'Share of electricity generated.' },
+        { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
         shared['CO2 per capita'],
         {
           label: 'Top power source',
@@ -222,33 +140,10 @@ export const economy: StatSection[] = [
           note: 'The last three (Isar 2, Emsland, Neckarwestheim 2) shut on 15 April 2023, ending the phase-out decided after Fukushima.',
           source: GND,
         },
-        {
-          label: 'Power imports',
-          value: '5% of use',
-          year: '2024',
-          confidence: 'computed',
-          note: 'Net imports: 26.3 TWh of 522 TWh used.',
-          source: OWID_ENERGY,
-        },
+        shared['Power imports'],
       ],
       bars: [
-        {
-          title: 'Where power comes from',
-          pie: true,
-          year: '2024',
-          confidence: 'official',
-          source: OWID_ENERGY,
-          note: 'Share of electricity generated, by source.',
-          segments: [
-            { label: 'Wind', value: 28.5, color: POWER.wind },
-            { label: 'Coal', value: 21.4, color: POWER.coal },
-            { label: 'Gas', value: 15.8, color: POWER.gas },
-            { label: 'Solar', value: 14.9, color: POWER.solar },
-            { label: 'Bioenergy', value: 10.3, color: POWER.bio },
-            { label: 'Hydro', value: 4.8, color: POWER.hydro },
-            { label: 'Oil', value: 4.1, color: POWER.oil },
-          ],
-        },
+        { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
       ],
     },
     {

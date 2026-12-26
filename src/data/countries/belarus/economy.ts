@@ -1,11 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const IMF_BALANCE: Source = {
-  name: 'IMF World Economic Outlook (GGXCNL_NGDP), general government net lending',
-  url: 'https://www.imf.org/external/datamapper/GGXCNL_NGDP',
-};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook, Belarus (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json',
@@ -13,10 +8,6 @@ const FACTBOOK: Source = {
 const OWID_ENERGY: Source = {
   name: 'Our World in Data energy dataset (Ember, Energy Institute)',
   url: 'https://github.com/owid/energy-data',
-};
-const IMF_DEBT: Source = {
-  name: 'IMF World Economic Outlook (GGXWDG_NGDP)',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
 };
 const WIKI_ECON: Source = {
   name: 'Wikipedia: Economy of Belarus',
@@ -27,35 +18,18 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', services: '#c98b3a', taxes: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
     stats: [
       { ...shared['GDP'], note: 'World Bank figure in euros. Belarus’s statistics office reports a higher dollar GDP; official Belarusian statistics are state-produced and hard to check independently, so treat levels with caution.' },
       shared['GDP per capita'],
-      { ...shared['GDP growth'], note: 'Slowed from 4.4% in 2024 as Russian demand and sanctions weighed on industry.' },
+      { ...shared['GDP growth'], note: 'Growth slowed as Russian demand and sanctions weighed on industry.' },
       shared['Unemployment'],
       { ...shared['Inflation'], note: 'Yearly average of consumer prices; independent economists often put real price rises above the official rate.' },
       shared['Exports'],
-      {
-        label: 'Public debt', indicator: 'debt',
-        value: '31.3% of GDP',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'General government gross debt (IMF), down from 38.7% in 2024. Much of it is owed to Russia and to Russian-linked lenders; Belarus has been shut out of Western bond markets since 2020, and the IMF relies on figures the government supplies.',
-        source: IMF_DEBT,
-      },
-      {
-        label: 'Budget balance',
-        value: '+0.1% of GDP',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government surplus (IMF series), including local budgets. The republican budget alone ran a deficit of 1.976 billion rubles.',
-        source: IMF_BALANCE,
-      },
+      { ...shared['Public debt'], note: 'Much of it is owed to Russia and to Russian-linked lenders; Belarus has been shut out of Western bond markets since 2020, and the debt figures rely on what the government supplies.' },
+      { ...shared['Budget balance'], note: 'General government surplus (IMF series), including local budgets. The republican budget alone ran a deficit of 1.976 billion rubles.' },
       {
         label: 'Credit rating',
         value: 'Not rated',
@@ -110,33 +84,17 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      { label: 'Power produced', indicator: 'power', value: '45.8 TWh', year: '2024', confidence: 'official', note: 'Rose from 41.7 TWh in 2023 as the two Astravets reactors ran fully.', source: OWID_ENERGY },
-      { label: 'Power per capita', indicator: 'powerPerPerson', value: '5,059 kWh', year: '2024', confidence: 'computed', note: 'Electricity generated divided by residents.', source: OWID_ENERGY },
-      { label: 'Renewable electricity', indicator: 'renewableShare', value: '3.1%', year: '2024', confidence: 'official', note: 'Share of electricity generated: bioenergy 1.2%, hydro 0.9%, solar 0.6%, wind 0.4%. Among the lowest in Europe.', source: OWID_ENERGY },
-      { label: 'Energy use per capita', indicator: 'energyPerPerson', value: '35,230 kWh', year: '2024', confidence: 'computed', note: 'All primary energy (power, heating, transport fuel), divided by residents.', source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' } },
+      { ...shared['Power produced'], note: 'Output rose as the two Astravets reactors ran fully.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: bioenergy 1.2%, hydro 0.9%, solar 0.6%, wind 0.4%. Among the lowest in Europe.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       { label: 'Top power source', value: 'Gas, 58.9%', year: '2024', confidence: 'official', note: 'Nuclear followed with 34.2%, then oil 3.7%, bioenergy 1.2%, hydro 0.9%, solar 0.6% and wind 0.4%. Almost all the gas is imported from Russia.', source: OWID_ENERGY },
       { label: 'Nuclear reactors', value: '2', year: '2025', confidence: 'official', note: 'Both at the Astravets (Belarusian) plant near the Lithuanian border, built by Russia’s Rosatom: unit 1 started in 2020, unit 2 in 2023, 2.22 GW net. Lithuania and others objected to its siting.', source: FACTBOOK },
-      { label: 'Power imports', value: 'Net exporter', year: '2024', confidence: 'computed', note: 'Net exports of 0.6 TWh against 45.2 TWh used.', source: OWID_ENERGY },
+      shared['Power imports'],
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Coal is 0.04% and left out.',
-        segments: [
-          { label: 'Gas', value: 58.9, color: POWER.gas },
-          { label: 'Nuclear', value: 34.2, color: POWER.nuclear },
-          { label: 'Oil', value: 3.7, color: POWER.oil },
-          { label: 'Bioenergy', value: 1.2, color: POWER.bio },
-          { label: 'Hydro', value: 0.9, color: POWER.hydro },
-          { label: 'Solar', value: 0.6, color: POWER.solar },
-          { label: 'Wind', value: 0.4, color: POWER.wind },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Coal is 0.04% and left out.' },
     ],
   },
   {

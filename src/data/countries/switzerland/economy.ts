@@ -1,6 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
-import { POWER_SOURCES } from '../../energy';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons, shown to identify each firm
 import glencoreLogo from './logos/glencore.png';
 import nestleLogo from './logos/nestle.png';
@@ -14,11 +13,6 @@ const EUROSTAT_NA: Source = {
 
 
 
-
-const EUROSTAT_GOV: Source = {
-  name: 'Eurostat, general government main aggregates (gov_10a_main), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table',
-};
 
 const FITCH: Source = {
   name: 'TheGlobalEconomy.com, sovereign credit ratings',
@@ -60,9 +54,6 @@ const GND: Source = {
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sz.json',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 const FX_NOTE = 'Converted at the 2025 average of CHF 0.937 per euro (Eurostat), so CHF 1 = €1.067.';
 
 export const economy: StatSection[] = [
@@ -74,16 +65,9 @@ export const economy: StatSection[] = [
       { ...shared['GDP growth'] },
       { ...shared['Unemployment'] },
       { ...shared['Inflation'] },
-      { ...shared['Exports'] },
-      { ...shared['Public debt'], note: 'IMF figure for general government gross debt. The Swiss finance department expected 40.7% (CHF 353.2 bn). The Confederation alone has net debt of 16.1% of GDP, and a constitutional "debt brake" caps spending.' },
-      {
-        label: 'Budget balance',
-        value: '+0.2% surplus',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net lending, as a share of GDP. Small surpluses are normal, the debt brake forces them.',
-        source: EUROSTAT_GOV,
-      },
+      shared['Exports'],
+      { ...shared['Public debt'], note: 'A constitutional “debt brake” caps spending.' },
+      { ...shared['Budget balance'], note: 'General government net lending, as a share of GDP. Small surpluses are normal, the debt brake forces them.' },
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -146,38 +130,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '78.4 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Switzerland. 2023 was 70.1 TWh; 2024 was a strong hydro year.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '8,784 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '67.4%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated; the rest is almost all nuclear (30.7%).',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '29,960 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Switzerland. 2024 was a strong hydro year.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated; the rest is almost all nuclear (30.7%).' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -195,34 +151,10 @@ export const economy: StatSection[] = [
         note: 'Beznau 1 and 2, Gösgen and Leibstadt, 2.97 GW net. Two reactors have shut for good (Mühleberg in 2019). A 2017 vote banned new plants; the government has proposed lifting the ban.',
         source: GND,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 22.5% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 14.4 TWh against 64.0 TWh used. Switzerland imports power in winter and exports in summer, and is a transit hub for Europe.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Switzerland imports power in winter and exports in summer, and is a transit hub for Europe.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 57.4, color: POWER.hydro },
-          { label: 'Nuclear', value: 30.7, color: POWER.nuclear },
-          { label: 'Solar', value: 7.2, color: POWER.solar },
-          { label: 'Oil', value: 1.6, color: POWER.oil },
-          { label: 'Bioenergy', value: 1.3, color: POWER.bio },
-          { label: 'Geothermal & other', value: 1.3, color: POWER.other },
-          { label: 'Gas', value: 0.3, color: POWER.gas },
-          { label: 'Wind', value: 0.2, color: POWER.wind },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

@@ -13,6 +13,8 @@ export interface Indicator {
   europeOnly?: boolean;
   /** Every series in it is a country, listed in the World Bank's or not (the sea zones include Taiwan) */
   allCountries?: boolean;
+  /** Countries the main source lacks, filled from another: what the ledger cites for them */
+  fills?: Record<string, { year: string; source: { name: string; url: string } }>;
   /** ISO3 code → [year, value][], oldest first. Includes EUU (EU) and WLD (World) aggregates. */
   series: Record<string, Point[]>;
 }
@@ -38,6 +40,7 @@ export type IndicatorKey =
   | 'gdp' | 'gdpPerCapita' | 'gdpGrowth' | 'inflation' | 'unemployment' | 'exports' | 'debt'
   | 'population' | 'lifeExpectancy' | 'fertility' | 'area' | 'forest' | 'rain' | 'hdi' | 'happiness'
   | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson'
+  | 'budgetBalance' | 'powerImports' | 'naturalChange' | 'netMigration' | 'bornAbroad' | 'medianAge' | 'minimumWage' | 'poverty' | 'temperature' | 'farmland' | 'protected'
   | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment';
 
 let cache: Promise<IndicatorData | null> | null = null;
@@ -121,7 +124,7 @@ export function formatValue(v: number, unit: Unit, short = false, money: Money =
 
 function written(v: number, unit: Unit, short: boolean, money: Money): string {
   const big = (x: number) =>
-    Math.abs(x) >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : Math.abs(x) >= 1e9 ? `${(x / 1e9).toFixed(short ? 0 : 1)} bn` : Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
+    Math.abs(x) >= 1e12 ? `${(x / 1e12).toFixed(2)} tn` : Math.abs(x) >= 1e9 ? `${(x / 1e9).toFixed(Math.abs(x) < 1e10 ? 2 : short ? 0 : 1)} bn` : Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(short ? 1 : 2)} M` : x.toLocaleString('en-GB', { maximumFractionDigits: 0 });
   switch (unit) {
     case 'eur': return formatMoney(v * money.rate, money.code, short);
     case 'count': return big(v);

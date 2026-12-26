@@ -1,20 +1,16 @@
 import type { StatSection } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
+import { shared, sharedCharts } from './shared';
 
 export const economy: StatSection[] = [
 { title: "Treasury", stats: [
-{ ...shared["GDP"], note: "World Bank figure in euros. Oil still drives much of the economy. The finance ministry expects output to shrink by 2.1% in 2026, the year of war in the region." },
+{ ...shared['GDP'], note: 'Oil still drives much of the economy.' },
 { ...shared["GDP per capita"], note: "GDP divided by all residents, including millions of foreign workers." },
-{ ...shared["GDP growth"], note: "Change in output after inflation, for 2025. The finance ministry expects a fall of 2.1% in 2026." },
+{ ...shared['GDP growth'], note: 'Change in output after inflation.' },
 { ...shared["Unemployment"], note: "International figure for everyone in the labour force. Saudi citizens alone have a higher rate than foreign workers, who mostly come with a job." },
 { ...shared["Inflation"], note: "Consumer prices, annual average." },
 { ...shared["Exports"], note: "Goods and services, mostly crude oil, fuels and chemicals." },
-{ ...shared["Public debt"], note: "IMF figure for 2025. The finance ministry expects 34.5% at the end of 2026." },
-{ label: "Budget balance", value: "−5.8% deficit", year: "2025", note: "Official deficit of 276.6 billion riyals divided by 2025 GDP. The 2027 budget plans a deficit of 3.6%.", confidence: "computed", source: { name: "Saudi Gazette: 2025 budget records SR276.61 billion deficit", url: "https://saudigazette.com.sa/article/659154/saudi-arabia/saudi-budget-records-sr27661bn-deficit-in-2025" } },
+shared['Public debt'],
+shared['Budget balance'],
 { label: "Credit rating", value: "A+ (S&P)", year: "2026", note: "Stable outlook, affirmed in 2026. A+ is a high investment grade.", confidence: "official", source: { name: "Saudi Ministry of Finance: S&P affirms A+ with stable outlook", url: "https://www.mof.gov.sa/en/w/-s-p-global-ratings-affirms-saudi-arabia-credit-rating-at-a-with-a-stable-outlook" } },
 { label: "Currency", value: "Riyal", note: "Pegged at 3.75 riyals to the US dollar. Converted at 4.2375 riyals per euro, the 2025 average used across this atlas.", confidence: "official", source: { name: "Saudi Central Bank (SAMA)", url: "https://www.sama.gov.sa/en-US" } },
 ] },
@@ -41,21 +37,16 @@ export const economy: StatSection[] = [
 ] },
 ] },
 { title: "Energy", stats: [
-{ label: "Power produced", indicator: "power", value: "455 TWh", year: "2024", note: "Electricity generated.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Power per capita", indicator: "powerPerPerson", value: "13,390 kWh", year: "2024", note: "Electricity generated divided by residents.", confidence: "computed", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Renewable electricity", indicator: "renewableShare", value: "2.2%", year: "2024", note: "Almost all solar and a little wind. Both are being built quickly.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
-{ label: "Energy use per capita", indicator: "energyPerPerson", value: "96,570 kWh", year: "2024", note: "All primary energy (power, heating, transport and industry), divided by residents. Desalting water, cooling and heavy industry use a lot.", confidence: "computed", source: { name: "Our World in Data: primary energy use per person (Energy Institute, EIA)", url: "https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total" } },
+{ ...shared['Power produced'], note: 'Electricity generated.' },
+{ ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+{ ...shared['Renewable electricity'], note: 'Almost all solar and a little wind. Both are being built quickly.' },
+{ ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport and industry), divided by residents. Desalting water, cooling and heavy industry use a lot.' },
 shared['CO2 per capita'],
 { label: "Top power source", value: "Gas, 63.3%", year: "2024", note: "Oil supplies most of the rest, 34.5%.", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
 { label: "Nuclear reactors", value: "None", year: "2026", note: "A civilian programme is planned. A cooperation deal with the United States was signed in July 2026.", confidence: "official", source: { name: "Wikipedia: Nuclear energy in Saudi Arabia", url: "https://en.wikipedia.org/wiki/Nuclear_energy_in_Saudi_Arabia" } },
-{ label: "Power imports", value: "Net exporter", year: "2024", note: "Very slightly: net exports of 0.05 TWh over links with neighbours, about 0.01% of use.", confidence: "computed", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" } },
+{ ...shared['Power imports'], note: 'Very slight net exports over links with neighbours.' },
 ], bars: [
-{ title: "Where power comes from", pie: true, year: "2024", confidence: "official", source: { name: "Our World in Data energy dataset (Ember, Energy Institute)", url: "https://github.com/owid/energy-data" }, note: "Share of electricity generated, by source.", segments: [
-{ label: "Gas", value: 63.3, color: POWER.gas },
-{ label: "Oil", value: 34.5, color: POWER.oil },
-{ label: "Solar", value: 1.8, color: POWER.solar },
-{ label: "Wind", value: 0.4, color: POWER.wind },
-] },
+{ ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: "Great companies", companies: [
 { name: "Saudi Aramco", initials: "AR", color: "#00843d", sector: "Oil and gas", figure: "€394.4 bn", figureLabel: "revenue 2025", detail: "The state oil company, among the most valuable firms in the world", note: "Revenue and other income related to sales of 1,671 billion riyals; net income 350 billion. Mostly owned by the state. Converted at 4.2375 riyals per euro, the 2025 average used across this atlas.", confidence: "computed", source: { name: "Aramco: full-year 2025 results", url: "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-results-press-release-english.pdf" }, sourceName: "Aramco: full-year 2025 results" },

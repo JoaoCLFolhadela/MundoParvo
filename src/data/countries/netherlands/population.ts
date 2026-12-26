@@ -1,33 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const CBS_NATIONALITY_2026: Source = {
   name: 'Statistics Netherlands (CBS), population by sex, age and nationality, 1 January 2026',
   url: 'https://www.cbs.nl/en-gb/figures/detail/85510eng',
-};
-const CBS_GROWTH_2025: Source = {
-  name: 'Statistics Netherlands (CBS), population growth slows for third consecutive year (Feb 2026)',
-  url: 'https://www.cbs.nl/en-gb/news/2026/06/population-growth-slows-for-third-consecutive-year',
-};
-const EUROSTAT_DEMO_2025: Source = {
-  name: 'Eurostat, population change (demo_gind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table',
-};
-const EUROSTAT_AGE_2025: Source = {
-  name: 'Eurostat, population structure indicators (demo_pjanind), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table',
-};
-const UNDP_HDR_2026: Source = {
-  name: 'UNDP Human Development Report 2026',
-  url: 'https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf',
-};
-const GOV_MIN_WAGE_2026: Source = {
-  name: 'Government of the Netherlands, minimum wage amounts',
-  url: 'https://www.government.nl/topics/minimum-wage/minimum-wage-amounts',
-};
-const EUROSTAT_POVERTY_2025: Source = {
-  name: 'Eurostat, at-risk-of-poverty rate (ilc_li02), EU-SILC 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
 };
 const EUROSTAT_CITIZENSHIP_2025: Source = {
   name: 'Eurostat, residents by citizenship and birthplace (migr_pop1ctz, migr_pop3ctb), 1 January 2025',
@@ -46,24 +22,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { label: 'Population', indicator: 'population', value: '18,130,208', year: '2026', confidence: 'official', note: 'On 1 January 2026 in the European Netherlands, up 87,200 (+0.5%) in 2025. The Caribbean Netherlands (Bonaire, Sint Eustatius, Saba) adds about 33,000 more.', source: CBS_NATIONALITY_2026 },
-      { label: 'Births minus deaths', value: '−8,624', year: '2025', confidence: 'official', note: '164,870 births against 173,494 deaths: the fourth year in a row with more deaths than births.', source: EUROSTAT_DEMO_2025 },
-      { label: 'Net migration', value: '+94,600', year: '2025', confidence: 'official', note: '306,500 arrivals minus 211,900 departures, down from about +110,000 in 2024. Migration is the only source of growth; Syria, Ukraine and Türkiye led the net inflow.', source: CBS_GROWTH_2025 },
-      { label: 'Median age', value: '42.6 years', year: '2025', confidence: 'official', note: 'Half the people are older. The CIA Factbook gives 42.2 for 2025.', source: EUROSTAT_AGE_2025 },
+      { ...shared['Population'], note: 'The Caribbean Netherlands (Bonaire, Sint Eustatius, Saba) adds about 33,000 more.' },
+      { ...shared['Births minus deaths'], note: 'More people die than are born.' },
+      { ...shared['Net migration'], note: 'Migration is the only source of growth. Syria, Ukraine and Türkiye led the net inflow.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2025',
-        confidence: 'official',
-        source: EUROSTAT_AGE_2025,
-        note: 'On 1 January 2025.',
-        segments: [
-          { label: 'Under 15', value: 15.0, color: '#7da64a' },
-          { label: '15–64', value: 64.2, color: '#c98b3a' },
-          { label: '65+', value: 20.8, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -71,11 +36,11 @@ export const population: StatSection[] = [
     // Overall tier medallion (HDI × 100) leads the section
     livingTier: true,
     stats: [
-      { label: 'Human Development Index', indicator: 'hdi', value: '0.960', year: '2025', confidence: 'official', note: 'Very high; ninth in the world (UNDP HDR 2026).', source: UNDP_HDR_2026 },
-      { ...shared['Life expectancy'], note: 'World Bank figure, both sexes. CBS for 2025: men 80.7, women 83.5.' },
-      { label: 'Minimum wage', value: '€14.99 / hour', year: '2026', confidence: 'official', note: 'Statutory minimum for adults 21 and over from 1 July 2026 (€14.71 from 1 January). About €2,598 a month for 40 hours a week (×40 h ×52 ÷ 12, computed from the hourly rate).', source: GOV_MIN_WAGE_2026 },
+      { ...shared['Human Development Index'], note: 'Very high; ninth in the world (UNDP HDR 2026).' },
+      shared['Life expectancy'],
+      { ...shared['Minimum wage'], note: 'Set by the hour for adults 21 and over: €14.99 from 1 July 2026.' },
       { label: 'Monthly pay', value: '€5,124', year: '2025', confidence: 'computed', note: 'Average gross wage per full-time equivalent employee, €61,492 a year ÷ 12 (OECD, from national accounts). A mean, so most people earn less.', source: { name: 'OECD, Average annual wages per full-time equivalent employee, 2025 (datasets/oecd-average-wages copy)', url: 'https://github.com/datasets/oecd-average-wages' } },
-      { label: 'At risk of poverty', value: '13.4%', year: '2025', confidence: 'official', note: 'Below 60% of median income; the line is €20,680 a year (about €1,723 a month) for one adult. 12.1% in 2024.', source: EUROSTAT_POVERTY_2025 },
+      { ...shared['At risk of poverty'], note: 'Below 60% of median income; the line is €20,680 a year (about €1,723 a month) for one adult.' },
     ],
   },
   {
@@ -122,7 +87,7 @@ export const population: StatSection[] = [
     ],
     stats: [
       { label: 'Foreign residents', value: '1.68 M (9.3%)', year: '2026', confidence: 'official', note: '1,681,718 people without Dutch citizenship on 1 January 2026, of whom 1,011,971 are European and 647,306 from outside Europe.', source: CBS_NATIONALITY_2026 },
-      { label: 'Born abroad', value: '3.03 M (16.8%)', year: '2025', confidence: 'official', note: '3,025,656 people born outside the Netherlands on 1 January 2025: 796,000 in other EU countries and 2.23 million elsewhere.', source: EUROSTAT_CITIZENSHIP_2025 },
+      { ...shared['Born abroad'], note: '3,025,656 people born outside the Netherlands on 1 January 2025: 796,000 in other EU countries and 2.23 million elsewhere.' },
       { label: 'Largest foreign group', value: 'Polish, 197,000', year: '2025', confidence: 'official', note: '197,251 Polish citizens on 1 January 2025. Many people of Turkish, Moroccan and Surinamese origin hold Dutch passports, so they do not appear in citizenship counts. Top-5 counts below are from the same release.', source: EUROSTAT_CITIZENSHIP_2025 },
     ],
     items: [

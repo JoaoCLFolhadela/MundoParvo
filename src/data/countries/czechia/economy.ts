@@ -1,15 +1,9 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (Škoda Auto and ČEZ: public domain on Commons; Orlen Unipetrol: Zorseat, CC BY-SA 4.0). No free file found for Agrofert or Hyundai Motor Manufacturing Czech.
 import skodaLogo from './logos/skoda.png';
 import cezLogo from './logos/cez.png';
 import unipetrolLogo from './logos/unipetrol.png';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
 
 const CNB_RATINGS: Source = {
   name: 'Czech National Bank, sovereign ratings table (updated 2 November 2026)',
@@ -41,14 +35,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-const OENERGETICE_EXPORTS: Source = {
-  name: 'oenergetice.cz: Czech electricity exports rose last year after years of decline (2025)',
-  url: 'https://oenergetice.cz/en/electricity-market/czech-electricity-exports-rose-last-year-after-years-of-decline',
-};
-
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 const FX = 'Converted at 24.7 CZK per euro (2025 average).';
 
 export const economy: StatSection[] = [
@@ -62,14 +48,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Nearly 60% of goods exports are machinery and vehicles, and Germany is by far the biggest buyer.' },
       { ...shared['Public debt'], note: 'Low for the EU, but rising: the 2027 budget plans a deficit of about CZK 310 bn, the largest in the country’s history.' },
-      {
-        label: 'Budget balance',
-        value: '−2.2% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit as a share of GDP (Eurostat, ESA 2010). It was −2.0% in 2024 and −3.7% in 2023.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'AA-',
@@ -130,38 +109,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '72.8 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Czechia; down from 86.8 TWh in 2018 as coal plants closed.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '6,782 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '16.9%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: biomass, solar, hydro and wind. Czechia has little wind and hydro.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '38,120 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel and industry), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Czechia; output has fallen since 2018 as coal plants closed.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: biomass, solar, hydro and wind. Czechia has little wind and hydro.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel and industry), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -179,34 +130,10 @@ export const economy: StatSection[] = [
         note: 'Four at Dukovany (about 2,040 MW) and two at Temelín (about 2,170 MW). The state has chosen KHNP of South Korea to build new units at Dukovany; construction is planned from 2029.',
         source: { name: 'Wikipedia: Dukovany and Temelín nuclear power stations (gross capacity)', url: 'https://en.wikipedia.org/wiki/Dukovany_Nuclear_Power_Station' },
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 7.6 TWh out',
-        year: '2025',
-        confidence: 'official',
-        note: 'Czechia sent 7.56 TWh more electricity abroad than it took in, up about 15% on 2024.',
-        source: OENERGETICE_EXPORTS,
-      },
+      { ...shared['Power imports'], note: 'Czechia sends far more electricity abroad than it takes in.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 40.8, color: POWER.nuclear },
-          { label: 'Coal', value: 36.4, color: POWER.coal },
-          { label: 'Bioenergy', value: 7.4, color: POWER.bio },
-          { label: 'Gas', value: 5.2, color: POWER.gas },
-          { label: 'Solar', value: 4.9, color: POWER.solar },
-          { label: 'Hydro', value: 3.7, color: POWER.hydro },
-          { label: 'Wind', value: 0.9, color: POWER.wind },
-          { label: 'Oil', value: 0.7, color: POWER.oil },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

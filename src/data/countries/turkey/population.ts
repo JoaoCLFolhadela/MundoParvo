@@ -1,25 +1,21 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'World Bank mid-year figure. Syrians under temporary protection are not counted in the official register.' },
-{ label: 'Births minus deaths', value: '+455,000', year: '2024', note: 'Births of 11.0 and deaths of 5.7 per 1,000 people. Births have fallen quickly.', confidence: 'computed', source: { name: 'World Bank (SP.DYN.CBRT.IN)', url: 'https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=TR' } },
-{ label: 'Net migration', value: '−9,400', year: '2025', note: '393,829 people arrived and 403,216 left. International models show a much larger outflow, about 258,000.', confidence: 'computed', source: { name: 'TurkStat migration statistics, via Nordic Monitor', url: 'https://nordicmonitor.com/2026/06/official-data-shows-more-people-left-than-entered-turkey-as-population-declines-significantly-in-2025/' } },
-{ label: 'Median age', value: '34.9 years', year: '2025', note: 'Half the people are older. From TurkStat.', confidence: 'official', source: { name: 'Wikipedia: Demographics of Turkey', url: 'https://en.wikipedia.org/wiki/Demographics_of_Turkey' } }
+{ ...shared['Births minus deaths'], note: 'Births of 11.0 and deaths of 5.7 per 1,000 people. Births have fallen quickly.' },
+shared['Net migration'],
+{ ...shared['Median age'], note: 'Half the people are older.' }
 ], bars: [
-{ title: 'Age structure', year: '2025', confidence: 'estimate', source: { name: 'World Bank (SP.POP.65UP.TO.ZS)', url: 'https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=TR' }, note: 'World Bank figures from UN projections.', segments: [
-{ label: 'Under 15', value: 21.0, color: '#7da64a' },
-{ label: '15–64', value: 68.4, color: '#c98b3a' },
-{ label: '65+', value: 10.6, color: '#8c3b2e' }
-] }
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' }
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live about five years longer.' },
-{ label: 'Minimum wage', value: '€741 / month', year: '2026', note: 'National gross minimum of 33,030 lira a month from January 2026. Converted at 44.58 lira per euro, the 2025 average used across this atlas; the lira has weakened since. At 2026 rates it is worth considerably less in euros.', confidence: 'computed', source: { name: 'Bianet: 2026 minimum wage', url: 'https://bianet.org/haber/turkey-announces-27-minimum-wage-hike-for-2026-314866' } },
+{ ...shared['Minimum wage'], note: 'Set at 33,030 lira a month from January 2026. The lira has been weakening, so the value in euros can fall fast.' },
 { label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure for average gross full-time pay was found that compares fairly with other countries.', confidence: 'official' },
-{ label: 'At risk of poverty', value: '23.7%', year: '2023', note: 'Share of people under 60% of the middle income, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } }
+{ ...shared['At risk of poverty'], note: 'Share of people under 60% of the middle income.' }
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -42,7 +38,7 @@ shared['Corruption']
 ] }
 ], stats: [
 { label: 'Foreign residents', value: '4.3%', year: '2024', note: '1.48 million registered foreigners (2024) and 2.26 million Syrians under temporary protection (2026), out of about 88 million people.', confidence: 'computed', source: { name: 'TurkStat foreign residents, via Türkiye Today', url: 'https://www.turkiyetoday.com/turkiye/turkiyes-population-reaches-85-7m-foreign-residents-in-decline-116056' } },
-{ label: 'Born abroad', value: '7.1 M (8.1%)', year: '2024', note: 'International figure, which includes refugees.', confidence: 'estimate', source: { name: 'World Bank (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=TR' } },
+shared['Born abroad'],
 { label: 'Largest foreign group', value: 'Syria, 2.26 M', year: '2026', note: 'Syrians under temporary protection, June 2026. The number was 3.7 million in 2021.', confidence: 'official', source: { name: 'Wikipedia: Syrians in Turkey', url: 'https://en.wikipedia.org/wiki/Syrians_in_Turkey' } }
 ], items: [
 { name: 'Syria', detail: '2.26 M under protection (2026)' },

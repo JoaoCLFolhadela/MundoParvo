@@ -1,10 +1,6 @@
 import type { Geography, Source } from '../../types';
 import { shared } from './shared';
 
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat (env_bio4), terrestrial protected areas',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026)',
   url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json',
@@ -97,22 +93,8 @@ export const geography: Geography = {
           note: 'Hot-summer Mediterranean (Csa) on the coast and in Tirana; oceanic and humid-continental climates in the interior highlands; alpine on the highest peaks.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '16.3 °C',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Tirana Airport. The coast is warmer, the northern highlands much colder.',
-          source: WIKI_TIRANA,
-        },
-        {
-          label: 'Rainfall',
-          value: '1,252 mm',
-          year: '1991–2020',
-          confidence: 'official',
-          note: 'Tirana Airport. Lowlands get 1,000–1,500 mm, northern uplands up to about 2,550 mm; most falls from October to March.',
-          source: WIKI_TIRANA,
-        },
+        { ...shared['Mean temperature'], note: 'The coast is warmer, the northern highlands much colder.' },
+        { ...shared['Rainfall'], note: 'Lowlands get 1,000–1,500 mm, northern uplands up to about 2,550 mm; most falls from October to March.' },
         {
           label: 'Record high',
           value: '43.6 °C',
@@ -170,22 +152,8 @@ export const geography: Geography = {
           note: 'Beech and oak dominate the broadleaf forests; Mediterranean pines and the black pine cover the higher slopes. No inventory share was checked.',
           source: WIKI_TREES,
         },
-        {
-          label: 'Agricultural land',
-          value: '38.1%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 21.6%, permanent pasture 13.4%, permanent crops 3.2%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '23.1%',
-          year: '2024',
-          confidence: 'official',
-          note: 'Share of land in protected areas. Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.',
-          source: EUROSTAT_PROTECTED,
-        },
+        shared['Agricultural land'],
+        { ...shared['Protected land'], note: 'Share of land in protected areas. Albania has 15 national parks including Butrint, Llogara, Theth and (since 2023) the Vjosa.' },
       ],
       items: [
         { name: 'Hydropower', detail: 'The Drin cascade gives almost all the electricity.' },

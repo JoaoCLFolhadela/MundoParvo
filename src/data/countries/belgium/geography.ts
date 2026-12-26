@@ -25,10 +25,6 @@ const WIKI_FLOODS: Source = {
   name: 'Wikipedia: 2021 European floods',
   url: 'https://en.wikipedia.org/wiki/2021_European_floods',
 };
-const EUROSTAT_PROTECTED: Source = {
-  name: 'Eurostat, protected areas (env_bio4), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/env_bio4/default/table',
-};
 const EEA_FOREST: Source = {
   name: 'EEA Forest Information System: Belgian regional forest inventories (Wallonia, Flanders)',
   url: 'https://forest.eea.europa.eu/resources/national-resource-catalogue/resources/wallonia-rfi-2-2011-table-d-growing-stock-figures-by-tree-species-and-stand-structure',
@@ -41,7 +37,7 @@ export const geography: Geography = {
       intro:
         'A small, flat, crowded country at the crossroads of Western Europe: a short North Sea coast, rich lowlands, and the wooded Ardennes in the south-east.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 30,528 km² (30,278 km² of land).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '4 countries',
@@ -105,22 +101,8 @@ export const geography: Geography = {
           note: 'Oceanic climate over most of the country; the High Fens and higher Ardennes are cooler and wetter.',
           source: WIKI_CLIMATE,
         },
-        {
-          label: 'Mean temperature',
-          value: '10.9 °C',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Daily mean at Uccle (Brussels), the reference station. Antwerp (1981–2010) is 10.6 °C. Summer 2026 was the hottest on record in Belgium.',
-          source: WIKI_CLIMATE,
-        },
-        {
-          label: 'Rainfall',
-          value: '837 mm',
-          year: '1991–2020',
-          confidence: 'estimate',
-          note: 'Yearly average at Uccle, spread evenly through the year; the Ardennes get far more.',
-          source: WIKI_CLIMATE,
-        },
+        { ...shared['Mean temperature'], note: 'Summer 2026 was the hottest on record in Belgium.' },
+        { ...shared['Rainfall'], note: 'Rain is spread evenly through the year; the Ardennes get far more than Brussels.' },
         {
           label: 'Record high',
           value: '41.8 °C',
@@ -171,7 +153,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Spruce',
@@ -180,22 +162,8 @@ export const geography: Geography = {
           note: 'Norway spruce plantations dominate the Ardennes forests of Wallonia, which holds most of the forest; oak, beech and Scots pine lead elsewhere, especially in Flanders. Regional inventories differ and no national ranking was checked, hence the estimate.',
           source: EEA_FOREST,
         },
-        {
-          label: 'Agricultural land',
-          value: '44.4%',
-          year: '2023',
-          confidence: 'estimate',
-          note: 'Arable land 28.3%, permanent pasture 15.3%, permanent crops 0.8%.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '15.5%',
-          year: '2024',
-          confidence: 'official',
-          note: '4,766 km² under Natura 2000 or national protection, counted once.',
-          source: EUROSTAT_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Arable land 28.3%, permanent pasture 15.3%, permanent crops 0.8%.' },
+        shared['Protected land'],
       ],
       items: [
         { name: 'Silica sand', detail: 'Pits in Limburg and Wallonia feed Belgium’s glass industry.' },

@@ -13,10 +13,6 @@ const WIKI_SKOPJE: Source = {
   name: 'Wikipedia: Skopje (climate table, Skopje station normals)',
   url: 'https://en.wikipedia.org/wiki/Skopje',
 };
-const EEA_PROTECTED: Source = {
-  name: 'European Environment Agency: North Macedonia, terrestrial protected areas',
-  url: 'https://www.eea.europa.eu/en/europe-environment-2025/countries/north-macedonia/terrestrial-protected-areas/',
-};
 const WIKI_QUAKE: Source = {
   name: 'Wikipedia: 1963 Skopje earthquake',
   url: 'https://en.wikipedia.org/wiki/1963_Skopje_earthquake',
@@ -29,7 +25,7 @@ export const geography: Geography = {
       intro:
         'A landlocked, mountainous country in the middle of the Balkans, split by the Vardar valley, with three large lakes shared with neighbours and the Šar and Korab ranges on the western border.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 25,713 km² (25,433 km² of land and 280 km² of water).' },
+        shared['Area'],
         {
           label: 'Neighbours',
           value: '5 countries',
@@ -93,20 +89,8 @@ export const geography: Geography = {
           note: 'The southern and eastern plains lie under a Mediterranean influence, the north and west are nearer continental, and the mountains have an alpine climate. The Vardar valley is warm in winter because of the Vardarec wind.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Mean temperature',
-          value: '12.6 °C',
-          confidence: 'estimate',
-          note: 'Average of the monthly means at Skopje, the reference city. The national average is 11.5 °C and the plains reach 15 °C.',
-          source: WIKI_SKOPJE,
-        },
-        {
-          label: 'Rainfall',
-          value: '483 mm',
-          confidence: 'estimate',
-          note: 'Yearly total at Skopje: dry for a European capital. The western mountains get far more, and the Vardar valley is the driest part.',
-          source: WIKI_SKOPJE,
-        },
+        { ...shared['Mean temperature'], note: 'Yearly means on the plains reach 15 °C.' },
+        { ...shared['Rainfall'], note: 'The western mountains get far more rain than the Vardar valley, the driest part.' },
         {
           label: 'Record high',
           value: '45.7 °C',
@@ -155,7 +139,7 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         {
           label: 'Commonest tree',
           value: 'Oak',
@@ -163,22 +147,8 @@ export const geography: Geography = {
           note: 'Oak woods dominate the lower slopes, with beech higher up, and Macedonian pine on Pelister. No national tree count was checked, hence the estimate.',
           source: WIKI_GEO,
         },
-        {
-          label: 'Agricultural land',
-          value: '49.6%',
-          year: '2023',
-          confidence: 'official',
-          note: 'Arable land 16.5%, permanent pasture 31.5%, permanent crops 1.6%. Vines in Tikveš and tobacco in the south are traditional crops.',
-          source: FACTBOOK,
-        },
-        {
-          label: 'Protected land',
-          value: '13.8%',
-          year: '2022',
-          confidence: 'official',
-          note: '352,135 ha in 68 designated areas, including the national parks of Mavrovo, Pelister and Galičica (EEA; the page gives coverage 2012–2022).',
-          source: EEA_PROTECTED,
-        },
+        { ...shared['Agricultural land'], note: 'Mostly permanent pasture. Vines in Tikveš and tobacco in the south are traditional crops.' },
+        { ...shared['Protected land'], note: 'Includes the national parks of Mavrovo, Pelister and Galičica.' },
       ],
       items: [
         { name: 'Lignite', detail: 'Brown coal from Bitola and Oslomej feeds the main power plants.' },

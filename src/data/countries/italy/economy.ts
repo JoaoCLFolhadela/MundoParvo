@@ -1,11 +1,6 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
-const ISTAT_DEFICIT: Source = {
-  name: 'Istat, general government deficit and debt notification (EDP), 2025',
-  url: 'https://www.istat.it/en/press-release/notification-of-general-government-deficit-and-debt-according-to-the-excessive-deficit-procedure-years-2022-2025/',
-};
 const FITCH: Source = {
   name: 'Sky TG24: Fitch confirms Italy at BBB+, stable outlook (11 Sep 2026)',
   url: 'https://tg24.sky.it/economia/2026/09/11/rating-italia-fitch',
@@ -35,7 +30,6 @@ const SECTOR_COLORS = {
   farming: '#6f7a5a', industry: '#8c3b2e', construction: '#a8a27a',
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
 
 export const economy: StatSection[] = [
   {
@@ -46,16 +40,9 @@ export const economy: StatSection[] = [
       { ...shared['GDP growth'], note: 'Slow growth is the long-term Italian problem: output per hour has barely risen since the late 1990s.' },
       { ...shared['Unemployment'], note: 'International (ILO) measure. Far higher in the south, and youth unemployment is roughly double the headline rate.' },
       shared['Inflation'],
-      { ...shared['Exports'], note: 'Goods and services. Italy has the EU\u2019s second-largest manufacturing base after Germany.' },
+      { ...shared['Exports'], note: 'Goods and services. Italy has the EU’s second-largest manufacturing base after Germany.' },
       { ...shared['Public debt'], note: 'Second-highest ratio in the euro area after Greece, and the third-largest debt in euros in the world among the EU members. Interest costs are around 4% of GDP.' },
-      {
-        label: 'Budget balance',
-        value: '−3.1% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government deficit of 3.1% of GDP (Istat, ESA 2010), after 3.4% in 2024. It remains above the 3% EU limit, so Italy stays under the excessive deficit procedure.',
-        source: ISTAT_DEFICIT,
-      },
+      { ...shared['Budget balance'], note: 'Above the 3% EU limit, so Italy stays under the excessive deficit procedure.' },
       {
         label: 'Credit rating',
         value: 'BBB+',
@@ -116,38 +103,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '267.6 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Italy; down from 311.6 TWh in 2008. Italy also buys power from abroad.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '4,509 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '50.2%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, solar, wind, biomass and geothermal. A record, up from 35.9% in 2022.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '26,090 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Italy also buys power from abroad.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, solar, wind, biomass and geothermal. A record.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -165,34 +124,10 @@ export const economy: StatSection[] = [
         note: 'Italy voted to close its plants in a 1987 referendum after Chernobyl, and the last reactor had shut by 1990. A 2011 referendum rejected a return. In 2025 the government moved to repeal the ban and plan new reactors, with an enabling law in preparation.',
         source: WNA_ITALY,
       },
-      {
-        label: 'Power imports',
-        value: '16% of use',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net imports: 51.0 TWh of 318.6 TWh used, mostly over the Alpine lines from France, Switzerland and Slovenia.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Mostly over the Alpine lines from France, Switzerland and Slovenia.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source. Other (2.1%) includes geothermal, Italy\u2019s oldest source (Larderello, 1904).',
-        segments: [
-          { label: 'Gas', value: 44.3, color: POWER.gas },
-          { label: 'Hydro', value: 19.9, color: POWER.hydro },
-          { label: 'Solar', value: 13.5, color: POWER.solar },
-          { label: 'Wind', value: 8.3, color: POWER.wind },
-          { label: 'Bioenergy', value: 6.4, color: POWER.bio },
-          { label: 'Oil', value: 4.0, color: POWER.oil },
-          { label: 'Coal', value: 1.5, color: POWER.coal },
-          { label: 'Other', value: 2.1, color: '#d8cdb0' },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source. Geothermal, used at Larderello since 1904, is Italy’s oldest source.' },
     ],
   },
   {

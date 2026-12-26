@@ -1,16 +1,11 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 // Company logos from Wikimedia Commons (public domain), where a free file exists
 import ericssonLogo from './logos/ericsson.png';
 import hmLogo from './logos/hm.png';
 
 const SEK_NOTE = 'Converted at 11.097 kronor per euro (2025 average, World Bank).';
 
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
 const RIKSGALDEN_RATING: Source = {
   name: 'Swedish National Debt Office (Riksgälden): Sweden’s credit ratings',
   url: 'https://www.riksgalden.se/en/our-operations/central-government-borrowing/sweden-as-an-issuer/rating/',
@@ -41,9 +36,6 @@ const SECTOR_COLORS = {
   trade: '#c98b3a', state: '#4f6b7a', other: '#9a7f6a',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -55,14 +47,7 @@ export const economy: StatSection[] = [
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Machinery and vehicles are the biggest goods group.' },
       { ...shared['Public debt'], note: 'Among the lowest in the EU; the national fiscal framework sets a surplus target over the cycle.' },
-      {
-        label: 'Budget balance',
-        value: '−1.6% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government net borrowing (Eurostat, ESA 2010), the same as in 2024.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -123,38 +108,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '172.2 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Sweden; Sweden makes far more than it uses and exports the rest.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '16,230 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents. Among the highest in the EU.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '69.4%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro, wind, solar and bioenergy. Nuclear, another 29.4%, is not counted.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '44,190 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel and the large forest and steel industries), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Sweden; Sweden makes far more than it uses and exports the rest.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents. Among the highest in the EU.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro, wind, solar and bioenergy. Nuclear, another 29.4%, is not counted.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel and the large forest and steel industries), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -172,33 +129,10 @@ export const economy: StatSection[] = [
         note: 'Three at Forsmark, two at Ringhals (3 and 4) and one at Oskarshamn (3). Sweden voted in 1980 to phase out nuclear power, but the 2023 energy policy now backs building new reactors.',
         source: GEONUCLEAR,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter (−24% of use)',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 33.4 TWh against 138.7 TWh used. Sweden exports power to its neighbours, which makes it a net supplier rather than an importer.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Sweden exports power to its neighbours, which makes it a net supplier.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 37.5, color: POWER.hydro },
-          { label: 'Nuclear', value: 29.4, color: POWER.nuclear },
-          { label: 'Wind', value: 23.5, color: POWER.wind },
-          { label: 'Bioenergy', value: 5.9, color: POWER.bio },
-          { label: 'Solar', value: 2.4, color: POWER.solar },
-          { label: 'Oil', value: 1.1, color: POWER.oil },
-          { label: 'Gas', value: 0.1, color: POWER.gas },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

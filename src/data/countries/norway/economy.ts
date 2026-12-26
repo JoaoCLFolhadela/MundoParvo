@@ -1,13 +1,8 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const NOK = 'at 11.747 kroner per euro (2025 average, World Bank)';
 
-const IMF_WEO: Source = {
-  name: 'IMF DataMapper (World Economic Outlook): general government gross debt and net lending, % of GDP',
-  url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP',
-};
 const WIKI_ECON: Source = {
   name: 'Wikipedia: Economy of Norway (credit ratings of S&P, Moody’s, Fitch and Scope)',
   url: 'https://en.wikipedia.org/wiki/Economy_of_Norway',
@@ -20,10 +15,6 @@ const EUROSTAT_SIZE_2024: Source = {
   name: 'Eurostat, business economy by firm size (sbs_sc_ovw), 2024',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table',
 };
-const EUROSTAT_GOV_2025: Source = {
-  name: 'Eurostat, general government balance (gov_10a_main), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table',
-};
 const SSB_TRADE: Source = {
   name: 'Statistics Norway (SSB), external trade in goods, 2025',
   url: 'https://www.ssb.no/en/utenriksokonomi/utenrikshandel/statistikk/utenrikshandel-med-varer',
@@ -33,9 +24,6 @@ const OWID_ENERGY: Source = {
   url: 'https://github.com/owid/energy-data',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -43,25 +31,11 @@ export const economy: StatSection[] = [
       { ...shared['GDP'], note: 'World Bank figure converted to euros. About a third of output is oil and gas; mainland GDP, without them, is the better gauge of everyday activity.' },
       { ...shared['GDP per capita'], note: 'Among the highest in Europe, lifted by oil and gas revenue and a very productive workforce.' },
       shared['GDP growth'],
-      { ...shared['Unemployment'], note: 'International (ILO) measure. Norway’s own register of jobseekers shows around 2%.' },
+      { ...shared['Unemployment'], note: 'International (ILO) measure.' },
       shared['Inflation'],
       { ...shared['Exports'], note: 'Goods and services. Crude oil, natural gas and fish lead; mainland exports (without oil and gas) were NOK 768 bn in 2025.' },
-      {
-        label: 'Public debt',
-        value: '54.0% of GDP',
-        year: '2025',
-        confidence: 'estimate',
-        note: 'IMF estimate of general government gross debt; the series jumps between years because of how it counts state loans. The state also owns a sovereign wealth fund (the Government Pension Fund Global) worth many times annual GDP, so net debt is far below zero.',
-        source: IMF_WEO,
-      },
-      {
-        label: 'Budget balance',
-        value: '+10.5% surplus',
-        year: '2025',
-        confidence: 'official',
-        note: 'General government surplus, inflated by oil and gas income. Excluding oil, the state runs a large structural deficit of 12.6% of trend mainland GDP (IMF, 2026), financed by up to 3% a year from the wealth fund.',
-        source: EUROSTAT_GOV_2025,
-      },
+      { ...shared['Public debt'], note: 'The state also owns a sovereign wealth fund worth many times annual GDP, so net debt is far below zero.' },
+      { ...shared['Budget balance'], note: 'Oil and gas income inflates the surplus. Without it the state runs a large deficit, covered from the wealth fund.' },
       {
         label: 'Credit rating',
         value: 'AAA',
@@ -120,38 +94,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '157.1 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Norway, almost all from hydropower and wind.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '28,170 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents; among the highest in the world, as aluminium and other power-hungry industry runs on cheap hydropower.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '98.6%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro and wind, with a little solar and biomass.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '54,740 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel and the energy used by the oil sector), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Norway, almost all from hydropower and wind.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents; among the highest in the world, as aluminium and other power-hungry industry runs on cheap hydropower.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro and wind, with a little solar and biomass.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel and the energy used by the oil sector), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -169,32 +115,10 @@ export const economy: StatSection[] = [
         note: 'Norway has never had a nuclear power station. Its research reactors at Kjeller and Halden are shut.',
         source: { name: 'GeoNuclearData (from IAEA PRIS)', url: 'https://github.com/cristianst85/GeoNuclearData' },
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter, 18 TWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Net exports of 18.4 TWh against 138.7 TWh used. Power is bought back when reservoirs are low. In 2025 net exports rose to 23.1 TWh.',
-        source: OWID_ENERGY,
-      },
+      { ...shared['Power imports'], note: 'Power is bought back when reservoirs are low.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Hydro', value: 88.8, color: POWER.hydro },
-          { label: 'Wind', value: 9.3, color: POWER.wind },
-          { label: 'Gas', value: 0.9, color: POWER.gas },
-          { label: 'Oil', value: 0.5, color: POWER.oil },
-          { label: 'Solar', value: 0.3, color: POWER.solar },
-          { label: 'Bioenergy', value: 0.2, color: POWER.bio },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

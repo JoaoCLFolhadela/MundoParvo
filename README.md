@@ -35,8 +35,8 @@ or Eurostat if the IMF API refuses) into `src/data/generated/indicators.json`. T
 
 Re-run it to refresh the numbers (behind an HTTPS proxy on Node ≥ 22.21: `NODE_USE_ENV_PROXY=1 npm run data`).
 
-`npm run trends` (after `npm run data`) downloads the extra series only the trends window uses, such as
-budget balance, migration, median age and temperature.
+`npm run trends` (after `npm run data`) downloads the extra series: budget balance, migration, median age,
+temperature and others. The ledgers show these figures too.
 
 `npm run cities` downloads capitals and major cities (Natural Earth, public domain) into
 `src/data/generated/cities.json`; they appear on the map as you zoom in.
@@ -111,11 +111,27 @@ Lowest point, Longest river), plus the law topics, temperament axes and minimum 
 `npm run check` compares every country against it and runs before every build, so a country
 with a missing, extra or renamed row fails the build. Country-specific detail goes in a row's
 `note`, never in a new row. To add a row, add it to the template and fill it for every country.
-The check also compares every ranked number with the world series its rank comes from: if the shown
-number would earn a different rank, the build fails. Show the world figure (`npm run scaffold` writes it)
-and put a differing national figure in the `note`.
-Where Eurostat has a figure for every EU country (median age, citizenship, born abroad, firm
-size, protected land) prefer it, so countries compare like for like.
+The check also compares every row the app charts with its series: a different number or year fails the build.
+
+### One source per stat
+
+A stat shows the same number everywhere (ledger, overview, hover card, Trends, map layers, ranks), so a
+charted row is always `shared['Label']`, written by `npm run scaffold`, and its `note` never gives a second
+figure for the same thing. The source of a stat is chosen once for all countries:
+
+1. The source that covers the most countries for that stat.
+2. Between sources with similar coverage, and to fill a country the main one lacks, the higher tier:
+   Our World in Data; World Bank, IMF, UN, WHO; Eurostat, OECD; national statistics offices; sources cited
+   by Wikipedia. A filled figure is ranked like the others (`FILLS` in `fetch-indicators.mjs`, `fill` in
+   `fetch-trends.mjs`).
+
+National offices' own figures are for what nobody else publishes (companies, laws, elections) and never
+replace a charted number. Exceptions agreed with João (Dec 2026):
+
+- Net migration and born abroad are Eurostat's: the UN's worldwide figures differ widely from official counts.
+  They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
+- World Bank is kept for population and farmland, where Our World in Data's copy is older.
+- GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
 
 ### Adding a country
 

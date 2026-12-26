@@ -1,14 +1,8 @@
 import type { StatSection, Source } from '../../types';
-import { POWER_SOURCES } from '../../energy';
 // Company logos from Wikimedia Commons (public domain), where a free file exists
 import vwLogo from './logos/vw.png';
 import seLogo from './logos/se.png';
-import { shared } from './shared';
-
-const EUROSTAT_DEFICIT_2025: Source = {
-  name: 'Eurostat, government deficit/surplus (gov_10dd_edpt1), 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table',
-};
+import { shared, sharedCharts } from './shared';
 
 const FITCH_2026: Source = {
   name: 'TASR: Fitch affirms Slovakia’s rating at A-, outlook stable (9 May 2026)',
@@ -28,11 +22,6 @@ const EUROSTAT_GVA_2025: Source = {
 const EUROSTAT_TRADE_2025: Source = {
   name: 'Eurostat, EU trade since 2002 by SITC (ext_lt_intratrd), 2025',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/ext_lt_intratrd/default/table',
-};
-
-const EUROSTAT_POWER_2024: Source = {
-  name: 'Eurostat, simplified electricity balance (nrg_cb_e), 2024',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table',
 };
 
 const FINSTAT_TOP: Source = {
@@ -55,9 +44,6 @@ const WIKI_MOCHOVCE: Source = {
   url: 'https://en.wikipedia.org/wiki/Mochovce_Nuclear_Power_Plant',
 };
 
-/** Power source inks, the same as the map's Energy layers */
-const POWER = Object.fromEntries(POWER_SOURCES.map((p) => [p.id, p.colour])) as Record<(typeof POWER_SOURCES)[number]['id'], string>;
-
 export const economy: StatSection[] = [
   {
     title: 'Treasury',
@@ -69,14 +55,7 @@ export const economy: StatSection[] = [
       { ...shared['Inflation'], note: 'Among the highest in the euro area in 2025, pushed up by a VAT increase and energy prices.' },
       { ...shared['Exports'], note: 'Goods and services. Over 60% of goods exports are machinery and vehicles; Germany is the main customer.' },
       { ...shared['Public debt'], note: 'Rising with large deficits; consolidation packages worth about 4% of GDP over three years have only slowed the increase.' },
-      {
-        label: 'Budget balance',
-        value: '−4.4% deficit',
-        year: '2025',
-        confidence: 'official',
-        note: 'A deficit of €6.1 bn for general government (Eurostat, ESA 2010), down from 5.4% in 2024.',
-        source: EUROSTAT_DEFICIT_2025,
-      },
+      shared['Budget balance'],
       {
         label: 'Credit rating',
         value: 'A−',
@@ -137,38 +116,10 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      {
-        label: 'Power produced', indicator: 'power',
-        value: '29.5 TWh',
-        year: '2024',
-        confidence: 'official',
-        note: 'Electricity generated in Slovakia; the nuclear fleet supplies most of it.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Power per capita', indicator: 'powerPerPerson',
-        value: '5,361 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Electricity generated divided by residents.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Renewable electricity', indicator: 'renewableShare',
-        value: '24.1%',
-        year: '2024',
-        confidence: 'official',
-        note: 'Share of electricity generated: hydro 16.4%, bioenergy 5.4% and solar 2.3%. There is almost no wind power.',
-        source: OWID_ENERGY,
-      },
-      {
-        label: 'Energy use per capita', indicator: 'energyPerPerson',
-        value: '32,360 kWh',
-        year: '2024',
-        confidence: 'computed',
-        note: 'All primary energy (power, heating, transport fuel, and heavy industry such as steel), divided by residents.',
-        source: { name: 'Our World in Data: primary energy use per person (Energy Institute, EIA)', url: 'https://ourworldindata.org/grapher/energy-mix?metric=per_capita&source=total' },
-      },
+      { ...shared['Power produced'], note: 'Electricity generated in Slovakia; the nuclear fleet supplies most of it.' },
+      { ...shared['Power per capita'], note: 'Electricity generated divided by residents.' },
+      { ...shared['Renewable electricity'], note: 'Share of electricity generated: hydro 16.4%, bioenergy 5.4% and solar 2.3%. There is almost no wind power.' },
+      { ...shared['Energy use per capita'], note: 'All primary energy (power, heating, transport fuel, and heavy industry such as steel), divided by residents.' },
       shared['CO2 per capita'],
       {
         label: 'Top power source',
@@ -186,33 +137,10 @@ export const economy: StatSection[] = [
         note: 'Bohunice V2 (units 3 and 4) and Mochovce units 1 to 3 have run for years. Mochovce 4 reached criticality on 6 August 2026 and fed power to the grid from 15 October 2026, so it may still be in testing before full commercial operation. The two old Bohunice V1 reactors closed in 2006 and 2008. A new reactor was agreed with Westinghouse in 2026 talks but is not under construction.',
         source: WIKI_MOCHOVCE,
       },
-      {
-        label: 'Power imports',
-        value: 'Net exporter',
-        year: '2024',
-        confidence: 'computed',
-        note: 'Gross imports of 14.5 TWh and exports of 17.4 TWh leave a net surplus of 3.0 TWh. Slovakia is a transit country between Czechia, Hungary, Poland and Ukraine; imports equal about half of domestic use (27.0 TWh) because of this trade.',
-        source: EUROSTAT_POWER_2024,
-      },
+      { ...shared['Power imports'], note: 'Slovakia is a transit country between Czechia, Hungary, Poland and Ukraine, so much power passes through.' },
     ],
     bars: [
-      {
-        title: 'Where power comes from',
-        pie: true,
-        year: '2024',
-        confidence: 'official',
-        source: OWID_ENERGY,
-        note: 'Share of electricity generated, by source.',
-        segments: [
-          { label: 'Nuclear', value: 61.8, color: POWER.nuclear },
-          { label: 'Hydro', value: 16.4, color: POWER.hydro },
-          { label: 'Gas', value: 9.8, color: POWER.gas },
-          { label: 'Bioenergy', value: 5.4, color: POWER.bio },
-          { label: 'Oil', value: 2.7, color: POWER.oil },
-          { label: 'Solar', value: 2.3, color: POWER.solar },
-          { label: 'Coal', value: 1.8, color: POWER.coal },
-        ],
-      },
+      { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
     ],
   },
   {

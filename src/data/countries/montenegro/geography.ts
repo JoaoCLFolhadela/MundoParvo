@@ -14,10 +14,6 @@ const WIKI_ZABLJAK: Source = {
   name: 'Wikipedia: Žabljak (climate, 1991–2020 normals; extremes since 1958)',
   url: 'https://en.wikipedia.org/wiki/%C5%BDabljak',
 };
-const WB_PROTECTED: Source = {
-  name: 'World Bank (ER.LND.PTLD.ZS), terrestrial protected areas',
-  url: 'https://data.worldbank.org/indicator/ER.LND.PTLD.ZS',
-};
 const WIKI_QUAKE: Source = { name: 'Wikipedia: 1979 Montenegro earthquake', url: 'https://en.wikipedia.org/wiki/1979_Montenegro_earthquake' };
 
 export const geography: Geography = {
@@ -26,7 +22,7 @@ export const geography: Geography = {
       title: 'Territory',
       intro: 'A small Adriatic country of mountains and sea: a narrow coast, a fertile plain around Lake Skadar, and limestone peaks and canyons reaching the Albanian border.',
       stats: [
-        { ...shared['Area'], note: 'World Bank figure; the Factbook gives 13,812 km² (13,452 km² of land).' },
+        shared['Area'],
         { label: 'Neighbours', value: '5 countries', confidence: 'official', note: 'Albania (186 km), Bosnia and Herzegovina (242 km), Croatia (19 km), Kosovo (76 km) and Serbia (157 km). Croatia is in the EU; Montenegro hopes to join by 2028.', source: FACTBOOK },
         { label: 'Land border', value: '680 km', confidence: 'official', note: 'Factbook total for the five neighbours.', source: FACTBOOK },
         { label: 'Coastline', value: '293.5 km', confidence: 'official', note: 'A heavily indented Adriatic coast from the Bay of Kotor in the north-west to the Albanian border at Ulcinj, with a long beach at Velika Plaža.', source: FACTBOOK },
@@ -41,8 +37,8 @@ export const geography: Geography = {
       intro: 'Mediterranean on the coast and around Podgorica, with hot dry summers; alpine in the mountains, where winters bring heavy snow. The Bay of Kotor is among the wettest places in Europe.',
       stats: [
         { label: 'Type', value: 'Mountain, Mediterranean', confidence: 'estimate', note: 'Hot dry summers and autumns and relatively cold winters with heavy snowfalls inland (Factbook).', source: FACTBOOK },
-        { label: 'Mean temperature', value: '16.9 °C', year: '1991–2020', confidence: 'computed', note: 'Podgorica: the mean of the daily maximum (22.1 °C) and minimum (11.6 °C). The mountain town of Žabljak (1,456 m) averages only 6.3 °C.', source: WIKI_PODGORICA },
-        { label: 'Rainfall', value: '1,693 mm', year: '1991–2020', confidence: 'estimate', note: 'Yearly total at Podgorica, with a dry summer and wet autumn and winter. Wikipedia’s text gives 1,659 mm. Žabljak gets 1,505 mm and some Bay of Kotor stations more than 4,000 mm.', source: WIKI_PODGORICA },
+        { ...shared['Mean temperature'], note: 'Podgorica is much warmer than the mountains: Žabljak (1,456 m) averages only 6.3 °C.' },
+        { ...shared['Rainfall'], note: 'Summers are dry, autumn and winter wet. Žabljak gets 1,505 mm and some Bay of Kotor stations more than 4,000 mm.' },
         { label: 'Record high', value: '44.8 °C', year: '2007', confidence: 'estimate', note: 'Podgorica, August 2007 (record in the 1947–present series).', source: WIKI_PODGORICA },
         { label: 'Record low', value: '−26.4 °C', confidence: 'estimate', note: 'Žabljak in the Durmitor mountains (record since 1958). Podgorica’s lowest is −9.7 °C. A colder station may exist in the high mountains; no national record was found.', source: WIKI_ZABLJAK },
         { label: 'Main hazard', value: 'Earthquakes', year: '1979', confidence: 'official', note: 'Factbook: destructive earthquakes. The 15 April 1979 quake (magnitude 6.9) killed 136 people and badly damaged Kotor, Budva and Bar. Forest fires and floods are also frequent.', source: WIKI_QUAKE },
@@ -64,10 +60,10 @@ export const geography: Geography = {
     {
       title: 'Land & resources',
       stats: [
-        { ...shared['Forest cover'] },
+        shared['Forest cover'],
         { label: 'Commonest tree', value: 'Beech', confidence: 'estimate', note: 'Beech dominates the mountain forests, with fir and spruce above and oak, pine and chestnut lower. Biogradska Gora, a primeval beech-and-fir forest, is among Europe’s oldest. No national tree ranking was checked, hence the estimate.', source: WIKI_GEO },
-        { label: 'Agricultural land', value: '19.6%', year: '2023', confidence: 'official', note: 'Almost all pasture (18.5%); arable land is 0.7% and permanent crops 0.4%.', source: FACTBOOK },
-        { label: 'Protected land', value: '22.2%', year: '2025', confidence: 'official', note: 'Terrestrial protected areas as a share of land, including five national parks (Durmitor, Biogradska Gora, Lovćen, Skadar Lake, Prokletije).', source: WB_PROTECTED },
+        { ...shared['Agricultural land'], note: 'Almost all pasture, with very little arable land.' },
+        { ...shared['Protected land'], note: 'Terrestrial protected areas as a share of land, including five national parks (Durmitor, Biogradska Gora, Lovćen, Skadar Lake, Prokletije).' },
       ],
       items: [
         { name: 'Bauxite', detail: 'Mined near Nikšić and Podgorica; the aluminium plant it fed has closed.' },

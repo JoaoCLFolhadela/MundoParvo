@@ -1,18 +1,14 @@
 import type { StatSection } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 export const population: StatSection[] = [
 { title: "Census", stats: [
-{ ...shared["Population"], note: "World Bank mid-year figure. The 2022 census counted 32.2 million." },
-{ label: "Births minus deaths", value: "+523,000", year: "2024", note: "Births of 16.5 and deaths of 2.3 per 1,000 people. The population is young, so deaths are few.", confidence: "computed", source: { name: "World Bank birth and death rates", url: "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=SA" } },
+shared['Population'],
+{ ...shared['Births minus deaths'], note: 'Births of 16.5 and deaths of 2.3 per 1,000 people. The population is young, so deaths are few.' },
 { label: "Net migration", value: "+120,000", year: "2025", note: "More people arrived than left. A modelled international figure; arrivals and departures of workers swing widely.", confidence: "estimate", source: { name: "World Bank / UN population figures", url: "https://data.worldbank.org/indicator/SM.POP.NETM?locations=SA" } },
-{ label: "Median age", value: "32.8 years", year: "2025", note: "Half the people are older. All residents, citizens and foreigners.", confidence: "estimate", source: { name: "CIA World Factbook: Saudi Arabia", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json" } },
+{ ...shared['Median age'], note: 'Half the people are older. All residents, citizens and foreigners.' },
 ], bars: [
-{ title: "Age structure", year: "2025", confidence: "estimate", source: { name: "World Bank, population by age group", url: "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS?locations=SA" }, note: "World Bank figures from UN projections.", segments: [
-{ label: "Under 15", value: 23.6, color: "#7da64a" },
-{ label: "15–64", value: 73.3, color: "#c98b3a" },
-{ label: "65+", value: 3.1, color: "#8c3b2e" },
-] },
+{ ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
 ] },
 { title: "Standard of living", livingTier: true, stats: [
 shared['Human Development Index'],

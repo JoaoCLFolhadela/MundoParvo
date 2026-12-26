@@ -1,5 +1,5 @@
 import type { StatSection, Source } from '../../types';
-import { shared } from './shared';
+import { shared, sharedCharts } from './shared';
 
 const CENSUS_2023_RELIGION: Source = {
   name: 'INSTAT Census 2023, religion table (via Wikipedia: Demographics of Albania)',
@@ -9,32 +9,10 @@ const CENSUS_2023: Source = {
   name: 'INSTAT, Census of Population and Housing 2023, main results',
   url: 'https://www.instat.gov.al/media/14303/cens-2023.pdf',
 };
-const EUROSTAT_POVERTY: Source = {
-  name: 'Eurostat (ilc_li02), at-risk-of-poverty rate, 2025',
-  url: 'https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table',
-};
-const INSTAT_POP_2026: Source = {
-  name: 'INSTAT, Population on 1 January 2026',
-  url: 'https://www.instat.gov.al/media/eixp0cg0/population-on-1-st-january-2026.pdf',
-};
-const INSTAT_DEMO: Source = {
-  name: 'INSTAT, Demographic indicators, 2025',
-  url: 'https://www.instat.gov.al/media/oyynv1qf/demographic-indicators-year-2025-and-q1.pdf',
-};
-const ACQJ: Source = {
-  name: 'ACQJ, Albania continues to shrink (INSTAT 2025 migration figures)',
-  url: 'https://acqj.al/en/shqiperia-vazhdon-te-tkurret-humbi-mbi-28-mije-banore-ne-2025/',
-};
-const WAGEINDICATOR: Source = {
-  name: 'WageIndicator, minimum wage updated in Albania from 1 January 2026',
-  url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-albania-from-01-january-2026-january-01-2026/',
-};
 const INSTAT_FOREIGN: Source = {
   name: 'INSTAT, Foreigners in Albania 2025',
   url: 'https://www.instat.gov.al/media/dk2bqjcm/foreigners-in-albania-2025.pdf',
 };
-
-const FX = 'Converted at the 2025 average of 98.086 lek per euro.';
 
 const RELIGION_COLORS = {
   muslim: '#2f6b5a', catholic: '#7a2e3a', orthodox: '#4f6b7a', bektashi: '#c98b3a',
@@ -45,36 +23,13 @@ export const population: StatSection[] = [
   {
     title: 'Census',
     stats: [
-      { ...shared['Population'], note: 'The population was about 2.33 million on 1 January 2026 (−1.16% in a year).' },
-      {
-        label: 'Births minus deaths', value: '+1,147', year: '2025', confidence: 'official',
-        note: '22,541 births minus 21,394 deaths, the smallest surplus on record. Fertility is about 1.3 children per woman, well below replacement.',
-        source: INSTAT_DEMO,
-      },
-      {
-        label: 'Net migration', value: '−28,531', year: '2025', confidence: 'official',
-        note: 'More people left than arrived. Young Albanians go to Italy, Greece, Germany and the UK. Total population change was about −27,400.',
-        source: ACQJ,
-      },
-      {
-        label: 'Median age', value: '45.0 years', year: '2026', confidence: 'official',
-        note: 'Half the people are older. On 1 January 2026, up from 44.3 a year earlier.',
-        source: INSTAT_POP_2026,
-      },
+      shared['Population'],
+      { ...shared['Births minus deaths'], note: 'Fertility is about 1.3 children per woman, well below replacement.' },
+      { ...shared['Net migration'], note: 'More people left than arrived. Young Albanians go to Italy, Greece, Germany and the UK. Total population change was about −27,400.' },
+      { ...shared['Median age'], note: 'Half the people are older.' },
     ],
     bars: [
-      {
-        title: 'Age structure',
-        year: '2026',
-        confidence: 'computed',
-        source: INSTAT_POP_2026,
-        note: 'On 1 January 2026. Worked out from INSTAT\'s dependency ratios (23.7% young, 35.7% old).',
-        segments: [
-          { label: 'Under 15', value: 14.9, color: '#7da64a' },
-          { label: '15–64', value: 62.7, color: '#c98b3a' },
-          { label: '65+', value: 22.4, color: '#8c3b2e' },
-        ],
-      },
+      sharedCharts['Age structure'],
     ],
   },
   {
@@ -83,17 +38,9 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Human Development Index'], note: 'High, but among the lowest in Europe.' },
       { ...shared['Life expectancy'], note: 'About the same as the EU average of the early 2000s.' },
-      {
-        label: 'Minimum wage', value: '€510 a month', year: '2026', confidence: 'computed',
-        note: `ALL 50,000 a month from 1 January 2026, up from ALL 40,000. ${FX}`,
-        source: WAGEINDICATOR,
-      },
+      { ...shared['Minimum wage'], note: 'Set at ALL 50,000 a month from 1 January 2026.' },
       { label: 'Monthly pay', value: '€857', year: '2025', confidence: 'computed', note: 'Average gross monthly wage in 2025, ALL 84,100 (mean of the four quarters), converted at ALL 98.09 per euro (2025 average, World Bank). Formal-sector employees only.', source: { name: 'INSTAT, wage statistics, Q1 2026 (with 2025 quarters)', url: 'https://www.instat.gov.al/media/nxshgser/statistikat-e-pagave-t1-2026.pdf' } },
-      {
-        label: 'At risk of poverty', value: '19.0%', year: '2025', confidence: 'official',
-        note: 'Below 60% of median income (EU definition). INSTAT reported 19.2% for 2024.',
-        source: EUROSTAT_POVERTY,
-      },
+      { ...shared['At risk of poverty'], note: 'Below 60% of median income (EU definition).' },
     ],
   },
   {
