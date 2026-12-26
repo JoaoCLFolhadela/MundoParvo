@@ -1488,17 +1488,17 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 }
 .compare-read i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; }
 
-.compare-key .view-switch { display: none; }
+.view-switch { display: none; }
 .map-tooltip.glance.pinned { pointer-events: auto; }
 .glance-close { position: absolute; top: 2px; right: 4px; padding: 0 0.25rem; font-size: 1.15rem; line-height: 1; background: none; border: none; color: var(--ink-soft); }
 .map-tooltip.glance.pinned .glance-head { padding-right: 1.2rem; }
 @media (max-width: 700px) {
-  .compare-key .view-switch { display: flex; gap: 2px; }
-  .compare-key .view-switch button {
+  .view-switch { display: flex; gap: 2px; }
+  .view-switch button {
     flex: 1; padding: 0.3rem; font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--parchment-dark); background: var(--wood-dark); border: 1px solid var(--bronze-dark);
   }
-  .compare-key .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
+  .view-switch button.active { color: var(--ink); background: linear-gradient(180deg, var(--bronze-light), var(--bronze)); }
   .compare-open { display: none; }
 }
 /* Short laptop screens: a smaller graph, so it stays clear of the layer box under it */
