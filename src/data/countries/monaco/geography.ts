@@ -55,7 +55,7 @@ export const geography: Geography = {
       stats: [
         { ...shared['Forest cover'], note: 'There is no forest, only parks, gardens and street trees.' },
         { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official', note: 'With no forest, no inventory names one.' },
-        { label: 'Agricultural land', value: '0% of land', year: '2022', confidence: 'official', note: 'No commercial farming at all.', source: FACTBOOK },
+        { ...shared['Agricultural land'], note: 'No commercial farming at all.' },
         { ...shared['Protected land'], note: 'The sea has protected reserves too, off Larvotto and below the Rock.' },
       ],
       items: [

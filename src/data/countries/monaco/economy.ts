@@ -40,14 +40,7 @@ export const economy: StatSection[] = [
         note: 'Monaco publishes no regular unemployment rate. This is an old reading.',
         source: { name: 'CIA World Factbook, via Wikipedia, Economy of Monaco', url: 'https://en.wikipedia.org/wiki/Economy_of_Monaco' },
       },
-      {
-        label: 'Inflation',
-        value: '5.9%',
-        year: '2022',
-        confidence: 'estimate',
-        note: 'Consumer prices. The latest figure published for Monaco.',
-        source: { name: 'CIA World Factbook, Monaco', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json' },
-      },
+      { ...shared['Inflation'], note: 'Consumer prices. The latest figure published for Monaco.' },
       {
         label: 'Exports',
         value: '€1.2 bn in goods',

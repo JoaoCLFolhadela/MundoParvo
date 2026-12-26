@@ -135,6 +135,18 @@ Exceptions (Dec 2026):
   They are charted for Europe only, not ranked; other countries keep an official figure in the ledger.
 - GDP per capita is World Bank in money, not Our World in Data's purchasing-power version.
 
+### Filling gaps
+
+A country the main series lacks takes the newest figure of the same measure from a second source
+(`scripts/second-sources.mjs`, run by the fetch scripts): Our World in Data, the IMF, the figures in
+`scripts/found.json`, then the CIA World Factbook's final edition. `found.json` holds what was looked up by
+hand or by an agent, with year, source and link: only the publisher or an official body, never an
+aggregator, and never a different measure (central government debt for general government, say). Europe-only
+stats stay Europe-only. A main source that catches up replaces a filled figure by itself.
+
+`npm run numbers` lists figures that look impossible (`scripts/plausible.mjs`) and what is still missing; the
+weekly refresh puts both in its pull request. The refresh cannot search the web, so ask an agent to.
+
 ### EU lines
 
 Trends shows the EU-27 as published wherever a source gives a full series. Where none does, `npm run trends`

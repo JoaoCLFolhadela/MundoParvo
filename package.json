@@ -13,6 +13,7 @@
     "cities": "node scripts/fetch-cities.mjs",
     "parties": "node scripts/fetch-parties.mjs",
     "scaffold": "node scripts/scaffold-shared.mjs",
+    "numbers": "node scripts/check-numbers.mjs",
     "gaps": "node scripts/data-gaps.mjs",
     "check": "node scripts/check-ledgers.mjs",
     "density": "node scripts/fetch-density.mjs",
