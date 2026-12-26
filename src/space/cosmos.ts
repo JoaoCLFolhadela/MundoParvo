@@ -21,7 +21,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 
 export interface Spot { x: number; y: number; hidden: boolean; gap?: number }
 /** A galaxy's middle on screen, its radius there, and how strongly it shows */
-export interface Placed { x: number; y: number; size: number; shown: number }
+export interface Placed { x: number; y: number; size: number; shown: number; /** The spot of it in the middle of the view */ at: Vec }
 
 export interface Outlook {
   w: number;
@@ -43,6 +43,8 @@ export interface Outlook {
   pitch: number;
   /** Our galaxy is drawn in three dimensions by someone else (galaxy3d.ts): only say where it goes */
   solid?: boolean;
+  /** The spot of our galaxy that is looked at, while we are at it */
+  pan?: Vec;
 }
 
 const DEG = Math.PI / 180;
@@ -346,9 +348,10 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       slackSize = turnedTo ? SHRINK[1] / wanted : slackSize ** 0.75;
       SHRINK[1] = wanted * slackSize;
       const anchor = (level: number) => {
-        const [x, y] = view(ANCHORS[level]);
+        const [x, y] = view(level === 3 && o.pan ? add(ANCHORS[3], o.pan, -1) : ANCHORS[level]);
+        const [dx, dy] = view(ANCHORS[level]);
         const g = level ? smooth(ramp(level - 1, level, deep)) : 1;
-        return [o.x + x * unit * g, o.y + y * unit * g, x * unit, y * unit];
+        return [o.x + x * unit * g, o.y + y * unit * g, dx * unit, dy * unit];
       };
       /** Where a level's middle is, and its size, as things stand */
       const place = (level: number) => {
@@ -436,7 +439,10 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         const middle = out ? place(4) : at;
         const [x, y] = out ? view(MILKY_WAY_AT).map((v, i) => v * unit * middle.k + (i ? middle.y : middle.x)) : [at.x, at.y];
         const size = (out ? (unit / SHRINK[4]) * middle.k : unit * at.k) * (1 + 0.35 * ramp(3.4, 4, deep));
-        galaxy = { x, y, size, shown: ramp(2.3, 2.75, deep) * (1 - ramp(4.55, 4.9, deep)) };
+        // The Sun slides to the middle as we go in to it
+        const left = smooth(ramp(2, 3, deep)) * (unit / size);
+        const spot = deep > 3 ? [0, 0, 0] as Vec : add(SUN_AT, add(SUN_AT, o.pan ?? [0, 0, 0], -1), -left);
+        galaxy = { x, y, size, at: spot, shown: ramp(2.3, 2.75, deep) * (1 - ramp(4.55, 4.9, deep)) };
       }
       if (!o.solid && deep > 2 && deep < 5 && galaxies) {
         const at = place(3);
