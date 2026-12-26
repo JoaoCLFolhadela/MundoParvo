@@ -253,7 +253,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night: mapNight, 
       if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
       if (stop < 3) return CLOSEST[stop];
       // In the galaxy only the black hole is somewhere to zoom into. Once on the way, zooming carries on there
-      return flight.magnified > 1.2 || aimedAt(['sgr'], 30) ? deepest : 0;
+      return flight.diving || flight.magnified > 1.2 || aimedAt(['sgr'], 30) ? deepest : 0;
     };
     const turnTo = ({ planet, moon }: Focus, deep: number) => {
       if (planet === at.planet && moon === at.moon) return;

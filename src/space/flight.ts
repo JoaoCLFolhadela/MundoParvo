@@ -70,6 +70,8 @@ export class Flight {
   private closeAt = 0;
   /** Flying in by itself, which takes its time */
   private gliding = false;
+  /** Asked to fly in, so `room` need not be aimed at anything */
+  diving = false;
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -92,8 +94,7 @@ export class Flight {
     if (by > 0 ? here > max - 0.001 : here <= 0) return false;
     if (this.closeAt !== stop) this.lens = 0;
     this.closeAt = stop;
-    // The galaxy has much further to go: each pinch carries twice as far there
-    this.close = Math.max(0, Math.min(max, here + (stop === 3 ? by * 2 : by)));
+    this.close = Math.max(0, Math.min(max, here + by));
     this.goal = stop + 1;
     this.aim = null;
     this.pace = 0;
@@ -102,9 +103,12 @@ export class Flight {
 
   /** All the way into what there is to see at the stop we rest at */
   dive() {
-    if (!this.look(1e-6)) return;
-    this.close = this.room(this.closeAt);
-    this.gliding = true;
+    this.diving = true;
+    if (this.look(1e-6)) {
+      this.close = this.room(this.closeAt);
+      this.gliding = true;
+    }
+    this.diving = false;
   }
 
   get active() {
@@ -116,7 +120,8 @@ export class Flight {
     if (this.failed || !d) return;
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
-    if (this.look(-d * LENS_GAIN)) {
+    // The galaxy has much further to go, so each pinch carries twice as far there
+    if (this.look(-d * LENS_GAIN * (Math.round(this.goal) === 4 ? 2 : 1))) {
       this.idle = 0;
       return;
     }
