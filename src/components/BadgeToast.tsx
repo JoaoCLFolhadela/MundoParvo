@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { badges, LAURELS } from '../data/badges';
+import { badges, METALS } from '../data/badges';
 import { useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
 import { Sapientia } from './Sapientia';
 
 /**
- * A small banner for each badge or laurel as it is won, one after another. Those already held on arrival
+ * A small banner for each badge or metal as it is won, one after another. Those already held on arrival
  * stay quiet, and one won inside the rank window (in the quiz) waits until that closes.
  */
 export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => void }) {
@@ -36,7 +36,7 @@ export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => 
         <button className="rank-toast" onClick={() => { setQueue([]); onOpen(); }}>
           <BadgeMedal badge={next} />
           <span>
-            <small>{next.level > 1 ? `${LAURELS[next.level - 1]} laurel` : 'New badge'} · {next.worth.toLocaleString('en-GB')} <Sapientia /></small>
+            <small>{next.level > 1 ? METALS[next.level - 1] : 'New badge'} · {next.worth.toLocaleString('en-GB')} <Sapientia /></small>
             <strong>{next.name}</strong>
           </span>
         </button>
