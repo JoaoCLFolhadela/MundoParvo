@@ -2,6 +2,7 @@
  * The layers around the Earth: what each one is, and the figures on its card.
  * Satellite counts: CelesTrak's active catalogue as summed up on azmth.space, 22 Dec 2026 (counts only; no positions are used).
  * Agency missions, orbits of the other fleets and incident details: operators' own pages and Wikipedia, Dec 2026.
+ * The later run-ins in orbit also from news reports (Breaking Defense, Defense News, Axios, Space.com, PBS).
  * Debris: ESA Space Environment Report 2026. Positions are not live: each dot flies an orbit of the right height and tilt.
  */
 
@@ -88,9 +89,14 @@ export const AURORA: Info = {
 export interface Incident extends Info {
   /** [longitude, latitude] */
   at: [number, number];
+  /** Height, for what happened in orbit */
+  km?: number;
 }
 const incident = (title: string, lon: number, lat: number, when: string, where: string, about: string, dead?: string): Incident =>
   ({ title, at: [lon, lat], about, facts: [['When', when], ['Where', where], ...(dead ? [['Lives lost', dead] as [string, string]] : [])] });
+/** In orbit. Where no report says above which place it happened, the spot is only for show and the card names none */
+const aloft = (title: string, km: number, lon: number, lat: number, when: string, where: string, about: string): Incident =>
+  ({ ...incident(title, lon, lat, when, where, about), km });
 
 export const INCIDENTS: Incident[] = [
   incident('Nedelin disaster', 66, 47.2, '1960', 'Baikonur', 'A Soviet missile caught fire on its pad with people all around it. It was kept secret for decades.', '54 to 150'),
@@ -106,7 +112,14 @@ export const INCIDENTS: Incident[] = [
   incident('Mir comes home', 177.4, -17.8, '2001', 'Over Fiji', 'The old station was steered down into the Pacific, seen burning from Fiji.'),
   incident('Columbia', -94.5, 31.5, '2003', 'Over Texas', 'The shuttle broke up on re-entry through a damaged wing.', '7'),
   incident('Alcântara explosion', -42.2, -3.6, '2003', 'Brazil', 'A rocket ignited on its tower days before launch.', '21'),
-  incident('China shoots a satellite', 100, 36, '2007', '860 km above China', 'A missile test destroyed an old weather satellite, leaving more than 3,000 tracked pieces.'),
-  incident('First satellite crash', 97, 74, '2009', '789 km above Siberia', 'A working Iridium satellite and a dead Russian one collided, leaving over 2,000 tracked pieces.'),
-  incident('Russia shoots a satellite', 45, 66, '2021', 'About 480 km above Russia', 'A missile test made some 1,500 tracked pieces. The space station crew took shelter.'),
+  aloft('China shoots a satellite', 860, 100, 36, '2007', '860 km above China', 'A missile test destroyed an old weather satellite, leaving more than 3,000 tracked pieces.'),
+  aloft('America shoots a satellite', 247, -165, 22, '2008', '247 km above the Pacific', 'A missile destroyed a failed American spy satellite, to stop its toxic fuel coming down, the US said. Russia called it a weapons test.'),
+  aloft('First satellite crash', 789, 97, 74, '2009', '789 km above Siberia', 'A working Iridium satellite and a dead Russian one collided, leaving over 2,000 tracked pieces.'),
+  aloft('Eavesdropper on a French link', 35786, 38, 0, '2017', '36,000 km up', 'A Russian satellite sidled up to a French and Italian military one. France called it spying.'),
+  aloft('India shoots a satellite', 283, 87.5, 19, '2019', '283 km up', 'India destroyed one of its own satellites with a missile, to show that it could. The last tracked piece fell in 2022.'),
+  aloft('Russia shadows a spy satellite', 650, -55, 35, '2020', 'Low orbit', 'A Russian satellite let out a smaller one, and they moved in close to an American spy satellite. The US called it unusual and disturbing.'),
+  aloft('China dodges Starlink', 390, 65, 40, '2021', 'At China’s space station', 'China told the United Nations that its station twice had to move out of the way of Starlink satellites.'),
+  aloft('Russia shoots a satellite', 480, 45, 66, '2021', 'About 480 km above Russia', 'A missile test made some 1,500 tracked pieces. The space station crew took shelter.'),
+  aloft('Cracked window', 390, 150, 35, '2025', 'At China’s space station', 'A crew ship’s window cracked, probably hit by space junk. The three astronauts went home on another ship.'),
+  aloft('Russia tails an ICEYE satellite', 555, -20, 58, '2026', 'About 555 km up', 'A Russian military satellite came within about 500 m of a radar satellite of ICEYE’s American arm, sent up by SpaceX, and followed it for days. The US said it was acting like a weapon.'),
 ];
