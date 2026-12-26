@@ -774,6 +774,11 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 :where(.layer-pop) .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
 
+/* Room for a dozen rows where the screen has it, on a laptop or tablet */
+@media (min-width: 701px) {
+  .layer-pop .mode-buttons { max-height: min(calc(var(--row) * 12.5), 58vh); }
+}
+
 .mode-key {
   position: absolute; left: 28px; bottom: 26px; z-index: 1; width: 312px; max-height: calc(100% - 140px); overflow-y: auto;
   display: flex; flex-direction: column; gap: 7px; padding: 10px 13px; border-radius: 8px;
