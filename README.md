@@ -1,7 +1,7 @@
 # Mundo Parvo — Atlas of Nations
 
 A simple, game-styled world map for checking up-to-date country statistics.
-Click a country to open its ledger with five sections: **Economy**, **Politics**, **Population**, **Land** (geography) and **Culture**, plus a **Fact of the day** that changes daily.
+Click a country to open its ledger with five sections: **Economy**, **Politics**, **Society**, **Land** (geography) and **Culture**, plus a **Fact of the day** that changes daily.
 
 Countries not yet charted open an "uncharted" ledger for now.
 
@@ -10,13 +10,15 @@ Countries not yet charted open an "uncharted" ledger for now.
 Mundo Parvo shows a little at a time, and every deeper step is one click away:
 
 1. **Glance**: hover a country for a small card (flag, capital, people, wealth per capita, fact of the day).
-2. **Summary**: click it; each tab leads with 3–4 headline numbers and their world rank.
-3. **Detail**: click a headline or a ledger line to unfold its year, note and source in place. Sections stay folded until opened, and long lists show "Show more".
+2. **Summary**: click it; the ledger opens on an overview of headline figures and their world rank.
+3. **Detail**: the five tabs hold every row; notes and sources are in the ledger's Sources view.
 4. **Deep dive**: the trends window, with charts and world ranks.
 
-**God mode** shows everything at once: map modes that recolour the world by any indicator, every section open, every note shown, and an "All sources" list.
+**God mode** adds the layer menu: map modes that recolour the world by any indicator, pins and comparisons.
 It is offered after 10 countries opened or 3 trend windows (`src/hooks/useExplorer.ts`), or early by typing `olympus` anywhere.
-Once earned, the Observer / God switch in the top bar flips between the two; the choice is remembered in the browser.
+Once earned, Settings switches between Observer and God; the choice is remembered in the browser.
+
+Zooming out past the whole map leads into space.
 
 ## Run it
 
@@ -169,8 +171,4 @@ of national gaps misses the gaps between countries, and several countries have n
 
 ## Ideas for next steps
 
-See [IDEAS.md](IDEAS.md). Also:
-
-- Pull comparable indicators (GDP, debt, growth, population) automatically from the
-  World Bank / IMF / Eurostat APIs so every country gets a baseline ledger.
-- Map colouring modes ("colour the world by debt", "by growth").
+See [IDEAS.md](IDEAS.md).
