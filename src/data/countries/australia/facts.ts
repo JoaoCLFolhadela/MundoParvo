@@ -1,5 +1,5 @@
 export const facts: string[] = [
-  'Australia is the only country that covers an entire continent.',
+  'Australia is the only country whose mainland is a whole continent.',
   'It is the sixth largest country in the world by area, after Russia, Canada, the United States, China and Brazil.',
   'Canberra was purpose-built as a compromise between Sydney and Melbourne, which both wanted to be the capital.',
   'The American architects Walter Burley Griffin and Marion Mahony Griffin won the competition to design Canberra.',

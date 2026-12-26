@@ -16,7 +16,7 @@ export const facts: string[] = [
   'The guillotine was last used in France in 1977, and the death penalty was abolished in 1981.',
   'The Académie française, founded in 1635 by Cardinal Richelieu, guards the French language and publishes its official dictionary.',
   'The Cannes Film Festival, held every May since 1946, awards the Palme d’Or, one of cinema’s highest honours.',
-  'The first public film screening was held in Paris on 28 December 1895 by the Lumière brothers.',
+  'The Lumière brothers’ paying film show in Paris on 28 December 1895 is often counted as the birth of cinema.',
   'Marie Curie, who lived in Paris, is the only person to win Nobel Prizes in two different sciences, physics in 1903 and chemistry in 1911.',
   'The TGV set a world record for conventional trains of 574.8 km/h in April 2007.',
   'Bordeaux and Burgundy are among the world’s most prized wine regions; France is one of the top two wine producers in the world, with Italy.',

@@ -278,7 +278,7 @@ function leader(from: CountryProfile[], rank: Rank, want: Level, used: Set<strin
 /** How far, at least, the other years stand from the right one at each level */
 const YEARS_APART: Record<Level, number> = { 1: 100, 2: 30, 3: 1 };
 /** Dates historians argue over */
-const DISPUTED = new Set(['392:1192']);
+const DISPUTED = new Set(['392:1192', '410:668', '710:1806']);
 
 function year(from: CountryProfile[], rank: Rank, want: Level, used: Set<string>): Question | undefined {
   const all = from.filter((c) => !used.has(c.id)).flatMap((home) => {
