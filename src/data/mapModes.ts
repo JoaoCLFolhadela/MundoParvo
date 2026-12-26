@@ -175,7 +175,7 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
 }
 
 /** Latest value + world rank (ties share a rank), for the hover glance card. */
-export function glance(data: IndicatorData, key: string, iso3: string) {
+export function glance(data: IndicatorData, key: string, iso3: string, uncounted: ReadonlySet<string>) {
   const ind = layerIndicator(data, key);
   const p = latest(ind?.series[iso3]);
   if (!ind || !p) return null;
@@ -183,13 +183,17 @@ export function glance(data: IndicatorData, key: string, iso3: string) {
   let higher = 0;
   let of = 0;
   // Every country's latest figure, as in the ledger's rank
-  for (const q of trivia ? Object.values(ind.series).flatMap((s) => (latest(s) ? [latest(s)!] : [])) : latestValues(data, key).map((x) => [x.year, x.v] as const)) {
-    if (trivia && q[1] === 0) continue;
+  const all = trivia
+    ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q ? [{ iso, v: q[1] }] : []; })
+    : latestValues(data, key);
+  for (const { iso, v } of all) {
+    if (uncounted.has(iso)) continue;
+    if (trivia && v === 0) continue;
     of++;
     // Same order as the ledger's rank: for debt or murders, the lowest is 1st
-    if (LOWER_IS_BETTER.has(key) ? q[1] < p[1] : q[1] > p[1]) higher++;
+    if (LOWER_IS_BETTER.has(key) ? v < p[1] : v > p[1]) higher++;
   }
   // A series held only for Europe has no world rank
-  const rank = ind.europeOnly || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
+  const rank = ind.europeOnly || uncounted.has(iso3) || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
   return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank };
 }

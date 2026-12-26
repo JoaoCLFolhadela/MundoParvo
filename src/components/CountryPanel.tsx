@@ -20,6 +20,7 @@ import { SourcesView } from './SourcesView';
 import { SourceDot } from './SourceDot';
 import { Tip } from './Tip';
 import { hasFigure } from '../data/microstates';
+import { useUncounted } from '../hooks/useUncounted';
 import { ReligionToken } from './ReligionIcons';
 import { LivingTier } from './LivingTier';
 import { clockFor } from '../data/clock';
@@ -49,8 +50,9 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 function RankTag({ indicator }: { indicator: string }) {
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
+  const uncounted = useUncounted();
   if (!data) return null;
-  const r = latestRank(data, indicator, iso3);
+  const r = latestRank(data, indicator, iso3, uncounted);
   if (!r) return null;
   return <RankLaurel rank={r.rank} of={r.of} />;
 }
@@ -60,7 +62,8 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   const value = convertText(stat.value, useMoney());
   const iso3 = useContext(CountryCode);
   const data = useIndicators();
-  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3) : null);
+  const uncounted = useUncounted();
+  const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3, uncounted) : null);
   // Grid: rank medal, or the dot where nothing is ranked | name | value
   return (
     <div className="stat ranked">
@@ -742,8 +745,9 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
   // The ledger's own land figure where it is a plain number, else the world series
   const own = stat && /^[\d,]+ km²$/.test(stat.value) ? Number(stat.value.replace(/\D/g, '')) : undefined;
   const land = own ?? landOf(iso3);
-  const realm = data && zones ? realmOf(zones, landOf, iso3) : null;
-  const sea = zones ? seaZoneRank(zones, iso3) : null;
+  const uncounted = useUncounted();
+  const realm = data && zones ? realmOf(zones, landOf, iso3, uncounted) : null;
+  const sea = zones ? seaZoneRank(zones, iso3, uncounted) : null;
   const total = realm && land !== undefined ? land + realm.overseas + realm.sea : undefined;
   const value = total !== undefined ? roundFigure('area', km2(total)) : '–';
   return (
@@ -752,7 +756,7 @@ function RealmCard({ label, stat, name, open, onToggle }: { label: string; stat?
         <span className="tile-label">{label}<span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
           <span className="tile-value">{value}</span>
-          {realm && <RankLaurel rank={realm.rank} of={realm.of} />}
+          {realm?.rank && <RankLaurel rank={realm.rank.rank} of={realm.rank.of} />}
         </span>
       </button>
       {open && realm && land !== undefined && (
