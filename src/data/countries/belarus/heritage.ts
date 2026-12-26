@@ -35,6 +35,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Нясвіж_і_Нясвіжскі_замак_12.jpg'),
       detail: 'The seat of the powerful Radziwiłł princes from the 16th to the 20th century: a palace and castle ringed by ponds, a Corpus Christi church of 1593 (one of the first Baroque churches in the region) and a park.',
       wiki: 'https://en.wikipedia.org/wiki/Nesvizh_Castle',
+      visitors: { count: 320000, qualifier: 'over', year: '2022', confidence: 'official', source: { name: 'Nesvizh museum-reserve, via Minskaya Prauda', url: 'https://mlyn.by/22032023/kogda-czifry-vnushayut-optimizm-kak-obstoyat-dela-s-poseshhaemostyu-muzeya-zapovednika-nesvizh/' } },
     },
     {
       name: 'Białowieża Forest',
@@ -45,6 +46,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Bialowieza_National_Park_in_Poland0029.JPG'),
       detail: 'The largest surviving tract of primeval lowland forest in Europe, shared with Poland (the photo shows the Polish side). Home of the European bison and old-growth oak, spruce and pine; listed in 1979 for Poland, and the Belarusian part was added in 1992.',
       wiki: 'https://en.wikipedia.org/wiki/Bia%C5%82owie%C5%BCa_Forest',
+      visitors: { count: 643000, qualifier: 'over', year: '2025', confidence: 'official', covers: 'national park', source: { name: 'Belovezhskaya Pushcha National Park, via Online Brest', url: 'https://onlinebrest.by/novosti/v-belovezhskoy-pusche-gotovyat-novinki-dlya-turistov-podrobnosti' } },
     },
     {
       name: 'Struve Geodetic Arc',

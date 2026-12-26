@@ -67,6 +67,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Glendalough,_Ireland.jpg'),
       detail: 'A glacial valley of two lakes with a monastery founded by St Kevin in the 6th century; its 30 m round tower is a landmark. Part of the tentative "Early Medieval Monastic Sites".',
       wiki: 'https://en.wikipedia.org/wiki/Glendalough',
+      visitors: { count: 1000000, qualifier: 'about', year: '2023', confidence: 'estimate', source: { name: 'Fáilte Ireland, Glendalough visitor masterplan', url: 'https://www.failteireland.ie/FailteIreland/media/WebsiteStructure/Documents/Irelands%20Ancient%20East/glendalough-wicklow-mountains-national-park-visitor-experience-management-masterplan_1023_summary-document.pdf' } },
     },
     {
       name: 'Hill of Tara',
