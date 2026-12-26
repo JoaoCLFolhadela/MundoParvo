@@ -78,7 +78,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'idle' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'balloon' },
-  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'bank' },
+  { id: 'debt', label: 'Public debt', category: 'economy', icon: 'flyingMoney' },
   // The score counts cleanliness (100 = cleanest), so the ink runs the other way: darker = more corrupt
   { id: 'cleanGovernment', label: 'Corruption', category: 'economy', icon: 'bribe', ramp: ['#5e2518', '#86432c', '#a8653f', '#c48957', '#d6ab74', '#e3c99a', '#efe3c4'], ends: ['more corrupt', 'less corrupt'] },
   { id: 'gap', label: 'Rich–poor gap', category: 'economy', icon: 'scales' },
@@ -86,7 +86,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'hours', label: 'Hours worked', category: 'economy', icon: 'anvil' },
   { id: 'tourists', label: 'Tourists', category: 'economy', icon: 'suitcase' },
 
-  { id: 'religion', label: 'Religion', icon: 'lamp', category: 'faith' },
+  { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'religiousFreedom', label: 'Religious freedom', category: 'faith', icon: 'dove' },
   { id: 'religiosity', label: 'Religion matters', category: 'faith', icon: 'beads', ramp: ['#efe6d2', '#ddd0dc', '#c4b2cf', '#a68dbb', '#8668a3', '#664a85', '#462f62'] },
   { id: 'saints', icon: 'halo', label: 'Patron saints', category: 'faith' },

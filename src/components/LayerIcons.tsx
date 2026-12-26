@@ -35,13 +35,12 @@ const ICONS = {
       <path d="M4.6 17.4c1.2.4 2 .6 3 .6s1.400-1 2.200-1 1.100 1 2.200 1 1.400-1 2.2-1 1.200 1 2.200 1 1.8-.2 3-.6v3.800H4.6z" />
     </>
   ),
-  // A weighing scale with its dial
+  // A big-bellied man in profile, his belt under the belly
   tape: (
     <>
-      <path d="M6 2.8h12c2.4 0 3.600 1.2 3.800 3.4l.8 13c.2 1.6-.8 2.6-2.4 2.6H3.8c-1.6 0-2.6-1-2.4-2.6l.8-13C2.400 4 3.6 2.8 6 2.8z" />
-      <path d="M6.400 11a5.6 5.6 0 0 1 11.200 0z" fill="var(--icon-cut, #2b1d12)" />
-      <path d="m12 10.800 2.6-3.400" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M7 14.400v4.4M17 14.400v4.400" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.600" strokeLinecap="round" />
+      <circle cx="10.600" cy="4" r="2.800" />
+      <path d="M8.200 7.400h3.400c1.800 0 2.600 1.200 3.600 2.600 2.8 1 5 3.200 5 5.6 0 2.600-2.4 4.2-5.2 4.200V22.400h-3v-4.600h-1v4.600H7.400v-7.2l-.4 1.400-2.400-.6 1-6.200c.3-1.6 1.200-2.4 2.6-2.4z" />
+      <path d="M8 16.200c3.4 1.200 8.2.8 11.8-1.4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" />
     </>
   ),
   // A long curved pipe and its smoke
@@ -87,12 +86,14 @@ const ICONS = {
       <path d="M6.400 12.600h11.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.600" />
     </>
   ),
-  // A half-round chamber of seats
+  // The sign of woman beneath a half-round of seats
   chamber: (
     <>
-      {[[3, 18], [4.6, 12.400], [8.4, 8.600], [13.6, 7.4], [18.2, 9.800], [20.600, 14], [21, 18], [8, 17.600], [9.800, 14], [14.200, 14], [16, 17.600]].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.900" />
+      {[[2.8, 12.2], [4.4, 7.4], [8.2, 4], [12, 3], [15.8, 4], [19.6, 7.4], [21.2, 12.2]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.700" />
       ))}
+      <circle cx="12" cy="11.600" r="3.600" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 15.400v7M8.800 19h6.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </>
   ),
   // A leg of meat on the bone
@@ -207,13 +208,12 @@ const ICONS = {
     </>
   ),
 
-  // ── Layers ──────────────────────────────────────────────────
   // A medallion on its ribbon
   medallion: (
     <>
-      <path d="M7 2.4h3.4l2.2 6.2-2.4 1.6zM17 2.4h-3.4l-1 3 1.5 4.2 2.6.8z" />
-      <circle cx="12" cy="15.2" r="6.2" />
-      <path d="M12 11.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M5.800 2.2h4.400l3 7-3.400 1.6zM18.200 2.2h-4.4l-3 7 3.4 1.600z" />
+      <circle cx="12" cy="15.200" r="6.600" stroke="var(--icon-cut, #2b1d12)" strokeWidth="0.800" />
+      <path d="M12 11.6l1 2.200 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
   // A victor's podium
@@ -223,11 +223,14 @@ const ICONS = {
       <path d="M12 2.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" />
     </>
   ),
-  // A singer's microphone on its stand
+  // A singer's microphone under an arc of Europe's stars
   microphone: (
     <>
-      <rect x="9" y="2.4" width="6" height="10.4" rx="3" />
-      <path d="M6.4 10.4c0 3.4 2.4 5.6 5.6 5.6s5.6-2.2 5.6-5.6M12 16v3.6M8 21.2h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="9.200" y="7.400" width="5.6" height="8.4" rx="2.800" />
+      <path d="M6.800 13.4c0 3 2.2 4.800 5.2 4.800s5.2-1.800 5.200-4.800M12 18.200v3M8.400 22h7.200" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
+      {[[3, 11.6], [4.4, 6.4], [8.2, 2.9], [15.8, 2.9], [19.6, 6.4], [21, 11.6], [12, 2]].map(([x, y]) => (
+        <path key={`${x}-${y}`} transform={`translate(${x} ${y})`} d="M0-1.9.5-.6 1.800-.6.800.3 1.100 1.600 0 .8-1.100 1.600-.800.3-1.800-.6-.5-.6z" />
+      ))}
     </>
   ),
   // An American football with its laces
@@ -263,25 +266,22 @@ const ICONS = {
       <path d="M4.600 16.200c0 1.2 3.300 2.100 7.4 2.100s7.400-.9 7.400-2.100" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.100" />
     </>
   ),
-  // A crowd in ranks: many heads, the front row largest
+  // A crowd of three
   crowd: (
     <>
-      {[5, 9.7, 14.3, 19].map((x) => <circle key={x} cx={x} cy="4.4" r="1.7" />)}
-      {[7.2, 12, 16.8].map((x) => <circle key={x} cx={x} cy="9.2" r="2" />)}
-      <path d="M1.6 21.6c0-3.6 1.4-5.8 3.6-5.8s3.6 2.2 3.6 5.8zM15.2 21.6c0-3.6 1.4-5.8 3.6-5.8s3.6 2.2 3.6 5.8z" />
-      <circle cx="5.2" cy="13.4" r="2" />
-      <circle cx="18.8" cy="13.4" r="2" />
-      <circle cx="12" cy="13.8" r="2.6" />
-      <path d="M7.6 21.6c0-3.800 1.8-5.400 4.4-5.400s4.400 1.600 4.400 5.400z" stroke="var(--icon-cut, #2b1d12)" strokeWidth="0.9" />
+      <circle cx="5.6" cy="9" r="2.1" opacity="0.7" />
+      <circle cx="18.4" cy="9" r="2.1" opacity="0.7" />
+      <path d="M1.4 18.6c.3-3 1.9-4.8 4.2-4.8 1 0 1.9.3 2.6 1M22.6 18.6c-.3-3-1.9-4.8-4.2-4.8-1 0-1.9.3-2.6 1" opacity="0.7" />
+      <circle cx="12" cy="7.6" r="2.9" />
+      <path d="M6.6 20.4c.4-3.9 2.5-6.3 5.4-6.3s5 2.4 5.4 6.3z" />
     </>
   ),
-  // Settlements thick in the middle, thinning outwards
+  // A crescent moon well clear of three towers with their windows lit
   lamps: (
     <>
-      {/* A crescent moon over three towers with their windows lit */}
-      <path d="M17.6 2.6a5.2 5.2 0 1 0 3.9 7.9 4.4 4.4 0 0 1-3.9-7.9z" />
-      <path d="M2.5 21V11h5v10zm6.5 0V7.6L11.5 5 14 7.6V21zm6.5 0v-7.5h6V21z" />
-      <path d="M4 13h2v1.6H4zm0 3.4h2V18H4zm6.5-6.8h2v1.7h-2zm0 4h2v1.7h-2zm0 4h2v1.7h-2zm6.3-2h3.4v1.7h-3.4z" fill="var(--icon-cut)" stroke="none" />
+      <path d="M17.800 1.4a4.600 4.600 0 1 0 5 6.6 4 4 0 0 1-5-6.6z" />
+      <path d="M1.8 22V13h4.800v9zm6.2 0V9.600L10.400 7l2.4 2.600V22zm6.2 0v-7.400h6V22z" />
+      <path d="M3.200 15h2v1.600h-2zm0 3.400h2V20h-2zm6.200-7.6h2v1.700h-2zm0 4h2v1.700h-2zm0 4h2v1.700h-2zm6.2-2h3.200v1.700h-3.200z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
   dots: (
@@ -318,11 +318,13 @@ const ICONS = {
       <path d="M4 18.6h16v1.4H4zM2.8 20.6h18.4v1.4H2.8z" />
     </>
   ),
-  // A sun in splendour
+  // A happy face
   sun: (
     <>
-      <circle cx="12" cy="12" r="4.4" />
-      <path d="M12 1.8l1 4h-2zM12 22.2l1-4h-2zM1.8 12l4-1v2zM22.2 12l-4-1v2zM4.8 4.8l3.5 2.1-1.4 1.4zM19.2 19.2l-3.5-2.1 1.4-1.4zM19.2 4.8l-2.1 3.5-1.4-1.4zM4.8 19.2l2.1-3.5 1.4 1.4z" />
+      <circle cx="12" cy="12" r="10.200" />
+      <circle cx="8.400" cy="9.200" r="1.600" fill="var(--icon-cut, #2b1d12)" />
+      <circle cx="15.600" cy="9.200" r="1.600" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M6.800 13.800c.8 3 2.8 4.600 5.200 4.600s4.400-1.600 5.200-4.600z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
   // A cradle on its rockers
@@ -475,14 +477,14 @@ const ICONS = {
       <path d="M7.4 7.6 8.8 5.4l1.4 2.2-1.4 1.2z" />
     </>
   ),
-  // A dove in flight with an olive sprig
+  // A dove in flight, wing raised from its back, an olive sprig in its beak
   dove: (
     <>
-      <path d="M9.800 11.400C6.4 9.200 4.4 6 4.600 1.800c4.6 1.4 8 4.400 9.4 8.400z" />
-      <path d="M1.4 20.6 6.8 14c1.8-2.4 4-3.6 6.6-3.6 1.2 0 1.8-.6 2.2-1.6.6-1.6 1.8-2.4 3.4-2.2 1.2.2 2 .8 2.4 1.8l1.8.8-2 .8c-.2 4.8-3.8 8.400-9.200 8.400H8.400L4.6 22.4l.2-2.6z" />
-      <circle cx="18.800" cy="8.800" r="0.700" fill="var(--icon-cut, #2b1d12)" />
-      <path d="M21.4 9.800c.4 2.6-.2 4.8-1.8 6.600" fill="none" stroke="currentColor" strokeWidth="0.900" strokeLinecap="round" />
-      <path d="M21.400 12.200c1-.9 1.800-.9 2.4-.4-.7 1-1.5 1.100-2.4.4zM20.600 14.600c1.200-.2 1.900.2 2.2.9-1 .5-1.800.2-2.2-.9zM21 12.800c-1.1-.2-1.8.2-2 1 .9.400 1.7 0 2-1z" />
+      <path d="M1.600 18.800 6 13.6c1.2-1.400 2.800-2.200 4.800-2.4h3c.4-2.4 1.8-3.8 3.8-3.8 1.600 0 2.8 1 3.200 2.4l1.6.9-1.9.7c-.4 4.6-3.900 7.600-8.9 7.600H8.2L3.400 22l.8-3z" />
+      <path d="M8.600 13.400C5.400 10 4.6 6 5.800 1.8c1.400 2 2.6 2.600 4 3-.2-.9 0-1.7.2-2.4 3.600 2.6 5.2 6.400 4.4 11z" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+      <circle cx="17.800" cy="9.800" r="0.700" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M21.6 10.800c.2 2.200-.4 4-1.800 5.600" fill="none" stroke="currentColor" strokeWidth="0.900" strokeLinecap="round" />
+      <path d="M21.6 12.800c.8-.9 1.6-.9 2.200-.4-.6.9-1.3 1-2.2.4zM20.800 15c1-.2 1.700.2 2 .9-.9.4-1.600.1-2-.9z" />
     </>
   ),
   // A judge's gavel over its block
@@ -517,12 +519,10 @@ const ICONS = {
       <path d="m13.8 14.2.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2z" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
-  // ── Public spending, safety and fairness ────────────────────
-  // A mortar and pestle
+  // A physician's cross
   mortar: (
     <>
-      <path d="M4 11h16c0 4.4-2.4 7.2-5 8.2V21H9v-1.8c-2.6-1-5-3.8-5-8.2z" />
-      <path d="M13.2 10 18.6 3.2l2 1.6-4.2 5.2z" />
+      <path d="M8.600 2.4h6.8a1 1 0 0 1 1 1v4.200h4.200a1 1 0 0 1 1 1v6.8a1 1 0 0 1-1 1h-4.2v4.200a1 1 0 0 1-1 1H8.600a1 1 0 0 1-1-1v-4.2H3.4a1 1 0 0 1-1-1V8.600a1 1 0 0 1 1-1h4.200V3.400a1 1 0 0 1 1-1z" />
     </>
   ),
   // An open book
@@ -585,13 +585,12 @@ const ICONS = {
       <circle cx="10" cy="6.6" r="2" /><circle cx="13.6" cy="4.6" r="2.6" /><circle cx="16.8" cy="6.8" r="1.6" />
     </>
   ),
-  // A hammer hung up on its nail: no work for it
+  // A work case struck through
   idle: (
     <>
-      <circle cx="12" cy="3" r="1.3" />
-      <path d="M12 3.4 7.6 9M12 3.4 16.4 9" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M4.2 9h12.600c1.800 0 3.200 1 3.800 3.400-1.400-.8-2.600-1-4.200-.6v1.400H4.2z" />
-      <path d="M10.400 13.200h3.200l.4 8.200a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" />
+      <path d="M8.600 7V5.200c0-.8.600-1.400 1.4-1.400h4c.8 0 1.4.6 1.4 1.4V7" fill="none" stroke="currentColor" strokeWidth="1.700" />
+      <path d="M2.400 7.400h19.200v13.4H2.400z" />
+      <path d="m8 9.800 8 8.600M16 9.800l-8 8.600" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="2.600" strokeLinecap="round" />
     </>
   ),
   // A sack of coin, tied at the neck
@@ -623,25 +622,13 @@ const ICONS = {
       <path d="M6.4 14.200c2-1.400 4-1.6 6-.6l2.6.2c1.6.2 1.6 2.200 0 2.400l-3.8.2 4.6.6 4.600-2.800c1.6-.8 2.8 1 1.600 2.200l-5.2 4.200c-.8.600-1.600.8-2.600.6L6.4 20z" />
     </>
   ),
-  // A field gun on its wheel
+  // A pistol over a stack of coin
   cannon: (
     <>
-      <path d="M4.2 9.8 19.6 3.600l1.8 4.4-13 7.600c-2.4 1-5.200-.2-6-2.2-.6-1.600.2-3 1.8-3.600z" />
-      <path d="m18.600 3 2.2-.9 2 5-2.2.9z" />
-      <circle cx="9.600" cy="16" r="5.800" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
-      <circle cx="9.600" cy="16" r="3.800" fill="var(--icon-cut, #2b1d12)" />
-      <path d="M9.6 12.200v7.6M5.800 16h7.600M6.900 13.300l5.4 5.4M12.300 13.3l-5.4 5.4" fill="none" stroke="currentColor" strokeWidth="1.100" />
-      <circle cx="9.600" cy="16" r="1.4" />
-      <circle cx="18" cy="20" r="1.900" /><circle cx="21.600" cy="20.400" r="1.500" />
-    </>
-  ),
-  // An oil lamp and its flame, lit by many faiths
-  lamp: (
-    <>
-      <path d="M12.400 1.8c2.600 3 3.6 4.800 3.6 6.600a3.400 3.400 0 0 1-6.8 0c0-1.800 1-3.6 3.2-6.6z" />
-      <path d="M2.200 12.400h14.600l5.600-2.4-1.6 4c-1.8 3.800-4.8 5.4-9 5.4-5.200 0-8.800-2.4-9.6-7z" />
-      <path d="M8.600 19.600h6.8l1.800 2.6H6.800z" />
-      <path d="M5.400 14.400h12.4" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+      <path d="M2 3h18.400l1 1.200v3.400H13.2l-1 2.400H8.800l-1.400 5.400H3.200l1.600-7.8H2z" />
+      <path d="M12.6 7.600c0 2-1 3-2.800 3" fill="none" stroke="currentColor" strokeWidth="1.100" />
+      <path d="M11.400 14.6c0-1.1 2.4-2 5.4-2s5.4.9 5.4 2v5.400c0 1.100-2.400 2-5.4 2s-5.400-.9-5.400-2z" />
+      <path d="M11.400 14.8c0 1.100 2.4 2 5.400 2s5.400-.9 5.400-2M11.400 17.6c0 1.100 2.4 2 5.400 2s5.400-.9 5.4-2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
     </>
   ),
   // The globe cut along its meridians into hours, one of them lit
@@ -659,6 +646,16 @@ const ICONS = {
       <path d="M8.400 4.400v4h-3" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="15.600" cy="15.600" r="7" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" />
       <path d="M15.600 11.400v4.2l2.800 2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  // Banknotes taking wing
+  flyingMoney: (
+    <>
+      <path d="M7 10.600h10v7.600H7z" />
+      <circle cx="12" cy="14.400" r="2.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" />
+      {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
+        <path key={m ?? 'left'} transform={m} d="M6.200 14.4C3 13.4 1 10.2.8 5.4c1.6 1.4 2.8 1.800 4.200 1.8-.8-.7-1.200-1.5-1.3-2.4 3 .8 5 2.800 5.800 4.8H6.200z" />
+      ))}
     </>
   ),
 } satisfies Record<string, React.ReactNode>;
