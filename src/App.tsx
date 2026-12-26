@@ -7,6 +7,7 @@ import { SettingsWindow } from './components/SettingsWindow';
 import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
+import { FirstPoints } from './components/FirstPoints';
 import { standing } from './data/ranks';
 import { countries } from './data';
 import { AntarcticaPanel } from './components/AntarcticaPanel';
@@ -45,7 +46,7 @@ export default function App() {
   const [rankOpen, setRankOpen] = useState<'ranks' | 'quiz' | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [inSpace, setInSpace] = useState(false);
-  const { rank, index: rankIndex, progress } = standing(ex);
+  const { rank, index: rankIndex, progress, points } = standing(ex);
 
   // The hidden shortcut: type "olympus" anywhere (outside text fields) to be offered God mode early
   useEffect(() => {
@@ -149,6 +150,7 @@ export default function App() {
           <TrendsWindow iso3={profile.iso3} name={profile.name} onClose={() => setTrendsOpen(false)} />
         )}
         <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
+        <FirstPoints points={points} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
         {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
         {settingsOpen && <SettingsWindow onClose={() => setSettingsOpen(false)} />}
         {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}

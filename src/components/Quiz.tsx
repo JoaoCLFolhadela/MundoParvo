@@ -64,6 +64,8 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   const ex = useExplorer();
   const money = useCurrency().current ?? EURO;
   const [round, setRound] = useState<Question[] | null>(null);
+  /** The clock only runs once the visitor says so; playing again is saying so */
+  const [going, setGoing] = useState(false);
   const [at, setAt] = useState(0);
   const [results, setResults] = useState<boolean[]>([]);
   /** The answer given: an option's text or a country id; '' when time ran out */
@@ -89,15 +91,15 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   const q = round?.[at];
 
   useEffect(() => {
-    if (q) explorer.recordAsked(q.id);
-  }, [q]);
+    if (q && going) explorer.recordAsked(q.id);
+  }, [q, going]);
 
   // A picture that stalls must not hold the question for ever: its name is enough to answer by
   useEffect(() => {
-    if (ready) return;
+    if (ready || !going) return;
     const t = setTimeout(() => setReady(true), 6000);
     return () => clearTimeout(t);
-  }, [q, ready]);
+  }, [q, ready, going]);
 
   const answer = useCallback(
     (a: string) => {
@@ -121,6 +123,18 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setReady(false);
     setAt(at + 1);
   };
+
+  if (!going) {
+    return (
+      <div className="rank-body quiz-end">
+        <RankMedal index={standing(ex).index} />
+        <h2>Ready?</h2>
+        <div className="quiz-buttons one">
+          <button className="gold-btn" onClick={() => setGoing(true)} autoFocus>Start</button>
+        </div>
+      </div>
+    );
+  }
 
   if (!round) return <div className="rank-body quiz-end"><p className="rank-next">Drawing up the questions…</p></div>;
 
