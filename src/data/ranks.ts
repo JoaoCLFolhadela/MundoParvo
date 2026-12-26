@@ -7,7 +7,7 @@ import { MODULE_IDS, SPACE_LAYERS, SPACE_TABS, THING_IDS, VIEWS, WORLD_IDS } fro
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
  * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const POINTS = { country: 20, tab: 16, layer: 30, fact: 8, day: 10, pin: 1, view: 30, world: 20, thing: 10, module: 10, fall: 50, ending: 500 };
+export const POINTS = { country: 20, tab: 16, layer: 10, fact: 8, day: 10, pin: 1, view: 20, world: 20, thing: 10, module: 5, fall: 50, ending: 300 };
 /** What a quiz answer is worth: easy, medium, hard */
 export const WORTH = [5, 10, 20] as const;
 /** Answers won before questions had levels were all worth this, and still are */
@@ -22,7 +22,7 @@ const EXPLORE_SHARE = 0.6;
 
 export interface Rank {
   name: string;
-  /** Where the rank sits on the journey, 0–100; its mark in points is worked out from this */
+  /** Where the rank sits on the journey, 0–100; its mark in points is worked out from this. The squares of 0 and 2–10, so each step is a little longer than the last */
   at: number;
   /** Its shield in assets/ranks */
   art: string;
@@ -36,13 +36,13 @@ export const SPACE_GATE = 1;
 export const RANKS: Rank[] = [
   { name: 'Parvo', at: 0, art: 'parvo', about: 'Small, foolish and freshly arrived in a very big world.' },
   { name: 'Curious Parvo', at: 4, art: 'curious-parvo', about: 'A first light, and a few questions about what lies next door.' },
-  { name: 'Wandering Parvo', at: 10, art: 'wandering-parvo', about: 'Off the doorstep, compass in hand, not always sure of the way.' },
-  { name: 'Seafaring Parvo', at: 18, art: 'seafaring-parvo', about: 'Has lost sight of land and found there is more of it.' },
-  { name: 'Learned Parvo', at: 28, art: 'learned-parvo', about: 'Reads the ledgers and even remembers some of them.' },
-  { name: 'Worldly Parvo', at: 42, art: 'worldly-parvo', about: 'Knows the world is round, and roughly who is on it.' },
-  { name: 'Wise Parvo', at: 65, art: 'wise-parvo', about: 'Has seen enough to know how little a parvo knows.' },
-  { name: 'Enlightened Parvo', at: 90, art: 'enlightened-parvo', about: 'Borders, flags and quarrels all look small from here.' },
-  { name: 'Parvo Demigod', at: 95, art: 'parvo-demigod', about: 'Half mortal, half atlas, with the summit in sight.' },
+  { name: 'Wandering Parvo', at: 9, art: 'wandering-parvo', about: 'Off the doorstep, compass in hand, not always sure of the way.' },
+  { name: 'Seafaring Parvo', at: 16, art: 'seafaring-parvo', about: 'Has lost sight of land and found there is more of it.' },
+  { name: 'Learned Parvo', at: 25, art: 'learned-parvo', about: 'Reads the ledgers and even remembers some of them.' },
+  { name: 'Worldly Parvo', at: 36, art: 'worldly-parvo', about: 'Knows the world is round, and roughly who is on it.' },
+  { name: 'Wise Parvo', at: 49, art: 'wise-parvo', about: 'Has seen enough to know how little a parvo knows.' },
+  { name: 'Enlightened Parvo', at: 64, art: 'enlightened-parvo', about: 'Borders, flags and quarrels all look small from here.' },
+  { name: 'Parvo Demigod', at: 81, art: 'parvo-demigod', about: 'Half mortal, half atlas, with the summit in sight.' },
   { name: 'Parvo God', at: 100, art: 'parvo-god', about: 'Sees the whole little world from Olympus, and is still a parvo.' },
 ];
 
