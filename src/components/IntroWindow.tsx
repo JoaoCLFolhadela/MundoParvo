@@ -32,7 +32,7 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
             </li>
             {/* Hints only: space and God mode are for the visitor to find */}
             <li>
-              <LayerIcon id="orbit" />
+              <LayerIcon id="planet" />
               <div>
                 <strong>There is much to discover</strong>
                 Some wander beyond the Earth. A few are called to Olympus, to see as the gods do.
