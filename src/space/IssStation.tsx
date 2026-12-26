@@ -1,5 +1,5 @@
 /** The International Space Station up close: our 3D model in the sky, with its ledger beside it */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { explorer } from '../hooks/useExplorer';
 import { MODULE_IDS } from '../data/spaceFinds';
@@ -9,6 +9,7 @@ import type { IssPart } from './iss';
 import data from './issTrends.json';
 import { SOURCES, fillTrends } from './issTrends';
 import { showIss } from './issViewer';
+import { flyIn } from './flyIn';
 import { onPhone } from './onPhone';
 import './ledger/ledger.css';
 import './issCharts.css';
@@ -62,7 +63,17 @@ function Trends({ onClose }: { onClose: () => void }) {
   );
 }
 
-export default function IssStation({ onClose }: { onClose: () => void }) {
+interface Props {
+  onClose: () => void;
+  /** The view of the Earth behind, which we fly out of */
+  earth: RefObject<HTMLDivElement | null>;
+  /** Where the station is on that view, in the window */
+  from: () => DOMRect | undefined;
+}
+
+export default function IssStation({ onClose, earth, from }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [flying, setFlying] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<ReturnType<typeof showIss>>(null);
   const [parts, setParts] = useState<IssPart[]>([]);
@@ -78,28 +89,43 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
   const body = useRef<HTMLDivElement>(null);
   const drag = useSheetDrag(panel);
   const closeTrends = useCallback(() => setTrends(false), []);
+  const leave = useCallback(() => (viewer.current ? viewer.current.leave() : onClose()), [onClose]);
+  const left = useRef(onClose);
+  useEffect(() => { left.current = onClose; });
 
   useEffect(() => {
+    const view = earth.current!;
+    const stage = canvas.current!;
+    const flight = flyIn(view, box.current!, stage, from());
+    const onFlight = (away: number) => {
+      if (flight.move(away)) setFlying(away > 0.02);
+    };
     try {
-      const v = showIss(canvas.current!, setPart, setParts);
+      const v = showIss(stage, setPart, setParts, { onFlight, onLeft: () => left.current() });
       viewer.current = v;
-      return () => { viewer.current = null; v.dispose(); };
+      return () => {
+        viewer.current = null;
+        v.dispose();
+        flight.end();
+      };
     } catch {
-      queueMicrotask(() => setFailed(true));
+      view.style.visibility = 'hidden';
+      queueMicrotask(() => { setFailed(true); setFlying(false); });
+      return () => { view.style.visibility = ''; };
     }
-  }, []);
+  }, [earth, from]);
   useEffect(() => viewer.current?.showShips(ships), [ships]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
       if (trends) setTrends(false);
-      else if (open) setOpen(false);
-      else onClose();
+      else if (open && !flying) setOpen(false);
+      else leave();
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [onClose, open, trends]);
+  }, [leave, open, trends, flying]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab]);
   useEffect(() => { if (tab && tab !== 'sources') explorer.recordFound(`tab:iss:${tab}`); }, [tab]);
 
@@ -115,10 +141,10 @@ export default function IssStation({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className={`space-ledger-box iss-box${open ? ' with-ledger' : ''}`}>
+    <div ref={box} className={`space-ledger-box iss-box${open ? ' with-ledger' : ''}${flying ? ' flying' : ''}${failed ? ' failed' : ''}`}>
       <div className="iss-stage">
         {failed ? <p className="iss-failed">This device can’t draw the 3D model.</p> : <canvas ref={canvas} aria-label="3D model of the station. Drag to turn it, zoom, tap a part" />}
-        <button className="iss-btn iss-back" onClick={onClose}>
+        <button className="iss-btn iss-back" onClick={leave}>
           <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back to Earth
         </button>
         {!failed && !parts.length && <p className="iss-wait">Fetching…</p>}

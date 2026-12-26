@@ -94,6 +94,12 @@ export class Flight {
    * `homeward` says it is aimed at the Sun from close by. `onZoom` tells the camera there how the closeness changed
    */
   homeward: () => boolean = () => true;
+  /** A zoom in at the Earth that is aimed at something with a view of its own goes there, and says so */
+  dive: (x: number, y: number) => boolean = () => false;
+  private mayDive = false;
+  /** Away in such a view: zooms are its business. And after it, the rest of that same zoom is nobody's */
+  private docked = false;
+  private muted = false;
   onZoom: (was: number, now: number) => void = () => {};
   onTake: () => void = () => {};
   onSlide: (x: number, y: number, dx: number, dy: number) => void = () => {};
@@ -167,8 +173,11 @@ export class Flight {
 
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
-    if (this.failed || this.swallowed || this.eclipsed || !d) return;
+    if (this.failed || this.swallowed || this.eclipsed || this.docked || !d) return;
     if (performance.now() - this.pushed > PAUSE_MS) {
+      this.muted = false;
+      // Only a new zoom, from rest: never the one that got us to the Earth
+      this.mayDive = !this.heading && Math.abs(this.goal - 1) < 0.03 && Math.abs(this.t - 1) < 0.05;
       this.drawnBack = false;
       this.carried = false;
       // Never on the zoom that got us there: only a new one, once all but arrived
@@ -176,7 +185,13 @@ export class Flight {
       if (this.beyond) this.goal = FAR;
     }
     this.pushed = performance.now();
+    if (this.muted) return;
     this.pointer = d < 0 ? { x, y } : null;
+    if (d < 0 && this.mayDive && this.dive(x, y)) {
+      this.mayDive = false;
+      this.idle = 0;
+      return;
+    }
     if (this.beyond && (d > 0 || this.past > 0)) {
       this.idle = 0;
       this.leaving = d > 0;
@@ -203,6 +218,14 @@ export class Flight {
     this.goal = Math.max(d < 0 && this.stopsHere ? 4 : this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
     if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
     else if (this.goal < TURN_BACK) this.heading = 'home';
+  }
+
+  dock(on: boolean) {
+    if (this.docked && !on) {
+      this.muted = true;
+      this.pushed = performance.now();
+    }
+    this.docked = on;
   }
 
   /** From the ending, back to the oldest light, which grows out of the dark again */
