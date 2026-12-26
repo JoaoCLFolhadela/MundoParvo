@@ -65,13 +65,9 @@ A timeline slider (e.g. by century) that changes the map to show that era:
 Open questions: where to get historical borders (e.g. open historical-boundaries datasets),
 and how far back to go.
 
-## Map modes
-Done in God mode (`src/data/mapModes.ts`). Per-layer colour scales started (`ramp` on a map mode:
-green forest, blue rainfall). Next: diverging scale for growth, and the ledger's own figures for charted countries.
-
-Picture layers (finer than one colour per country): "Where people live" is done
-(`src/data/density.ts`, `npm run density`). Candidates next: night lights, terrain and rivers,
-languages, religions, climate zones, historical empires.
+## More picture layers
+Finer than one colour per country (as "Where people live" is): terrain and rivers, languages, climate zones,
+historical empires, a rainfall map. Also a diverging colour scale for growth.
 
 ## Wealth per adult (Economy tab + map mode)
 GDP per capita is what a country makes in a year. Wealth is what people own (homes, savings,
@@ -85,27 +81,11 @@ Open questions: which category tab it lives in (People or Culture), how "famous"
 (e.g. Wikipedia page views or number of language editions, as in MIT's Pantheon dataset),
 and whether the map shows one name per country or pins at birthplaces with a short card on hover.
 
-## Rain layer (God mode)
-Done: Land › Rainfall (World Bank long-term average, mm a year). Next: a finer picture layer
-(rainfall map), alongside the climate zones candidate.
+## Economic centre extras (God mode)
+Play the line as an animation (could share the slider with "History as eras") and add a population centre line.
 
-## World economic centre of gravity (God mode)
-Done: Economy › Economic centre, a line with a dot per date from AD 1 to today and a card for each
-(`scripts/fetch-econ-centre.mjs`, card texts in `src/data/econCentreNotes.json`). Still possible:
-play it as an animation (could share the slider with "History as eras") and add a population centre line.
-
-## Military layers: nuclear detonations and fortresses (God mode)
-Done as pins (Military › Nuclear blasts, Fortresses in `src/data/landmarks.ts`). Still to do: the per-country
-test count as a map colour, and every single test rather than the main sites. Original plan:
-- Nuclear detonations: every nuclear explosion, real (Hiroshima, Nagasaki) and tests, as pins
-  at their sites, with country, year and yield on hover. Per-country count as the map colour.
-- Historical fortresses and castles: pins for famous forts and castles, with a short card
-  (built, by whom, still standing or ruin).
-
-## Palaces layer (Culture tab)
-Done as pins (Culture › Palaces), with a fortress and a palace for nearly every European and Asian country. Original plan: pins for famous royal and historical palaces in each country, with a short card on hover.
-Could share pins and cards with the fortresses layer (and reuse heritage site visitor counts
-where we have them).
+## Nuclear detonations, further (God mode)
+The per-country test count as a map colour, and every single test with year and yield rather than the main sites.
 
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.
