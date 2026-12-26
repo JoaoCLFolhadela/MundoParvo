@@ -110,7 +110,7 @@ export const population: StatSection[] = [
         source: UN_STOCK,
       },
       {
-        label: 'Largest foreign group', value: 'Croatia, 33% of migrants', year: '2024', confidence: 'computed',
+        label: 'Largest foreign group', value: 'Croatia, 33%', year: '2024', confidence: 'computed',
         note: 'Croatia 33.2% (about 11,300 people), Serbia 28% (about 9,600), Montenegro 12% (about 4,100), of the migrant stock. Work-permit holders add Türkiye and China.',
         source: UN_STOCK,
       },

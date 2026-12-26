@@ -96,7 +96,7 @@ export const population: StatSection[] = [
       stats: [
         { label: 'Foreign residents', value: '9.6%', year: '2021', confidence: 'official', note: 'Share of residents with a non-UK nationality in the 2021/22 censuses. For England and Wales the Migration Observatory estimates 14.4% in 2024, up from 11.5% in 2021, after the post-Brexit surge in arrivals.', source: MIGOBS },
         { label: 'Born abroad', value: '13.1 M (19%)', year: '2024', confidence: 'official', note: 'Provisional ONS estimate for 30 June 2024; 70% were born outside the EU. The 2021/22 censuses counted 10.7 million (16%).', source: MIGOBS },
-        { label: 'Largest foreign group', value: 'India-born, 9% of migrants', year: '2021', confidence: 'official', note: 'By country of birth in the 2021/22 censuses: India 9%, Poland 8%, Pakistan 6%, Romania 5%, Ireland 4% of all foreign-born residents, together about a third. The list below follows the same ranking.', source: MIGOBS },
+        { label: 'Largest foreign group', value: 'India, 9%', year: '2021', confidence: 'official', note: 'By country of birth in the 2021/22 censuses: India 9%, Poland 8%, Pakistan 6%, Romania 5%, Ireland 4% of all foreign-born residents, together about a third. The list below follows the same ranking.', source: MIGOBS },
       ],
       items: [
         { name: 'India', detail: 'About 9% of the foreign-born (2021/22 census)' },

@@ -16,7 +16,7 @@ export const culture: Culture = {
       stats: [
         {
           label: 'Languages',
-          value: 'English; Welsh, Scottish Gaelic, Scots, Irish, Cornish, Ulster Scots',
+          value: 'English, Welsh',
           note: 'English is the de facto language everywhere. Welsh is an official language in Wales, with about one in five people speaking it. Under the European Charter for Regional or Minority Languages (ratified 2001) the UK protects Welsh, Scottish Gaelic, Irish, Scots, Ulster Scots and Cornish. British Sign Language was recognised in law in 2022.',
           confidence: 'official',
           source: { name: 'Council of Europe, European Charter for Regional or Minority Languages: United Kingdom', url: 'https://www.coe.int/en/web/european-charter-regional-or-minority-languages/united-kingdom' },

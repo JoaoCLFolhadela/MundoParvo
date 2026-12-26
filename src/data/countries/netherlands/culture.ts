@@ -15,7 +15,7 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Dutch; Frisian, Low Saxon, Limburgish',
+        value: 'Dutch, Frisian',
         note: 'Dutch is the national language; Frisian is official in Friesland. Low Saxon, Limburgish, Romani and Yiddish have protected status. On the Caribbean islands, English (Saba, Sint Eustatius) and Papiamento (Bonaire) are recognised too.',
         confidence: 'official',
         source: { name: 'CIA World Factbook (final edition, Jan 2026), Netherlands', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json' },

@@ -121,7 +121,7 @@ export const population: StatSection[] = [
     stats: [
       {
         label: 'Foreign residents',
-        value: '48,000 temporary residents',
+        value: '48,000',
         year: '2026',
         confidence: 'estimate',
         note: 'Foreigners living on temporary permits, down from nearly 189,000 before the full-scale invasion (State Migration Service via Komersant). Holders of permanent residence are counted separately and not totalled here.',
@@ -137,7 +137,7 @@ export const population: StatSection[] = [
       },
       {
         label: 'Largest foreign group',
-        value: 'Russian citizens, 155,233',
+        value: 'Russians, 155,233',
         year: '2026',
         confidence: 'official',
         note: 'State Migration Service count on 30 April 2026: 154,333 with permanent and 900 with temporary residence. Other nationalities were not published in the same release.',

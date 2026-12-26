@@ -21,8 +21,8 @@ export const culture: Culture = {
       },
       {
         label: 'National day',
-        value: '23 June, Grand Duke’s official birthday',
-        note: 'Celebrated since 1961 with a torchlight procession on the eve, a Te Deum and a military parade. The reigning Grand Duke’s real birthday is not the date.',
+        value: '23 June',
+        note: 'The Grand Duke’s official birthday, not the real one, celebrated since 1961 with a torchlight procession on the eve, a Te Deum and a military parade.',
         confidence: 'official',
       },
       {

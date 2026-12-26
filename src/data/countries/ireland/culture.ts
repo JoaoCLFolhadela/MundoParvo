@@ -15,8 +15,8 @@ export const culture: Culture = {
     stats: [
       {
         label: 'Languages',
-        value: 'Irish and English (both official); Shelta, Ulster-Scots',
-        note: 'Irish is the first official and national language by the Constitution, yet English is spoken by almost everyone. The Factbook says about 37.7% of people speak Irish, mostly as a second language; only a small share use it daily, in Gaeltacht areas of the west and south-west. Travellers speak Shelta (Cant).',
+        value: 'Irish, English',
+        note: 'Irish is the first official and national language by the Constitution, yet English is spoken by almost everyone. The Factbook says about 37.7% of people speak Irish, mostly as a second language; only a small share use it daily, in Gaeltacht areas of the west and south-west. Travellers speak Shelta (Cant). Ulster-Scots is also spoken.',
         confidence: 'official',
         source: { name: 'Constitution of Ireland, Article 8', url: 'https://www.irishstatutebook.ie/eli/cons/en/html' },
       },
