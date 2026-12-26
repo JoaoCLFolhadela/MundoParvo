@@ -68,6 +68,15 @@ export class Flight {
   private close = 0;
   private lens = 0;
   private closeAt = 0;
+  /** Flying in by itself, which takes its time */
+  private gliding = false;
+  /** Asked to fly in, so `room` need not be aimed at anything */
+  diving = false;
+  /** Zoomed on into the black hole until it took us */
+  swallowed = false;
+  /** When the bottom of the dive was reached, and how far past it the zoom has been pushed since */
+  private reached = 0;
+  private past = 0;
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -81,19 +90,41 @@ export class Flight {
 
   /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
   private look(by: number) {
+    if (this.swallowed) return true;
+    // At the black hole there is nowhere further in: going on anyway, on purpose, falls in
+    if (this.closeAt === 3 && this.close > Math.log(10) && this.close > this.room(3) - 0.001 && by > 0) {
+      if (performance.now() - this.reached > 700) this.past += by;
+      this.swallowed = this.past > 2.8;
+      return true;
+    }
+    this.past = 0;
+    this.gliding = false;
     // All but arrived counts as resting there
     const stop = Math.round(this.goal) - 1;
-    if (stop < 0 || stop > 2 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
+    if (stop < 0 || stop > 3 || this.heading || Math.abs(this.goal - 1 - stop) > 0.03 || Math.abs(this.goal - this.t) > 0.05) return false;
     const here = this.closeAt === stop ? this.close : 0;
     const max = by > 0 ? this.room(stop) : here;
     if (by > 0 ? here > max - 0.001 : here <= 0) return false;
     if (this.closeAt !== stop) this.lens = 0;
     this.closeAt = stop;
     this.close = Math.max(0, Math.min(max, here + by));
+    if (stop === 3 && by > 0 && this.close >= max) this.reached = performance.now();
     this.goal = stop + 1;
     this.aim = null;
     this.pace = 0;
     return true;
+  }
+
+  /** All the way into what there is to see at the stop we rest at */
+  dive() {
+    this.diving = true;
+    if (this.look(1e-6)) {
+      this.close = this.room(this.closeAt);
+      this.gliding = true;
+      // Not there until the glide is over
+      this.reached = performance.now() + 2500;
+    }
+    this.diving = false;
   }
 
   get active() {
@@ -102,10 +133,11 @@ export class Flight {
 
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
-    if (this.failed || !d) return;
+    if (this.failed || this.swallowed || !d) return;
     this.pushed = performance.now();
     this.pointer = d < 0 ? { x, y } : null;
-    if (this.look(-d * LENS_GAIN)) {
+    // The galaxy has much further to go, so each pinch carries twice as far there
+    if (this.look(-d * LENS_GAIN * (Math.round(this.goal) === 4 ? 2 : 1))) {
       this.idle = 0;
       return;
     }
@@ -142,7 +174,7 @@ export class Flight {
   step(by: 1 | -1) {
     this.pointer = null;
     // Two presses from the usual view to the closest
-    const stop = Math.max(0, Math.min(2, Math.round(this.goal) - 1));
+    const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
     if (this.look((-by * this.room(stop)) / 2)) return;
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
@@ -207,7 +239,7 @@ export class Flight {
       this.goal += Math.max(-step, Math.min(step, this.wanted - this.goal));
     }
 
-    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / 90));
+    this.lens += (this.close - this.lens) * (this.still ? 1 : 1 - Math.exp(-dt / (this.gliding ? 800 : 90)));
     if (Math.abs(this.t - 1 - this.closeAt) >= 1) this.close = this.lens = 0;
 
     if (this.still && this.heading) this.goal = this.t = this.heading === 'out' ? 1 : 0;
