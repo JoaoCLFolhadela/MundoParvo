@@ -258,18 +258,27 @@ float noise(vec3 p) {
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
     mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
-/* The gas is combed into fine bright lines that follow its turning, of every width: how bright it is depends mostly on
- * how far out, and only gently on where round the circle, so that each line is a long arc that fades in and out */
-float arcs(float q, float a, float age, float which) {
-  float turned = a - age * 2.2 / pow(q, 1.5) + which * 2.4;
-  return noise(vec3(cos(turned) * 1.3, sin(turned) * 1.3, q * 2.3 + which * 9.0));
+/* The gas is combed into fine lines that follow its turning, of every width: these stand still, as a ring looks the same
+ * however it turns. What shows the movement is the light that runs along them: bright streaks going round, faster further in */
+/* Where the bending squeezes the gas together, lines finer than a pixel would break up into jagged patterns: they melt into
+ * their average instead. blur is how much of the disc one pixel spans there */
+float melt(vec3 p, float blur) { return mix(noise(p), 0.5, smoothstep(0.45, 1.1, blur)); }
+float lines(float q, float blur) {
+  return melt(vec3(q * 2.1, 3.0, 1.0), blur * 2.1) * 0.3 + melt(vec3(q * 5.3, 7.0, 2.0), blur * 5.3) * 0.4 + melt(vec3(q * 11.0, 1.0, 5.0), blur * 11.0) * 0.3;
 }
-float gas(float q, float a) {
-  float one = fract(seconds / 9.0), two = fract(seconds / 9.0 + 0.5);
+/* x is long soft arcs, y short keen streaks */
+vec2 runners(float q, float a, float age, float which, float blur, float swing) {
+  float turned = a - age * 5.5 / pow(q, 1.5) + which * 2.4;
+  vec2 round = vec2(cos(turned), sin(turned));
+  return vec2(melt(vec3(round * 1.4, q * 2.3 + which * 9.0), max(blur * 2.3, swing * 1.4)), melt(vec3(round * 2.6, q * 9.0 + which * 17.0), max(blur * 9.0, swing * 2.6)));
+}
+/* Left to go on, the faster inside would wind the streaks up ever finer, so two lots take turns, each starting afresh
+ * while it is out of sight */
+vec2 running(float q, float a, float blur, float swing) {
+  float one = fract(seconds / 6.0), two = fract(seconds / 6.0 + 0.5);
   float share = abs(one * 2.0 - 1.0);
-  float along = mix(arcs(q, a, one * 9.0 - 2.0, 0.0), arcs(q, a, two * 9.0 - 2.0, 1.0), share);
-  float lines = noise(vec3(q * 2.1, 3.0, 1.0)) * 0.3 + noise(vec3(q * 5.3, 7.0, 2.0)) * 0.4 + noise(vec3(q * 11.0, 1.0, 5.0)) * 0.3;
-  return lines + (along - 0.5) * 0.55;
+  vec2 first = runners(q, a, one * 6.0 - 3.0, 0.0, blur, swing), second = runners(q, a, two * 6.0 - 3.0, 1.0, blur, swing);
+  return vec2(mix(first.x, second.x, share), max(smoothstep(0.62, 0.86, first.y) * (1.0 - share), smoothstep(0.62, 0.86, second.y) * share));
 }
 /* The stars behind, seen along a direction: crowded, as they are in the middle of a galaxy */
 vec3 sky(vec3 d) {
@@ -304,34 +313,49 @@ void main() {
   vec3 lit = vec3(0.0);
   float clear = 1.0;
   bool gone = false;
+  // Where the ray goes through the flat ring of hot gas, up to three times, and how squarely that gas comes towards us
+  vec3 hits[3] = vec3[3](vec3(0.0), vec3(0.0), vec3(0.0));
+  int n = 0;
   for (int i = 0; i < 230; i++) {
-    float r2 = dot(p, p);
-    float r = sqrt(r2);
+    float r = length(p);
     if (r < 1.0) { gone = true; break; }
     if (r > EDGE + 1.0 && dot(p, v) > 0.0) break;
     float step = clamp((r - 0.9) * 0.09, 0.025, 2.0);
-    v -= 1.5 * h2 * p / (r2 * r2 * r) * step;
-    vec3 next = p + v * step;
-    if (p.z * next.z < 0.0) {
-      // Through the flat ring of hot gas
+    // Half the way, the bend as it is there, then the other half: neighbouring rays stay in step with each other
+    vec3 mid = p + v * step * 0.5;
+    float m2 = dot(mid, mid);
+    v -= 1.5 * h2 * mid / (m2 * m2 * sqrt(m2)) * step;
+    vec3 next = mid + v * step * 0.5;
+    if (p.z * next.z < 0.0 && n < 3) {
       vec3 hit = mix(p, next, p.z / (p.z - next.z));
-      float q = length(hit.xy);
-      if (q > 2.6 && q < 12.0) {
-        float line = smoothstep(0.34, 0.7, gas(q, atan(hit.y, hit.x)));
-        float reach = smoothstep(2.6, 2.75, q) * smoothstep(12.0, 6.0, q);
-        float body = reach * (0.12 + 0.88 * line);
-        vec3 hot = mix(vec3(0.95, 0.3, 0.05), vec3(1.0, 0.64, 0.26), smoothstep(8.5, 5.0, q));
-        hot = mix(hot, vec3(1.0, 0.94, 0.82), smoothstep(5.4, 2.9, q));
-        // The side coming towards us is brighter
-        vec3 flow = vec3(-hit.y, hit.x, 0.0) / q;
-        float coming = 1.0 + 0.55 * dot(flow, -normalize(v)) * sqrt(3.0 / q);
-        // A keen bright rim where the gas ends on the inside
-        float rim = exp(-pow((q - 2.85) / 0.12, 2.0));
-        lit += clear * hot * (body * (0.55 + line * 1.1) + rim * 0.9) * coming * coming * 1.2;
-        clear *= 1.0 - min(0.92, body + rim * 0.5);
-      }
+      vec3 at = vec3(hit.xy, dot(vec3(-hit.y, hit.x, 0.0), -normalize(v)) / length(hit.xy));
+      if (n == 0) hits[0] = at; else if (n == 1) hits[1] = at; else hits[2] = at;
+      n++;
     }
     p = next;
+  }
+  // The gas is painted afterwards, when it can be told how far apart neighbouring pixels landed on it
+  for (int i = 0; i < 3; i++) {
+    vec3 hit = hits[i];
+    float q = length(hit.xy);
+    float blur = fwidth(q);
+    float swing = length(fwidth(hit.xy / max(q, 0.01)));
+    if (q <= 2.6 || q >= 12.0) continue;
+    vec2 run = running(q, atan(hit.y, hit.x), blur, swing);
+    float line = smoothstep(0.34, 0.7, lines(q, blur) + (run.x - 0.5) * 0.6);
+    float reach = smoothstep(2.6, 2.75 + blur, q) * smoothstep(12.0, 6.0, q);
+    float body = reach * (0.12 + 0.88 * line);
+    vec3 hot = mix(vec3(0.95, 0.3, 0.05), vec3(1.0, 0.64, 0.26), smoothstep(8.5, 5.0, q));
+    hot = mix(hot, vec3(1.0, 0.94, 0.82), smoothstep(5.4, 2.9, q));
+    // The side coming towards us is brighter
+    float coming = 1.0 + 0.55 * hit.z * sqrt(3.0 / q);
+    // A keen bright rim where the gas ends on the inside
+    float wide = max(0.12, blur);
+    float rim = exp(-pow((q - 2.85) / wide, 2.0)) * 0.12 / wide;
+    // The last time round is a hair-thin ring already drawn below: only a breath of it here
+    float share = i == 2 ? 0.25 : 1.0;
+    lit += share * clear * mix(hot, vec3(1.0, 0.9, 0.7), run.y * 0.55) * (body * (0.2 + line * 0.5) + reach * run.y * 2.6 + rim * (0.6 + run.x * 0.6)) * coming * coming * 1.2;
+    clear *= 1.0 - share * min(0.92, body + rim * 0.5 + reach * run.y * 0.5);
   }
   if (!gone) {
     lit += clear * behind * sky(normalize(v));
