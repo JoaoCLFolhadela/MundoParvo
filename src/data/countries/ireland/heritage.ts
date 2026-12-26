@@ -45,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Skellig_Michael03(js).jpg'),
       detail: 'A rocky island 12 km off the Kerry coast with a monastery of beehive stone huts built from the 7th century. Landings are capped each season to protect it.',
       wiki: 'https://en.wikipedia.org/wiki/Skellig_Michael',
+      visitors: { count: 15762, year: '2024', confidence: 'official', source: { name: 'Office of Public Works, via Radio Kerry', url: 'https://www.radiokerry.ie/news/over-600000-visited-opw-sites-in-kerry-in-2024-465486' } },
     },
     {
       name: 'Rock of Cashel',
@@ -76,6 +77,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Hill_of_Tara_panoramic_view.jpg'),
       detail: 'The ancient ritual seat of the High Kings of Ireland, with earthworks, the Lia Fáil stone and passage tombs. Part of the tentative "Royal Sites of Ireland".',
       wiki: 'https://en.wikipedia.org/wiki/Hill_of_Tara',
+      visitors: { count: 170000, qualifier: 'about', year: '2025', confidence: 'computed', covers: 'average of two years', source: { name: 'Office of Public Works, via Drogheda Life', url: 'https://droghedalife.com/more-than-1-7-million-visitors-flocked-to-meath-heritage-sites-over-two-years/' } },
     },
   ],
 };

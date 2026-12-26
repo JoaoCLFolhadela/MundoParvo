@@ -34,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('StGallen_asv2022-10_Fürstabtei_img1.jpg'),
       detail: 'A Carolingian monastery founded in 719, with a baroque cathedral and the Abbey Library with manuscripts a thousand years old, including the 9th-century St Gall plan.',
       wiki: 'https://en.wikipedia.org/wiki/Abbey_of_Saint_Gall',
+      visitors: { count: 196229, year: '2025', confidence: 'official', covers: 'the library', source: { name: 'Abbey Library of St Gall, annual report 2025', url: 'https://stiftsbezirk.ch/userdata/Stiftsbibliothek/Freundeskreis/jahresbericht-2025-.pdf' } },
     },
     {
       name: 'Three Castles of Bellinzona',
@@ -44,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Town_and_Castelgrande_castle_of_Bellinzona.jpg'),
       detail: 'Castelgrande, Montebello and Sasso Corbaro, joined by walls across the valley floor, which guarded the Alpine passes to the north.',
       wiki: 'https://en.wikipedia.org/wiki/Bellinzona',
+      visitors: { count: 120000, qualifier: 'about', year: '2025', confidence: 'computed', source: { name: 'City of Bellinzona, via RSI', url: 'https://www.rsi.ch/info/ticino-grigioni-e-insubria/Fortezza-di-Bellinzona-richiesto-un-credito-di-circa-20-milioni--3293780.html' } },
     },
     {
       name: 'Swiss Alps Jungfrau-Aletsch',

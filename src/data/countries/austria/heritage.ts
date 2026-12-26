@@ -55,6 +55,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Hallstatt_-_Zentrum_.JPG'),
       detail: 'A lakeside village on a mountain shelf, where salt has been mined for some 7,000 years. The Iron Age "Hallstatt culture" is named after it.',
       wiki: 'https://en.wikipedia.org/wiki/Hallstatt',
+      visitors: { count: 1200000, qualifier: 'about', year: '2025', confidence: 'official', covers: 'day visitors to Hallstatt', source: { name: 'Mayor of Hallstatt, via ORF', url: 'https://ooe.orf.at/stories/3335064/' } },
     },
     {
       name: 'Wachau Cultural Landscape',

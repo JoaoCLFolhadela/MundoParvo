@@ -34,6 +34,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Hauenguano.jpg'),
       detail: 'The best-preserved wooden town in the Nordic countries, with about 600 buildings in a medieval street plan from the 15th century and a Franciscan church. Rauma is also known for its bobbin lace and its own dialect.',
       wiki: 'https://en.wikipedia.org/wiki/Old_Rauma',
+      visitors: { count: 500000, qualifier: 'about', year: '2022', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'Petäjävesi Old Church',
@@ -44,6 +45,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Petäjävesi Old Church 2018.jpg'),
       detail: 'A log church built in 1763-1764 on the pattern of a Greek cross, mixing Lutheran plan with Karelian log-building craft and baroque decoration. It was built by the local peasant-carpenters Jaakko and Erkki Leppänen.',
       wiki: 'https://en.wikipedia.org/wiki/Pet%C3%A4j%C3%A4vesi_Old_Church',
+      visitors: { count: 11000, qualifier: 'about', year: '2022', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'Verla Groundwood and Board Mill',
@@ -64,6 +66,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Sammallahdenmäki Bronze age burial site Huilu Long ruin.jpg'),
       detail: 'Thirty-six granite burial cairns from about 1500 to 500 BC, the best surviving group of Bronze Age graves in Finland. The site stands on a former coastline that has since risen from the sea.',
       wiki: 'https://en.wikipedia.org/wiki/Sammallahdenm%C3%A4ki',
+      visitors: { count: 11500, qualifier: 'about', year: '2023', confidence: 'official', source: { name: 'Finnish Heritage Agency', url: 'https://museovirasto-craft-assets-production.s3.eu-north-1.amazonaws.com/Meista/Julkaisut/Kestava-matkailu-maailmaperintokohteissa-2023-MV-tulostukseen.pdf' } },
     },
     {
       name: 'High Coast / Kvarken Archipelago',

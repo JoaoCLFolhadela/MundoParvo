@@ -74,6 +74,7 @@ export const heritage: NonNullable<Culture['heritage']> = {
       imagePage: commons('Baščaršija_2014.jpg'),
       detail: 'The Ottoman market quarter of the capital, with the Sebilj fountain, mosques, coppersmiths\' lanes and, within a short walk, a Catholic cathedral, an Orthodox church and a synagogue. Sarajevo has been on the tentative list since 1997.',
       wiki: 'https://en.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija',
+      visitors: { count: 135248, year: '2025', confidence: 'official', covers: 'overnight guests, Stari Grad', source: { name: 'Sarajevo Canton Planning Institute', url: 'https://zpr.ks.gov.ba/sites/zpr.ks.gov.ba/files/2026-06/turizam-ks-2020-2025.pdf' } },
     },
     {
       name: 'Počitelj',
