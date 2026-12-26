@@ -1959,7 +1959,6 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .intro-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; line-height: 1.3; }
 .intro-body > * { flex: none; }
 .intro-lede { margin: 0; text-align: center; font-size: 1.15rem; }
-.intro-hint { margin: 0; text-align: center; text-wrap: balance; font-style: italic; color: var(--ink-soft); }
 .intro-body ul { margin: 0; padding: 0; list-style: none; }
 .intro-body li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 0.8rem; padding: 0.65rem 0; border-top: 1px dotted rgba(90,70,50,0.45); }
 .intro-body li:last-child { border-bottom: 1px dotted rgba(90,70,50,0.45); }

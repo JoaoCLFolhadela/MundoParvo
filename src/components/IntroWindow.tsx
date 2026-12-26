@@ -30,16 +30,15 @@ export function IntroWindow({ onClose }: { onClose: () => void }) {
                 Exploring and solving quizzes raise your standing.
               </div>
             </li>
+            {/* Hints only: space and God mode are for the visitor to find */}
             <li>
-              <LayerIcon id="book" />
+              <LayerIcon id="orbit" />
               <div>
-                <strong>There is much to learn</strong>
-                Trends, trivia and a fact of the day.
+                <strong>There is much to discover</strong>
+                Some wander beyond the Earth. A few are called to Olympus, to see as the gods do.
               </div>
             </li>
           </ul>
-          {/* Hints only: space and God mode are for the visitor to find */}
-          <p className="intro-hint">Some wander beyond the Earth. A few are called to Olympus, to see as the gods do.</p>
           <button className="gold-btn" onClick={onClose} autoFocus>Start exploring</button>
         </div>
       </div>
