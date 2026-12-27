@@ -33,6 +33,8 @@ export interface ExplorerState {
   feats: Record<string, number>;
   /** Quiz rounds finished without a right answer */
   blanks: number;
+  /** Quiz answers got wrong or left to run out, all told */
+  misses: number;
   /** What each perfect quiz round was worth, in the order they were won */
   perfects: number[];
   /** Map pins whose card has been read, as kind:name */
@@ -52,7 +54,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -115,6 +117,9 @@ export const explorer = {
   },
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
+  },
+  recordMiss() {
+    set({ misses: state.misses + 1 });
   },
   recordBlank() {
     set({ blanks: state.blanks + 1 });

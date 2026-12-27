@@ -33,7 +33,7 @@ import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, MEGAREGIONS, type Megaregion } from '../data/density';
 import { faithColours, faithsOf, FAITHS, loadReligion, SHADE_STEPS, type Faith, type ReligionData } from '../data/religion';
 import { explorer, usePinRead } from '../hooks/useExplorer';
-import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, type Landmark, type LandmarkKind } from '../data/landmarks';
+import { faithPinLabel, LANDMARK_LAYERS, LANDMARKS, pinKey, type Landmark, type LandmarkKind } from '../data/landmarks';
 import { useIndicators } from '../hooks/useIndicators';
 import { useFloating } from '../hooks/useFloating';
 import { useHoverOpen } from '../hooks/useHoverOpen';
@@ -2104,13 +2104,6 @@ function RoadCard({ p, x, y, pinned, onClose }: { p: Pilgrimage; x: number; y: n
     </div>
   );
 }
-
-/** Some names are shared (several Presidential Palaces), so those are told apart by place */
-const sharedNames = new Set(LANDMARKS.map((l) => `${l.kind}:${l.name}`).filter((key, i, all) => all.indexOf(key) !== i));
-const pinKey = (l: Landmark) => {
-  const key = `${l.kind}:${l.name}`;
-  return sharedNames.has(key) ? `${key}:${l.where}` : key;
-};
 
 /** A landmark's story card, beside its pin. */
 function LandmarkCard({ l, x, y, pinned, onClose }: { l: Landmark; x: number; y: number; pinned: boolean; onClose: () => void }) {

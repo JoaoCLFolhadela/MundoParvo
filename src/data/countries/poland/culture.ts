@@ -7,6 +7,8 @@ import pierogi from './dishes/pierogi.jpg';
 import sernik from './dishes/sernik.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkKompot from './drinks/kompot.jpg';
+import drinkZubrowka from './drinks/zubrowka.jpg';
+import drinkKrupnik from './drinks/krupnik.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Poland', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/pl.json' };
 
@@ -50,8 +52,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Sernik', detail: 'Polish cheesecake made with twaróg curd cheese, baked rather than set, often with raisins, orange peel or a crumbly shortcrust base; the Kraków version adds a lattice top', image: sernik, imageCredit: 'Jacek Halicki, CC BY-SA 4.0' },
     ],
     drinks: [
-      { name: 'Żubrówka', kind: 'Spirit', detail: 'Vodka flavoured with bison grass, each bottle with one blade inside' },
-      { name: 'Krupnik', kind: 'Liqueur', detail: 'Honey and spice liqueur, drunk warm in winter' },
+      { name: 'Żubrówka', kind: 'Spirit', detail: 'Vodka flavoured with bison grass, each bottle with one blade inside', imageCredit: 'DorotaBiała, CC0', image: drinkZubrowka },
+      { name: 'Krupnik', kind: 'Liqueur', detail: 'Honey and spice liqueur, drunk warm in winter', imageCredit: 'Jacek Halicki, CC BY-SA 4.0', image: drinkKrupnik },
       { name: 'Kompot', kind: 'Soft drink', detail: 'Home-boiled fruit drink served with Sunday lunch', image: drinkKompot, imageCredit: 'Biso, CC BY 3.0' },
     ],
   },

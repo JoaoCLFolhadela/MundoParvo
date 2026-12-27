@@ -8,6 +8,7 @@ import medovik from './dishes/medovik.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkTea from './drinks/tea.jpg';
 import drinkMors from './drinks/mors.jpg';
+import drinkVodka from './drinks/vodka.jpg';
 
 const UNESCO = { name: 'UNESCO World Heritage Centre', url: 'https://whc.unesco.org/en/statesparties/ru' };
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Russia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json' };
@@ -52,7 +53,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Medovik', detail: 'Russian honey cake of thin honey-flavoured layers sandwiched with sour cream or condensed-milk cream and left to soften overnight; a classic of birthdays and tea tables', image: medovik, imageCredit: 'Edinburgh blog, CC BY 2.0' },
     ],
     drinks: [
-      { name: 'Vodka', kind: 'Spirit', detail: 'Drunk neat and cold, always with a toast and food' },
+      { name: 'Vodka', kind: 'Spirit', detail: 'Drunk neat and cold, always with a toast and food', imageCredit: 'kallerna, CC BY-SA 3.0', image: drinkVodka },
       { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon', image: drinkTea, imageCredit: 'Boris Kustodiev, Public domain' },
       { name: 'Mors', kind: 'Soft drink', detail: 'Berry drink of lingonberry or cranberry', image: drinkMors, imageCredit: 'Schekinov Alexey Victorovich, CC BY-SA 3.0' },
     ],

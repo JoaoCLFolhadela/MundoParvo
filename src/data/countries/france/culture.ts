@@ -8,6 +8,7 @@ import brulee from './dishes/creme-brulee.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkChampagne from './drinks/champagne.jpg';
 import drinkCognac from './drinks/cognac.jpg';
+import drinkBordeaux from './drinks/bordeaux.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -44,12 +45,12 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Soupe à l’oignon gratinée', detail: 'Onions slowly browned in butter, simmered in beef stock and topped with a toasted slice of bread and melted Gruyère; the classic late-night soup of the old Paris market of Les Halles', image: soupe, imageCredit: 'Arnaud 25, CC BY-SA 4.0, via Wikimedia Commons' },
-      { course: 'main', name: 'Bœuf bourguignon', detail: 'Beef braised for hours in red Burgundy wine with bacon, pearl onions and mushrooms, served with potatoes or noodles; a pillar of regional home cooking', image: bourguignon, imageCredit: 'Arnaud 25, CC BY-SA 3.0' },
+      { course: 'main', name: 'Bœuf bourguignon', detail: 'Beef braised for hours in red Burgundy wine with bacon, pearl onions and mushrooms, served with potatoes or noodles; a pillar of regional home cooking', image: bourguignon, imageCredit: 'balise42, CC BY-SA 2.0' },
       { course: 'dessert', name: 'Crème brûlée', detail: 'A chilled vanilla custard under a thin crust of caramelised sugar, cracked with the spoon', image: brulee, imageCredit: 'Anagoria, CC BY 3.0, via Wikimedia Commons' },
     ],
     drinks: [
       { name: 'Champagne', kind: 'Wine', detail: 'Sparkling wine made only in Champagne, the drink of celebrations everywhere', image: drinkChampagne, imageCredit: 'bgvjpe, CC BY 2.0' },
-      { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux' },
+      { name: 'Bordeaux', kind: 'Wine', detail: 'Red blends from the Gironde, home of the most famous châteaux', imageCredit: 'Tomas e, CC BY-SA 3.0', image: drinkBordeaux },
       { name: 'Cognac', kind: 'Spirit', detail: 'Double-distilled brandy from Charente, aged years in oak', image: drinkCognac, imageCredit: 'Didier Descouens, CC BY-SA 3.0' },
     ],
   },

@@ -6,6 +6,9 @@ import byrek from './dishes/byrek.jpg';
 import flia from './dishes/flia.jpg';
 import baklava from './dishes/baklava.jpg';
 import boza from './dishes/boza.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkPejaBeer from './drinks/peja-beer.jpg';
+import drinkRahovecWine from './drinks/rahovec-wine.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Kosovo',
@@ -44,8 +47,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Bakllava', detail: 'Layered pastry with walnuts and syrup, a must at weddings and Eid', image: baklava, imageCredit: 'BlerimBalaj, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Peja beer', kind: 'Beer', detail: 'Lager brewed in Peja since 1971' },
-      { name: 'Rahovec wine', kind: 'Wine', detail: 'Reds and whites from the vineyards around Rahovec' },
+      { name: 'Peja beer', kind: 'Beer', detail: 'Lager brewed in Peja since 1971', imageCredit: 'Karelj, CC BY-SA 4.0', image: drinkPejaBeer },
+      { name: 'Rahovec wine', kind: 'Wine', detail: 'Reds and whites from the vineyards around Rahovec', imageCredit: 'Shpat Buzoku, CC BY-SA 3.0', image: drinkRahovecWine },
       { name: 'Boza', kind: 'Soft drink', detail: 'A thick, sweet-sour drink of fermented grain', image: boza, imageCredit: 'FoPen, CC BY-SA 3.0' },
     ],
   },

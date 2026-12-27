@@ -8,6 +8,7 @@ import tulumba from './dishes/tulumba.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkVranec from './drinks/vranec.jpg';
 import drinkSkopsko from './drinks/skopsko.jpg';
+import drinkMastika from './drinks/mastika.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): North Macedonia',
@@ -55,7 +56,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Vranec', kind: 'Wine', detail: 'Dark red from the Tikveš region, the country\'s signature grape', image: drinkVranec, imageCredit: 'User:Agne27, CC BY-SA 3.0' },
-      { name: 'Mastika', kind: 'Spirit', detail: 'Anise spirit from Strumica' },
+      { name: 'Mastika', kind: 'Spirit', detail: 'Anise spirit from Strumica', imageCredit: 'KVM MK, CC BY-SA 4.0', image: drinkMastika },
       { name: 'Skopsko', kind: 'Beer', detail: 'Lager brewed in Skopje since 1924', image: drinkSkopsko, imageCredit: 'Sandor Diego Weijn, CC BY 2.0' },
     ],
   },

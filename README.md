@@ -72,6 +72,12 @@ It does not research anything: hand-written ledger rows, notes, leaders, compani
 map pins stay as they are. The **Refresh data** workflow on GitHub runs it every Monday, or on demand, and
 opens a pull request. Nothing reaches the site until that is merged.
 
+## Photos
+
+`node scripts/fetch-photos.mjs` fetches dish, drink, dress and heritage photos from Wikimedia Commons (free licences
+only) and wires them in; the commands are at the top of the file. Needs ffmpeg. Wikimedia limits cloud machines
+hard, so run it from your own computer.
+
 ## Deploy
 
 Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/pages.yml`).
