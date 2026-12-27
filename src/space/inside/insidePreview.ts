@@ -5,6 +5,6 @@ import type { PlaceId } from './places'
 const viewer = showInside(document.getElementById('view') as HTMLCanvasElement, (location.hash.slice(1) || 'hatch') as PlaceId, {
   onReady: () => (document.title = 'ready'),
   onFailed: () => (document.title = 'failed'),
-  onPlace: () => {}, onFrame: () => {}, onBelow: () => {}, onLeave: () => {},
+  onPlace: () => {}, onRoom: () => {}, onWait: () => {}, onFrame: () => {}, onBelow: () => {}, onLeave: () => {},
 })
 Object.assign(window, { viewer })

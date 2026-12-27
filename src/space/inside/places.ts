@@ -1,82 +1,132 @@
-// Where one can float inside the station, and what there is to ask about. Metres, in the frame of scripts/iss-inside/:
-// x to port, y away from the Earth, z the way the station flies, from Tranquility's hatch to Unity.
+// Where one can float inside the station, how the places hang together, and what there is to ask about.
+// Spots are given in each room's own frame, as in scripts/iss-inside/rooms/: metres along the room from its way in,
+// to the left, and up.
+import { spot, way, type RoomId, type Spot } from './rooms'
 
-export type Spot = [number, number, number]
-export type PlaceId = 'hatch' | 'middle' | 'cupola' | 'glass'
+export type PlaceId =
+  | 'hatch' | 'middle' | 'cupola' | 'glass'
+  | 'unity' | 'destiny' | 'window' | 'harmony' | 'cabin' | 'columbus' | 'kibo' | 'airlock' | 'quest' | 'crewlock' | 'leonardo' | 'beam'
+  | 'zarya' | 'zvezda' | 'post' | 'bunk' | 'poisk' | 'rassvet' | 'nauka' | 'prichal'
 
 interface Place {
+  room: RoomId
   /** The part of the station it is in, by its name in iss.ts */
-  part: 'Tranquility' | 'Cupola'
+  part: string
   at: Spot
-  /** What is straight ahead on arriving, and what is up. In weightlessness that is anyone's choice */
+  /** What is straight ahead on starting here, and what is up. In weightlessness that is anyone's choice */
   ahead: Spot
   up: Spot
-  /** The places in reach, and where the marker that leads there hangs */
-  doors: Partial<Record<PlaceId, Spot>>
-  /** What to steer round on the way */
-  way: Partial<Record<PlaceId, Spot[]>>
-  /** Where zooming out leads. Nowhere: out of the station */
+  /** Always looks that way on arriving; elsewhere one keeps looking the way one came */
+  fixed?: boolean
+  /** What the button that leads here says, when it is not the room's name */
+  words?: string
+  /** What is below the windows is told here */
+  view?: boolean
+  /** Where zooming out leads for someone who started here. Nowhere: out of the station */
   back?: PlaceId
 }
 
+type Three = [number, number, number]
+const place = (room: RoomId, part: string, at: Three, ahead: Three, more: { up?: Three } & Omit<Partial<Place>, 'up'> = {}): Place => ({
+  ...more, room, part, at: spot(room, ...at), ahead: way(room, ...ahead), up: way(room, ...(more.up ?? [0, 0, 1])),
+})
+
 export const PLACES: Record<PlaceId, Place> = {
-  hatch: {
-    part: 'Tranquility', at: [0.95, 0.12, 0], ahead: [1, -0.1, 0], up: [0, 1, 0],
-    doors: { cupola: [4.3, -1.07, 0], middle: [4.3, 0.72, 0] }, way: { cupola: [[2.8, 0.1, 0], [4.05, -0.3, 0], [4.3, -1.1, 0]], middle: [] },
-  },
-  middle: {
-    part: 'Tranquility', at: [3.35, 0.15, 0.1], ahead: [1, -0.42, 0], up: [0, 1, 0],
-    doors: { cupola: [4.3, -1.3, 0], hatch: [0.6, -0.1, 0] }, way: { cupola: [[4.05, -0.25, 0], [4.3, -1.1, 0]], hatch: [] },
-  },
-  cupola: {
-    part: 'Cupola', at: [4.3, -1.86, 0], ahead: [0, -1, 0], up: [0, 0, 1],
-    doors: { middle: [4.3, -1.05, 0], glass: [4.7, -2.62, 0.69] }, way: { middle: [[4.3, -1.1, 0], [4.0, -0.2, 0]], glass: [] }, back: 'middle',
-  },
+  hatch: place('tranquility', 'Tranquility', [0.95, 0, 0.12], [1, 0, -0.1]),
+  middle: place('tranquility', 'Tranquility', [3.35, -0.1, 0.15], [1, 0, -0.42], { fixed: true, words: 'Further in' }),
+  cupola: place('tranquility', 'Cupola', [4.3, 0, -1.86], [0, 0, -1], { up: [0, -1, 0], fixed: true, view: true, back: 'middle', words: 'Into the Cupola' }),
   // Down among the windows, looking ahead to the horizon
-  glass: {
-    part: 'Cupola', at: [4.14, -2.44, -0.28], ahead: [0.5, -0.3, 0.866], up: [0, 1, 0],
-    doors: { cupola: [4.05, -1.7, -0.5] }, way: { cupola: [] }, back: 'cupola',
-  },
+  glass: place('tranquility', 'Cupola', [4.14, 0.28, -2.44], [0.5, -0.866, -0.3], { fixed: true, view: true, back: 'cupola', words: 'See the horizon' }),
+  unity: place('unity', 'Unity', [3.4, 0, 0.12], [-1, 0, -0.12]),
+  destiny: place('destiny', 'Destiny', [4.0, 0, 0.12], [1, 0, -0.06]),
+  window: place('destiny', 'Destiny', [5.045, 0, -1.0], [0, 0, -1], { up: [1, 0, 0], fixed: true, view: true, back: 'destiny', words: 'Window' }),
+  harmony: place('harmony', 'Harmony', [3.5, 0, 0.1], [-1, 0, 0]),
+  cabin: place('harmony', 'Harmony', [1.42, 1.02, 0.18], [0, 1, -0.05], { fixed: true, back: 'harmony', words: 'Into a bedroom' }),
+  columbus: place('columbus', 'Columbus', [2.0, 0, 0.12], [1, 0, -0.04]),
+  kibo: place('kibo', 'Kibo', [4.6, 0, 0.12], [1, 0, -0.03]),
+  airlock: place('kibo', 'Kibo', [9.15, 0, 0.2], [1, 0, -0.02], { fixed: true, view: true, back: 'kibo', words: 'To the airlock' }),
+  quest: place('quest', 'Quest', [1.5, 0, 0.1], [1, 0, 0]),
+  crewlock: place('quest', 'Quest', [4.6, 0, 0], [-1, 0, 0], { back: 'quest', words: 'Crew lock' }),
+  leonardo: place('leonardo', 'Leonardo', [1.6, 0, 0.1], [1, 0, 0]),
+  beam: place('beam', 'BEAM', [1.3, 0, 0], [1, 0, 0]),
+  zarya: place('zarya', 'Zarya', [8.4, 0, 0.12], [-1, 0, 0]),
+  zvezda: place('zvezda', 'Zvezda', [5.0, 0, 0.15], [-1, 0, -0.05]),
+  post: place('zvezda', 'Zvezda', [9.2, 0, 0.15], [1, 0, -0.2], { words: 'Command post' }),
+  bunk: place('zvezda', 'Zvezda', [2.7, 0.8, 0.15], [0, 1, 0], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
+  poisk: place('poisk', 'Poisk', [1.9, 0, 0], [1, 0, 0]),
+  rassvet: place('rassvet', 'Rassvet', [2.0, 0, 0], [1, 0, 0]),
+  nauka: place('nauka', 'Nauka', [5.5, 0, 0.1], [1, 0, 0]),
+  prichal: place('prichal', 'Prichal', [1.8, 0, 0], [1, 0, 0]),
 }
 
-/** What a marker that leads somewhere says */
-export const DOOR_WORDS: Record<PlaceId, string> = { hatch: 'Towards Unity', middle: 'Up to Tranquility', cupola: 'Into the Cupola', glass: 'See the horizon' }
+/** Two places and what to steer through between them. The first and last of these are also where the buttons hang */
+type Link = { ends: [PlaceId, PlaceId]; via: Spot[]; marks?: [Spot, Spot] }
+const link = (a: PlaceId, b: PlaceId, room: RoomId, via: Three[], marks?: [Three, Three]): Link => ({
+  ends: [a, b], via: via.map((v) => spot(room, ...v)), marks: marks && (marks.map((v) => spot(room, ...v)) as [Spot, Spot]),
+})
 
-export interface Point {
-  id: string
-  name: string
-  note: string
-  at: Spot
-  /** The places it can be seen from */
-  from: PlaceId[]
+export const LINKS: Link[] = [
+  link('hatch', 'middle', 'tranquility', [], [[4.3, 0, 0.72], [0.6, 0, -0.1]]),
+  link('middle', 'cupola', 'tranquility', [[4.05, 0, -0.25], [4.3, 0, -1.1]], [[4.3, 0, -1.3], [4.3, 0, -1.05]]),
+  link('hatch', 'cupola', 'tranquility', [[2.8, 0, 0.1], [4.05, 0, -0.3], [4.3, 0, -1.1]], [[4.3, 0, -1.07], [4.3, 0, -1.05]]),
+  link('cupola', 'glass', 'tranquility', [], [[4.7, -0.69, -2.62], [4.05, 0.5, -1.7]]),
+  link('unity', 'hatch', 'unity', [[3.5, 0.6, 0.02], [3.55, 1.2, 0], [3.55, 2.1, 0]]),
+  link('unity', 'quest', 'unity', [[3.5, -0.6, 0.02], [3.55, -1.2, 0], [3.55, -2.1, 0]]),
+  link('unity', 'destiny', 'unity', [[4.8, 0, 0.05], [5.55, 0, 0], [6.5, 0, 0.05]]),
+  link('unity', 'zarya', 'unity', [[2.0, 0, 0.2], [0.4, 0, 0.02], [-0.3, 0, 0.1], [-1.2, 0, 0.42], [-2.1, 0, 0.69], [-3.2, 0, 0.72]]),
+  link('destiny', 'window', 'destiny', [[4.7, 0, -0.1]], [[5.045, 0, -1.1], [5.045, 0, -1.0]]),
+  link('destiny', 'harmony', 'destiny', [[7.8, 0, 0.06], [9.05, 0, 0], [10.2, 0, 0.05]]),
+  link('harmony', 'cabin', 'harmony', [[1.9, -0.1, 0.1], [1.44, 0.4, 0.14]], [[1.42, 1.1, 0.1], [1.42, 0.7, 0.1]]),
+  link('harmony', 'columbus', 'harmony', [[4.1, -0.15, 0.06], [4.33, -0.7, 0], [4.35, -1.2, 0], [4.35, -2.15, 0], [4.35, -3.0, 0.05]]),
+  link('harmony', 'kibo', 'harmony', [[4.1, 0.15, 0.06], [4.33, 0.7, 0], [4.35, 1.2, 0], [4.35, 2.15, 0], [4.35, 3.2, 0.05]]),
+  link('kibo', 'airlock', 'kibo', []),
+  link('quest', 'crewlock', 'quest', [[2.6, 0, 0.05], [3.4, 0, 0]]),
+  link('middle', 'leonardo', 'tranquility', [[4.05, -0.2, 0.1], [4.3, -0.8, 0], [4.3, -1.3, 0], [4.3, -2.1, 0]]),
+  link('middle', 'beam', 'tranquility', [[4.05, 0.1, 0.1], [4.3, 0.8, 0], [4.3, 1.3, 0], [4.3, 2.1, 0]]),
+  link('zarya', 'rassvet', 'zarya', [[11.0, 0, 0.05], [11.7, 0, -0.4], [11.76, 0, -1.05]]),
+  link('zvezda', 'bunk', 'zvezda', [[3.2, 0.2, 0.15]], [[2.7, 1.0, 0.15], [2.7, 0.5, 0.15]]),
+  link('zvezda', 'post', 'zvezda', []),
+  link('post', 'zarya', 'zvezda', [[10.9, 0, 0.05], [12.3, 0, 0], [13.1, 0, 0], [14.6, 0, 0.05]]),
+  link('post', 'poisk', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, 0.1], [12.31, 0, 0.5], [12.31, 0, 0.98]]),
+  link('post', 'nauka', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, -0.1], [12.35, 0, -0.5], [12.35, 0, -1.02], [12.35, 0, -2.6]]),
+  link('nauka', 'prichal', 'nauka', [[11.6, 0, 0], [13.15, 0, 0]]),
+]
+
+/** The links from a place: where each leads, through what, and where its button hangs */
+export function doors(from: PlaceId): { to: PlaceId; via: Spot[]; mark: Spot }[] {
+  return LINKS.filter((l) => l.ends.includes(from)).map(({ ends: [a, b], via, marks }) => {
+    const there = a === from
+    const path = there ? via : [...via].reverse()
+    // Through a hatch the button hangs in it; within a room, where one ends up
+    const hung = path.length > 2 ? path[Math.min(2, path.length - 1)] : PLACES[there ? b : a].at
+    return { to: there ? b : a, via: path, mark: marks ? marks[there ? 0 : 1] : hung }
+  })
 }
 
-/*
- * Facts read December 2026 on the pages listed under INSIDE_SOURCES. Where each thing hangs is our own arrangement, so
- * no note says which wall it is on.
- */
-export const POINTS: Point[] = [
-  { id: 'window', name: 'The round window', note: '80 cm across, the largest window ever flown in space.', at: [4.3, -3.02, 0.44], from: ['cupola'] },
-  { id: 'shutters', name: 'Side windows', note: 'Outside, each has a shutter that shuts out heat and tiny flying debris. The crew opens it to look out.', at: [3.62, -2.72, 0], from: ['cupola'] },
-  { id: 'arm', name: 'Robot arm controls', note: 'One of the two desks from which Canadarm2 is driven, here with a view of what it is doing.', at: [5.08, -1.98, -0.3], from: ['cupola'] },
-  { id: 'camera', name: 'Camera', note: 'Taking pictures of the Earth is a favourite way to spend free time.', at: [3.88, -2.16, -0.36], from: ['cupola'] },
-  { id: 'toilet', name: 'Toilet', note: 'With no gravity to help, a stream of air pulls everything down. The urine goes on to become drinking water.', at: [1.2, -0.45, -1.55], from: ['hatch'] },
-  { id: 'water', name: 'Water recovery', note: 'Urine is boiled in a spinning drum: without gravity, steam and water don’t part by themselves.', at: [1.13, 0.1, 1.05], from: ['hatch'] },
-  { id: 'oxygen', name: 'Oxygen maker', note: 'Splits water into oxygen to breathe and hydrogen, which goes overboard.', at: [2.05, 0.15, -1.05], from: ['hatch', 'middle'] },
-  { id: 'treadmill', name: 'Treadmill', note: 'Bungee cords hold the runner down. It is called COLBERT: the comedian’s fans voted to name this whole module after him, and NASA gave him the treadmill.', at: [2.2, -0.35, 0.95], from: ['hatch', 'middle'] },
-  { id: 'lifter', name: 'Weight machine', note: 'Weights weigh nothing here, so the bar pulls against two cylinders of vacuum, with up to 272 kg.', at: [5.3, -0.25, 0], from: ['hatch', 'middle'] },
-  { id: 'duct', name: 'Air duct', note: 'Warm air doesn’t rise here. Without fans, the breath of someone asleep would gather round their head.', at: [3.4, 0.66, -0.66], from: ['hatch', 'middle'] },
-  { id: 'rails', name: 'Blue rails', note: 'Crews pull themselves along by hand, and hook a foot under a rail to stay put.', at: [2.7, 0.35, 1.0], from: ['middle'] },
-  { id: 'leonardo', name: 'Hatch to Leonardo', note: 'The store room lies behind it.', at: [4.3, 0, 1.45], from: ['middle'] },
-  { id: 'beam', name: 'Hatch to BEAM', note: 'A room of folded fabric, blown up like a tent once it was in place.', at: [4.3, 0, -1.45], from: ['middle'] },
-]
+/** The way to a place further off: the spots to pass, the last one being where it ends */
+export function route(from: PlaceId, to: PlaceId): { path: Spot[]; places: PlaceId[] } {
+  const came = new Map<PlaceId, { from: PlaceId; via: Spot[] } | null>([[from, null]])
+  const queue: PlaceId[] = [from]
+  while (queue.length && !came.has(to)) {
+    const here = queue.shift()!
+    for (const d of doors(here)) if (!came.has(d.to)) {
+      came.set(d.to, { from: here, via: d.via })
+      queue.push(d.to)
+    }
+  }
+  const path: Spot[] = []
+  const places: PlaceId[] = [to]
+  for (let step = came.get(to), at = to; step; at = step.from, step = came.get(at)) {
+    path.unshift(...step.via, PLACES[at].at)
+    places.unshift(step.from)
+  }
+  return { path, places }
+}
 
-export const INSIDE_SOURCES: [string, string][] = [
-  ['ESA, Cupola', 'https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Node-3_Cupola/Cupola'],
-  ['ESA, Oxygen Generation System', 'https://www.esa.int/Our_Activities/Human_Spaceflight/Node-3_Cupola/Oxygen_Generation_System_Rack'],
-  ['ESA, how air moves on board', 'https://blogs.esa.int/astronauts/?p=301'],
-  ['Wikipedia, Tranquility', 'https://en.wikipedia.org/wiki/Tranquility_(ISS_module)'],
-  ['Wikipedia, weight machine (ARED)', 'https://en.wikipedia.org/wiki/Advanced_Resistive_Exercise_Device'],
-  ['Wikipedia, treadmill', 'https://en.wikipedia.org/wiki/Treadmill_with_Vibration_Isolation_Stabilization'],
-  ['Inside view: our own model, after NASA photographs. Ground: NASA Blue Marble', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/'],
-]
+/** The place a room is entered at, by the name of the part */
+export const ENTRANCE: Record<string, PlaceId> = {
+  Tranquility: 'hatch', Cupola: 'cupola', Unity: 'unity', Destiny: 'destiny', Harmony: 'harmony', Columbus: 'columbus', Kibo: 'kibo', Quest: 'quest',
+  Leonardo: 'leonardo', BEAM: 'beam', Zarya: 'zarya', Zvezda: 'zvezda', Poisk: 'poisk', Rassvet: 'rassvet', Nauka: 'nauka', Prichal: 'prichal',
+}
+
+export { POINTS, INSIDE_SOURCES, type Point } from './points'

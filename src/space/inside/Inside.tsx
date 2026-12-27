@@ -1,12 +1,20 @@
-/** Inside the station: float in Tranquility and the Cupola, look around and ask what things are (see insideViewer.ts) */
+/** Inside the station: float from room to room, look around and ask what things are (see insideViewer.ts) */
 import { useEffect, useRef, useState } from 'react';
-import { explorer } from '../../hooks/useExplorer';
+import { explorer, useExplorer } from '../../hooks/useExplorer';
 import { showInside } from './insideViewer';
-import { DOOR_WORDS, PLACES, POINTS, type PlaceId } from './places';
+import { PLACES, POINTS, doors, type PlaceId } from './places';
+import { ROOMS } from './rooms';
+import StationMap from './StationMap';
 import './inside.css';
 
 /** Until the first frame has placed it */
 const HIDDEN = { visibility: 'hidden' } as const;
+
+/** What a button that leads somewhere says */
+const words = (from: PlaceId, to: PlaceId) => {
+  const { part, words } = PLACES[to];
+  return part === PLACES[from].part ? words ?? 'Back' : to === 'cupola' ? words : part;
+};
 
 export default function Inside({ start, onClose }: { start: PlaceId; onClose: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -15,6 +23,11 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [place, setPlace] = useState<PlaceId | null>(null);
+  /** The part of the station one is in or passing through */
+  const [part, setPart] = useState<string>(PLACES[start].part);
+  const [waiting, setWaiting] = useState(false);
+  const [map, setMap] = useState(() => window.matchMedia('(min-width: 900px)').matches);
+  const found = useExplorer().found;
   const [open, setOpen] = useState<string | null>(null);
   const [under, setUnder] = useState<string>();
   /** The hint goes once the visitor has looked around */
@@ -30,9 +43,12 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
         onPlace: (p) => {
           setPlace(p);
           setOpen(null);
-          const part = p && PLACES[p].part;
-          if (part) explorer.recordFound(`module:${part}`);
+          if (!p) return;
+          setPart(PLACES[p].part);
+          explorer.recordFound(`module:${PLACES[p].part}`);
         },
+        onRoom: (room) => setPart(ROOMS[room].part),
+        onWait: setWaiting,
         onFrame: ({ spots }) => {
           const width = canvas.current!.clientWidth;
           let row = 0;
@@ -93,9 +109,9 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
               onClick={() => { setOpen(open === p.id ? null : p.id); if (open !== p.id) viewer.current?.face(p.at); }}
             ><i /></button>
           ))}
-          {(Object.keys(PLACES[place].doors) as PlaceId[]).map((to) => (
+          {doors(place).map(({ to }) => (
             <button key={`${place}:to:${to}`} ref={mark(`to:${to}`)} className="inside-door" style={HIDDEN} onClick={() => { setTurned(true); viewer.current?.go(to); }}>
-              {place === 'hatch' && to === 'middle' ? 'Float further in' : place === 'glass' ? 'Back a little' : DOOR_WORDS[to]}
+              {words(place, to)}
             </button>
           ))}
         </div>
@@ -103,13 +119,22 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       <button className="iss-btn iss-back" onClick={onClose}>
         <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back outside
       </button>
-      {place && !point && (
+      {ready && !point && (
         <div className="inside-where">
-          <b>{PLACES[place].part}</b>
-          {PLACES[place].part === 'Cupola' && under && <span>Now over: {under}</span>}
+          <b>{part}</b>
+          {place && PLACES[place].view && under && <span>Now over: {under}</span>}
+        </div>
+      )}
+      {ready && (
+        <div className="inside-plan">
+          {map && <StationMap here={part} visited={(p) => found.includes(`module:${p}`)} onGo={(to) => { setTurned(true); setOpen(null); viewer.current?.go(to); if (!window.matchMedia('(min-width: 900px)').matches) setMap(false); }} />}
+          <button className="iss-btn" aria-expanded={map} onClick={() => setMap(!map)}>
+            <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1v14M3 5h10M4 10h8" /></svg>{map ? 'Hide plan' : 'Plan'}
+          </button>
         </div>
       )}
       {ready && !turned && !point && <p className="inside-hint">Drag to look around</p>}
+      {waiting && <p className="iss-wait">Opening the hatch…</p>}
       {!failed && !ready && <p className="iss-wait">Opening the hatch…</p>}
       {point && (
         <section className="inside-card" aria-live="polite">
