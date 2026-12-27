@@ -16,19 +16,17 @@ TILE = (X1 - X0) / 6
 
 
 def corridor():
-    parts = [(0, 0, 1, 1), (0, .5, 1, 1), (0, 0, 1, .5)]
     for k in range(6):
         x = X0 + TILE * (k + .5)
         for side in ('left', 'right'):
             half = TILE / 2
             for s in (-1, 1):
-                p = [(0, 0, .5, 1), (.5, 0, 1, 1)][(k + (s > 0) + (side == 'left')) % 2] if k % 3 else [(0, .0, .5, 1), (.5, .0, 1, 1)][s > 0]
-                card(upright(side, x + s * half / 2, 0, 0, W), half - .006, 2 * W, 'fgb', p)
+                card(upright(side, x + s * half / 2, 0, 0, W), half - .006, 2 * W, 'fgb')
         # Ceiling: pale boards with a lamp let into the middle of every other one
         for s in (-1, 1):
             card(on('over', x + s * TILE / 4, 0, 0, W), 2 * W, TILE / 2 - .006, 'ivory2' if (k + s) % 3 else 'ivory', turns=1)
         m = on('over', x, 0, .004, W)
-        box((.66, .3, .012), m, 'white', bevel=.004), lamp(at(m, 0, 0, .012), .56, .2, 10.5, (1, .97, .9), 'cream')
+        box((.66, .3, .012), m, 'white', bevel=.004), lamp(at(m, 0, 0, .012), .56, .2, 10.5, (1, .99, .95), 'cream')
         for s in (-1, 1):
             rung(on('over', x - .3, s * .58, 0, W).translation, on('over', x + .3, s * .58, 0, W).translation, (0, 0, -1))
     n = round((X1 - X0) / .4)
@@ -133,7 +131,7 @@ def ball_wall():
             bm.faces.new(quad)
     finish(bm, 'jade', smooth=True)
     m = frame((12.62, 0, 0), (-1, 0, 0))
-    tube(m, [(.52, -.02), (.5, .01), (.46, .012), (.42, .012)], 'jade', sides=48)
+    tube(m, [(.66, -.03), (.6, .0), (.52, .012), (.42, .012)], 'jade', sides=48)
     roundway(m, .41, .45, lining=(.55, .5, .4))
     neighbour(at(m, 0, 0, -.4), .3)
     # Down to Rassvet
@@ -148,35 +146,44 @@ def ball_wall():
     for k in range(8):
         p = spin(m, 2 * math.pi * k / 8 + .2, .88, .3)
         rod(p.translation, p @ Vector((0, .12, -.03)), .012, 'yellow')
-    # Boxes, looms, and an orange extinguisher in its frame
-    for k, t in enumerate((2.72, 3.05, 3.38)):
-        p = spin(m, t, .74, .12)
-        box((.2, .22, .16), p, (.33, .35, .37), bevel=.012), card(at(p, 0, .0, .081), .12, .05, 'tag0')
-        for q in range(4):
-            rod(p @ Vector((-.07 + q * .045, -.11, 0)), p @ Vector((-.07 + q * .045, -.15, .0)), .014, 'steel', 'metal', 10)
-    for k in range(3):
-        p = spin(m, 1.2 + k * .24, .68, .06)
-        bag((.17, .2, .07), p, OLIVE, straps=False)
-    e = spin(m, .1, .74, .16)
-    rod(e @ Vector((0, -.2, 0)), e @ Vector((0, .16, 0)), .06, (.7, .11, .02), sides=22), rod(e @ Vector((0, .16, 0)), e @ Vector((0, .22, 0)), .024, 'dark')
-    for y in (-.13, .1):
-        strap([e @ Vector((.075 * math.cos(a), y, .075 * math.sin(a))) for a in np.linspace(-.4, math.pi + .4, 9)], .03, normal=e.to_3x3() @ Vector((1, 0, 0)))
-    for k in range(10):
-        t = rnd.uniform(0, 6.28)
-        x0 = rnd.uniform(10.75, 12.0)
-        pts = []
-        for j in range(5):
-            a = t + j * .2 * rnd.choice([1, 1.4])
-            r = (R if x0 < BALL else R * .96) - .03
-            x = x0 + j * .1
-            r = R * math.sqrt(max(.1, 1 - (max(0, x - BALL) * .86) ** 2)) - .035
-            pts.append(Vector((x, -r * math.cos(a), r * math.sin(a))))
-        if any(math.hypot(p.x - 11.76, p.y) < .6 and p.z < 0 for p in pts):
-            continue
-        hose(pts, rnd.choice([.012, .018, .024]), rnd.choice(['white', (.6, .24, .05), 'dark', 'white']), sides=8, steps=6)
+    # Grey boxes with their plugs, olive pouches, an orange extinguisher behind webbing
+    for k, t in enumerate((2.62, 3.08, 3.54)):
+        p = spin(m, t, .77, .2)
+        box((.3, .27, .2), p, (.3, .32, .34), bevel=.014), box((.32, .29, .03), at(p, 0, 0, .02), (.24, .26, .28), bevel=.006), card(at(p, 0, .03, .101), .15, .06, 'tag0')
+        for q in range(5):
+            rod(p @ Vector((-.1 + q * .05, -.135, .03)), p @ Vector((-.1 + q * .05, -.18, .03)), .017, 'steel', 'metal', 10)
+            hose([p @ Vector((-.1 + q * .05, -.18, .03)), p @ Vector((-.1 + q * .05, -.22, .05)), spin(m, t + .1 * q, .56, .07).translation], .009, rnd.choice(['white', 'dark']), sides=6, steps=5)
+    for k in range(4):
+        bag((.2, .24, .09), spin(m, 1.12 + k * .27, .72, .11), OLIVE, straps=False)
+    for s in (-1, 1):       # two humps under the hatch, for the fans
+        p = spin(m, -math.pi / 2 + s * .36, .66, .16)
+        box((.34, .3, .3), p, (.36, .38, .4), bevel=.09, segments=4), ring(at(p, 0, .0, .15), .07, .008, 'steel', sides=20)
+    e = spin(m, .06, .8, .2)
+    rod(e @ Vector((0, -.26, 0)), e @ Vector((0, .2, 0)), .082, (.72, .1, .02), sides=24), rod(e @ Vector((0, .2, 0)), e @ Vector((0, .27, 0)), .03, 'dark')
+    card(at(e, 0, -.02, .0835), .1, .2, 'list1')
+    for y in (-.19, -.02, .14):
+        strap([e @ Vector((.15 * u, y, .092 * math.sqrt(max(0, 1 - (u * .82) ** 4)) + .004)) for u in np.linspace(-1.2, 1.2, 11)], .034, normal=e.to_3x3() @ Vector((0, 0, 1)))
+    for x in (-.17, .17):
+        box((.03, .6, .03), at(e, x, -.02, 0), 'steel', 'metal', bevel=.006)
+    # Looms round the wall, in bunches, tied to it
+    def on_ball(x, t, out):
+        r = R * math.sqrt(max(.1, 1 - (max(0, x - BALL) * .86) ** 2)) - out
+        return Vector((x, -r * math.cos(t), r * math.sin(t)))
+    for x0, t0, t1, bunch in ((10.9, .5, 2.6, 4), (11.95, .75, 2.4, 5), (11.3, 2.75, 4.0, 4), (11.25, -.75, .35, 4), (12.2, 2.45, 3.9, 3), (12.15, -.7, .6, 3)):
+        for q in range(bunch):
+            hose([on_ball(x0 + q * .035 + .03 * math.sin(j * 1.3 + q), t0 + (t1 - t0) * j / 9, .03 + .012 * (q % 2)) for j in range(10)], rnd.choice([.01, .014, .018]), rnd.choice(['white', (.6, .24, .05), 'dark', 'white', 'steel']), sides=8, steps=4)
+        for j in (1, 3, 5, 7):
+            p = on_ball(x0 + bunch * .0175, t0 + (t1 - t0) * (j + .5) / 9, .03)
+            box((bunch * .035 + .08, .03, .05), frame(p, Vector((0, -p.y, -p.z)), Vector((1, 0, 0)).cross(Vector((0, -p.y, -p.z)))), 'steel', 'metal', bevel=.006)
+    for x, t, c in ((11.45, .95, 'grey'), (11.5, 2.2, 'cream'), (11.0, 3.05, 'grey'), (10.95, .02, 'cream'), (11.75, 3.2, 'cream'), (11.6, 1.57, 'white')):
+        p = on_ball(x, t, .04)
+        q = frame(p, Vector((0, -p.y, -p.z)), (1, 0, 0))
+        box((.26, .2, .1), q, c, bevel=.012), card(at(q, .02, .03, .051), .12, .05, rnd.choice(['tag1', 'tag2']))
+        for k in (-1, 0, 1):
+            rod(q @ Vector((k * .07, -.05, .05)), q @ Vector((k * .07, -.05, .07)), .014, 'steel', 'metal', 10)
     for t in (.9, 2.2):
         q = Vector((11.2, -(R - .09) * math.cos(t), (R - .09) * math.sin(t)))
-        lamp(frame(q, Vector((0, -q.y, -q.z)), (1, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), .42, .09, 9, (1, .97, .9), 'cream')
+        lamp(frame(q, Vector((0, -q.y, -q.z)), (1, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), .42, .09, 9, (1, .99, .95), 'cream')
     # Rails to turn by
     for t in (-.35, 3.5):
         a, b = (Vector((x, -(R - .01) * math.cos(t), (R - .01) * math.sin(t))) for x in (10.7, 11.35))
@@ -197,9 +204,7 @@ def stores():
             ('right', 1.6, -.6, (.52, .4, .3), orange), ('right', 2.15, -.64, (.4, .34, .26), blue), ('right', 3.0, .55, (.46, .36, .22), violet), ('right', 6.0, .5, (.5, .42, .24), 'cloth'), ('right', 7.05, -.62, (.5, .4, .3), 'cloth'), ('right', 7.6, .56, (.4, .34, .2), blue), ('right', 8.6, .5, (.62, .4, .16), mint), ('right', 9.6, .55, (.42, .4, .24), orange)]
     for side, x, z, size, c in lots:
         m = lean(upright(side, x, z, size[2] / 2, W), rnd.uniform(-8, 8), 'Z')
-        bag(size, m, c, straps=False, puff=.16)
-        for s in (-.2, .2):
-            strap([m @ Vector((s * size[0], v * size[1] / 2 * 1.12, size[2] / 2 * (1.16 - .9 * abs(v) ** 5))) for v in np.linspace(-1, 1, 11)], .03, normal=m.to_3x3() @ Vector((0, 0, 1)))
+        cargo(m, size, c, across=(-.4, .4), along=(), strap=WEB, label=False, puff=.14)
     for x, y, size, c in ((1.5, .62, (.4, .34, .28), 'cloth'), (2.9, -.66, (.36, .3, .26), blue), (3.4, .64, (.42, .36, .3), 'grey'), (6.2, -.64, (.44, .36, .3), 'cloth'), (7.9, .66, (.4, .36, .28), violet), (9.3, -.64, (.44, .34, .28), blue)):
         bag(size, lean(on('deck', x, -y, size[2] / 2, W), rnd.uniform(-14, 14), 'Z'), c)
     # Cameras and their lenses, stuck to the walls near the front

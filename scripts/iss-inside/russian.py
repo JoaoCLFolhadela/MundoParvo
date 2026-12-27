@@ -101,3 +101,52 @@ def net(m, w, h, bulge=.09, cell=.075, colour='white'):
             if len(run) > 1:
                 hose(run, .0032, colour, sides=4, steps=2)
     hose([at_(*p) for p in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], .006, colour, sides=5, steps=6)
+
+
+def globe(centre, r, ways, colour, keep=None, sides=72):
+    """A round room with ways out of it: each is (a spot on its axis, the way it leads, how far along the hatch stands).
+    Gives back a frame for each hatch, facing in"""
+    c = Vector(centre)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=sides, v_segments=sides // 2, radius=r, matrix=Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, 'Y'))
+    axes = [(Vector(p), Vector(d).normalized(), dist) for p, d, dist in ways]
+    gone = []
+    for f in bm.faces:
+        q = f.calc_center_median()
+        for p, d, _ in axes:
+            if (q - p).dot(d) > 0 and ((q - p) - d * (q - p).dot(d)).length < .6:
+                gone.append(f)
+                break
+        else:
+            if keep and not keep(q):
+                gone.append(f)
+    bmesh.ops.delete(bm, geom=gone, context='FACES')
+    for f in bm.faces:
+        f.normal_flip()
+    finish(bm, colour, smooth=True)
+    out = []
+    for p, d, dist in axes:
+        m = frame(p + d * dist, -d, (0, 0, 1) if abs(d.z) < .9 else (1, 0, 0))
+        n = 48
+        rim_ = []
+        for k in range(n):
+            t = 2 * math.pi * k / n
+            q = m @ Vector((.66 * math.cos(t), .66 * math.sin(t), 0)) - c
+            along = q.dot(d)
+            side = (q - d * along).length
+            rim_.append(q - d * along + d * math.sqrt(max(.01, (r + .006) ** 2 - side ** 2)) + c)
+        around = lambda a, z: [m @ Vector((a * math.cos(2 * math.pi * k / n), a * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
+        skin([rim_, around(.56, .02), around(.5, .004), around(.42, .004)], colour, smooth=True)
+        roundway(m, .41, .4)
+        out.append(m)
+    return out
+
+
+def looms(at_, runs, clip=True):
+    """Bundles of cable along a wall: `at_(u, v, out)` is a spot on it and each run is (u, v0, v1, how many)"""
+    for u, v0, v1, bunch in runs:
+        for q in range(bunch):
+            hose([at_(u + q * .035 + .02 * math.sin(j * 1.3 + q), v0 + (v1 - v0) * j / 9, .03 + .012 * (q % 2)).translation for j in range(10)], rnd.choice([.01, .013, .017]), rnd.choice(['white', (.6, .24, .05), 'dark', 'white', 'steel']), sides=7, steps=3)
+        for j in (1, 4, 7) if clip else ():
+            m = at_(u + bunch * .0175, v0 + (v1 - v0) * (j + .5) / 9, .03)
+            box((bunch * .035 + .07, .03, .05), m, 'steel', 'metal', bevel=.006)

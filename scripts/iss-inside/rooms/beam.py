@@ -46,13 +46,14 @@ def collar():
         d = Vector((math.cos(t), math.sin(t), 0))
         box((.2, .016, .04), back @ Matrix.Translation(d * .86 + Vector((0, 0, .02))) @ Matrix.Rotation(t, 4, 'Z'), 'steel', 'metal', bevel=.003)
     sign(at(back, 0, .7, .035), 'To NOD 3', .32)
-    neighbour(at(m, 0, 0, .3) @ Matrix.Rotation(math.pi, 4, 'X'), .4, .35)
+    # From Tranquility: on the collar, and through it
+    neighbour(frame((-.04, 0, 0), (1, 0, 0)), .5, .8)
 
 
 def walls():
     """Cloth that was packed flat for months: every fold still shows"""
-    n, rows = 132, []
-    xs = np.linspace(.56, FAR + .02, 46)
+    n, rows = 176, []
+    xs = np.linspace(.56, FAR + .02, 60)
     for x in xs:
         t = (x - .56) / (FAR - .54)
         round_ = min(1, (min(t, 1 - t) / .2)) ** .5
@@ -61,7 +62,7 @@ def walls():
         for k in range(n + 1):
             a = 2 * math.pi * (k % n) / n
             p = Vector((x * 2.2, math.cos(a) * 3, math.sin(a) * 3))
-            crease = (1 - min(1, abs(noise.noise(p * 1.7)) * 4)) ** 2 * .035 + (1 - min(1, abs(noise.noise(p * 3.9 + Vector((7, 0, 0)))) * 4)) ** 2 * .018
+            crease = (1 - min(1, abs(noise.noise(p * 1.7)) * 3.4)) ** 2 * .05 + (1 - min(1, abs(noise.noise(p * 3.6 + Vector((7, 0, 0)))) * 3)) ** 2 * .042 + noise.noise(p * 6) * .02
             r = base - crease * round_ - .02 * round_ * abs(math.sin(8 * a))
             row.append(Vector((x, -r * math.cos(a), r * math.sin(a))))
         rows.append(row)
@@ -70,12 +71,12 @@ def walls():
     for k in range(16):
         a = 2 * math.pi * k / 16 + .1
         band = []
-        for x in xs[4:-4:2]:
-            q = [Vector((x, -(R - .045) * math.cos(a + s * .036), (R - .045) * math.sin(a + s * .036))) for s in (-1, 1)]
+        for x in xs[5:-5:2]:
+            q = [Vector((x, -(R - .085) * math.cos(a + s * .036), (R - .085) * math.sin(a + s * .036))) for s in (-1, 1)]
             band.append(q)
         cloth(band, 'soot')
     for x in (1.15, 2.1, 3.05):
-        tube(frame((x, 0, 0), (1, 0, 0)), [(R - .052, -.03), (R - .052, .03)], 'soot', sides=64)
+        tube(frame((x, 0, 0), (1, 0, 0)), [(R - .09, -.03), (R - .09, .03)], 'soot', sides=64)
 
 
 def far_end():
@@ -149,8 +150,6 @@ def stores():
     for x, z, size in ((1.15, -.18, (.86, .8, .4)), (2.05, -.16, (.84, .8, .42)), (2.95, -.2, (.84, .76, .4)), (1.6, .56, (.8, .5, .34))):
         a = math.asin(max(-1, min(1, z / 1.5)))
         cargo(lean(frame((x, 1.12 * math.cos(a), z), (0, -1, -.1 - z * .3)), rnd.uniform(-3, 3), 'Z'), size, white, across=(-.5, .5), along=(0,))
-    for x, word in ((1.15, 'M-01'), (2.05, 'M-02')):
-        pass
     bag((.5, .4, .3), Matrix.Translation((1.05, -.98, -.45)) @ Matrix.Rotation(-1.0, 4, 'X'), 'dark')
     duct([(-.1, -.3, .3), (.3, -.32, .3), (.75, -.4, .32), (1.4, -.62, .4), (2.2, -.64, .36), (2.9, -.5, .2), (3.3, -.42, .06)], .08, (.6, .11, .04), clips=(2, 4))
     tube(frame((3.27, -.425, .07), (1, .1, -.2)), [(.1, -.12), (.1, .06), (.11, .06), (.11, .08), (.085, .08)], 'steel', 'metal', 28, False)
