@@ -57,17 +57,6 @@ export const shared: Record<string, Stat> = {
       "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
     }
   },
-  "Exports": {
-    "label": "Exports",
-    "indicator": "exports",
-    "value": "9.2% of GDP",
-    "year": "1960",
-    "confidence": "official",
-    "source": {
-      "name": "World Bank (NE.EXP.GNFS.ZS)",
-      "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS"
-    }
-  },
   "Public debt": {
     "label": "Public debt",
     "indicator": "debt",
