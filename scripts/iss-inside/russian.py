@@ -149,15 +149,19 @@ def globe(centre, r, ways, colour, start=None, sides=72):
     for p, d, dist in axes:
         m = frame(p + d * dist, -d, (0, 0, 1) if abs(d.z) < .9 else (1, 0, 0))
         n = 48
-        rim_ = []
-        for k in range(n):
-            t = 2 * math.pi * k / n
-            q = m @ Vector((wide * math.cos(t), wide * math.sin(t), 0)) - c
-            along = q.dot(d)
-            side = (q - d * along).length
-            rim_.append(q - d * along + d * math.sqrt(max(.01, r ** 2 - side ** 2)) + c)
+
+        def rim_(wide, r):
+            loop = []
+            for k in range(n):
+                t = 2 * math.pi * k / n
+                q = m @ Vector((wide * math.cos(t), wide * math.sin(t), 0)) - c
+                along = q.dot(d)
+                side = (q - d * along).length
+                loop.append(q - d * along + d * math.sqrt(max(.01, r ** 2 - side ** 2)) + c)
+            return loop
         around = lambda a, z: [m @ Vector((a * math.cos(2 * math.pi * k / n), a * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
-        skin([rim_, around(.58, .03), around(.5, .004), around(.42, .004)], colour, smooth=True)
+        # The collar reaches a little way behind the ball, so that no crack shows between the two
+        skin([rim_(wide + .03, r + .012), rim_(wide - .004, r + .002), around(.58, .03), around(.5, .004), around(.42, .004)], colour, smooth=True)
         roundway(m, .41, .4)
         out.append(m)
     return out
