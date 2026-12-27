@@ -7,6 +7,8 @@ import paella from './dishes/paella.jpg';
 import cremaCatalana from './dishes/crema-catalana.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkHorchata from './drinks/horchata.jpg';
+import drinkRioja from './drinks/rioja.jpg';
+import drinkSherry from './drinks/sherry.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Spain', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json' };
 
@@ -49,8 +51,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Crema catalana', detail: 'Egg-yolk custard flavoured with cinnamon and lemon zest, topped with sugar burnt with a hot iron; the dish of Catalonia’s Sant Josep day, 19 March', image: cremaCatalana, imageCredit: 'Popo le Chien, CC0' },
     ],
     drinks: [
-      { name: 'Rioja', kind: 'Wine', detail: 'Oak-aged Tempranillo reds from northern Spain' },
-      { name: 'Sherry', kind: 'Wine', detail: 'Fortified wine of Jerez, from bone-dry fino to sweet' },
+      { name: 'Rioja', kind: 'Wine', detail: 'Oak-aged Tempranillo reds from northern Spain', imageCredit: 'Xemenendura, CC BY-SA 3.0', image: drinkRioja },
+      { name: 'Sherry', kind: 'Wine', detail: 'Fortified wine of Jerez, from bone-dry fino to sweet', imageCredit: 'Nigab Pressbilder, CC BY 2.0', image: drinkSherry },
       { name: 'Horchata', kind: 'Soft drink', detail: 'Cold tiger nut milk from Valencia', image: drinkHorchata, imageCredit: 'Photocapy, CC BY-SA 2.0' },
     ],
   },

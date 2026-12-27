@@ -8,6 +8,7 @@ import weisswurst from './dishes/weisswurst.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkWeissbier from './drinks/weissbier.jpg';
 import drinkApfelschorle from './drinks/apfelschorle.jpg';
+import drinkRiesling from './drinks/riesling.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -49,7 +50,7 @@ export const culture: Culture = {
       ],
       drinks: [
         { name: 'Weißbier', kind: 'Beer', detail: 'Bavarian wheat beer, cloudy and fruity, poured into tall glasses', image: drinkWeissbier, imageCredit: 'Takeaway, CC BY-SA 3.0' },
-        { name: 'Riesling', kind: 'Wine', detail: 'White wine of the Rhine and Mosel valleys, from dry to lusciously sweet' },
+        { name: 'Riesling', kind: 'Wine', detail: 'White wine of the Rhine and Mosel valleys, from dry to lusciously sweet', imageCredit: 'Riesling Kabinett 1975 in glass.jpg : Tomas er derivative wo, CC BY-SA 3.0', image: drinkRiesling },
         { name: 'Apfelschorle', kind: 'Soft drink', detail: 'Apple juice mixed with sparkling water, the everyday German drink', image: drinkApfelschorle, imageCredit: 'Bundesstefan, Public domain' },
       ],
     },

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question } from '../data/quiz';
 import { formatValue } from '../data/indicators';
 import { EURO } from '../data/money';
-import { standing, WORTH } from '../data/ranks';
+import { POINTS, standing, WORTH } from '../data/ranks';
 import { useCurrency } from '../hooks/useCurrency';
 import { explorer, useExplorer } from '../hooks/useExplorer';
 import { LayerIcon, type LayerIconId } from './LayerIcons';
@@ -112,8 +112,10 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       setGiven(a);
       setResults((r) => [...r, right]);
       const worth = WORTH[q.level - 1];
-      setEarned(right && !explorer.get().correct.includes(q.id) ? worth : 0);
+      // A wrong answer earns a little too, for the time spent
+      setEarned(!right ? POINTS.miss : explorer.get().correct.includes(q.id) ? 0 : worth);
       if (right) explorer.recordAnswer(q.id, worth);
+      else explorer.recordMiss();
     },
     [q],
   );
@@ -210,7 +212,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
           <>
             <div>
               <b className={right ? 'right' : 'wrong'}>{right ? 'Correct' : given === '' ? 'Time is up' : 'Not quite'}</b>
-              {right && <span>{earned ? <>+{earned} <Sapientia /></> : 'already counted'}</span>}
+              <span>{earned ? <>+{earned} <Sapientia /></> : 'already counted'}</span>
             </div>
             <button className="gold-btn" onClick={next} autoFocus>{at + 1 === round.length ? 'See score' : 'Next'}</button>
           </>

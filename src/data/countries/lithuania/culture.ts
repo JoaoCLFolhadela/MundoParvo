@@ -5,6 +5,8 @@ import { dress } from './dress';
 import saltibarsciai from './dishes/saltibarsciai.jpg';
 import cepelinai from './dishes/cepelinai.jpg';
 import sakotis from './dishes/sakotis.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkGira from './drinks/gira.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Lithuania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json' };
 
@@ -50,7 +52,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Midus', kind: 'Mead', detail: 'Honey wine, one of the oldest drinks of the Baltic' },
       { name: 'Trauktinė', kind: 'Liqueur', detail: 'Herbal bitters steeped from dozens of plants and roots' },
-      { name: 'Gira', kind: 'Soft drink', detail: 'Lithuanian kvass of fermented bread' },
+      { name: 'Gira', kind: 'Soft drink', detail: 'Lithuanian kvass of fermented bread', imageCredit: 'Liftarn, CC BY 2.5', image: drinkGira },
     ],
   },
   music: [

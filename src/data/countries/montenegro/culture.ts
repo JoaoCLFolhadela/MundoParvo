@@ -5,6 +5,8 @@ import { dress } from './dress';
 import prsut from './dishes/prsut.jpg';
 import kacamak from './dishes/kacamak.jpg';
 import priganice from './dishes/priganice.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkNiksicko from './drinks/niksicko.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Montenegro',
@@ -53,7 +55,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Vranac', kind: 'Wine', detail: 'Dark red from the local Vranac grape' },
       { name: 'Lozovača', kind: 'Spirit', detail: 'Grape brandy offered to guests' },
-      { name: 'Nikšićko', kind: 'Beer', detail: 'Lager brewed in Nikšić since 1896' },
+      { name: 'Nikšićko', kind: 'Beer', detail: 'Lager brewed in Nikšić since 1896', imageCredit: 'MOs810, CC BY 4.0', image: drinkNiksicko },
     ],
   },
   music: [
