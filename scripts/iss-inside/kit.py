@@ -36,7 +36,7 @@ COLOURS = {
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-groups = {}     # name: objects. Each group becomes one mesh: paint, metal, glass, fabric (lit at its corners), and faces and glow by sheet
+groups = {}     # name: objects. Each group becomes one mesh: paint, metal, glass, fabric (lit at its corners; `fabric-suit` has a sheet under its colour), and faces and glow by sheet
 made = []       # every piece and light, in the order they were made
 cables = []     # what hose() made, for tuck_in()
 
@@ -935,6 +935,11 @@ def material(name):
         tex.image, uv.uv_map = bpy.data.images.load(atlas.path(sheet), check_existing=True), 'UVMap'
         tree.links.new(uv.outputs[0], tex.inputs[0])
         tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+        if kind == 'fabric':
+            col, both = tree.nodes.new('ShaderNodeVertexColor'), tree.nodes.new('ShaderNodeMixRGB')
+            col.layer_name, both.blend_type, both.inputs[0].default_value = 'Color', 'MULTIPLY', 1
+            tree.links.new(tex.outputs['Color'], both.inputs[1]), tree.links.new(col.outputs['Color'], both.inputs[2])
+            tree.links.new(both.outputs[0], bsdf.inputs['Base Color'])
         if kind == 'glow':
             tree.links.new(tex.outputs['Color'], bsdf.inputs['Emission Color'])
             bsdf.inputs['Emission Strength'].default_value = GLOW
@@ -1145,9 +1150,9 @@ def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=Non
     # A second set of places on a picture, one for every face, for the light
     for o in bpy.context.selected_objects:
         o.select_set(False)
-    fabric = meshes.pop('fabric', None)
-    if fabric:
-        solid = [fabric, *(o for name, o in meshes.items() if name != 'glass')]
+    fabrics = [meshes.pop(name) for name in list(meshes) if name.startswith('fabric')]
+    if fabrics:
+        solid = [*fabrics, *(o for name, o in meshes.items() if name != 'glass')]
         first = np.cumsum([0, *(len(o.data.vertices) for o in solid)])
         everything = BVHTree.FromPolygons([v.co.copy() for o in solid for v in o.data.vertices], [[int(k) + i for i in p.vertices] for k, o in zip(first, solid) for p in o.data.polygons])
     for o in meshes.values():
@@ -1170,9 +1175,10 @@ def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=Non
         bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=6, use_clear=True)
         image.filepath_raw, image.file_format = os.path.join(out, f'{which}.exr'), 'OPEN_EXR'
         image.save()
-        if fabric:
-            light_corners(fabric, which, everything)
-            fabric.select_set(False)
+        if fabrics:
+            for fabric in fabrics:
+                light_corners(fabric, which, everything)
+                fabric.select_set(False)
             for o in meshes.values():
                 o.select_set(True)
             bpy.context.view_layer.objects.active = meshes['paint']
@@ -1180,9 +1186,10 @@ def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=Non
     # Only what the page reads goes along: a colour or a place on the sheet, and the way a shiny thing faces
     if glass:
         glass.select_set(True)
-    if fabric:
+    for fabric in fabrics:
         fabric.select_set(True)
-        fabric.data.uv_layers.remove(fabric.data.uv_layers['UVMap'])
+        if '-' not in fabric.name:
+            fabric.data.uv_layers.remove(fabric.data.uv_layers['UVMap'])
     for name, o in meshes.items():
         if '-' in name:
             o.data.color_attributes.remove(o.data.color_attributes[0])

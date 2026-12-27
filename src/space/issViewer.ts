@@ -72,7 +72,7 @@ export function showIss(
   onPick: (part: IssPart | null) => void,
   onReady?: (parts: IssPart[]) => void,
   flight?: IssFlight,
-  /** Where the model comes from. Its parts, if any, carry `userData.part`, and a child named `ships` can be hidden */
+  /** Where the model comes from. Its parts, if any, carry `userData.part` */
   load: () => Promise<THREE.Group> = loadIss,
   surface?: Surface,
 ) {
@@ -189,7 +189,6 @@ export function showIss(
   observer.observe(canvas)
   resize()
 
-  let shipsOn = true
   let gone = false
   const panorama = surface ? new THREE.TextureLoader().loadAsync(surface.around) : undefined
   let ground: GroundedSkybox | undefined
@@ -209,8 +208,6 @@ export function showIss(
       patch.position.y = floor + 0.4
       scene.add(ground, patch)
     }
-    const ships = model.getObjectByName('ships')
-    if (ships) ships.visible = shipsOn
     resize()
     const parts = new Map<string, IssPart>()
     model.traverse((object) => {
@@ -372,11 +369,6 @@ export function showIss(
     rest(on: boolean) {
       last = 0
       renderer.setAnimationLoop(on ? null : frame)
-    },
-    showShips(on: boolean) {
-      shipsOn = on
-      const ships = station.getObjectByName('ships')
-      if (ships) ships.visible = on
     },
     dispose() {
       gone = true

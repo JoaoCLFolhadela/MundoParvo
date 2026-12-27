@@ -95,8 +95,8 @@ def ways():
 
 
 def equipment():
-    orlan(frame((2.86, .5, .1), (-1, -.42, .02), (0, .06, 1)), 'red', ((8, 5), (30, 42)))
-    orlan(frame((2.86, -.5, .1), (-1, .42, .02), (0, -.06, 1)), 'blue', ((30, 36), (10, 14)))
+    orlan(frame((2.88, .5, .2), (-1, -.3, .02), (0, .06, 1)) @ Matrix.Scale(.92, 4), 'red', ((8, 5), (30, 42)))
+    orlan(frame((2.88, -.5, .2), (-1, .3, .02), (0, -.06, 1)) @ Matrix.Scale(.92, 4), 'blue', ((30, 36), (10, 14)), ((48, 104, 26), (60, 98, 20)))
     # Yellow tanks of air by the way in, belted, with their valves
     for y, z in ((.52, .56), (.62, .1)):
         p = Vector((.92, y, z))

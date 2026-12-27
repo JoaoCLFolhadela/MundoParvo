@@ -77,7 +77,7 @@ function Modules({ parts, part, choose, enter }: Parts) {
 }
 
 const ISS: Craft = {
-  id: 'iss', name: 'ISS', full: 'International Space Station', load: loadIss, ships: true, onPart: count, facts: FACTS, Trends,
+  id: 'iss', name: 'ISS', full: 'International Space Station', load: loadIss, onPart: count, facts: FACTS, Trends,
   reviewed: 'Reviewed December 2026', sources: [...SOURCES, ...INSIDE_SOURCES] as unknown as Craft['sources'],
   Inside: ({ part, onClose }) => <InsideView start={ENTRANCE[part]} onClose={onClose} />, rooms: Object.keys(ENTRANCE),
   overview: (

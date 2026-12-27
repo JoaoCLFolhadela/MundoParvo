@@ -7,6 +7,7 @@ set -e
 public=public/space/inside
 if [ "$3" = sheets ]; then
   "$1" scripts/iss-inside/atlas.py "$2"
+  "$1" scripts/iss-inside/cloth.py "$2"
   "$1" scripts/iss-inside/pack.py sheets "$2" $public
   exit
 fi

@@ -39,7 +39,7 @@ if ROOM == 'sheets':
             continue
         sheet = Image.open(os.path.join(OUT, file)).convert('RGB')
         sheet.save(f'{PUBLIC}/{file[:-4]}.webp', quality=82, method=6)
-        sheet.resize((2048, 2048), Image.LANCZOS).save(f'{PUBLIC}/{file[:-4]}-small.webp', quality=84, method=6)
+        sheet.resize((sheet.width // 2, sheet.height // 2), Image.LANCZOS).save(f'{PUBLIC}/{file[:-4]}-small.webp', quality=84, method=6)
     sys.exit()
 
 for name in ('lamps', 'earth'):

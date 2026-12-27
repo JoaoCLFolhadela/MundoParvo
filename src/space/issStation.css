@@ -3,8 +3,8 @@
 .iss-box.failed { background: #03060d; }
 /* On the way in and out only the pictures show, and the way back */
 .space-view.with-station :is(.space-ui, .space-seals, .space-key, .space-pop, .space-card) { opacity: 0; pointer-events: none; }
-.iss-box :is(.space-ledger, .iss-open, .iss-part, .iss-ships, .iss-in) { transition: opacity 300ms; }
-.iss-box.flying :is(.space-ledger, .iss-open, .iss-part, .iss-ships, .iss-in) { opacity: 0; pointer-events: none; }
+.iss-box :is(.space-ledger, .iss-open, .iss-part, .iss-in) { transition: opacity 300ms; }
+.iss-box.flying :is(.space-ledger, .iss-open, .iss-part, .iss-in) { opacity: 0; pointer-events: none; }
 .iss-stage { position: absolute; inset: 0; pointer-events: auto; touch-action: none; color: var(--sp-ink); font-family: var(--body); }
 .iss-box.with-ledger .iss-stage { right: var(--sl-width, 500px); }
 .iss-stage canvas { display: block; position: absolute; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -17,15 +17,16 @@
 .iss-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iss-back { left: 16px; top: 16px; }
 .iss-open { right: 16px; bottom: 16px; color: #04101f; background: var(--sp-cyan); border-color: var(--sp-cyan); }
-.iss-part { position: absolute; left: 16px; bottom: 64px; max-width: min(320px, calc(100% - 32px)); padding: 0.6rem 0.8rem; background: rgba(7,14,30,0.9); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
+.iss-part { position: absolute; left: 16px; bottom: 16px; max-width: min(320px, calc(100% - 32px)); padding: 0.6rem 0.8rem; background: rgba(7,14,30,0.9); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
 .iss-part h3 { margin: 0; font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.08em; color: var(--sp-cyan); }
 .iss-part p { margin: 0.2rem 0 0; line-height: 1.35; }
 /* The way in: from the view, from a tapped part and from the list */
-.iss-in { left: 16px; bottom: 64px; }
+.iss-in { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; align-items: center; gap: 0.7rem; min-height: 60px; padding: 0 2rem 0 1.7rem; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.08em; color: #04101f; background: var(--sp-cyan); border: 0; border-radius: 30px; box-shadow: 0 0 0 5px rgba(85,230,230,0.2), 0 6px 26px rgba(0,0,0,0.55); cursor: pointer; }
+.iss-in svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.iss-in:hover { filter: brightness(1.1); }
+.iss-in:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .iss-enter { min-height: 40px; margin: 0.5rem 0 0; padding: 0 0.9rem; font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; color: #04101f; background: var(--sp-cyan); border: 0; border-radius: 6px; cursor: pointer; pointer-events: auto; }
 .iss-parts .iss-enter { width: auto; margin: 0 0 0.7rem 0.4rem; text-align: center; border-bottom: 0 !important; color: #04101f; background: var(--sp-cyan); }
-.iss-ships { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 0.4rem; min-height: 40px; color: var(--sp-soft); cursor: pointer; }
-.iss-ships input { accent-color: var(--sp-cyan); }
 .iss-parts { margin: 0; padding: 0; list-style: none; }
 .iss-parts button { width: 100%; min-height: 36px; padding: 0 0.4rem; text-align: left; font-size: 1rem; border-bottom: 1px solid var(--sp-line) !important; }
 .iss-parts button[aria-pressed='true'] { color: var(--sp-cyan); background: #0f2a4d; }
@@ -39,6 +40,9 @@
 @media (max-width: 700px) {
   .iss-box.with-ledger .iss-stage { right: 0; }
   .iss-back { left: 12px; top: 12px; }
+  /* Clear of the ledger's button */
+  .iss-in { bottom: 84px; }
+  .iss-part { bottom: 68px; }
 }
 /* Four figures make two even rows */
 .iss-box .sl-tiles { grid-template-columns: repeat(2, 1fr); }

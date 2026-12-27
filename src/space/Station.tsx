@@ -38,8 +38,6 @@ export interface Craft {
   Trends?: ComponentType<{ onClose: () => void }>;
   /** A part has been picked or tapped */
   onPart?: (part: IssPart) => void;
-  /** The model has ships docked to it that can be hidden */
-  ships?: boolean;
   /** Stands on a world instead of floating in orbit: its surroundings, and the way down to it */
   surface?: Surface;
   arrive?: typeof flyIn;
@@ -67,7 +65,6 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
   const [parts, setParts] = useState<IssPart[]>([]);
   const [ready, setReady] = useState(false);
   const [part, setPart] = useState<IssPart | null>(null);
-  const [ships, setShips] = useState(true);
   const [failed, setFailed] = useState(false);
   // On a phone the ledger covers the whole view, so it waits to be asked for
   const [open, setOpen] = useState(() => !onPhone());
@@ -106,7 +103,6 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
       return () => flight.end();
     }
   }, [behind, from, load, arrive, surface]);
-  useEffect(() => viewer.current?.showShips(ships), [ships]);
   useEffect(() => viewer.current?.rest(!!room), [room]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -149,8 +145,11 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
             {enter(part) && <button className="iss-enter" onClick={enter(part)}>Look inside</button>}
           </section>
         )}
-        {!failed && ready && !part && Inside && rooms && <button className="iss-btn iss-in" onClick={() => setRoom(rooms[0])}>Go inside</button>}
-        {!failed && craft.ships && <label className="iss-ships"><input type="checkbox" checked={ships} onChange={(e) => setShips(e.target.checked)} /> Visiting ships</label>}
+        {!failed && ready && !part && Inside && rooms && (
+          <button className="iss-in" onClick={() => setRoom(rooms[0])}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 12h11M10 7.5l4.5 4.5-4.5 4.5" /></svg>Go inside
+          </button>
+        )}
       </div>
       {open && (
         <aside ref={panel} className="space-ledger" aria-label={`${craft.full} ledger`}>

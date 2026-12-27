@@ -63,8 +63,9 @@ export const POINTS: Point[] = [
   { id: 'lock', name: 'Small airlock', note: 'Experiments go outside through here. So do small satellites: a robot arm let the first five go on 4 October 2012.', at: spot('kibo', 10.45, 0, -0.33), from: ['kibo', 'airlock'] },
 
   // Quest
-  { id: 'suit', name: 'American spacesuit', note: 'It handles breathing and cooling for 8 hours, plus 30 minutes in reserve.', at: spot('quest', 1.86, 0.5, 0.15), from: ['quest'] },
-  { id: 'pressure', name: 'Suit pressure', note: 'Inside a spacesuit there is pure oxygen, at less than a third of the air pressure on the ground.', at: spot('quest', 1.86, -0.52, 0.62), from: ['quest'] },
+  { id: 'suit', name: 'American spacesuit', note: 'It handles breathing and cooling for 8 hours, plus 30 minutes in reserve.', at: spot('quest', 1.85, 0.51, 0.68), from: ['quest'] },
+  { id: 'mirror', name: 'Backward writing', note: 'The words on the chest are back to front: the astronaut reads them in a mirror worn on the wrist.', at: spot('quest', 1.9, 0.46, 0.27), from: ['quest'] },
+  { id: 'pressure', name: 'Suit pressure', note: 'Inside a spacesuit there is pure oxygen, at less than a third of the air pressure on the ground.', at: spot('quest', 1.85, -0.51, 0.68), from: ['quest'] },
   { id: 'sleepover', name: 'Camping out', note: 'Crews breathe oxygen and lower the pressure before going out, or they’d get the bends like divers. Some have camped here overnight.', at: spot('quest', 0.86, 0.98, 0.0), from: ['quest'] },
   { id: 'umbilical', name: 'Suit panel', note: 'Until they head out, two suits hang from this panel, which gives them power, water and oxygen.', at: spot('quest', 3.95, -0.9, 0.15), from: ['crewlock'] },
   { id: 'out', name: 'Way out', note: 'Once the air has been let out, this hatch opens straight into space.', at: spot('quest', 4.62, 0, -0.95), from: ['crewlock'] },
@@ -98,7 +99,7 @@ export const POINTS: Point[] = [
   { id: 'pilot', name: 'Steering desk', note: 'If an arriving cargo ship’s autopilot fails, the crew can steer it in from here, watching on television.', at: spot('zvezda', 10.15, 0, -0.5), from: ['post'] },
 
   // Poisk
-  { id: 'orlan', name: 'Russian spacesuit', note: 'It opens at the back like a fridge. One person can climb in without help, in 5 minutes.', at: spot('poisk', 2.7, 0.45, 0.35), from: ['poisk'] },
+  { id: 'orlan', name: 'Russian spacesuit', note: 'It opens at the back like a fridge. One person can climb in without help, in 5 minutes.', at: spot('poisk', 2.62, 0.42, 0.28), from: ['poisk'] },
   { id: 'doors', name: 'Two ways out', note: 'Both of these round doors, a metre across, lead straight outside.', at: spot('poisk', 1.95, -1, 0), from: ['poisk'] },
 
   // Rassvet
@@ -129,6 +130,7 @@ export const INSIDE_SOURCES: [string, string][] = [
   ['Wikipedia, glovebox', 'https://en.wikipedia.org/wiki/Microgravity_Science_Glovebox'],
   ['Wikipedia, small satellites from Kibo', 'https://en.wikipedia.org/wiki/Nanoracks_CubeSat_Deployer'],
   ['Wikipedia, American suit', 'https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit'],
+  ['Ingenium, the chest of the American suit', 'https://ingeniumcanada.org/education/space-suit-hero-upper-torso-assembly'],
   ['Wikipedia, Russian suit', 'https://en.wikipedia.org/wiki/Orlan_space_suit'],
   ['Wikipedia, music in space', 'https://en.wikipedia.org/wiki/Music_in_space'],
   ['Wikipedia, exercise in space', 'https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body'],
