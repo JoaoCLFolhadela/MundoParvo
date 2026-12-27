@@ -29,22 +29,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { name: 'Bolero', detail: 'Slow romantic ballads.' },
 { name: 'Corridos tumbados', detail: 'A young, popular mix of corridos and urban music.' }
 ], history: [
-{ year: 'c. 1500 BC', event: 'Olmec culture flourishes on the Gulf coast.' },
-{ year: 'c. 250–900', event: 'Classic Maya cities and Teotihuacan shine.' },
 { year: '1325', event: 'The Mexica found Tenochtitlan.' },
 { year: '1521', event: 'Spaniards and Indigenous allies take Tenochtitlan.' },
-{ year: '1810', event: 'Miguel Hidalgo calls for revolt.' },
 { year: '1821', event: 'Independence from Spain.' },
 { year: '1846–1848', event: 'War with the United States; Mexico loses about half its territory.' },
-{ year: '1862', event: 'Victory at Puebla against French troops on 5 May.' },
-{ year: '1867', event: 'The French-backed emperor Maximilian is executed.' },
-{ year: '1876–1911', event: 'Porfirio Díaz dominates the country.' },
 { year: '1910', event: 'The Mexican Revolution begins.' },
 { year: '1917', event: 'A new constitution is adopted.' },
 { year: '1938', event: 'The oil industry is nationalised.' },
-{ year: '1968', event: 'Soldiers kill protesting students at Tlatelolco.' },
-{ year: '1994', event: 'The NAFTA trade pact starts and the Zapatistas rise in Chiapas.' },
-{ year: '2000', event: 'The PRI loses the presidency after 71 years.' },
 { year: '2024', event: 'Claudia Sheinbaum becomes the first woman president.' }
 ], behaviour: { source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' }, dimensions: [
 { id: 'powerDistance', name: 'Power distance', score: 81, low: 'Flat, equal', high: 'Hierarchical', example: 'Rank and titles such as Licenciado carry weight.' },
