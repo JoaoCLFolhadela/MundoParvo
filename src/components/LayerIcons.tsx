@@ -443,6 +443,22 @@ const ICONS = {
       <path d="M6 14.400h12M6 18.600h12" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
     </>
   ),
+  // A dish under its cover: the food group
+  cloche: (
+    <>
+      <path d="M3.5 16.5c0-4.8 3.8-8.5 8.5-8.5s8.5 3.7 8.5 8.5z" />
+      <circle cx="12" cy="6" r="1.4" />
+      <path d="M2 18h20v1.8H2z" />
+    </>
+  ),
+  // Two glasses touching: the drinks group
+  glasses: (
+    <>
+      <path d="M2.8 5.2l7-1.4.9 4.9c.4 2.2-.8 4-2.6 4.4s-3.7-.7-4.3-2.8z" />
+      <path d="M21.2 5.2l-7-1.4-.9 4.9c-.4 2.2.8 4 2.6 4.4s3.7-.7 4.3-2.8z" />
+      <path d="M7.1 12.6l1.4-.3 1.1 6.2 2 .5v1.4l-6 1.2-.3-1.4 2.6-1.1zM16.9 12.6l-1.4-.3-1.1 6.2-2 .5v1.4l6 1.2.3-1.4-2.6-1.1z" />
+    </>
+  ),
   // A round teapot: spout, handle and knob
   teapot: (
     <>

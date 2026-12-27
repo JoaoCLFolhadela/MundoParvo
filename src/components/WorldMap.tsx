@@ -20,7 +20,7 @@ import { roundFigure } from '../data/round';
 import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
-import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type MapMode } from '../data/mapModes';
+import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, LAYER_GROUPS, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type LayerGroupId, type MapMode } from '../data/mapModes';
 import { useUncounted } from '../hooks/useUncounted';
 import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
@@ -382,6 +382,8 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   const [open, setOpen] = useState<LayerCategoryId | null>(null);
   const float = useFloating();
   const dock = useRef<HTMLDivElement>(null);
+  // The group of layers last opened or shut by a press, and in which category
+  const [fold, setFold] = useState<{ cat: LayerCategoryId; group: LayerGroupId | null } | null>(null);
   const cats = LAYER_CATEGORIES.filter((c) => MAP_MODES.some((m) => m.category === c.id));
   const layers = MAP_MODES.filter((m) => m.category === open);
   const openCat = cats.find((c) => c.id === open);
@@ -477,7 +479,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   );
   // Comparing, the switches sit with their layers' names instead
   const amountSwitch = !compare.on && views.length > 0 && amounts(0, mode, shown);
-  const layerButtons = layers.map((m) => (
+  const layerButton = (m: MapMode) => (
     <button
       key={m.id}
       role="radio"
@@ -488,12 +490,42 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       onClick={() => {
         onMode(m.id);
         setOpen(null);
+        setFold(null);
       }}
       title={compare.on && !canCompare(m.id) ? `${m.label}: no number to compare` : m.label}
     >
       <LayerIcon id={modeIcon(m)} /><span>{m.label}</span>
     </button>
-  ));
+  );
+  // A group stands where its first layer would. Until one is pressed, the group holding the layer on
+  // the map (or the one being picked to compare) is the open one.
+  const onMap = MAP_MODES.find((m) => m.id === (compare.on && compare.slot === 1 ? compare.second : mode));
+  const unfolded = fold && fold.cat === open ? fold.group : (onMap?.category === open ? onMap?.group : null);
+  const layerRows = layers.map((m) => {
+    if (!m.group) return layerButton(m);
+    const members = layers.filter((l) => l.group === m.group);
+    if (members[0] !== m) return null;
+    const { label, icon } = LAYER_GROUPS[m.group];
+    const isOpen = unfolded === m.group;
+    const holds = members.some((l) => l.id === mode || l.id === compare.second);
+    return (
+      <div key={m.group} className={`layer-group${isOpen ? ' open' : ''}`} role="presentation">
+        <button
+          className={`group-row${holds ? ' holds' : ''}`}
+          aria-expanded={isOpen}
+          onClick={(e) => {
+            setFold({ cat: open!, group: isOpen ? null : m.group! });
+            // Its layers come into sight as it opens
+            const row = e.currentTarget.parentElement!;
+            if (!isOpen) requestAnimationFrame(() => row.scrollIntoView({ block: 'nearest' }));
+          }}
+        >
+          <LayerIcon id={icon} /><span>{label}</span>
+        </button>
+        {isOpen && members.map(layerButton)}
+      </div>
+    );
+  });
   // A category with pins has them behind a second tab. It opens on its layers, unless all it has on the
   // map is pins.
   const [tabbed, setTabbed] = useState<{ cat: LayerCategoryId; pins: boolean } | null>(null);
@@ -523,7 +555,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
           ))}
         </LayerList>
       ) : (
-        <LayerList key={`list-${open}`} label={`${openCat?.label} layers`}>{layerButtons}</LayerList>
+        <LayerList key={`list-${open}`} label={`${openCat?.label} layers`}>{layerRows}</LayerList>
       )}
     </>
   );
@@ -586,6 +618,8 @@ function LayerList({ label, role = 'radiogroup', children }: { label: string; ro
     watch.observe(l);
     return () => watch.disconnect();
   }, [checkMore]);
+  // A group opening or shutting changes what is left below, not always the list's height
+  useLayoutEffect(checkMore);
   return (
     <div
       ref={list}

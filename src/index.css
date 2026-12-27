@@ -771,6 +771,16 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 :where(.layer-pop) .mode-buttons button:hover, :where(.layer-pop) .mode-buttons button:hover .layer-icon { color: var(--bronze-light); }
 :where(.layer-pop) .mode-buttons button.active { color: #6b2a1d; background: rgba(140,47,31,0.14); box-shadow: inset 3px 0 0 #8c2f1f; }
 
+/* A group of layers: its row opens onto them, set in under a rule */
+:where(.layer-pop) .mode-buttons .group-row::after {
+  content: ''; flex: none; width: 6px; height: 6px; margin: 0 4px 0 auto; border: solid #6b4a1e; border-width: 0 2px 2px 0; transform: rotate(-45deg);
+}
+:where(.layer-pop) .mode-buttons .group-row[aria-expanded="true"]::after { transform: rotate(45deg); }
+:where(.layer-pop) .mode-buttons .group-row.holds { color: #6b2a1d; }
+.layer-group { display: flex; flex-direction: column; align-items: stretch; flex: none; }
+:where(.layer-pop) .layer-group.open { background: rgba(122,90,34,0.1); border-radius: 4px; }
+:where(.layer-pop) .mode-buttons .layer-group button:not(.group-row) { padding-left: 26px; }
+
 /* About eight rows on a laptop or tablet, the half row showing there is more */
 @media (min-width: 701px) {
   .layer-pop .mode-buttons { max-height: min(calc(var(--row) * 8.5), 48vh); }
