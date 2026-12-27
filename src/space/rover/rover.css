@@ -1,0 +1,7 @@
+.descent { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Soft round edges, so that a closer picture grows out of the one behind */
+.descent img { position: absolute; left: 0; top: 0; width: 1024px; height: 1024px; max-width: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 99%); mask-image: radial-gradient(closest-side, #000 68%, transparent 99%); }
+.descent img:first-of-type { -webkit-mask-image: none; mask-image: none; }
+.descent p { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; padding: 0.2rem 0.8rem; white-space: nowrap;
+  font-family: var(--display); letter-spacing: 0.08em; color: #ffeeda; background: rgba(42,22,13,0.82); border: 1px solid rgba(255,214,170,0.45); border-radius: 999px; }

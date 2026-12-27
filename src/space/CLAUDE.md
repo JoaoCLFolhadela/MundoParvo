@@ -20,6 +20,10 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 `Station.tsx` is the shared view: a 3D model in the sky (`issViewer.ts`, `flyIn.ts`) with its ledger beside it, on phones behind a button. The ISS (`IssStation.tsx`) and, from `CraftStation.tsx`, Hubble, Webb, Voyager 1 and Juno (a short ledger each: overview and Journey) use it; their ids are in `stations.ts`, and pressing one opens it. Their models are NASA's, slimmed by `scripts/slim-craft.sh` into `public/space/` and fetched only when visited (`craftModel.ts`). Webb is a probe of the Earth, seen with the Moon, always on the side away from the Sun.
 
+## Perseverance (`src/space/rover/`)
+
+Pressing it at Mars, zooming in on its pin, or zooming on past Mars at its closest goes down to it: the same `Station.tsx`, with `arrive` (`descend.ts`, six orbital pictures of ever less ground, in place of `flyIn.ts`) and `surface` (the ground and sky all round, `issViewer.ts`). Zooming out goes back up the same way. `roverModel.ts` names the parts by NASA's node names. Pictures and models: `scripts/mars-rover.py`.
+
 ## ISS (`src/space/iss*`)
 
 Pressing the ISS at the Earth, or zooming in on it, flies to `IssStation.tsx` (with Three.js, fetched after a moment at the Earth): the model with its ledger beside it, on phones behind a button. The flight both ways is one number, `away` (`issViewer.ts` runs it and takes pinch and scroll; `flyIn.ts` moves the Earth's view and the canvas by it); zooming out past the whole station flies back. The model is NASA's, slimmed by `scripts/blender-iss.py` into `public/space/iss.glb`; `issModel.ts` names its parts from our own simple model (`iss.ts`, also the fallback) and docks that model's visiting ships to it. Charts live in the Trends window (`issTrends.ts`, `issMoney*.ts`, `issCharts.css`); sources in the ledger's Sources tab. `npm run dev` + `/iss.html` shows the model alone.

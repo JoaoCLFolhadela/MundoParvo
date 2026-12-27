@@ -1,6 +1,7 @@
 // A starry scene that shows the ISS model: drag to turn, pinch or scroll to zoom, tap a part for its name.
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { GroundedSkybox } from 'three/examples/jsm/objects/GroundedSkybox.js'
 import type { IssPart } from './iss'
 import { loadIss } from './issModel'
 
@@ -38,8 +39,33 @@ const CARRY_ON = 0.1
 const LET_GO_MS = 450
 const IN_MS = 1600
 const OUT_MS = 1100
+/** Down to the ground and back up is a longer way */
+const DOWN_MS = 4800
+const UP_MS = 2600
 /** A zoom that has been quiet this long is over */
 const PAUSE_MS = 250
+
+/** Where something stands on the ground: a panorama all round, taken from `eye` above it */
+export interface Surface {
+  around: string
+  eye: number
+}
+
+/** A soft dark patch, so that what stands on the ground does not float over it */
+function shadow(width: number, depth: number) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 128
+  const g = canvas.getContext('2d')!
+  const fade = g.createRadialGradient(64, 64, 8, 64, 64, 64)
+  fade.addColorStop(0, 'rgba(20,8,2,0.62)')
+  fade.addColorStop(0.55, 'rgba(20,8,2,0.4)')
+  fade.addColorStop(1, 'rgba(20,8,2,0)')
+  g.fillStyle = fade
+  g.fillRect(0, 0, 128, 128)
+  const patch = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false }))
+  patch.rotation.x = -Math.PI / 2
+  return patch
+}
 
 export function showIss(
   canvas: HTMLCanvasElement,
@@ -48,6 +74,7 @@ export function showIss(
   flight?: IssFlight,
   /** Where the model comes from. Its parts, if any, carry `userData.part`, and a child named `ships` can be hidden */
   load: () => Promise<THREE.Group> = loadIss,
+  surface?: Surface,
 ) {
   // With a flight the sky is see-through, for the Earth to show behind on the way
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !!flight })
@@ -58,21 +85,29 @@ export function showIss(
   const sky = stars(1800)
   const starlight = sky.material as THREE.PointsMaterial
   starlight.transparent = true
-  scene.add(sky)
+  if (!surface) scene.add(sky)
 
   const sun = new THREE.DirectionalLight(0xfff2de, 3.2)
   sun.position.set(40, 80, 60)
   const earthshine = new THREE.DirectionalLight(0x5a9ad8, 1.1)
   earthshine.position.set(-20, -80, 10)
-  scene.add(sun, earthshine, new THREE.AmbientLight(0x8a93a8, 1))
+  const ambient = new THREE.AmbientLight(0x8a93a8, 1)
+  scene.add(sun, earthshine, ambient)
+  if (surface) {
+    // A butterscotch sky above, rust thrown back from the ground below
+    sun.position.set(-60, 70, 40)
+    earthshine.color.set(0xb4673a)
+    ambient.color.set(0xc9a27c)
+    ambient.intensity = 1.5
+  }
 
   const station = new THREE.Group() // empty until the model has come
   const pivot = new THREE.Group() // turns the station about its own middle
   pivot.add(station)
   scene.add(pivot)
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000)
-  const view = new THREE.Vector3(0.62, 0.55, 0.62).normalize()
+  const camera = new THREE.PerspectiveCamera(surface ? 44 : 32, 1, 1, surface ? 8000 : 2000)
+  const view = (surface ? new THREE.Vector3(-0.55, 0.3, 0.78) : new THREE.Vector3(0.62, 0.55, 0.62)).normalize()
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true
@@ -81,13 +116,18 @@ export function showIss(
   controls.enableZoom = false
   controls.minDistance = 25
   controls.maxDistance = 600
+  if (surface) {
+    controls.minDistance = 62
+    // Never under the ground
+    controls.maxPolarAngle = 1.54
+  }
   controls.autoRotate = !still
   controls.autoRotateSpeed = 0.4
   controls.addEventListener('start', () => (controls.autoRotate = false))
 
   /** How far the camera must be for every part to be on screen, with room for the title. */
   const fitDistance = () => {
-    const half = Math.tan((camera.fov * Math.PI) / 360) * 0.86
+    const half = Math.tan((camera.fov * Math.PI) / 360) * (surface ? 0.95 : 0.86)
     const right = new THREE.Vector3(0, 1, 0).cross(view).normalize()
     const up = view.clone().cross(right)
     const corner = new THREE.Vector3()
@@ -136,7 +176,7 @@ export function showIss(
     if (!station.children.length) return
     if (held) return
     // On a tall screen the long girder is stood up, so the station isn't a thin strip.
-    pivot.quaternion.setFromAxisAngle(view, camera.aspect < 0.85 ? -1.05 : 0)
+    pivot.quaternion.setFromAxisAngle(view, !surface && camera.aspect < 0.85 ? -1.05 : 0)
     // Far enough that the whole station fits, on a tall phone too.
     distance = fitDistance()
     controls.autoRotate = false
@@ -151,10 +191,24 @@ export function showIss(
 
   let shipsOn = true
   let gone = false
-  load().then(async (model) => {
+  const panorama = surface ? new THREE.TextureLoader().loadAsync(surface.around) : undefined
+  let ground: GroundedSkybox | undefined
+  Promise.all([load(), panorama]).then(async ([model, around]) => {
     if (gone) return
-    model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()))
+    // On the ground it comes already placed
+    if (!surface) model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()))
     station.add(model)
+    if (surface && around) {
+      around.colorSpace = THREE.SRGBColorSpace
+      const floor = new THREE.Box3().setFromObject(model).min.y
+      ground = new GroundedSkybox(around, surface.eye, 3000, 96)
+      ground.material.toneMapped = false
+      ground.position.y = floor + surface.eye
+      ground.rotation.y = 2.2
+      const patch = shadow(130, 150)
+      patch.position.y = floor + 0.4
+      scene.add(ground, patch)
+    }
     const ships = model.getObjectByName('ships')
     if (ships) ships.visible = shipsOn
     resize()
@@ -265,16 +319,19 @@ export function showIss(
   canvas.addEventListener('pointerdown', onDown)
   canvas.addEventListener('pointerup', onUp)
 
+  /** How high over the ground we still are, and the angle we had been looking from */
+  let above = 0
+  let rest: number | undefined
   let last = 0
   const frame = (now: number) => {
     const dt = Math.min(50, last ? now - last : 16)
     last = now
     if (way === 'in') {
       // Setting off at once; while the model is on its way we only lean in towards it
-      flown = ready ? Math.min(1, flown + dt / IN_MS) : Math.min(0.2, flown + dt / 4000)
+      flown = ready ? Math.min(1, flown + dt / (surface ? DOWN_MS : IN_MS)) : Math.min(0.2, flown + dt / 4000)
       if (flown === 1) way = 'here'
     } else {
-      if (way === 'out') goal = Math.min(OUT, Math.max(goal, z) + (dt / OUT_MS) * OUT)
+      if (way === 'out') goal = Math.min(OUT, Math.max(goal, z) + (dt / (surface ? UP_MS : OUT_MS)) * OUT)
       // Let go part of the way out and it finishes one way or the other
       else if (flight && goal > 0 && !pinch && now - zoomed > LET_GO_MS) {
         if (outwards && goal > OUT * CARRY_ON) way = 'out'
@@ -287,6 +344,16 @@ export function showIss(
       }
     }
     const gone = away()
+    // Coming down on to the ground we look from above, and level out as we land
+    if (surface && distance && (way !== 'here' || z > 0 || above)) {
+      above = Math.min(1, gone / 0.2)
+      const now = new THREE.Spherical().setFromVector3(camera.position)
+      if (rest === undefined) rest = now.phi
+      now.phi = rest + (0.12 - rest) * smooth(above)
+      now.radius = distance * Math.exp(Math.min(0, z)) * (1 + 1.6 * smooth(above))
+      camera.position.setFromSpherical(now)
+      if (!above) rest = undefined
+    }
     starlight.opacity = (1 - gone) ** 3
     flight?.onFlight(gone)
     controls.update()
@@ -322,6 +389,11 @@ export function showIss(
         }
       })
       renderer.setAnimationLoop(null)
+      if (ground) {
+        ground.material.map?.dispose()
+        ground.geometry.dispose()
+        ground.material.dispose()
+      }
       observer.disconnect()
       controls.dispose()
       stage.removeEventListener('wheel', onWheel)
