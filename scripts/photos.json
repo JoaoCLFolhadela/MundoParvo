@@ -6,10 +6,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dhall%C3%AB_served_in_Agroturiz%C3%ABm_via_Egnatia_near_Peqin_in_Albania.jpg"
  },
  "src/data/countries/austria/drinks/gruner-veltliner.jpg": {
-  "file": "File:GruenerVeltlinerWeissenkirchen.jpg",
-  "author": "Mussklprozz",
+  "file": "File:Grüner Veltliner 0,75l Weinkellerei Schwanberg.JPG",
+  "author": "Markus Ruess",
   "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:GruenerVeltlinerWeissenkirchen.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCner_Veltliner_0,75l_Weinkellerei_Schwanberg.JPG"
  },
  "src/data/countries/bulgaria/drinks/rakia.jpg": {
   "file": "File:Rakia, Sofia ( 1070644).jpg",
@@ -114,10 +114,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cvi%C4%8Dek_-_Gospodi%C4%8Dna_Trdinov_vrh_-_Dolenjska.jpg"
  },
  "src/data/countries/switzerland/drinks/rivella.jpg": {
-  "file": "File:5441 - Grindelwald - Rivella Green Tea.JPG",
-  "author": "Andrew Bossi",
-  "licence": "CC BY-SA 2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:5441_-_Grindelwald_-_Rivella_Green_Tea.JPG"
+  "file": "File:Rivella.jpg",
+  "author": "upload by User:Parpan05",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rivella.jpg"
  },
  "src/data/countries/ukraine/drinks/horilka.jpg": {
   "file": "File:Nemiroff Horilka.jpg",
@@ -184,5 +184,17 @@
   "author": "Nigab Pressbilder",
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:903838_Fino_Una_Palma.jpg"
+ },
+ "src/data/countries/switzerland/drinks/kirsch.jpg": {
+  "file": "File:Zuger-Kirsch-Etter-Flaschen-2013.jpg",
+  "author": "IG Zuger Chriesi - Ueli Kleeb",
+  "licence": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Zuger-Kirsch-Etter-Flaschen-2013.jpg"
+ },
+ "src/data/countries/ukraine/drinks/uzvar.jpg": {
+  "file": "File:Ukrainian uzvar 2.jpg",
+  "author": "Ijon",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ukrainian_uzvar_2.jpg"
  }
 }

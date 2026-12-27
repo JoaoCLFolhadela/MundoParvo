@@ -50,7 +50,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Kaiserschmarrn', detail: 'The "emperor\'s pancake": a fluffy shredded pancake with raisins, dusted with sugar and served with plum compote or apple sauce', image: kaiserschmarrn, imageCredit: 'Takeaway, CC BY-SA 4.0' },
     ],
     drinks: [
-      { name: 'Grüner Veltliner', kind: 'Wine', detail: 'Peppery dry white, Austria\'s own grape and its most planted', imageCredit: 'Mussklprozz, CC BY-SA 3.0', image: drinkGrunerVeltliner },
+      { name: 'Grüner Veltliner', kind: 'Wine', detail: 'Peppery dry white, Austria\'s own grape and its most planted', imageCredit: 'Markus Ruess, CC BY-SA 3.0', image: drinkGrunerVeltliner },
       { name: 'Wiener Melange', kind: 'Hot drink', detail: 'Espresso with steamed milk and foam, served on a silver tray with water in Viennese cafés', image: drinkWienerMelange, imageCredit: 'Rüdiger Wölk, CC BY-SA 2.0 de' },
       { name: 'Almdudler', kind: 'Soft drink', detail: 'Herbal lemonade made since 1957, mixed with white wine as a spritzer', image: drinkAlmdudler, imageCredit: 'Loimo, CC BY-SA 4.0' },
     ],

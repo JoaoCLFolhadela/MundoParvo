@@ -7,6 +7,7 @@ import fondue from './dishes/fondue.jpg';
 import laeckerli from './dishes/laeckerli.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkRivella from './drinks/rivella.jpg';
+import drinkKirsch from './drinks/kirsch.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -47,8 +48,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Basler Läckerli', detail: 'Spiced honey and almond biscuits from Basel, glazed in sugar, made since the 14th century', image: laeckerli, imageCredit: 'Manuel Schneider, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Rivella', kind: 'Soft drink', detail: 'Soda made from milk whey since 1952', imageCredit: 'Andrew Bossi, CC BY-SA 2.5', image: drinkRivella },
-      { name: 'Kirsch', kind: 'Spirit', detail: 'Cherry eau-de-vie from Zug, also poured into fondue' },
+      { name: 'Rivella', kind: 'Soft drink', detail: 'Soda made from milk whey since 1952', imageCredit: 'upload by User:Parpan05, CC BY-SA 3.0', image: drinkRivella },
+      { name: 'Kirsch', kind: 'Spirit', detail: 'Cherry eau-de-vie from Zug, also poured into fondue', imageCredit: 'IG Zuger Chriesi - Ueli Kleeb, CC BY-SA 3.0 de', image: drinkKirsch },
       { name: 'Chasselas', kind: 'Wine', detail: 'Light white from the terraced vineyards of Lavaux' },
     ],
   },

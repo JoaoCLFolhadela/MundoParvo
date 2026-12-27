@@ -8,6 +8,7 @@ import kyivCake from './dishes/kyiv-cake.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkNalyvka from './drinks/nalyvka.jpg';
 import drinkHorilka from './drinks/horilka.jpg';
+import drinkUzvar from './drinks/uzvar.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Ukraine', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json' };
 
@@ -52,7 +53,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Horilka', kind: 'Spirit', detail: 'Ukrainian vodka, often with honey and pepper (z pertsem)', imageCredit: 'Nemiroff, CC BY-SA 2.5', image: drinkHorilka },
-      { name: 'Uzvar', kind: 'Soft drink', detail: 'Smoked dried-fruit drink served at Christmas Eve supper' },
+      { name: 'Uzvar', kind: 'Soft drink', detail: 'Smoked dried-fruit drink served at Christmas Eve supper', imageCredit: 'Ijon, CC BY 4.0', image: drinkUzvar },
       { name: 'Nalyvka', kind: 'Liqueur', detail: 'Sweet home-made fruit liqueur of cherry or plum', image: drinkNalyvka, imageCredit: 'Unknown author, CC BY-SA 3.0' },
     ],
   },
