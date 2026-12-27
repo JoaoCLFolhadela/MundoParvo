@@ -21,9 +21,9 @@ export const dress: Dress[] = [
     region: 'Andalusia',
     image: flamenca,
     imageCredit: 'Sevilla Congress & Convention Bureau, CC BY-SA 4.0',
-    imagePage: commons('19495423168_c324d53029_o_feria_abril_2013.jpg'),
+    imagePage: 'https://commons.wikimedia.org/wiki/File:Feria_abril_2011_0001.jpg',
     detail: 'A fitted dress with a flared, ruffled skirt in bright colours and polka dots, worn with a shawl, big earrings and a flower in the hair at the April Fair in Seville and at village romerías. It grew from the working dress of Andalusian Roma and farm women in the 19th century.',
-    wiki: 'https://en.wikipedia.org/wiki/Flamenco_dress', imagePage: 'https://commons.wikimedia.org/wiki/File:Feria_abril_2011_0001.jpg'
+    wiki: 'https://en.wikipedia.org/wiki/Flamenco_dress'
   },
   {
     name: 'Mantilla and peineta',

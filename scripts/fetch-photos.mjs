@@ -195,7 +195,7 @@ function objectOf(source, name) {
 }
 
 const setField = (body, field, value) => {
-  const re = new RegExp(`(\\b${field}:\\s*)('(?:\\\\.|[^'\\\\])*'|"(?:\\\\.|[^"\\\\])*")`);
+  const re = new RegExp(`(\\b${field}:\\s*)((?:commons\\()?(?:'(?:\\\\.|[^'\\\\])*'|"(?:\\\\.|[^"\\\\])*")\\)?)`);
   if (re.test(body)) return body.replace(re, (_, k) => k + quote(value));
   return body.replace(/,?(\s*)\}$/, (_, space) => `, ${field}: ${quote(value)}${space}}`);
 };
