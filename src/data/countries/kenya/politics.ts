@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import ruto from './portraits/ruto.jpg';
 
-const RUTO: Omit<Leader, 'title'> = { name: 'William Ruto', since: '13 September 2022', portrait: ruto, portraitCredit: 'CREDIT_ruto', bio: 'Born in 1966, he was an MP from 1997 and served as agriculture and higher education minister. He was deputy president from 2013 to 2022, then won the presidency with 50.5% of the vote.', wiki: 'https://en.wikipedia.org/wiki/William_Ruto' };
+const RUTO: Omit<Leader, 'title'> = { name: 'William Ruto', since: '13 September 2022', portrait: ruto, portraitCredit: 'Government of Kenya, Public domain', bio: 'Born in 1966, he was an MP from 1997 and served as agriculture and higher education minister. He was deputy president from 2013 to 2022, then won the presidency with 50.5% of the vote.', wiki: 'https://en.wikipedia.org/wiki/William_Ruto' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

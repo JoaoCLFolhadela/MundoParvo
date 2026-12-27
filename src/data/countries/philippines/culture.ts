@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Built on rice, with sour, salty and sweet flavours from native, Chinese, Spanish and American kitchens.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Lumpia', detail: 'Thin crisp rolls of pork and vegetables, a party favourite.', image: lumpia, imageCredit: 'CREDIT_lumpia' },
-{ course: 'main', name: 'Adobo', detail: 'Chicken or pork simmered in vinegar, soy sauce and garlic.', image: adobo, imageCredit: 'CREDIT_adobo' },
-{ course: 'dessert', name: 'Halo-halo', detail: 'Shaved ice with milk, sweet beans, fruit, jelly and purple yam.', image: halohalo, imageCredit: 'CREDIT_halohalo' },
+{ course: 'starter', name: 'Lumpia', detail: 'Thin crisp rolls of pork and vegetables, a party favourite.', image: lumpia, imageCredit: 'Midori, CC BY-SA 3.0' },
+{ course: 'main', name: 'Adobo', detail: 'Chicken or pork simmered in vinegar, soy sauce and garlic.', image: adobo, imageCredit: 'Joy D. Ganaden, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Halo-halo', detail: 'Shaved ice with milk, sweet beans, fruit, jelly and purple yam.', image: halohalo, imageCredit: 'Herbertkikoy, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Lambanog', kind: 'Spirit', detail: 'A strong clear spirit distilled from coconut sap.', image: lambanog, imageCredit: 'CREDIT_lambanog' },
-{ name: 'Calamansi juice', kind: 'Soft drink', detail: 'A sharp, sweetened drink from a tiny local citrus.', image: calamansi, imageCredit: 'CREDIT_calamansi' },
-{ name: 'Kapeng barako', kind: 'Hot drink', detail: 'A strong coffee from Liberica beans grown around Batangas.', image: barako, imageCredit: 'CREDIT_barako' },
+{ name: 'Lambanog', kind: 'Spirit', detail: 'A strong clear spirit distilled from coconut sap.', image: lambanog, imageCredit: 'Unknown author, CC BY-SA 4.0' },
+{ name: 'Calamansi juice', kind: 'Soft drink', detail: 'A sharp, sweetened drink from a tiny local citrus.', image: calamansi, imageCredit: 'Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0' },
+{ name: 'Kapeng barako', kind: 'Hot drink', detail: 'A strong coffee from Liberica beans grown around Batangas.', image: barako, imageCredit: 'Yvette Tan, CC BY 2.0' },
 ],
 },
 music: [

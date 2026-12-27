@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Built on rice, wheat, fish, meat and dates, with spices and dishes carried over by trade with Persia and India.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Harees", detail: "Wheat and meat cooked slowly into a smooth porridge, loved in Ramadan and at weddings.", image: harees, imageCredit: 'CREDIT_harees' },
-{ course: 'main', name: "Machboos", detail: "Rice cooked with meat or fish, dried lime and a warm spice mix.", image: machboos, imageCredit: 'CREDIT_machboos' },
-{ course: 'dessert', name: "Luqaimat", detail: "Crisp little fried dumplings drizzled with date syrup.", image: luqaimat, imageCredit: 'CREDIT_luqaimat' },
+{ course: 'starter', name: "Harees", detail: "Wheat and meat cooked slowly into a smooth porridge, loved in Ramadan and at weddings.", image: harees, imageCredit: 'Ketone16, CC BY-SA 4.0' },
+{ course: 'main', name: "Machboos", detail: "Rice cooked with meat or fish, dried lime and a warm spice mix.", image: machboos, imageCredit: 'Miansari66, CC0' },
+{ course: 'dessert', name: "Luqaimat", detail: "Crisp little fried dumplings drizzled with date syrup.", image: luqaimat, imageCredit: 'elif ayse, CC BY 2.0' },
 ],
 drinks: [
-{ name: "Gahwa", kind: "Hot drink", detail: "Light coffee with cardamom, poured for guests and taken with dates.", image: gahwa, imageCredit: 'CREDIT_gahwa' },
-{ name: "Karak tea", kind: "Hot drink", detail: "Strong spiced milk tea brought by South Asian workers and now loved by all.", image: karak, imageCredit: 'CREDIT_karak' },
-{ name: "Camel milk", kind: "Soft drink", detail: "An old desert staple, now also sold flavoured.", image: camelmilk, imageCredit: 'CREDIT_camelmilk' },
+{ name: "Gahwa", kind: "Hot drink", detail: "Light coffee with cardamom, poured for guests and taken with dates.", image: gahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: "Karak tea", kind: "Hot drink", detail: "Strong spiced milk tea brought by South Asian workers and now loved by all.", image: karak, imageCredit: 'Dadhichbittu007, CC BY-SA 4.0' },
+{ name: "Camel milk", kind: "Soft drink", detail: "An old desert staple, now also sold flavoured.", image: camelmilk, imageCredit: 'krebsmaus07 from Flickr, CC BY 2.0' },
 ],
 },
 music: [

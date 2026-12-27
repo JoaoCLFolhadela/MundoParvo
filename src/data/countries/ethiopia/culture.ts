@@ -23,12 +23,12 @@ gastronomy: {
 about: 'Spiced stews eaten by hand with injera, a sour flatbread of teff, with rich vegan fare for the many fasting days.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Sambusa', detail: 'Crisp fried pastry triangles filled with lentils or meat.', image: sambusa, imageCredit: 'CREDIT_sambusa' },
-{ course: 'main', name: 'Doro wat', detail: 'A dark, fiery chicken stew with berbere spice and boiled eggs, served on injera.', image: dorowat, imageCredit: 'CREDIT_dorowat' },
-{ course: 'dessert', name: 'Himbasha', detail: 'A lightly sweet, patterned flatbread shared at celebrations.', image: himbasha, imageCredit: 'CREDIT_himbasha' },
+{ course: 'starter', name: 'Sambusa', detail: 'Crisp fried pastry triangles filled with lentils or meat.', image: sambusa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'main', name: 'Doro wat', detail: 'A dark, fiery chicken stew with berbere spice and boiled eggs, served on injera.', image: dorowat, imageCredit: 'stu_spivack, CC BY-SA 2.0' },
+{ course: 'dessert', name: 'Himbasha', detail: 'A lightly sweet, patterned flatbread shared at celebrations.', image: himbasha, imageCredit: 'Temesgen Woldezion (edited by Merhawie Woldezion), CC BY-SA 2.5' },
 ],
 drinks: [
-{ name: 'Buna', kind: 'Coffee', detail: 'Coffee roasted, ground and brewed in a clay pot during a slow ceremony.', image: buna, imageCredit: 'CREDIT_buna' },
+{ name: 'Buna', kind: 'Coffee', detail: 'Coffee roasted, ground and brewed in a clay pot during a slow ceremony.', image: buna, imageCredit: 'sameffron, CC BY-SA 2.0' },
 { name: 'Tej', kind: 'Honey wine', detail: 'Golden fermented honey, drunk from a round glass flask.', image: tej, imageCredit: 'CREDIT_tej' },
 { name: 'Tella', kind: 'Beer', detail: 'A cloudy home brew of grain with a hop-like leaf.', image: tella, imageCredit: 'CREDIT_tella' },
 ],

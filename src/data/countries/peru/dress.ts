@@ -5,7 +5,7 @@ import chinchero from './dress/chinchero.jpg';
 import shipibo from './dress/shipibo.jpg';
 
 export const dress: Dress[] = [
-{ name: 'Marinera dress', region: 'The north coast', image: marinera, imageCredit: 'CREDIT_marinera', imagePage: 'PAGE_marinera', detail: 'Wide skirts or a long loose tunic for women, poncho and straw hat for men, danced with handkerchiefs.' },
-{ name: 'Highland Quechua dress', region: 'Cusco', image: chinchero, imageCredit: 'CREDIT_chinchero', imagePage: 'PAGE_chinchero', detail: 'Bright woven shawls and ponchos, full skirts and flat or fringed hats that tell one village from another.' },
-{ name: 'Shipibo-Konibo dress', region: 'Ucayali, in the Amazon', image: shipibo, imageCredit: 'CREDIT_shipibo', imagePage: 'PAGE_shipibo', detail: 'Skirts and blouses with fine geometric designs, painted or embroidered, worn with beadwork.' },
+{ name: 'Marinera dress', region: 'The north coast', image: marinera, imageCredit: 'Tomas Sobek, CC BY 2.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Marinera_dance_with_Peruvian_Paso_horse.jpg', detail: 'Wide skirts or a long loose tunic for women, poncho and straw hat for men, danced with handkerchiefs.' },
+{ name: 'Highland Quechua dress', region: 'Cusco', image: chinchero, imageCredit: 'James Challco Palomino, CC BY-SA 4.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Plaza_Chinchero.jpg', detail: 'Bright woven shawls and ponchos, full skirts and flat or fringed hats that tell one village from another.' },
+{ name: 'Shipibo-Konibo dress', region: 'Ucayali, in the Amazon', image: shipibo, imageCredit: 'Aetheling1125, CC BY-SA 3.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Shipibo_ladies.jpg', detail: 'Skirts and blouses with fine geometric designs, painted or embroidered, worn with beadwork.' },
 ];

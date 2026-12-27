@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import kast from './portraits/kast.jpg';
 
-const KAST: Omit<Leader, 'title'> = { name: 'José Antonio Kast', since: '11 March 2026', portrait: kast, portraitCredit: 'CREDIT_kast', bio: 'Born in 1966, a lawyer who sat in the Chamber of Deputies from 2002 to 2018. He founded the Republican Party and won the December 2025 runoff on his third run for president.', wiki: 'https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Kast' };
+const KAST: Omit<Leader, 'title'> = { name: 'José Antonio Kast', since: '11 March 2026', portrait: kast, portraitCredit: 'Unknown author Unknown author, CC BY 3.0 cl', bio: 'Born in 1966, a lawyer who sat in the Chamber of Deputies from 2002 to 2018. He founded the Republican Party and won the December 2025 runoff on his third run for president.', wiki: 'https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Kast' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

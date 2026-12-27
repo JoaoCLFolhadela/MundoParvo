@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Fragrant rice, grilled meat and slow stews with herbs, saffron, dried limes and sour fruit, eaten with flatbread and yoghurt.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Ash reshteh', detail: 'A thick soup of herbs, beans and noodles topped with whey and fried mint.', image: ash, imageCredit: 'CREDIT_ash' },
-{ course: 'main', name: 'Chelow kabab', detail: 'Saffron rice with grilled skewers of meat and tomato, counted as the national dish.', image: chelowkabab, imageCredit: 'CREDIT_chelowkabab' },
-{ course: 'dessert', name: 'Sholeh zard', detail: 'Saffron rice pudding with rose water, patterned with cinnamon.', image: sholezard, imageCredit: 'CREDIT_sholezard' },
+{ course: 'starter', name: 'Ash reshteh', detail: 'A thick soup of herbs, beans and noodles topped with whey and fried mint.', image: ash, imageCredit: 'AilinParsa, CC BY-SA 3.0' },
+{ course: 'main', name: 'Chelow kabab', detail: 'Saffron rice with grilled skewers of meat and tomato, counted as the national dish.', image: chelowkabab, imageCredit: 'Taylor and Kevin, CC BY 2.0' },
+{ course: 'dessert', name: 'Sholeh zard', detail: 'Saffron rice pudding with rose water, patterned with cinnamon.', image: sholezard, imageCredit: 'Rye-96, CC BY-SA 4.0' },
 ],
 drinks: [
 { name: 'Chai', kind: 'Hot drink', detail: 'Black tea in small glasses, often sipped with a sugar cube held in the mouth.', image: chai, imageCredit: 'CREDIT_chai' },
-{ name: 'Doogh', kind: 'Soft drink', detail: 'A salty yoghurt drink with dried mint.', image: doogh, imageCredit: 'CREDIT_doogh' },
-{ name: 'Sekanjabin', kind: 'Soft drink', detail: 'A mint and vinegar syrup served cold, often with grated cucumber.', image: sekanjabin, imageCredit: 'CREDIT_sekanjabin' },
+{ name: 'Doogh', kind: 'Soft drink', detail: 'A salty yoghurt drink with dried mint.', image: doogh, imageCredit: 'Schekinov Alexey Victorovich, CC BY-SA 4.0' },
+{ name: 'Sekanjabin', kind: 'Soft drink', detail: 'A mint and vinegar syrup served cold, often with grated cucumber.', image: sekanjabin, imageCredit: 'Rye-96, CC BY-SA 4.0' },
 ],
 },
 music: [

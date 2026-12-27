@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Wheat breads, rice and slow-cooked meat, richly spiced, with Punjabi, Sindhi, Pashtun and Mughal strands.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Samosa', detail: 'Fried pastry parcels of spiced potato or minced meat.', image: samosa, imageCredit: 'CREDIT_samosa' },
-{ course: 'main', name: 'Sindhi biryani', detail: 'Layered rice and meat with potatoes, plums and plenty of spice.', image: biryani, imageCredit: 'CREDIT_biryani' },
-{ course: 'dessert', name: 'Gajar ka halwa', detail: 'Grated carrot slowly cooked in milk and sugar, a winter favourite.', image: gajarhalwa, imageCredit: 'CREDIT_gajarhalwa' },
+{ course: 'starter', name: 'Samosa', detail: 'Fried pastry parcels of spiced potato or minced meat.', image: samosa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'main', name: 'Sindhi biryani', detail: 'Layered rice and meat with potatoes, plums and plenty of spice.', image: biryani, imageCredit: 'Miansari66, Public domain' },
+{ course: 'dessert', name: 'Gajar ka halwa', detail: 'Grated carrot slowly cooked in milk and sugar, a winter favourite.', image: gajarhalwa, imageCredit: 'AmanAgrahari01, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Sugarcane juice', kind: 'Soft drink', detail: 'Pressed fresh at street stalls, often with lemon and ginger.', image: sugarcane, imageCredit: 'CREDIT_sugarcane' },
-{ name: 'Lassi', kind: 'Soft drink', detail: 'Churned yoghurt drink, sweet or salted, a pride of Punjab.', image: lassi, imageCredit: 'CREDIT_lassi' },
-{ name: 'Doodh pati', kind: 'Hot drink', detail: 'Strong tea boiled in milk instead of water.', image: doodhpati, imageCredit: 'CREDIT_doodhpati' },
+{ name: 'Sugarcane juice', kind: 'Soft drink', detail: 'Pressed fresh at street stalls, often with lemon and ginger.', image: sugarcane, imageCredit: 'Food Trails, CC BY-SA 2.0' },
+{ name: 'Lassi', kind: 'Soft drink', detail: 'Churned yoghurt drink, sweet or salted, a pride of Punjab.', image: lassi, imageCredit: 'Raksanand, CC BY-SA 4.0' },
+{ name: 'Doodh pati', kind: 'Hot drink', detail: 'Strong tea boiled in milk instead of water.', image: doodhpati, imageCredit: 'Miansari66, CC0' },
 ],
 },
 music: [

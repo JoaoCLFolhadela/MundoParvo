@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import marcos from './portraits/marcos.jpg';
 
-const MARCOS: Omit<Leader, 'title'> = { name: 'Ferdinand Marcos Jr.', since: '30 June 2022', portrait: marcos, portraitCredit: 'CREDIT_marcos', bio: 'Born in 1957, the son of the former ruler Ferdinand Marcos and known as Bongbong. He was governor of Ilocos Norte, a congressman and a senator before winning the 2022 presidential election. A president serves a single six-year term.', wiki: 'https://en.wikipedia.org/wiki/Bongbong_Marcos' };
+const MARCOS: Omit<Leader, 'title'> = { name: 'Ferdinand Marcos Jr.', since: '30 June 2022', portrait: marcos, portraitCredit: 'Office of the President of the Philippines, Public domain', bio: 'Born in 1957, the son of the former ruler Ferdinand Marcos and known as Bongbong. He was governor of Ilocos Norte, a congressman and a senator before winning the 2022 presidential election. A president serves a single six-year term.', wiki: 'https://en.wikipedia.org/wiki/Bongbong_Marcos' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

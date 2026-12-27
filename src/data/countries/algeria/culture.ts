@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Amazigh, Arab, Andalusian, Ottoman and French threads meet, built on semolina, bread, lamb, chickpeas and dates.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Chorba frik", detail: "A tomato soup with lamb and cracked green wheat, a fixture of Ramadan.", image: chorba, imageCredit: 'CREDIT_chorba' },
-{ course: 'main', name: "Couscous", detail: "Steamed semolina with vegetables, chickpeas and meat, the Friday dish.", image: couscous, imageCredit: 'CREDIT_couscous' },
-{ course: 'dessert', name: "Makroud", detail: "Semolina pastry filled with dates, fried and dipped in honey.", image: makroud, imageCredit: 'CREDIT_makroud' },
+{ course: 'starter', name: "Chorba frik", detail: "A tomato soup with lamb and cracked green wheat, a fixture of Ramadan.", image: chorba, imageCredit: 'Gillgaramond, CC BY-SA 4.0' },
+{ course: 'main', name: "Couscous", detail: "Steamed semolina with vegetables, chickpeas and meat, the Friday dish.", image: couscous, imageCredit: 'Lmmima, CC BY-SA 4.0' },
+{ course: 'dessert', name: "Makroud", detail: "Semolina pastry filled with dates, fried and dipped in honey.", image: makroud, imageCredit: 'Credits to Mourad Ben Abdallah / Wikimedia Commons, Public domain' },
 ],
 drinks: [
-{ name: "Mint tea", kind: "Hot drink", detail: "Green tea with fresh mint and sugar, poured from a height.", image: the, imageCredit: 'CREDIT_the' },
-{ name: "Selecto", kind: "Soft drink", detail: "An apple-flavoured soda from Hamoud Boualem, a firm founded in Algiers in the 1800s.", image: selecto, imageCredit: 'CREDIT_selecto' },
-{ name: "Lben", kind: "Cultured milk", detail: "Tangy buttermilk, often drunk with couscous.", image: lben, imageCredit: 'CREDIT_lben' },
+{ name: "Mint tea", kind: "Hot drink", detail: "Green tea with fresh mint and sugar, poured from a height.", image: the, imageCredit: 'sky#walker, CC BY-SA 2.0' },
+{ name: "Selecto", kind: "Soft drink", detail: "An apple-flavoured soda from Hamoud Boualem, a firm founded in Algiers in the 1800s.", image: selecto, imageCredit: 'Hamoud Boualem, CC BY 4.0' },
+{ name: "Lben", kind: "Cultured milk", detail: "Tangy buttermilk, often drunk with couscous.", image: lben, imageCredit: 'Sabah HAANA, CC BY-SA 4.0' },
 ],
 },
 music: [

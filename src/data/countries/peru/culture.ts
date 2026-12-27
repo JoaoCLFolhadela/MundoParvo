@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Andean potatoes, maize and chillies meet Pacific fish and Spanish, African, Chinese and Japanese cooking.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Causa limeña', detail: 'Cold layers of yellow potato mashed with chilli and lime, filled with chicken, tuna or seafood.', image: causa, imageCredit: 'CREDIT_causa' },
-{ course: 'main', name: 'Ceviche', detail: 'Raw fish cured in lime with chilli and red onion, served with sweet potato and maize.', image: ceviche, imageCredit: 'CREDIT_ceviche' },
-{ course: 'dessert', name: 'Suspiro de limeña', detail: 'A rich milk caramel under a cloud of port meringue.', image: suspiro, imageCredit: 'CREDIT_suspiro' },
+{ course: 'starter', name: 'Causa limeña', detail: 'Cold layers of yellow potato mashed with chilli and lime, filled with chicken, tuna or seafood.', image: causa, imageCredit: 'spersper, CC BY 2.0' },
+{ course: 'main', name: 'Ceviche', detail: 'Raw fish cured in lime with chilli and red onion, served with sweet potato and maize.', image: ceviche, imageCredit: 'Picanteria karol, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Suspiro de limeña', detail: 'A rich milk caramel under a cloud of port meringue.', image: suspiro, imageCredit: 'Luisfranciscopm, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Pisco sour', kind: 'Cocktail', detail: 'Grape brandy shaken with lime, syrup, egg white and bitters.', image: piscosour, imageCredit: 'CREDIT_piscosour' },
-{ name: 'Chicha morada', kind: 'Soft drink', detail: 'Purple maize boiled with pineapple peel and spices, served cold.', image: chichamorada, imageCredit: 'CREDIT_chichamorada' },
-{ name: 'Emoliente', kind: 'Hot drink', detail: 'A thick herbal brew of barley and flaxseed, sold from street carts.', image: emoliente, imageCredit: 'CREDIT_emoliente' },
+{ name: 'Pisco sour', kind: 'Cocktail', detail: 'Grape brandy shaken with lime, syrup, egg white and bitters.', image: piscosour, imageCredit: 'Dtarazona, CC BY-SA 4.0' },
+{ name: 'Chicha morada', kind: 'Soft drink', detail: 'Purple maize boiled with pineapple peel and spices, served cold.', image: chichamorada, imageCredit: 'Dtarazona, CC BY-SA 4.0' },
+{ name: 'Emoliente', kind: 'Hot drink', detail: 'A thick herbal brew of barley and flaxseed, sold from street carts.', image: emoliente, imageCredit: 'MiguelAlanCS, CC BY-SA 4.0' },
 ],
 },
 music: [

@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import fujimori from './portraits/fujimori.jpg';
 import galarreta from './portraits/galarreta.jpg';
 
-const FUJIMORI: Omit<Leader, 'title'> = { name: 'Keiko Fujimori', since: '28 July 2026', portrait: fujimori, portraitCredit: 'CREDIT_fujimori', bio: 'Born in 1975, daughter of President Alberto Fujimori, she leads the conservative party Popular Force. After three narrow defeats she won the June 2026 runoff by fewer than 50,000 votes.', wiki: 'https://en.wikipedia.org/wiki/Keiko_Fujimori' };
-const GALARRETA: Omit<Leader, 'title'> = { name: 'Luis Galarreta', since: '28 July 2026', portrait: galarreta, portraitCredit: 'CREDIT_galarreta', bio: 'Born in Lima in 1971, he was a congressman for many years and led Congress in 2017 and 2018. He is also first vice president.', wiki: 'https://en.wikipedia.org/wiki/Luis_Galarreta' };
+const FUJIMORI: Omit<Leader, 'title'> = { name: 'Keiko Fujimori', since: '28 July 2026', portrait: fujimori, portraitCredit: 'Isaac Castillo/Presidencia de la República, Public domain', bio: 'Born in 1975, daughter of President Alberto Fujimori, she leads the conservative party Popular Force. After three narrow defeats she won the June 2026 runoff by fewer than 50,000 votes.', wiki: 'https://en.wikipedia.org/wiki/Keiko_Fujimori' };
+const GALARRETA: Omit<Leader, 'title'> = { name: 'Luis Galarreta', since: '28 July 2026', portrait: galarreta, portraitCredit: '總統府, CC BY 2.0', bio: 'Born in Lima in 1971, he was a congressman for many years and led Congress in 2017 and 2018. He is also first vice president.', wiki: 'https://en.wikipedia.org/wiki/Luis_Galarreta' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

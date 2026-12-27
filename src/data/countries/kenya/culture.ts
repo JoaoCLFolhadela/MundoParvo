@@ -23,9 +23,9 @@ gastronomy: {
 about: 'Built on maize, beans, greens and grilled meat, with Swahili coast cooking shaped by Arab and Indian spice.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Samosa', detail: 'Crisp fried pastry triangles filled with spiced meat or vegetables.', image: samosa, imageCredit: 'CREDIT_samosa' },
-{ course: 'main', name: 'Nyama choma', detail: 'Charcoal-roasted goat or beef, shared with ugali and a tomato and onion salad.', image: nyamachoma, imageCredit: 'CREDIT_nyamachoma' },
-{ course: 'dessert', name: 'Mahamri', detail: 'Soft fried sweet bread scented with coconut and cardamom.', image: mahamri, imageCredit: 'CREDIT_mahamri' },
+{ course: 'starter', name: 'Samosa', detail: 'Crisp fried pastry triangles filled with spiced meat or vegetables.', image: samosa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'main', name: 'Nyama choma', detail: 'Charcoal-roasted goat or beef, shared with ugali and a tomato and onion salad.', image: nyamachoma, imageCredit: 'Samuel Kiongo, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Mahamri', detail: 'Soft fried sweet bread scented with coconut and cardamom.', image: mahamri, imageCredit: 'The original uploader was ChildofMidnight at English Wikiped, CC BY 2.0' },
 ],
 drinks: [
 { name: 'Tusker', kind: 'Beer', detail: 'The best-known Kenyan lager, with an elephant on the label.', image: tusker, imageCredit: 'CREDIT_tusker' },
