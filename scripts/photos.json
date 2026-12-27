@@ -353,12 +353,6 @@
   "licence": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Malbec.jpg"
  },
- "src/data/countries/australia/drinks/wine.jpg": {
-  "file": "File:Whitebox shiraz viognier 2005 in glass.jpg",
-  "author": "Tristan Kenney",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Whitebox_shiraz_viognier_2005_in_glass.jpg"
- },
  "src/data/countries/belgium/drinks/trappist.jpg": {
   "file": "File:Bierboerse 2026, Mainz (20260704-P1270125).jpg",
   "author": "Q116983635",
@@ -403,21 +397,21 @@
  },
  "src/data/countries/brazil/dress/vaqueiro.jpg": {
   "file": "File:Vaqueiro baiano, ano 1903, Riachão do Jacuípe, Bahia.jpg",
-  "author": "Unknown author",
+  "author": "Antônio Coelho",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vaqueiro_baiano,_ano_1903,_Riach%C3%A3o_do_Jacu%C3%ADpe,_Bahia.jpg"
  },
  "src/data/countries/mexico/dress/huipil.jpg": {
-  "file": "File:Faustina Sumano García and her daughter Francisca Guillermina, San Juan Chilateca.jpg",
-  "author": "Unknown author",
+  "file": "File:Huipil- Stichting Nationaal Museum van Wereldculturen - RV-5075-75.jpg",
+  "author": "Unknown author Unknown author",
   "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Faustina_Sumano_Garc%C3%ADa_and_her_daughter_Francisca_Guillermina,_San_Juan_Chilateca.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Huipil-_Stichting_Nationaal_Museum_van_Wereldculturen_-_RV-5075-75.jpg"
  },
  "src/data/countries/albania/heritage/ohrid.jpg": {
-  "file": "File:Point above Ohrid Lake (31521075588).jpg",
-  "author": "David Stanley from Nanaimo, Canada",
+  "file": "File:Lin and lake.jpg",
+  "author": "d_proffer",
   "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Point_above_Ohrid_Lake_(31521075588).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Lin_and_lake.jpg"
  },
  "src/data/countries/greece/heritage/mystras.jpg": {
   "file": "File:GR-mystras-pantanassa-kirche-aussen.jpg",
@@ -454,5 +448,23 @@
   "author": "Mcj1800",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lady_Liberty_under_a_blue_sky_(cropped).jpg"
+ },
+ "src/data/countries/denmark/drinks/carlsberg.jpg": {
+  "file": "File:Carlsberg beer glass.JPG",
+  "author": "Norrin strange",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carlsberg_beer_glass.JPG"
+ },
+ "src/data/countries/moldova/drinks/divin.jpg": {
+  "file": "File:Călărași Divin by Frank Haug.jpg",
+  "author": "Frank Haug",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C4%83l%C4%83ra%C8%99i_Divin_by_Frank_Haug.jpg"
+ },
+ "src/data/countries/belarus/dishes/draniki.jpg": {
+  "file": "File:Тертюхи з сметаною.png",
+  "author": "Любмир",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%80%D1%82%D1%8E%D1%85%D0%B8_%D0%B7_%D1%81%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%BE%D1%8E.png"
  }
 }

@@ -36,7 +36,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Flat white', kind: 'Hot drink', detail: 'Espresso with finely steamed milk; New Zealand also claims to have invented it', image: flatwhite, imageCredit: "GeorgeMichaelFarewell, CC BY-SA 4.0" },
-      { name: 'Shiraz', kind: 'Wine', detail: 'Full red wine, the signature grape of the Barossa Valley in South Australia', image: wine, imageCredit: 'Tristan Kenney, CC BY 2.0' },
+      { name: 'Shiraz', kind: 'Wine', detail: 'Full red wine, the signature grape of the Barossa Valley in South Australia', image: wine,  },
       { name: 'Lager', kind: 'Beer', detail: 'Served very cold, in glass sizes whose names change from state to state', image: lager, imageCredit: 'Uttamstef12, CC BY-SA 3.0' },
     ],
   },

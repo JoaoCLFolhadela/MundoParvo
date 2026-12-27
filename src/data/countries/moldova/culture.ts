@@ -5,6 +5,8 @@ import { dress } from './dress';
 import placinta from './dishes/placinta.jpg';
 import sarmale from './dishes/sarmale.jpg';
 import cozonac from './dishes/cozonac.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkDivin from './drinks/divin.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Moldova', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/md.json' };
 const CENSUS = { name: 'National Bureau of Statistics (Moldova): 2024 census, final results (via MoldPres)', url: 'https://www.moldpres.md/eng/society/final-findings-of-2024-census-in-moldova-national-statistics-bureau-presents-data-on-ethnic-cultural-ristics-of-the-population' };
@@ -50,7 +52,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Fetească Neagră', kind: 'Wine', detail: 'Local red grape; Moldova has one of the highest shares of vineyards' },
-      { name: 'Divin', kind: 'Spirit', detail: 'Moldovan brandy aged in oak' },
+      { name: 'Divin', kind: 'Spirit', detail: 'Moldovan brandy aged in oak', imageCredit: 'Frank Haug, CC BY 3.0', image: drinkDivin },
       { name: 'Cricova sparkling', kind: 'Wine', detail: 'Sparkling wine aged in 120 km of underground tunnels' },
     ],
   },

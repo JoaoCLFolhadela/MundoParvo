@@ -45,7 +45,7 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Polendvitsa', detail: 'Cured and smoked pork loin, sliced thin and served cold with horseradish or mustard, a traditional Belarusian meat delicacy for festive tables', image: polendvitsa, imageCredit: 'Eugene Zelenko, CC BY-SA 4.0' },
-      { course: 'main', name: 'Draniki', detail: 'Crisp pancakes of grated potato, fried in oil and served with sour cream, often with mushrooms, bacon or minced meat; the national dish of a country that eats more potatoes than almost any other', image: draniki, imageCredit: 'Dina Panayotis, CC BY-SA 4.0' },
+      { course: 'main', name: 'Draniki', detail: 'Crisp pancakes of grated potato, fried in oil and served with sour cream, often with mushrooms, bacon or minced meat; the national dish of a country that eats more potatoes than almost any other', image: draniki, imageCredit: 'Любмир, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kisiel (kissel)', detail: 'A thick, sweet fruit jelly made from berries thickened with starch and served warm or cold, a common Slavic dessert at Belarusian family tables', image: kissel, imageCredit: 'Wikimedia Commons, CC BY-SA 3.0' },
     ],
     drinks: [
