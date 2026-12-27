@@ -1,0 +1,139 @@
+[
+ {
+  "path": "dishes/harira.jpg",
+  "file": "File:Harira.png",
+  "shows": "bowl of harira soup",
+  "credit": "CREDIT_harira",
+  "page": "PAGE_harira"
+ },
+ {
+  "path": "dishes/couscous.jpg",
+  "file": "File:MoroccanCouscous.jpg",
+  "alt": [
+   "File:Couscous Tfaya 3.jpg"
+  ],
+  "shows": "Moroccan couscous with vegetables and meat",
+  "credit": "CREDIT_couscous",
+  "page": "PAGE_couscous"
+ },
+ {
+  "path": "dishes/chebakia.jpg",
+  "file": "File:Chebakia.jpg",
+  "alt": [
+   "File:شباكية ضخمة في مراكش.jpg"
+  ],
+  "shows": "chebakia pastries with sesame",
+  "credit": "CREDIT_chebakia",
+  "page": "PAGE_chebakia"
+ },
+ {
+  "path": "drinks/minttea.jpg",
+  "file": "File:Moroccan mint tea on a traditional tray.jpg",
+  "shows": "Moroccan mint tea",
+  "credit": "CREDIT_minttea",
+  "page": "PAGE_minttea"
+ },
+ {
+  "path": "drinks/nousnous.jpg",
+  "file": "File:كرواصن بيستاش مع نص-نص.jpg",
+  "shows": "glass of nous-nous coffee (check it is visible beside the pastry)",
+  "credit": "CREDIT_nousnous",
+  "page": "PAGE_nousnous"
+ },
+ {
+  "path": "drinks/orangejuice.jpg",
+  "file": "File:Orangejuice.jpg",
+  "alt": [
+   "File:Orange Juice Sellers in Djermaa el-Fna (Central Square) - Medina (Old City) - Marrakesh - Morocco.jpg"
+  ],
+  "shows": "glass of fresh orange juice, no identifiable person",
+  "credit": "CREDIT_orangejuice",
+  "page": "PAGE_orangejuice"
+ },
+ {
+  "path": "dress/djellaba.jpg",
+  "file": "File:Moroccan djellaba.jpg",
+  "alt": [
+   "File:Morocco, djellaba, end of 20th century - Bunka Gakuen Costume Museum - DSC05317.JPG"
+  ],
+  "shows": "hooded djellaba",
+  "credit": "CREDIT_djellaba",
+  "page": "PAGE_djellaba"
+ },
+ {
+  "path": "dress/caftan.jpg",
+  "file": "File:Moroccan Qaftan and Takchita.jpg",
+  "alt": [
+   "File:Morocco Caftan.jpg"
+  ],
+  "shows": "Moroccan caftan or takchita",
+  "credit": "CREDIT_caftan",
+  "page": "PAGE_caftan"
+ },
+ {
+  "path": "dress/amazigh.jpg",
+  "file": "File:COLLECTIE TROPENMUSEUM Berbervrouw in feestkledij uit Tafraoute Zuid-Marokko TMnr 60033850.jpg",
+  "alt": [
+   "File:Femme marocaine en apparat traditionnel.jpg"
+  ],
+  "shows": "Amazigh festive dress with jewellery",
+  "credit": "CREDIT_amazigh",
+  "page": "PAGE_amazigh"
+ },
+ {
+  "path": "heritage/fez.jpg",
+  "file": "File:Fes, Old Medina.jpg",
+  "shows": "medina of Fez",
+  "credit": "CREDIT_fez",
+  "page": "PAGE_fez"
+ },
+ {
+  "path": "heritage/marrakesh.jpg",
+  "file": "File:Marokko0112 (retouched).jpg",
+  "shows": "Marrakesh medina and minaret",
+  "credit": "CREDIT_marrakesh",
+  "page": "PAGE_marrakesh"
+ },
+ {
+  "path": "heritage/aitbenhaddou.jpg",
+  "file": "File:Ait Benhaddou Qsar (588071549).jpg",
+  "shows": "ksar of Ait Benhaddou",
+  "credit": "CREDIT_aitbenhaddou",
+  "page": "PAGE_aitbenhaddou"
+ },
+ {
+  "path": "heritage/meknes.jpg",
+  "file": "File:Bab mansour DSCF5811.jpg",
+  "shows": "Bab Mansour gate",
+  "credit": "CREDIT_meknes",
+  "page": "PAGE_meknes"
+ },
+ {
+  "path": "heritage/volubilis.jpg",
+  "file": "File:Mosaics in Volubilis.jpg",
+  "shows": "Volubilis ruins and mosaics",
+  "credit": "CREDIT_volubilis",
+  "page": "PAGE_volubilis"
+ },
+ {
+  "path": "heritage/essaouira.jpg",
+  "file": "File:Ramparts of Essaouira.JPG",
+  "shows": "Essaouira ramparts",
+  "credit": "CREDIT_essaouira",
+  "page": "PAGE_essaouira"
+ },
+ {
+  "path": "portraits/mohammed.jpg",
+  "file": "File:Pedro Sánchez se reúne con el rey de Marruecos, Mohamed VI (1) (cropped).jpg",
+  "shows": "King Mohammed VI",
+  "credit": "CREDIT_mohammed",
+  "page": "PAGE_mohammed"
+ },
+ {
+  "path": "portraits/mansouri.jpg",
+  "file": "File:Fatima Ezzahra El Mansouri Moscow 2026.jpg",
+  "shows": "Fatima Ezzahra El Mansouri",
+  "credit": "CREDIT_mansouri",
+  "page": "PAGE_mansouri"
+ }
+]

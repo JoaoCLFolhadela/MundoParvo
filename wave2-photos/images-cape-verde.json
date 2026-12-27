@@ -1,0 +1,113 @@
+[
+ {
+  "path": "dishes/pastel.jpg",
+  "wiki": "Cape Verdean cuisine",
+  "shows": "Cape Verdean pastel com diabo dentro, fried fish pastries",
+  "credit": "CREDIT_pastel"
+ },
+ {
+  "path": "dishes/cachupa.jpg",
+  "wiki": "Cachupa",
+  "shows": "a plate of cachupa stew",
+  "credit": "CREDIT_cachupa"
+ },
+ {
+  "path": "dishes/doce.jpg",
+  "wiki": "Cape Verdean cuisine",
+  "shows": "papaya jam with fresh goat cheese",
+  "credit": "CREDIT_doce"
+ },
+ {
+  "path": "drinks/grogue.jpg",
+  "wiki": "Grogue",
+  "shows": "a bottle or glass of grogue, or a sugarcane still on the islands",
+  "credit": "CREDIT_grogue"
+ },
+ {
+  "path": "drinks/ponche.jpg",
+  "wiki": "Grogue",
+  "shows": "ponche, sweet grogue liqueur",
+  "credit": "CREDIT_ponche"
+ },
+ {
+  "path": "drinks/strela.jpg",
+  "wiki": "Cape Verdean cuisine",
+  "shows": "Strela beer bottle or glass",
+  "credit": "CREDIT_strela"
+ },
+ {
+  "path": "dress/pano.jpg",
+  "wiki": "Culture of Cape Verde",
+  "shows": "pano de terra, the woven striped Cape Verdean cloth, worn",
+  "credit": "CREDIT_pano",
+  "page": "PAGE_pano"
+ },
+ {
+  "path": "dress/batuku.jpg",
+  "wiki": "Batuque (music)",
+  "shows": "batuku women with cloths tied at the hips",
+  "credit": "CREDIT_batuku",
+  "page": "PAGE_batuku"
+ },
+ {
+  "path": "dress/sanjon.jpg",
+  "wiki": "Kola San Jon",
+  "shows": "Kola San Jon festival dancers and costumes",
+  "credit": "CREDIT_sanjon",
+  "page": "PAGE_sanjon"
+ },
+ {
+  "path": "heritage/cidadevelha.jpg",
+  "wiki": "Cidade Velha",
+  "shows": "Cidade Velha pillory or fort",
+  "credit": "CREDIT_cidadevelha",
+  "page": "PAGE_cidadevelha"
+ },
+ {
+  "path": "heritage/fogo.jpg",
+  "wiki": "Pico do Fogo",
+  "shows": "Fogo volcano and Chã das Caldeiras",
+  "credit": "CREDIT_fogo",
+  "page": "PAGE_fogo"
+ },
+ {
+  "path": "heritage/tarrafal.jpg",
+  "wiki": "Tarrafal camp",
+  "shows": "Tarrafal prison camp buildings",
+  "credit": "CREDIT_tarrafal",
+  "page": "PAGE_tarrafal"
+ },
+ {
+  "path": "heritage/pedradelume.jpg",
+  "wiki": "Pedra de Lume",
+  "shows": "salt pans in the Pedra de Lume crater",
+  "credit": "CREDIT_pedradelume",
+  "page": "PAGE_pedradelume"
+ },
+ {
+  "path": "heritage/saofilipe.jpg",
+  "wiki": "São Filipe, Cape Verde",
+  "shows": "colonial houses of São Filipe",
+  "credit": "CREDIT_saofilipe",
+  "page": "PAGE_saofilipe"
+ },
+ {
+  "path": "heritage/novasintra.jpg",
+  "wiki": "Nova Sintra",
+  "shows": "Nova Sintra town on Brava",
+  "credit": "CREDIT_novasintra",
+  "page": "PAGE_novasintra"
+ },
+ {
+  "path": "portraits/neves.jpg",
+  "wiki": "José Maria Neves",
+  "shows": "portrait of President José Maria Neves",
+  "credit": "CREDIT_neves"
+ },
+ {
+  "path": "portraits/carvalho.jpg",
+  "wiki": "Francisco Carvalho",
+  "shows": "portrait of Francisco Carvalho, Prime Minister of Cape Verde (not another person of the same name)",
+  "credit": "CREDIT_carvalho"
+ }
+]

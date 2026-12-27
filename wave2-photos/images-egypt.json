@@ -1,0 +1,166 @@
+[
+ {
+  "path": "dishes/taameya.jpg",
+  "file": "File:Falafels frying in egypt.jpg",
+  "alt": [
+   "File:Falafels 2.jpg"
+  ],
+  "shows": "Egyptian fava-bean falafel",
+  "credit": "CREDIT_taameya",
+  "page": "PAGE_taameya"
+ },
+ {
+  "path": "dishes/koshary.jpg",
+  "file": "File:Egyptian food Koshary.jpg",
+  "alt": [
+   "File:Koshary in Khan el Khalili.jpg"
+  ],
+  "shows": "a plate of koshary",
+  "credit": "CREDIT_koshary",
+  "page": "PAGE_koshary"
+ },
+ {
+  "path": "dishes/ummali.jpg",
+  "file": "File:Umm Ali.JPG",
+  "alt": [
+   "File:Om Ali in Khal el Khalili.jpg"
+  ],
+  "shows": "Umm Ali pudding",
+  "credit": "CREDIT_ummali",
+  "page": "PAGE_ummali"
+ },
+ {
+  "path": "drinks/stella.jpg",
+  "file": "File:Stella Bier Ägypten 01.jpg",
+  "alt": [
+   "File:Stella Bier Ägypten 02.jpg"
+  ],
+  "shows": "a bottle of Egyptian Stella lager",
+  "credit": "CREDIT_stella",
+  "page": "PAGE_stella"
+ },
+ {
+  "path": "drinks/karkade.jpg",
+  "file": "File:Hibiscus tea.jpg",
+  "alt": [],
+  "shows": "a glass of red hibiscus tea",
+  "credit": "CREDIT_karkade",
+  "page": "PAGE_karkade"
+ },
+ {
+  "path": "drinks/sahlab.jpg",
+  "file": "File:Salep drink.jpg",
+  "alt": [],
+  "shows": "a cup of sahlab (salep)",
+  "credit": "CREDIT_sahlab",
+  "page": "PAGE_sahlab"
+ },
+ {
+  "path": "dress/galabeya.jpg",
+  "file": "File:Egyptian galabeya.jpg",
+  "alt": [
+   "File:Egypt (Luxor) Another Egyptian man with traditional dress named jellabiya (26321884786).jpg"
+  ],
+  "shows": "a galabeya robe",
+  "credit": "CREDIT_galabeya",
+  "page": "PAGE_galabeya"
+ },
+ {
+  "path": "dress/siwa.jpg",
+  "file": "File:Traditional clothes, Siwa.jpg",
+  "alt": [
+   "File:Girl wearing the traditional dress of Siwa Oasis grinding salt.jpg"
+  ],
+  "shows": "embroidered Siwa dress",
+  "credit": "CREDIT_siwa",
+  "page": "PAGE_siwa"
+ },
+ {
+  "path": "dress/bedouin.jpg",
+  "file": "File:Niqab dune bédouine du Sinaï (lOrient des femmes, musée du quai Branly) (5439036221).jpg",
+  "alt": [
+   "File:Bedouin woman (1898 - 1914).jpg"
+  ],
+  "shows": "Sinai Bedouin dress or face veil",
+  "credit": "CREDIT_bedouin",
+  "page": "PAGE_bedouin"
+ },
+ {
+  "path": "heritage/memphis.jpg",
+  "file": "File:All Gizah Pyramids.jpg",
+  "alt": [
+   "File:Pyramids of the Giza Necropolis.jpg"
+  ],
+  "shows": "the Giza pyramids",
+  "credit": "CREDIT_memphis",
+  "page": "PAGE_memphis"
+ },
+ {
+  "path": "heritage/thebes.jpg",
+  "file": "File:Pylons and obelisk Luxor temple.JPG",
+  "alt": [
+   "File:Luxor Temple at night, Luxor, Egypt.jpg"
+  ],
+  "shows": "Luxor temple",
+  "credit": "CREDIT_thebes",
+  "page": "PAGE_thebes"
+ },
+ {
+  "path": "heritage/nubia.jpg",
+  "file": "File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 26-28 HDR.jpg",
+  "alt": [
+   "File:Ramsis, Aswan Governorate, Egypt - panoramio.jpg"
+  ],
+  "shows": "Abu Simbel facade",
+  "credit": "CREDIT_nubia",
+  "page": "PAGE_nubia"
+ },
+ {
+  "path": "heritage/cairo.jpg",
+  "file": "File:Qalawun Complex morning.jpg",
+  "alt": [
+   "File:The Qalawun complex (14608534510).jpg"
+  ],
+  "shows": "Qalawun complex in historic Cairo",
+  "credit": "CREDIT_cairo",
+  "page": "PAGE_cairo"
+ },
+ {
+  "path": "heritage/catherine.jpg",
+  "file": "File:Katharinenkloster Sinai BW 2.jpg",
+  "alt": [
+   "File:St CatherinesPanorama.JPG"
+  ],
+  "shows": "Saint Catherine's Monastery",
+  "credit": "CREDIT_catherine",
+  "page": "PAGE_catherine"
+ },
+ {
+  "path": "heritage/whales.jpg",
+  "file": "File:The whales fossils at Wadi El-Hitan, Egypt 2017.jpg",
+  "alt": [
+   "File:Dorudon fossil at Wadi El-Hitan, Egypt, 2014.jpg"
+  ],
+  "shows": "whale fossil at Wadi Al-Hitan",
+  "credit": "CREDIT_whales",
+  "page": "PAGE_whales"
+ },
+ {
+  "path": "portraits/sisi.jpg",
+  "file": "File:AbdelFattah Elsisi (cropped).jpg",
+  "alt": [
+   "File:Abdel Fattah el-Sisi (2) - 2023.jpg"
+  ],
+  "shows": "President Sisi",
+  "credit": "CREDIT_sisi",
+  "page": "PAGE_sisi"
+ },
+ {
+  "path": "portraits/madbouly.jpg",
+  "file": "File:Mostafa Madbouly (cropped).jpg",
+  "alt": [],
+  "shows": "Prime Minister Madbouly",
+  "credit": "CREDIT_madbouly",
+  "page": "PAGE_madbouly"
+ }
+]

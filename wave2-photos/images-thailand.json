@@ -1,0 +1,113 @@
+[
+ {
+  "path": "portraits/vajiralongkorn.jpg",
+  "wiki": "Vajiralongkorn",
+  "shows": "official portrait of King Vajiralongkorn",
+  "credit": "CREDIT_vajiralongkorn"
+ },
+ {
+  "path": "portraits/anutin.jpg",
+  "file": "File:Anutin Charnvirakul in 2025.jpg",
+  "shows": "portrait of Anutin Charnvirakul",
+  "credit": "CREDIT_anutin"
+ },
+ {
+  "path": "dishes/somtam.jpg",
+  "wiki": "Som tam",
+  "shows": "a plate of som tam",
+  "credit": "CREDIT_somtam"
+ },
+ {
+  "path": "dishes/greencurry.jpg",
+  "wiki": "Green curry",
+  "shows": "a bowl of Thai green curry",
+  "credit": "CREDIT_greencurry"
+ },
+ {
+  "path": "dishes/mangorice.jpg",
+  "wiki": "Mango sticky rice",
+  "shows": "mango sticky rice on a plate",
+  "credit": "CREDIT_mangorice"
+ },
+ {
+  "path": "drinks/chayen.jpg",
+  "wiki": "Thai tea",
+  "shows": "a glass of Thai iced tea",
+  "credit": "CREDIT_chayen"
+ },
+ {
+  "path": "drinks/krachiap.jpg",
+  "wiki": "Hibiscus tea",
+  "shows": "a glass of roselle drink",
+  "credit": "CREDIT_krachiap"
+ },
+ {
+  "path": "drinks/sato.jpg",
+  "wiki": "Sato (rice wine)",
+  "shows": "a glass or jar of sato",
+  "credit": "CREDIT_sato"
+ },
+ {
+  "path": "dress/chakkri.jpg",
+  "wiki": "Thai traditional clothing",
+  "shows": "a woman wearing Thai chakkri silk dress",
+  "credit": "CREDIT_chakkri",
+  "page": "PAGE_chakkri"
+ },
+ {
+  "path": "dress/phraratchathan.jpg",
+  "wiki": "Suea phraratchathan",
+  "shows": "a man wearing the Thai national shirt",
+  "credit": "CREDIT_phraratchathan",
+  "page": "PAGE_phraratchathan"
+ },
+ {
+  "path": "dress/mohom.jpg",
+  "wiki": "Mo hom",
+  "shows": "indigo mo hom shirt",
+  "credit": "CREDIT_mohom",
+  "page": "PAGE_mohom"
+ },
+ {
+  "path": "heritage/ayutthaya.jpg",
+  "file": "File:Ayutthaya Wat Chaiwatthanaram 2.jpg",
+  "shows": "Historic City of Ayutthaya",
+  "credit": "CREDIT_ayutthaya",
+  "page": "PAGE_ayutthaya"
+ },
+ {
+  "path": "heritage/sukhothai.jpg",
+  "file": "File:วัดมหาธาตุ 003.jpg",
+  "shows": "Historic Town of Sukhothai",
+  "credit": "CREDIT_sukhothai",
+  "page": "PAGE_sukhothai"
+ },
+ {
+  "path": "heritage/thungyai.jpg",
+  "file": "File:Thung Yai Ramit-River.JPG",
+  "shows": "Thungyai–Huai Kha Khaeng Wildlife Sanctuaries",
+  "credit": "CREDIT_thungyai",
+  "page": "PAGE_thungyai"
+ },
+ {
+  "path": "heritage/banchiang.jpg",
+  "file": "File:Ban Chiang Museum Excavation.JPG",
+  "shows": "Ban Chiang",
+  "credit": "CREDIT_banchiang",
+  "page": "PAGE_banchiang"
+ },
+ {
+  "path": "heritage/khaoyai.jpg",
+  "file": "File:Haeo Suwat waterfall.JPG",
+  "shows": "Dong Phayayen–Khao Yai Forest Complex",
+  "credit": "CREDIT_khaoyai",
+  "page": "PAGE_khaoyai"
+ },
+ {
+  "path": "heritage/sithep.jpg",
+  "wiki": "Si Thep Historical Park",
+  "shows": "Ancient Town of Si Thep",
+  "credit": "CREDIT_sithep",
+  "page": "PAGE_sithep"
+ }
+]

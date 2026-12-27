@@ -1,0 +1,110 @@
+[
+ {
+  "path": "dishes/peppersoup.jpg",
+  "shows": "A bowl of Nigerian pepper soup",
+  "credit": "CREDIT_peppersoup",
+  "page": "PAGE_peppersoup"
+ },
+ {
+  "path": "dishes/jollof.jpg",
+  "file": "Nigerian Jollof 02.jpg",
+  "shows": "Nigerian jollof rice on a plate",
+  "credit": "CREDIT_jollof",
+  "page": "PAGE_jollof"
+ },
+ {
+  "path": "dishes/puffpuff.jpg",
+  "file": "Nigerian-puff-puff-recipe cropped.jpg",
+  "shows": "Golden puff-puff",
+  "credit": "CREDIT_puffpuff",
+  "page": "PAGE_puffpuff"
+ },
+ {
+  "path": "drinks/palmwine.jpg",
+  "file": "Refreshing palm wine.jpg",
+  "shows": "Palm wine in a glass or calabash",
+  "credit": "CREDIT_palmwine",
+  "page": "PAGE_palmwine"
+ },
+ {
+  "path": "drinks/zobo.jpg",
+  "file": "Chilled Zobo drink.jpg",
+  "shows": "Red zobo drink",
+  "credit": "CREDIT_zobo",
+  "page": "PAGE_zobo"
+ },
+ {
+  "path": "drinks/kunu.jpg",
+  "shows": "Kunu, a milky millet drink",
+  "credit": "CREDIT_kunu",
+  "page": "PAGE_kunu"
+ },
+ {
+  "path": "dress/agbada.jpg",
+  "shows": "An agbada robe, worn",
+  "credit": "CREDIT_agbada",
+  "page": "PAGE_agbada"
+ },
+ {
+  "path": "dress/isiagu.jpg",
+  "file": "Igbo hat and Isiagu.jpg",
+  "shows": "Isiagu shirt with lion heads and a red cap",
+  "credit": "CREDIT_isiagu",
+  "page": "PAGE_isiagu"
+ },
+ {
+  "path": "dress/gele.jpg",
+  "shows": "Gele head tie with iro and buba",
+  "credit": "CREDIT_gele",
+  "page": "PAGE_gele"
+ },
+ {
+  "path": "heritage/osun.jpg",
+  "file": "Osun groove Osogbo.jpg",
+  "shows": "Osun-Osogbo Sacred Grove",
+  "credit": "CREDIT_osun",
+  "page": "PAGE_osun"
+ },
+ {
+  "path": "heritage/sukur.jpg",
+  "file": "Sukur2.jpg",
+  "shows": "Sukur cultural landscape",
+  "credit": "CREDIT_sukur",
+  "page": "PAGE_sukur"
+ },
+ {
+  "path": "heritage/zuma.jpg",
+  "file": "Zuma Rock.jpg",
+  "shows": "Zuma Rock",
+  "credit": "CREDIT_zuma",
+  "page": "PAGE_zuma"
+ },
+ {
+  "path": "heritage/olumo.jpg",
+  "file": "Rock Abeokuta.jpg",
+  "shows": "Olumo Rock, Abeokuta",
+  "credit": "CREDIT_olumo",
+  "page": "PAGE_olumo"
+ },
+ {
+  "path": "heritage/rumfa.jpg",
+  "file": "Gate to the Gidan Rumfa (2009) in Kano, Nigeria..jpg",
+  "shows": "Gate of the Emir of Kano’s palace",
+  "credit": "CREDIT_rumfa",
+  "page": "PAGE_rumfa"
+ },
+ {
+  "path": "heritage/yankari.jpg",
+  "file": "Water buck (Kobus ellipsiprymnus) -Yankari game reserve, Bauchi State (1).jpg",
+  "shows": "Wildlife in Yankari",
+  "credit": "CREDIT_yankari",
+  "page": "PAGE_yankari"
+ },
+ {
+  "path": "portraits/tinubu.jpg",
+  "file": "Bola Tinubu portrait.jpg",
+  "shows": "Official portrait of Bola Tinubu (president; serves as both leaders)",
+  "credit": "CREDIT_tinubu",
+  "page": "PAGE_tinubu"
+ }
+]
