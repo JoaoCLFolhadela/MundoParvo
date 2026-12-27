@@ -64,7 +64,7 @@ void main() {
   #ifdef WATER
     float edge = .03 + .97 * pow(1. - max(0., -dot(n, v)), 4.);
     vec3 through = refract(v, n, 1. / 1.33);
-    vec3 col = mix(seen(reflect(through, n), 1.5) * vec3(.9, .96, 1.), seen(reflect(v, n), 1.), edge);
+    vec3 col = mix(seen(reflect(through, n), 2.6) * vec3(.9, .96, 1.), seen(reflect(v, n), 2.), edge);
     col += pow(max(0., dot(reflect(v, n), normalize(vec3(.3, 1., .2)))), 90.) * 1.6;
   #else
     if (dot(n, v) > 0.) n = -n;

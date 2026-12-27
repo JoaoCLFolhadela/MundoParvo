@@ -72,7 +72,7 @@ export const ABOUT: Record<string, About> = {
   },
   Tranquility: {
     job: 'It holds equipment that keeps the crew alive, a toilet and exercise machines.',
-    name: 'After the Moon’s Sea of Tranquility',
+    name: 'A sea on the Moon',
     owner: 'United States',
     builder: 'Thales Alenia, Turin',
     launched: '8 February 2010',

@@ -22,8 +22,8 @@
 .inside-where span { color: var(--sp-soft); }
 .inside-where .inside-more { display: flex; align-items: center; gap: 0.25rem; color: var(--sp-cyan); }
 .inside-more svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.inside-hint { position: absolute; inset: auto 0 84px; width: max-content; margin: 0 auto; padding: 0.4rem 1rem; background: rgba(7,14,30,0.8); border-radius: 18px; pointer-events: none; animation: inside-in 500ms 900ms backwards; }
-.inside-card { position: absolute; left: 16px; bottom: 16px; max-width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 0.7rem 0.9rem; background: rgba(7,14,30,0.92); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
+.inside-hint { position: absolute; inset: auto 0 118px; width: max-content; margin: 0 auto; padding: 0.4rem 1rem; background: rgba(7,14,30,0.8); border-radius: 18px; pointer-events: none; animation: inside-in 500ms 900ms backwards; }
+.inside-card { position: absolute; left: 16px; bottom: 16px; max-width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 0.7rem 0.9rem; background: rgba(7,14,30,0.95); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
 .inside-card h3 { margin: 0; font-family: var(--display); font-size: 1rem; letter-spacing: 0.06em; color: var(--sp-cyan); }
 .inside-card p { margin: 0.25rem 0 0; line-height: 1.4; }
 /* The ledger of the module one is in */
