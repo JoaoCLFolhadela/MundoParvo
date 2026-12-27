@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import feathers from './feathers.webp';
+import { loadFigure } from './icarusBody';
 import { makeIcarus } from './icarusScene';
 import './icarus.css';
 
@@ -8,19 +9,20 @@ const CLEAR_MS = 1100;
 
 export function preload() {
   new Image().src = feathers;
+  loadFigure().catch(() => {});
 }
 
 /**
- * Flown too far into the Sun: the picture keeps falling into it (see `burning` in SpaceView) while Icarus overtakes us,
- * climbs ahead, loses his wings and falls (icarusScene.ts), until a flash throws us back. One tap goes straight to the
+ * Flown too far into the Sun: the picture keeps falling into it (see `burning` in SpaceView) until Icarus flies over us
+ * and the film of his fall begins (icarusScene.ts). It ends in a flash that throws us back. One tap goes straight to the
  * flash. Without motion, or where it can't be drawn, there is only the growing light and the words.
  */
-export default function Icarus({ lasts, onThrown, onOut }: { lasts: number; onThrown: () => void; onOut: () => void }) {
+export default function Icarus({ lasts, onCover, onThrown, onOut }: { lasts: number; onCover: () => void; onThrown: () => void; onOut: () => void }) {
   const [thrown, setThrown] = useState(false);
   const stage = useRef<HTMLSpanElement>(null);
-  const to = useRef({ onThrown, onOut });
+  const to = useRef({ onCover, onThrown, onOut });
   useEffect(() => {
-    to.current = { onThrown, onOut };
+    to.current = { onCover, onThrown, onOut };
   });
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +38,10 @@ export default function Icarus({ lasts, onThrown, onOut }: { lasts: number; onTh
     const start = performance.now();
     let raf = requestAnimationFrame(function frame(now) {
       raf = requestAnimationFrame(frame);
-      scene.draw(Math.max(0, now - start) / 1000);
+      const t = Math.max(0, now - start) / 1000;
+      scene.draw(t);
+      // Nothing shows through any more
+      if (t > 1) to.current.onCover();
     });
     return () => {
       cancelAnimationFrame(raf);
