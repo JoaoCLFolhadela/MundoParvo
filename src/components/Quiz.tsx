@@ -115,7 +115,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       // A wrong answer earns a little too, for the time spent
       setEarned(!right ? POINTS.miss : explorer.get().correct.includes(q.id) ? 0 : worth);
       if (right) explorer.recordAnswer(q.id, worth);
-      else explorer.recordMiss();
+      else explorer.recordMiss(q.id);
     },
     [q],
   );
