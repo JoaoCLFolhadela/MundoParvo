@@ -15,16 +15,16 @@ def cuff(a, b, r, colour='steel'):
     tube(m, [(r * .86, .0), (r, 0), (r * 1.04, .008), (r * 1.04, .022), (r, .03), (r * .86, .03)], colour, 'metal', 24, False)
 
 
-def glove(m, palm=LINEN, tips='rubber'):
+def glove(m, palm=LINEN, tips=(.13, .14, .16)):
     """A hand, its fingers along y, half closed"""
     with moved(m):
-        soft([((0, -.05, 0), (0, .02, 0), .042, .05), ((0, .055, 0), (.05, .055, .03))], palm, .003, .011, 3, faces=900)
-        for k in range(4):
-            x = -.036 + k * .024
-            a, b, c = Vector((x, .09, .002)), Vector((x * 1.1, .135 - abs(k - 1.4) * .006, .02)), Vector((x * 1.1, .15 - abs(k - 1.4) * .008, .055))
-            rod(a, b, .0125, palm, sides=10), rod(b, c, .012, tips, sides=10, r2=.009)
-            ball(b, .0125, palm, sides=10)
-        rod((.045, .02, .01), (.075, .06, .04), .014, palm, sides=10), rod((.075, .06, .04), (.07, .09, .06), .013, tips, sides=10, r2=.01)
+        hand, ends = [((0, -.06, 0), (0, .03, 0), .042, .047), ((0, .05, 0), (.052, .042, .027)), ((.03, .01, .008), (.066, .05, .032), .019, .017)], []
+        fingers = [([(x, .075, .0), (x * 1.32, .118 - abs(x + .008) * .25, .012), (x * 1.46, .143 - abs(x + .008) * .35, .045)], .0145) for x in (-.042, -.014, .014, .041)]
+        for (a, b, c), r in [*fingers, ([(.05, .03, .02), (.074, .062, .042), (.077, .092, .062)], .0155)]:
+            a, b, c = Vector(a), Vector(b), Vector(c)
+            hand += [(a, b, r, r), (b, c, r, r * .92)]
+            ends.append((b.lerp(c, .66), c + (c - b) * .04, r * 1.05, r * .97))
+        soft(hand, palm, .0016, .0036, 3, faces=2000), soft(ends, tips, .0, .0036, 4, faces=600)
 
 
 def limb(a, b, c, r0, r1, r2):

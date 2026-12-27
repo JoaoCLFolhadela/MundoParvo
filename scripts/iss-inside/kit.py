@@ -626,6 +626,7 @@ def soft(parts, colour, folds=.008, fine=.022, seed=0, group='paint', faces=9000
     `faces` triangles. Its creases run round each limb, about `tight` a metre"""
     limbs = [(Vector(p[0]), Vector(p[1]), max(p[2], p[3])) for p in parts if len(p) == 4 and (Vector(p[1]) - Vector(p[0])).length > .1]
     limbs += [(c + Vector((0, -r[1], 0)), c + Vector((0, r[1], 0)), max(r[0], r[2])) for c, r in ((Vector(p[0]) if not isinstance(p[0], Matrix) else p[0].translation, p[1]) for p in parts if len(p) == 2)]
+    limbs = limbs or [(Vector(p[0]), Vector(p[1]), max(p[2], p[3])) for p in parts]
     bm = bmesh.new()
     for part in parts:
         if len(part) == 4:
