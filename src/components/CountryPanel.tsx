@@ -237,9 +237,9 @@ interface PictureCardProps {
   /** Small italic line under the name */
   sub: string;
   detail: string;
-  image: string;
-  imageCredit: string;
-  imagePage: string;
+  image?: string;
+  imageCredit?: string;
+  imagePage?: string;
   wiki?: string;
   className: string;
   /** Extra line under `sub` */
@@ -262,7 +262,7 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
   }, [open]);
   return (
     <figure ref={ref} className={`${className}${open ? ' open' : ''}`} onClick={onToggle} role="button" aria-expanded={open}>
-      <img src={image} alt={name} loading="lazy" />
+      {image && <img src={image} alt={name} loading="lazy" />}
       <figcaption>
         <strong>{name}</strong>
         <span>{sub}</span>

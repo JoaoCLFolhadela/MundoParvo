@@ -28,6 +28,8 @@ const DROPPED = {
   // Zimbabwe: 60.43% of GDP for 2020, and 0.38% for 2023 in UNESCO's own table, though its share of government
   // spending that year (10.7%) on IMF government spending (21.2% of GDP) comes to 2.3%, as UNICEF also has it
   education: { ZWE: [2020, 2023] },
+  // Nigeria's only World Bank export share is from 1960
+  exports: { NGA: [1960] },
 };
 /** Figures no source publishes right, worked out from two that do: key → ISO3 → the newest year. */
 const WORKED_OUT = {
