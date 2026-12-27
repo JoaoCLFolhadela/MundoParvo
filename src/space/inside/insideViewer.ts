@@ -258,7 +258,9 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
 
   /** A blank face for every hatch, shown while only one of its two rooms is */
   const plugs = HATCHES.map(([a, b, at, ahead]) => {
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshBasicMaterial({ color: 0x55534e, side: THREE.DoubleSide }))
+    // Russian hatches are round and smaller
+    const shape = ['zarya', 'zvezda', 'nauka'].some((id) => id === a || id === b) ? new THREE.CircleGeometry(0.46, 32) : new THREE.PlaneGeometry(1.4, 1.4)
+    const mesh = new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ color: 0x55534e, side: THREE.DoubleSide }))
     mesh.position.set(...spot(a, ...at))
     mesh.lookAt(mesh.position.clone().add(new THREE.Vector3(...way(a, ...ahead))))
     mesh.visible = false
