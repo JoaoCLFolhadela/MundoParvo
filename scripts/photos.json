@@ -227,19 +227,7 @@
   "licence": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:23.05.2025_-_Chegada_do_Presidente_da_Rep%C3%BAblica_de_Angola,_Jo%C3%A3o_Louren%C3%A7o_e_da_senhora_Ana_Dias_Louren%C3%A7o_(54539887154)_(cropped).jpg"
  },
- "src/data/countries/cape-verde/dishes/pastel.jpg": {
-  "file": "File:Cachupa 2.jpg",
-  "author": "Xandu",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg"
- },
  "src/data/countries/cape-verde/dishes/cachupa.jpg": {
-  "file": "File:Cachupa 2.jpg",
-  "author": "Xandu",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg"
- },
- "src/data/countries/cape-verde/dishes/doce.jpg": {
   "file": "File:Cachupa 2.jpg",
   "author": "Xandu",
   "licence": "Public domain",
@@ -250,12 +238,6 @@
   "author": "Ji-Elle",
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cap-Vert-Vari%C3%A9t%C3%A9s_de_grogue.jpg"
- },
- "src/data/countries/cape-verde/drinks/ponche.jpg": {
-  "file": "File:Grogue, uma bebida de Cabo Verde 03092007.jpg",
-  "author": "Adriao",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Grogue,_uma_bebida_de_Cabo_Verde_03092007.jpg"
  },
  "src/data/countries/cape-verde/drinks/strela.jpg": {
   "file": "File:Strela (cerveja).jpg",
@@ -324,10 +306,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa_30062011.jpg"
  },
  "src/data/countries/colombia/dishes/obleas.jpg": {
-  "file": "File:Nakousaná karlovarská oplatka.JPG",
-  "author": "Juan de Vojníkov",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nakousan%C3%A1_karlovarsk%C3%A1_oplatka.JPG"
+  "file": "File:Obleas y solteritas.jpg",
+  "author": "Xemenendura",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Obleas_y_solteritas.jpg"
  },
  "src/data/countries/colombia/drinks/tinto.jpg": {
   "file": "File:Black Coffee and Tea in White Cup is Hot.png",
@@ -701,17 +683,11 @@
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Maori_korowai_at_Pasifika_Festival._(PASF-D-2015-080).jpg"
  },
- "src/data/countries/new-zealand/dress/piupiu.jpg": {
-  "file": "File:Miss Taipa plaiting tieke (cropped).jpg",
-  "author": "Helen Buttfield",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Miss_Taipa_plaiting_tieke_(cropped).jpg"
- },
  "src/data/countries/new-zealand/heritage/tongariro.jpg": {
-  "file": "File:Tongariro Mahuia River n.jpg",
-  "author": "Unknown author",
-  "licence": "CC BY 2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:Tongariro_Mahuia_River_n.jpg"
+  "file": "File:Le Ngauruhoe et le Ruapehu vus du sommet du Tongariro.jpg",
+  "author": "Eusebius",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Ngauruhoe_et_le_Ruapehu_vus_du_sommet_du_Tongariro.jpg"
  },
  "src/data/countries/new-zealand/heritage/wahipounamu.jpg": {
   "file": "File:Milford Sound (New Zealand).JPG",
@@ -768,16 +744,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Nigerian-puff-puff-recipe_cropped.jpg"
  },
  "src/data/countries/nigeria/drinks/palmwine.jpg": {
-  "file": "File:Refreshing palm wine.jpg",
-  "author": "Nick Hobgood Peace Corps Zaire",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Refreshing_palm_wine.jpg"
+  "file": "File:Palm wine in a glass cup.jpg",
+  "author": "Umasoyee",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palm_wine_in_a_glass_cup.jpg"
  },
  "src/data/countries/nigeria/drinks/zobo.jpg": {
-  "file": "File:Chilled Zobo drink.jpg",
-  "author": "Halima Waziri",
+  "file": "File:Sobolo.jpg",
+  "author": "Noahalorwu",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chilled_Zobo_drink.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sobolo.jpg"
  },
  "src/data/countries/nigeria/dress/isiagu.jpg": {
   "file": "File:Igbo hat and Isiagu.jpg",
@@ -798,10 +774,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Zuma_Rock.jpg"
  },
  "src/data/countries/nigeria/heritage/olumo.jpg": {
-  "file": "File:Rock Abeokuta.jpg",
-  "author": "Caesarinho",
+  "file": "File:New Olumo Rock, Abeokuta.jpg",
+  "author": "'Yemi King",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rock_Abeokuta.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:New_Olumo_Rock,_Abeokuta.jpg"
  },
  "src/data/countries/nigeria/heritage/rumfa.jpg": {
   "file": "File:Gate to the Gidan Rumfa (2009) in Kano, Nigeria..jpg",
@@ -858,10 +834,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG"
  },
  "src/data/countries/thailand/drinks/krachiap.jpg": {
-  "file": "File:Hibiscus tea.jpg",
-  "author": "Emna Mizouni",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+  "file": "File:Mbo.jpg",
+  "author": "Mbopar at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mbo.jpg"
  },
  "src/data/countries/thailand/drinks/sato.jpg": {
   "file": "File:Sato thai devanom.jpg",
@@ -869,17 +845,11 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sato_thai_devanom.jpg"
  },
- "src/data/countries/thailand/dress/phraratchathan.jpg": {
-  "file": "File:ชุดไทย (Chud Thai).webp",
-  "author": "Kloptersat",
-  "licence": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2_(Chud_Thai).webp"
- },
  "src/data/countries/thailand/dress/mohom.jpg": {
-  "file": "File:Thai boy with turtle.jpg",
-  "author": "Hanumann",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Thai_boy_with_turtle.jpg"
+  "file": "File:2013 Yasothon Rocket Festival 02.jpg",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2013_Yasothon_Rocket_Festival_02.jpg"
  },
  "src/data/countries/thailand/heritage/ayutthaya.jpg": {
   "file": "File:Ayutthaya Wat Chaiwatthanaram 2.jpg",
@@ -984,10 +954,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg"
  },
  "src/data/countries/vietnam/heritage/myson.jpg": {
-  "file": "File:Xã Mỹ Sơn, Ninh Sơn.jpg",
-  "author": "Nguyenthuanduc",
-  "licence": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:X%C3%A3_M%E1%BB%B9_S%C6%A1n,_Ninh_S%C6%A1n.jpg"
+  "file": "File:2024 - Mỹ Sơn Sanctuary Temple E7 - img 01.jpg",
+  "author": "Chainwit.",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Sanctuary_Temple_E7_-_img_01.jpg"
  },
  "src/data/countries/vietnam/heritage/phongnha.jpg": {
   "file": "File:Phongnhakebang6.jpg",
@@ -1054,5 +1024,77 @@
   "author": "Kloptersat",
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2_(Chud_Thai).webp"
+ },
+ "src/data/countries/nigeria/dishes/peppersoup.jpg": {
+  "file": "File:Catfish pepper soup with vegetables.jpg",
+  "author": "Halima Waziri",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Catfish_pepper_soup_with_vegetables.jpg"
+ },
+ "src/data/countries/nigeria/drinks/kunu.jpg": {
+  "file": "File:Kunu zaki 04.jpg",
+  "author": "Next level19",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kunu_zaki_04.jpg"
+ },
+ "src/data/countries/nigeria/dress/agbada.jpg": {
+  "file": "File:Philip Emeagwali in white \"agbada.\".jpg",
+  "author": "InfoATemeagwaliDOTcom",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Philip_Emeagwali_in_white_%22agbada.%22.jpg"
+ },
+ "src/data/countries/nigeria/dress/gele.jpg": {
+  "file": "File:A Nigerian Yoruba lady in a Buba and Gele headtie.jpg",
+  "author": "Jamie Tubers",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Nigerian_Yoruba_lady_in_a_Buba_and_Gele_headtie.jpg"
+ },
+ "src/data/countries/nigeria/heritage/sukur.jpg": {
+  "file": "File:Sukur Cultural Landscape (2).jpg",
+  "author": "DipoTayo",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sukur_Cultural_Landscape_(2).jpg"
+ },
+ "src/data/countries/vietnam/portraits/tolam.jpg": {
+  "file": "File:Tô Lâm in Hanoi - 2024 (P064238-935063).jpg",
+  "author": "Minh Hoang / European Communities, 2024 / EC - Audiovisual S",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:T%C3%B4_L%C3%A2m_in_Hanoi_-_2024_(P064238-935063).jpg"
+ },
+ "src/data/countries/vietnam/portraits/leminhhung.jpg": {
+  "file": "File:Le Minh Hung 20260502.jpg",
+  "author": "Naikaku Sōri Daijin Kantei",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Minh_Hung_20260502.jpg"
+ },
+ "src/data/countries/vietnam/heritage/hoian.jpg": {
+  "file": "File:Hội An, Chùa Cầu, 2020-01 CN-02.jpg",
+  "author": "Steffen Schmitz ( more photos )",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-02.jpg"
+ },
+ "src/data/countries/angola/heritage/iona.jpg": {
+  "file": "File:Parque Nacional do lona 2.jpg",
+  "author": "Edward Middleton",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_do_lona_2.jpg"
+ },
+ "src/data/countries/cape-verde/dress/batuku.jpg": {
+  "file": "File:Batukaderas deltacultura.jpg",
+  "author": "Jennifer Jane Smith - http://www.jennifer-jane-smith.com/",
+  "licence": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Batukaderas_deltacultura.jpg"
+ },
+ "src/data/countries/colombia/dress/arriero.jpg": {
+  "file": "File:Arriero-Benjamín de la Calle Muñoz (1869-1934).jpg",
+  "author": "Benjamín de la Calle Muñoz (1869-1934)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Arriero-Benjam%C3%ADn_de_la_Calle_Mu%C3%B1oz_(1869-1934).jpg"
+ },
+ "src/data/countries/mozambique/dress/mapiko.jpg": {
+  "file": "File:Mapiko Lapiko Mask (2) in the National Ethnographic Museum, Warsaw.jpg",
+  "author": "Ethan Doyle White",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mapiko_Lapiko_Mask_(2)_in_the_National_Ethnographic_Museum,_Warsaw.jpg"
  }
 }

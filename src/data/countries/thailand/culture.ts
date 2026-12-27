@@ -28,7 +28,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Thai iced tea', kind: 'Cold tea', detail: 'Strong black tea with condensed milk over ice, bright orange.', image: chayen, imageCredit: 'Takeaway, CC BY-SA 3.0' },
-{ name: 'Nam krachiap', kind: 'Herbal drink', detail: 'A deep red, tart drink brewed from roselle flowers.', image: krachiap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: 'Nam krachiap', kind: 'Herbal drink', detail: 'A deep red, tart drink brewed from roselle flowers.', image: krachiap, imageCredit: 'Mbopar at English Wikipedia, Public domain' },
 { name: 'Sato', kind: 'Rice wine', detail: 'A cloudy country wine brewed from sticky rice, above all in the northeast.', image: sato, imageCredit: 'Napareetc, CC BY-SA 4.0' },
 ],
 },

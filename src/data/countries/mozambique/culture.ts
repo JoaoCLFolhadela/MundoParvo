@@ -6,7 +6,6 @@ import chamussas from './dishes/chamussas.jpg';
 import matapa from './dishes/matapa.jpg';
 import bolopolana from './dishes/bolopolana.jpg';
 import beer from './drinks/beer.jpg';
-import tipotinto from './drinks/tipotinto.jpg';
 import maheu from './drinks/maheu.jpg';
 
 export const culture: Culture = { customs: { title: 'Customs', stats: [
@@ -19,7 +18,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { course: 'dessert', name: 'Bolo polana', detail: 'A rich cake of cashew nuts and mashed potato, named after a district of Maputo.', image: bolopolana, imageCredit: 'CREDIT_bolopolana' },
 ], drinks: [
 { name: '2M', kind: 'Beer', detail: 'A popular lager brewed in Maputo.', image: beer, imageCredit: 'Andrew Moore from Johannesburg, South Africa, CC BY-SA 2.0' },
-{ name: 'Tipo Tinto', kind: 'Spirit', detail: 'A local dark rum.', image: tipotinto, imageCredit: 'CREDIT_tipotinto' },
+{ name: 'Tipo Tinto', kind: 'Spirit', detail: 'A local dark rum.' },
 { name: 'Maheu', kind: 'Soft drink', detail: 'A thick, mildly sour drink made from maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
 ] }, music: [
 { name: 'Marrabenta', detail: 'The lively guitar dance music of Maputo and the south.' },

@@ -25,7 +25,7 @@ ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, sour
 dishes: [
 { course: 'starter', name: 'Empanadas', detail: 'Crisp fried maize turnovers filled with potato and meat.', image: empanadas, imageCredit: 'Siliconred, CC BY-SA 4.0' },
 { course: 'main', name: 'Bandeja paisa', detail: 'A heaped platter of beans, rice, meats, fried egg, plantain, avocado and arepa, from Antioquia.', image: bandejapaisa, imageCredit: 'Dtarazona, CC BY-SA 3.0' },
-{ course: 'dessert', name: 'Obleas', detail: 'Two thin round wafers sandwiched with milk caramel.', image: obleas, imageCredit: 'Juan de Vojníkov, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Obleas', detail: 'Two thin round wafers sandwiched with milk caramel.', image: obleas, imageCredit: 'Xemenendura, CC BY-SA 4.0' },
 ],
 drinks: [
 { name: 'Tinto', kind: 'Hot drink', detail: 'A small cup of black coffee, sold on every corner.', image: tinto, imageCredit: 'epSos.de, CC BY 2.0' },

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on yams, cassava, rice and beans, with thick soups, plenty of pepper and palm oil.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Pepper soup', detail: 'A hot, thin, spiced broth with goat meat or fish.', image: peppersoup, imageCredit: 'CREDIT_peppersoup' },
+{ course: 'starter', name: 'Pepper soup', detail: 'A hot, thin, spiced broth with goat meat or fish.', image: peppersoup, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
 { course: 'main', name: 'Jollof rice', detail: 'Rice cooked in a tomato and pepper sauce, the star of every party.', image: jollof, imageCredit: 'DebbieUfedo, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Puff-puff', detail: 'Soft balls of sweet fried dough sold on the street.', image: puffpuff, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, which starts to ferment within hours.', image: palmwine, imageCredit: 'Nick Hobgood Peace Corps Zaire, CC BY 2.0' },
-{ name: 'Zobo', kind: 'Soft drink', detail: 'A deep red drink of hibiscus, often with ginger.', image: zobo, imageCredit: 'Halima Waziri, CC BY-SA 4.0' },
-{ name: 'Kunu', kind: 'Soft drink', detail: 'A milky millet or sorghum drink from the north.', image: kunu, imageCredit: 'CREDIT_kunu' },
+{ name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, which starts to ferment within hours.', image: palmwine, imageCredit: 'Umasoyee, CC BY 4.0' },
+{ name: 'Zobo', kind: 'Soft drink', detail: 'A deep red drink of hibiscus, often with ginger.', image: zobo, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
+{ name: 'Kunu', kind: 'Soft drink', detail: 'A milky millet or sorghum drink from the north.', image: kunu, imageCredit: 'Next level19, CC BY-SA 4.0' },
 ],
 },
 music: [

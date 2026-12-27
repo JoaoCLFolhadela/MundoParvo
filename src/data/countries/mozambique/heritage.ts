@@ -3,9 +3,9 @@ import type { Culture } from '../../types';
 import ilha from './heritage/ilha.jpg';
 import maputopark from './heritage/maputopark.jpg';
 import quirimbas from './heritage/quirimbas.jpg';
-import manyikeni from './heritage/manyikeni.jpg';
 import gorongosa from './heritage/gorongosa.jpg';
 import bazaruto from './heritage/bazaruto.jpg';
+import manyikeni from './heritage/manyikeni.jpg';
 
 export const heritage: NonNullable<Culture['heritage']> = { total: 2, note: 'Mozambique has two World Heritage sites. The other cards are places on the tentative list or not inscribed.', source: { name: 'Wikipedia: List of World Heritage Sites in Mozambique', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Mozambique' }, sites: [
 { name: 'Island of Mozambique', place: 'Nampula province', inscribed: '1991', image: ilha, imageCredit: 'Stig Nygaard from Copenhagen, Denmark, CC BY 2.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Ilha_de_Mocambique.jpg', detail: 'A small coral island and old trading port that gave the country its name, with a stone town and fort.', wiki: 'https://en.wikipedia.org/wiki/Island_of_Mozambique' },
