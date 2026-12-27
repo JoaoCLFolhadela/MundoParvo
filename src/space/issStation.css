@@ -44,6 +44,7 @@
   .iss-in { bottom: 84px; }
   .iss-part { bottom: 68px; }
 }
+@media (max-height: 500px) { .iss-in { bottom: 16px; min-height: 48px; font-size: 1.1rem; } }
 /* Four figures make two even rows */
 .iss-box .sl-tiles { grid-template-columns: repeat(2, 1fr); }
 /* A spacecraft's life, by year */
