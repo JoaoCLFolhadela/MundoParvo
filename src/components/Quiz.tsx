@@ -74,6 +74,8 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   const [given, setGiven] = useState<string | null>(null);
   /** Points this answer earned: none if the question was already won in an earlier round */
   const [earned, setEarned] = useState(0);
+  /** What this round earned from questions missed before */
+  const [learnt, setLearnt] = useState(0);
   /** False while a picture loads: the clock waits for it */
   const [ready, setReady] = useState(false);
   const [before, setBefore] = useState(() => standing(ex));
@@ -83,6 +85,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setRound(null);
     setAt(0);
     setResults([]);
+    setLearnt(0);
     setGiven(null);
     setReady(false);
     answered.current = false;
@@ -112,10 +115,15 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       setGiven(a);
       setResults((r) => [...r, right]);
       const worth = WORTH[q.level - 1];
-      // A wrong answer earns a little too, for the time spent
-      setEarned(!right ? POINTS.miss : explorer.get().correct.includes(q.id) ? 0 : worth);
-      if (right) explorer.recordAnswer(q.id, worth);
-      else explorer.recordMiss(q.id);
+      if (right) {
+        const won = explorer.recordAnswer(q.id, worth);
+        setEarned(won.earned);
+        if (won.learnt) setLearnt((n) => n + won.earned);
+      } else {
+        // A wrong answer earns a little too, for the time spent
+        setEarned(POINTS.miss);
+        explorer.recordMiss(q.id);
+      }
     },
     [q],
   );
@@ -159,6 +167,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
         <Pips results={results} of={round.length} />
         {now.index > before.index && <p className="quiz-rise">You are now {now.rank.name}</p>}
         <p className="rank-points"><b>{gained ? `+${gained}` : 'No new'}</b> <Sapientia /></p>
+        {learnt > 0 && <p className="quiz-learnt">+{learnt} learned from mistakes</p>}
         <NextRank since={before.points} />
         <div className="quiz-buttons">
           <button className="plain-btn" onClick={onDone}>My rank</button>
