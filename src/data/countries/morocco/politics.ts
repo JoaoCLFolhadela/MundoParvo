@@ -1,0 +1,65 @@
+import type { Politics } from '../../types';
+// Portraits from Wikimedia Commons
+import mohammed from './portraits/mohammed.jpg';
+import mansouri from './portraits/mansouri.jpg';
+
+export const politics: Politics = {
+system: 'Constitutional monarchy',
+systemDefinition: 'The King is head of state and keeps wide powers over religion, the army and strategy. The Head of Government comes from the party with most seats and answers to Parliament, which has two houses.',
+headOfState: { title: 'King', name: 'Mohammed VI', since: '23 July 1999', portrait: mohammed, portraitCredit: 'CREDIT_mohammed', bio: 'Born in Rabat in 1963, he studied law and succeeded his father, Hassan II, in 1999. He also holds the religious title of Commander of the Faithful.', wiki: 'https://en.wikipedia.org/wiki/Mohammed_VI_of_Morocco' },
+headOfGovernment: { title: 'Head of Government', party: 'Authenticity and Modernity Party', name: 'Fatima Ezzahra El Mansouri', since: '29 September 2026', portrait: mansouri, portraitCredit: 'CREDIT_mansouri', bio: 'Born in Marrakesh in 1976, she is a lawyer who was twice chosen mayor of her city and served as housing minister. She is the first woman to head a Moroccan government.', wiki: 'https://en.wikipedia.org/wiki/Fatima_Ezzahra_El_Mansouri' },
+power: { holders: [
+{ name: 'The King', role: 'Heads the state', detail: 'Chairs the Council of Ministers, commands the army, leads religious affairs and can dissolve Parliament.' },
+{ name: 'Head of Government', role: 'Runs daily government', detail: 'Appointed by the King from the winning party, and proposes the ministers.' },
+{ name: 'Parliament', role: 'Makes the laws', detail: 'The elected House of Representatives has the final word over the indirectly elected House of Councillors.' },
+{ name: 'Key ministries', role: 'Close to the palace', detail: 'Interior, foreign, religious and defence matters are led by people the King chooses, often without a party.' },
+{ name: 'Bank Al-Maghrib', role: 'Sets interest rates', detail: 'The central bank.' },
+], source: { name: 'Constitution of Morocco (2011)', url: 'https://www.constituteproject.org/constitution/Morocco_2011.pdf' } },
+parliament: { name: 'House of Representatives', seats: 395, lastElection: 'September 2026', nextElection: 'Due 2031',
+source: { name: 'Wikipedia: 2026 Moroccan general election', url: 'https://en.wikipedia.org/wiki/2026_Moroccan_general_election' },
+parties: [
+{ short: 'AG', spectrum: -3, name: 'Left Alliance', seats: 8, color: '#a4243b', ideology: 'Left: democratic socialist' },
+{ short: 'PPS', spectrum: -2, name: 'Party of Progress and Socialism', seats: 19, color: '#c8473a', ideology: 'Left: progressive, once communist', inGovernment: true },
+{ short: 'USFP', spectrum: -1, name: 'Socialist Union of Popular Forces', seats: 26, color: '#e07a86', ideology: 'Centre-left: social democratic', inGovernment: true },
+{ short: 'FFD', spectrum: -1, name: 'Front of Democratic Forces', seats: 2, color: '#d98c5f', ideology: 'Centre-left: socialist' },
+{ short: 'PAM', spectrum: 0, name: 'Authenticity and Modernity Party', seats: 97, color: '#2a7fb8', ideology: 'Centre: social liberal, close to the monarchy', inGovernment: true },
+{ short: 'PE', spectrum: 0, name: 'Equity Party', seats: 2, color: '#8a9a5b', ideology: 'Small centrist party' },
+{ short: 'PND', spectrum: 0, name: 'New Democrats Party', seats: 1, color: '#7b8fa3', ideology: 'Small centrist party' },
+{ short: 'PUD', spectrum: 0, name: 'Unity and Democracy Party', seats: 1, color: '#a39171', ideology: 'Small centrist party' },
+{ short: 'RNI', spectrum: 1, name: 'National Rally of Independents', seats: 66, color: '#3aa0c9', ideology: 'Centre-right: business-friendly liberal' },
+{ short: 'UC', spectrum: 1, name: 'Constitutional Union', seats: 17, color: '#e08b2d', ideology: 'Centre-right: liberal and royalist' },
+{ short: 'MP', spectrum: 1, name: 'Popular Movement', seats: 29, color: '#d9b23d', ideology: 'Centre-right: rural and Amazigh voters' },
+{ short: 'MDS', spectrum: 1, name: 'Democratic and Social Movement', seats: 8, color: '#8f6bb3', ideology: 'Centre-right: royalist' },
+{ short: 'PI', spectrum: 1, name: 'Istiqlal Party', seats: 65, color: '#8c3b2e', ideology: 'Centre-right: nationalist and conservative', inGovernment: true },
+{ short: 'PJD', spectrum: 2, name: 'Justice and Development Party', seats: 54, color: '#1f7a4d', ideology: 'Right: Islamic conservative, main opposition' },
+] },
+ideas: [
+{ title: 'Jobs for the young', text: 'Youth unemployment is high and was central to the 2026 campaign.' },
+{ title: 'Health and schools', text: 'Youth-led protests in 2025 demanded better hospitals and classrooms.' },
+{ title: 'Western Sahara', text: 'Rabat treats the territory as its own and offers autonomy. The Polisario Front, backed by Algeria, seeks independence.' },
+{ title: 'Water and drought', text: 'Years of poor rain have pushed dams, desalination plants and water transfers to the fore.' },
+{ title: 'World Cup 2030', text: 'Preparing to co-host drives big spending on stadiums, rail and airports.' },
+{ title: 'Family law', text: 'A promised reform of marriage, custody and inheritance rules remains to be voted.' },
+],
+laws: [
+{ topic: 'Same-sex marriage', status: 'banned', summary: 'Not recognised. Sex between people of the same sex is a crime, punishable by six months to three years in prison.', confidence: 'official' },
+{ topic: 'Abortion', status: 'restricted', summary: 'A crime unless needed to protect the mother’s life or health. A reform allowing more cases was drafted but not passed.', confidence: 'official' },
+{ topic: "Women's rights", status: 'restricted', since: '2011', summary: 'The constitution affirms equality and the 2004 family code widened women’s rights, but inheritance is unequal and polygamy is still possible with a judge’s approval.', confidence: 'official' },
+{ topic: 'Gender self-identification', status: 'banned', summary: 'There is no procedure to change legal sex.', confidence: 'estimate' },
+{ topic: 'Assisted dying', status: 'banned', summary: 'Euthanasia and helping a suicide are crimes.', confidence: 'estimate' },
+{ topic: 'Drug possession', status: 'banned', since: '1954', summary: 'Possession for pleasure is a crime. Growing cannabis for medical and industrial use has been licensed since 2021.', confidence: 'official' },
+{ topic: 'Face coverings', status: 'legal', summary: 'No general ban on face veils, though the sale of full veils has faced restrictions.', confidence: 'estimate' },
+{ topic: 'Citizenship', status: 'restricted', since: '2007', summary: 'Passed on by a Moroccan father or mother. Birth on the soil alone rarely counts. Naturalisation usually takes five years of residence.', confidence: 'official' },
+{ topic: 'Family reunification', status: 'legal', summary: 'Foreigners with a residence card may apply to bring a spouse and minor children.', confidence: 'estimate' },
+{ topic: 'Death penalty', status: 'restricted', since: '1993', summary: 'Still in law and courts hand down death sentences, but there has been no execution since 1993.', confidence: 'official' },
+],
+lawSources: [
+{ name: 'Constitution of Morocco (2011)', url: 'https://www.constituteproject.org/constitution/Morocco_2011.pdf' },
+{ name: 'Wikipedia: Mudawana', url: 'https://en.wikipedia.org/wiki/Mudawana' },
+{ name: 'Wikipedia: Abortion in Morocco', url: 'https://en.wikipedia.org/wiki/Abortion_in_Morocco' },
+{ name: 'Wikipedia: LGBTQ rights in Morocco', url: 'https://en.wikipedia.org/wiki/LGBTQ_rights_in_Morocco' },
+{ name: 'Wikipedia: Cannabis in Morocco', url: 'https://en.wikipedia.org/wiki/Cannabis_in_Morocco' },
+{ name: 'Wikipedia: Moroccan nationality law', url: 'https://en.wikipedia.org/wiki/Moroccan_nationality_law' },
+{ name: 'Wikipedia: Human rights in Morocco', url: 'https://en.wikipedia.org/wiki/Human_rights_in_Morocco' },
+],
+};
