@@ -45,7 +45,7 @@ export const PLACES: Record<PlaceId, Place> = {
   columbus: place('columbus', 'Columbus', [2.0, 0, 0.12], [1, 0, -0.04]),
   kibo: place('kibo', 'Kibo', [4.6, 0, 0.12], [1, 0, -0.03]),
   airlock: place('kibo', 'Kibo', [9.15, 0, 0.2], [1, 0, -0.02], { fixed: true, view: true, back: 'kibo', words: 'To the airlock' }),
-  quest: place('quest', 'Quest', [1.05, 0, 0.1], [1, 0, 0]),
+  quest: place('quest', 'Quest', [0.68, 0, 0.16], [1, 0, 0]),
   crewlock: place('quest', 'Quest', [4.05, 0, 0.05], [1, 0, -0.05], { back: 'quest', words: 'Crew lock' }),
   leonardo: place('leonardo', 'Leonardo', [1.6, 0, 0.1], [1, 0, 0]),
   beam: place('beam', 'BEAM', [1.3, 0, 0], [1, 0, 0]),

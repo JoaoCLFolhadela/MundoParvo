@@ -140,15 +140,25 @@ STRAIGHT = Legs((0, 0, 0), (0, 0, 0))
 
 # ---------------------------------------------------------------- sewing
 
-def sewn(name, colour, how=None, bands=(), keep=None, legs=STRAIGHT, dashed=False, group='paint', cuts=()):
+def sewn(name, colour, how=None, bands=(), keep=None, legs=STRAIGHT, dashed=False, group='paint', cuts=(), without=None):
     """A piece of NASA's suit. A band is (middle, way along the limb, half its width, colour, how far it
     reaches from its middle), cut into the cloth itself.
-    `keep` says by its middle which triangles to take; `cuts` are planes along which the cloth changes"""
+    `keep` says by its middle which triangles to take; `cuts` are planes along which the cloth changes.
+    `without` leaves out the part that has so many triangles"""
     bm = bmesh.new()
     corners = [bm.verts.new(v) for v in BODY[name + ':corners'] / 1e4]
     for t in BODY[name + ':triangles']:
         if bm.faces.get([corners[k] for k in t]) is None:
             bm.faces.new([corners[k] for k in t])
+    if without:
+        parts, left = [], set(bm.faces)
+        while left:
+            part = edge = {left.pop()}
+            while edge:
+                edge = {g for f in edge for e in f.edges for g in e.link_faces} & left
+                left, part = left - edge, part | edge
+            parts.append(part)
+        bmesh.ops.delete(bm, geom=[f for part in parts if len(part) == without for f in part], context='FACES')
     if keep:
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context='FACES')
     for p, d in cuts:
@@ -166,6 +176,8 @@ def sewn(name, colour, how=None, bands=(), keep=None, legs=STRAIGHT, dashed=Fals
                 f[mark] = k + 1
     if how:
         group = CLOTH
+        for _ in range(3):
+            bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > .06], cuts=1)
         bmesh.ops.triangulate(bm, faces=bm.faces)
         lay(bm, how)
     if dashed:
@@ -267,6 +279,28 @@ def glove(m, palm=(.8, .8, .775), tips=(.13, .14, .16)):
         soft(hand, palm, .0016, .0036, 3, faces=2000), soft(ends, tips, .0, .0036, 4, faces=600)
 
 
+def shoulder(s, colour):
+    """The top of a sleeve in one clean piece: NASA's is in many layers with torn edges, and this lies just over them all"""
+    v = BODY['arm.cloth:corners'] / 1e4
+    tree = BVHTree.FromPolygons([Vector(p) for p in v], [[int(k) for k in t] for t in BODY['arm.cloth:triangles']])
+    mirrored = Matrix.Diagonal((s, 1, 1))
+    line = [a for a in ARM_LINE if a[4] < ARM_LONG * .5]
+    around = [2 * math.pi * k / 36 for k in range(36)]
+    out = lambda a, t: a[2] * math.cos(t) + a[3] * math.sin(t)  # noqa: E731
+    far = np.array([[(.19 - (tree.ray_cast(mirrored @ (a[0] + out(a, t) * .19), mirrored @ -out(a, t), .13)[3] or .075)) for t in around] for a in line])
+    for _ in range(5):
+        wide = np.concatenate([far[:1], far, far[-1:]])
+        far = far * .4 + (wide[:-2] + wide[2:] + np.roll(far, 1, 1) + np.roll(far, -1, 1)) * .15
+    bm = bmesh.new()
+    rings = [[bm.verts.new(mirrored @ (a[0] + out(a, t) * (q + .007))) for t, q in zip(around, row)] for a, row in zip(line, far)]
+    rings.append([bm.verts.new(mirrored @ (line[-1][0] + out(line[-1], t) * (q - .014))) for t, q in zip(around, far[-1])])      # the hem
+    for one, two in zip(rings, rings[1:]):
+        for k in range(36):
+            bm.faces.new((one[k], one[(k + 1) % 36], two[(k + 1) % 36], two[k])[::s])
+    lay(bm, on_arm)
+    return finish(bm, colour, CLOTH, smooth=True, uv=True)
+
+
 @contextlib.contextmanager
 def posed(s, near, down):
     """Whatever is sewn in here on the left (s = 1) or the right arm turns with it at the shoulder, where the cloth gives"""
@@ -287,21 +321,13 @@ def arms(poses, colour, hands, tips, bands=(), left=None, right=None, trims=(Non
     for s, pose, more, trim in zip((1, -1), poses, (left, right), trims):
         side = lambda c: c.x * s > 0  # noqa: E731,B023
         with posed(s, *pose):
-            # What shows where the layers of the sleeve part
-            bm = bmesh.new()
-            mirrored = Matrix.Diagonal((s, 1, 1))
-            rings = [[bm.verts.new(mirrored @ (c + (a * math.cos(t) + b * math.sin(t)) * .097)) for t in (2 * math.pi * k / 20 for k in range(20))] for c, _, a, b, far in ARM_LINE[4:30:3]]
-            for one, two in zip(rings, rings[1:]):
-                for k in range(20):
-                    bm.faces.new((one[k], one[(k + 1) % 20], two[(k + 1) % 20], two[k])[::s])
-            lay(bm, on_arm)
-            finish(bm, colour, CLOTH, smooth=True, uv=True)
-            sleeve = sewn('arm.cloth', colour, on_arm, [b for b in bands if side(Vector(b[0]))], side)
+            cap = shoulder(s, colour)
+            sleeve = sewn('arm.cloth', colour, on_arm, [b for b in bands if side(Vector(b[0]))], lambda c: side(c) and on_arm(c, None)[2] > .4)  # noqa: B023
             # A glove is darker where it grips
             sewn('hand.cloth', hands, on_any('glove', .16), [((s * .41, -.15, .4), (0, -.35, 1), .055, tips)], side)
             cuff((s * .425, -.13, .262), (s * .41, -.135, .4), .074, trim=trim)
             if more:
-                more(sleeve)
+                more(cap, sleeve)
         joint = Matrix.Translation((s * .25, .16, -.04)) @ Matrix.Diagonal((.95, 1, 1.03, 1))      # behind the seam at the shoulder
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=.129, matrix=joint)
@@ -357,7 +383,7 @@ def emu(m, stripe=None, poses=((0, 0), (0, 0)), legs=((36, 80, 24), (26, 90, 30)
     bend = Legs(*legs)
     c = RED if stripe else WHITE
     with moved(m):
-        sewn('body.cloth', WHITE, lambda p, n: on_body(p, n) if above(p) else on_leg(p, n), legs=bend, cuts=HIPS)
+        sewn('body.cloth', WHITE, lambda p, n: on_body(p, n) if above(p) else on_leg(p, n), legs=bend, cuts=HIPS, without=1000)
         # Boots with their soles, and the red ring above the knee
         soles = [((s * .145, -1.345, .2), (0, 1, .04), .034, SOLE) for s in (-1, 1)]
         sewn('leg.cloth', WHITE, on_leg, [*soles, *(((s * .145, -1.2, .12), (0, 1, .0), .006, STEEL_BLUE) for s in (-1, 1))], legs=bend)
@@ -368,11 +394,11 @@ def emu(m, stripe=None, poses=((0, 0), (0, 0)), legs=((36, 80, 24), (26, 90, 30)
         for name in ('chest.black', 'head.black'):
             sewn(name, 'black')
 
-        def flag(sleeve):
-            patch([sleeve], frame((.48, .15, .13), (1, .42, .85), (0, 1, 0)), .1, .064, 'flag7'), booklet(sleeve)
+        def flag(cap, sleeve):
+            patch([cap], frame((.48, .15, .13), (1, .42, .85), (0, 1, 0)), .1, .064, 'flag7'), booklet(sleeve)
 
-        def badge(sleeve):
-            patch([sleeve], frame((-.5, .15, .09), (-1, .42, .6), (0, 1, 0)), .078, .078, 'badge2'), mirror(sleeve)
+        def badge(cap, sleeve):
+            patch([cap], frame((-.5, .15, .09), (-1, .42, .6), (0, 1, 0)), .078, .078, 'badge2'), mirror(sleeve)
         arms(poses, WHITE, (.86, .87, .87), STEEL_BLUE, left=flag, right=badge, trims=(BLUE, RED))
         # Power, water and air come from the wall by a thick hose
         hose([(.1, -.09, .215), (.13, -.2, .29), (.27, -.3, .24), (.34, -.31, .02), (.3, -.27, -.4)], .017, (.02, .1, .34), ribs=70, sides=16)
@@ -390,15 +416,15 @@ def orlan(m, band='red', poses=((0, 0), (0, 0)), legs=((58, 100, 20), (46, 104, 
     both = lambda *bands: [((s * x, y, z), (s * a, b, d), half, c) for s in (-1, 1) for x, y, z, a, b, d, half in bands]  # noqa: E731
     thigh = [(*b, .34) for b in both((.14, -.63, .07, 0, 1, -.35, .02))]
     with moved(m):
-        sewn('body.cloth', BONE, lambda p, n: on_body(p, n) if above(p) else on_leg(p, n), [*thigh, ((0, -.2, 0), (0, 1, 0), .018, c, .4)], legs=bend, cuts=HIPS)
+        sewn('body.cloth', BONE, lambda p, n: on_body(p, n) if above(p) else on_leg(p, n), [*thigh, ((0, -.2, 0), (0, 1, 0), .018, c, .4)], legs=bend, cuts=HIPS, without=1000)
         soles = [((s * .145, -1.345, .2), (0, 1, .04), .034, SOLE) for s in (-1, 1)]
         sewn('leg.cloth', BONE, on_leg, [*thigh, *both((.147, -.97, .16, 0, 1, .1, .02), (.145, -1.12, .13, 0, 1, .1, .012)), *soles], legs=bend), sewn('leg.band', BONE, on_leg, legs=bend)
 
-        def flag(sleeve):
-            patch([sleeve], frame((.48, .15, .13), (1, .42, .85), (0, 1, 0)), .095, .063, 'flag1')
+        def flag(cap, sleeve):
+            patch([cap], frame((.48, .15, .13), (1, .42, .85), (0, 1, 0)), .095, .063, 'flag1')
 
-        def badge(sleeve):
-            patch([sleeve], frame((-.5, .15, .09), (-1, .42, .6), (0, 1, 0)), .078, .078, 'badge0'), mirror(sleeve)
+        def badge(cap, sleeve):
+            patch([cap], frame((-.5, .15, .09), (-1, .42, .6), (0, 1, 0)), .078, .078, 'badge0'), mirror(sleeve)
         arms(poses, BONE, (.62, .64, .64), STEEL_BLUE, both((.452, -.045, .055, .3, -.65, .68, .016), (.457, -.115, .15, -.25, -.1, 1, .012)), flag, badge, (c, c))
         # The door on its back is the life support
         padded((.5, .82, .2), Matrix.Translation((0, .12, -.27)), BONE, .07, 'pack')
@@ -417,6 +443,8 @@ def orlan(m, band='red', poses=((0, 0), (0, 0)), legs=((58, 100, 20), (46, 104, 
             tube(frame((x, y, z), (x, .1, 1)), [(r * 1.3, .0), (r * 1.3, .012), (r, .016), (r, .05), (r * .7, .055), (.0, .055)], c_, 'metal' if c_ == 'steel' else 'paint', 22)
         hose([(-.16, .165, .18), (-.23, .1, .26), (-.27, -.08, .24), (-.2, -.26, .1)], .016, RED, ribs=60, sides=10)
         hose([(.2, .145, .17), (.27, .06, .25), (.29, -.1, .22), (.2, -.27, .1)], .016, BLUE, ribs=60, sides=10)
+        for s in (-1, 1):       # where the two go in at the waist
+            rod((s * .203, -.225, .13), (s * .197, -.285, .06), .026, 'steel', 'metal', 20)
         # A round helmet, fixed to the chest, with a second small window on top
         neck = frame((0, .33, -.01), (0, 1, .12), (0, 0, 1))
         tube(neck, [(.185, -.06), (.192, -.03), (.186, .0), (.172, .02), (.16, .025)], (.82, .8, .74), sides=48), ring(neck, .188, .008, c, 'paint', 48)
