@@ -54,7 +54,7 @@ export const POINTS: Point[] = [
   // Columbus
   { id: 'garden', name: 'Space garden', note: 'The first lettuce grown here was eaten on 10 August 2015, after 33 days under pink light.', at: spot('columbus', 2.675, 0.85, 0.2), from: ['columbus'] },
   { id: 'racks', name: 'Science racks', note: 'These study cells and small plants, how liquids behave, and the human body.', at: spot('columbus', 3.73, -0.98, 0.1), from: ['columbus'] },
-  { id: 'price', name: 'Price tag', note: 'This European laboratory cost €1.4 billion.', at: spot('columbus', 6.25, 0, 0.74), from: ['columbus'] },
+  { id: 'price', name: 'Price tag', note: 'This European laboratory cost €1.4 bn.', at: spot('columbus', 6.25, 0, 0.74), from: ['columbus'] },
 
   // Kibo
   { id: 'size', name: 'Biggest room', note: 'At 11.19 m long, this Japanese laboratory is the largest single module on the station.', at: spot('kibo', 3.2, 0.98, 0.5), from: ['kibo'] },
@@ -85,7 +85,7 @@ export const POINTS: Point[] = [
   { id: 'lockers', name: 'Lockers', note: 'Today this is mostly a store room, with 16 fuel tanks fixed outside.', at: spot('zarya', 6.9, 0.9, 0.1), from: ['zarya'] },
   { id: 'first', name: 'First piece', note: 'The whole station started with this module, launched on 20 November 1998.', at: spot('zarya', 6.3, -0.9, -0.1), from: ['zarya'] },
   { id: 'machinery', name: 'Under the floor', note: 'The machinery runs beneath these boards. Six batteries here kept the young station alive.', at: spot('zarya', 4.6, 0.35, -1), from: ['zarya'] },
-  { id: 'money', name: 'Who paid', note: 'Russia built it, but the United States paid for it: 220 million dollars.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
+  { id: 'money', name: 'Who paid', note: 'Russia built it, but the United States paid for it and owns it.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
 
   // Zvezda
   { id: 'zvtable', name: 'First table', note: 'The first crews ate here. Everything needs velcro or a strap to stay put.', at: spot('zvezda', 4.72, -0.62, -0.18), from: ['zvezda'] },

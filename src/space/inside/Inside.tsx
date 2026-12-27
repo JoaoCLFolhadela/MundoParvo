@@ -1,5 +1,7 @@
 /** Inside the station: float from room to room, look around and ask what things are (see insideViewer.ts) */
 import { useEffect, useRef, useState } from 'react';
+import { convertText } from '../../data/money';
+import { useMoney } from '../../hooks/useCurrency';
 import { explorer, useExplorer } from '../../hooks/useExplorer';
 import { showInside } from './insideViewer';
 import { PLACES, POINTS, doors, type PlaceId } from './places';
@@ -28,6 +30,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const [waiting, setWaiting] = useState(false);
   const [map, setMap] = useState(() => window.matchMedia('(min-width: 900px)').matches);
   const found = useExplorer().found;
+  const money = useMoney();
   const [open, setOpen] = useState<string | null>(null);
   const [under, setUnder] = useState<string>();
   /** The hint goes once the visitor has looked around */
@@ -139,7 +142,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       {point && (
         <section className="inside-card" aria-live="polite">
           <h3>{point.name}</h3>
-          <p>{point.note}</p>
+          <p>{convertText(point.note, money)}</p>
         </section>
       )}
     </div>
