@@ -121,7 +121,7 @@ def cabin():
     m = wall('left', x, MIDZ)
     hole = loop_points([(-door, -.88, 0), (door, -.88, 0), (door, .88, 0), (-door, .88, 0)], .16, 6)
     hole = [(p.x, p.y) for p in hole]
-    plate(m, [(-.76, -TALL / 2), (.76, -TALL / 2), (.76, TALL / 2), (-.76, TALL / 2)], [hole], WALLC)
+    skin([square(m, (.76, TALL / 2), .02), square(m, (door, .88), .16)], WALLC)
     around = lambda g, z: [m @ Vector((p[0] * (1 + g / door), p[1] * (1 + g / .88), z)) for p in hole]
     skin([around(.04, .002), around(.034, .018), around(.008, .018), around(0, 0), around(0, -.06)], (.045, .045, .05))
     # The folding door, pushed to one side
@@ -140,7 +140,7 @@ def cabin():
     box((2 * half, y1 - y0 + .1, .02), (x, (y0 + y1) / 2, lo), GREEN, bevel=0), box((2 * half, y1 - y0 + .1, .02), (x, (y0 + y1) / 2, hi), 'cream', bevel=0)
     # Asleep standing: the bag is laced to the side wall
     b = frame((x + half - .1, (y0 + y1) / 2 + .02, -.14), (-1, 0, 0))
-    soft([((0, -.62, 0), (0, .5, 0), .2, .24), ((0, .62, .0), (.2, .14, .1))], (.05, .12, .3), .02, .024, 14, faces=5200, tight=7)
+    soft([((0, -.62, 0), (0, .5, 0), .2, .24), ((0, .62, .0), (.2, .14, .1))], (.05, .12, .3), .01, .024, 14, faces=4400, tight=5)
     made[-1].data.transform(b @ Matrix.Diagonal((1.25, 1, .48, 1)))
     soft([((0, .62, .06), (.17, .11, .05))], 'cloth', .012, .02, 3, faces=900)
     made[-1].data.transform(b)
@@ -381,6 +381,12 @@ def ball_():
     for s in (-1, 1):
         lamp(on_ball(12.7, math.pi / 2 + s * 1.0, .08), .3, .07, 5, (1, .99, .94), 'cream')
     lid(frame((11.6, .62, .42), (.35, -.8, -.45)), .34)
+    for x, a, b in ((12.75, .25, .55), (12.75, 2.6, 2.9), (11.45, -.9, -.6), (11.45, 3.75, 4.05)):
+        p, q = on_ball(x, a, 0), on_ball(x, b, 0)
+        rung(p.translation, q.translation, on_ball(x, (a + b) / 2, 0).to_3x3() @ Vector((0, 0, 1)), out=.08)
+    for x, t, name in ((12.45, .55, 'list0'), (12.4, 2.6, 'badge1'), (11.9, 1.0, 'badge3'), (11.95, 2.1, 'list3'), (12.35, -.75, 'badge0')):
+        card(on_ball(x, t, .02), .17, .22 if name[0] == 'l' else .17, name)
+    bag((.34, .3, .2), on_ball(11.7, -1.15, .1), 'cloth'), bag((.3, .3, .18), on_ball(11.75, 4.35, .1), (.03, .12, .42), straps=False)
     duct([(9.3, .8, -.98), (10.0, .82, -.9), (10.25, .5, -.35), (10.35, .22, -.1), (10.8, .2, -.12), (11.5, .28, -.2), (12.2, .3, -.16), (12.8, .2, -.12), (13.2, .2, -.12)], .058, (.6, .6, .57), 24, clips=(1, 5))
 
 

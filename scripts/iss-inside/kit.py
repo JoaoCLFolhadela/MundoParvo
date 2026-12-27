@@ -133,10 +133,10 @@ def hose(points, r, colour, ribs=0, sides=8, steps=10):
 
 def card(m, w, h, name, part=(0, 0, 1, 1), turns=0, group='faces', lift=0.):
     """A painted face, w by h metres, facing the z of `m`"""
+    if name in atlas.SCREEN:
+        name, (a, b, c, d) = atlas.SCREEN[name]
+        part = (a + (c - a) * part[0], b + (d - b) * part[1], a + (c - a) * part[2], b + (d - b) * part[3])
     u0, v0, u1, v1 = atlas.cell(name, part)
-    if name in atlas.SCREEN and part == (0, 0, 1, 1):
-        u0, v0, u1, v1 = atlas.cell(*atlas.SCREEN[name])
-        name = atlas.SCREEN[name][0]
     bm = bmesh.new()
     vs = [bm.verts.new((x * w / 2, y * h / 2, lift)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     face = bm.faces.new(vs)

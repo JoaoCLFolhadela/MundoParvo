@@ -131,12 +131,12 @@ def globe(centre, r, ways, colour, keep=None, sides=72):
         rim_ = []
         for k in range(n):
             t = 2 * math.pi * k / n
-            q = m @ Vector((.66 * math.cos(t), .66 * math.sin(t), 0)) - c
+            q = m @ Vector((.75 * math.cos(t), .75 * math.sin(t), 0)) - c
             along = q.dot(d)
             side = (q - d * along).length
-            rim_.append(q - d * along + d * math.sqrt(max(.01, (r + .006) ** 2 - side ** 2)) + c)
+            rim_.append(q - d * along + d * math.sqrt(max(.01, (r - .006) ** 2 - side ** 2)) + c)
         around = lambda a, z: [m @ Vector((a * math.cos(2 * math.pi * k / n), a * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
-        skin([rim_, around(.56, .02), around(.5, .004), around(.42, .004)], colour, smooth=True)
+        skin([rim_, around(.58, .03), around(.5, .004), around(.42, .004)], colour, smooth=True)
         roundway(m, .41, .4)
         out.append(m)
     return out
