@@ -126,7 +126,7 @@ def ball_wall():
         for j in range(n):
             quad = (one[j], one[(j + 1) % n], two[(j + 1) % n], two[j])
             mid = sum((v.co for v in quad), Vector()) / 4
-            if mid.z < 0 and math.hypot(mid.x - 11.76, mid.y) < .5:
+            if mid.z < 0 and math.hypot(mid.x - 11.76, mid.y) < .59:
                 continue
             bm.faces.new(quad)
     finish(bm, 'jade', smooth=True)
@@ -136,10 +136,10 @@ def ball_wall():
     neighbour(at(m, 0, 0, -.4), .3)
     # Down to Rassvet
     d = frame((11.76, 0, -1.0), (0, 0, 1), (1, 0, 0))
-    tube(d, [(.62, .16), (.56, .03), (.5, .0), (.41, .0)], 'jade', sides=48)
+    tube(d, [(.64, -.3), (.64, .15), (.62, .16), (.56, .03), (.5, .0), (.41, .0)], 'jade', sides=48)
     roundway(d, .41, .4)
     neighbour(at(d, 0, 0, -.35), .3)
-    card(frame((11.76 - .62, 0, -.86), (.5, 0, 1), (1, 0, 0)), .34, .085, 'РАССВЕТ')
+    card(frame((11.76 - .652, 0, -.92), (-1, 0, .12)), .34, .085, 'РАССВЕТ')
     card(at(m, .0, .54, .03), .3, .075, 'ВЫХОД')
     # The yellow rail round the way ahead, on its brackets
     ring(at(m, 0, 0, .3), .88, .017, 'yellow', 'paint', 64)
@@ -239,5 +239,5 @@ def build():
     corridor(), under_the_floor(), ends(), stores()
 
 
-LOOKS = {'a': ((8.4, 0, .12), (0, 0, -.05)), 'b': ((10.2, 0, .1), (13, 0, -.05)), 'c': ((1.2, 0, .2), (12, 0, -.1)), 'd': ((5.6, -.1, .3), (4.5, .3, -1.2))}
+LOOKS = {'a': ((8.4, 0, .12), (0, 0, -.05)), 'b': ((10.2, 0, .1), (13, 0, -.05)), 'c': ((1.2, 0, .2), (12, 0, -.1)), 'd': ((5.6, -.1, .3), (4.5, .3, -1.2)), 'e': ((10.6, 0, .3), (11.9, 0, -1.0))}
 OPTIONS = {}

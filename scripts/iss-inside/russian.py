@@ -18,7 +18,8 @@ def roundway(m, r=.41, depth=.5, colour='ivory', lining='ivory', bolts=16, seal=
     tube(m, [(r + .085, 0), (r + .085, .018), (r + .05, .03), (r + .012, .03), (r, .018), (r, -.05)], 'steel', 'metal', 48, False)
     if seal:
         ring(at(m, 0, 0, .031), r + .03, .007, 'black', 'paint', 48)
-    tube(m, [(r, -.05), (r, -depth)], lining, sides=48)
+    # A little wider further in, where it overlaps the lining of the room beyond: the two may not share a surface
+    tube(m, [(r, -.05), (r + .012, -depth)], lining, sides=48)
     for k in range(bolts):
         p = spin(m, 2 * math.pi * k / bolts, r + .068, .015)
         rod(p.translation, p @ Vector((0, 0, .02)), .011, 'steel', 'metal', 8)
