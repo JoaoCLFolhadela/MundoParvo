@@ -17,6 +17,8 @@ def collar():
     m = frame((.42, 0, 0), (-1, 0, 0))
     hole = .5
     tube(frame((-.02, 0, 0), (1, 0, 0)), [(.8, 0), (.96, .06), (.98, .3), (.94, .42)], 'cloth', sides=48)
+    near = frame((-.02, 0, 0), (1, 0, 0))
+    skin([[near @ Vector((.82 * math.cos(t), .82 * math.sin(t), 0)) for t in (-3 * math.pi / 4 + 2 * math.pi * k / 28 for k in range(28))], square(near, hole, .22, 0), square(near, hole, .22, -.06)], 'cloth')
     rows = [square(m, .72, .5, -.02), square(m, .7, .48, .03), square(m, hole + .05, .24, .05), square(m, hole + .03, .23, .062), square(m, hole, .22, .05), square(m, hole, .22, -.12)]
     skin(rows, 'steel', 'metal')
     skin([[m @ Vector((.96 * math.cos(t), .96 * math.sin(t), -.03)) for t in (-3 * math.pi / 4 + 2 * math.pi * k / 28 for k in range(28))], square(m, .72, .5, -.02)], 'cloth')
