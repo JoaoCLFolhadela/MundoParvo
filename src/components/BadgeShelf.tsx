@@ -10,12 +10,13 @@ const number = (n: number) => n.toLocaleString('en-GB');
 function BadgeCard({ badge, onClose }: { badge: Badge; onClose: () => void }) {
   const got = badge.level > 0;
   const hidden = badge.secret && !got;
-  const { have, steps, level } = badge;
-  const goal = steps[level];
+  const { have, steps, level, crown } = badge;
+  // After the last counted step comes Laureatus, if the badge has one
+  const next = steps[level] !== undefined ? { have, need: steps[level], of: '' } : crown && !crown.held ? crown : undefined;
   // What comes next: a count towards it, or for a single feat whether it is done
   const status = steps.length === 1 ? (got ? 'Earned' : 'Not yet')
-    : goal === undefined ? 'The highest step'
-    : `${number(have)} of ${number(goal)}${level ? ` for ${METALS[level].toLowerCase()}` : ''}`;
+    : !next ? 'The highest step'
+    : `${number(next.have)} of ${number(next.need)}${next.of ? ` ${next.of}` : ''}${level ? ` for ${METALS[level].toLowerCase()}` : ''}`;
   // Escape closes the card alone, not the window under it
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

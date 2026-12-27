@@ -510,3 +510,11 @@ export function faithPinLabel(l: Landmark) {
 }
 
 export const LANDMARKS: Landmark[] = [...PLACES, ...BATTLES];
+
+/** Some names are shared (several Presidential Palaces), so those are told apart by place */
+const sharedNames = new Set(LANDMARKS.map((l) => `${l.kind}:${l.name}`).filter((key, i, all) => all.indexOf(key) !== i));
+/** What a landmark's pin is remembered by once read */
+export const pinKey = (l: Landmark) => {
+  const key = `${l.kind}:${l.name}`;
+  return sharedNames.has(key) ? `${key}:${l.where}` : key;
+};

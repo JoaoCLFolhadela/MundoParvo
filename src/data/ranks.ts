@@ -7,7 +7,7 @@ import { MODULE_IDS, SPACE_LAYERS, SPACE_TABS, THING_IDS, VIEWS, WORLD_IDS } fro
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
  * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const POINTS = { country: 20, tab: 16, layer: 10, fact: 8, day: 10, pin: 1, view: 20, world: 20, thing: 10, module: 5, fall: 50, ending: 300 };
+export const POINTS = { country: 20, tab: 16, layer: 10, fact: 8, day: 10, pin: 1, miss: 1, view: 20, world: 20, thing: 10, module: 5, fall: 50, ending: 300 };
 /** What a quiz answer is worth: easy, medium, hard */
 export const WORTH = [5, 10, 20] as const;
 /** Answers won before questions had levels were all worth this, and still are */
@@ -57,6 +57,8 @@ export interface Progress {
   space: boolean;
   found: string[];
   pins: string[];
+  /** Quiz answers got wrong or left to run out */
+  misses: number;
 }
 
 /** Every map layer and set of pins that can be tried (the plain political map is free) */
@@ -108,8 +110,9 @@ export function standing(p: Progress) {
     (space.ending ? POINTS.ending : 0) +
     p.factDays.length * POINTS.day +
     p.correct.reduce((sum, id) => sum + (p.worth[id] ?? FLAT), 0) +
-    // A bonus on top: pins are left out of the whole, so they never raise the marks
-    p.pins.length * POINTS.pin;
+    // Bonuses on top: pins and wrong answers are left out of the whole, so they never raise the marks
+    p.pins.length * POINTS.pin +
+    p.misses * POINTS.miss;
   const out = VIEWS * POINTS.view + WORLD_IDS.length * POINTS.world + THING_IDS.length * POINTS.thing + SPACE_TABS.length * POINTS.tab + MODULE_IDS.length * POINTS.module;
   const whole = (lands * (POINTS.country + TABS_PER_COUNTRY * POINTS.tab + POINTS.fact) + LAYERS.size * POINTS.layer + out) / EXPLORE_SHARE;
   // Round hundreds read better than exact shares
@@ -123,5 +126,5 @@ export function standing(p: Progress) {
   const next = RANKS[index + 1] ? { ...RANKS[index + 1], mark: marks[index + 1] } : undefined;
   /** How far from the last rank's mark to the next one's, 0–1 */
   const progress = next ? Math.min(1, Math.max(0, (points - marks[index]) / (next.mark - marks[index]))) : 1;
-  return { points, marks, progress, done: { ...done, explored, quiz: p.correct.length, pins: p.pins.length, space }, index, rank: RANKS[index], next, gated };
+  return { points, marks, progress, done: { ...done, explored, quiz: p.correct.length, pins: p.pins.length, misses: p.misses, space }, index, rank: RANKS[index], next, gated };
 }

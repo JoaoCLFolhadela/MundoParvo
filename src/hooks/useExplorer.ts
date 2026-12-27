@@ -33,10 +33,14 @@ export interface ExplorerState {
   feats: Record<string, number>;
   /** Quiz rounds finished without a right answer */
   blanks: number;
+  /** Quiz answers got wrong or left to run out, all told */
+  misses: number;
   /** What each perfect quiz round was worth, in the order they were won */
   perfects: number[];
   /** Map pins whose card has been read, as kind:name */
   pins: string[];
+  /** Badge sets finished, by id: they keep ornate gold when more is added */
+  full: string[];
   /** How many times the trends window was opened */
   trends: number;
   mode: Mode;
@@ -50,7 +54,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -114,6 +118,9 @@ export const explorer = {
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
   },
+  recordMiss() {
+    set({ misses: state.misses + 1 });
+  },
   recordBlank() {
     set({ blanks: state.blanks + 1 });
   },
@@ -122,6 +129,10 @@ export const explorer = {
   },
   recordPin(key: string) {
     if (!state.pins.includes(key)) set({ pins: [...state.pins, key] });
+  },
+  recordFull(ids: string[]) {
+    const fresh = ids.filter((id) => !state.full.includes(id));
+    if (fresh.length) set({ full: [...state.full, ...fresh] });
   },
   recordSpace() {
     if (!state.space) set({ space: true });
@@ -157,13 +168,17 @@ export function useExplorer(): ExplorerState {
 
 export const useGodMode = () => useExplorer().mode === 'god';
 
-/** How long a pin's card must stay open to count, so a mouse sweeping the map earns nothing */
+/** How long a hover card must stay open to count, so a mouse sweeping the map earns nothing */
 const READ_MS = 2000;
 
-/** Counts a pin as read once its card has been up long enough */
-export function usePinRead(key: string) {
+/** Counts a pin as read: at once when it was pressed, after a moment when only hovered */
+export function usePinRead(key: string, pressed: boolean) {
   useEffect(() => {
+    if (pressed) {
+      explorer.recordPin(key);
+      return;
+    }
     const t = setTimeout(() => explorer.recordPin(key), READ_MS);
     return () => clearTimeout(t);
-  }, [key]);
+  }, [key, pressed]);
 }
