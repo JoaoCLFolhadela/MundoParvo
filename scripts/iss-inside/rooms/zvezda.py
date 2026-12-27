@@ -77,8 +77,8 @@ def floor_and_ceiling():
 def walls():
     # The wide part, left then right, leaving the cabin's door out
     door = .42
-    for x, wide, name in ((1.4, 1.08, 'cabin'), (3.62, .96, 'switches'), (4.58, .96, 'cabin'), (5.39, .66, 'switches')):
-        panel('left', x, wide, name)
+    for x, wide, name in ((1.4, 1.08, 'cabin'), (3.94, .96, 'switches'), (4.9, .96, 'cabin'), (5.55, .34, None)):
+        panel('left', x, wide, name) if name else card(wall('left', x, MIDZ), wide - .008, TALL - .01, 'ivory2')
     for x, wide, name in ((1.4, 1.08, 'switches'), (2.7, 1.52, None), (3.94, .96, 'cabin'), (4.9, .96, 'switches'), (5.55, .34, None)):
         if name:
             panel('right', x, wide, name)
@@ -102,9 +102,7 @@ def walls():
         box((NARROW - STEP + .2, .04, TALL + .2), Matrix.Translation(((STEP + NARROW) / 2, s * ((WIDE + SLIM) / 2 + .06), MIDZ)) @ Matrix.Rotation(-s * math.atan2(WIDE - SLIM, NARROW - STEP), 4, 'Z'), 'dark', bevel=0)
         # Upright rails of aluminium with their clamps
         side = 'left' if s > 0 else 'right'
-        for x in (3.14, 4.1, 5.06, 6.52, 7.46, 8.42, 9.38):
-            if s < 0 and x < 3.3:
-                continue
+        for x in (3.46, 4.42, 5.38, 6.52, 7.46, 8.42, 9.38):
             m = wall(side, x, MIDZ, .02)
             box((.035, TALL - .1, .035), m, 'steel', 'metal', bevel=.005)
             for z in (-.7, -.1, .5):
@@ -356,7 +354,7 @@ def command_post():
 def ball_():
     """The transfer compartment: ahead is Zarya, above Poisk, below Nauka"""
     ways = globe((BALL, 0, 0), R, (((BALL, 0, 0), (1, 0, 0), .93), ((12.31, 0, 0), (0, 0, 1), .95), ((12.35, 0, 0), (0, 0, -1), .99)), (.52, .54, .38),
-                 keep=lambda q: q.x > 11.05)
+                 start=11.05)
     a = frame((11.04, 0, .08), (1, 0, 0))
     roundway(a, .41, .1)
     for k, (m, word) in enumerate(zip(ways, ('ЗАРЯ', 'ПОИСК', 'НАУКА'))):

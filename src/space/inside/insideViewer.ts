@@ -9,7 +9,7 @@ import { earthView } from './earthView'
 import { LAP, START, SUN, axes, below } from './lap'
 import { PUNCH } from './punch'
 import { PLACES, POINTS, doors, route, type PlaceId } from './places'
-import { HATCHES, ROOMS, STATION, seenFrom, spot, way, type RoomId, type Spot } from './rooms'
+import { HATCHES, ROOMS, STATION, WINDOWS, seenFrom, spot, way, type RoomId, type Spot } from './rooms'
 
 const BASE = import.meta.env.BASE_URL
 /** The strength of light that is white in the painted light pictures (scripts/iss-inside/pack.py) */
@@ -20,9 +20,8 @@ const CLOSE = 24
 const PACE = 2.1
 /** How many rooms are kept: the ones least lately seen go first */
 const KEEP = 9
-
-/** Rooms with a window: they have a picture of the daylight too, and the rest of the station is drawn outside */
-const WINDOWED: RoomId[] = ['tranquility', 'destiny', 'kibo', 'zvezda', 'nauka', 'poisk']
+/** Metres behind a window within which our own model still shows, such as the Cupola's shutters */
+const NEAR = 1.2
 
 const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10)
 
@@ -113,7 +112,7 @@ export interface InsideEvents {
 }
 
 export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: InsideEvents) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.toneMapping = THREE.AgXToneMapping
   renderer.toneMappingExposure = 1.35
@@ -125,6 +124,25 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   const camera = new THREE.PerspectiveCamera(WIDE, 1, 0.03, 200)
   const earth = earthView(() => {})
   scene.add(earth.sheet)
+
+  // What is outside is drawn through the windows only, so that no hull has to be cut away where our rooms are. Each
+  // pane marks what shows through it (1), and where nothing of ours is close behind it (2) the picture starts afresh
+  const outsideOnly = (m: THREE.Material) => Object.assign(m, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc })
+  outsideOnly(earth.sheet.material)
+  const unseen = { colorWrite: false, depthWrite: false, stencilWrite: true, stencilZPass: THREE.ReplaceStencilOp, side: THREE.DoubleSide }
+  const pane = new THREE.MeshBasicMaterial({ ...unseen, stencilRef: 1 })
+  const beyond = new THREE.ShaderMaterial({
+    ...unseen, stencilRef: 2, stencilFuncMask: 1, stencilFunc: THREE.NotEqualStencilFunc,
+    vertexShader: `void main() { vec3 to = position - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(position + normalize(to) * ${NEAR.toFixed(1)}, 1.); }`,
+    fragmentShader: 'void main() { gl_FragColor = vec4(1.); }',
+  })
+  const afresh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    depthFunc: THREE.AlwaysDepth, stencilWrite: true, stencilRef: 2, stencilFunc: THREE.EqualStencilFunc,
+    vertexShader: 'void main() { gl_Position = vec4(position.xy, 1., 1.); }', fragmentShader: 'void main() { gl_FragColor = vec4(0., 0., 0., 1.); }',
+  }))
+  afresh.frustumCulled = false
+  afresh.renderOrder = 3
+  scene.add(afresh)
 
   // Outside, the Sun and the Earth's glow light the rest of the station
   const sun = new THREE.DirectionalLight(0xfff4e4, 3.4)
@@ -157,7 +175,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     uniform.value = await picture(`sheet-${name}${small ? '-small' : ''}`, true)
   }
 
-  interface Loaded { group: THREE.Group; shiny: THREE.Object3D[]; pictures: THREE.Texture[]; seen: number }
+  interface Loaded { group: THREE.Group; shiny: THREE.Object3D[]; panes: THREE.Mesh[]; pictures: THREE.Texture[]; seen: number }
   const rooms = new Map<RoomId, Loaded>()
   const coming = new Map<RoomId, Promise<void>>()
 
@@ -180,10 +198,29 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     })
   }
 
+  /** The panes of a room's windows, picked out of all its glass */
+  const windowsOf = (id: RoomId, glass: THREE.Mesh | undefined): THREE.Mesh[] => {
+    if (!glass || !WINDOWS[id]) return []
+    const flat = glass.geometry.index ? glass.geometry.toNonIndexed() : glass.geometry
+    const from = flat.getAttribute('position')
+    const kept: number[] = []
+    const corners = [0, 1, 2].map(() => new THREE.Vector3())
+    for (let k = 0; k < from.count; k += 3) {
+      corners.forEach((c, i) => c.fromBufferAttribute(from, k + i).applyMatrix4(glass.matrixWorld))
+      if (WINDOWS[id].some(([at, r]) => corners.every((c) => c.distanceTo(w.set(...spot(id, ...at))) < r))) corners.forEach((c) => kept.push(...c))
+    }
+    const shape = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(kept, 3))
+    return [pane, beyond].map((material, k) => {
+      const mesh = new THREE.Mesh(shape, material)
+      mesh.renderOrder = 1 + k
+      return mesh
+    })
+  }
+
   const fetchRoom = async (id: RoomId) => {
     const [model, lamps, daylight] = await Promise.all([
       new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${BASE}space/inside/${id}.glb`),
-      picture(`${id}-lamps`), WINDOWED.includes(id) ? picture(`${id}-earth`) : none,
+      picture(`${id}-lamps`), WINDOWS[id] ? picture(`${id}-earth`) : none,
     ])
     // The loader hangs a mesh's name on its node
     const meshes: THREE.Mesh[] = []
@@ -196,8 +233,11 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     if (gone) return
     for (const t of [lamps, daylight]) renderer.initTexture(t)
     model.scene.visible = false
+    model.scene.updateMatrixWorld(true)
+    const panes = windowsOf(id, meshes.find((m) => m.name === 'glass'))
+    if (panes.length) model.scene.add(...panes)
     scene.add(model.scene)
-    rooms.set(id, { group: model.scene, shiny: meshes.filter((m) => /^(metal|glass)/.test(m.name)), pictures: [lamps, daylight], seen: 0 })
+    rooms.set(id, { group: model.scene, shiny: meshes.filter((m) => /^(metal|glass)/.test(m.name)), panes, pictures: [lamps, daylight], seen: 0 })
     show()
   }
   const ensure = (ids: Iterable<RoomId>) => Promise.all([...ids].filter((id) => !rooms.has(id)).map((id) => {
@@ -211,7 +251,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     group.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return
       o.geometry.dispose()
-      ;(o.material as THREE.Material).dispose()
+      if (o.material !== pane && o.material !== beyond) (o.material as THREE.Material).dispose()
     })
     for (const t of pictures) if (t !== none) t.dispose()
   }
@@ -239,20 +279,19 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   const want = (ids: RoomId[]) => {
     wanted = new Set(ids.flatMap((id) => [...seenFrom(id)]))
     show()
-    const windows = [...wanted].some((id) => WINDOWED.includes(id))
-    earth.sheet.visible = windows
+    const windows = [...wanted].some((id) => WINDOWS[id])
+    earth.sheet.visible = afresh.visible = windows
+    cuts.forEach((c) => c.at.setW(wanted.has(c.id) ? c.r : 0))
     if (windows) outside().catch(() => {})
     if (station) station.visible = windows
     const spare = [...rooms.entries()].filter(([id]) => !wanted.has(id)).sort((a, b) => a[1].seen - b[1].seen)
     while (rooms.size > KEEP && spare.length) drop(spare.shift()![0])
   }
 
-  /** NASA's model, seen through the glass. Where our rooms are, and round the Cupola, it is cut away */
+  /** NASA's model, seen through the windows. Round those of the rooms that are drawn, its hull is cut open */
   let station: THREE.Object3D | null = null
   let asked = false
-  const hollows = Object.values(ROOMS).flatMap((r) => r.hollow)
-  const corner = (k: 0 | 1) => hollows.map((h) => new THREE.Vector3(...h[k]).add(new THREE.Vector3(...STATION)))
-  const [low, high] = [corner(0), corner(1)]
+  const cuts = (Object.keys(WINDOWS) as RoomId[]).flatMap((id) => WINDOWS[id]!.map(([at, r]) => ({ id, r, at: new THREE.Vector4(...spot(id, ...at), 0) })))
   const outside = async () => {
     if (asked) return
     asked = true
@@ -264,13 +303,13 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
       if (!(o instanceof THREE.Mesh)) return
       const m = o.material as THREE.MeshStandardMaterial
       m.metalness = Math.min(m.metalness, 0.35)
+      outsideOnly(m)
+      o.renderOrder = 4
       m.onBeforeCompile = (shader) => {
-        shader.uniforms.low = { value: low }
-        shader.uniforms.high = { value: high }
+        shader.uniforms.cuts = { value: cuts.map((c) => c.at) }
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 spot;').replace('#include <project_vertex>', '#include <project_vertex>\nspot = (modelMatrix * vec4(transformed, 1.)).xyz;')
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 spot;\nuniform vec3 low[${low.length}], high[${low.length}];`).replace('void main() {', `void main() {
-  if (spot.y < 0. && length(spot.xz - vec2(${PLACES.cupola.at[0].toFixed(2)}, 0.)) < 1.35) discard;
-  for (int k = 0; k < ${low.length}; k++) if (all(greaterThan(spot, low[k])) && all(lessThan(spot, high[k]))) discard;`)
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 spot;\nuniform vec4 cuts[${cuts.length}];`).replace('void main() {', `void main() {
+  for (int k = 0; k < ${cuts.length}; k++) if (distance(spot, cuts[k].xyz) < cuts[k].w) discard;`)
       }
     })
     station = model
@@ -318,17 +357,16 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   }
 
   const reflect = () => {
-    const shiny = [...rooms.values()].filter((r) => r.group.visible).flatMap((r) => r.shiny)
-    for (const o of shiny) o.visible = false
+    const drawn = [...rooms.values()].filter((r) => r.group.visible)
+    // The outside needs the windows' marks, which this picture has no room for
+    const hidden = [earth.sheet, afresh, station, ...drawn.flatMap((r) => [...r.shiny, ...r.panes])].filter((o) => o?.visible) as THREE.Object3D[]
+    for (const o of hidden) o.visible = false
     mirror.position.copy(eye)
     const tone = renderer.toneMapping
     renderer.toneMapping = THREE.NoToneMapping
-    const sky = earth.sheet.visible
-    earth.sheet.visible = false
     mirror.update(renderer, scene)
-    earth.sheet.visible = sky
     renderer.toneMapping = tone
-    for (const o of shiny) o.visible = true
+    for (const o of hidden) o.visible = true
   }
 
   const go = async (to: PlaceId, back = false) => {
@@ -513,7 +551,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   let passing: RoomId | undefined
   const nearest = () => (Object.keys(ROOMS) as RoomId[]).find((id) => {
     const p = v.copy(eye).sub(w.set(...STATION))
-    const [lo, hi] = ROOMS[id].hollow[0]
+    const [lo, hi] = ROOMS[id].box
     return p.x > lo[0] && p.y > lo[1] && p.z > lo[2] && p.x < hi[0] && p.y < hi[1] && p.z < hi[2]
   })
   let phase = START

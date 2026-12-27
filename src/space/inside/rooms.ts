@@ -13,8 +13,8 @@ interface Room {
   origin: Spot
   ahead: Spot
   up: Spot
-  /** What is inside its walls, on NASA's model, so that the model's own hull is left out there: two corners */
-  hollow: [Spot, Spot][]
+  /** The box its walls stand in, on NASA's model: two corners */
+  box: [Spot, Spot]
 }
 
 const UP: Spot = [0, 1, 0]
@@ -22,21 +22,21 @@ const FORE: Spot = [0, 0, 1]
 const DOWN: Spot = [0, -1, 0]
 
 export const ROOMS: Record<RoomId, Room> = {
-  tranquility: { part: 'Tranquility', origin: [2.34, 1.86, -4.45], ahead: [1, 0, 0], up: UP, hollow: [[[-0.46, 0.31, -6.4], [9.54, 3.36, -2.5]]] },
-  unity: { part: 'Unity', origin: [0, 1.86, -8], ahead: FORE, up: UP, hollow: [[[-1.55, 0.31, -10.2], [1.55, 3.41, -2.4]]] },
-  destiny: { part: 'Destiny', origin: [0, 1.86, -2.45], ahead: FORE, up: UP, hollow: [[[-1.55, 0.31, -2.6], [1.55, 3.41, 6.8]], [[-0.6, -0.9, 2], [0.6, 0.4, 3.2]]] },
-  harmony: { part: 'Harmony', origin: [0, 1.86, 6.6], ahead: FORE, up: UP, hollow: [[[-1.55, 0.31, 6.4], [1.55, 3.41, 13.4]]] },
-  columbus: { part: 'Columbus', origin: [-2.15, 1.86, 10.95], ahead: [-1, 0, 0], up: UP, hollow: [[[-9, 0.31, 9.4], [-1.5, 3.41, 12.5]]] },
-  kibo: { part: 'Kibo', origin: [2.15, 1.86, 10.95], ahead: [1, 0, 0], up: UP, hollow: [[[1.5, 0.31, 9.4], [13.62, 3.41, 12.5]]] },
-  quest: { part: 'Quest', origin: [-2.1, 1.86, -4.45], ahead: [-1, 0, 0], up: UP, hollow: [[[-8, 0.31, -6], [-1.5, 3.41, -2.9]]] },
-  leonardo: { part: 'Leonardo', origin: [6.64, 1.86, -2.35], ahead: FORE, up: UP, hollow: [[[5.1, 0.31, -2.6], [8.2, 3.41, 4]]] },
-  beam: { part: 'BEAM', origin: [6.64, 1.86, -6.55], ahead: [0, 0, -1], up: UP, hollow: [[[5.1, 0.31, -10], [8.2, 3.41, -6.3]]] },
-  zarya: { part: 'Zarya', origin: [0, 2.55, -22.9], ahead: FORE, up: UP, hollow: [[[-1.45, 1.1, -23], [1.45, 4, -10]]] },
-  zvezda: { part: 'Zvezda', origin: [0, 2.57, -36], ahead: FORE, up: UP, hollow: [[[-1.45, 1.1, -36.3], [1.45, 4, -22.8]]] },
-  poisk: { part: 'Poisk', origin: [0, 3.55, -23.69], ahead: UP, up: FORE, hollow: [[[-0.8, 3.3, -24.5], [0.8, 7.6, -22.9]]] },
-  nauka: { part: 'Nauka', origin: [0, 1.55, -23.65], ahead: DOWN, up: FORE, hollow: [[[-1.4, -11.6, -25.1], [1.4, 1.7, -22.2]]] },
-  prichal: { part: 'Prichal', origin: [0, -11.6, -23.7], ahead: DOWN, up: FORE, hollow: [[[-1.2, -15, -24.9], [1.2, -11.4, -22.5]]] },
-  rassvet: { part: 'Rassvet', origin: [0, 1.5, -11.14], ahead: DOWN, up: FORE, hollow: [[[-0.85, -4.4, -12], [0.85, 1.6, -10.3]]] },
+  tranquility: { part: 'Tranquility', origin: [2.34, 1.86, -4.45], ahead: [1, 0, 0], up: UP, box: [[-0.46, 0.31, -6.4], [9.54, 3.36, -2.5]] },
+  unity: { part: 'Unity', origin: [0, 1.86, -8], ahead: FORE, up: UP, box: [[-1.55, 0.31, -10.2], [1.55, 3.41, -2.4]] },
+  destiny: { part: 'Destiny', origin: [0, 1.86, -2.45], ahead: FORE, up: UP, box: [[-1.55, 0.31, -2.6], [1.55, 3.41, 6.8]] },
+  harmony: { part: 'Harmony', origin: [0, 1.86, 6.6], ahead: FORE, up: UP, box: [[-1.55, 0.31, 6.4], [1.55, 3.41, 13.4]] },
+  columbus: { part: 'Columbus', origin: [-2.15, 1.86, 10.95], ahead: [-1, 0, 0], up: UP, box: [[-9, 0.31, 9.4], [-1.5, 3.41, 12.5]] },
+  kibo: { part: 'Kibo', origin: [2.15, 1.86, 10.95], ahead: [1, 0, 0], up: UP, box: [[1.5, 0.31, 9.4], [13.62, 3.41, 12.5]] },
+  quest: { part: 'Quest', origin: [-2.1, 1.86, -4.45], ahead: [-1, 0, 0], up: UP, box: [[-8, 0.31, -6], [-1.5, 3.41, -2.9]] },
+  leonardo: { part: 'Leonardo', origin: [6.64, 1.86, -2.35], ahead: FORE, up: UP, box: [[5.1, 0.31, -2.6], [8.2, 3.41, 4]] },
+  beam: { part: 'BEAM', origin: [6.64, 1.86, -6.55], ahead: [0, 0, -1], up: UP, box: [[5.1, 0.31, -10], [8.2, 3.41, -6.3]] },
+  zarya: { part: 'Zarya', origin: [0, 2.55, -22.9], ahead: FORE, up: UP, box: [[-1.45, 1.1, -23], [1.45, 4, -10]] },
+  zvezda: { part: 'Zvezda', origin: [0, 2.57, -36], ahead: FORE, up: UP, box: [[-1.45, 1.1, -36.3], [1.45, 4, -22.8]] },
+  poisk: { part: 'Poisk', origin: [0, 3.55, -23.69], ahead: UP, up: FORE, box: [[-0.8, 3.3, -24.5], [0.8, 7.6, -22.9]] },
+  nauka: { part: 'Nauka', origin: [0, 1.55, -23.65], ahead: DOWN, up: FORE, box: [[-1.4, -11.6, -25.1], [1.4, 1.7, -22.2]] },
+  prichal: { part: 'Prichal', origin: [0, -11.6, -23.7], ahead: DOWN, up: FORE, box: [[-1.2, -15, -24.9], [1.2, -11.4, -22.5]] },
+  rassvet: { part: 'Rassvet', origin: [0, 1.5, -11.14], ahead: DOWN, up: FORE, box: [[-0.85, -4.4, -12], [0.85, 1.6, -10.3]] },
 }
 
 /** NASA's model has its origin elsewhere: ours is on Tranquility's axis, at the hatch to Unity */
@@ -72,6 +72,16 @@ export const HATCHES: [RoomId, RoomId, Spot, Spot][] = [
   ['zarya', 'rassvet', [11.76, 0, -1.05], [0, 0, -1]],
   ['nauka', 'prichal', [13.15, 0, 0], [1, 0, 0]],
 ]
+
+/** The windows: the middle of the glass, in the room's own frame, and how far round it NASA's hull is cut open */
+export const WINDOWS: Partial<Record<RoomId, [Spot, number][]>> = {
+  tranquility: [[[4.3, 0, -2.35], 1.42]],
+  destiny: [[[5.045, 0, -2.15], 0.6]],
+  kibo: [[[10.6, -0.62, 0.6], 0.6], [[10.6, 0.62, 0.6], 0.6]],
+  zvezda: [[[2.7, 2.1, 0.22], 0.8], [[7.28, 0.1, -1.3], 0.7]],
+  nauka: [[[7.21, 1.2, 0.1], 0.9]],
+  poisk: [[[1.95, -1.05, 0], 0.6], [[1.95, 1.05, 0], 0.6]],
+}
 
 /** Rooms one can look straight through, end to end */
 const LINES: RoomId[][] = [

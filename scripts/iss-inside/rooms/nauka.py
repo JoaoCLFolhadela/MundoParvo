@@ -85,7 +85,7 @@ def corners():
     roundway(m, .41, .44)
     neighbour(at(m, 0, 0, -.38), .32), card(at(m, 0, .56, .012), .36, .09, 'ЗВЕЗДА')
     # The ball at the far end, with Prichal beyond
-    ways = globe((BALL, 0, 0), R, (((BALL, 0, 0), (1, 0, 0), .86),), (.62, .57, .42), keep=lambda q: q.x > BALL - .74)
+    ways = globe((BALL, 0, 0), R, (((BALL, 0, 0), (1, 0, 0), .86),), (.62, .57, .42), start=BALL - .64)
     neighbour(at(ways[0], 0, 0, -.35), .32), card(at(ways[0], 0, .55, .03), .32, .08, 'ПРИЧАЛ')
     rim_ = math.sqrt(R * R - .62 ** 2)
     wall_ = []
@@ -93,7 +93,7 @@ def corners():
         t = 2 * math.pi * k / n
         c, s = math.cos(t), math.sin(t)
         q = (W + .01) / max(abs(c), abs(s))
-        wall_.append((Vector((X1, -q * c, q * s)), Vector((BALL - .64, -rim_ * 1.01 * c, rim_ * 1.01 * s))))
+        wall_.append((Vector((X1, -q * c, q * s)), Vector((BALL - .64, -rim_ * .985 * c, rim_ * .985 * s))))
     skin([[a for a, _ in wall_], [b for _, b in wall_]], (.62, .57, .42), smooth=True)
 
     def on_ball(x, t, out):

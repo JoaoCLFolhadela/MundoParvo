@@ -103,26 +103,46 @@ def net(m, w, h, bulge=.09, cell=.075, colour='white'):
     hose([at_(*p) for p in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], .006, colour, sides=5, steps=6)
 
 
-def globe(centre, r, ways, colour, keep=None, sides=72):
+def globe(centre, r, ways, colour, start=None, sides=72):
     """A round room with ways out of it: each is (a spot on its axis, the way it leads, how far along the hatch stands).
-    Gives back a frame for each hatch, facing in"""
+    `start` leaves out what lies before that x. Gives back a frame for each hatch, facing in"""
     c = Vector(centre)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=sides, v_segments=sides // 2, radius=r, matrix=Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, 'Y'))
     axes = [(Vector(p), Vector(d).normalized(), dist) for p, d, dist in ways]
-    gone = []
+    wide = .75
+    mesh = bpy.data.meshes.new('globe')
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new('globe', mesh)
+    scene.collection.objects.link(obj)
+    drills = []
+    for p, d, _ in axes:
+        bm = bmesh.new()
+        m = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        m.translation = p + d * (r * .35 + 1)
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=wide, radius2=wide, depth=2, matrix=m)
+        drill = bpy.data.objects.new('drill', bpy.data.meshes.new('drill'))
+        bm.to_mesh(drill.data)
+        bm.free()
+        scene.collection.objects.link(drill)
+        cut = obj.modifiers.new('cut', 'BOOLEAN')
+        cut.operation, cut.object, cut.solver = 'DIFFERENCE', drill, 'EXACT'
+        drills.append(drill)
+    done = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    for o in (obj, *drills):
+        bpy.data.objects.remove(o)
+    bm = bmesh.new()
+    bm.from_mesh(done)
+    # Only the ball is wanted, not the walls of the holes
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if any((v.co - c).length < r - .012 for v in f.verts)], context='FACES')
+    if start is not None:
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(start, 0, 0), plane_no=(1, 0, 0), clear_inner=True)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
     for f in bm.faces:
-        q = f.calc_center_median()
-        for p, d, _ in axes:
-            if (q - p).dot(d) > 0 and ((q - p) - d * (q - p).dot(d)).length < .6:
-                gone.append(f)
-                break
-        else:
-            if keep and not keep(q):
-                gone.append(f)
-    bmesh.ops.delete(bm, geom=gone, context='FACES')
-    for f in bm.faces:
-        f.normal_flip()
+        if f.normal.dot(f.calc_center_median() - c) > 0:
+            f.normal_flip()
     finish(bm, colour, smooth=True)
     out = []
     for p, d, dist in axes:
@@ -131,10 +151,10 @@ def globe(centre, r, ways, colour, keep=None, sides=72):
         rim_ = []
         for k in range(n):
             t = 2 * math.pi * k / n
-            q = m @ Vector((.75 * math.cos(t), .75 * math.sin(t), 0)) - c
+            q = m @ Vector((wide * math.cos(t), wide * math.sin(t), 0)) - c
             along = q.dot(d)
             side = (q - d * along).length
-            rim_.append(q - d * along + d * math.sqrt(max(.01, (r - .006) ** 2 - side ** 2)) + c)
+            rim_.append(q - d * along + d * math.sqrt(max(.01, r ** 2 - side ** 2)) + c)
         around = lambda a, z: [m @ Vector((a * math.cos(2 * math.pi * k / n), a * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
         skin([rim_, around(.58, .03), around(.5, .004), around(.42, .004)], colour, smooth=True)
         roundway(m, .41, .4)

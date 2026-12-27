@@ -97,7 +97,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const point = POINTS.find((p) => p.id === open);
 
   return (
-    <div className={`inside${ready ? ' ready' : ''}`} role="dialog" aria-label="Inside the International Space Station">
+    <div className={`inside${ready ? ' ready' : ''}${point ? ' asked' : ''}`} role="dialog" aria-label="Inside the International Space Station">
       {failed ? <p className="iss-failed">This device can’t show the inside of the station.</p> : (
         <canvas ref={canvas} tabIndex={0} aria-label="Inside the station. Drag or use the arrow keys to look around" onPointerDown={() => { setTurned(true); setOpen(null); }} />
       )}
@@ -128,7 +128,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       {ready && (
         <div className="inside-plan">
           {map && <StationMap here={part} visited={(p) => found.includes(`module:${p}`)} onGo={(to) => { setTurned(true); setOpen(null); viewer.current?.go(to); if (!window.matchMedia('(min-width: 900px)').matches) setMap(false); }} />}
-          <button className="iss-btn" aria-expanded={map} onClick={() => setMap(!map)}>
+          <button className="iss-btn" aria-expanded={map} onClick={() => { setTurned(true); setMap(!map); }}>
             <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1v14M3 5h10M4 10h8" /></svg>{map ? 'Hide plan' : 'Plan'}
           </button>
         </div>

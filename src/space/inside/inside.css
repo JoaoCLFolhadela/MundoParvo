@@ -36,4 +36,6 @@
 .inside-map .here { cursor: default; }
 .inside-map .here rect { fill: var(--sp-cyan); stroke: #fff; }
 .inside-map :is([aria-label$='here'], .here) text { fill: var(--sp-cyan); }
+/* A phone has room for the plan or a note, not both */
+@media (max-width: 899px) { .inside.asked .inside-plan { display: none; } .inside-map { width: min(300px, calc(100vw - 50px)); max-height: calc(100dvh - 160px); box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .inside, .inside * { animation: none !important; transition: none !important; } }

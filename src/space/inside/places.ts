@@ -6,7 +6,7 @@ import { spot, way, type RoomId, type Spot } from './rooms'
 export type PlaceId =
   | 'hatch' | 'middle' | 'cupola' | 'glass'
   | 'unity' | 'destiny' | 'window' | 'harmony' | 'cabin' | 'columbus' | 'kibo' | 'airlock' | 'quest' | 'crewlock' | 'leonardo' | 'beam'
-  | 'zarya' | 'zvezda' | 'post' | 'bunk' | 'poisk' | 'rassvet' | 'nauka' | 'prichal'
+  | 'zarya' | 'zvezda' | 'post' | 'floor' | 'bunk' | 'poisk' | 'rassvet' | 'nauka' | 'pane' | 'prichal'
 
 interface Place {
   room: RoomId
@@ -46,17 +46,20 @@ export const PLACES: Record<PlaceId, Place> = {
   kibo: place('kibo', 'Kibo', [4.6, 0, 0.12], [1, 0, -0.03]),
   airlock: place('kibo', 'Kibo', [9.15, 0, 0.2], [1, 0, -0.02], { fixed: true, view: true, back: 'kibo', words: 'To the airlock' }),
   quest: place('quest', 'Quest', [1.5, 0, 0.1], [1, 0, 0]),
-  crewlock: place('quest', 'Quest', [4.6, 0, 0], [-1, 0, 0], { back: 'quest', words: 'Crew lock' }),
+  crewlock: place('quest', 'Quest', [4.05, 0, 0.05], [1, 0, -0.05], { back: 'quest', words: 'Crew lock' }),
   leonardo: place('leonardo', 'Leonardo', [1.6, 0, 0.1], [1, 0, 0]),
   beam: place('beam', 'BEAM', [1.3, 0, 0], [1, 0, 0]),
   zarya: place('zarya', 'Zarya', [8.4, 0, 0.12], [-1, 0, 0]),
   zvezda: place('zvezda', 'Zvezda', [5.0, 0, 0.15], [-1, 0, -0.05]),
   post: place('zvezda', 'Zvezda', [9.2, 0, 0.15], [1, 0, -0.2], { words: 'Command post' }),
-  bunk: place('zvezda', 'Zvezda', [2.7, 0.8, 0.15], [0, 1, 0], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
-  poisk: place('poisk', 'Poisk', [1.9, 0, 0], [1, 0, 0]),
-  rassvet: place('rassvet', 'Rassvet', [2.0, 0, 0], [1, 0, 0]),
+  bunk: place('zvezda', 'Zvezda', [2.7, 1.16, 0.2], [0, 1, 0], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
+  // On one's stomach over the big window in the floor
+  floor: place('zvezda', 'Zvezda', [7.28, 0.1, -0.62], [0, 0, -1], { up: [1, 0, 0], fixed: true, view: true, back: 'post', words: 'Window' }),
+  poisk: place('poisk', 'Poisk', [1.55, 0, 0], [1, 0, 0]),
+  rassvet: place('rassvet', 'Rassvet', [1.5, 0, 0], [1, 0, 0]),
   nauka: place('nauka', 'Nauka', [5.5, 0, 0.1], [1, 0, 0]),
-  prichal: place('prichal', 'Prichal', [1.8, 0, 0], [1, 0, 0]),
+  pane: place('nauka', 'Nauka', [7.21, 0.5, 0.12], [0, 1, 0], { fixed: true, view: true, back: 'nauka', words: 'Window' }),
+  prichal: place('prichal', 'Prichal', [1.5, 0, 0], [1, 0, 0]),
 }
 
 /** Two places and what to steer through between them. The first and last of these are also where the buttons hang */
@@ -84,11 +87,13 @@ export const LINKS: Link[] = [
   link('middle', 'leonardo', 'tranquility', [[4.05, -0.2, 0.1], [4.3, -0.8, 0], [4.3, -1.3, 0], [4.3, -2.1, 0]]),
   link('middle', 'beam', 'tranquility', [[4.05, 0.1, 0.1], [4.3, 0.8, 0], [4.3, 1.3, 0], [4.3, 2.1, 0]]),
   link('zarya', 'rassvet', 'zarya', [[11.0, 0, 0.05], [11.7, 0, -0.4], [11.76, 0, -1.05]]),
-  link('zvezda', 'bunk', 'zvezda', [[3.2, 0.2, 0.15]], [[2.7, 1.0, 0.15], [2.7, 0.5, 0.15]]),
-  link('zvezda', 'post', 'zvezda', []),
+  link('zvezda', 'bunk', 'zvezda', [[3.1, 0.2, 0.18], [2.74, 0.75, 0.2]], [[2.7, 1.2, 0.1], [2.7, 0.7, 0.15]]),
+  link('zvezda', 'post', 'zvezda', [[6.4, 0.15, 0.25], [8.3, 0.1, 0.4]], [[9.2, 0, 0.1], [5.0, 0, 0.1]]),
+  link('post', 'floor', 'zvezda', [[8.2, 0.3, 0.2]], [[7.28, 0.1, -0.95], [8.6, 0, 0.1]]),
   link('post', 'zarya', 'zvezda', [[10.9, 0, 0.05], [12.3, 0, 0], [13.1, 0, 0], [14.6, 0, 0.05]]),
   link('post', 'poisk', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, 0.1], [12.31, 0, 0.5], [12.31, 0, 0.98]]),
   link('post', 'nauka', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, -0.1], [12.35, 0, -0.5], [12.35, 0, -1.02], [12.35, 0, -2.6]]),
+  link('nauka', 'pane', 'nauka', [], [[7.21, 0.92, 0.12], [6.2, -0.1, 0.1]]),
   link('nauka', 'prichal', 'nauka', [[11.6, 0, 0], [13.15, 0, 0]]),
 ]
 
