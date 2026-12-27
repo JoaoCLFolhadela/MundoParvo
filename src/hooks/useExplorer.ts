@@ -112,9 +112,19 @@ export const explorer = {
     const day = new Date().toLocaleDateString('en-CA');
     if (!state.factDays.includes(day)) set({ factDays: [...state.factDays, day] });
   },
+  /**
+   * A right answer, returning what it earned. Each question counts once, except that one learnt from a
+   * mistake (missed, then answered right) counts double from then on.
+   */
   recordAnswer(question: string, worth: number) {
-    if (state.missed.includes(question)) set({ missed: state.missed.filter((q) => q !== question), learned: [...state.learned, question] });
-    if (!state.correct.includes(question)) set({ correct: [...state.correct, question], worth: { ...state.worth, [question]: worth } });
+    const learnt = state.missed.includes(question);
+    const won = state.correct.includes(question);
+    // Answers from before questions had levels have no worth of their own
+    const had = won ? state.worth[question] ?? 10 : 0;
+    const now = learnt ? 2 * worth : won ? had : worth;
+    if (learnt) set({ missed: state.missed.filter((q) => q !== question), learned: [...state.learned, question] });
+    if (!won || now !== had) set({ correct: won ? state.correct : [...state.correct, question], worth: { ...state.worth, [question]: now } });
+    return { earned: now - had, learnt };
   },
   recordAsked(question: string) {
     set({ asked: [...state.asked.filter((q) => q !== question), question] });

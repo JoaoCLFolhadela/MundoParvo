@@ -1838,6 +1838,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-end .quiz-pips { flex: none; margin: 1rem 2.5rem 0.9rem; }
 .quiz-end .quiz-pips i { height: 10px; }
 .quiz-end .quiz-says { margin: 0.1rem 0 0; font-size: 1.15rem; font-style: italic; }
+.quiz-learnt { margin: -0.4rem 0 0.6rem; font-style: italic; color: #6b2a1d; }
 .quiz-rise { margin: 0 0 0.6rem; font-weight: 700; color: #6b2a1d; }
 .quiz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.4rem; }
 .quiz-buttons.one { grid-template-columns: minmax(0, 14rem); justify-content: center; }
