@@ -136,5 +136,11 @@
   "author": "Nemiroff",
   "licence": "CC BY-SA 2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Nemiroff_Horilka.jpg"
+ },
+ "src/data/countries/france/dishes/boeuf-bourguignon.jpg": {
+  "file": "File:Beef bourguignon-01.jpg",
+  "author": "balise42",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_bourguignon-01.jpg"
  }
 }

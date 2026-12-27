@@ -45,7 +45,7 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Soupe à l’oignon gratinée', detail: 'Onions slowly browned in butter, simmered in beef stock and topped with a toasted slice of bread and melted Gruyère; the classic late-night soup of the old Paris market of Les Halles', image: soupe, imageCredit: 'Arnaud 25, CC BY-SA 4.0, via Wikimedia Commons' },
-      { course: 'main', name: 'Bœuf bourguignon', detail: 'Beef braised for hours in red Burgundy wine with bacon, pearl onions and mushrooms, served with potatoes or noodles; a pillar of regional home cooking', image: bourguignon, imageCredit: 'Arnaud 25, CC BY-SA 3.0' },
+      { course: 'main', name: 'Bœuf bourguignon', detail: 'Beef braised for hours in red Burgundy wine with bacon, pearl onions and mushrooms, served with potatoes or noodles; a pillar of regional home cooking', image: bourguignon, imageCredit: 'balise42, CC BY-SA 2.0' },
       { course: 'dessert', name: 'Crème brûlée', detail: 'A chilled vanilla custard under a thin crust of caramelised sugar, cracked with the spoon', image: brulee, imageCredit: 'Anagoria, CC BY 3.0, via Wikimedia Commons' },
     ],
     drinks: [
