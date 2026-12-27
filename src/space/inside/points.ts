@@ -136,5 +136,6 @@ export const INSIDE_SOURCES: [string, string][] = [
   ['Scientific American, lettuce in space', 'https://www.scientificamerican.com/article/astronauts-take-first-bites-of-lettuce-grown-in-space/'],
   ['Wikipedia, weight machine (ARED)', 'https://en.wikipedia.org/wiki/Advanced_Resistive_Exercise_Device'],
   ['Wikipedia, treadmill', 'https://en.wikipedia.org/wiki/Treadmill_with_Vibration_Isolation_Stabilization'],
+  ['NASA 3D Resources: American spacesuit, simplified', 'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Extravehicular%20Mobility%20Unit'],
   ['Inside view: our own model, after NASA photographs. Ground: NASA Blue Marble', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/'],
 ]

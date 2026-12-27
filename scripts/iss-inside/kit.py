@@ -939,7 +939,20 @@ def material(name):
 GLOW = 1.2
 
 
-def light_corners(o, which, samples=128):
+def under_cover(o, everything):
+    """Which corners of `o` have something else close over them nearly all round"""
+    ways = [Vector((math.cos(k * 2.4) * math.sqrt(1 - z * z), math.sin(k * 2.4) * math.sqrt(1 - z * z), z)) for k, z in enumerate(np.linspace(.12, .98, 14))]
+    hidden = np.zeros(len(o.data.vertices), bool)
+    for k, (v, normal) in enumerate(zip(o.data.vertices, o.data.vertex_normals)):
+        if normal.vector.length < .5:
+            continue
+        m = normal.vector.to_track_quat('Z', 'Y')
+        p = v.co + normal.vector * .002
+        hidden[k] = sum(everything.ray_cast(p, m @ w, .05)[0] is not None for w in ways) > 11
+    return hidden
+
+
+def light_corners(o, which, everything, samples=128):
     """Cloth has too many folds to be cut up and laid flat: its light is kept at its corners, and shows no seams"""
     mesh = o.data
     spare = mesh.color_attributes.new('bake', 'FLOAT_COLOR', 'POINT')
@@ -956,6 +969,17 @@ def light_corners(o, which, samples=128):
     mesh.color_attributes['bake'].data.foreach_get('color', light)
     mesh.edges.foreach_get('vertices', edges)
     light, (a, b) = light.reshape(n, 4)[:, :3], edges.reshape(-1, 2).T
+    # Where one layer dips under another its corners are in the dark: they take the light of those next to them instead
+    known = ~under_cover(o, everything)
+    for _ in range(40):
+        near, sure = np.zeros_like(light), np.zeros(n)
+        for one, two in ((a, b), (b, a)):
+            from_ = known[two]
+            np.add.at(near, one[from_], light[two[from_]]), np.add.at(sure, one[from_], 1)
+        new = ~known & (sure > 0)
+        if not new.any():
+            break
+        light[new], known = near[new] / sure[new, None], known | new
     count = np.maximum(1, np.bincount(a, minlength=n) + np.bincount(b, minlength=n))[:, None]
     for _ in range(3):      # the grain goes
         near = np.zeros_like(light)
@@ -1113,6 +1137,10 @@ def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=Non
     for o in bpy.context.selected_objects:
         o.select_set(False)
     fabric = meshes.pop('fabric', None)
+    if fabric:
+        solid = [fabric, *(o for name, o in meshes.items() if name != 'glass')]
+        first = np.cumsum([0, *(len(o.data.vertices) for o in solid)])
+        everything = BVHTree.FromPolygons([v.co.copy() for o in solid for v in o.data.vertices], [[int(k) + i for i in p.vertices] for k, o in zip(first, solid) for p in o.data.polygons])
     for o in meshes.values():
         o.data.uv_layers.new(name='Light')
         o.data.uv_layers.active = o.data.uv_layers['Light']
@@ -1134,7 +1162,7 @@ def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=Non
         image.filepath_raw, image.file_format = os.path.join(out, f'{which}.exr'), 'OPEN_EXR'
         image.save()
         if fabric:
-            light_corners(fabric, which)
+            light_corners(fabric, which, everything)
             fabric.select_set(False)
             for o in meshes.values():
                 o.select_set(True)

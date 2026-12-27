@@ -68,7 +68,7 @@ def arms(poses, colour, hands, bands=()):
         with moved(joint @ Matrix.Rotation(math.radians(down), 4, 'X') @ Matrix.Rotation(math.radians(-s * near), 4, 'Z') @ joint.inverted()):
             sewn('arm.cloth', colour, bands=[b for b in bands if side(Vector(b[0]))], keep=side), sewn('hand.cloth', hands, keep=side)
             cuff((s * .425, -.13, .262), (s * .41, -.135, .4), .074)
-        ball((s * .225, .165, -.035), .118, colour, 'fabric', (1, 1.05, 1.05), 32)      # behind the seam at the shoulder
+        ball((s * .25, .16, -.04), .125, colour, 'fabric', (.95, 1, 1.03), 32)      # behind the seam at the shoulder
 
 
 def emu(m, stripe=None, poses=((0, 0), (0, 0))):

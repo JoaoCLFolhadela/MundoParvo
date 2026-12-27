@@ -27,10 +27,11 @@ def part(lo, hi, n):
         return None
     if hi.y < -.47 and x > .02:
         return 'leg'
+    sleeve = max(hi.x, -lo.x) > .335        # what is nearer than that is the ring round the armhole, and stays where it is
     if x > .24 and hi.y < .3:
-        return 'hand' if hi.y < -.04 else 'arm'
+        return 'hand' if hi.y < -.04 else 'arm' if sleeve else 'body'
     if x > .13 and hi.y < .36 and lo.y > -.05 and hi.x - lo.x < .4 and lo.z < 0:
-        return 'arm'
+        return 'arm' if sleeve else 'body'
     if lo.y > .23:
         return 'head'
     return 'body' if n > 3500 and hi.y - lo.y > .5 else 'pack' if hi.z < 0 else 'chest'
