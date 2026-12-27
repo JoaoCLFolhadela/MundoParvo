@@ -2,6 +2,7 @@ import type { Culture } from '../../types';
 import { heritage } from './heritage';
 import { dress } from './dress';
 // Dish photos: Wikimedia Commons, credited in each dish's tooltip
+import kiluvoileib from './dishes/kiluvoileib.jpg';
 import mulgipuder from './dishes/mulgipuder.jpg';
 import kama from './dishes/kama.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
@@ -46,7 +47,7 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World (rank NOT read: Estonia is absent from ranks 1–72, the part that could be read, so 85 is an estimate; score 3.90 and 34th in Europe are from TasteAtlas’s map of European cuisines)', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Kiluvõileib', detail: 'Open sandwich of dark rye bread with a spiced sprat or Baltic herring fillet, egg and dill, eaten at parties and at the Tallinn Old Town café. A taste of the sea in every bite' },
+      { course: 'starter', name: 'Kiluvõileib', detail: 'Open sandwich of dark rye bread with a spiced sprat or Baltic herring fillet, egg and dill, eaten at parties and at the Tallinn Old Town café. A taste of the sea in every bite', image: kiluvoileib, imageCredit: 'Ave Maria Mõistlik, CC BY-SA 3.0, cropped' },
       { course: 'main', name: 'Mulgipuder', detail: 'Mulgi porridge of mashed potato and barley groats, topped with crisp bacon or pork fat; a farmhouse dish from the Mulgimaa region, served with sour milk or sauerkraut', image: mulgipuder, imageCredit: 'M0d3M, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kama', detail: 'A fine flour of roasted barley, rye, oat and pea, stirred into buttermilk, kefir or yoghurt, often with berries or whipped cream; a simple old farm dessert and breakfast', image: kama, imageCredit: 'Mmh, CC BY-SA 3.0' },
     ],
