@@ -93,7 +93,7 @@ export const POINTS: Point[] = [
   { id: 'belt', name: 'Treadmill', note: 'Without at least 2 hours of exercise a day, crews lose muscle and bone.', at: spot('zvezda', 6.02, 0.1, -1.08), from: ['zvezda'] },
   { id: 'leak', name: 'Slow leak', note: 'In September 2019 crews noticed that air was escaping, very slowly, from the tunnel behind the far hatch.', at: spot('zvezda', 0.95, 0, -0.12), from: ['zvezda'] },
   { id: 'zcabin', name: 'Cabin for one', note: 'This private cabin has its own window, 22.5 cm across.', at: spot('zvezda', 2.7, 2.0, 0.22), from: ['bunk'] },
-  { id: 'zwindow', name: 'Largest window', note: 'At 40 cm across, this is the biggest of the module’s 13 windows.', at: spot('zvezda', 7.28, 0.1, -1.05), from: ['post'] },
+  { id: 'zwindow', name: 'Largest window', note: 'At 40 cm across, this is the biggest of the module’s 13 windows.', at: spot('zvezda', 7.68, 0.1, -1.05), from: ['post'] },
   { id: 'pilot', name: 'Steering desk', note: 'If an arriving cargo ship’s autopilot fails, the crew can steer it in from here, watching on television.', at: spot('zvezda', 10.15, 0, -0.5), from: ['post'] },
 
   // Poisk

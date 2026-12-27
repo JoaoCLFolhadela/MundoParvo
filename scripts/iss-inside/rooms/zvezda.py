@@ -14,6 +14,7 @@ WIDE, SLIM = 1.24, .94
 AFT, STEP, NARROW, POST = .86, 5.72, 6.5, 10.42       # where the wide part, the cone, the narrow part and its end wall stand
 BALL, R = 12.14, 1.1
 CABIN = 2.7                                            # the middle of the open cabin, on the left
+PANE = NARROW + 1.5 * (POST - NARROW) / 5                    # the window in the floor, in the place of the second board
 GREEN = (.13, .19, .07)
 WALLC = (.6, .56, .4)
 
@@ -45,7 +46,7 @@ def floor_and_ceiling():
         for k in range(n):
             x = a + step * (k + .5)
             half = w or (WIDE + SLIM) / 2
-            hole = abs(x - 7.28) < step / 2 and w == SLIM
+            hole = abs(x - PANE) < step / 2 and w == SLIM
             if not hole:
                 m = deck(x)
                 card(m, 2 * half, step - .008, 'boards', (0, .25, 1, .5) if w else (0, .25, .9, .5))
@@ -56,17 +57,17 @@ def floor_and_ceiling():
                 m = over(x, .0, .002)
                 box((.36, step * .6, .012), m, 'white', bevel=.004), lamp(at(m, 0, 0, .014) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), step * .5, .22, 10.5 if w == WIDE else 9, (1, .99, .94), 'cream')
     for z, s in ((FLOOR - .05, 1), (TOP + .04, -1)):
-        for a, b in ((AFT - .4, 6.9), (7.66, POST + .1)) if s > 0 else ((AFT - .4, POST + .1),):
+        for a, b in ((AFT - .4, PANE - .4), (PANE + .4, POST + .1)) if s > 0 else ((AFT - .4, POST + .1),):
             box((b - a, 2 * WIDE + .2, .04), ((a + b) / 2, 0, z), 'dark', bevel=0)
     # The window in the floor, 40 centimetres of glass over the Earth
-    m = deck(7.28)
+    m = deck(PANE)
     outline = [(-SLIM, -.39), (SLIM, -.39), (SLIM, .39), (-SLIM, .39)]
     plate(m, outline, [circle(-.1, 0, .22)], GREEN)
     porthole(at(m, -.1, 0, .0), .2, .3, strength=1.0)
     lid_ = lean(at(m, .36, 0, .14), -64, 'Y')
     tube(lid_, [(.001, .03), (.19, .03), (.22, .015), (.22, -.01), (.001, -.01)], 'steel', 'metal', 40, False)
     # Rails of bare aluminium to hook one's feet under
-    for x, y0, y1 in ((8.0, -.7, .7), (8.75, -.85, -.15), (9.4, -.8, .8), (1.5, -.6, .6)):
+    for x, y0, y1 in ((8.12, -.7, .7), (8.75, -.85, -.15), (9.4, -.8, .8), (1.5, -.6, .6)):
         rod((x, y0, FLOOR + .09), (x, y1, FLOOR + .09), .015, 'steel', 'metal')
         for y in (y0, y1):
             box((.05, .05, .1), (x, y, FLOOR + .05), 'steel', 'metal', bevel=.006)
@@ -353,10 +354,7 @@ def command_post():
 
 def ball_():
     """The transfer compartment: ahead is Zarya, above Poisk, below Nauka"""
-    ways = globe((BALL, 0, 0), R, (((BALL, 0, 0), (1, 0, 0), .93), ((12.31, 0, 0), (0, 0, 1), .95), ((12.35, 0, 0), (0, 0, -1), .99)), (.52, .54, .38),
-                 start=11.05)
-    a = frame((11.04, 0, .08), (1, 0, 0))
-    roundway(a, .41, .1)
+    ways = globe((BALL, 0, 0), R, (((BALL, 0, 0), (1, 0, 0), .93), ((12.31, 0, 0), (0, 0, 1), .95), ((12.35, 0, 0), (0, 0, -1), .99), ((BALL, 0, .08), (-1, 0, 0), .98)), (.52, .54, .38))
     for k, (m, word) in enumerate(zip(ways, ('ЗАРЯ', 'ПОИСК', 'НАУКА'))):
         neighbour(at(m, 0, 0, -.35), .32)
         q = lean(at(m, 0, 0, .03), 0 if k == 0 else 90 if k == 1 else -90, 'Z')
@@ -392,5 +390,5 @@ def build():
     floor_and_ceiling(), walls(), cabin(), aft_wall(), living(), workshop(), command_post(), ball_()
 
 
-LOOKS = {'a': ((5.4, 0, .15), (0, 0, -.1)), 'b': ((6.4, 0, .15), (11, 0, -.1)), 'c': ((9.0, 0, .15), (11, 0, -.15)), 'd': ((2.7, .7, .15), (2.7, 3, .1)), 'e': ((11.2, 0, .1), (13, 0, -.1)), 'f': ((5.6, .5, .2), (4.4, -1.2, -.3)), 'g': ((3.0, -.3, .2), (4.7, 1.2, -.1))}
+LOOKS = {'a': ((5.4, 0, .15), (0, 0, -.1)), 'b': ((6.4, 0, .15), (11, 0, -.1)), 'c': ((9.0, 0, .15), (11, 0, -.15)), 'd': ((2.7, .7, .15), (2.7, 3, .1)), 'e': ((11.2, 0, .1), (13, 0, -.1)), 'f': ((5.6, .5, .2), (4.4, -1.2, -.3)), 'h': ((8.6, .1, .2), (7.5, .1, -1.1)), 'g': ((3.0, -.3, .2), (4.7, 1.2, -.1))}
 OPTIONS = {'size': 2048}

@@ -54,7 +54,7 @@ export const PLACES: Record<PlaceId, Place> = {
   post: place('zvezda', 'Zvezda', [9.2, 0, 0.15], [1, 0, -0.2], { words: 'Command post' }),
   bunk: place('zvezda', 'Zvezda', [2.7, 1.2, 0.6], [0, 1, -0.45], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
   // On one's stomach over the big window in the floor
-  floor: place('zvezda', 'Zvezda', [7.28, 0.1, -0.62], [0, 0, -1], { up: [1, 0, 0], fixed: true, view: true, back: 'post', words: 'Window' }),
+  floor: place('zvezda', 'Zvezda', [7.68, 0.1, -0.62], [0, 0, -1], { up: [1, 0, 0], fixed: true, view: true, back: 'post', words: 'Window' }),
   poisk: place('poisk', 'Poisk', [1.55, 0, 0], [1, 0, 0]),
   rassvet: place('rassvet', 'Rassvet', [1.5, 0, 0], [1, 0, 0]),
   nauka: place('nauka', 'Nauka', [5.5, 0, 0.1], [1, 0, 0]),
@@ -89,10 +89,10 @@ export const LINKS: Link[] = [
   link('zarya', 'rassvet', 'zarya', [[11.0, 0, 0.05], [11.7, 0, -0.4], [11.76, 0, -1.05]]),
   link('zvezda', 'bunk', 'zvezda', [[3.1, 0.2, 0.18], [2.74, 0.75, 0.2]], [[2.7, 1.2, 0.1], [2.7, 0.7, 0.15]]),
   link('zvezda', 'post', 'zvezda', [[6.4, 0.15, 0.25], [8.3, 0.1, 0.4]], [[9.2, 0, 0.1], [5.0, 0, 0.1]]),
-  link('post', 'floor', 'zvezda', [[8.2, 0.3, 0.2]], [[7.28, 0.1, -0.95], [8.6, 0, 0.1]]),
-  link('post', 'zarya', 'zvezda', [[10.9, 0, 0.05], [12.3, 0, 0], [13.1, 0, 0], [14.6, 0, 0.05]]),
-  link('post', 'poisk', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, 0.1], [12.31, 0, 0.5], [12.31, 0, 0.98]]),
-  link('post', 'nauka', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, -0.1], [12.35, 0, -0.5], [12.35, 0, -1.02], [12.35, 0, -2.6]]),
+  link('post', 'floor', 'zvezda', [[8.6, 0.25, 0.2]], [[7.68, 0.1, -0.95], [8.9, 0, 0.1]]),
+  link('post', 'zarya', 'zvezda', [[10.4, -0.05, 0.14], [11.2, -0.06, 0.12], [12.3, -0.06, 0.07], [13.1, -0.07, 0.07], [14.6, 0, 0.05]]),
+  link('post', 'poisk', 'zvezda', [[10.4, -0.05, 0.14], [11.2, -0.06, 0.12], [12.0, -0.05, 0.16], [12.31, 0, 0.5], [12.31, 0, 0.98]]),
+  link('post', 'nauka', 'zvezda', [[10.4, -0.05, 0.14], [11.2, -0.06, 0.12], [12.0, -0.08, 0], [12.35, -0.06, -0.5], [12.35, 0, -1.02], [12.35, 0, -2.6]]),
   link('nauka', 'pane', 'nauka', [], [[9.2, 0.92, 0.12], [6.2, -0.1, 0.1]]),
   link('nauka', 'prichal', 'nauka', [[11.6, 0, 0], [13.15, 0, 0]]),
 ]
