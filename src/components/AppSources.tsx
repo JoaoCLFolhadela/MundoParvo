@@ -97,7 +97,8 @@ export function AppSources() {
       ...MAP_MODES.filter((m) => m.category === c.id).flatMap((m): Row[] => {
         if (m.id === 'stars') return [[m.label, ...STARS_SOURCES]];
         const source = sourceOf(m.id);
-        return source ? [[m.label, source]] : [];
+        const more = isTrivia(m.id) ? (triviaSnapshot(m.id).more ?? []) : [];
+        return source ? [[m.label, source, ...more]] : [];
       }),
       ...LANDMARK_LAYERS.filter((l) => l.category === c.id).map((l): Row => [l.label, WIKIPEDIA]),
       ...(OVERLAYS[c.id] ?? []),

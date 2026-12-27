@@ -3,14 +3,14 @@ import raw from './trivia.json';
 
 /**
  * Curiosity layers for God mode: Nobel laureates, Eurovision and Olympic medals, plus the Parvo
- * category's silly stats (Super Bowls, chocolate, beer, wine, tea, sheep, McDonald's, time zones, islands,
+ * category's silly stats (Super Bowls, chocolate, beer, wine, spirits, tea, sheep, McDonald's, time zones, islands,
  * public holidays), and the Faith tab's patron saints.
  * Snapshot in trivia.json (gathered by hand from the sources it names). Most have a "per capita"
  * twin, made here from the latest World Bank population.
  */
 export type TriviaKey =
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
-  | 'beer' | 'wine' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
+  | 'beer' | 'wine' | 'spirits' | 'tea' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -19,6 +19,10 @@ interface Snapshot {
   confidence: Confidence;
   note: string;
   values: Record<string, number>;
+  /** Countries whose figure is from another year than `year` */
+  years?: Record<string, number>;
+  /** Other providers behind some of the figures */
+  more?: { name: string; url: string }[];
   /** What each country's count is made of, named on the hover card (patron saints) */
   names?: Record<string, string[]>;
 }
@@ -45,6 +49,7 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   olympics: { label: 'Olympic medals', unit: 'count', perCapitaLabel: 'Olympic medals per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   beer: { label: 'Beer drunk per year', unit: 'litres', perCapitaLabel: 'Beer drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
   wine: { label: 'Wine drunk per year', unit: 'litres', perCapitaLabel: 'Wine drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  spirits: { label: 'Spirits drunk per year', unit: 'litres', perCapitaLabel: 'Spirits drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
   tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
@@ -173,7 +178,7 @@ export function layerIndicator(data: IndicatorData, key: string): Indicator | un
   const pop = (iso: string) => latest(data.indicators.population?.series[iso])?.[1];
   const series: Indicator['series'] = {};
   const put = (iso: string, v: number | undefined) => {
-    if (v !== undefined && Number.isFinite(v)) series[iso] = [[snap.year, v]];
+    if (v !== undefined && Number.isFinite(v)) series[iso] = [[snap.years?.[iso] ?? snap.year, v]];
   };
   const isos = def.absentIsNone ? [...new Set([...Object.keys(data.countries), ...Object.keys(snap.values)])] : Object.keys(snap.values);
   for (const iso of isos) {

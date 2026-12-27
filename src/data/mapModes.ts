@@ -110,6 +110,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'parvo' },
   { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo' },
   { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo' },
+  { id: 'spirits', icon: 'bottle', label: 'Spirits drunk', category: 'parvo' },
   { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo' },
   { id: 'sheep', icon: 'sheep', label: 'Sheep', category: 'parvo' },
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },

@@ -415,6 +415,16 @@ const ICONS = {
       <path d="M7.4 19.6c1-.9 2.8-1.4 4.6-1.4s3.6.5 4.6 1.4v1.4H7.4z" />
     </>
   ),
+  // A square-shouldered spirit bottle beside a small glass
+  bottle: (
+    <>
+      <path d="M7.2 1.8h3.6v3.4h-3.6z" />
+      <path d="M7.6 5.2h2.8v1.6c2 .5 3.2 1.6 3.2 3.4v10a1.4 1.4 0 0 1-1.4 1.4H5.8a1.4 1.4 0 0 1-1.4-1.4v-10c0-1.8 1.2-2.9 3.2-3.4z" />
+      <path d="M6 12.2h6v4.6H6z" fill="var(--icon-cut, #2b1d12)" />
+      <path d="M15.4 14.2h6l-.9 7.4h-4.2z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M16.2 18h4.4l-.4 3h-3.6z" />
+    </>
+  ),
   // A round teapot: spout, handle and knob
   teapot: (
     <>

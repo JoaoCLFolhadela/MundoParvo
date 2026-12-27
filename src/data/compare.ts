@@ -58,6 +58,7 @@ const WORDS: Record<string, [string, string]> = {
   chocolate: ['little chocolate', 'lots of chocolate'],
   beer: ['little beer', 'lots of beer'],
   wine: ['little wine', 'lots of wine'],
+  spirits: ['few spirits', 'lots of spirits'],
   tea: ['little tea', 'lots of tea'],
   sheep: ['few sheep', 'many sheep'],
   mcdonalds: ["few McDonald's", "many McDonald's"],
