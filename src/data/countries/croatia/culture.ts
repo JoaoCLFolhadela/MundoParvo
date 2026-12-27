@@ -7,6 +7,7 @@ import pasticada from './dishes/pasticada.jpg';
 import kremsnita from './dishes/samoborska-kremsnita.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkMaraschino from './drinks/maraschino.jpg';
+import drinkPlavacMali from './drinks/plavac-mali.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Croatia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hr.json' };
 
@@ -50,7 +51,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Maraschino', kind: 'Liqueur', detail: 'Sour cherry liqueur from Zadar, made there since the 1500s', image: drinkMaraschino, imageCredit: 'Kenneth C. Zirkel, CC BY-SA 4.0' },
-      { name: 'Plavac Mali', kind: 'Wine', detail: 'Big Dalmatian red grown on steep sea slopes of Pelješac' },
+      { name: 'Plavac Mali', kind: 'Wine', detail: 'Big Dalmatian red grown on steep sea slopes of Pelješac', imageCredit: 'Cro-Cop, CC BY-SA 4.0', image: drinkPlavacMali },
       { name: 'Pelinkovac', kind: 'Liqueur', detail: 'Bitter wormwood liqueur taken as a digestif' },
     ],
   },

@@ -8,6 +8,7 @@ import loukoumades from './dishes/loukoumades.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkFrappe from './drinks/frappe.jpg';
 import drinkRetsina from './drinks/retsina.jpg';
+import drinkOuzo from './drinks/ouzo.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Greece', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json' };
 
@@ -51,7 +52,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Loukoumades', detail: 'Small fried dough balls, crisp outside and soft within, soaked in honey and scattered with cinnamon and walnuts; said to descend from the honey fritters given to winners in ancient Olympic contests', image: loukoumades, imageCredit: 'avlxyz (Flickr), CC BY-SA 2.0, Wikimedia Commons: Loukoumades.jpg' },
     ],
     drinks: [
-      { name: 'Ouzo', kind: 'Spirit', detail: 'Anise spirit that turns milky with water, sipped with meze' },
+      { name: 'Ouzo', kind: 'Spirit', detail: 'Anise spirit that turns milky with water, sipped with meze', imageCredit: 'AlMare, CC BY-SA 2.5', image: drinkOuzo },
       { name: 'Frappé', kind: 'Cold drink', detail: 'Shaken iced instant coffee, invented in Thessaloniki in 1957', image: drinkFrappe, imageCredit: 'philleb, CC0' },
       { name: 'Retsina', kind: 'Wine', detail: 'White wine flavoured with pine resin, an ancient habit', image: drinkRetsina, imageCredit: 'Nsaa, CC BY 2.5' },
     ],

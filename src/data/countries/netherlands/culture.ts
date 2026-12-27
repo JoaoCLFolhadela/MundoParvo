@@ -8,6 +8,7 @@ import stroopwafel from './dishes/stroopwafel.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkJenever from './drinks/jenever.jpg';
 import drinkAdvocaat from './drinks/advocaat.jpg';
+import drinkHeineken from './drinks/heineken.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -50,7 +51,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Jenever', kind: 'Spirit', detail: 'Juniper spirit, drunk from a brim-full tulip glass', image: drinkJenever, imageCredit: 'Unknown author, CC BY-SA 3.0' },
       { name: 'Advocaat', kind: 'Liqueur', detail: 'Thick egg and brandy liqueur, often eaten with a spoon', image: drinkAdvocaat, imageCredit: 'Sebastian Koppehel, CC BY 4.0' },
-      { name: 'Heineken', kind: 'Beer', detail: 'Amsterdam lager sold in nearly every country' },
+      { name: 'Heineken', kind: 'Beer', detail: 'Amsterdam lager sold in nearly every country', imageCredit: 'Manuel Garcia, CC BY 2.0', image: drinkHeineken },
     ],
   },
   music: [
