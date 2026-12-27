@@ -52,13 +52,13 @@ export const PLACES: Record<PlaceId, Place> = {
   zarya: place('zarya', 'Zarya', [8.4, 0, 0.12], [-1, 0, 0]),
   zvezda: place('zvezda', 'Zvezda', [5.0, 0, 0.15], [-1, 0, -0.05]),
   post: place('zvezda', 'Zvezda', [9.2, 0, 0.15], [1, 0, -0.2], { words: 'Command post' }),
-  bunk: place('zvezda', 'Zvezda', [2.7, 1.16, 0.2], [0, 1, 0], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
+  bunk: place('zvezda', 'Zvezda', [2.7, 1.2, 0.6], [0, 1, -0.45], { fixed: true, view: true, back: 'zvezda', words: 'Into a cabin' }),
   // On one's stomach over the big window in the floor
   floor: place('zvezda', 'Zvezda', [7.28, 0.1, -0.62], [0, 0, -1], { up: [1, 0, 0], fixed: true, view: true, back: 'post', words: 'Window' }),
   poisk: place('poisk', 'Poisk', [1.55, 0, 0], [1, 0, 0]),
   rassvet: place('rassvet', 'Rassvet', [1.5, 0, 0], [1, 0, 0]),
   nauka: place('nauka', 'Nauka', [5.5, 0, 0.1], [1, 0, 0]),
-  pane: place('nauka', 'Nauka', [7.21, 0.5, 0.12], [0, 1, 0], { fixed: true, view: true, back: 'nauka', words: 'Window' }),
+  pane: place('nauka', 'Nauka', [8.87, 0.56, 0.1], [0.55, 1, 0], { fixed: true, view: true, back: 'nauka', words: 'Window' }),
   prichal: place('prichal', 'Prichal', [1.5, 0, 0], [1, 0, 0]),
 }
 
@@ -93,7 +93,7 @@ export const LINKS: Link[] = [
   link('post', 'zarya', 'zvezda', [[10.9, 0, 0.05], [12.3, 0, 0], [13.1, 0, 0], [14.6, 0, 0.05]]),
   link('post', 'poisk', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, 0.1], [12.31, 0, 0.5], [12.31, 0, 0.98]]),
   link('post', 'nauka', 'zvezda', [[10.9, 0, 0.05], [12.0, 0, -0.1], [12.35, 0, -0.5], [12.35, 0, -1.02], [12.35, 0, -2.6]]),
-  link('nauka', 'pane', 'nauka', [], [[7.21, 0.92, 0.12], [6.2, -0.1, 0.1]]),
+  link('nauka', 'pane', 'nauka', [], [[9.2, 0.92, 0.12], [6.2, -0.1, 0.1]]),
   link('nauka', 'prichal', 'nauka', [[11.6, 0, 0], [13.15, 0, 0]]),
 ]
 

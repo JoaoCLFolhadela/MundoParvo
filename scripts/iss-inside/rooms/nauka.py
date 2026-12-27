@@ -5,6 +5,7 @@ cabin, the toilet and the big window are aboard; where each stands along the wal
 """
 from russian import *  # noqa: F401,F403
 from russian import WEB, rnd
+from suits import glove
 
 PLACE = place((0, 1.55, -23.65), (0, -1, 0), (0, 0, 1))
 W = .96
@@ -15,7 +16,7 @@ N = 10
 STEP = (X1 - X0) / N
 CREAM = (.68, .62, .48)
 ORANGE = (.68, .2, .03)
-CABIN, WINDOW, BENCH, TOILET = 3, 6, 4, 7       # which bay each is in
+CABIN, WINDOW, BENCH, TOILET = 3, 8, 4, 7       # which bay each is in; the window looks past the solar wing
 
 
 def bay(k):
@@ -143,8 +144,10 @@ def science():
     box((.72, .3, .012), at(b, 0, .08, .2), (.1, .16, .18), bevel=.006)
     for s in (-1, 1):
         ring(at(b, s * .2, -.13, .205), .085, .012, 'steel', sides=30), disc(at(b, s * .2, -.13, .206), .085, 'black')
-        soft([((0, 0, 0), (0, -.02, .12), .07, .05), ((0, -.02, .12), (.03, -.05, .2), .05, .045), ((.03, -.07, .23), (.045, .06, .03))], (.05, .05, .055), .006, .014, 7 + s, faces=900)
+        # A black sleeve and the glove at its end, pushed out by the air inside
+        soft([((0, 0, -.01), (0, -.012, .1), .072, .056), ((0, -.012, .1), (s * -.02, -.05, .2), .054, .042)], (.05, .05, .055), .006, .014, 7 + s, faces=900)
         made[-1].data.transform(at(b, s * .2, -.13, .2))
+        glove(at(b, s * .2 - s * .02, -.19, .43) @ Matrix.Rotation(math.radians(112), 4, 'X') @ Matrix.Rotation(s * .3, 4, 'Y'), 'black', (.07, .07, .075))
     box((.94, .5, .03), lean(at(m, 0, -.3, .3), -90), 'steel', 'metal', bevel=.006)
     for k in range(5):
         q = at(m, -.36 + k * .18, -.24, .3)
@@ -155,10 +158,10 @@ def science():
     h = STEP / 2 - .003
     plate(m, [(-h, -W), (h, -W), (h, W), (-h, W)], [circle(0, .1, .25)], CREAM)
     porthole(at(m, 0, .1, 0), .23, .3, strength=1.0)
-    q = lean(at(m, -.36, .1, .16), 70, 'Y')
+    q = lean(at(m, .36, .1, .16), -70, 'Y')
     tube(q, [(.001, .025), (.22, .025), (.25, .01), (.25, -.01), (.001, -.01)], 'steel', 'metal', 40, False)
     n = m.to_3x3() @ Vector((0, 0, 1))
-    rung(m @ Vector((-.34, -.36, 0)), m @ Vector((.34, -.36, 0)), n), rung(m @ Vector((.4, -.2, 0)), m @ Vector((.4, .42, 0)), n)
+    rung(m @ Vector((-.34, -.36, 0)), m @ Vector((.34, -.36, 0)), n), rung(m @ Vector((-.4, -.2, 0)), m @ Vector((-.4, .42, 0)), n)
     for k in range(2):
         lens(lean(at(m, -.2 + k * .34, -.64, 0), 90 * (-1) ** k, 'Z'), .24, .05)
     # The toilet, behind its folding door
@@ -178,17 +181,17 @@ def science():
 
 
 def stores():
-    for side, spots in (('left', (0, 2, 3, 8, 9)), ('right', (0, 1, 4, 6, 9))):
+    for side, spots in (('left', (0, 2, 3, 6, 9)), ('right', (0, 1, 4, 6, 9))):
         n = -Vector(SIDES[side][0])
         for q, k in enumerate(spots):
             x, z = bay(k), (-.2, .25, .0, .3, -.1)[q]
             a, b = ((-.24, 0), (.24, 0)) if q % 2 else ((.34, -.24), (.34, .24))
             rung(upright(side, x + a[0], z + a[1], 0, W).translation, upright(side, x + b[0], z + b[1], 0, W).translation, n)
     blue, olive, sand = (.03, .12, .45), (.14, .17, .07), (.46, .38, .24)
-    for side, k, z, size, c in (('left', 1, -.6, (.56, .46, .3), 'cloth'), ('left', 2, .5, (.5, .4, .22), blue), ('left', 8, -.62, (.56, .44, .3), sand), ('left', 9, .45, (.46, .42, .22), olive), ('left', 3, -.66, (.44, .36, .24), olive),
+    for side, k, z, size, c in (('left', 1, -.6, (.56, .46, .3), 'cloth'), ('left', 2, .5, (.5, .4, .22), blue), ('left', 6, -.62, (.56, .44, .3), sand), ('left', 9, .45, (.46, .42, .22), olive), ('left', 3, -.66, (.44, .36, .24), olive),
                                 ('right', 1, .52, (.5, .4, .22), sand), ('right', 2, -.6, (.6, .5, .32), 'cloth'), ('right', 8, .5, (.52, .42, .24), 'cloth'), ('right', 9, -.6, (.52, .42, .28), blue), ('right', 0, -.64, (.4, .36, .24), ORANGE)):
         cargo(lean(upright(side, bay(k), z, size[2] / 2 + .005, W), rnd.uniform(-7, 7), 'Z'), size, c, across=(-.4, .4), along=(), strap=WEB, label=False, puff=.12)
-    for side, k, dx, z, name in (('left', 1, -.1, .4, 'list0'), ('right', 1, .2, -.1, 'list2'), ('left', 8, .1, .2, 'badge2'), ('right', 4, -.2, .4, 'list3'), ('right', 6, .1, .3, 'frame1'), ('left', 7, -.2, .3, 'list1'), ('left', 7, .15, .32, 'badge0'), ('right', 9, .1, .3, 'list0')):
+    for side, k, dx, z, name in (('left', 1, -.1, .4, 'list0'), ('right', 1, .2, -.1, 'list2'), ('left', 6, .1, .2, 'badge2'), ('right', 4, -.2, .4, 'list3'), ('right', 6, .1, .3, 'frame1'), ('left', 7, -.2, .3, 'list1'), ('left', 7, .15, .32, 'badge0'), ('right', 9, .1, .3, 'list0')):
         card(lean(upright(side, bay(k) + dx, z, .012, W), rnd.uniform(-5, 5), 'Z'), .19, .25 if name[0] in 'lf' else .19, name)
     card(upright('left', bay(0), .5, .008, W), .4, .1, 'НАУКА')
     duct([(-.1, -.2, .1), (.3, -.24, .14), (.9, -.6, .5), (1.8, -.76, .76), (4.0, -.78, .78), (6.5, -.76, .77), (9.0, -.78, .78), (10.4, -.74, .7), (11.3, -.4, .3), (12.3, -.22, .12), (13.2, -.2, .1)], .06, (.62, .62, .59), 22, clips=(3, 5, 7))
@@ -200,5 +203,5 @@ def build():
     shell(), under_the_floor(), corners(), cabin(), science(), stores()
 
 
-LOOKS = {'a': ((.95, 0, .1), (12, 0, -.05)), 'b': ((8.2, 0, .1), (13, 0, -.1)), 'c': ((5.0, .2, .1), (4.2, -1.2, 0)), 'd': ((6.3, -.4, .1), (6.4, 1.2, .1)), 'e': ((7.0, 0, .3), (4.6, .3, -.5))}
+LOOKS = {'a': ((.95, 0, .1), (12, 0, -.05)), 'b': ((8.2, 0, .1), (13, 0, -.1)), 'c': ((5.0, .2, .1), (4.2, -1.2, 0)), 'd': ((8.0, -.4, .1), (9.0, 1.2, .1)), 'e': ((7.0, 0, .3), (4.6, .3, -.5)), 'f': ((5.7, -.1, .25), (5.2, .8, .05))}
 OPTIONS = {}
