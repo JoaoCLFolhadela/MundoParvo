@@ -337,12 +337,11 @@ def clutter():
     handrail((1.65, W - .01, -.6), (1.65, W - .01, .6), (0, -1, 0))
     handrail((5.0, W, .2), (5.0, W, .9), (0, -1, 0))
     handrail((1.65, -.6, W), (1.65, .6, W), (0, 0, -1))
-    # A fire extinguisher, a breathing mask in its box, and two drinks adrift
+    # A fire extinguisher, a breathing mask in its box, and its hose
     rod((2.88, .98, -.1), (2.88, .98, .28), .055, 'red', sides=24)
     rod((2.88, .98, .28), (2.88, .98, .33), .02, 'dark')
     box((.12, .03, .03), (2.88, .96, .34), 'dark', bevel=.006)
     box((.24, .1, .3), (5.52, -1.0, -.2), 'blue', bevel=.03)
-    adrift((2.3, .1, -.42), 'food7', -.4), adrift((3.6, -.42, .3), 'food2', .5)
     m = frame((4.3, 0, W - .004), (0, 0, -1), (1, 0, 0))
     card(m @ Matrix.Translation((0, 0, .01)), .3, .22, 'patch')
 

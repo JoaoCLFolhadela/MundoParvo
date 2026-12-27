@@ -95,7 +95,6 @@ def kit_():
     for x in (BAYS[1], BAYS[3]):
         handrail((x - .5, 0, W - .03), (x + .5, 0, W - .03), (0, 0, -1)), handrail((x + .53, -.55, -W + .02), (x + .53, .55, -W + .02), (0, 0, 1))
     card(upright('right', BAYS[2] + .2, .82, .012), .19, .26, 'notes'), card(upright('left', BAYS[0], .8, .012), .17, .17, 'badge0'), card(upright('left', BAYS[0] + .3, .78, .012), .19, .26, 'notes2')
-    adrift((2.4, .2, -.3), 'food3', -.3)
 
 
 def build():

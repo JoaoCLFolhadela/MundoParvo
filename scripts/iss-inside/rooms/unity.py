@@ -89,7 +89,6 @@ def table():
         rod(s @ Vector((-.08, 0, 0)), s @ Vector((.05, 0, 0)), .004, 'steel', 'metal', 6)
         ball(s @ Matrix.Translation((.07, 0, 0)), .02, 'steel', 'metal', (1.3, .8, .3), 12)
     # One pouch and a biscuit have got away
-    adrift((1.72, -.2, -.12), 'food4', .3), adrift((2.3, .36, .02), 'food0', -.9)
     ball((1.9, .3, .05), .03, (.5, .3, .12), squash=(1, 1, .4), sides=12)
 
 

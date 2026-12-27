@@ -47,7 +47,7 @@ export const POINTS: Point[] = [
 
   // Harmony
   { id: 'cabins', name: 'Sleeping cabins', note: 'There is room here for four people to sleep.', at: spot('harmony', 1.42, -0.92, 0.2), from: ['harmony'] },
-  { id: 'bag', name: 'Sleeping bag', note: 'It is strapped to the wall. With no up or down, sleeping upright or not makes no difference.', at: spot('harmony', 1.42, 1.6, 0), from: ['cabin'] },
+  { id: 'bag', name: 'Sleeping bag', note: 'With no up or down, sleeping upright or not makes no difference.', at: spot('harmony', 1.42, 1.6, 0), from: ['cabin'] },
   { id: 'name', name: 'Named by schoolchildren', note: 'The name Harmony won a contest that 2,200 schoolchildren from 32 US states took part in.', at: spot('harmony', 5.36, -1, -0.35), from: ['harmony'] },
   { id: 'dock', name: 'Docking port', note: 'Dragon and Starliner capsules dock beyond this shut hatch.', at: spot('harmony', 5.35, 0, 0), from: ['harmony'] },
 
@@ -57,7 +57,7 @@ export const POINTS: Point[] = [
   { id: 'price', name: 'Price tag', note: 'This European laboratory cost €1.4 bn.', at: spot('columbus', 6.25, 0, 0.74), from: ['columbus'] },
 
   // Kibo
-  { id: 'size', name: 'Biggest room', note: 'At 11.19 m long, this Japanese laboratory is the largest single module on the station.', at: spot('kibo', 3.2, 0.98, 0.5), from: ['kibo'] },
+  { id: 'size', name: 'Biggest room', note: 'This Japanese laboratory is the largest single module on the station.', at: spot('kibo', 3.2, 0.98, 0.5), from: ['kibo'] },
   { id: 'store', name: 'Store room', note: 'This hatch overhead leads up to a store room on the roof.', at: spot('kibo', 7.3, 0, 0.98), from: ['kibo'] },
   { id: 'arm2', name: 'Outdoor arm', note: 'Outside, a 10 m robot arm with a finer 2 m one at its tip tends a terrace with room for 12 experiments.', at: spot('kibo', 9.0, 0.92, 0.1), from: ['kibo', 'airlock'] },
   { id: 'lock', name: 'Small airlock', note: 'Experiments go outside through here. So do small satellites: a robot arm let the first five go on 4 October 2012.', at: spot('kibo', 10.45, 0, -0.33), from: ['kibo', 'airlock'] },
@@ -83,9 +83,9 @@ export const POINTS: Point[] = [
 
   // Zarya
   { id: 'lockers', name: 'Lockers', note: 'Today this is mostly a store room, with 16 fuel tanks fixed outside.', at: spot('zarya', 6.9, 0.9, 0.1), from: ['zarya'] },
-  { id: 'first', name: 'First piece', note: 'The whole station started with this module, launched on 20 November 1998.', at: spot('zarya', 6.3, -0.9, -0.1), from: ['zarya'] },
+  { id: 'first', name: 'First piece', note: 'The whole station started with this module. It flew alone for 16 days before the next piece was joined.', at: spot('zarya', 6.3, -0.9, -0.1), from: ['zarya'] },
   { id: 'machinery', name: 'Under the floor', note: 'The machinery runs beneath these boards. Six batteries here kept the young station alive.', at: spot('zarya', 4.6, 0.35, -1), from: ['zarya'] },
-  { id: 'money', name: 'Who paid', note: 'Russia built it, but the United States paid for it and owns it.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
+  { id: 'money', name: 'Who paid', note: 'Russia built it with American money.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
 
   // Zvezda
   { id: 'zvtable', name: 'First table', note: 'The first crews ate here. Everything needs velcro or a strap to stay put.', at: spot('zvezda', 4.72, -0.62, -0.18), from: ['zvezda'] },
@@ -93,13 +93,13 @@ export const POINTS: Point[] = [
   { id: 'belt', name: 'Treadmill', note: 'Without at least 2 hours of exercise a day, crews lose muscle and bone.', at: spot('zvezda', 6.02, 0.1, -1.08), from: ['zvezda'] },
   { id: 'leak', name: 'Slow leak', note: 'In September 2019 crews noticed that air was escaping, very slowly, from the tunnel behind the far hatch.', at: spot('zvezda', 0.95, 0, -0.12), from: ['zvezda'] },
   { id: 'zcabin', name: 'Cabin for one', note: 'This private cabin has its own window, 22.5 cm across.', at: spot('zvezda', 2.7, 2.0, 0.22), from: ['bunk'] },
+  { id: 'zbag', name: 'Sleeping bag', note: 'It is strapped to the wall, or the sleeper would drift away. A band holds the pillow in place.', at: spot('zvezda', 3.12, 1.68, -0.05), from: ['bunk'] },
   { id: 'zwindow', name: 'Largest window', note: 'At 40 cm across, this is the biggest of the module’s 13 windows.', at: spot('zvezda', 7.68, 0.1, -1.05), from: ['post'] },
   { id: 'pilot', name: 'Steering desk', note: 'If an arriving cargo ship’s autopilot fails, the crew can steer it in from here, watching on television.', at: spot('zvezda', 10.15, 0, -0.5), from: ['post'] },
 
   // Poisk
   { id: 'orlan', name: 'Russian spacesuit', note: 'It opens at the back like a fridge. One person can climb in without help, in 5 minutes.', at: spot('poisk', 2.7, 0.45, 0.35), from: ['poisk'] },
   { id: 'doors', name: 'Two ways out', note: 'Both of these round doors, a metre across, lead straight outside.', at: spot('poisk', 1.95, -1, 0), from: ['poisk'] },
-  { id: 'poiskname', name: 'Poisk', note: 'The name means search. It is both a docking port and an airlock.', at: spot('poisk', 3.45, 0, 0.62), from: ['poisk'] },
 
   // Rassvet
   { id: 'rassvetstore', name: 'Packed for later', note: 'It arrived full of cargo, with parts for the Nauka laboratory, which only came 11 years later.', at: spot('rassvet', 3.35, 0.12, -0.45), from: ['rassvet'] },
@@ -109,10 +109,9 @@ export const POINTS: Point[] = [
   { id: 'nbox', name: 'Experiment bench', note: 'Gloves reach into this sealed box, so experiments can be worked on without being touched.', at: spot('nauka', 5.2, 0.65, 0.15), from: ['nauka'] },
   { id: 'ncabin', name: 'Extra comforts', note: 'A new cabin and toilet for the Russian side arrived with this laboratory.', at: spot('nauka', 4.23, -1, 0.1), from: ['nauka'] },
   { id: 'spin', name: 'Surprise spin', note: 'Hours after docking, Nauka’s thrusters fired by mistake and turned the whole station round one and a half times.', at: spot('nauka', 8.7, -0.95, 0.25), from: ['nauka'] },
-  { id: 'naukaname', name: 'Nauka', note: 'The name means science. This Russian laboratory was launched on 21 July 2021.', at: spot('nauka', 1.24, 0.95, 0.5), from: ['nauka'] },
 
   // Prichal
-  { id: 'ports', name: 'Six ways out', note: 'This ball, 3.3 m across, has six round openings: one leads to Nauka, the others wait for ships.', at: spot('prichal', 3.3, 0, 0), from: ['prichal'] },
+  { id: 'ports', name: 'Six ways out', note: 'This ball has six round openings: one leads to Nauka, the others wait for ships.', at: spot('prichal', 3.3, 0, 0), from: ['prichal'] },
   { id: 'reuse', name: 'Spare plan', note: 'It was also meant for a Russian station of its own, called OPSEK, which was never built.', at: spot('prichal', 1.82, 1.4, 0), from: ['prichal'] },
 ]
 

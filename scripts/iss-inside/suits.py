@@ -1,12 +1,14 @@
 """Spacesuits, empty and parked: the American one for Quest, the Russian Orlan for Poisk.
 
-A suit is made round its chest: x to its left, y up, z out of its chest. `pose` moves its joints, in metres.
+A suit is made round its chest: x to its left, y up, z out of its chest. Its body is NASA's own model of the American
+one, cut down by emu.py; the Russian one is ours on the same limbs, as nobody has given a model of it away.
 """
-from kit import *  # noqa: F401,F403
-from kit import rnd
+import os
 
+from kit import *  # noqa: F401,F403
+
+BODY = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emu.npz'))
 LINEN = (.8, .8, .775)
-COVER = (.5, .36, .17)
 
 
 def cuff(a, b, r, colour='steel'):
@@ -27,130 +29,105 @@ def glove(m, palm=LINEN, tips=(.13, .14, .16)):
         soft(hand, palm, .0016, .0036, 3, faces=2000), soft(ends, tips, .0, .0036, 4, faces=600)
 
 
-def limb(a, b, c, r0, r1, r2):
-    """Shoulder to elbow to wrist, or hip to knee to ankle, with the rolls of cloth that let it bend"""
-    a, b, c = Vector(a), Vector(b), Vector(c)
-    parts = [(a, b, r0, r1), (b, c, r1, r2)]
-    for p, q, r, s in ((a, b, r0, r1), (b, c, r1, r2)):
-        for k in (.22, .42, .62, .82):
-            u = r + (s - r) * k
-            parts.append((p.lerp(q, k - .035), p.lerp(q, k + .035), u * 1.07, u * 1.07))
-    return parts
+def sewn(name, colour, group='fabric', bands=(), keep=None):
+    """A piece of NASA's suit. A band is (middle, way along the limb, half its width, colour), cut into the cloth itself.
+    `keep` says by its middle which triangles to take"""
+    bm = bmesh.new()
+    corners = [bm.verts.new(v) for v in BODY[name + ':corners'] / 1e4]
+    for t in BODY[name + ':triangles']:
+        if bm.faces.get([corners[k] for k in t]) is None:
+            bm.faces.new([corners[k] for k in t])
+    if keep:
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context='FACES')
+    mark = bm.faces.layers.int.new('band')
+    for k, (p, d, half, _) in enumerate(bands):
+        p, d = Vector(p), Vector(d).normalized()
+        for s in (-1, 1):
+            near = {f for f in bm.faces if (f.calc_center_median() - p).length < .24}
+            bmesh.ops.bisect_plane(bm, geom=[*near, *{e for f in near for e in f.edges}, *{v for f in near for v in f.verts}], plane_co=p + d * half * s, plane_no=d)
+        for f in bm.faces:
+            c = f.calc_center_median() - p
+            if abs(c.dot(d)) < half and c.length < .2:
+                f[mark] = k + 1
+    obj = finish(bm, colour, group, smooth=True)
+    marks = np.zeros(len(obj.data.polygons), 'i')
+    obj.data.attributes['band'].data.foreach_get('value', marks)
+    paint = obj.data.color_attributes['Color'].data
+    for face in np.nonzero(marks)[0]:
+        for loop in obj.data.polygons[face].loop_indices:
+            paint[loop].color = (*bands[marks[face] - 1][3], 1)
+    obj.data.attributes.remove(obj.data.attributes['band'])
+    return obj
 
 
-def emu(m, left=((.3, .2, .04), (.4, -.08, .16), (.2, -.12, .42)), right=((-.3, .2, .04), (-.4, -.08, .16), (-.2, -.12, .42)), knees=(.09, .16), feet=(-.12, -.05), covered=True, stripe=None, seed=1, hands=True):
-    """The white suit NASA walks in space with, 'extravehicular mobility unit'"""
+def arms(poses, colour, hands, bands=()):
+    """Both arms: `poses` turns the left and the right one at the shoulder, (in towards the body, down), in degrees"""
+    for s, (near, down) in zip((1, -1), poses):
+        joint = Matrix.Translation((s * .25, .16, -.04))
+        side = lambda c: c.x * s > 0  # noqa: E731,B023
+        with moved(joint @ Matrix.Rotation(math.radians(down), 4, 'X') @ Matrix.Rotation(math.radians(-s * near), 4, 'Z') @ joint.inverted()):
+            sewn('arm.cloth', colour, bands=[b for b in bands if side(Vector(b[0]))], keep=side), sewn('hand.cloth', hands, keep=side)
+            cuff((s * .425, -.13, .262), (s * .41, -.135, .4), .074)
+        ball((s * .225, .165, -.035), .118, colour, 'fabric', (1, 1.05, 1.05), 32)      # behind the seam at the shoulder
+
+
+def emu(m, stripe=None, poses=((0, 0), (0, 0))):
+    """The white suit NASA walks in space with, 'extravehicular mobility unit'. Red stripes tell two of them apart"""
     with moved(m):
-        # Body and legs
-        hips = [((.12, -.48, -.02), (.15, -.82, knees[0]), (.15, -1.16, feet[0])), ((-.12, -.48, -.02), (-.15, -.82, knees[1]), (-.15, -1.16, feet[1]))]
-        soft([((0, .12, 0), (.25, .2, .17)), ((0, -.1, 0), (.225, .24, .165)), ((0, -.38, -.01), (.2, .16, .16)), ((.2, .2, 0), (.12, .12, .12)), ((-.2, .2, 0), (.12, .12, .12)),
-              *limb(*hips[0], .13, .105, .09), *limb(*hips[1], .13, .105, .09)], LINEN, .016, .02, seed, faces=11000)
-        for h in hips:
-            a, k = Vector(h[2]), Vector(h[1])
-            cuff(a.lerp(k, .1), a, .088)
-            soft([(a + Vector((0, -.02, .0)), a + Vector((0, -.06, .02)), .078, .075), (a + Vector((0, -.07, .07)), (.062, .05, .135))], LINEN, .004, .016, seed + 2, faces=1200)
-            box((.12, .022, .27), Matrix.Translation(a + Vector((0, -.118, .065))), (.4, .42, .44), bevel=.01)
-        tube(frame((0, -.27, 0), (0, 1, 0), (0, 0, 1)), [(.17, -.02), (.187, -.02), (.187, .02), (.17, .02)], 'steel', 'metal', 32, False)
-        if stripe:
-            for x in (.15, -.15):
-                tube(frame((x, -.66, .035), (0, 1, -.2), (0, 0, 1)), [(.128, -.03), (.13, -.03), (.13, .03), (.128, .03)], stripe, sides=24)
-        for arm_, s in ((left, 1), (right, -1)):
-            a, b, c = (Vector(p) for p in arm_)
-            soft(limb(a, b, c, .098, .085, .072), LINEN, .013, .018, seed + 4 + s, faces=4400)
-            cuff(a.lerp(b, .02), b, .106), cuff(c, c + (c - b), .07)
-            if hands:
-                d = (c - b).normalized()
-                glove(frame(c + d * .1, d.cross(Vector((s, 0, 0))), d))
-        # Life support on the back, a hard box in the same cloth
-        soft([(Matrix.Translation((x, y, z)), (.1, .1, .07)) for x in (-.2, 0, .2) for y in (-.26, -.1, .08, .26) for z in (-.24, -.18)] + [((x, .36, -.18), (.09, .06, .05)) for x in (-.18, 0, .18)], LINEN, .012, .022, seed + 8, faces=3000)
+        for name in ('body.cloth', 'leg.cloth', 'head.cloth', 'pack.cloth', 'chest.cloth'):
+            sewn(name, LINEN)
+        arms(poses, LINEN, (.68, .68, .66))
+        sewn('leg.band', stripe or LINEN), sewn('head.band', stripe or 'steel')
+        sewn('head.visor', (.5, .32, .06), 'metal'), sewn('chest.panel', (.3, .33, .38))
+        for name in ('chest.black', 'head.black'):
+            sewn(name, 'black')
         for s in (-1, 1):
-            disc(frame((s * .302, .16, -.21), (s, 0, 0)), .045, 'black', sides=24), ring(frame((s * .302, .16, -.21), (s, 0, 0)), .045, .005, 'steel', sides=24)
-        # The box of dials on the chest
-        chest = Matrix.Translation((0, .06, .2))
-        # The harness that holds it all
-        for x in (-.17, .17):
-            hose([(x, .31, .04), (x * 1.02, .22, .165), (x * .95, .16, .19)], .014, 'grey', sides=6, steps=4)
-        tube(frame((0, -.2, 0), (0, 1, 0), (0, 0, 1)), [(.198, -.02), (.205, -.018), (.205, .018), (.198, .02)], (.55, .55, .53), sides=32)
-        for s in (-1, 1):
-            box((.07, .1, .03), Matrix.Translation((s * .17, -.3, .11)) @ Matrix.Rotation(s * .7, 4, 'Y'), 'steel', 'metal', bevel=.008)
-            ring(frame((s * .17, -.37, .125), (s * .6, 0, 1)), .028, .005, 'steel', sides=16)
-        box((.33, .2, .12), chest, LINEN, bevel=.02)
-        box((.3, .05, .1), at(chest, 0, .115, .01), (.5, .5, .5), bevel=.01)
-        for k in range(5):
-            rod(chest @ Vector((-.12 + k * .06, .14, .0)), chest @ Vector((-.12 + k * .06, .165, .0)), .014 if k % 2 else .02, 'black' if k % 2 else 'steel', sides=14)
-        card(at(chest, .07, .03, .0615), .13, .08, 'stall', (.05, .3, .6, .6))
-        ring(at(chest, -.09, .03, .062), .036, .006, 'steel', sides=24), disc(at(chest, -.09, .03, .062), .036, 'black', sides=24)
-        for x, c in ((-.12, 'steel'), (-.04, 'blue'), (.04, 'red'), (.12, 'steel')):
-            rod(chest @ Vector((x, -.06, .05)), chest @ Vector((x, -.06, .085)), .02, c, 'metal' if c == 'steel' else 'paint', 16)
-        # Hoses from the chest round to the back
-        hose([(-.12, .0, .29), (-.2, -.09, .3), (-.3, -.04, .1), (-.27, .02, -.1)], .02, LINEN, sides=10)
-        hose([(.12, .0, .29), (.2, -.12, .3), (.3, -.08, .1), (.27, -.02, -.1)], .02, LINEN, sides=10)
-        card(frame((.12, .235, .168), (.05, .3, 1)), .1, .065, 'flag7')
-        card(frame((-.12, .235, .168), (-.05, .3, 1)), .08, .08, 'badge2')
-        # Neck ring and helmet, under its cover or not
-        tube(frame((0, .315, .02), (0, 1, .15), (0, 0, 1)), [(.13, -.01), (.158, -.01), (.158, .025), (.135, .025)], 'steel', 'metal', 32, False)
-        if covered:
-            soft([((0, .47, .03), (.178, .165, .19)), ((0, .36, .02), (.15, .08, .16)), ((0, .57, .01), (.13, .1, .14))], COVER, .02, .018, seed + 11, faces=3600, tight=5)
-            hose([(.165 * math.cos(t), .345, .025 + .175 * math.sin(t)) for t in (2 * math.pi * k / 12 for k in range(13))], .012, COVER, sides=7, steps=3)
-        else:
-            ball((0, .47, .02), .165, (.06, .045, .02), 'metal', (1, 1.05, 1.08), 32)
-            soft([((0, .53, -.06), (.185, .15, .17)), ((.15, .46, -.02), (.05, .13, .13)), ((-.15, .46, -.02), (.05, .13, .13))], LINEN, .004, .018, seed + 12, faces=1600)
-            for s in (-1, 1):
-                box((.05, .07, .12), Matrix.Translation((s * .2, .5, .04)), LINEN, bevel=.012)
-                card(frame((s * .2, .5, .102), (0, 0, 1)), .035, .05, 'stall', (.4, .6, .5, .7), group='glow')
+            for y in (.54, .584):
+                q = Matrix.Translation((s * .191, y, .062))
+                ring(q, .017, .004, 'steel', sides=20), disc(at(q, 0, 0, .001), .016, (.8, .8, .75), sides=20)
+        card(frame((.11, .245, .14), (.1, .32, 1)), .09, .058, 'flag7'), card(frame((-.11, .245, .14), (-.1, .32, 1)), .07, .07, 'badge2')
 
 
-def orlan(m, left=((.29, .19, .03), (.4, -.08, .16), (.2, -.14, .4)), right=((-.29, .19, .03), (-.4, -.08, .16), (-.2, -.14, .4)), knees=(.1, .17), feet=(-.08, -.02), band='red', hooded=False, seed=21, gloves=True):
+def orlan(m, band='red', poses=((0, 0), (0, 0)), hooded=False):
     """The Russian suit, one hard chest with a door in its back that one climbs in by. Red bands or blue tell two of them apart"""
-    linen = (.7, .655, .55)
-    c_ = {'red': (.62, .05, .03), 'blue': (.03, .14, .52)}[band]
+    linen = (.74, .69, .58)
+    c = {'red': (.62, .05, .03), 'blue': (.03, .14, .52)}[band]
     with moved(m):
-        hips = [((.115, -.46, -.02), (.15, -.8, knees[0]), (.15, -1.12, feet[0])), ((-.115, -.46, -.02), (-.15, -.8, knees[1]), (-.15, -1.12, feet[1]))]
-        soft([((0, .12, 0), (.255, .22, .185)), ((0, -.1, 0), (.24, .24, .175)), ((0, -.36, -.01), (.205, .16, .165)), ((.2, .19, 0), (.12, .12, .12)), ((-.2, .19, 0), (.12, .12, .12)),
-              *limb(*hips[0], .135, .11, .095), *limb(*hips[1], .135, .11, .095)], linen, .02, .02, seed, faces=11000, tight=9)
-        for h in hips:
-            a, k = Vector(h[2]), Vector(h[1])
-            soft([(a.lerp(k, .1), a + Vector((0, -.06, .02)), .092, .085), (a + Vector((0, -.07, .07)), (.066, .055, .14))], linen, .008, .016, seed + 2, faces=1400)
-            box((.125, .02, .28), Matrix.Translation(a + Vector((0, -.122, .065))), 'dark', bevel=.01)
-            for t in (.3, .72):
-                p = Vector(h[0]).lerp(k, t)
-                d = (k - Vector(h[0])).normalized()
-                tube(frame(p, d, (0, 0, 1)), [(.147, -.02), (.151, -.018), (.151, .018), (.147, .02)], c_, sides=24)
-            p = k.lerp(a, .5)
-            tube(frame(p, (a - k).normalized(), (0, 0, 1)), [(.118, -.018), (.122, -.016), (.122, .016), (.118, .018)], c_, sides=24)
-        for arm_, s in ((left, 1), (right, -1)):
-            a, b, c = (Vector(p) for p in arm_)
-            soft(limb(a, b, c, .102, .09, .074), linen, .016, .018, seed + 4 + s, faces=4400, tight=9)
-            for p, q, r in ((a.lerp(b, .55), b - a, .104), (b.lerp(c, .55), c - b, .092)):
-                tube(frame(p, q, (.3, .2, 1)), [(r, -.024), (r + .005, -.022), (r + .005, .022), (r, .024)], c_, sides=22)
-            cuff(c, c + (c - b), .072)
-            if gloves:
-                d = (c - b).normalized()
-                glove(frame(c + d * .1, d.cross(Vector((s, 0, 0))), d), linen, (.3, .29, .27))
+        both = lambda *bands: [((s * x, y, z), (s * a, b, d), half, c) for s in (-1, 1) for x, y, z, a, b, d, half in bands]  # noqa: E731
+        sewn('body.cloth', linen, bands=both((.14, -.62, .07, 0, 1, -.35, .016), (.12, -.3, -.03, 0, 1, 0, .02)))
+        sewn('leg.cloth', linen, bands=both((.147, -.94, .16, 0, 1, .1, .016), (.145, -1.1, .13, 0, 1, .1, .016))), sewn('leg.band', linen)
+        arms(poses, linen, (.34, .33, .31), both((.36, .08, -.03, .75, -.65, .1, .016), (.452, -.11, .16, -.25, -.1, 1, .016)))
         # The door on its back is the life support
-        soft([(Matrix.Translation((x, y, -.24)), (.12, .12, .09)) for x in (-.16, .0, .16) for y in (-.3, -.12, .08, .26)] + [((x, .4, -.2), (.1, .07, .07)) for x in (-.14, 0, .14)], linen, .012, .022, seed + 8, faces=3000)
-        # The chest: a small panel, valves, hoses in red and blue
-        chest = Matrix.Translation((.04, .04, .2))
-        box((.22, .15, .06), chest, (.62, .62, .6), bevel=.012)
-        for k in range(4):
-            rod(chest @ Vector((-.075 + k * .05, .035, .03)), chest @ Vector((-.075 + k * .05, .035, .05)), .013, 'black', sides=12)
-        box((.12, .03, .006), at(chest, 0, -.03, .032), 'black', bevel=.002)
-        box((.16, .11, .05), Matrix.Translation((-.17, -.06, .19)), linen, bevel=.015)
-        for x, y, c in ((-.14, .13, 'steel'), (.17, .15, 'steel'), (.0, -.12, 'rail')):
-            rod((x, y, .15), (x, y, .23), .024, c, 'metal' if c == 'steel' else 'paint', 16)
-        hose([(-.14, .13, .22), (-.22, .02, .3), (-.24, -.16, .26), (-.2, -.24, .12)], .017, (.62, .05, .03), sides=8)
-        hose([(.17, .15, .22), (.25, .04, .3), (.26, -.14, .25), (.21, -.24, .12)], .017, (.03, .14, .52), sides=8)
-        # Harness across
+        box((.5, .82, .2), Matrix.Translation((0, .12, -.27)), linen, bevel=.07, segments=5)
         for s in (-1, 1):
-            hose([(s * .2, .3, .06), (s * .15, .14, .195), (s * .03, -.12, .195), (-s * .1, -.3, .17), (-s * .17, -.4, .12)], .013, c_, sides=5, steps=5)
-        tube(frame((0, -.24, 0), (0, 1, 0), (0, 0, 1)), [(.23, -.022), (.236, -.02), (.236, .02), (.23, .022)], c_, sides=32)
-        card(frame((-.11, .235, .185), (-.05, .3, 1)), .085, .055, 'flag1')
+            hose([(s * .24, .46, -.18), (s * .262, .1, -.18), (s * .24, -.26, -.18)], .012, 'steel', sides=8)
+        # The chest: a small panel, valves, hoses in red and blue
+        chest = Matrix.Translation((.04, .06, .19)) @ Matrix.Rotation(-.1, 4, 'X')
+        box((.24, .16, .08), chest, (.55, .56, .55), bevel=.014, segments=3)
+        for k in range(4):
+            q = at(chest, -.08 + k * .053, .04, .04)
+            tube(q, [(.019, 0), (.019, .006), (.013, .01), (.012, .026), (.0, .026)], 'black' if k % 2 else 'steel', 'paint' if k % 2 else 'metal', 18)
+        box((.14, .035, .008), at(chest, .02, -.035, .041), 'black', bevel=.003)
+        ring(at(chest, -.085, -.035, .042), .018, .005, c, sides=20)
+        box((.15, .12, .07), Matrix.Translation((-.15, -.1, .165)) @ Matrix.Rotation(-.05, 4, 'X'), linen, bevel=.022, segments=4)
+        for x, y, z, r, c_ in ((-.15, .16, .13, .028, 'steel'), (.19, .14, .12, .028, 'steel'), (.09, -.11, .15, .024, 'rail')):
+            tube(frame((x, y, z), (x, .1, 1)), [(r * 1.3, .0), (r * 1.3, .012), (r, .016), (r, .05), (r * .7, .055), (.0, .055)], c_, 'metal' if c_ == 'steel' else 'paint', 22)
+        hose([(-.16, .165, .18), (-.23, .1, .26), (-.27, -.08, .24), (-.2, -.26, .1)], .016, (.62, .05, .03), ribs=60, sides=10)
+        hose([(.2, .145, .17), (.27, .06, .25), (.29, -.1, .22), (.2, -.27, .1)], .016, (.03, .14, .52), ribs=60, sides=10)
+        card(frame((-.105, .245, .137), (-.1, .32, 1)), .085, .055, 'flag1')
         # A round helmet, fixed to the chest, with a second small window on top
+        neck = frame((0, .33, -.01), (0, 1, .12), (0, 0, 1))
+        tube(neck, [(.185, -.06), (.192, -.03), (.186, .0), (.172, .02), (.16, .025)], linen, sides=48), ring(neck, .183, .009, 'steel', sides=48)
         if hooded:
-            soft([((0, .47, .03), (.185, .17, .19)), ((0, .36, .02), (.16, .08, .16))], (.11, .12, .13), .016, .02, seed + 11, faces=3400, tight=5)
+            soft([((0, .5, .0), (.185, .175, .19)), ((0, .38, -.01), (.17, .08, .17))], (.11, .12, .13), .012, .018, 32, faces=4000, tight=5)
         else:
-            ball((0, .46, .035), .158, (.045, .05, .055), 'metal', (1, 1.04, 1.04), 32)
-            soft([((0, .47, -.06), (.185, .175, .13)), ((.155, .45, -.01), (.045, .14, .1)), ((-.155, .45, -.01), (.045, .14, .1))], linen, .008, .018, seed + 12, faces=2200)
-            ring(frame((0, .46, .045), (0, .12, 1)), .158, .012, 'steel', sides=36)
+            head = Matrix.Translation((0, .49, .0))
+            # The hard shell, open at the front, round a gold visor
+            tube(head @ Matrix.Rotation(-.1, 4, 'X'), [(.176 * math.sin(t), .182 * math.cos(t)) for t in np.linspace(math.radians(52), math.pi, 18)], linen, sides=48)
+            ball((0, .49, .012), .168, (.42, .27, .06), 'metal', (1, 1.03, 1.03), 40)
+            ring(head @ Matrix.Rotation(-.1, 4, 'X') @ Matrix.Translation((0, 0, .112)), .141, .011, 'steel', sides=48)
+            m_ = frame((0, .635, .09), (0, .85, .5), (1, 0, 0))
+            box((.075, .1, .03), m_, 'steel', 'metal', bevel=.012), box((.05, .075, .012), at(m_, 0, 0, .014), 'black', bevel=.005)
             for s in (-1, 1):
-                box((.05, .06, .1), Matrix.Translation((s * .19, .52, .03)), 'steel', 'metal', bevel=.01)
+                q = Matrix.Translation((s * .187, .54, .02))
+                box((.04, .06, .1), q, linen, bevel=.014, segments=3), ring(at(q, 0, 0, .05), .018, .004, 'steel', sides=18), disc(at(q, 0, 0, .051), .017, (.8, .8, .75), sides=18)

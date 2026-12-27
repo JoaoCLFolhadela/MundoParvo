@@ -16,15 +16,28 @@
 .inside-marks .inside-door.docked { color: var(--sp-ink); background: rgba(7,14,30,0.88); border: 1px solid var(--sp-line); }
 .inside-door:hover { filter: brightness(1.1); }
 .inside-door:focus-visible { outline: 3px solid #fff; }
-.inside-where { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; padding: 0.5rem 0.8rem; background: rgba(7,14,30,0.8); border-radius: 6px; pointer-events: none; }
+.inside-where { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 0.5rem 0.8rem; font: inherit; line-height: 1.35; text-align: left; color: inherit; background: rgba(7,14,30,0.88); border: 1px solid var(--sp-line); border-radius: 6px; cursor: pointer; }
+.inside-where:is(:hover, :focus-visible) { border-color: var(--sp-cyan); }
 .inside-where b { font-family: var(--display); letter-spacing: 0.06em; }
 .inside-where span { color: var(--sp-soft); }
+.inside-where .inside-more { display: flex; align-items: center; gap: 0.25rem; color: var(--sp-cyan); }
+.inside-more svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .inside-hint { position: absolute; inset: auto 0 84px; width: max-content; margin: 0 auto; padding: 0.4rem 1rem; background: rgba(7,14,30,0.8); border-radius: 18px; pointer-events: none; animation: inside-in 500ms 900ms backwards; }
 .inside-card { position: absolute; left: 16px; bottom: 16px; max-width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 0.7rem 0.9rem; background: rgba(7,14,30,0.92); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
 .inside-card h3 { margin: 0; font-family: var(--display); font-size: 1rem; letter-spacing: 0.06em; color: var(--sp-cyan); }
 .inside-card p { margin: 0.25rem 0 0; line-height: 1.4; }
+/* The ledger of the module one is in */
+.inside-about { width: 330px; pointer-events: auto; animation: inside-in 200ms; }
+.inside-about h3 { padding-right: 40px; font-size: 1.15rem; line-height: 1.7rem; }
+.inside-about .sl-close { top: 0; right: 0; padding: 0; color: var(--sp-soft); background: none; border: 0; cursor: pointer; }
+.inside-about .sl-close:is(:hover, :focus-visible) { color: #fff; }
+.inside-about dl { margin: 0.6rem 0 0; }
+.inside-about dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-top: 1px dotted rgba(169,189,219,0.28); }
+.inside-about dt { flex: none; color: var(--sp-soft); }
+.inside-about dd { margin: 0; text-align: right; font-weight: 600; }
 /* The plan, bottom right */
 .inside-plan { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.inside-plan > div { display: flex; gap: 8px; }
 .inside-plan .iss-btn { position: static; pointer-events: auto; }
 .inside-map { width: 264px; height: auto; padding: 8px; background: rgba(7,14,30,0.86); border: 1px solid var(--sp-line); border-radius: 6px; pointer-events: auto; animation: inside-in 200ms; }
 .inside-map g { cursor: pointer; outline: none; }

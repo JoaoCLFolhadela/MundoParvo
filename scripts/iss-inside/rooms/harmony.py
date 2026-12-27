@@ -76,13 +76,7 @@ def bedroom(m, w, h):
         quilt(end, w, deep, (.6, .58, .5), .17, .016)
     lamp(at(m, .1, h / 2 - .06, -deep * .45) @ Matrix.Rotation(math.pi / 2, 4, 'X'), .34, .07, 5, (1, .86, .68))
     # The sleeping bag, tied to the wall so that the sleeper doesn't drift
-    b = at(m, -.2, -.12, -deep + .17)
-    p = lambda x, y, z=0.: b @ Vector((x, y, z))  # noqa: E731
-    soft([(p(0, -.72), p(0, -.2), .12, .19), (p(0, -.2), p(0, .42), .19, .21), (p(0, .42), p(0, .66), .2, .14), (p(-.1, .3, .03), p(-.1, -.3, .04), .12, .1), (p(.1, .3, .03), p(.1, -.3, .04), .12, .1)], (.06, .16, .1), .016, .02, seed=5, faces=9000)
-    ball(b @ Matrix.Translation((0, .69, .1)), .13, 'cloth', squash=(1.1, .8, .45))
-    for y in (-.45, .02, .4):
-        box((.42, .035, .012), at(b, 0, y, .2 if y > -.3 else .155), 'dark', bevel=.004)
-    rod(p(0, -.5, .16), p(0, .5, .215), .004, 'steel', 'metal', 6)
+    sleeping_bag(at(m, -.18, -.06, -deep + .025), (.07, .2, .13), (.66, .6, .46), seed=3)
     # Two laptops, pictures from home, a book, headphones, a torch
     right = walls[1]
     for y, z, picture in ((.28, .16, 'page1'), (-.12, .16, 'map')):
@@ -123,7 +117,6 @@ def kit_():
     card(upright('right', 5.36, -.35, .012), .2, .27, 'notes')
     duct([(0, -.36, .36), (.6, -.36, .4), (1.1, -.5, .58), (2.1, -.62, .74), (3.2, -.6, .82), (4.0, -.35, .85), (4.35, .4, .7), (4.35, 1.2, .36), (4.35, 2.15, .3)], .06, 'cloth', 40, clips=(2, 4))
     tangle(20, 1.98, 3.4, clear=[('left', 1.9, 2.1)]), tangle(7, 5.1, 5.55)
-    adrift((3.1, .25, -.25), 'food8', .2)
 
 
 def build():

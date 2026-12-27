@@ -3,11 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 import { convertText } from '../../data/money';
 import { useMoney } from '../../hooks/useCurrency';
 import { explorer, useExplorer } from '../../hooks/useExplorer';
+import AboutModule from './AboutModule';
+import { humWanted, stationHum } from './hum';
 import { showInside } from './insideViewer';
 import { PLACES, POINTS, doors, type PlaceId } from './places';
 import { ROOMS } from './rooms';
 import StationMap from './StationMap';
 import './inside.css';
+
+/** A phone has room for one card at a time */
+const narrow = () => !window.matchMedia('(min-width: 900px)').matches;
 
 /** Until the first frame has placed it */
 const HIDDEN = { visibility: 'hidden' } as const;
@@ -29,7 +34,10 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   /** The part of the station one is in or passing through */
   const [part, setPart] = useState<string>(PLACES[start].part);
   const [waiting, setWaiting] = useState(false);
-  const [map, setMap] = useState(() => window.matchMedia('(min-width: 900px)').matches);
+  const [map, setMap] = useState(() => !narrow());
+  const [about, setAbout] = useState(false);
+  const [sound, setSound] = useState(humWanted);
+  const hum = useRef<ReturnType<typeof stationHum>>(null);
   const found = useExplorer().found;
   const money = useMoney();
   const [open, setOpen] = useState<string | null>(null);
@@ -49,9 +57,10 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
           setOpen(null);
           if (!p) return;
           setPart(PLACES[p].part);
+          hum.current?.enter(PLACES[p].room);
           explorer.recordFound(`module:${PLACES[p].part}`);
         },
-        onRoom: (room) => setPart(ROOMS[room].part),
+        onRoom: (room) => { setPart(ROOMS[room].part); hum.current?.enter(room); },
         onWait: setWaiting,
         onFrame: ({ spots }) => {
           const width = canvas.current!.clientWidth;
@@ -83,15 +92,22 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   }, [start]);
 
   useEffect(() => {
+    const h = stationHum();
+    hum.current = h;
+    return () => { hum.current = null; h.dispose(); };
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.stopImmediatePropagation();
       if (open) setOpen(null);
+      else if (about) setAbout(false);
       else leave.current();
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [open]);
+  }, [open, about]);
 
   const mark = (id: string) => (el: HTMLButtonElement | null) => {
     if (!el) return;
@@ -101,9 +117,9 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const point = POINTS.find((p) => p.id === open);
 
   return (
-    <div className={`inside${ready ? ' ready' : ''}${point ? ' asked' : ''}`} role="dialog" aria-label="Inside the International Space Station">
+    <div className={`inside${ready ? ' ready' : ''}${point || about ? ' asked' : ''}`} role="dialog" aria-label="Inside the International Space Station">
       {failed ? <p className="iss-failed">This device can’t show the inside of the station.</p> : (
-        <canvas ref={canvas} tabIndex={0} aria-label="Inside the station. Drag or use the arrow keys to look around" onPointerDown={() => { setTurned(true); setOpen(null); }} />
+        <canvas ref={canvas} tabIndex={0} aria-label="Inside the station. Drag or use the arrow keys to look around" onPointerDown={() => { setTurned(true); setOpen(null); if (narrow()) setAbout(false); }} />
       )}
       {place && (
         <div className="inside-marks">
@@ -114,7 +130,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
             ><i /></button>
           ))}
           {doors(place).map(({ to }) => (
-            <button key={`${place}:to:${to}`} ref={mark(`to:${to}`)} className="inside-door" style={HIDDEN} onClick={() => { setTurned(true); viewer.current?.go(to); }}>
+            <button key={`${place}:to:${to}`} ref={mark(`to:${to}`)} className="inside-door" style={HIDDEN} onClick={() => { setTurned(true); if (narrow()) setAbout(false); viewer.current?.go(to); }}>
               {words(place, to)}
             </button>
           ))}
@@ -123,18 +139,25 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       <button className="iss-btn iss-back" onClick={onClose}>
         <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back outside
       </button>
-      {ready && !point && (
-        <div className="inside-where">
+      {ready && !point && !about && (
+        <button className="inside-where" onClick={() => { setTurned(true); setAbout(true); }}>
           <b>{part}</b>
+          <span className="inside-more">About this module<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3l5 5-5 5" /></svg></span>
           {place && PLACES[place].view && under && <span>Now over: {under}</span>}
-        </div>
+        </button>
       )}
+      {ready && !point && about && <AboutModule part={part} onClose={() => setAbout(false)} />}
       {ready && (
         <div className="inside-plan">
-          {map && <StationMap here={part} visited={(p) => found.includes(`module:${p}`)} onGo={(to) => { setTurned(true); setOpen(null); viewer.current?.go(to); if (!window.matchMedia('(min-width: 900px)').matches) setMap(false); }} />}
-          <button className="iss-btn" aria-expanded={map} onClick={() => { setTurned(true); setMap(!map); }}>
-            <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1v14M3 5h10M4 10h8" /></svg>{map ? 'Hide plan' : 'Plan'}
-          </button>
+          {map && <StationMap here={part} visited={(p) => found.includes(`module:${p}`)} onGo={(to) => { setTurned(true); setOpen(null); viewer.current?.go(to); if (narrow()) setMap(false); }} />}
+          <div>
+            <button className="iss-btn" aria-label="Sound of the fans" aria-pressed={sound} title={sound ? 'Sound off' : 'Sound on'} onClick={() => { setSound(!sound); hum.current?.turn(!sound); }}>
+              <svg viewBox="0 0 16 16" aria-hidden><path d="M2 6v4h2.5L8 13V3L4.5 6z" />{sound ? <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" /> : <path d="m11 6 4 4m0-4-4 4" />}</svg>
+            </button>
+            <button className="iss-btn" aria-expanded={map} onClick={() => { setTurned(true); setMap(!map); }}>
+              <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1v14M3 5h10M4 10h8" /></svg>{map ? 'Hide plan' : 'Plan'}
+            </button>
+          </div>
         </div>
       )}
       {ready && !turned && !point && <p className="inside-hint">Drag to look around</p>}

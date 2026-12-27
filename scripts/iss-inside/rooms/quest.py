@@ -69,12 +69,9 @@ def yellow_wall():
 
 def suits():
     """On their stands, backs to the walls, turned a little to whoever comes in"""
-    for s, seed in ((1, 1), (-1, 5)):
+    for s in (1, -1):
         m = frame((1.98, s * .69, .12), (-.72, -s, .04))
-        flip = {'left': ((.3, .2, .04), (.45, -.06, .1), (.34, .0, .35)), 'right': ((-.3, .2, .04), (-.43, -.1, .08), (-.36, -.24, .31))}
-        if s < 0:
-            flip = {'left': ((.3, .2, .04), (.43, -.1, .08), (.36, -.26, .3)), 'right': ((-.3, .2, .04), (-.46, -.06, .1), (-.35, .02, .35))}
-        emu(m, **flip, stripe='red' if s > 0 else None, seed=seed, knees=(.12, .06), feet=(-.04, -.12))
+        emu(m, 'red' if s > 0 else None, ((32, 40), (20, 22)) if s > 0 else ((20, 22), (32, 40)))
         # The stand
         back = m @ Matrix.Translation((0, 0, -.34))
         box((.5, .9, .05), back, 'grey', bevel=.01)
@@ -123,7 +120,7 @@ def tools():
         handrail(upright(side, .36, -.5, .03).translation, upright(side, .36, .3, .03).translation, -Vector(SIDES[side][0]), 'sky')
     handrail((1.0, -.62, -W + .02), (1.0, .62, -W + .02), (0, 0, 1), 'sky')
     extinguisher(frame((.42, W - .02, -.62), (0, -1, 0)))
-    duct([(-.1, .2, .5), (.3, .26, .56), (.8, .34, .72), (1.5, .32, .78), (2.1, .34, .72), (2.55, .36, .5), (2.85, .34, .36), (3.3, .46, .4), (3.7, .55, .34)], .078, (.75, .13, .035), clips=(3, 6))
+    duct([(-.1, .2, .5), (.3, .26, .56), (.8, .34, .72), (1.5, .32, .78), (2.1, .34, .72), (2.55, .36, .5), (2.85, .34, .36), (3.3, .46, .4), (3.7, .55, .34)], .078, (.75, .13, .035), clips=(3, 6), mouth=True)
 
 
 def crew_lock():
@@ -231,7 +228,7 @@ def crew_lock():
     for a, b in ((35, 95), (100, 160)):
         hose([around(a + (b - a) * k / 4, 5.0 + .08 * math.sin(k * 2), .03 + .02 * (k % 2)).translation for k in range(5)], .009, 'red' if a > 90 else 'rail', sides=6)
     # One more suit, waiting at the far end, and the soft dark bags for tools
-    emu(frame((5.06, .1, .14), (-1, -.12, .1), (.0, .2, 1)), left=((.3, .2, .04), (.5, .12, .16), (.5, .36, .34)), right=((-.3, .2, .04), (-.48, .0, .12), (-.44, -.02, .4)), covered=False, seed=9, knees=(.24, .3), feet=(.0, .1))
+    emu(frame((5.06, .1, .14), (-1, -.12, .1), (.0, .2, 1)), None, ((0, 5), (12, 20)))
     bag((.42, .38, .3), Matrix.Translation((3.5, .52, -.6)) @ Matrix.Rotation(.6, 4, 'X'), 'soot'), bag((.4, .34, .28), Matrix.Translation((3.4, -.45, -.68)) @ Matrix.Rotation(-.5, 4, 'X'), 'cloth')
 
 

@@ -163,7 +163,7 @@ def kit_():
     for k, (side, x, z) in enumerate((('left', BAYS[0], .75), ('left', BAYS[5] + .2, .8), ('right', BAYS[5] - .15, .78), ('right', BAYS[0] + .2, .72))):
         card(upright(side, x, z, .012), .18, .18, f'badge{k}'), card(upright(side, x + .28, z - .06, .012), .19, .26, ('notes', 'notes2')[k % 2])
     duct([(8.8, -.36, .36), (8.2, -.4, .4), (7.7, -.62, .62), (7.0, -.78, .8), (5.6, -.8, .82), (4.4, -.8, .8), (3.8, -.74, .84), (3.6, -.6, .96)], .06, 'cloth', 40, clips=(2, 4))
-    tangle(44, 1.35, 7.7), adrift((3.4, .15, -.2), 'food6', .4)
+    tangle(44, 1.35, 7.7)
     # A crew member's socks and a pen, let go of
     rod((5.9, .3, .12), (6.02, .27, .17), .006, 'rail', sides=8)
 
