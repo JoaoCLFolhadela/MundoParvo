@@ -76,9 +76,9 @@ void main() {
       h += (noise(r * 74. + slow * 20.) - .5) * .2 * seen(74., wide);
       // Seen from close by, the gas boils
       float s = seen(95., wide);
-      if (s > 0.) h += (grains(b * 95. + bend * 5.) - .62) * .24 * s * (1. - .72 * seen(240., wide));
+      if (s > 0.) h += (grains(b * 95. + bend * 5.) - .62) * .24 * s * (1. - .85 * seen(240., wide));
       s = seen(240., wide);
-      if (s > 0.) h += (grains(b * 240. + bend * 9.) - .62) * .24 * s;
+      if (s > 0.) h += (grains(b * 240. + bend * 9.) - .62) * .24 * s * (1. - .7 * seen(560., wide));
       s = seen(620., wide);
       if (s > 0.) h += (noise(b * 620. + bend * 30. + time * .3) - .5) * .16 * s;
       // Spots, in the two belts where they come

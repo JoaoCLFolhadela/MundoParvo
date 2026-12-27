@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
+import { writeSpaceLink, type SpacePlace } from './link';
 import { makeClouds, ramp, seeded } from './clouds';
 import { FAMOUS } from './craft';
 import { Layers, type LayersHandle } from './layers/Layers';
@@ -14,6 +15,7 @@ import { makeLight } from './light';
 import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
+import { Catch } from '../components/Catch';
 import { explorer } from '../hooks/useExplorer';
 import { POINTS } from '../data/ranks';
 import { THING_IDS, WORLD_IDS } from '../data/spaceFinds';
@@ -29,7 +31,10 @@ const IssStation = lazy(loadStation);
 const CraftStation = lazy(() => import('./CraftStation'));
 const loadRover = () => import('./rover/RoverStation');
 const RoverStation = lazy(loadRover);
-const Icarus = lazy(() => import('./Icarus'));
+const loadIcarus = () => import('./Icarus');
+const Icarus = lazy(loadIcarus);
+/** How long the fall into the Sun lasts */
+const BURN_MS = 7600;
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -57,6 +62,8 @@ export interface SpaceViewProps {
   mapCentre: number;
   /** The flat map was showing its night lights as we left */
   night: boolean;
+  /** The view to open on, after a refresh */
+  start: SpacePlace | null;
   onAway: (away: boolean) => void;
   /** The Earth is reached: from here on, the way back leads to a map with its night lights on */
   onArrived: () => void;
@@ -96,9 +103,10 @@ function skyAt(dark: number) {
   return `rgb(${mix(79, 4)},${mix(147, 6)},${mix(220, 13)})`;
 }
 
-export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, onArrived, onHome, onThrown }: SpaceViewProps) {
+export default function SpaceView({ flight, mapRef, mapCentre, night, start, onAway, onArrived, onHome, onThrown }: SpaceViewProps) {
   // The map changes its layer while we are away: only the one we left matters here
   const [mapNight] = useState(night);
+  const [from] = useState(start);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
@@ -119,10 +127,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const leaveStation = useCallback(() => setStation(null), []);
   /** Flown too close to the Sun */
   const [burning, setBurning] = useState(false);
+  // Fetched once we are at the Sun, so that the fall never waits for its wings
+  useEffect(() => { if (focus.planet === 'sun') loadIcarus().then((m) => m.preload(), () => {}); }, [focus]);
   /** Falling into it all the while, until the flash */
   const plunging = useRef(false);
   const throwBack = useCallback(() => {
     plunging.current = false;
+    explorer.recordFound('icarus');
     flight.go(1);
   }, [flight]);
   const cooled = useCallback(() => setBurning(false), []);
@@ -337,7 +348,6 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         return true;
       }
       if (at.planet !== 'sun') return false;
-      explorer.recordFound('icarus');
       setBurning(true);
       setPicked(null);
       setLedger(null);
@@ -406,6 +416,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       }
       turnTo({ planet, moon }, deep);
     };
+
+    if (from) wish.current = { planet: from.planet, moon: from.moon };
 
     const frame = (now: number) => {
       // Asked for first, so that an error while drawing one frame can never freeze the view and its buttons
@@ -480,7 +492,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (nowRests !== rests) setResting((rests = nowRests));
       if (flight.closest !== full) setClosest((full = flight.closest));
       // Under the flash we are let go of at once
-      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / 5200) : 0;
+      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / BURN_MS) : 0;
       const lens = flight.magnified * (1 + 1.6 * plunge ** 2);
 
       if (galaxy === undefined && deep > 1.4) {
@@ -533,6 +545,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
         balls = makeBalls(ballsAt);
         balls?.resize(w, h);
         balls?.load(WORLDS.earth.moons[0]);
+        // Somewhere else already, if we came straight here
+        if (!isEarth(at)) balls?.load(moonOf(at) ?? WORLDS[at.planet]);
       }
       if (deep < 2.02 || deep > 3.98) camera.reset();
       camera.frame(w, h, midY, disc, yaw, pitch);
@@ -722,7 +736,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       box.removeEventListener('pointerup', up);
       box.removeEventListener('pointercancel', up);
     };
-  }, [flight, mapRef, mapCentre, mapNight]);
+  }, [flight, mapRef, mapCentre, mapNight, from]);
 
   useEffect(() => {
     if (!picked) return;
@@ -777,6 +791,21 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     const id = station ?? picked;
     if (id && THING_IDS.includes(id)) found('thing', id);
   }, [picked, station]);
+
+  // The address follows the view. After a refresh at a spacecraft, we go back up to it once its planet is there
+  const craft = useRef(from?.craft ?? null);
+  useEffect(() => {
+    if (!arrived || !resting) return;
+    if (craft.current) {
+      const id = craft.current;
+      const soon = setTimeout(() => {
+        craft.current = null;
+        if (STATIONS.has(id)) setStation(id);
+      }, 600);
+      return () => clearTimeout(soon);
+    }
+    writeSpaceLink({ stop: level, planet: focus.planet, moon: focus.moon, craft: station });
+  }, [arrived, resting, level, focus, station]);
 
   /** Down to a planet or one of its moons: up close (stop 0), or the planet among its moons (stop 1) */
   const fly = (planet: string, moon: string | null, stop = 0) => {
@@ -850,18 +879,18 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           <button onClick={() => flight.step(1)} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
       </div>
-      {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
-      {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
+      {swallowed && <Catch onFail={() => onThrown(HOME)}><Suspense><Swallowed onOut={onThrown} /></Suspense></Catch>}
+      {eclipse && <Catch onFail={() => flight.wake()}><Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense></Catch>}
     </div>
-    {burning && <Suspense><Icarus onThrown={throwBack} onOut={cooled} /></Suspense>}
-    {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
+    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
+    {ledger && <Catch onFail={closeLedger}><Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense></Catch>}
     {station && (
-      <Suspense>
+      <Catch onFail={leaveStation}><Suspense>
         {station === 'perseverance' ? <RoverStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Mars" />
           : station === 'iss'
           ? <IssStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Earth" />
           : <CraftStation id={station} onClose={leaveStation} behind={root} from={stationSpot} back={station === 'hubble' || station === 'webb' ? 'Back to Earth' : 'Back'} />}
-      </Suspense>
+      </Suspense></Catch>
     )}
     </>
   );

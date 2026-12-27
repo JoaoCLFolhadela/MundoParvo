@@ -58,6 +58,8 @@ export class Flight {
   private aim: number | null = null;
   private pace = 0;
   private outwards = true;
+  /** The stop to be at as soon as space is drawn, after a refresh */
+  private resume: number | null = null;
   /** Where on screen the last zoom in was aimed, or null if it came from a button */
   pointer: { x: number; y: number } | null = null;
   /** The close-up we can go down to is the Earth, with the map under it. Another planet or a moon has no map */
@@ -176,8 +178,12 @@ export class Flight {
     return this.closeAt === 3 ? { goal: this.close, now: this.lens } : { goal: 0, now: 0 };
   }
 
+  resumeAt(stop: number) {
+    this.resume = stop;
+  }
+
   get active() {
-    return this.goal > 0 || this.t > 0 || this.wanted > 0;
+    return this.resume !== null || this.goal > 0 || this.t > 0 || this.wanted > 0;
   }
 
   /** Zooming out is positive. */
@@ -262,19 +268,27 @@ export class Flight {
     this.aim = 1 + stop;
   }
 
-  /** A button's step: out (1) or in (-1), through the closer views of a stop first. In from the Earth is home. */
+  /** A button's step: out (1) or in (-1), one stop per press, Earth to the oldest light. In from the Earth is home.
+   * Only the close-up of another world has nothing further in: there + looks closer (and at the Sun's, falls in) */
   step(by: 1 | -1) {
+    if (this.swallowed) return;
     this.pointer = null;
     if (by > 0 && this.goal === FAR) {
       this.eclipsed = true;
       this.past = 1;
       return;
     }
-    // Two presses from the usual view to the closest
-    const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
-    if (this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
-    if (by < 0 && this.atClosest && this.burn()) return;
-    if (by < 0 && stop === 3 && Math.round(this.goal) === 4 && this.stopsHere) return;
+    if (by < 0 && !this.grounded && Math.round(this.goal) === 1) {
+      // Two presses from the usual view to the closest
+      if (this.look(this.room(0) / 2)) return;
+      if (this.atClosest && this.burn()) return;
+    }
+    // Leaving the galaxy from somewhere inside it: the picture draws back on the way
+    if (this.closeAt === 3 && this.close > 0) {
+      this.onZoom(this.close, 0);
+      this.close = 0;
+      this.gliding = false;
+    }
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
       if (this.grounded) this.home();
@@ -309,12 +323,20 @@ export class Flight {
   /** Back to the map at once: space failed to load, or the graphics were lost. */
   abort() {
     this.failed = true;
+    this.resume = null;
     this.goal = this.t = this.wanted = 0;
     this.heading = null;
   }
 
   tick(dt: number) {
     this.idle += dt;
+    if (this.resume !== null) {
+      if (!this.ready) return;
+      this.goal = this.t = 1 + this.resume;
+      this.low = this.resume ? 1 : 0;
+      this.high = FAR;
+      this.resume = null;
+    }
     if (this.goal === 1 && this.t > 0.97 && performance.now() - this.pushed > PAUSE_MS) {
       this.low = 0;
       this.high = FAR;

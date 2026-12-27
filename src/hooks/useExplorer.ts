@@ -35,6 +35,9 @@ export interface ExplorerState {
   blanks: number;
   /** Quiz answers got wrong or left to run out, all told */
   misses: number;
+  /** Questions got wrong and not yet won back, and those since answered right: each is learnt once */
+  missed: string[];
+  learned: string[];
   /** What each perfect quiz round was worth, in the order they were won */
   perfects: number[];
   /** Map pins whose card has been read, as kind:name */
@@ -54,7 +57,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, missed: [], learned: [], pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -109,8 +112,19 @@ export const explorer = {
     const day = new Date().toLocaleDateString('en-CA');
     if (!state.factDays.includes(day)) set({ factDays: [...state.factDays, day] });
   },
+  /**
+   * A right answer, returning what it earned. Each question counts once, except that one learnt from a
+   * mistake (missed, then answered right) counts double from then on.
+   */
   recordAnswer(question: string, worth: number) {
-    if (!state.correct.includes(question)) set({ correct: [...state.correct, question], worth: { ...state.worth, [question]: worth } });
+    const learnt = state.missed.includes(question);
+    const won = state.correct.includes(question);
+    // Answers from before questions had levels have no worth of their own
+    const had = won ? state.worth[question] ?? 10 : 0;
+    const now = learnt ? 2 * worth : won ? had : worth;
+    if (learnt) set({ missed: state.missed.filter((q) => q !== question), learned: [...state.learned, question] });
+    if (!won || now !== had) set({ correct: won ? state.correct : [...state.correct, question], worth: { ...state.worth, [question]: now } });
+    return { earned: now - had, learnt };
   },
   recordAsked(question: string) {
     set({ asked: [...state.asked.filter((q) => q !== question), question] });
@@ -118,8 +132,9 @@ export const explorer = {
   recordRound(score: number) {
     if (score > state.best) set({ best: score });
   },
-  recordMiss() {
-    set({ misses: state.misses + 1 });
+  recordMiss(question: string) {
+    const fresh = !state.missed.includes(question) && !state.learned.includes(question);
+    set({ misses: state.misses + 1, missed: fresh ? [...state.missed, question] : state.missed });
   },
   recordBlank() {
     set({ blanks: state.blanks + 1 });
@@ -137,6 +152,7 @@ export const explorer = {
   recordSpace() {
     if (!state.space) set({ space: true });
   },
+  foundSoFar: () => state.found,
   /** True if this is the first time */
   recordFound(key: string) {
     if (state.found.includes(key)) return false;
