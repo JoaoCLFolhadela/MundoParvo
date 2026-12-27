@@ -14,6 +14,7 @@ import bpy  # first: it brings the next one along
 import bmesh
 import numpy as np
 from mathutils import Matrix, Vector, noise
+from mathutils.bvhtree import BVHTree
 
 import atlas
 
@@ -825,6 +826,64 @@ def material(name):
 GLOW = 1.2
 
 
+def turn_out(looks, report=False):
+    """Turn round every surface that shows its back to someone floating in the room: light is painted on fronts only, so
+    it would be black. `looks` tells where one can be"""
+    pieces = [o for name, objects in groups.items() if name != 'glass' for o in objects]
+    spots, faces = [], []
+    for o in pieces:
+        n = len(spots)
+        spots += [o.matrix_world @ v.co for v in o.data.vertices]
+        faces += [tuple(n + i for i in p.vertices) for p in o.data.polygons]
+    everything = BVHTree.FromPolygons(spots, faces)
+
+    def clear(a, b):
+        way = b - a
+        return everything.ray_cast(a, way.normalized(), way.length - .002)[0] is None
+    known = [Vector(a) for a, *_ in looks.values()]
+    axis = [Vector((x / 4, y, z)) for x in range(int(min(p.x for p in spots) * 4), int(max(p.x for p in spots) * 4) + 1) for y, z in ((0, .1), (.3, 0), (-.3, 0))]
+    eyes = known + [p for p in axis if any(clear(k, p) for k in known)]
+    turned = 0
+    for o in pieces:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        left, wrong = set(bm.faces), []
+        for first in bm.faces:
+            if first not in left:
+                continue
+            left.discard(first)
+            part, edge = [first], [first]
+            while edge:
+                for e in edge.pop().edges:
+                    for f in e.link_faces:
+                        if f in left:
+                            left.discard(f), part.append(f), edge.append(f)
+            size = sum(f.calc_area() for f in part)
+            if size < .0005:
+                continue
+            front = back = 0
+            for f in sorted(part, key=lambda f: -f.calc_area())[:400][::max(1, min(len(part), 400) // 24)]:
+                n = o.matrix_world.to_3x3() @ f.normal
+                middle = o.matrix_world @ f.calc_center_median()
+                for p in (middle, *(middle.lerp(o.matrix_world @ v.co, .8) for v in list(f.verts)[:4] if f.calc_area() > .01)):
+                    for eye in eyes:
+                        way = eye - p
+                        if way.length < 3 and clear(eye, p):
+                            seen = f.calc_area() * n.dot(way.normalized())
+                            front, back = front + max(0, seen), back + max(0, -seen)
+            if back > 3 * front:
+                wrong += part
+                turned += 1
+                if report:
+                    at_ = sum((o.matrix_world @ f.calc_center_median() for f in part), Vector()) / len(part)
+                    print('turned', [round(x, 2) for x in at_], f'{size * 1e4:.0f} cm2', len(part), 'faces', round(front / back, 2), next(k for k, v in groups.items() if o in v))
+        if wrong:
+            bmesh.ops.reverse_faces(bm, faces=wrong)
+            bm.to_mesh(o.data)
+        bm.free()
+    print('turned round', turned, 'of what shows its back, seen from', len(eyes), flush=True)
+
+
 def join(name, objects):
     for o in bpy.context.selected_objects:
         o.select_set(False)
@@ -843,6 +902,7 @@ def join(name, objects):
 def write(out, place, looks, size=1536, samples=64, sky=False, hull=(), look=None):
     """Join what was made, put it where it belongs, paint the light on it and write it all to `out`.
     `sky` lights the daylight picture from an Earth that fills everything below the horizon, past the boxes in `hull`"""
+    turn_out(looks)
     meshes = {name: join(name, objects) for name, objects in groups.items()}
     print('triangles', {k: sum(len(p.vertices) - 2 for p in o.data.polygons) for k, o in meshes.items()}, flush=True)
     for o in meshes.values():

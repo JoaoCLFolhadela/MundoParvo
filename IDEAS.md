@@ -40,7 +40,7 @@ who have visited, people on board at any moment, money spent, modules added and 
 Every series needs a source.
 
 The station opens from the space view with its ledger, charts and a 3D model slimmed from NASA's.
-Next: going inside each module.
+One can also go inside and float through every pressurised module.
 
 Nice to have, low priority: a climb through the history of flight between the clouds and space. Zooming out passes
 a few landmarks, each clickable to read about it: the first crewed balloon (1783), weather balloons (1890s), the

@@ -18,8 +18,8 @@ const WIDE = 78
 const CLOSE = 24
 /** Metres a second, once under way */
 const PACE = 2.1
-/** How many rooms are kept: the ones least lately seen go first */
-const KEEP = 9
+/** How many rooms are kept, on a phone and elsewhere: the ones least lately seen go first */
+const KEEP = [6, 9]
 /** Metres behind a window within which our own model still shows, such as the Cupola's shutters */
 const NEAR = 1.2
 
@@ -277,7 +277,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     for (const p of plugs) p.mesh.visible = drawn(p.a) !== drawn(p.b)
   }
   const want = (ids: RoomId[]) => {
-    wanted = new Set(ids.flatMap((id) => [...seenFrom(id)]))
+    wanted = new Set(ids.flatMap((id) => [...seenFrom(id, small)]))
     show()
     const windows = [...wanted].some((id) => WINDOWS[id])
     earth.sheet.visible = afresh.visible = windows
@@ -285,7 +285,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     if (windows) outside().catch(() => {})
     if (station) station.visible = windows
     const spare = [...rooms.entries()].filter(([id]) => !wanted.has(id)).sort((a, b) => a[1].seen - b[1].seen)
-    while (rooms.size > KEEP && spare.length) drop(spare.shift()![0])
+    while (rooms.size > KEEP[small ? 0 : 1] && spare.length) drop(spare.shift()![0])
   }
 
   /** NASA's model, seen through the windows. Round those of the rooms that are drawn, its hull is cut open */
@@ -434,7 +434,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     want([PLACES[place].room])
     reflect()
     on.onPlace(place)
-    ensure(seenFrom(PLACES[place].room)).then(() => !gone && !trip && reflect()).catch(() => {})
+    ensure(seenFrom(PLACES[place].room, small)).then(() => !gone && !trip && reflect()).catch(() => {})
   }
 
   // ---- hands
@@ -532,7 +532,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     on.onReady()
     on.onPlace(place)
     // The rooms next door can come after
-    await ensure(seenFrom(here)).catch(() => {})
+    await ensure(seenFrom(here, small)).catch(() => {})
     if (!gone && !trip) reflect()
   }
   load().catch(() => !gone && on.onFailed())

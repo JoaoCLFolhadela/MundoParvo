@@ -89,10 +89,10 @@ const LINES: RoomId[][] = [
   ['leonardo', 'tranquility', 'beam'], ['poisk', 'zvezda', 'nauka', 'prichal'], ['rassvet', 'zarya'],
 ]
 
-/** The rooms worth drawing for someone in `room`: those in line with it, and those next door */
-export function seenFrom(room: RoomId): Set<RoomId> {
+/** The rooms worth drawing for someone in `room`: those next door, and unless `few` will do, those in line with it */
+export function seenFrom(room: RoomId, few = false): Set<RoomId> {
   const out = new Set<RoomId>([room])
-  for (const line of LINES) if (line.includes(room)) line.forEach((r) => out.add(r))
+  if (!few) for (const line of LINES) if (line.includes(room)) line.forEach((r) => out.add(r))
   for (const [a, b] of HATCHES) {
     if (a === room) out.add(b)
     if (b === room) out.add(a)
