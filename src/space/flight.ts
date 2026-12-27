@@ -262,19 +262,27 @@ export class Flight {
     this.aim = 1 + stop;
   }
 
-  /** A button's step: out (1) or in (-1), through the closer views of a stop first. In from the Earth is home. */
+  /** A button's step: out (1) or in (-1), one stop per press, Earth to the oldest light. In from the Earth is home.
+   * Only the close-up of another world has nothing further in: there + looks closer (and at the Sun's, falls in) */
   step(by: 1 | -1) {
+    if (this.swallowed) return;
     this.pointer = null;
     if (by > 0 && this.goal === FAR) {
       this.eclipsed = true;
       this.past = 1;
       return;
     }
-    // Two presses from the usual view to the closest. But from a planet among its moons, one press in goes to the planet
-    const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
-    if (!(by < 0 && stop === 1) && this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
-    if (by < 0 && this.atClosest && this.burn()) return;
-    if (by < 0 && stop === 3 && Math.round(this.goal) === 4 && this.stopsHere) return;
+    if (by < 0 && !this.grounded && Math.round(this.goal) === 1) {
+      // Two presses from the usual view to the closest
+      if (this.look(this.room(0) / 2)) return;
+      if (this.atClosest && this.burn()) return;
+    }
+    // Leaving the galaxy from somewhere inside it: the picture draws back on the way
+    if (this.closeAt === 3 && this.close > 0) {
+      this.onZoom(this.close, 0);
+      this.close = 0;
+      this.gliding = false;
+    }
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
       if (this.grounded) this.home();
