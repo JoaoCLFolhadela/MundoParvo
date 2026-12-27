@@ -1,0 +1,121 @@
+[
+ {
+  "path": "portraits/tokayev.jpg",
+  "wiki": "Kassym-Jomart Tokayev",
+  "shows": "portrait of President Tokayev",
+  "credit": "CREDIT_tokayev",
+  "page": "PAGE_tokayev"
+ },
+ {
+  "path": "portraits/bektenov.jpg",
+  "wiki": "Oljas Bektenov",
+  "shows": "portrait of Olzhas Bektenov",
+  "credit": "CREDIT_bektenov",
+  "page": "PAGE_bektenov"
+ },
+ {
+  "path": "dishes/kazy.jpg",
+  "wiki": "Kazy",
+  "shows": "sliced kazy, horse sausage, on a plate",
+  "credit": "CREDIT_kazy",
+  "page": "PAGE_kazy"
+ },
+ {
+  "path": "dishes/beshbarmak.jpg",
+  "wiki": "Beshbarmak",
+  "shows": "a platter of beshbarmak",
+  "credit": "CREDIT_beshbarmak",
+  "page": "PAGE_beshbarmak"
+ },
+ {
+  "path": "dishes/chakchak.jpg",
+  "wiki": "Chak-chak",
+  "shows": "a plate of chak-chak",
+  "credit": "CREDIT_chakchak",
+  "page": "PAGE_chakchak"
+ },
+ {
+  "path": "drinks/kumys.jpg",
+  "wiki": "Kumis",
+  "shows": "a bowl of kumys",
+  "credit": "CREDIT_kumys",
+  "page": "PAGE_kumys"
+ },
+ {
+  "path": "drinks/shubat.jpg",
+  "wiki": "Chal",
+  "shows": "a bowl or jug of fermented camel milk",
+  "credit": "CREDIT_shubat",
+  "page": "PAGE_shubat"
+ },
+ {
+  "path": "drinks/milktea.jpg",
+  "wiki": "Milk tea",
+  "shows": "a bowl of tea with milk, Central Asian style",
+  "credit": "CREDIT_milktea",
+  "page": "PAGE_milktea"
+ },
+ {
+  "path": "dress/saukele.jpg",
+  "wiki": "Saukele",
+  "shows": "saukele headdress worn or displayed",
+  "credit": "CREDIT_saukele",
+  "page": "PAGE_saukele"
+ },
+ {
+  "path": "dress/shapan.jpg",
+  "wiki": "Chapan",
+  "shows": "Kazakh shapan robe",
+  "credit": "CREDIT_shapan",
+  "page": "PAGE_shapan"
+ },
+ {
+  "path": "dress/tymak.jpg",
+  "wiki": "Malahai",
+  "shows": "Kazakh fur hat with ear flaps",
+  "credit": "CREDIT_tymak",
+  "page": "PAGE_tymak"
+ },
+ {
+  "path": "heritage/yasawi.jpg",
+  "wiki": "Mausoleum of Khoja Ahmed Yasawi",
+  "shows": "Mausoleum of Khoja Ahmed Yasawi",
+  "credit": "CREDIT_yasawi",
+  "page": "PAGE_yasawi"
+ },
+ {
+  "path": "heritage/tamgaly.jpg",
+  "wiki": "Tamgaly",
+  "shows": "Petroglyphs of Tamgaly",
+  "credit": "CREDIT_tamgaly",
+  "page": "PAGE_tamgaly"
+ },
+ {
+  "path": "heritage/saryarka.jpg",
+  "wiki": "Saryarka",
+  "shows": "Saryarka steppe and lakes",
+  "credit": "CREDIT_saryarka",
+  "page": "PAGE_saryarka"
+ },
+ {
+  "path": "heritage/silkroad.jpg",
+  "wiki": "Silk Road",
+  "shows": "Silk Roads: Tian Shan corridor",
+  "credit": "CREDIT_silkroad",
+  "page": "PAGE_silkroad"
+ },
+ {
+  "path": "heritage/tienshan.jpg",
+  "wiki": "Aksu-Zhabagly Nature Reserve",
+  "shows": "Western Tian Shan",
+  "credit": "CREDIT_tienshan",
+  "page": "PAGE_tienshan"
+ },
+ {
+  "path": "heritage/mangystau.jpg",
+  "wiki": "Shakpak-Ata Mosque",
+  "shows": "Rock mosques of Mangystau",
+  "credit": "CREDIT_mangystau",
+  "page": "PAGE_mangystau"
+ }
+]

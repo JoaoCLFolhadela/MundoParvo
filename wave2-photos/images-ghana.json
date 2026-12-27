@@ -1,0 +1,107 @@
+[
+ {
+  "path": "portraits/mahama.jpg",
+  "wiki": "John Mahama",
+  "shows": "Official or clear portrait of President John Dramani Mahama",
+  "credit": "CREDIT_mahama"
+ },
+ {
+  "path": "dishes/kelewele.jpg",
+  "wiki": "Kelewele",
+  "shows": "Spiced fried ripe plantain cubes, landscape",
+  "credit": "CREDIT_kelewele"
+ },
+ {
+  "path": "dishes/jollof.jpg",
+  "wiki": "Jollof rice",
+  "shows": "A plate of Ghanaian jollof rice, landscape",
+  "credit": "CREDIT_jollof"
+ },
+ {
+  "path": "dishes/bofrot.jpg",
+  "wiki": "Puff-puff",
+  "shows": "Golden fried dough balls, landscape",
+  "credit": "CREDIT_bofrot"
+ },
+ {
+  "path": "drinks/sobolo.jpg",
+  "wiki": "Hibiscus tea",
+  "shows": "Deep red chilled hibiscus drink (sobolo)",
+  "credit": "CREDIT_sobolo"
+ },
+ {
+  "path": "drinks/palmwine.jpg",
+  "wiki": "Palm wine",
+  "shows": "Palm wine in a calabash or glass",
+  "credit": "CREDIT_palmwine"
+ },
+ {
+  "path": "drinks/asaana.jpg",
+  "wiki": "Asaana",
+  "shows": "Brown fermented maize drink; leave out if no free photo",
+  "credit": "CREDIT_asaana"
+ },
+ {
+  "path": "dress/kente.jpg",
+  "wiki": "Kente cloth",
+  "shows": "Brightly coloured Ghanaian kente worn or displayed",
+  "credit": "CREDIT_kente",
+  "page": "PAGE_kente"
+ },
+ {
+  "path": "dress/smock.jpg",
+  "wiki": "Smock (clothing)",
+  "shows": "Striped northern Ghanaian smock (fugu)",
+  "credit": "CREDIT_smock",
+  "page": "PAGE_smock"
+ },
+ {
+  "path": "dress/kaba.jpg",
+  "wiki": "Kaba and slit",
+  "shows": "Woman’s fitted top and long skirt in wax print",
+  "credit": "CREDIT_kaba",
+  "page": "PAGE_kaba"
+ },
+ {
+  "path": "heritage/forts.jpg",
+  "wiki": "Cape Coast Castle",
+  "shows": "White coastal castle above the sea",
+  "credit": "CREDIT_forts",
+  "page": "PAGE_forts"
+ },
+ {
+  "path": "heritage/asante.jpg",
+  "wiki": "Asante Traditional Buildings",
+  "shows": "Shrine house with carved clay reliefs and thatch",
+  "credit": "CREDIT_asante",
+  "page": "PAGE_asante"
+ },
+ {
+  "path": "heritage/kakum.jpg",
+  "wiki": "Kakum National Park",
+  "shows": "Canopy walkway in the rainforest",
+  "credit": "CREDIT_kakum",
+  "page": "PAGE_kakum"
+ },
+ {
+  "path": "heritage/mole.jpg",
+  "wiki": "Mole National Park",
+  "shows": "Elephants or savanna in Mole",
+  "credit": "CREDIT_mole",
+  "page": "PAGE_mole"
+ },
+ {
+  "path": "heritage/larabanga.jpg",
+  "wiki": "Larabanga Mosque",
+  "shows": "The white mud and stick mosque",
+  "credit": "CREDIT_larabanga",
+  "page": "PAGE_larabanga"
+ },
+ {
+  "path": "heritage/nzulezu.jpg",
+  "wiki": "Nzulezo",
+  "shows": "Stilt village on the water",
+  "credit": "CREDIT_nzulezu",
+  "page": "PAGE_nzulezu"
+ }
+]

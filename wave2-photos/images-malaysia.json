@@ -1,0 +1,126 @@
+[
+ {
+  "path": "dishes/satay.jpg",
+  "wiki": "Satay",
+  "shows": "grilled satay skewers, ideally with peanut sauce",
+  "credit": "CREDIT_satay",
+  "page": "PAGE_satay"
+ },
+ {
+  "path": "dishes/nasilemak.jpg",
+  "file": "File:Nasi Lemak dengan Chili Nasi Lemak dan Sotong Pedas, di Penang Summer Restaurant.jpg",
+  "shows": "plate of nasi lemak with sambal, egg, anchovies",
+  "credit": "CREDIT_nasilemak",
+  "page": "PAGE_nasilemak"
+ },
+ {
+  "path": "dishes/cendol.jpg",
+  "file": "File:Kampung Paya Jaras Tengah, Selangor 20250112 111330.jpg",
+  "wiki": "Cendol",
+  "shows": "bowl of cendol",
+  "credit": "CREDIT_cendol",
+  "page": "PAGE_cendol"
+ },
+ {
+  "path": "drinks/tehtarik.jpg",
+  "file": "File:Teh Tarik at the Iskandar Curry House at One Riverside (DSCF0286).jpg",
+  "shows": "glass of frothy teh tarik",
+  "credit": "CREDIT_tehtarik",
+  "page": "PAGE_tehtarik"
+ },
+ {
+  "path": "drinks/bandung.jpg",
+  "file": "File:Bandung Drinks.jpg",
+  "shows": "glass of pink bandung",
+  "credit": "CREDIT_bandung",
+  "page": "PAGE_bandung"
+ },
+ {
+  "path": "drinks/tuak.jpg",
+  "file": "File:Tuak tasting flight.jpg",
+  "wiki": "Tuak",
+  "shows": "tuak rice wine in glasses or bottle",
+  "credit": "CREDIT_tuak",
+  "page": "PAGE_tuak"
+ },
+ {
+  "path": "dress/melayu.jpg",
+  "file": "File:Baju Melayu.jpg",
+  "shows": "man in baju Melayu with sampin",
+  "credit": "CREDIT_melayu",
+  "page": "PAGE_melayu"
+ },
+ {
+  "path": "dress/kurung.jpg",
+  "file": "File:Wanita Kedah.jpg",
+  "wiki": "Baju Kurung",
+  "shows": "woman in baju kurung",
+  "credit": "CREDIT_kurung",
+  "page": "PAGE_kurung"
+ },
+ {
+  "path": "dress/ngepan.jpg",
+  "wiki": "Iban people",
+  "shows": "Iban woman in ngepan with silver headdress",
+  "credit": "CREDIT_ngepan",
+  "page": "PAGE_ngepan"
+ },
+ {
+  "path": "heritage/kinabalu.jpg",
+  "file": "File:Kinabalu Sabah Borneo Kampong Kundasang 2.jpg",
+  "shows": "Mount Kinabalu",
+  "credit": "CREDIT_kinabalu",
+  "page": "PAGE_kinabalu"
+ },
+ {
+  "path": "heritage/mulu.jpg",
+  "file": "File:Mulu.JPG",
+  "wiki": "Gunung Mulu National Park",
+  "shows": "Mulu cave or pinnacles",
+  "credit": "CREDIT_mulu",
+  "page": "PAGE_mulu"
+ },
+ {
+  "path": "heritage/melakageorgetown.jpg",
+  "file": "File:Melaka View.jpg",
+  "wiki": "Malacca City",
+  "shows": "old streets or waterfront of Melaka or George Town",
+  "credit": "CREDIT_melakageorgetown",
+  "page": "PAGE_melakageorgetown"
+ },
+ {
+  "path": "heritage/lenggong.jpg",
+  "wiki": "Lenggong Valley",
+  "shows": "Lenggong Valley landscape or cave",
+  "credit": "CREDIT_lenggong",
+  "page": "PAGE_lenggong"
+ },
+ {
+  "path": "heritage/niah.jpg",
+  "file": "File:The main entrance to the Niah Caves at sunset..jpg",
+  "shows": "entrance of Niah Great Cave",
+  "credit": "CREDIT_niah",
+  "page": "PAGE_niah"
+ },
+ {
+  "path": "heritage/frim.jpg",
+  "file": "File:FRIM Canopy Walk.JPG",
+  "shows": "FRIM forest canopy walk",
+  "credit": "CREDIT_frim",
+  "page": "PAGE_frim"
+ },
+ {
+  "path": "portraits/ibrahim.jpg",
+  "file": "File:King Ibrahim of Malaysia August 2025.jpg",
+  "shows": "portrait of Sultan Ibrahim",
+  "credit": "CREDIT_ibrahim",
+  "page": "PAGE_ibrahim"
+ },
+ {
+  "path": "portraits/anwar.jpg",
+  "file": "File:Anwar Ibrahim in June 2026.jpg",
+  "shows": "portrait of Anwar Ibrahim",
+  "credit": "CREDIT_anwar",
+  "page": "PAGE_anwar"
+ }
+]

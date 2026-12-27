@@ -1,0 +1,114 @@
+[
+ {
+  "path": "dishes/tequenos.jpg",
+  "wiki": "Tequeño",
+  "shows": "a plate of golden tequeños",
+  "credit": "CREDIT_tequenos",
+  "page": "PAGE_tequenos"
+ },
+ {
+  "path": "dishes/pabellon.jpg",
+  "wiki": "Pabellón criollo",
+  "shows": "a plated pabellón",
+  "credit": "CREDIT_pabellon",
+  "page": "PAGE_pabellon"
+ },
+ {
+  "path": "dishes/quesillo.jpg",
+  "wiki": "Quesillo",
+  "shows": "a slice of caramel custard",
+  "credit": "CREDIT_quesillo",
+  "page": "PAGE_quesillo"
+ },
+ {
+  "path": "drinks/papelon.jpg",
+  "wiki": "Papelón con limón",
+  "shows": "a glass of the cane sugar and lime drink",
+  "credit": "CREDIT_papelon",
+  "page": "PAGE_papelon"
+ },
+ {
+  "path": "drinks/chicha.jpg",
+  "wiki": "Chicha",
+  "shows": "Venezuelan rice chicha in a glass",
+  "credit": "CREDIT_chicha",
+  "page": "PAGE_chicha"
+ },
+ {
+  "path": "drinks/ron.jpg",
+  "wiki": "Venezuelan rum",
+  "shows": "a glass or bottle of Venezuelan rum",
+  "credit": "CREDIT_ron",
+  "page": "PAGE_ron"
+ },
+ {
+  "path": "dress/liquiliqui.jpg",
+  "wiki": "Liqui liqui",
+  "shows": "the high-collared suit",
+  "credit": "CREDIT_liquiliqui",
+  "page": "PAGE_liquiliqui"
+ },
+ {
+  "path": "dress/joropo.jpg",
+  "wiki": "Joropo",
+  "shows": "dancers in flowing joropo dress",
+  "credit": "CREDIT_joropo",
+  "page": "PAGE_joropo"
+ },
+ {
+  "path": "dress/diablos.jpg",
+  "wiki": "Dancing Devils of Yare",
+  "shows": "masked red devil dancers",
+  "credit": "CREDIT_diablos",
+  "page": "PAGE_diablos"
+ },
+ {
+  "path": "heritage/coro.jpg",
+  "wiki": "Coro, Venezuela",
+  "shows": "colonial street or church in Coro",
+  "credit": "CREDIT_coro",
+  "page": "PAGE_coro"
+ },
+ {
+  "path": "heritage/canaima.jpg",
+  "wiki": "Canaima National Park",
+  "shows": "Angel Falls or tepuis",
+  "credit": "CREDIT_canaima",
+  "page": "PAGE_canaima"
+ },
+ {
+  "path": "heritage/ciudad.jpg",
+  "wiki": "University City of Caracas",
+  "shows": "campus architecture or Aula Magna",
+  "credit": "CREDIT_ciudad",
+  "page": "PAGE_ciudad"
+ },
+ {
+  "path": "heritage/losroques.jpg",
+  "wiki": "Los Roques archipelago",
+  "shows": "turquoise water and islets",
+  "credit": "CREDIT_losroques",
+  "page": "PAGE_losroques"
+ },
+ {
+  "path": "heritage/teleferico.jpg",
+  "wiki": "Mérida cable car",
+  "shows": "cable car with Andes",
+  "credit": "CREDIT_teleferico",
+  "page": "PAGE_teleferico"
+ },
+ {
+  "path": "heritage/panteon.jpg",
+  "wiki": "National Pantheon of Venezuela",
+  "shows": "the building front",
+  "credit": "CREDIT_panteon",
+  "page": "PAGE_panteon"
+ },
+ {
+  "path": "portraits/delcy.jpg",
+  "wiki": "Delcy Rodríguez",
+  "shows": "official portrait of Delcy Rodríguez",
+  "credit": "CREDIT_delcy",
+  "page": "PAGE_delcy"
+ }
+]

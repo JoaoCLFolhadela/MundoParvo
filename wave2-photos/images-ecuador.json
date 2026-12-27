@@ -1,0 +1,114 @@
+[
+ {
+  "path": "dishes/locro.jpg",
+  "wiki": "Locro",
+  "shows": "Ecuadorian potato soup with avocado and cheese",
+  "credit": "CREDIT_locro",
+  "page": "PAGE_locro"
+ },
+ {
+  "path": "dishes/encebollado.jpg",
+  "wiki": "Encebollado",
+  "shows": "a bowl of fish stew topped with pickled red onion",
+  "credit": "CREDIT_encebollado",
+  "page": "PAGE_encebollado"
+ },
+ {
+  "path": "dishes/espumilla.jpg",
+  "wiki": "Espumilla",
+  "shows": "the meringue-like fruit cream in a cone or cup",
+  "credit": "CREDIT_espumilla",
+  "page": "PAGE_espumilla"
+ },
+ {
+  "path": "drinks/canelazo.jpg",
+  "wiki": "Canelazo",
+  "shows": "a hot cup or glass of canelazo with cinnamon",
+  "credit": "CREDIT_canelazo",
+  "page": "PAGE_canelazo"
+ },
+ {
+  "path": "drinks/pilsener.jpg",
+  "wiki": "Pilsener (beer)",
+  "shows": "a bottle or glass of Ecuador's Pilsener beer",
+  "credit": "CREDIT_pilsener",
+  "page": "PAGE_pilsener"
+ },
+ {
+  "path": "drinks/coladamorada.jpg",
+  "wiki": "Colada morada",
+  "shows": "a glass of the purple drink, often with a bread figure",
+  "credit": "CREDIT_coladamorada",
+  "page": "PAGE_coladamorada"
+ },
+ {
+  "path": "dress/otavalo.jpg",
+  "wiki": "Otavalo people",
+  "shows": "Otavalo traditional clothing: embroidered blouse, gold beads, dark skirt",
+  "credit": "CREDIT_otavalo",
+  "page": "PAGE_otavalo"
+ },
+ {
+  "path": "dress/cuencana.jpg",
+  "wiki": "Cuenca, Ecuador",
+  "shows": "a chola cuencana in pollera skirt, shawl and straw hat",
+  "credit": "CREDIT_cuencana",
+  "page": "PAGE_cuencana"
+ },
+ {
+  "path": "dress/montubio.jpg",
+  "wiki": "Montubio",
+  "shows": "montubio dress: straw hat, white shirt, neckerchief",
+  "credit": "CREDIT_montubio",
+  "page": "PAGE_montubio"
+ },
+ {
+  "path": "heritage/quito.jpg",
+  "wiki": "Historic Center of Quito",
+  "shows": "the old town with churches",
+  "credit": "CREDIT_quito",
+  "page": "PAGE_quito"
+ },
+ {
+  "path": "heritage/galapagos.jpg",
+  "wiki": "Galápagos Islands",
+  "shows": "island landscape, Bartolomé",
+  "credit": "CREDIT_galapagos",
+  "page": "PAGE_galapagos"
+ },
+ {
+  "path": "heritage/sangay.jpg",
+  "wiki": "Sangay National Park",
+  "shows": "the volcano or park landscape",
+  "credit": "CREDIT_sangay",
+  "page": "PAGE_sangay"
+ },
+ {
+  "path": "heritage/cuenca.jpg",
+  "wiki": "Cuenca, Ecuador",
+  "shows": "the domes of the New Cathedral",
+  "credit": "CREDIT_cuenca",
+  "page": "PAGE_cuenca"
+ },
+ {
+  "path": "heritage/qhapaq.jpg",
+  "wiki": "Ingapirca",
+  "shows": "Inca stonework on the Andean road at Ingapirca",
+  "credit": "CREDIT_qhapaq",
+  "page": "PAGE_qhapaq"
+ },
+ {
+  "path": "heritage/cotopaxi.jpg",
+  "wiki": "Cotopaxi",
+  "shows": "the snow-capped cone",
+  "credit": "CREDIT_cotopaxi",
+  "page": "PAGE_cotopaxi"
+ },
+ {
+  "path": "portraits/noboa.jpg",
+  "wiki": "Daniel Noboa",
+  "shows": "official portrait of Daniel Noboa",
+  "credit": "CREDIT_noboa",
+  "page": "PAGE_noboa"
+ }
+]

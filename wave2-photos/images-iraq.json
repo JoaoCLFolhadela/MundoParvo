@@ -1,0 +1,121 @@
+[
+ {
+  "path": "dishes/kubba.jpg",
+  "wiki": "Kibbeh",
+  "shows": "Iraqi kubba on a plate (e.g. kubba Mosul or kubba in soup), landscape",
+  "credit": "CREDIT_kubba",
+  "page": "PAGE_kubba"
+ },
+ {
+  "path": "dishes/masgouf.jpg",
+  "wiki": "Masgouf",
+  "shows": "carp grilling beside a fire or served masgouf",
+  "credit": "CREDIT_masgouf",
+  "page": "PAGE_masgouf"
+ },
+ {
+  "path": "dishes/kleicha.jpg",
+  "wiki": "Kleicha",
+  "shows": "plate of Iraqi kleicha biscuits",
+  "credit": "CREDIT_kleicha",
+  "page": "PAGE_kleicha"
+ },
+ {
+  "path": "drinks/chai.jpg",
+  "wiki": "Iraqi cuisine",
+  "shows": "tea in a waisted istikan glass, no person",
+  "credit": "CREDIT_chai",
+  "page": "PAGE_chai"
+ },
+ {
+  "path": "drinks/shinina.jpg",
+  "wiki": "Ayran",
+  "shows": "glass of salted yoghurt drink, no person",
+  "credit": "CREDIT_shinina",
+  "page": "PAGE_shinina"
+ },
+ {
+  "path": "drinks/arak.jpg",
+  "wiki": "Arak (drink)",
+  "shows": "glass of arak with water, no person",
+  "credit": "CREDIT_arak",
+  "page": "PAGE_arak"
+ },
+ {
+  "path": "dress/hashimi.jpg",
+  "wiki": "Hashimi dress",
+  "shows": "woman in the Iraqi Hashimi gown (needs a real photo; may be hard to find free)",
+  "credit": "CREDIT_hashimi",
+  "page": "PAGE_hashimi"
+ },
+ {
+  "path": "dress/dishdasha.jpg",
+  "wiki": "Thawb",
+  "shows": "Iraqi man in dishdasha and headcloth",
+  "credit": "CREDIT_dishdasha",
+  "page": "PAGE_dishdasha"
+ },
+ {
+  "path": "dress/kurdish.jpg",
+  "wiki": "Kurdish clothing",
+  "shows": "Kurds of Iraq in traditional dress",
+  "credit": "CREDIT_kurdish",
+  "page": "PAGE_kurdish"
+ },
+ {
+  "path": "heritage/hatra.jpg",
+  "wiki": "Hatra",
+  "shows": "Hatra",
+  "credit": "CREDIT_hatra",
+  "page": "PAGE_hatra"
+ },
+ {
+  "path": "heritage/ashur.jpg",
+  "wiki": "Assur",
+  "shows": "Ashur (Qal\u2019at Sherqat)",
+  "credit": "CREDIT_ashur",
+  "page": "PAGE_ashur"
+ },
+ {
+  "path": "heritage/samarra.jpg",
+  "wiki": "Samarra Archaeological City",
+  "shows": "Samarra Archaeological City",
+  "credit": "CREDIT_samarra",
+  "page": "PAGE_samarra"
+ },
+ {
+  "path": "heritage/erbil.jpg",
+  "wiki": "Citadel of Erbil",
+  "shows": "Erbil Citadel",
+  "credit": "CREDIT_erbil",
+  "page": "PAGE_erbil"
+ },
+ {
+  "path": "heritage/ahwar.jpg",
+  "wiki": "Mesopotamian Marshes",
+  "shows": "The Ahwar of Southern Iraq",
+  "credit": "CREDIT_ahwar",
+  "page": "PAGE_ahwar"
+ },
+ {
+  "path": "heritage/babylon.jpg",
+  "wiki": "Babylon",
+  "shows": "Babylon",
+  "credit": "CREDIT_babylon",
+  "page": "PAGE_babylon"
+ },
+ {
+  "path": "portraits/amidi.jpg",
+  "wiki": "Nizar Amidi",
+  "shows": "official portrait of President Nizar Amidi",
+  "credit": "CREDIT_amidi",
+  "page": "PAGE_amidi"
+ },
+ {
+  "path": "portraits/zaidi.jpg",
+  "wiki": "Ali al-Zaidi",
+  "shows": "official portrait of Prime Minister Ali al-Zaidi",
+  "credit": "CREDIT_zaidi",
+  "page": "PAGE_zaidi"
+ }
+]

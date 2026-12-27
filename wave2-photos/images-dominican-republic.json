@@ -1,0 +1,128 @@
+[
+ {
+  "path": "portraits/abinader.jpg",
+  "file": "File:Luis Abinader.jpg",
+  "alt": [
+   "File:Sergio Mattarella e Luis Rodolfo Abinader al Quirinale 2024 (2) (cropped).jpg"
+  ],
+  "wiki": "Luis Abinader",
+  "shows": "portrait of President Luis Abinader",
+  "credit": "CREDIT_abinader",
+  "page": "PAGE_abinader"
+ },
+ {
+  "path": "dishes/yaniqueque.jpg",
+  "wiki": "Yaniqueque",
+  "shows": "fried Dominican yaniqueques",
+  "credit": "CREDIT_yaniqueque",
+  "page": "PAGE_yaniqueque"
+ },
+ {
+  "path": "dishes/bandera.jpg",
+  "wiki": "La Bandera",
+  "shows": "plate of rice, red beans and meat",
+  "credit": "CREDIT_bandera",
+  "page": "PAGE_bandera"
+ },
+ {
+  "path": "dishes/habichuelas.jpg",
+  "file": "File:Habichuelas con dulce dominicana.jpg",
+  "alt": [
+   "File:Habichuelas con dulce.jpg"
+  ],
+  "shows": "bowl of habichuelas con dulce",
+  "credit": "CREDIT_habichuelas",
+  "page": "PAGE_habichuelas"
+ },
+ {
+  "path": "drinks/presidente.jpg",
+  "file": "File:Presidente beer.jpg",
+  "alt": [
+   "File:Presidente-Bier.jpg"
+  ],
+  "shows": "bottle of Presidente beer",
+  "credit": "CREDIT_presidente",
+  "page": "PAGE_presidente"
+ },
+ {
+  "path": "drinks/mamajuana.jpg",
+  "wiki": "Mama Juana",
+  "shows": "bottle of mamajuana with roots and bark",
+  "credit": "CREDIT_mamajuana",
+  "page": "PAGE_mamajuana"
+ },
+ {
+  "path": "drinks/morirsonando.jpg",
+  "wiki": "Morir soñando",
+  "shows": "glass of morir soñando",
+  "credit": "CREDIT_morirsonando",
+  "page": "PAGE_morirsonando"
+ },
+ {
+  "path": "dress/chacabana.jpg",
+  "wiki": "Guayabera",
+  "shows": "a chacabana shirt",
+  "credit": "CREDIT_chacabana",
+  "page": "PAGE_chacabana"
+ },
+ {
+  "path": "dress/merengue.jpg",
+  "wiki": "Merengue (dance)",
+  "shows": "merengue dancers in wide skirts",
+  "credit": "CREDIT_merengue",
+  "page": "PAGE_merengue"
+ },
+ {
+  "path": "dress/cojuelo.jpg",
+  "wiki": "Dominican Republic Carnival",
+  "shows": "Diablo Cojuelo carnival costume in La Vega",
+  "credit": "CREDIT_cojuelo",
+  "page": "PAGE_cojuelo"
+ },
+ {
+  "path": "heritage/colonial.jpg",
+  "file": "File:Basílica Menor de Santa María SD RD 02 2017 1947.jpg",
+  "wiki": "Ciudad Colonial (Santo Domingo)",
+  "shows": "Colonial City of Santo Domingo",
+  "credit": "CREDIT_colonial",
+  "page": "PAGE_colonial"
+ },
+ {
+  "path": "heritage/isabela.jpg",
+  "wiki": "La Isabela",
+  "shows": "ruins of La Isabela",
+  "credit": "CREDIT_isabela",
+  "page": "PAGE_isabela"
+ },
+ {
+  "path": "heritage/concepcion.jpg",
+  "file": "File:Bird eye view Concepcion de la Vega Fort 12 2019 0823.jpg",
+  "shows": "ruins of the fort of Concepción de la Vega",
+  "credit": "CREDIT_concepcion",
+  "page": "PAGE_concepcion"
+ },
+ {
+  "path": "heritage/puertoplata.jpg",
+  "file": "File:The Atlantic From Fort San Felipe.jpg",
+  "wiki": "Fortaleza San Felipe",
+  "shows": "Puerto Plata, fort of San Felipe",
+  "credit": "CREDIT_puertoplata",
+  "page": "PAGE_puertoplata"
+ },
+ {
+  "path": "heritage/pomier.jpg",
+  "file": "File:El Pomier - Cueva numero uno.JPG",
+  "wiki": "Pomier Caves",
+  "shows": "cave paintings at Pomier",
+  "credit": "CREDIT_pomier",
+  "page": "PAGE_pomier"
+ },
+ {
+  "path": "heritage/jaragua.jpg",
+  "file": "File:Jaragua National Park (Road2).JPG",
+  "wiki": "Jaragua National Park",
+  "shows": "landscape in Jaragua National Park",
+  "credit": "CREDIT_jaragua",
+  "page": "PAGE_jaragua"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "path": "portraits/samia.jpg",
+  "file": "File:Samia Suluhu at the XXIX St Petersburg International Economic Forum - 2026 (cropped).jpg",
+  "shows": "Samia Suluhu Hassan, portrait",
+  "credit": "CREDIT_samia",
+  "page": "PAGE_samia"
+ },
+ {
+  "path": "portraits/mwigulu.jpg",
+  "file": "File:DKT. MWIGULU LAMECK NCHEMBA.jpg",
+  "shows": "Mwigulu Nchemba, portrait",
+  "credit": "CREDIT_mwigulu",
+  "page": "PAGE_mwigulu"
+ },
+ {
+  "path": "dishes/urojo.jpg",
+  "wiki": "Urojo",
+  "shows": "bowl of Zanzibar urojo soup",
+  "credit": "CREDIT_urojo",
+  "page": "PAGE_urojo"
+ },
+ {
+  "path": "dishes/pilau.jpg",
+  "wiki": "Pilaf",
+  "shows": "plate of East African pilau rice",
+  "credit": "CREDIT_pilau",
+  "page": "PAGE_pilau"
+ },
+ {
+  "path": "dishes/kashata.jpg",
+  "wiki": "Kashata",
+  "shows": "coconut or peanut kashata squares",
+  "credit": "CREDIT_kashata",
+  "page": "PAGE_kashata"
+ },
+ {
+  "path": "drinks/konyagi.jpg",
+  "wiki": "Konyagi",
+  "shows": "bottle or glass of Konyagi",
+  "credit": "CREDIT_konyagi",
+  "page": "PAGE_konyagi"
+ },
+ {
+  "path": "drinks/mbege.jpg",
+  "wiki": "Banana beer",
+  "shows": "mbege banana beer",
+  "credit": "CREDIT_mbege",
+  "page": "PAGE_mbege"
+ },
+ {
+  "path": "drinks/kahawa.jpg",
+  "wiki": "Coffee production in Tanzania",
+  "shows": "Swahili coffee pot and small cups",
+  "credit": "CREDIT_kahawa",
+  "page": "PAGE_kahawa"
+ },
+ {
+  "path": "dress/kanga.jpg",
+  "wiki": "Kanga (garment)",
+  "shows": "woman's kanga cloth worn in Tanzania",
+  "credit": "CREDIT_kanga",
+  "page": "PAGE_kanga"
+ },
+ {
+  "path": "dress/shuka.jpg",
+  "wiki": "Maasai people",
+  "shows": "Maasai wearing shuka",
+  "credit": "CREDIT_shuka",
+  "page": "PAGE_shuka"
+ },
+ {
+  "path": "dress/kanzu.jpg",
+  "wiki": "Kanzu",
+  "shows": "men in kanzu and kofia",
+  "credit": "CREDIT_kanzu",
+  "page": "PAGE_kanzu"
+ },
+ {
+  "path": "heritage/ngorongoro.jpg",
+  "wiki": "Ngorongoro Conservation Area",
+  "shows": "Ngorongoro Crater view",
+  "credit": "CREDIT_ngorongoro",
+  "page": "PAGE_ngorongoro"
+ },
+ {
+  "path": "heritage/kilwa.jpg",
+  "wiki": "Kilwa Kisiwani",
+  "shows": "ruins at Kilwa Kisiwani",
+  "credit": "CREDIT_kilwa",
+  "page": "PAGE_kilwa"
+ },
+ {
+  "path": "heritage/serengeti.jpg",
+  "wiki": "Serengeti National Park",
+  "shows": "Serengeti plains with wildlife",
+  "credit": "CREDIT_serengeti",
+  "page": "PAGE_serengeti"
+ },
+ {
+  "path": "heritage/selous.jpg",
+  "wiki": "Selous Game Reserve",
+  "shows": "Rufiji river landscape in Selous",
+  "credit": "CREDIT_selous",
+  "page": "PAGE_selous"
+ },
+ {
+  "path": "heritage/kilimanjaro.jpg",
+  "wiki": "Kilimanjaro National Park",
+  "shows": "Kilimanjaro summit view",
+  "credit": "CREDIT_kilimanjaro",
+  "page": "PAGE_kilimanjaro"
+ },
+ {
+  "path": "heritage/stonetown.jpg",
+  "wiki": "Stone Town",
+  "shows": "Stone Town waterfront or lanes",
+  "credit": "CREDIT_stonetown",
+  "page": "PAGE_stonetown"
+ },
+ {
+  "path": "heritage/kondoa.jpg",
+  "wiki": "Kondoa Rock-Art Sites",
+  "shows": "Kondoa rock paintings",
+  "credit": "CREDIT_kondoa",
+  "page": "PAGE_kondoa"
+ }
+]
