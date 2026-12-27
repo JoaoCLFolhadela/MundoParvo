@@ -45,7 +45,7 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, Lithuanian cuisine page (rank 33 and score 4.20 read from the country page; edition and field size of 100 assumed, not confirmed)', url: 'https://www.tasteatlas.com/lithuania' },
     },
     dishes: [
-      { course: 'starter', name: 'Šaltibarščiai', detail: 'Cold pink beetroot soup of kefir or buttermilk, cucumber, dill and spring onion, served with hot boiled potatoes on the side; the national summer dish', image: saltibarsciai, imageCredit: 'Bearas, CC BY-SA 3.0' },
+      { course: 'starter', name: 'Šaltibarščiai', detail: 'Cold pink beetroot soup of kefir or buttermilk, cucumber, dill and spring onion, served with hot boiled potatoes on the side; the national summer dish', image: saltibarsciai, imageCredit: 'Bdx, CC0' },
       { course: 'main', name: 'Cepelinai', detail: 'Zeppelin-shaped dumplings of grated and mashed potato stuffed with meat, curd or mushrooms, boiled and served with sour cream and bacon sauce; the best-known Lithuanian dish', image: cepelinai, imageCredit: 'Diliff, CC BY-SA 3.0' },
       { course: 'dessert', name: 'Šakotis', detail: 'A tall, branched egg-and-butter cake baked turning on a spit before an open fire, so that its spikes look like a tree; a fixture at weddings', image: sakotis, frame: 'whole', imageCredit: 'Sven Teschke, CC BY-SA 3.0 de' },
     ],

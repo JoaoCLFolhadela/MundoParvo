@@ -48,7 +48,7 @@ export const culture: Culture = {
     dishes: [
       { course: 'starter', name: 'Insalata caprese', detail: 'Sliced tomatoes, fresh mozzarella and basil with olive oil, the red, white and green of the flag; from Capri, and eaten as an antipasto all over Italy', image: caprese, imageCredit: 'Popo le Chien, CC BY-SA 4.0' },
       { course: 'main', name: 'Pizza napoletana', detail: 'A soft, blistered, wood-fired base with tomato, mozzarella and basil; the Margherita, named for a queen in 1889, is the classic. The art of the Neapolitan pizzaiuolo is on UNESCO\u2019s intangible heritage list (2017)', image: pizza, imageCredit: 'stu_spivack, CC BY-SA 2.0' },
-      { course: 'dessert', name: 'Tiramisù', detail: 'Layers of coffee-soaked savoiardi biscuits and mascarpone cream dusted with cocoa; a 20th-century dessert from the Veneto, now the world\u2019s best-known Italian sweet', image: tiramisu, imageCredit: 'Elke Wetzig, CC BY 2.5' },
+      { course: 'dessert', name: 'Tiramisù', detail: 'Layers of coffee-soaked savoiardi biscuits and mascarpone cream dusted with cocoa; a 20th-century dessert from the Veneto, now the world\u2019s best-known Italian sweet', image: tiramisu, imageCredit: 'Raffaele Diomede from Pordenone, ITALIA, CC BY 2.0' },
     ],
     drinks: [
       { name: 'Espresso', kind: 'Hot drink', detail: 'Short strong coffee drunk standing at the bar; Italy made the machine', image: drinkEspresso, imageCredit: 'Lemone, CC BY-SA 4.0' },

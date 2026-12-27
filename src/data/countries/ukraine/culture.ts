@@ -48,7 +48,7 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Borscht', detail: 'Beetroot soup with cabbage, potato, carrot and often beef or pork, served hot with sour cream and garlic pampushky buns. Ukrainian borscht cooking was added to UNESCO’s list of heritage in need of urgent safeguarding in 2022', image: borscht, imageCredit: 'Juerg Vollmer, CC BY-SA 2.0' },
-      { course: 'main', name: 'Varenyky', detail: 'Boiled dumplings stuffed with potato, cheese, cabbage, mushrooms or sour cherries, served with sour cream or fried onions. A staple of Ukrainian home cooking and Sunday dinners', image: varenyky, imageCredit: 'Loyna, CC BY-SA 3.0' },
+      { course: 'main', name: 'Varenyky', detail: 'Boiled dumplings stuffed with potato, cheese, cabbage, mushrooms or sour cherries, served with sour cream or fried onions. A staple of Ukrainian home cooking and Sunday dinners', image: varenyky, imageCredit: 'DemieK07, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kyiv cake', detail: 'A layered cake of airy hazelnut meringue and buttercream, created in Kyiv in 1956 at the Karl Marx confectionery factory, now a Roshen product and a classic gift', image: kyivCake, imageCredit: 'Mrnotwo, public domain' },
     ],
     drinks: [

@@ -30,13 +30,13 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World (not checked, not shown)', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Pumpkin soup', detail: 'A thick, sweet soup of roasted pumpkin, a household and café staple', image: soup, imageCredit: "PattayaPatrol, CC BY-SA 4.0" },
+      { course: 'starter', name: 'Pumpkin soup', detail: 'A thick, sweet soup of roasted pumpkin, a household and café staple', image: soup, imageCredit: 'Minja Klarić, CC BY-SA 4.0' },
       { course: 'main', name: 'Meat pie', detail: 'A hand-sized pastry pie of minced beef in gravy, topped with tomato sauce and eaten at football matches', image: pie, imageCredit: "Finbar.concaig, CC BY-SA 4.0" },
       { course: 'dessert', name: 'Lamington', detail: 'Squares of sponge cake dipped in chocolate icing and rolled in coconut, sometimes filled with jam or cream', image: lamington, imageCredit: "Zeitgeistlondon, CC BY-SA 3.0" },
     ],
     drinks: [
       { name: 'Flat white', kind: 'Hot drink', detail: 'Espresso with finely steamed milk; New Zealand also claims to have invented it', image: flatwhite, imageCredit: "GeorgeMichaelFarewell, CC BY-SA 4.0" },
-      { name: 'Shiraz', kind: 'Wine', detail: 'Full red wine, the signature grape of the Barossa Valley in South Australia', image: wine, imageCredit: "Ben Novakovic, CC BY-SA 2.0" },
+      { name: 'Shiraz', kind: 'Wine', detail: 'Full red wine, the signature grape of the Barossa Valley in South Australia', image: wine, imageCredit: 'Tristan Kenney, CC BY 2.0' },
       { name: 'Lager', kind: 'Beer', detail: 'Served very cold, in glass sizes whose names change from state to state', image: lager, imageCredit: 'Uttamstef12, CC BY-SA 3.0' },
     ],
   },
