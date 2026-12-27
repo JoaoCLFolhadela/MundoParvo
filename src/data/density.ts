@@ -7,7 +7,7 @@
 /** Class floors in people per km². Keep in step with BREAKS in scripts/fetch-density.mjs. */
 export const DENSITY_BREAKS = [5, 25, 50, 100, 250, 500, 1000];
 /** Keep in step with COLOURS in scripts/fetch-density.mjs. */
-export const DENSITY_COLOURS = ['#ead6a4', '#dcb878', '#cd9455', '#b86b3a', '#984326', '#6e2219', '#3d0c0e'];
+export const DENSITY_COLOURS = ['#f3dc8b', '#f2b552', '#ea8238', '#d24b32', '#a9243f', '#72154f', '#2e0b45'];
 /** Land under the layer: one plain parchment, so only the ink of people shows. */
 export const DENSITY_LAND = '#f4ecda';
 
