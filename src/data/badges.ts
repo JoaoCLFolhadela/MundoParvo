@@ -62,7 +62,7 @@ export interface Badge {
 }
 
 /** Stars and galaxies, among the things out there; the rest are what people have sent */
-const SKY = new Set(['sun', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley']);
+const SKY = new Set(['here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley']);
 const CRAFT = THING_IDS.filter((id) => !SKY.has(id));
 
 const sum = (of: number[]) => of.reduce((a, b) => a + b, 0);
@@ -118,6 +118,7 @@ export function badges(p: BadgeState): Badge[] {
     set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, 10, 18, 24], each(POINTS.thing)),
     set('oldest-light', 'space', 'Far Enough', 'Views on the way out into space.', done.space.views.have, VIEWS, [1, 2, 3, 5, VIEWS - 1], each(POINTS.view)),
     feat('black-hole', 'space', 'Point of No Return', 'Fall into the black hole.', done.space.fall, POINTS.fall, true),
+    feat('icarus', 'space', 'Icarus', 'Fly too close to the Sun.', done.space.icarus, POINTS.icarus, true),
     feat('the-end', 'space', 'The End of It All', 'Go on past the oldest light.', done.space.ending, POINTS.ending, true),
   ];
 }

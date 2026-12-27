@@ -97,6 +97,10 @@ export class Flight {
   /** A zoom in at the Earth that is aimed at something with a view of its own goes there, and says so */
   dive: (x: number, y: number) => boolean = () => false;
   private mayDive = false;
+  /** Zooming on at the very closest, with a new zoom: too close for some things, which say so here */
+  burn: () => boolean = () => false;
+  private mayBurn = false;
+  private burnt = 0;
   /** Away in such a view: zooms are its business. And after it, the rest of that same zoom is nobody's */
   private docked = false;
   private muted = false;
@@ -112,6 +116,11 @@ export class Flight {
   /** Nothing closer to see at this stop */
   get closest() {
     return this.closeAt === Math.round(this.goal) - 1 && this.close > this.room(this.closeAt) - 0.001;
+  }
+
+  /** Resting at the close-up, with nothing closer to see */
+  private get atClosest() {
+    return !this.heading && this.closeAt === 0 && Math.abs(this.goal - 1) < 0.03 && this.close > this.room(0) - 0.001;
   }
 
   /** Looks closer (by > 0) or draws back within the stop we rest at. False if there is nothing left that way */
@@ -180,6 +189,8 @@ export class Flight {
       this.mayDive = !this.heading && Math.abs(this.goal - 1) < 0.03 && Math.abs(this.t - 1) < 0.05;
       this.drawnBack = false;
       this.carried = false;
+      this.mayBurn = this.atClosest;
+      this.burnt = 0;
       // Never on the zoom that got us there: only a new one, once all but arrived
       this.beyond = this.goal > FAR - 0.02 && this.t > FAR - 0.05;
       if (this.beyond) this.goal = FAR;
@@ -190,6 +201,10 @@ export class Flight {
     if (d < 0 && this.mayDive && this.dive(x, y)) {
       this.mayDive = false;
       this.idle = 0;
+      return;
+    }
+    if (d < 0 && this.mayBurn && (this.burnt -= d) > 0.08 && this.burn()) {
+      this.mayBurn = false;
       return;
     }
     if (this.beyond && (d > 0 || this.past > 0)) {
@@ -258,6 +273,7 @@ export class Flight {
     // Two presses from the usual view to the closest
     const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
     if (this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
+    if (by < 0 && this.atClosest && this.burn()) return;
     if (by < 0 && stop === 3 && Math.round(this.goal) === 4 && this.stopsHere) return;
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {

@@ -27,12 +27,13 @@ const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 const loadStation = () => import('./IssStation');
 const IssStation = lazy(loadStation);
 const CraftStation = lazy(() => import('./CraftStation'));
+const Icarus = lazy(() => import('./Icarus'));
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
 const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
-const LEDGERS = new Set(['earth', 'mars']);
+const LEDGERS = new Set(['sun', 'earth', 'mars']);
 // A place added out here but not to the list would earn nothing
 if (import.meta.env.DEV) {
   const listed = new Set([...WORLD_IDS, ...THING_IDS, 'earth', 'milky-way']);
@@ -43,6 +44,8 @@ if (import.meta.env.DEV) {
 const found = (kind: 'view' | 'thing' | 'world', id: string | number) => explorer.recordFound(`${kind}:${id}`);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
 const CLOSEST = [2.5, 2.5, 4].map(Math.log);
+/** And the Sun, down to its boiling surface */
+const SUN_CLOSEST = Math.log(9);
 
 export interface SpaceViewProps {
   flight: Flight;
@@ -72,6 +75,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 /** What can be pressed at each stop; the Earth's own are the spacecraft around it */
 const PLACES: Card[][] = LEVELS.map((l, i) => (i === 0 ? FAMOUS : i === 2 ? [...PLANETS, ...l.places] : l.places));
 const NONE: Card[] = [];
+const SUN = LEVELS[2].places[0];
 function placesAt(level: number, focus: Focus): Card[] {
   if (level > 1 || (!level && isEarth(focus))) return PLACES[level];
   const world = WORLDS[focus.planet];
@@ -80,7 +84,7 @@ function placesAt(level: number, focus: Focus): Card[] {
 /** The name, line and card of a stop */
 function stopAt(level: number, focus: Focus): Pick<Level, 'title' | 'line' | 'card'> {
   if (level > 1 || (focus.planet === 'earth' && (level || !focus.moon))) return LEVELS[level];
-  const card = (!level && moonOf(focus)) || PLANETS.find((p) => p.id === focus.planet)!;
+  const card = (!level && moonOf(focus)) || PLANETS.find((p) => p.id === focus.planet) || SUN;
   return { title: card.name, line: level ? WORLDS[focus.planet].line : placesAt(0, focus).length ? 'Where we have landed' : 'Drag to look around', card };
 }
 
@@ -111,6 +115,15 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   /** The black hole has taken us */
   const [swallowed, setSwallowed] = useState(false);
   const leaveStation = useCallback(() => setStation(null), []);
+  /** Flown too close to the Sun */
+  const [burning, setBurning] = useState(false);
+  /** Falling into it all the while, until the flash */
+  const plunging = useRef(false);
+  const throwBack = useCallback(() => {
+    plunging.current = false;
+    flight.go(1);
+  }, [flight]);
+  const cooled = useCallback(() => setBurning(false), []);
   /** Past the oldest light */
   const [eclipse, setEclipse] = useState(false);
   /** What reaching it has just earned: nothing after the first time */
@@ -192,6 +205,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     let away = false;
     let there = false;
     let raf = 0;
+    /** How long we have been falling into the Sun, 0–1 */
+    let plunge = 0;
     let last = 0;
     let wind = 0;
     let seconds = 0;
@@ -293,8 +308,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     };
     flight.room = (stop) => {
       // Zooming at another planet or a moon goes there; anywhere else looks closer first
-      if (stop === 2 && aimedAt(PLANETS.map((p) => p.id), 16)) return 0;
+      // The Sun takes up the middle, so a zoom must be right on it, or nobody could look closer there
+      if (stop === 2 && (aimedAt(PLANETS.map((p) => p.id), 16) || aimedAt(['sun'], 0))) return 0;
       if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
+      if (!stop && at.planet === 'sun') return SUN_CLOSEST;
       if (stop < 3) return CLOSEST[stop];
       return galaxy ? camera.limit : 0;
     };
@@ -308,6 +325,15 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       const sun = spots.get('here');
       const p = onScreen();
       return stop === 3 && !!sun && camera.bySun(flight.closeness.goal) && Math.hypot(sun.x - p.x, sun.y - p.y) < 80;
+    };
+    flight.burn = () => {
+      if (at.planet !== 'sun') return false;
+      explorer.recordFound('icarus');
+      setBurning(true);
+      setPicked(null);
+      setLedger(null);
+      plunging.current = true;
+      return true;
     };
     flight.onZoom = (was, now) => {
       const p = onScreen();
@@ -362,7 +388,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       // Changed our mind and going back out
       if (chosen !== null && (home || deep > chosen + 0.03)) chosen = null;
       if (deep >= 1.995 && chosen === null) planet = 'earth';
-      if (from(2)) planet = aimedAt(PLANETS.map((p) => p.id)) ?? 'earth';
+      if (from(2)) planet = aimedAt(PLANETS.map((p) => p.id)) ?? aimedAt(['sun'], 0) ?? 'earth';
       if (deep >= 0.995 && chosen === null && (planet === 'earth' || !home)) moon = null;
       if (from(1)) {
         // Aimed at the planet itself, even if a moon is passing by
@@ -444,7 +470,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       }
       if (nowRests !== rests) setResting((rests = nowRests));
       if (flight.closest !== full) setClosest((full = flight.closest));
-      const lens = flight.magnified;
+      // Under the flash we are let go of at once
+      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / 5200) : 0;
+      const lens = flight.magnified * (1 + 1.6 * plunge ** 2);
 
       if (galaxy === undefined && deep > 1.4) {
         galaxy = makeGalaxy(galaxyAt, false);
@@ -506,7 +534,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           solid: !!galaxy, pan: camera.at, moonSize: Math.sqrt(fit),
         });
         ({ spots, earth } = drawn);
-        if (deep < 2.62) balls?.draw(drawn.shapes);
+        if (deep < 2.62) balls?.draw(drawn.shapes, seconds);
         const g = drawn.galaxy;
         galaxyAt.style.visibility = g && g.shown > 0 ? 'visible' : 'hidden';
         if (galaxy && g && g.shown > 0) {
@@ -696,7 +724,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
 
   // At a planet its ledger opens by itself, except on a phone. Whatever was pressed shows what it has on arrival.
   // The Earth's opens by itself only the first time on a trip out, since every trip passes it
-  useEffect(() => flight.dock(!!station), [flight, station]);
+  useEffect(() => flight.dock(!!station || burning), [flight, station, burning]);
   // The station's model is fetched once the Earth has been looked at for a moment, so the way in never waits
   const byStation = arrived && resting && !level && isEarth(focus);
   useEffect(() => {
@@ -754,7 +782,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
    * From the Solar System a planet is first seen among its moons */
   const pick = (id: string) => {
     if (STATIONS.has(id)) { setPicked(null); setStation(id); }
-    else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null, 1);
+    else if (level === 2 && (id === 'sun' || PLANETS.some((p) => p.id === id))) fly(id, null, 1);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
     else if (level <= 1 && LEDGERS.has(id)) setLedger(id);
     else if (home && id === about.id) setLedger('earth');
@@ -801,7 +829,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           </section>
         )}
         <nav className="space-nav" aria-label="Zoom">
-          <button onClick={() => flight.step(-1)} disabled={!level && !home && closest} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
+          <button onClick={() => flight.step(-1)} disabled={!level && !home && closest && focus.planet !== 'sun'} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
           <button className="space-title" aria-pressed={picked === about.id} onClick={() => pick(about.id)}><b>{title}</b>{line && <small>{line}</small>}</button>
           <button onClick={() => flight.step(1)} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
@@ -809,6 +837,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
       {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
+    {burning && <Suspense><Icarus onThrown={throwBack} onOut={cooled} /></Suspense>}
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && (
       <Suspense>

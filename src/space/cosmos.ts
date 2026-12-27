@@ -336,7 +336,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       const up = (v: Vec): Triple => { const [x, y, z] = view(v); return [x, -y, z]; };
       const facing = (pole: Vec, x: Vec, y: Vec, spin: number) => ({ pole: up(pole), east: up(turned(x, y, spin)), side: up(turned(y, x.map((v) => -v) as Vec, spin)) });
       const close = moonOf(o.focus);
-      const targets: Vec[] = [close ? moonAt(close) : [0, 0, 0], planets.find((p) => p.id === o.focus.planet)!.at];
+      const targets: Vec[] = [close ? moonAt(close) : [0, 0, 0], planets.find((p) => p.id === o.focus.planet)?.at ?? [0, 0, 0]];
       // Changing course while already moving slides over in a few frames rather than jumping
       const course = `${o.focus.planet} ${o.focus.moon}`;
       const turnedTo = course !== lastCourse;
@@ -474,7 +474,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       /** The sunlight on a planet: from the usual place up close, from where the Sun really is out among the others.
        * It is tipped our way a little, so that no planet is all night */
       const lightOn = (id: string): Triple => {
-        const [x, y, z] = up(planets.find((p) => p.id === id)!.at.map((v) => -v) as Vec);
+        const [x, y, z] = up((planets.find((p) => p.id === id)?.at ?? [1, 0, 0]).map((v) => -v) as Vec);
         const from = Math.hypot(x, y, z);
         const k = ramp(1.2, 1.9, deep);
         const mixed = [x / from, y / from, z / from + 1.1].map((v, i) => CLOSE_LIGHT[i] * (1 - k) + v * k);
@@ -507,12 +507,19 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         // Far off, the Sun is one star among many
         const star = Math.max(sun, ramp(1.2, 1.55, deep) * (1 - ramp(2.75, 3, deep)));
         const things = planets.map((p) => ({ p, v: view(p.at) }));
+        const fromSun = here === 'sun' && deep < 2;
+        /** The Sun's radius here, as a disc among the planets */
+        const sunDot = Math.max(1, 18 * scale);
+        // While we are at it, it is drawn below as a ball, and hides what goes round behind it
+        const sunBall = fromSun ? Math.cbrt((world.r * place(1).k * unit) ** 3 + (deep > 1 ? sunDot : 0) ** 3) : 0;
+        if (fromSun) size = sunDot;
         const drawSun = () => {
+          if (fromSun) return;
           glow(sunGlow, at.x, at.y, Math.max(5, 52 * scale), star);
           g.globalAlpha = star;
           g.fillStyle = '#fff3d6';
           g.beginPath();
-          g.arc(at.x, at.y, Math.max(1, 18 * scale), 0, TAU);
+          g.arc(at.x, at.y, sunDot, 0, TAU);
           g.fill();
         };
         things.sort((a, b) => a.v[2] - b.v[2]);
@@ -522,6 +529,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
           const [x, y] = [at.x + v[0] * u, at.y + v[1] * u];
           const dot = p.size * scale * DOTS;
           if (p.id === o.focus.planet) size = dot;
+          if (v[2] < 0 && Math.hypot(v[0], v[1]) * u < sunBall) { spots.set(p.id, { x, y, hidden: true }); continue; }
           spots.set(p.id, { x, y, hidden: false, gap: dot * (p.id === 'saturn' ? 2.1 : 1) + 4 });
           // The one we are at is drawn below, with its moons, until it has shrunk to its place among the others
           if (p.id === here && deep < 2) continue;
@@ -556,7 +564,16 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         stood.set(here, [turn, about]);
         const light = lightOn(here);
         if (isEarth) Object.assign(earth, { x: at.x, y: at.y, size: radius / o.earth, shown: inWay, light });
-        else shapes.push({ look: world, x: at.x - w / 2, y: at.y - h / 2, radius, shown: inWay, light, ...facing(poleOf, across, side, turn) });
+        else {
+          const ball: Shape = { look: world, x: at.x - w / 2, y: at.y - h / 2, radius, shown: inWay, light, ...facing(poleOf, across, side, turn) };
+          if (world.glows) {
+            ball.pale = smooth(ramp(1.35, 1.95, deep));
+            // Its own crown of light takes over from the plain glow it has among the planets
+            glow(sunGlow, at.x, at.y, radius * 2.9, ball.pale);
+            // The planets between us and it stay in front of it
+            shapes.unshift(ball);
+          } else shapes.push(ball);
+        }
         for (const m of world.moons) {
           const to = moonAt(m);
           const [x, y, z] = view(to);
