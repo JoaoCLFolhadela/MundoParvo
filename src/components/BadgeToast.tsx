@@ -13,7 +13,7 @@ export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => 
   // Each step of each badge is news once
   const got = all.flatMap((b) => Array.from({ length: b.level }, (_, i) => `${b.id}:${i + 1}`)).join(' ');
   // Kept here, since this is always on screen: a finished set stays finished
-  const finished = all.filter((b) => b.whole && b.have >= b.steps[b.steps.length - 1]).map((b) => b.id).join(' ');
+  const finished = all.filter((b) => b.crown?.finished).map((b) => b.id).join(' ');
   useEffect(() => {
     if (finished) explorer.recordFull(finished.split(' '));
   }, [finished]);
