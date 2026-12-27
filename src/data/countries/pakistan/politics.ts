@@ -1,0 +1,65 @@
+import type { Politics } from '../../types';
+// Portraits from Wikimedia Commons
+import zardari from './portraits/zardari.jpg';
+import sharif from './portraits/sharif.jpg';
+
+export const politics: Politics = {
+system: 'Federal parliamentary republic',
+systemDefinition: 'Parliament has two houses, the National Assembly and the Senate. The Assembly chooses the Prime Minister, who runs the government. The President, chosen by Parliament and the provincial assemblies, is head of state. Four provinces have their own assemblies and governments.',
+headOfState: { title: 'President', name: 'Asif Ali Zardari', since: '10 March 2024', portrait: zardari, portraitCredit: 'CREDIT_zardari', bio: 'Born in 1955, he was president from 2008 to 2013 and returned for a second term in 2024. He is the widower of Prime Minister Benazir Bhutto and led the Pakistan Peoples Party after her assassination.', wiki: 'https://en.wikipedia.org/wiki/Asif_Ali_Zardari' },
+headOfGovernment: { title: 'Prime Minister', name: 'Shehbaz Sharif', since: '4 March 2024', party: 'Pakistan Muslim League (N)', portrait: sharif, portraitCredit: 'CREDIT_sharif', bio: 'Born in Lahore in 1951, he was three times Chief Minister of Punjab. He was Prime Minister from 2022 to 2023 and returned after the 2024 election. His brother Nawaz held the office three times.', wiki: 'https://en.wikipedia.org/wiki/Shehbaz_Sharif' },
+power: { holders: [
+{ name: 'Army chief', role: 'Leads the armed forces', detail: 'The army is widely seen as the strongest force in politics. Field Marshal Asim Munir has also been Chief of Defence Forces since 2025.' },
+{ name: 'Prime Minister', role: 'Runs the government', detail: 'Leads the cabinet and depends on a majority in the National Assembly.' },
+{ name: 'President', role: 'Head of state', detail: 'Signs laws and makes key appointments, mostly on the government’s advice.' },
+{ name: 'Courts', role: 'Judge the constitution', detail: 'A 2025 amendment created a Federal Constitutional Court beside the Supreme Court.' },
+{ name: 'Provincial governments', role: 'Run the provinces', detail: 'Chief ministers control police, schools and health, and a large share of revenue.' },
+], source: { name: 'Dawn: National Assembly passes the 27th Amendment', url: 'https://www.dawn.com/news/1954725' } },
+parliament: { name: 'National Assembly', seats: 336, lastElection: 'February 2024', nextElection: 'Due by early 2029',
+source: { name: 'Wikipedia: National Assembly of Pakistan, current seats', url: 'https://en.wikipedia.org/wiki/National_Assembly_of_Pakistan' },
+parties: [
+{ short: 'PkMAP', spectrum: -1, name: 'Pashtunkhwa Milli Awami Party', seats: 1, color: '#b5332e', ideology: 'Pashtun nationalist, opposition' },
+{ short: 'NP', spectrum: -1, name: 'National Party', seats: 1, color: '#c94f4f', ideology: 'Centre-left Baloch nationalist', inGovernment: true },
+{ short: 'PPP', spectrum: -1, name: 'Pakistan Peoples Party', seats: 74, color: '#222222', ideology: 'Centre-left, strongest in Sindh. Backs the government, often uneasily', inGovernment: true },
+{ short: 'MQM-P', spectrum: 0, name: 'Muttahida Qaumi Movement (Pakistan)', seats: 22, color: '#d6453d', ideology: 'Urban Sindh, Urdu speakers', inGovernment: true },
+{ short: 'BAP', spectrum: 0, name: 'Balochistan Awami Party', seats: 1, color: '#d9a13d', ideology: 'Balochistan regional party', inGovernment: true },
+{ short: 'IPP', spectrum: 0, name: 'Istehkam-e-Pakistan Party', seats: 4, color: '#4aa3c7', ideology: 'Centrist, formed by former PTI members', inGovernment: true },
+{ short: 'Ind G', spectrum: 0, name: 'Independents with the government', seats: 4, color: '#9a9a9a', ideology: 'No party', inGovernment: true },
+{ short: 'Ind', spectrum: 0, name: 'Opposition independents', seats: 75, color: '#c0392b', ideology: 'Mostly backed by Imran Khan’s PTI, which was denied its election symbol' },
+{ short: 'PML-N', spectrum: 1, name: 'Pakistan Muslim League (N)', seats: 132, color: '#1f7a3a', ideology: 'Centre-right, strongest in Punjab', inGovernment: true },
+{ short: 'PML-Q', spectrum: 1, name: 'Pakistan Muslim League (Q)', seats: 4, color: '#6aa84f', ideology: 'Centre-right', inGovernment: true },
+{ short: 'PML-Z', spectrum: 1, name: 'Pakistan Muslim League (Zia)', seats: 1, color: '#8bbf6a', ideology: 'Conservative', inGovernment: true },
+{ short: 'MWM', spectrum: 1, name: 'Majlis Wahdat-e-Muslimeen', seats: 1, color: '#6b4c9a', ideology: 'Shia religious party, opposition' },
+{ short: 'SIC', spectrum: 1, name: 'Sunni Ittehad Council', seats: 1, color: '#8a7a2f', ideology: 'Sunni religious party, opposition' },
+{ short: 'JUI-F', spectrum: 2, name: 'Jamiat Ulema-e-Islam (F)', seats: 10, color: '#2b2f6b', ideology: 'Religious conservative, opposition' },
+] },
+ideas: [
+{ title: 'Army and politics', text: 'The military’s weight in public life is the deepest question; constitutional changes in 2025 strengthened the army chief’s position.' },
+{ title: 'Imran Khan', text: 'The former prime minister has been in jail since 2023. His supporters call the cases political and dispute the 2024 result.' },
+{ title: 'Debt and the IMF', text: 'Repeated IMF programmes bring tax rises and price reforms as conditions for loans.' },
+{ title: 'Kashmir', text: 'Pakistan and India each administer part of Kashmir and dispute it; China holds a further part. They have fought over it more than once.' },
+{ title: 'Security', text: 'Militant attacks in Khyber Pakhtunkhwa and Balochistan, and clashes with Afghanistan, weigh heavily.' },
+{ title: 'Water and floods', text: 'India suspended the Indus Waters Treaty in 2025, while floods and heat grow more damaging.' },
+{ title: 'New provinces', text: 'Proposals to carve up provinces divide the governing allies.' },
+],
+laws: [
+{ topic: 'Same-sex marriage', status: 'banned', summary: 'Not recognised. Sex between men is a crime, and same-sex couples cannot adopt.', confidence: 'official' },
+{ topic: 'Abortion', status: 'restricted', summary: 'Allowed in good faith to save the woman’s life or, early in pregnancy, for necessary treatment. Otherwise a crime.', confidence: 'official' },
+{ topic: "Women's rights", status: 'restricted', summary: 'The constitution promises equality and women have reserved seats, but inheritance and evidence rules differ and violence, including so-called honour killings, remains common.', confidence: 'estimate' },
+{ topic: 'Gender self-identification', status: 'restricted', since: '2023', summary: 'A 2018 law allowed it. In 2023 the Federal Shariat Court struck down key parts, and an appeal to the Supreme Court is pending.', confidence: 'official' },
+{ topic: 'Assisted dying', status: 'banned', summary: 'Euthanasia and assisted suicide are crimes. In 2026 the Federal Shariat Court also made attempted suicide an offence again.', confidence: 'estimate' },
+{ topic: 'Drug possession', status: 'banned', since: '1997', summary: 'A crime under the narcotics law, with penalties rising with the drug and the amount.', confidence: 'official' },
+{ topic: 'Face coverings', status: 'legal', summary: 'No national ban on face veils.', confidence: 'estimate' },
+{ topic: 'Citizenship', status: 'legal', since: '1951', summary: 'Birth in Pakistan generally gives citizenship, though in practice children of Afghan refugees are usually not recognised. Naturalisation needs several years of residence; dual citizenship only with certain countries.', confidence: 'estimate' },
+{ topic: 'Family reunification', status: 'restricted', summary: 'Foreign wives of Pakistani men can apply for citizenship; foreign husbands of Pakistani women generally cannot and rely on visas.', confidence: 'estimate' },
+{ topic: 'Death penalty', status: 'legal', summary: 'In law for murder, blasphemy and some terrorism offences. Courts still pass death sentences, but executions have been on hold since 2019.', confidence: 'official' },
+],
+lawSources: [
+{ name: 'UK Home Office: Pakistan, sexual orientation and gender identity (2025)', url: 'https://www.gov.uk/government/publications/pakistan-country-policy-and-information-notes/country-policy-and-information-note-sexual-orientation-and-gender-identity-or-expression-pakistan-november-2025-accessible' },
+{ name: 'Center for Reproductive Rights: abortion law', url: 'https://reproductiverights.org/maps/abortion-laws-by-country/pakistan/' },
+{ name: 'EU Agency for Asylum: women and girls', url: 'https://www.euaa.europa.eu/pakistan-country-focus/614-women-and-girls' },
+{ name: 'EU Agency for Asylum: death penalty', url: 'https://www.euaa.europa.eu/pakistan-country-focus/58-death-penalty' },
+{ name: 'Dawn: Shariat Court on attempted suicide', url: 'https://www.dawn.com/news/2001396' },
+{ name: 'Wikipedia: Pakistani nationality law', url: 'https://en.wikipedia.org/wiki/Pakistani_nationality_law' },
+],
+};
