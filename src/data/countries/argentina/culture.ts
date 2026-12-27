@@ -19,7 +19,7 @@ export const culture: Culture = { customs: { title: "Customs", stats: [
 { course: "dessert", name: "Dulce de leche", detail: "Milk and sugar cooked down to a thick caramel, spread on almost anything.", image: dulcedeleche, imageCredit: 'audinou from Paris, France, CC BY 2.0' },
 ], drinks: [
 { name: "Mate", kind: "Hot drink", detail: "Bitter infusion of yerba leaves, sipped through a metal straw and shared.", image: mate, imageCredit: 'No machine-readable author provided. Jorgealfonso assumed (b, CC BY-SA 2.5' },
-{ name: "Malbec", kind: "Wine", detail: "Deep red wine, the pride of Mendoza.", image: malbec, imageCredit: 'Ian L, CC BY 2.0' },
+{ name: "Malbec", kind: "Wine", detail: "Deep red wine, the pride of Mendoza.", image: malbec, imageCredit: 'Ed Yourdon, CC BY-SA 2.0' },
 { name: "Fernet and cola", kind: "Cocktail", detail: "A bitter herbal spirit topped with cola, a Córdoba favourite.", image: fernet, imageCredit: 'Will Shenton, CC BY-SA 3.0' },
 ] }, music: [
 { name: "Tango", detail: "Born around the Río de la Plata, made famous by Carlos Gardel." },

@@ -54,7 +54,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Vodka', kind: 'Spirit', detail: 'Drunk neat and cold, always with a toast and food', imageCredit: 'kallerna, CC BY-SA 3.0', image: drinkVodka },
-      { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon', image: drinkTea, imageCredit: 'Boris Kustodiev, Public domain' },
+      { name: 'Tea', kind: 'Hot drink', detail: 'Brewed strong and diluted from the samovar, with jam or lemon', image: drinkTea, imageCredit: 'Mmkay, CC BY-SA 4.0' },
       { name: 'Mors', kind: 'Soft drink', detail: 'Berry drink of lingonberry or cranberry', image: drinkMors, imageCredit: 'Schekinov Alexey Victorovich, CC BY-SA 3.0' },
     ],
   },

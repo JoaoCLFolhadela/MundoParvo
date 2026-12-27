@@ -49,7 +49,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Gaufre de Liège', detail: 'Liège waffle: a dense, chewy yeast dough with pearl sugar that caramelises on the iron, eaten warm from street stalls', image: liegeWaffle, imageCredit: 'Valereee, CC0' },
     ],
     drinks: [
-      { name: 'Trappist ale', kind: 'Beer', detail: 'Strong ales brewed inside monasteries such as Westmalle and Chimay; Belgian beer culture is UNESCO heritage', image: drinkTrappist, imageCredit: 'Philip Rowlands, CC BY-SA 4.0' },
+      { name: 'Trappist ale', kind: 'Beer', detail: 'Strong ales brewed inside monasteries such as Westmalle and Chimay; Belgian beer culture is UNESCO heritage', image: drinkTrappist, imageCredit: 'Q116983635, CC BY-SA 4.0' },
       { name: 'Gueuze', kind: 'Beer', detail: 'Sour blend of wild-fermented lambics, made only around Brussels', image: drinkGueuze, imageCredit: 'Dirk Van Esbroeck, CC BY-SA 3.0' },
       { name: 'Jenever', kind: 'Spirit', detail: 'Juniper malt spirit, the ancestor of gin; Hasselt is its capital', image: drinkJenever, imageCredit: 'Unknown author, CC BY-SA 3.0' },
     ],

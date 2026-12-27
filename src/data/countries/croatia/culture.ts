@@ -45,7 +45,7 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World (2026/27, rank read from the TasteAtlas Croatia search page)', url: 'https://www.tasteatlas.com/best/search/croatia' },
     },
     dishes: [
-      { course: 'starter', name: 'Zagorski štrukli', detail: 'Pastry sheets rolled around fresh cottage cheese, sour cream and egg, then boiled or baked until golden; a staple of Zagorje farmhouse kitchens and on Zagreb menus', image: strukli, imageCredit: 'Bonč, CC BY-SA 3.0' },
+      { course: 'starter', name: 'Zagorski štrukli', detail: 'Pastry sheets rolled around fresh cottage cheese, sour cream and egg, then boiled or baked until golden; a staple of Zagorje farmhouse kitchens and on Zagreb menus', image: strukli, imageCredit: 'Seanpu1, Public domain' },
       { course: 'main', name: 'Pašticada', detail: 'Dalmatian pot roast: beef marinated in vinegar and wine, then stewed for hours with prunes, nutmeg and prošek, served with homemade gnocchi; the dish of Sunday and feast days on the coast', image: pasticada, imageCredit: 'Imbehind, CC BY 4.0' },
       { course: 'dessert', name: 'Samoborska kremšnita', detail: 'Samobor cream cake: a square of thick vanilla custard and whipped cream between two sheets of crisp puff pastry, a speciality of the town west of Zagreb', image: kremsnita, imageCredit: 'M3zzz00, CC0' },
     ],

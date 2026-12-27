@@ -6,10 +6,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dhall%C3%AB_served_in_Agroturiz%C3%ABm_via_Egnatia_near_Peqin_in_Albania.jpg"
  },
  "src/data/countries/austria/drinks/gruner-veltliner.jpg": {
-  "file": "File:GruenerVeltlinerWeissenkirchen.jpg",
-  "author": "Mussklprozz",
+  "file": "File:Grüner Veltliner 0,75l Weinkellerei Schwanberg.JPG",
+  "author": "Markus Ruess",
   "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:GruenerVeltlinerWeissenkirchen.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%BCner_Veltliner_0,75l_Weinkellerei_Schwanberg.JPG"
  },
  "src/data/countries/bulgaria/drinks/rakia.jpg": {
   "file": "File:Rakia, Sofia ( 1070644).jpg",
@@ -114,10 +114,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cvi%C4%8Dek_-_Gospodi%C4%8Dna_Trdinov_vrh_-_Dolenjska.jpg"
  },
  "src/data/countries/switzerland/drinks/rivella.jpg": {
-  "file": "File:5441 - Grindelwald - Rivella Green Tea.JPG",
-  "author": "Andrew Bossi",
-  "licence": "CC BY-SA 2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:5441_-_Grindelwald_-_Rivella_Green_Tea.JPG"
+  "file": "File:Rivella.jpg",
+  "author": "upload by User:Parpan05",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rivella.jpg"
  },
  "src/data/countries/ukraine/drinks/horilka.jpg": {
   "file": "File:Nemiroff Horilka.jpg",
@@ -184,5 +184,287 @@
   "author": "Nigab Pressbilder",
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:903838_Fino_Una_Palma.jpg"
+ },
+ "src/data/countries/switzerland/drinks/kirsch.jpg": {
+  "file": "File:Zuger-Kirsch-Etter-Flaschen-2013.jpg",
+  "author": "IG Zuger Chriesi - Ueli Kleeb",
+  "licence": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Zuger-Kirsch-Etter-Flaschen-2013.jpg"
+ },
+ "src/data/countries/ukraine/drinks/uzvar.jpg": {
+  "file": "File:Ukrainian uzvar 2.jpg",
+  "author": "Ijon",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ukrainian_uzvar_2.jpg"
+ },
+ "src/data/countries/france/dishes/soupe-oignon.jpg": {
+  "file": "File:Soupe à l'oignon.jpg",
+  "author": "Ludovic Péron",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Soupe_%C3%A0_l%27oignon.jpg"
+ },
+ "src/data/countries/france/dishes/creme-brulee.jpg": {
+  "file": "File:2014 0531 Crème brûlée Doi Mae Salong (cropped).jpg",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_(cropped).jpg"
+ },
+ "src/data/countries/andorra/dishes/trinxat.jpg": {
+  "file": "File:Trinxat de La Cerdanya.jpg",
+  "author": "Kronologiko",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trinxat_de_La_Cerdanya.jpg"
+ },
+ "src/data/countries/australia/dishes/soup.jpg": {
+  "file": "File:Pumpkin soup with seeds and croutons in Bosnia and Herzegovina-bs.jpg",
+  "author": "Minja Klarić",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_soup_with_seeds_and_croutons_in_Bosnia_and_Herzegovina-bs.jpg"
+ },
+ "src/data/countries/brazil/dishes/feijoada.jpg": {
+  "file": "File:Feijoada à brasileira -02.jpg",
+  "author": "Bradleyzm",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feijoada_%C3%A0_brasileira_-02.jpg"
+ },
+ "src/data/countries/croatia/dishes/strukli.jpg": {
+  "file": "File:Strukli1.jpg",
+  "author": "Seanpu1",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Strukli1.jpg"
+ },
+ "src/data/countries/cyprus/dishes/halloumi.jpg": {
+  "file": "File:Grilled Halloumi.jpg",
+  "author": "Hmioannou",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_Halloumi.jpg"
+ },
+ "src/data/countries/cyprus/dishes/kleftiko.jpg": {
+  "file": "File:Kleftiko - Brunswick Centre - London 2026-06-04.jpg",
+  "author": "Haydn Blackey",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kleftiko_-_Brunswick_Centre_-_London_2026-06-04.jpg"
+ },
+ "src/data/countries/denmark/dishes/smorrebrod.jpg": {
+  "file": "File:Smørrebrød med tatar og hønsesalat (5485563164).jpg",
+  "author": "cyclonebill from Copenhagen, Denmark",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_med_tatar_og_h%C3%B8nsesalat_(5485563164).jpg"
+ },
+ "src/data/countries/denmark/dishes/stegt-flaesk.jpg": {
+  "file": "File:Stegt flæsk med persillesovs 2.jpg",
+  "author": "Nillerdk",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stegt_fl%C3%A6sk_med_persillesovs_2.jpg"
+ },
+ "src/data/countries/greece/dishes/horiatiki.jpg": {
+  "file": "File:Greek Salad Choriatiki.jpg",
+  "author": "https://www.flickr.com/photos/zone41/",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg"
+ },
+ "src/data/countries/ireland/dishes/barmbrack.jpg": {
+  "file": "File:Commercial Barmbrack.jpg",
+  "author": "Solo Beckett",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Commercial_Barmbrack.jpg"
+ },
+ "src/data/countries/italy/dishes/tiramisu.jpg": {
+  "file": "File:Tiramisu - Raffaele Diomede.jpg",
+  "author": "Raffaele Diomede from Pordenone, ITALIA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg"
+ },
+ "src/data/countries/kosovo/dishes/flia.jpg": {
+  "file": "File:Flija.png",
+  "author": "AceDouble",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flija.png"
+ },
+ "src/data/countries/lithuania/dishes/saltibarsciai.jpg": {
+  "file": "File:Šaltibarščiai, Pirmas blynas, Vilnius, June 2026.jpg",
+  "author": "Bdx",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C5%A0altibar%C5%A1%C4%8Diai,_Pirmas_blynas,_Vilnius,_June_2026.jpg"
+ },
+ "src/data/countries/luxembourg/dishes/judd.jpg": {
+  "file": "File:Judd mat Gaardebounen.jpg",
+  "author": "UnorthodoxY",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Judd_mat_Gaardebounen.jpg"
+ },
+ "src/data/countries/moldova/dishes/placinta.jpg": {
+  "file": "File:La Plăcinte, Kiev Street 12, Kiszyniów (placinta).jpg",
+  "author": "MOs810",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Pl%C4%83cinte,_Kiev_Street_12,_Kiszyni%C3%B3w_(placinta).jpg"
+ },
+ "src/data/countries/montenegro/dishes/prsut.jpg": {
+  "file": "File:Njeguški pršut - prosciutto from Montenegro.jpg",
+  "author": "Milica Buha",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Njegu%C5%A1ki_pr%C5%A1ut_-_prosciutto_from_Montenegro.jpg"
+ },
+ "src/data/countries/montenegro/dishes/priganice.jpg": {
+  "file": "File:Priganice 02.jpg",
+  "author": "Milica Buha",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Priganice_02.jpg"
+ },
+ "src/data/countries/norway/dishes/farikal.jpg": {
+  "file": "File:Får i kål.jpg",
+  "author": "Jarvin",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg"
+ },
+ "src/data/countries/poland/dishes/zurek.jpg": {
+  "file": "File:Żurek wiejski na zakwasie z jajkiem i białą kiełbasą Restauracja Okrasa Wrocław.jpg",
+  "author": "Benreis",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C5%BBurek_wiejski_na_zakwasie_z_jajkiem_i_bia%C5%82%C4%85_kie%C5%82bas%C4%85_Restauracja_Okrasa_Wroc%C5%82aw.jpg"
+ },
+ "src/data/countries/romania/dishes/papanasi.jpg": {
+  "file": "File:Papanasi-romaniancook.jpg",
+  "author": "Romaniancook",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papanasi-romaniancook.jpg"
+ },
+ "src/data/countries/ukraine/dishes/varenyky.jpg": {
+  "file": "File:Varenyky with Potatoes - 2026 -03.jpg",
+  "author": "DemieK07",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Varenyky_with_Potatoes_-_2026_-03.jpg"
+ },
+ "src/data/countries/hungary/dishes/gulyas.jpg": {
+  "file": "File:Gulyásleves bográcsban tálalva.jpg",
+  "author": "Wei-Te Wong",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guly%C3%A1sleves_bogr%C3%A1csban_t%C3%A1lalva.jpg"
+ },
+ "src/data/countries/andorra/drinks/porro.jpg": {
+  "file": "File:109 Vinseum, porró.JPG",
+  "author": "Enfo",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:109_Vinseum,_porr%C3%B3.JPG"
+ },
+ "src/data/countries/argentina/drinks/malbec.jpg": {
+  "file": "File:Glass of Malbec.jpg",
+  "author": "Ed Yourdon",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Malbec.jpg"
+ },
+ "src/data/countries/belgium/drinks/trappist.jpg": {
+  "file": "File:Bierboerse 2026, Mainz (20260704-P1270125).jpg",
+  "author": "Q116983635",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bierboerse_2026,_Mainz_(20260704-P1270125).jpg"
+ },
+ "src/data/countries/monaco/drinks/pastis.jpg": {
+  "file": "File:Pastis.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pastis.jpg"
+ },
+ "src/data/countries/russia/drinks/tea.jpg": {
+  "file": "File:Tea glass in RZD train.JPG",
+  "author": "Mmkay",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tea_glass_in_RZD_train.JPG"
+ },
+ "src/data/countries/ireland/dress/aran.jpg": {
+  "file": "File:Aran cardigan.jpg",
+  "author": "Lisa Dusseault from USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg"
+ },
+ "src/data/countries/spain/dress/flamenca.jpg": {
+  "file": "File:Feria abril 2011 0001.jpg",
+  "author": "Sevilla Congress & Convention Bureau",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feria_abril_2011_0001.jpg"
+ },
+ "src/data/countries/albania/dress/plis.jpg": {
+  "file": "File:Ethnographic museum kruja1.JPG",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ethnographic_museum_kruja1.JPG"
+ },
+ "src/data/countries/brazil/dress/baiana.jpg": {
+  "file": "File:Bahianatípica.JPG",
+  "author": "Jofrigerio",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bahianat%C3%ADpica.JPG"
+ },
+ "src/data/countries/brazil/dress/vaqueiro.jpg": {
+  "file": "File:Vaqueiro baiano, ano 1903, Riachão do Jacuípe, Bahia.jpg",
+  "author": "Antônio Coelho",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vaqueiro_baiano,_ano_1903,_Riach%C3%A3o_do_Jacu%C3%ADpe,_Bahia.jpg"
+ },
+ "src/data/countries/mexico/dress/huipil.jpg": {
+  "file": "File:Huipil- Stichting Nationaal Museum van Wereldculturen - RV-5075-75.jpg",
+  "author": "Unknown author Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Huipil-_Stichting_Nationaal_Museum_van_Wereldculturen_-_RV-5075-75.jpg"
+ },
+ "src/data/countries/albania/heritage/ohrid.jpg": {
+  "file": "File:Lin and lake.jpg",
+  "author": "d_proffer",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lin_and_lake.jpg"
+ },
+ "src/data/countries/greece/heritage/mystras.jpg": {
+  "file": "File:GR-mystras-pantanassa-kirche-aussen.jpg",
+  "author": "Bgabel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GR-mystras-pantanassa-kirche-aussen.jpg"
+ },
+ "src/data/countries/greece/heritage/rhodes.jpg": {
+  "file": "File:Rhodes, Grand Master Palace 02.JPG",
+  "author": "Go-2-nice-places",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhodes,_Grand_Master_Palace_02.JPG"
+ },
+ "src/data/countries/hungary/heritage/hortobagy.jpg": {
+  "file": "File:Hortobagy híd.jpg",
+  "author": "Original uploader was user:Lily15 at hu.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hortobagy_h%C3%ADd.jpg"
+ },
+ "src/data/countries/montenegro/heritage/stecci.jpg": {
+  "file": "File:Stećci south-east of Žabljak, Montenegro, September 2022 05.jpg",
+  "author": "Calistemon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ste%C4%87ci_south-east_of_%C5%BDabljak,_Montenegro,_September_2022_05.jpg"
+ },
+ "src/data/countries/sweden/heritage/drottningholm.jpg": {
+  "file": "File:D'Schloss Drottningholm vum Park aus gesinn.jpg",
+  "author": "Ernmuhl at Luxembourgish Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D%27Schloss_Drottningholm_vum_Park_aus_gesinn.jpg"
+ },
+ "src/data/countries/united-states/heritage/liberty.jpg": {
+  "file": "File:Lady Liberty under a blue sky (cropped).jpg",
+  "author": "Mcj1800",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lady_Liberty_under_a_blue_sky_(cropped).jpg"
+ },
+ "src/data/countries/denmark/drinks/carlsberg.jpg": {
+  "file": "File:Carlsberg beer glass.JPG",
+  "author": "Norrin strange",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carlsberg_beer_glass.JPG"
+ },
+ "src/data/countries/moldova/drinks/divin.jpg": {
+  "file": "File:Călărași Divin by Frank Haug.jpg",
+  "author": "Frank Haug",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C4%83l%C4%83ra%C8%99i_Divin_by_Frank_Haug.jpg"
+ },
+ "src/data/countries/belarus/dishes/draniki.jpg": {
+  "file": "File:Тертюхи з сметаною.png",
+  "author": "Любмир",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%80%D1%82%D1%8E%D1%85%D0%B8_%D0%B7_%D1%81%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%BE%D1%8E.png"
  }
 }

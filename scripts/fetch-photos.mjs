@@ -195,13 +195,16 @@ function objectOf(source, name) {
 }
 
 const setField = (body, field, value) => {
-  const re = new RegExp(`(\\b${field}:\\s*)('(?:\\\\.|[^'\\\\])*'|"(?:\\\\.|[^"\\\\])*")`);
+  const re = new RegExp(`(\\b${field}:\\s*)((?:commons\\()?(?:'(?:\\\\.|[^'\\\\])*'|"(?:\\\\.|[^"\\\\])*")\\)?)`);
   if (re.test(body)) return body.replace(re, (_, k) => k + quote(value));
   return body.replace(/,?(\s*)\}$/, (_, space) => `, ${field}: ${quote(value)}${space}}`);
 };
 
 function wire(item, saved, pick) {
-  const file = `${ROOT}/${item.country}/${item.cat === 'dress' ? 'dress' : item.cat === 'heritage' ? 'heritage' : 'culture'}.ts`;
+  // Some countries keep their dishes or drinks in food.ts rather than culture.ts
+  const names = item.cat === 'dress' || item.cat === 'heritage' ? [item.cat] : ['culture', 'food'];
+  const files = names.map((n) => `${ROOT}/${item.country}/${n}.ts`).filter((f) => fs.existsSync(f));
+  const file = files.find((f) => fs.readFileSync(f, 'utf8').includes(`name: ${quote(item.name)}`)) ?? files[0];
   let source = fs.readFileSync(file, 'utf8');
   let [from, to] = objectOf(source, item.name);
   let body = source.slice(from, to);

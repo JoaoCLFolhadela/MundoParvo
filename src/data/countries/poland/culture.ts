@@ -47,7 +47,7 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World (rank and score are a guess: TasteAtlas pages could not be read)', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Żurek', detail: 'Sour rye soup fermented from rye flour, simmered with white sausage, smoked bacon, marjoram and garlic; often served in a hollowed bread loaf, and traditional on Easter Sunday', image: zurek, imageCredit: 'Maksym Kozlenko, CC BY-SA 4.0' },
+      { course: 'starter', name: 'Żurek', detail: 'Sour rye soup fermented from rye flour, simmered with white sausage, smoked bacon, marjoram and garlic; often served in a hollowed bread loaf, and traditional on Easter Sunday', image: zurek, imageCredit: 'Benreis, CC BY-SA 4.0' },
       { course: 'main', name: 'Pierogi', detail: 'Half-moon dumplings of thin dough with a filling of potato and curd cheese (ruskie), cabbage and mushroom, or meat, boiled and served with fried onion, butter or sour cream; a fixture of Christmas Eve', image: pierogi, imageCredit: 'Aw58, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Sernik', detail: 'Polish cheesecake made with twaróg curd cheese, baked rather than set, often with raisins, orange peel or a crumbly shortcrust base; the Kraków version adds a lattice top', image: sernik, imageCredit: 'Jacek Halicki, CC BY-SA 4.0' },
     ],

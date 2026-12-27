@@ -20,10 +20,10 @@ export const dress: Dress[] = [
     name: 'Plis and qeleshe',
     region: 'North and Kosovo highlands',
     image: plis,
-    imageCredit: 'Arbenllapashtica, CC BY-SA 3.0',
-    imagePage: commons('Mjeshtri_i_plisave.jpg'),
+    imageCredit: 'Unknown author, Public domain',
+    imagePage: 'https://commons.wikimedia.org/wiki/File:Ethnographic_museum_kruja1.JPG',
     detail: 'The white felt cap (plis or qeleshe) is the best-known Albanian headgear, made by hand by felt-makers. Its shape varies by region and it has been a symbol of identity since the Ottoman period.',
-    wiki: 'https://en.wikipedia.org/wiki/Qeleshe',
+    wiki: 'https://en.wikipedia.org/wiki/Qeleshe'
   },
   {
     name: 'Shkodër wedding dress',

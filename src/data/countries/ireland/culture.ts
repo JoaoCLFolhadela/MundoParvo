@@ -47,7 +47,7 @@ export const culture: Culture = {
     dishes: [
       { course: 'starter', name: 'Soda bread & smoked salmon', detail: 'Brown bread raised with buttermilk and baking soda rather than yeast, baked in a round with a cross cut on top; served with butter, chowder or smoked salmon', image: sodaBread, imageCredit: 'Heather "Moria", CC BY 2.0' },
       { course: 'main', name: 'Irish stew', detail: 'Slow-cooked mutton or lamb with potatoes, onions and carrots; the national comfort dish, cooked in a pot over the fire for centuries', image: irishStew, imageCredit: 'charles Haynes, CC BY-SA 2.0' },
-      { course: 'dessert', name: 'Barmbrack', detail: 'Yeasted fruit loaf of raisins and sultanas soaked in tea, eaten at Halloween when a ring baked inside is said to foretell marriage', image: barmbrack, imageCredit: 'Wikimedia Commons, CC BY-SA 3.0' },
+      { course: 'dessert', name: 'Barmbrack', detail: 'Yeasted fruit loaf of raisins and sultanas soaked in tea, eaten at Halloween when a ring baked inside is said to foretell marriage', image: barmbrack, imageCredit: 'Solo Beckett, CC BY-SA 4.0' },
     ],
     drinks: [
       { name: 'Guinness', kind: 'Beer', detail: 'Dublin stout brewed at St James\'s Gate since 1759', imageCredit: 'Stinglehammer, CC BY-SA 4.0', image: drinkGuinness },

@@ -11,10 +11,10 @@ export const dress: Dress[] = [
     name: 'Aran sweater',
     region: 'Aran Islands, Galway',
     image: aran,
-    imageCredit: 'JoachimKohler-HB, CC BY-SA 4.0',
-    imagePage: commons('Aran_Sweater_Market_in_Kilronan,_Inishmore_(2014).jpg'),
+    imageCredit: 'Lisa Dusseault from USA, CC BY 2.0',
+    imagePage: 'https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg',
     detail: 'A heavy cream wool jumper of cables, diamonds and honeycomb stitches, made for fishermen on the Aran Islands. Wives are said to have knitted each family a pattern, so a drowned man could be identified. A worldwide symbol of Irish knitwear today.',
-    wiki: 'https://en.wikipedia.org/wiki/Aran_jumper',
+    wiki: 'https://en.wikipedia.org/wiki/Aran_jumper'
   },
   {
     name: 'Donegal tweed',

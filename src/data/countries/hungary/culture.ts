@@ -47,7 +47,7 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas (page blocked: rank, field size and score are a guess, not read from the site)', url: 'https://www.tasteatlas.com/best-rated-cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Gulyásleves', detail: 'Goulash soup: beef, onions, potato and carrot stewed in lard with sweet paprika and caraway. In Hungary goulash is a soup, not the thick stew eaten abroad; it began as the dish of cattle herders ("gulyás").', image: gulyas, imageCredit: 'Lily15, CC BY-SA 3.0, via Wikimedia Commons' },
+      { course: 'starter', name: 'Gulyásleves', detail: 'Goulash soup: beef, onions, potato and carrot stewed in lard with sweet paprika and caraway. In Hungary goulash is a soup, not the thick stew eaten abroad; it began as the dish of cattle herders ("gulyás").', image: gulyas, imageCredit: 'Wei-Te Wong, CC BY-SA 2.0' },
       { course: 'main', name: 'Csirkepaprikás', detail: 'Chicken paprikash: chicken braised with onion, sweet paprika and sour cream, served with small egg dumplings (nokedli) and cucumber salad. A staple of Sunday lunch.', image: paprikas, imageCredit: 'Atilla the Great, CC BY-SA 4.0, via Wikimedia Commons' },
       { course: 'dessert', name: 'Dobos torta', detail: 'Five or six thin sponge layers filled with chocolate buttercream under a hard caramel top. Created in 1885 by the Budapest confectioner József C. Dobos and shown at the national exhibition.', image: dobos, imageCredit: 'Savannah Grandfather, CC BY 2.0, via Wikimedia Commons' },
     ],
