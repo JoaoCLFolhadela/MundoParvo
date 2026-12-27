@@ -36,15 +36,17 @@ def leaf(m, w, h):
         card(at(m, 0, y, .016), w * .7, .09, 'deck', (.12, .065, .88, .135))
 
 
-def cabin(m, word, inside=None):
+def cabin(m, word, inside=None, between=False):
     """A bedroom the size of a telephone box. `m` is on the wall, its y the way a sleeper lies"""
     w, h = RACK, 2 * W - .06
     door, tall = .66, 1.62
     side = (w - door) / 2
+    # The cabins overhead and underfoot end at the faces of the two at the sides
+    long = 2 * (W - BUMP) + .01 if between else h
     for s in (-1, 1):
-        box((side, h, BUMP), at(m, s * (door / 2 + side / 2), 0, BUMP / 2), 'cloth', bevel=.03, segments=3)
-        quilt(at(m, s * (door / 2 + side / 2), 0, BUMP + .001), side - .05, h - .08, 'cloth', .14, .008)
-        box((door, (h - tall) / 2, BUMP), at(m, 0, s * (tall / 2 + (h - tall) / 4), BUMP / 2), 'cloth', bevel=.03, segments=3)
+        box((side, long, BUMP), at(m, s * (door / 2 + side / 2), 0, BUMP / 2), 'cloth', bevel=.03, segments=3)
+        quilt(at(m, s * (door / 2 + side / 2), 0, BUMP + .001), side - .05, long - .08, 'cloth', .14, .008)
+        box((door, (long - tall) / 2, BUMP), at(m, 0, s * (tall / 2 + (long - tall) / 4), BUMP / 2), 'cloth', bevel=.03, segments=3)
         handrail(m @ Vector((s * (door / 2 + side * .5), -.45, BUMP)), m @ Vector((s * (door / 2 + side * .5), .45, BUMP)), m.to_3x3() @ Vector((0, 0, 1)))
     sign(at(m, 0, tall / 2 + .11, BUMP + .004), word, .3)
     if not inside:
@@ -129,10 +131,11 @@ def build():
     for side, word in (('left', 'NOD2P5'), ('right', 'NOD2S5')):
         cabin(upright(side, CABINS), word, bedroom if side == 'left' else None)
     turn = Matrix.Rotation(math.pi / 2, 4, 'Z')
-    cabin(on('over', CABINS) @ turn, 'NOD2O5'), cabin(on('deck', CABINS) @ turn, 'NOD2D5')
+    cabin(on('over', CABINS) @ turn, 'NOD2O5', between=True), cabin(on('deck', CABINS) @ turn, 'NOD2D5', between=True)
 
 
 LOOKS = {
+    'e': ((3.2, 0, .1), (1.9, .95, .95)),
     'a': ((4.6, -.2, .1), (0, .1, 0)), 'b': ((1.9, 0, .1), (5.6, 0, 0)), 'c': ((1.45, .45, .15), (1.4, 2.4, 0)), 'd': ((2.9, -.6, .2), (1.2, 1.0, 0)),
 }
 OPTIONS = {}

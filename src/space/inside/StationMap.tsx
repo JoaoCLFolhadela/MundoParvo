@@ -21,7 +21,7 @@ interface Shape {
 const SHAPES: Shape[] = [
   { to: 'harmony', at: [0, 10], size: [4.2, 6.2], name: [0, 14.1, 'middle'] },
   { to: 'kibo', at: [7.9, 10.95], size: [11, 4.4], name: [7.9, 10.45, 'middle'] },
-  { to: 'columbus', at: [-5.7, 10.95], size: [6.6, 4.4], name: [-5.9, 7, 'middle'] },
+  { to: 'columbus', at: [-5.7, 10.95], size: [6.6, 4.4], name: [-2.5, 7, 'start'] },
   { to: 'destiny', at: [0, 2.1], size: [4.2, 8.6], name: [-2.9, 1.9, 'start'] },
   { to: 'unity', at: [0, -5.2], size: [4.2, 5.2], name: [-2.9, -1.9, 'start'] },
   { to: 'quest', at: [-5, -4.7], size: [5, 3.4], name: [-8.2, -5.2, 'start'] },
