@@ -1,0 +1,107 @@
+[
+ {
+  "path": "portraits/marcos.jpg",
+  "wiki": "Bongbong Marcos",
+  "shows": "portrait of President Bongbong Marcos",
+  "credit": "CREDIT_marcos"
+ },
+ {
+  "path": "dishes/lumpia.jpg",
+  "wiki": "Lumpia",
+  "shows": "a plate of fried Filipino lumpia",
+  "credit": "CREDIT_lumpia"
+ },
+ {
+  "path": "dishes/adobo.jpg",
+  "wiki": "Philippine adobo",
+  "shows": "chicken or pork adobo on a plate",
+  "credit": "CREDIT_adobo"
+ },
+ {
+  "path": "dishes/halohalo.jpg",
+  "wiki": "Halo-halo",
+  "shows": "a glass of halo-halo",
+  "credit": "CREDIT_halohalo"
+ },
+ {
+  "path": "drinks/lambanog.jpg",
+  "wiki": "Lambanog",
+  "shows": "a bottle or glass of lambanog coconut spirit",
+  "credit": "CREDIT_lambanog"
+ },
+ {
+  "path": "drinks/calamansi.jpg",
+  "wiki": "Calamansi",
+  "shows": "calamansi juice, or calamansi fruit",
+  "credit": "CREDIT_calamansi"
+ },
+ {
+  "path": "drinks/barako.jpg",
+  "wiki": "Kapeng barako",
+  "shows": "a cup of barako coffee or Liberica beans",
+  "credit": "CREDIT_barako"
+ },
+ {
+  "path": "dress/barong.jpg",
+  "wiki": "Barong tagalog",
+  "shows": "a barong tagalog shirt",
+  "credit": "CREDIT_barong",
+  "page": "PAGE_barong"
+ },
+ {
+  "path": "dress/ternos.jpg",
+  "wiki": "Maria Clara gown",
+  "shows": "a Maria Clara or Filipiniana gown",
+  "credit": "CREDIT_ternos",
+  "page": "PAGE_ternos"
+ },
+ {
+  "path": "dress/malong.jpg",
+  "wiki": "Malong",
+  "shows": "a woven or printed malong being worn",
+  "credit": "CREDIT_malong",
+  "page": "PAGE_malong"
+ },
+ {
+  "path": "heritage/baroque.jpg",
+  "wiki": "Paoay Church",
+  "shows": "Paoay Church, with its side buttresses",
+  "credit": "CREDIT_baroque",
+  "page": "PAGE_baroque"
+ },
+ {
+  "path": "heritage/tubbataha.jpg",
+  "wiki": "Tubbataha Reef",
+  "shows": "coral reef at Tubbataha",
+  "credit": "CREDIT_tubbataha",
+  "page": "PAGE_tubbataha"
+ },
+ {
+  "path": "heritage/terraces.jpg",
+  "wiki": "Rice Terraces of the Philippine Cordilleras",
+  "shows": "the Batad or Banaue rice terraces",
+  "credit": "CREDIT_terraces",
+  "page": "PAGE_terraces"
+ },
+ {
+  "path": "heritage/vigan.jpg",
+  "wiki": "Vigan",
+  "shows": "Calle Crisologo in Vigan",
+  "credit": "CREDIT_vigan",
+  "page": "PAGE_vigan"
+ },
+ {
+  "path": "heritage/river.jpg",
+  "wiki": "Puerto Princesa Subterranean River National Park",
+  "shows": "the cave mouth of the underground river",
+  "credit": "CREDIT_river",
+  "page": "PAGE_river"
+ },
+ {
+  "path": "heritage/hamiguitan.jpg",
+  "wiki": "Mount Hamiguitan",
+  "shows": "the dwarf forest of Mount Hamiguitan",
+  "credit": "CREDIT_hamiguitan",
+  "page": "PAGE_hamiguitan"
+ }
+]

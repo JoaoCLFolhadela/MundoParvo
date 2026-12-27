@@ -1,0 +1,121 @@
+[
+ {
+  "path": "dishes/sambusa.jpg",
+  "wiki": "Sambusa",
+  "shows": "filled fried pastry triangles",
+  "credit": "CREDIT_sambusa",
+  "page": "PAGE_sambusa"
+ },
+ {
+  "path": "dishes/dorowat.jpg",
+  "wiki": "Wat (food)",
+  "shows": "doro wat with egg on injera",
+  "credit": "CREDIT_dorowat",
+  "page": "PAGE_dorowat"
+ },
+ {
+  "path": "dishes/himbasha.jpg",
+  "wiki": "Himbasha",
+  "shows": "patterned round sweet bread",
+  "credit": "CREDIT_himbasha",
+  "page": "PAGE_himbasha"
+ },
+ {
+  "path": "drinks/buna.jpg",
+  "wiki": "Coffee ceremony of Ethiopia and Eritrea",
+  "shows": "clay jebena pot and small cups",
+  "credit": "CREDIT_buna",
+  "page": "PAGE_buna"
+ },
+ {
+  "path": "drinks/tej.jpg",
+  "wiki": "Tej",
+  "shows": "honey wine in a berele flask",
+  "credit": "CREDIT_tej",
+  "page": "PAGE_tej"
+ },
+ {
+  "path": "drinks/tella.jpg",
+  "wiki": "Tella (drink)",
+  "shows": "tella in a cup or pot",
+  "credit": "CREDIT_tella",
+  "page": "PAGE_tella"
+ },
+ {
+  "path": "dress/habeshakemis.jpg",
+  "wiki": "Habesha kemis",
+  "shows": "white dress with woven border",
+  "credit": "CREDIT_habeshakemis",
+  "page": "PAGE_habeshakemis"
+ },
+ {
+  "path": "dress/gabi.jpg",
+  "wiki": "Gabi (clothing)",
+  "shows": "white cotton gabi wrap being worn",
+  "credit": "CREDIT_gabi",
+  "page": "PAGE_gabi"
+ },
+ {
+  "path": "dress/oromo.jpg",
+  "wiki": "Oromo people",
+  "shows": "people in Oromo traditional dress",
+  "credit": "CREDIT_oromo",
+  "page": "PAGE_oromo"
+ },
+ {
+  "path": "heritage/lalibela.jpg",
+  "wiki": "Church of Saint George, Lalibela",
+  "shows": "cross-shaped rock church",
+  "credit": "CREDIT_lalibela",
+  "page": "PAGE_lalibela"
+ },
+ {
+  "path": "heritage/simien.jpg",
+  "wiki": "Simien Mountains National Park",
+  "shows": "mountain cliffs",
+  "credit": "CREDIT_simien",
+  "page": "PAGE_simien"
+ },
+ {
+  "path": "heritage/fasilghebbi.jpg",
+  "wiki": "Fasil Ghebbi",
+  "shows": "castle of Gondar",
+  "credit": "CREDIT_fasilghebbi",
+  "page": "PAGE_fasilghebbi"
+ },
+ {
+  "path": "heritage/aksum.jpg",
+  "wiki": "Aksum",
+  "shows": "stelae field",
+  "credit": "CREDIT_aksum",
+  "page": "PAGE_aksum"
+ },
+ {
+  "path": "heritage/harar.jpg",
+  "wiki": "Harar",
+  "shows": "old walled city or gate",
+  "credit": "CREDIT_harar",
+  "page": "PAGE_harar"
+ },
+ {
+  "path": "heritage/konso.jpg",
+  "wiki": "Konso",
+  "shows": "stone terraces or walled village",
+  "credit": "CREDIT_konso",
+  "page": "PAGE_konso"
+ },
+ {
+  "path": "portraits/taye.jpg",
+  "wiki": "Taye Atske Selassie",
+  "shows": "portrait of the president",
+  "credit": "CREDIT_taye",
+  "page": "PAGE_taye"
+ },
+ {
+  "path": "portraits/abiy.jpg",
+  "wiki": "Abiy Ahmed",
+  "shows": "portrait of the prime minister",
+  "credit": "CREDIT_abiy",
+  "page": "PAGE_abiy"
+ }
+]

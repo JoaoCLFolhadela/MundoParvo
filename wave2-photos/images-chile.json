@@ -1,0 +1,114 @@
+[
+ {
+  "path": "dishes/empanada.jpg",
+  "wiki": "Empanada",
+  "shows": "baked Chilean empanada de pino",
+  "credit": "CREDIT_empanada",
+  "page": "PAGE_empanada"
+ },
+ {
+  "path": "dishes/pasteldechoclo.jpg",
+  "wiki": "Pastel de choclo",
+  "shows": "the maize pie in a clay dish",
+  "credit": "CREDIT_pasteldechoclo",
+  "page": "PAGE_pasteldechoclo"
+ },
+ {
+  "path": "dishes/lecheasada.jpg",
+  "wiki": "Leche asada",
+  "shows": "a caramel baked custard",
+  "credit": "CREDIT_lecheasada",
+  "page": "PAGE_lecheasada"
+ },
+ {
+  "path": "drinks/mote.jpg",
+  "wiki": "Mote con huesillo",
+  "shows": "a glass of mote con huesillo",
+  "credit": "CREDIT_mote",
+  "page": "PAGE_mote"
+ },
+ {
+  "path": "drinks/terremoto.jpg",
+  "wiki": "Terremoto (cocktail)",
+  "shows": "a glass with pineapple ice cream",
+  "credit": "CREDIT_terremoto",
+  "page": "PAGE_terremoto"
+ },
+ {
+  "path": "drinks/carmenere.jpg",
+  "wiki": "Carmenère",
+  "shows": "red wine or the grape, no brand label",
+  "credit": "CREDIT_carmenere",
+  "page": "PAGE_carmenere"
+ },
+ {
+  "path": "dress/huaso.jpg",
+  "wiki": "Huaso",
+  "shows": "a huaso in poncho and hat",
+  "credit": "CREDIT_huaso",
+  "page": "PAGE_huaso"
+ },
+ {
+  "path": "dress/china.jpg",
+  "wiki": "Cueca",
+  "shows": "a woman’s flowered cueca dress",
+  "credit": "CREDIT_china",
+  "page": "PAGE_china"
+ },
+ {
+  "path": "dress/mapuche.jpg",
+  "wiki": "Mapuche",
+  "shows": "traditional Mapuche dress with silver jewellery",
+  "credit": "CREDIT_mapuche",
+  "page": "PAGE_mapuche"
+ },
+ {
+  "path": "heritage/rapanui.jpg",
+  "wiki": "Rapa Nui National Park",
+  "shows": "moai statues on Easter Island",
+  "credit": "CREDIT_rapanui",
+  "page": "PAGE_rapanui"
+ },
+ {
+  "path": "heritage/chiloe.jpg",
+  "wiki": "Churches of Chiloé",
+  "shows": "a colourful wooden church of Chiloé",
+  "credit": "CREDIT_chiloe",
+  "page": "PAGE_chiloe"
+ },
+ {
+  "path": "heritage/valparaiso.jpg",
+  "wiki": "Valparaíso",
+  "shows": "colourful hillside houses",
+  "credit": "CREDIT_valparaiso",
+  "page": "PAGE_valparaiso"
+ },
+ {
+  "path": "heritage/humberstone.jpg",
+  "wiki": "Humberstone and Santa Laura Saltpeter Works",
+  "shows": "old buildings of the ghost town",
+  "credit": "CREDIT_humberstone",
+  "page": "PAGE_humberstone"
+ },
+ {
+  "path": "heritage/sewell.jpg",
+  "wiki": "Sewell, Chile",
+  "shows": "colourful buildings on the mountainside",
+  "credit": "CREDIT_sewell",
+  "page": "PAGE_sewell"
+ },
+ {
+  "path": "heritage/chinchorro.jpg",
+  "wiki": "Chinchorro mummies",
+  "shows": "a Chinchorro mummy or museum display",
+  "credit": "CREDIT_chinchorro",
+  "page": "PAGE_chinchorro"
+ },
+ {
+  "path": "portraits/kast.jpg",
+  "wiki": "José Antonio Kast",
+  "shows": "official portrait, used for both leader cards",
+  "credit": "CREDIT_kast",
+  "page": "PAGE_kast"
+ }
+]

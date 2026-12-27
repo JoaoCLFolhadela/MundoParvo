@@ -1,0 +1,113 @@
+[
+ {
+  "path": "dishes/ash.jpg",
+  "wiki": "Ash reshteh",
+  "shows": "thick green herb and noodle soup with white whey swirl",
+  "credit": "CREDIT_ash"
+ },
+ {
+  "path": "dishes/chelowkabab.jpg",
+  "wiki": "Chelow kabab",
+  "shows": "saffron rice with skewered kebab and grilled tomato",
+  "credit": "CREDIT_chelowkabab"
+ },
+ {
+  "path": "dishes/sholezard.jpg",
+  "wiki": "Sholezard",
+  "shows": "yellow saffron rice pudding with cinnamon patterns",
+  "credit": "CREDIT_sholezard"
+ },
+ {
+  "path": "drinks/chai.jpg",
+  "wiki": "Tea culture in Iran",
+  "shows": "Iranian tea in a small glass",
+  "credit": "CREDIT_chai"
+ },
+ {
+  "path": "drinks/doogh.jpg",
+  "wiki": "Doogh",
+  "shows": "glass of yoghurt drink with mint",
+  "credit": "CREDIT_doogh"
+ },
+ {
+  "path": "drinks/sekanjabin.jpg",
+  "wiki": "Sekanjabin",
+  "shows": "mint vinegar syrup drink",
+  "credit": "CREDIT_sekanjabin"
+ },
+ {
+  "path": "dress/gilaki.jpg",
+  "wiki": "Gilaki people",
+  "shows": "woman in Gilaki striped skirt and waistcoat",
+  "credit": "CREDIT_gilaki",
+  "page": "PAGE_gilaki"
+ },
+ {
+  "path": "dress/kurdish.jpg",
+  "wiki": "Kurdish clothing",
+  "shows": "Iranian Kurdish traditional dress",
+  "credit": "CREDIT_kurdish",
+  "page": "PAGE_kurdish"
+ },
+ {
+  "path": "dress/bandari.jpg",
+  "wiki": "Battoulah",
+  "shows": "woman of Hormozgan in colourful dress with boregheh mask",
+  "credit": "CREDIT_bandari",
+  "page": "PAGE_bandari"
+ },
+ {
+  "path": "heritage/persepolis.jpg",
+  "wiki": "Persepolis",
+  "shows": "columns and carved stairs at Persepolis",
+  "credit": "CREDIT_persepolis",
+  "page": "PAGE_persepolis"
+ },
+ {
+  "path": "heritage/isfahan.jpg",
+  "wiki": "Naqsh-e Jahan Square",
+  "shows": "the square with the Shah Mosque",
+  "credit": "CREDIT_isfahan",
+  "page": "PAGE_isfahan"
+ },
+ {
+  "path": "heritage/chogha.jpg",
+  "wiki": "Chogha Zanbil",
+  "shows": "the brick ziggurat",
+  "credit": "CREDIT_chogha",
+  "page": "PAGE_chogha"
+ },
+ {
+  "path": "heritage/golestan.jpg",
+  "wiki": "Golestan Palace",
+  "shows": "tiled palace facade",
+  "credit": "CREDIT_golestan",
+  "page": "PAGE_golestan"
+ },
+ {
+  "path": "heritage/yazd.jpg",
+  "wiki": "Yazd",
+  "shows": "old town skyline with windcatchers",
+  "credit": "CREDIT_yazd",
+  "page": "PAGE_yazd"
+ },
+ {
+  "path": "heritage/lut.jpg",
+  "wiki": "Lut Desert",
+  "shows": "kaluts or dunes of the Lut",
+  "credit": "CREDIT_lut",
+  "page": "PAGE_lut"
+ },
+ {
+  "path": "portraits/khamenei.jpg",
+  "wiki": "Mojtaba Khamenei",
+  "shows": "portrait of Mojtaba Khamenei",
+  "credit": "CREDIT_khamenei"
+ },
+ {
+  "path": "portraits/pezeshkian.jpg",
+  "wiki": "Masoud Pezeshkian",
+  "shows": "official portrait of Masoud Pezeshkian",
+  "credit": "CREDIT_pezeshkian"
+ }
+]
