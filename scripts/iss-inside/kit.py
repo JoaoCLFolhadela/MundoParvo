@@ -437,11 +437,11 @@ def doorway(side, x, hole, depth, plates, word=None, shut=False, lining='cloth',
     return m
 
 
-def bulkhead(x, facing, colour='white', slope=.35, hole=.6, depth=.6, word=None, shut=False, lining='cloth', w=None, lip='white', rails=True, bolts=32, plates=True, r=.2):
+def bulkhead(x, facing, colour='white', slope=.35, hole=.6, depth=.6, word=None, shut=False, lining='cloth', w=None, lip='white', rails=True, bolts=32, plates=True, r=.2, group='paint'):
     """The end of a module: a wall that leans in towards a hatch. It starts at x and faces `facing` along the module"""
     w = w or W
     m = frame((x - facing * slope, 0, 0), (facing, 0, 0))
-    skin([square(m, w + .06, .02, slope), square(m, hole + .16, r + .06, 0), square(m, hole, r, 0)], colour)
+    skin([square(m, w + .06, .02, slope), square(m, hole + .16, r + .06, 0), square(m, hole, r, 0)], colour, group)
     rim(m, hole + .012, depth, lip, lining, r)
     n = Vector((facing, 0, 0))
     if bolts:
@@ -546,7 +546,7 @@ def adrift(spot, word='food0', turn=.5):
 
 
 def cloth(points, colour, thick=.0, group='paint'):
-    """A sheet through a grid of points"""
+    """A sheet through a grid of points, seen from both sides"""
     bm = bmesh.new()
     grid = [[bm.verts.new(p) for p in row] for row in points]
     for one, two in zip(grid, grid[1:]):
@@ -664,6 +664,71 @@ def gear(side, x, n, w=None, low=-.85, high=.85, wide=.42, colours=('grey', 'whi
             if walls:
                 far.z = max(far.z, -w + .05)
             hose([here, here + down * .06 + out * .03, here.lerp(far, .6) + out * rnd.uniform(.02, .06), far], rnd.choice([.004, .005, .007]), rnd.choice(['cloth', 'cloth', 'dark', 'rail', 'green', 'cloth']), sides=5, steps=5)
+
+
+def pockets(m, w=.6, h=.5, colour='blue', nx=4, ny=3):
+    """A cloth hung on the wall with a pocket for every tool"""
+    box((w, h, .012), at(m, 0, 0, .01), colour, bevel=.004)
+    for i in range(nx):
+        for j in range(ny):
+            x, y = (i + .5) / nx * w - w / 2, (j + .42) / ny * h - h / 2
+            box((w / nx * .86, h / ny * .62, .03), at(m, x, y, .026), colour, bevel=.012)
+            for q in range(rnd.choice([0, 1, 2, 3])):
+                a = m @ Vector((x + (q - 1) * w / nx * .24, y, .03))
+                b = m @ Vector((x + (q - 1) * w / nx * .24 + rnd.uniform(-.01, .01), y + h / ny * rnd.uniform(.4, .75), .034))
+                rod(a, b, rnd.choice([.004, .007, .01]), rnd.choice(['yellow', 'red', 'steel', 'black', 'orange', 'green']), sides=7)
+
+
+def plate(m, outline, holes, colour, group='paint', back=False):
+    """A flat wall with holes in it: loops of (x, y) in the plane of `m`, which it faces"""
+    bm = bmesh.new()
+    edges = []
+    for loop in (outline, *holes):
+        vs = [bm.verts.new((*p, 0)) for p in loop]
+        edges += [bm.edges.new((vs[k], vs[(k + 1) % len(vs)])) for k in range(len(vs))]
+    bmesh.ops.triangle_fill(bm, edges=edges, use_beauty=True, use_dissolve=False)
+    bm.normal_update()
+    for f in bm.faces:
+        if (f.normal.z < 0) != back:
+            f.normal_flip()
+    return finish(bm, colour, group, m)
+
+
+def circle(x, y, r, n=40, turn=0.):
+    return [(x + r * math.cos(2 * math.pi * k / n + turn), y + r * math.sin(2 * math.pi * k / n + turn)) for k in range(n)]
+
+
+def porthole(m, r, deep=.12, frame_='steel', colour='white', strength=.7):
+    """A round window in a wall that has a hole of radius r: `m` is in its middle and faces the room"""
+    tube(m, [(r + .05, 0), (r + .05, .02), (r + .02, .026), (r, .02), (r, -.01)], frame_, 'metal', 40, smooth=False)
+    tube(m, [(r, -.01), (r - .012, -.014), (r - .012, -.03), (r - .03, -.034), (r - .03, -deep)], colour, sides=40, smooth=False)
+    tube(m, [(.001, -.05), (r - .02, -.05)], 'white', 'glass', 40)
+    for k in range(12):
+        a = 2 * math.pi * k / 12
+        d = Vector(((r + .036) * math.cos(a), (r + .036) * math.sin(a), 0))
+        rod(m @ (d + Vector((0, 0, .018))), m @ (d + Vector((0, 0, .032))), .009, 'steel', 'metal', 8)
+    if strength:
+        daylight(at(m, 0, 0, -deep), r * 1.7, r * 1.7, strength)
+
+
+def leaves(m, n=7, size=.1, colour='leaf', up=1.):
+    """A small plant growing along the z of `m`"""
+    for k in range(n):
+        a = 2.4 * k + rnd.uniform(-.3, .3)
+        long, wide, rise = size * rnd.uniform(.7, 1.15), size * rnd.uniform(.32, .5), up * rnd.uniform(.5, 1.1)
+        rows = []
+        for i in range(7):
+            t = i / 6
+            r = long * math.sin(t * 1.35)
+            z = size * rise * (1.25 * t - .75 * t * t) * 1.5
+            half = wide * math.sin(math.pi * min(1, t * .92 + .06)) ** .8
+            row = []
+            for j in range(5):
+                s = j / 2 - 1
+                ruffle = .012 * math.sin(i * 2.1 + j * 2.6 + k) * abs(s)
+                row.append(m @ (Matrix.Rotation(a, 4, 'Z') @ Vector((r, s * half, z + .3 * half * s * s + ruffle))))
+            rows.append(row)
+        cloth(rows, colour)
 
 
 # ---------------------------------------------------------------- light, and out to files

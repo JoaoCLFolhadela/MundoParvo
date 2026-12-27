@@ -583,7 +583,13 @@ def bits():
     d.rectangle([700, 1510, 1016, 1740], fill=(252, 250, 240), outline=(180, 178, 170), width=4)
     d.rectangle([800, 1620, 910, 1710], outline=(190, 60, 50), width=7), d.line([(790, 1624), (855, 1560), (920, 1624)], fill=(190, 60, 50), width=7)
     d.ellipse([950, 1530, 996, 1576], outline=(230, 170, 40), width=7), d.line([720, 1712, 1000, 1712], fill=(60, 140, 70), width=8)
-    # 6: a wall of straps and velcro, and quilting for the bags
+    # 6: rows of small lights: pink for the plants, white, amber
+    for k, (back, dot) in enumerate((((250, 60, 190), (255, 180, 240)), ((250, 250, 244), (255, 255, 255)), ((250, 180, 60), (255, 230, 150)))):
+        d.rectangle([k * 230 + 8, 1674, k * 230 + 222, 1750], fill=back)
+        for i in range(12):
+            for j in range(4):
+                d.ellipse([k * 230 + 16 + i * 17, 1680 + j * 18, k * 230 + 26 + i * 17, 1690 + j * 18], fill=dot)
+    # 7: a wall of straps and velcro, and quilting for the bags
     d.rectangle([0, 1760, 1024, 2048], fill=(206, 200, 184))
     for x in range(0, 1024, 64):
         d.line([x, 1760, x, 2048], fill=(186, 180, 164), width=3)
@@ -1023,7 +1029,7 @@ SCREEN = {
     **{f'food{k}': _part('bits', (k % 6) * 170 + 4, 524 + (k // 6) * 190, (k % 6) * 170 + 164, 704 + (k // 6) * 190) for k in range(12)}, 'foods': _part('bits', 0, 520, 1020, 896),
     **{f'flag{k}': _part('bits', (k % 4) * 256 + 8, 912 + (k // 4) * 168, (k % 4) * 256 + 248, 1068 + (k // 4) * 168) for k in range(8)},
     **{f'badge{k}': _part('bits', k * 256 + 12, 1260, k * 256 + 244, 1492) for k in range(4)},
-    **{f'tag{k}': _part('bits', k * 230 + 8, 1510, k * 230 + 222, 1660) for k in range(3)}, 'drawing': _part('bits', 700, 1510, 1016, 1740), 'weave': _part('bits', 0, 1760, 1024, 2048),
+    **{f'tag{k}': _part('bits', k * 230 + 8, 1510, k * 230 + 222, 1660) for k in range(3)}, **{f'leds{k}': _part('bits', k * 230 + 10, 1676, k * 230 + 220, 1748) for k in range(3)}, 'drawing': _part('bits', 700, 1510, 1016, 1740), 'weave': _part('bits', 0, 1760, 1024, 2048),
     **{word: _part('stickers', (k % 2) * 512, (k // 2) * 128, (k % 2) * 512 + 512, (k // 2) * 128 + 128) for k, word in enumerate(('ЗВЕЗДА', 'ЗАРЯ', 'НАУКА', 'ПОИСК', 'РАССВЕТ', 'ПРИЧАЛ', 'ВЫХОД', 'БЛОК', 'ОГНЕТУШИТЕЛЬ', 'ПОТОЛОК', 'ПОЛ', 'ЛЮК'))},
     **{f'frame{k}': _part('stickers', k * 256 + 8, 776, k * 256 + 248, 1076) for k in range(4)}, **{f'tin{k}': _part('stickers', k * 170 + 6, 1100, k * 170 + 164, 1250) for k in range(6)},
     **{f'list{k}': _part('stickers', k * 256 + 8, 1270, k * 256 + 248, 1580) for k in range(4)}, 'plaid': _part('stickers', 0, 1600, 512, 2048), 'webbing': _part('stickers', 512, 1600, 1024, 1820),
