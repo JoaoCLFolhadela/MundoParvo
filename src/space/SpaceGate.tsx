@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
+import { explorer } from '../hooks/useExplorer';
 import { Flight, PAUSE_MS } from './flight';
+import { readSpaceLink, writeSpaceLink } from './link';
 import type { SpaceViewProps } from './SpaceView';
 import type { Landing } from './Swallowed';
 
@@ -36,6 +38,30 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
   /** The same trip, for drawing */
   const [trip, setTrip] = useState<Flight | null>(null);
   const [View, setView] = useState<ComponentType<SpaceViewProps> | null>(null);
+  /** The view the address asked for as the app loaded (see link.ts), and whether we are still on the way to it */
+  const [start] = useState(() => readSpaceLink(explorer.foundSoFar()));
+  const [resuming, setResuming] = useState(start !== null);
+
+  const load = useCallback((f: Flight) => {
+    flight.current = f;
+    setTrip(f);
+    onLeaving();
+    import('./SpaceView').then((m) => setView(() => m.default), () => {
+      // No connection, or the app was updated since: the map simply stays
+      if (flight.current === f) flight.current = null;
+      setTrip(null);
+      setResuming(false);
+    });
+  }, [onLeaving]);
+
+  // Straight back to where we were before a refresh; an address for somewhere never been is dropped
+  useEffect(() => {
+    if (!start) return writeSpaceLink(null);
+    if (flight.current) return;
+    const f = new Flight();
+    f.resumeAt(start.stop);
+    load(f);
+  }, [start, load]);
 
   useEffect(() => {
     const frame = slot.current?.parentElement;
@@ -52,19 +78,9 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
     const push = (d: number, x: number, y: number, ranOn = false) => {
       if (broken.current) return;
       const leaving = !flight.current;
-      if (!flight.current) {
-        const f = new Flight();
-        flight.current = f;
-        setTrip(f);
-        onLeaving();
-        import('./SpaceView').then((m) => setView(() => m.default), () => {
-          // No connection, or the app was updated since: the map simply stays
-          if (flight.current === f) flight.current = null;
-          setTrip(null);
-        });
-      }
-      flight.current.push(d, x, y);
-      if (leaving && ranOn) flight.current.carried = true;
+      if (!flight.current) load(new Flight());
+      flight.current!.push(d, x, y);
+      if (leaving && ranOn) flight.current!.carried = true;
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -142,19 +158,26 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
       frame.removeEventListener('touchend', onTouchEnd, true);
       frame.removeEventListener('touchcancel', onTouchEnd, true);
     };
-  }, [svgRef, atEdge, onLeaving]);
+  }, [svgRef, atEdge, load]);
 
   return (
     <div ref={slot} className="space-slot">
+      {resuming && <div className="space-resume" aria-hidden />}
       {trip && View && (
         <View
           flight={trip}
           mapRef={viewRef}
           mapCentre={mapCentre}
           night={night}
+          start={start && resuming ? start : null}
           onAway={onAway}
-          onArrived={onArrived}
+          onArrived={() => {
+            setResuming(false);
+            onArrived();
+          }}
           onHome={() => {
+            writeSpaceLink(null);
+            setResuming(false);
             broken.current = trip.failed;
             flight.current = null;
             setTrip(null);
@@ -162,6 +185,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
             onBack();
           }}
           onThrown={(to) => {
+            writeSpaceLink(null);
             flight.current = null;
             setTrip(null);
             onAway(false);
