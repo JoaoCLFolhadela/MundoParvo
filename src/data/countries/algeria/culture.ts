@@ -5,7 +5,6 @@ import { dress } from './dress';
 import chorba from './dishes/chorba.jpg';
 import couscous from './dishes/couscous.jpg';
 import makroud from './dishes/makroud.jpg';
-import the from './drinks/the.jpg';
 import selecto from './drinks/selecto.jpg';
 import lben from './drinks/lben.jpg';
 
@@ -29,8 +28,8 @@ dishes: [
 { course: 'dessert', name: "Makroud", detail: "Semolina pastry filled with dates, fried and dipped in honey.", image: makroud, imageCredit: 'Credits to Mourad Ben Abdallah / Wikimedia Commons, Public domain' },
 ],
 drinks: [
-{ name: "Mint tea", kind: "Hot drink", detail: "Green tea with fresh mint and sugar, poured from a height.", image: the, imageCredit: 'sky#walker, CC BY-SA 2.0' },
-{ name: "Selecto", kind: "Soft drink", detail: "An apple-flavoured soda from Hamoud Boualem, a firm founded in Algiers in the 1800s.", image: selecto, imageCredit: 'Estr4ng3d, CC BY-SA 4.0' },
+{ name: "Mint tea", kind: "Hot drink", detail: "Green tea with fresh mint and sugar, poured from a height." },
+{ name: "Selecto", kind: "Soft drink", detail: "An apple-flavoured soda from Hamoud Boualem, a firm founded in Algiers in the 1800s.", image: selecto, frame: 'whole', imageCredit: 'Estr4ng3d, CC BY-SA 4.0' },
 { name: "Lben", kind: "Cultured milk", detail: "Tangy buttermilk, often drunk with couscous.", image: lben, imageCredit: 'Sabah HAANA, CC BY-SA 4.0' },
 ],
 },

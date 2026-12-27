@@ -1385,12 +1385,6 @@
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Makrouds.JPG"
  },
- "src/data/countries/algeria/drinks/the.jpg": {
-  "file": "File:Tunisian Tea with pine nuts.jpg",
-  "author": "sky#walker",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tunisian_Tea_with_pine_nuts.jpg"
- },
  "src/data/countries/algeria/drinks/selecto.jpg": {
   "file": "File:Hamoud.jpg",
   "author": "Estr4ng3d",
@@ -1835,12 +1829,6 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Two_women_wearing_Kangas.jpg"
  },
- "src/data/countries/kenya/dress/kikoi.jpg": {
-  "file": "File:Traditional kikooyi.jpg",
-  "author": "Kayiwa Allan Benjamin",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Traditional_kikooyi.jpg"
- },
  "src/data/countries/kenya/heritage/lamu.jpg": {
   "file": "File:Lamu Old Town.jpg",
   "author": "Almaddy2022",
@@ -2017,7 +2005,7 @@
  },
  "src/data/countries/peru/dress/chinchero.jpg": {
   "file": "File:Jill Biden visits Peru, June, 2016 07.jpg",
-  "author": "Creator:James Pan",
+  "author": "James Pan",
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Jill_Biden_visits_Peru,_June,_2016_07.jpg"
  },
@@ -2237,12 +2225,6 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Jebel_Faya.jpg"
  },
- "src/data/countries/united-arab-emirates/heritage/wurayah.jpg": {
-  "file": "File:Wadi Wurayah Dam - panoramio (4).jpg",
-  "author": "Bin Al Stroker",
-  "licence": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Wadi_Wurayah_Dam_-_panoramio_(4).jpg"
- },
  "src/data/countries/united-arab-emirates/heritage/bidya.jpg": {
   "file": "File:2011-0209-Al Badiyah Mosque.jpg",
   "author": "Bobak Ha'Eri",
@@ -2285,15 +2267,9 @@
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lalibella-Tella.jpg"
  },
- "src/data/countries/iran/drinks/chai.jpg": {
-  "file": "File:چای روی آتش.jpg",
-  "author": "Harold Krabs",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:%DA%86%D8%A7%DB%8C_%D8%B1%D9%88%DB%8C_%D8%A2%D8%AA%D8%B4.jpg"
- },
  "src/data/countries/iran/dress/kurdish.jpg": {
   "file": "File:Sanandaj Day 14 (Mehr, 2026).jpg",
-  "author": "Amy Inspiration",
+  "author": "Elham Ommi / Mehr News Agency",
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sanandaj_Day_14_(Mehr,_2026).jpg"
  },

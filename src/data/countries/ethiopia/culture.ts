@@ -29,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Buna', kind: 'Coffee', detail: 'Coffee roasted, ground and brewed in a clay pot during a slow ceremony.', image: buna, imageCredit: 'sameffron, CC BY-SA 2.0' },
-{ name: 'Tej', kind: 'Honey wine', detail: 'Golden fermented honey, drunk from a round glass flask.', image: tej, imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
+{ name: 'Tej', kind: 'Honey wine', detail: 'Golden fermented honey, drunk from a round glass flask.', image: tej, frame: 'whole', imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
 { name: 'Tella', kind: 'Beer', detail: 'A cloudy home brew of grain with a hop-like leaf.', image: tella, imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
 ],
 },
