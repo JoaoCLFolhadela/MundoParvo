@@ -169,6 +169,9 @@ function checkSection(where: string, s: StatSection, t: SectionTemplate, out: st
   }
 }
 
+/** Leaders with no free photo: their card shows without one. */
+const NO_PORTRAIT = ['Maria Benvinda Levy'];
+
 /** Every way `c` departs from the ledger template; empty when it matches. */
 /** A credit rating is one bare grade ("AA−"): the agency and its rivals' grades belong in the note. */
 const RATING = /^(AAA|(AA|A|BBB|BB|B|CCC)[+−]?|CC|C|D|Not rated|No Western rating|No comparable figure)$/;
@@ -194,7 +197,7 @@ export function checkLedger(c: CountryProfile): string[] {
   if (!same(laws, L.laws)) out.push(`Politics › laws are [${laws.join(', ')}], expected [${L.laws.join(', ')}]`);
   if (!p.systemDefinition) out.push('Politics: no system definition');
   for (const [k, l] of [['Head of state', p.headOfState], ['Head of government', p.headOfGovernment]] as const) {
-    if (!l.portrait || !l.bio || !l.wiki) out.push(`Politics › ${k}: needs portrait, bio and wiki link`);
+    if ((!l.portrait && !NO_PORTRAIT.includes(l.name)) || !l.bio || !l.wiki) out.push(`Politics › ${k}: needs portrait, bio and wiki link`);
   }
   atLeast('Politics › parties', p.parliament.parties.length, L.min.parties);
   atLeast('Politics › who holds power', p.power?.holders.length ?? 0, L.min.powerHolders);
