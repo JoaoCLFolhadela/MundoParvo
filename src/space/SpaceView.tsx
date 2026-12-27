@@ -32,7 +32,7 @@ const CraftStation = lazy(() => import('./CraftStation'));
 const loadIcarus = () => import('./Icarus');
 const Icarus = lazy(loadIcarus);
 /** How long the fall into the Sun lasts */
-const BURN_MS = 7600;
+const BURN_MS = 10_600;
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -129,6 +129,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   useEffect(() => { if (focus.planet === 'sun') loadIcarus().then((m) => m.preload(), () => {}); }, [focus]);
   /** Falling into it all the while, until the flash */
   const plunging = useRef(false);
+  /** The film of Icarus is over all of it, so nothing here needs drawing */
+  const covered = useRef(false);
+  const cover = useCallback(() => { covered.current = true; }, []);
   const throwBack = useCallback(() => {
     plunging.current = false;
     explorer.recordFound('icarus');
@@ -343,6 +346,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       setPicked(null);
       setLedger(null);
       plunging.current = true;
+      covered.current = false;
       return true;
     };
     flight.onZoom = (was, now) => {
@@ -423,6 +427,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       }
       // Behind the ending nothing needs drawing
       if (ending && box.dataset.past === 'dark') return;
+      if (plunging.current && covered.current) return;
       if (flight.past > 0) box.dataset.past = ending ? 'dark' : '';
       else delete box.dataset.past;
       if (galaxy && !flight.swallowed && stop === 3 && camera.fallen(flight.closeness.now)) flight.swallowed = true;
@@ -866,7 +871,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       {swallowed && <Catch onFail={() => onThrown(HOME)}><Suspense><Swallowed onOut={onThrown} /></Suspense></Catch>}
       {eclipse && <Catch onFail={() => flight.wake()}><Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense></Catch>}
     </div>
-    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
+    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onCover={cover} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
     {ledger && <Catch onFail={closeLedger}><Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense></Catch>}
     {station && (
       <Catch onFail={leaveStation}><Suspense>
