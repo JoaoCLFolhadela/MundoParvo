@@ -49,10 +49,7 @@ def way_in():
     m = frame((.5, 0, 0), (1, 0, 0))
     hole = .6
     # Flat round the hatch, then sloping out to the barrel, each corner straight away from the middle
-    flat = [m.inverted() @ p for p in square(m, hole + .22, .28, 0, 12)]
-    inner = [a.lerp(b, k / steps) for a, b in zip(flat, flat[1:] + flat[:1]) for steps in (max(1, round((b - a).length / .1)),) for k in range(steps)]
-    slope = [[m @ p.lerp(Vector((p.x, p.y, 0)).normalized() * R + Vector((0, 0, .1)), t) for p in inner] for t in (1, .75, .5, .25, 0)]
-    skin(slope, ALU, 'metal', smooth=True), skin([square(m, hole + .22, .28, 0, 12), square(m, hole, .2, 0, 12)], ALU, 'metal')
+    flare(m, hole + .22, .28, 0, R, .1, ALU, 'metal'), skin([square(m, hole + .22, .28, 0), square(m, hole, .2, 0)], ALU, 'metal')
     rim(m, hole + .012, .5, 'grey')
     neighbour(at(m, 0, 0, -.48), .5)
     for k in range(28):

@@ -42,7 +42,7 @@ def collar():
         hose([m @ Vector((s * .82, .07, .1)), m @ Vector((s * .8, .2, .16)), m @ Vector((s * .66, .26, .1))], .016, 'black', sides=8)
     # Its other side, towards the room
     back = frame((.56, 0, 0), (1, 0, 0))
-    skin([[back @ Vector((1.0 * math.cos(t), 1.0 * math.sin(t), 0)) for t in (-3 * math.pi / 4 + 2 * math.pi * k / 28 for k in range(28))], square(back, hole + .1, .28, .02), square(back, hole, .22, .02)], 'steel', 'metal')
+    flare(back, hole + .1, .28, .02, 1.0, 0, 'steel', 'metal'), skin([square(back, hole + .1, .28, .02), square(back, hole, .22, .02)], 'steel', 'metal')
     for k in range(24):
         t = 2 * math.pi * k / 24
         d = Vector((math.cos(t), math.sin(t), 0))

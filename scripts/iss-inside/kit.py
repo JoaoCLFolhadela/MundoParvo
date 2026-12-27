@@ -247,6 +247,13 @@ def square(m, half, r, z=0., n=6):
     return [m @ p for p in loop_points([(-h[0], -h[1], z), (h[0], -h[1], z), (h[0], h[1], z), (-h[0], h[1], z)], r, n)]
 
 
+def flare(m, half, r, z, radius, high, colour, group='paint'):
+    """From a square hole out to a round wall, every line running straight away from the middle"""
+    edge = square(Matrix.Identity(4), half, r, z, 12)
+    edge = [a.lerp(b, k / steps) for a, b in zip(edge, edge[1:] + edge[:1]) for steps in (max(1, round((b - a).length / .1)),) for k in range(steps)]
+    skin([[m @ p.lerp(Vector((p.x, p.y, 0)).normalized() * radius + Vector((0, 0, high)), t) for p in edge] for t in (1, .75, .5, .25, 0)], colour, group, smooth=True)
+
+
 def handrail(a, b, normal, colour='rail'):
     """A blue rail on two feet"""
     a, b, n = Vector(a), Vector(b), Vector(normal).normalized()
