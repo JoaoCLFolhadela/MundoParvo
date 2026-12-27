@@ -16,7 +16,7 @@ export const economy: StatSection[] = [
 { ...shared['GDP growth'], note: 'Change in output after inflation.' },
 { ...shared['Unemployment'], note: 'International measure. It is low because most people work in informal or small jobs.' },
 { ...shared['Inflation'], note: 'Consumer prices, annual average.' },
-{ ...shared['Exports'], note: 'Goods and services. This is an old figure, the last one the series carries.' },
+{ label: 'Exports', value: 'No comparable figure', note: 'No recent figure for goods and services as a share of GDP.', confidence: 'official', source: { name: 'World Bank', url: 'https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=NG' }, year: '2025' },
 { ...shared['Public debt'], note: 'Interest takes a large share of government revenue.' },
 shared['Budget balance'],
 { label: 'Credit rating', value: 'B', year: '2026', note: 'Below investment grade. S&P raised it from B− in May 2026.', confidence: 'official', source: { name: 'S&P Global Ratings, via Nairametrics', url: 'https://nairametrics.com/2026/05/16/sp-upgrades-nigerias-credit-rating-to-b-on-tinubu-reforms-fx-gains/' } },
