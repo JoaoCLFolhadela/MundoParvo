@@ -68,8 +68,6 @@ def garden():
             p = at(m, (i - 1.5) * .118, -h / 2 + .03, .08 + j * .15) @ Matrix.Rotation(-math.pi / 2, 4, 'X')
             box((.1, .12, .035), p, 'cloth', bevel=.015)
             leaves(at(p, 0, 0, .015), 9, rnd.uniform(.075, .105), 'leaf' if (i + j) % 3 else (.32, .05, .1))
-    # Some have been picked
-    leaves(Matrix.Translation((GARDEN + .25, .55, .02)) @ Matrix.Rotation(1.2, 4, 'X'), 4, .06)
 
 
 def kit_():
