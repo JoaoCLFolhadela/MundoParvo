@@ -425,6 +425,41 @@ const ICONS = {
       <path d="M16.2 18h4.4l-.4 3h-3.6z" />
     </>
   ),
+  // An apple with its stalk and a leaf
+  apple: (
+    <>
+      <path d="M12 7.6c2-1.8 5.4-1.8 7 .6 2 3 .8 8.4-2 11.4-1.6 1.8-3.2 1.8-5 .8-1.8 1-3.4 1-5-.8-2.800-3-4-8.400-2-11.400 1.600-2.400 5-2.400 7-.6z" />
+      <path d="M12 7.2c0-2 .6-3.6 2-4.800" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M11 5.4C9.600 2.800 7.200 2.400 5.400 3.200c.8 2.200 3 3 5.600 2.200z" />
+    </>
+  ),
+  // A steaming cup on its saucer
+  cup: (
+    <>
+      <path d="M4.400 10h12.200v4.600a5 5 0 0 1-5 5h-2.2a5 5 0 0 1-5-5z" />
+      <path d="M16.400 11.200h1.400a2.600 2.600 0 0 1 0 5.200h-2" fill="none" stroke="currentColor" strokeWidth="1.700" />
+      <path d="M3 21.200h15" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
+      <path d="M8 2.600c-1.400 1.800 1.400 3 0 5M12.600 2.600c-1.400 1.800 1.400 3 0 5" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" />
+    </>
+  ),
+  // A milk churn with its lid and handles
+  churn: (
+    <>
+      <path d="M8 2.400h8v2.400H8z" />
+      <path d="M9 4.800h6v2.400c2.200 1 3.400 2.600 3.400 4.800v9.600H5.600V12c0-2.200 1.200-3.800 3.400-4.800z" />
+      <path d="M6 11C3 10 3 6.600 6.400 6.600M18 11c3-1 3-4.400-.4-4.400" fill="none" stroke="currentColor" strokeWidth="1.400" />
+      <path d="M6 14.400h12M6 18.600h12" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+    </>
+  ),
+  // A tall glass with a straw and a slice of orange on the rim
+  tumbler: (
+    <>
+      <path d="M5.600 7h11l-1.400 14.600H7z" fill="none" stroke="currentColor" strokeWidth="1.500" />
+      <path d="M6.600 11.400h9l-.9 9H7.500z" />
+      <path d="M11 13 15.400 2.4h3" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" />
+      <path d="M2.200 7a3.600 3.600 0 0 1 7.200 0z" />
+    </>
+  ),
   // A round teapot: spout, handle and knob
   teapot: (
     <>

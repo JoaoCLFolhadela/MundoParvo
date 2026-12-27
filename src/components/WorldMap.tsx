@@ -356,7 +356,7 @@ interface Comparing {
 
 /** A layer's name in the compare chips. */
 const layerName = (id: MapMode['id'], view: View) =>
-  `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? ' per capita' : ''}`;
+  `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? (id === 'wine' || id === 'spirits' ? ' per adult' : ' per capita') : ''}`;
 
 function MapModes({ mode, onMode, pick, view, pins, compare }: {
   mode: MapMode['id'];
