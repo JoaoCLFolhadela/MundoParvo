@@ -5,7 +5,7 @@ import { explorer } from '../hooks/useExplorer';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 import { flyIn } from './flyIn';
 import type { IssPart } from './iss';
-import { showIss } from './issViewer';
+import { showIss, type Surface } from './issViewer';
 import { onPhone } from './onPhone';
 import './ledger/ledger.css';
 import './issStation.css';
@@ -40,6 +40,9 @@ export interface Craft {
   onPart?: (part: IssPart) => void;
   /** The model has ships docked to it that can be hidden */
   ships?: boolean;
+  /** Stands on a world instead of floating in orbit: its surroundings, and the way down to it */
+  surface?: Surface;
+  arrive?: typeof flyIn;
   /** Its rooms: the view from within, and the parts it can be entered by */
   Inside?: ComponentType<{ part: string; onClose: () => void }>;
   rooms?: string[];
@@ -56,7 +59,7 @@ export interface StationProps {
 }
 
 export default function Station({ craft, onClose, behind, from, back }: StationProps & { craft: Craft }) {
-  const { load, Trends, onPart, Inside, rooms } = craft;
+  const { load, Trends, onPart, Inside, rooms, surface, arrive = flyIn } = craft;
   const box = useRef<HTMLDivElement>(null);
   const [flying, setFlying] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -85,12 +88,12 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
   useEffect(() => {
     const view = behind.current!;
     const stage = canvas.current!;
-    const flight = flyIn(view, box.current!, stage, from());
+    const flight = arrive(view, box.current!, stage, from());
     const onFlight = (away: number) => {
       if (flight.move(away)) setFlying(away > 0.02);
     };
     try {
-      const v = showIss(stage, setPart, (p) => { setParts(p); setReady(true); }, { onFlight, onLeft: () => left.current() }, load);
+      const v = showIss(stage, setPart, (p) => { setParts(p); setReady(true); }, { onFlight, onLeft: () => left.current() }, load, surface);
       viewer.current = v;
       return () => {
         viewer.current = null;
@@ -100,9 +103,9 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
     } catch {
       view.style.visibility = 'hidden';
       queueMicrotask(() => { setFailed(true); setFlying(false); });
-      return () => { view.style.visibility = ''; };
+      return () => flight.end();
     }
-  }, [behind, from, load]);
+  }, [behind, from, load, arrive, surface]);
   useEffect(() => viewer.current?.showShips(ships), [ships]);
   useEffect(() => viewer.current?.rest(!!room), [room]);
   useEffect(() => {
