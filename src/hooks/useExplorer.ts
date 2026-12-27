@@ -137,6 +137,7 @@ export const explorer = {
   recordSpace() {
     if (!state.space) set({ space: true });
   },
+  foundSoFar: () => state.found,
   /** True if this is the first time */
   recordFound(key: string) {
     if (state.found.includes(key)) return false;

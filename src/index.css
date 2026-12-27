@@ -2039,3 +2039,6 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .rank-card .badge-medal { margin: 0 auto 0.6rem; font-size: 140px; }
 .rank-toast .badge-medal { font-size: 52px; }
 @media (prefers-reduced-motion: reduce) { .badge-grid .badge-medal { transition: none; } }
+
+/* Coming back to a view after a refresh: dark until it is drawn, never the map */
+.space-resume { position: absolute; inset: 0; z-index: 4; background: rgb(4,6,13); }
