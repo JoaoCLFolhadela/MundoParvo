@@ -1,0 +1,64 @@
+import { useEffect, useRef, useState } from 'react';
+import feathers from './feathers.webp';
+import { makeIcarus } from './icarusScene';
+import './icarus.css';
+
+/** How long the flash that hides the way back takes to clear, in milliseconds */
+const CLEAR_MS = 1100;
+
+export function preload() {
+  new Image().src = feathers;
+}
+
+/**
+ * Flown too far into the Sun: the picture keeps falling into it (see `burning` in SpaceView) while Icarus overtakes us,
+ * climbs ahead, loses his wings and falls (icarusScene.ts), until a flash throws us back. One tap goes straight to the
+ * flash. Without motion, or where it can't be drawn, there is only the growing light and the words.
+ */
+export default function Icarus({ lasts, onThrown, onOut }: { lasts: number; onThrown: () => void; onOut: () => void }) {
+  const [thrown, setThrown] = useState(false);
+  const stage = useRef<HTMLSpanElement>(null);
+  const to = useRef({ onThrown, onOut });
+  useEffect(() => {
+    to.current = { onThrown, onOut };
+  });
+  useEffect(() => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // A canvas of its own each time: one whose graphics were let go of can't be drawn on again
+    const canvas = document.createElement('canvas');
+    const scene = calm ? null : makeIcarus(canvas);
+    stage.current!.classList.toggle('still', !scene);
+    if (!scene) return;
+    stage.current!.append(canvas);
+    const fit = () => scene.resize(window.innerWidth, window.innerHeight);
+    fit();
+    window.addEventListener('resize', fit);
+    const start = performance.now();
+    let raf = requestAnimationFrame(function frame(now) {
+      raf = requestAnimationFrame(frame);
+      scene.draw(Math.max(0, now - start) / 1000);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', fit);
+      scene.dispose();
+      canvas.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (!thrown) {
+      const wait = setTimeout(() => setThrown(true), lasts);
+      return () => clearTimeout(wait);
+    }
+    to.current.onThrown();
+    const wait = setTimeout(() => to.current.onOut(), CLEAR_MS);
+    return () => clearTimeout(wait);
+  }, [thrown, lasts]);
+  return (
+    <button type="button" className={`space-icarus${thrown ? ' thrown' : ''}`} style={{ '--lasts': `${lasts}ms` } as React.CSSProperties} onClick={() => setThrown(true)} autoFocus>
+      <span ref={stage} className="icarus-stage" aria-hidden />
+      <span className="icarus-words" role="status">Icarus tried this too.</span>
+      <span className="icarus-flash" aria-hidden />
+    </button>
+  );
+}

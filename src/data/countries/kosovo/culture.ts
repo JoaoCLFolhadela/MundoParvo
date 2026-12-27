@@ -43,7 +43,7 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Byrek (pite)', detail: 'Thin layered pastry filled with cheese, spinach or meat, baked in a wide tin or folded into triangles', image: byrek, imageCredit: 'RoyalHeritageAlb, CC0' },
-      { course: 'main', name: 'Flija', detail: 'Layers of batter and cream added one at a time and browned under a metal lid heaped with embers; a dish for gatherings that takes hours', image: flia, imageCredit: 'Arbenllapashtica, CC0' },
+      { course: 'main', name: 'Flija', detail: 'Layers of batter and cream added one at a time and browned under a metal lid heaped with embers; a dish for gatherings that takes hours', image: flia, imageCredit: 'AceDouble, CC BY-SA 3.0' },
       { course: 'dessert', name: 'Bakllava', detail: 'Layered pastry with walnuts and syrup, a must at weddings and Eid', image: baklava, imageCredit: 'BlerimBalaj, CC BY-SA 3.0' },
     ],
     drinks: [

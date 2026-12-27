@@ -24,7 +24,7 @@ about: 'Built on Indigenous cassava, Portuguese cooking and African flavours, wi
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Pão de queijo', detail: 'Chewy little cheese rolls made with cassava starch, from Minas Gerais.', image: paodequeijo, imageCredit: 'Murilo manzini, CC BY-SA 4.0' },
-{ course: 'main', name: 'Feijoada', detail: 'A slow stew of black beans and pork, served with rice, greens and orange.', image: feijoada, imageCredit: 'Adrião, CC BY 3.0' },
+{ course: 'main', name: 'Feijoada', detail: 'A slow stew of black beans and pork, served with rice, greens and orange.', image: feijoada, imageCredit: 'Bradleyzm, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Brigadeiro', detail: 'Soft balls of condensed milk and cocoa rolled in sprinkles, a party favourite.', image: brigadeiro, imageCredit: 'User Mayra (Maych) on Flickr, CC BY-SA 2.0' },
 ],
 drinks: [

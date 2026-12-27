@@ -40,7 +40,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'L’Orangerie', kind: 'Liqueur', detail: 'A liqueur made from the bitter oranges of the principality’s street trees', image: drinkOrangerie, imageCredit: 'Zeynel Cebeci, CC BY-SA 4.0 (bitter oranges)' },
       { name: 'Provence rosé', kind: 'Wine', detail: 'The pale pink wine of the neighbouring hills, poured all summer', image: drinkRose, imageCredit: 'Acabashi, CC BY-SA 4.0' },
-      { name: 'Pastis', kind: 'Spirit', detail: 'The aniseed drink of the south, usually lengthened with cold water', image: drinkPastis, imageCredit: 'JIP, CC BY-SA 4.0' },
+      { name: 'Pastis', kind: 'Spirit', detail: 'The aniseed drink of the south, usually lengthened with cold water', image: drinkPastis, imageCredit: 'Unknown author, CC BY-SA 3.0' },
     ],
   },
   music: [

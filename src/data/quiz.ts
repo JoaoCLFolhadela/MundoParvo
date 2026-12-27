@@ -100,20 +100,25 @@ const HOLD = 4 * ROUND;
 export interface History {
   correct: string[];
   asked: string[];
+  /** Got wrong and not yet won back */
+  missed: string[];
 }
 
 /**
  * How ready a question is to be asked, lowest first: one missed some rounds ago (to be learnt),
  * then one never asked, then one already answered right, and last anything asked lately.
  */
-function ranker({ correct, asked }: History) {
+function ranker({ correct, asked, missed }: History) {
   const right = new Set(correct);
+  const due = new Set(missed);
   const at = new Map(asked.map((id, i) => [id, i]));
   return (id: string) => {
     const i = at.get(id);
     const ago = i === undefined ? Infinity : asked.length - i;
     // Among the lately asked, the longest ago first, for when a pool runs out
     if (ago <= HOLD) return 3 + (HOLD - ago) / HOLD;
+    // Missed is due again even if it had been won before
+    if (due.has(id)) return 0;
     if (right.has(id)) return 2;
     return i === undefined ? 1 : 0;
   };
@@ -130,7 +135,8 @@ function pick<T>(list: T[], wanted: Level[], id: (x: T) => string, level: (x: T)
   for (const want of wanted) {
     const key = (x: T) => {
       const r = rank(id(x));
-      return Math.max(0, Math.floor(r) - 1) * 100 + Math.abs(level(x) - want) * 10 + r;
+      // A missed one is wanted back, even a level away from the one asked for
+      return Math.max(0, Math.floor(r) - 1) * 100 + Math.abs(level(x) - want) * 10 + r - (r === 0 ? 11 : 0);
     };
     let best = 0;
     for (let i = 1; i < left.length; i++) if (key(left[i]) < key(left[best])) best = i;
@@ -161,7 +167,7 @@ const gapLevel = (key: IndicatorKey, first: number, second: number): Level => {
   return gap >= easy ? 1 : gap >= medium ? 2 : 3;
 };
 
-function compare(data: IndicatorData, rank: Rank, wanted: Level[]): Question[] {
+function compare(data: IndicatorData, rank: Rank, wanted: Level[], asked: string[]): Question[] {
   const onMap = new Set(Object.values(NUMERIC_TO_ISO3));
   // Countries of at least a million people: nobody is asked to size up Tuvalu
   const pool = Object.keys(data.countries).filter(
@@ -171,12 +177,17 @@ function compare(data: IndicatorData, rank: Rank, wanted: Level[]): Question[] {
   const out: Question[] = [];
   const used = new Set<string>();
   const kinds = shuffle(COMPARE);
+  // A missed comparison would hardly turn up again by chance, so its winner is set against three others
+  const again = shuffle(asked.filter((id) => id.startsWith('most:') && rank(id) === 0));
+  const TRIES_EACH = 20;
   for (let tries = 0; out.length < wanted.length && tries < 800; tries++) {
-    const q = kinds[out.length % kinds.length];
+    const [, key, winner] = again[Math.floor(tries / TRIES_EACH)]?.split(':') ?? [];
+    const q = COMPARE.find((c) => c.key === key) ?? kinds[out.length % kinds.length];
     const series = data.indicators[q.key]?.series;
     if (!series) continue;
     const newest = Math.max(...Object.values(series).map((s) => latest(s)?.[0] ?? 0));
-    const four = shuffle(pool)
+    const most = winner ? latest(series[winner])?.[1] ?? 0 : Infinity;
+    const four = [...(winner ? [winner] : []), ...shuffle(pool).filter((iso) => iso !== winner && (latest(series[iso])?.[1] ?? 0) < most)]
       .map((iso) => ({ iso, p: latest(series[iso]) }))
       // Old figures would set one decade against another
       .filter((x) => x.p && x.p[0] >= newest - 3)
@@ -185,7 +196,7 @@ function compare(data: IndicatorData, rank: Rank, wanted: Level[]): Question[] {
     if (four.length < 4 || !q.clear(four[0].p![1], four[1].p![1])) continue;
     const level = gapLevel(q.key, four[0].p![1], four[1].p![1]);
     // Any gap will do if the one wanted is slow to turn up
-    if (level !== wanted[out.length] && tries < 400) continue;
+    if (!winner && level !== wanted[out.length] && tries < 400) continue;
     const id = `most:${q.key}:${four[0].iso}`;
     // Settle for a known or lately asked one only when others are hard to find
     if (used.has(id) || (rank(id) >= 2 && tries < 600)) continue;
@@ -362,7 +373,7 @@ export async function makeRound(history: History, rankIndex: number): Promise<Qu
   const made = [
     ...photos,
     past,
-    ...(data ? compare(data, rank, take(1)) : []),
+    ...(data ? compare(data, rank, take(1), history.asked) : []),
     ...onMap(rank, take(2)),
     ...fun(rank, take(2)),
     ...flags(rank, take(1)),

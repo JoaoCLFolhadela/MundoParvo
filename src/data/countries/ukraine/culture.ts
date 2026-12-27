@@ -8,6 +8,7 @@ import kyivCake from './dishes/kyiv-cake.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkNalyvka from './drinks/nalyvka.jpg';
 import drinkHorilka from './drinks/horilka.jpg';
+import drinkUzvar from './drinks/uzvar.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Ukraine', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json' };
 
@@ -47,12 +48,12 @@ export const culture: Culture = {
     },
     dishes: [
       { course: 'starter', name: 'Borscht', detail: 'Beetroot soup with cabbage, potato, carrot and often beef or pork, served hot with sour cream and garlic pampushky buns. Ukrainian borscht cooking was added to UNESCO’s list of heritage in need of urgent safeguarding in 2022', image: borscht, imageCredit: 'Juerg Vollmer, CC BY-SA 2.0' },
-      { course: 'main', name: 'Varenyky', detail: 'Boiled dumplings stuffed with potato, cheese, cabbage, mushrooms or sour cherries, served with sour cream or fried onions. A staple of Ukrainian home cooking and Sunday dinners', image: varenyky, imageCredit: 'Loyna, CC BY-SA 3.0' },
+      { course: 'main', name: 'Varenyky', detail: 'Boiled dumplings stuffed with potato, cheese, cabbage, mushrooms or sour cherries, served with sour cream or fried onions. A staple of Ukrainian home cooking and Sunday dinners', image: varenyky, imageCredit: 'DemieK07, CC BY-SA 4.0' },
       { course: 'dessert', name: 'Kyiv cake', detail: 'A layered cake of airy hazelnut meringue and buttercream, created in Kyiv in 1956 at the Karl Marx confectionery factory, now a Roshen product and a classic gift', image: kyivCake, imageCredit: 'Mrnotwo, public domain' },
     ],
     drinks: [
       { name: 'Horilka', kind: 'Spirit', detail: 'Ukrainian vodka, often with honey and pepper (z pertsem)', imageCredit: 'Nemiroff, CC BY-SA 2.5', image: drinkHorilka },
-      { name: 'Uzvar', kind: 'Soft drink', detail: 'Smoked dried-fruit drink served at Christmas Eve supper' },
+      { name: 'Uzvar', kind: 'Soft drink', detail: 'Smoked dried-fruit drink served at Christmas Eve supper', imageCredit: 'Ijon, CC BY 4.0', image: drinkUzvar },
       { name: 'Nalyvka', kind: 'Liqueur', detail: 'Sweet home-made fruit liqueur of cherry or plum', image: drinkNalyvka, imageCredit: 'Unknown author, CC BY-SA 3.0' },
     ],
   },

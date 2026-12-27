@@ -5,6 +5,8 @@ import { dress } from './dress';
 import placinta from './dishes/placinta.jpg';
 import sarmale from './dishes/sarmale.jpg';
 import cozonac from './dishes/cozonac.jpg';
+// Drink photos: Wikimedia Commons, credited in each drink
+import drinkDivin from './drinks/divin.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Moldova', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/md.json' };
 const CENSUS = { name: 'National Bureau of Statistics (Moldova): 2024 census, final results (via MoldPres)', url: 'https://www.moldpres.md/eng/society/final-findings-of-2024-census-in-moldova-national-statistics-bureau-presents-data-on-ethnic-cultural-ristics-of-the-population' };
@@ -44,13 +46,13 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World (placeholder: Moldova’s rank, field size and score were not read from TasteAtlas, which could not be opened)', url: 'https://www.tasteatlas.com/best/cuisines' },
     },
     dishes: [
-      { course: 'starter', name: 'Plăcinte', detail: 'Thin folded pastry baked or pan-fried and filled with white cheese, potato, cabbage or pumpkin; sold at roadside stalls and bakeries across the country and eaten at any time of day', image: placinta, imageCredit: 'Public domain, via Wikimedia Commons' },
+      { course: 'starter', name: 'Plăcinte', detail: 'Thin folded pastry baked or pan-fried and filled with white cheese, potato, cabbage or pumpkin; sold at roadside stalls and bakeries across the country and eaten at any time of day', image: placinta, imageCredit: 'MOs810, CC BY 4.0' },
       { course: 'main', name: 'Sarmale with mămăligă', detail: 'Cabbage or vine leaves rolled around minced pork and rice, simmered in tomato and served with polenta (mămăligă), sour cream and chilli; the dish of weddings, Christmas and Easter', image: sarmale, imageCredit: 'Themightyquill, CC BY-SA 2.5' },
       { course: 'dessert', name: 'Cozonac', detail: 'Rich sweet yeast bread swirled with ground walnuts, cocoa and raisins, baked for Easter and Christmas and sliced thick with coffee or wine', image: cozonac, imageCredit: 'Vvssmmaann, CC BY-SA 4.0' },
     ],
     drinks: [
       { name: 'Fetească Neagră', kind: 'Wine', detail: 'Local red grape; Moldova has one of the highest shares of vineyards' },
-      { name: 'Divin', kind: 'Spirit', detail: 'Moldovan brandy aged in oak' },
+      { name: 'Divin', kind: 'Spirit', detail: 'Moldovan brandy aged in oak', imageCredit: 'Frank Haug, CC BY 3.0', image: drinkDivin },
       { name: 'Cricova sparkling', kind: 'Wine', detail: 'Sparkling wine aged in 120 km of underground tunnels' },
     ],
   },

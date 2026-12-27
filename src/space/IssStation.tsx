@@ -9,7 +9,7 @@ import { SOURCES, fillTrends } from './issTrends';
 import type { IssPart } from './iss';
 import { loadIss } from './issModel';
 import Station, { type Craft, type Parts, type StationProps } from './Station';
-import { INSIDE_SOURCES } from './inside/places';
+import { ENTRANCE, INSIDE_SOURCES } from './inside/places';
 import './issCharts.css';
 
 const InsideView = lazy(() => import('./inside/Inside'));
@@ -79,7 +79,7 @@ function Modules({ parts, part, choose, enter }: Parts) {
 const ISS: Craft = {
   id: 'iss', name: 'ISS', full: 'International Space Station', load: loadIss, ships: true, onPart: count, facts: FACTS, Trends,
   reviewed: 'Reviewed December 2026', sources: [...SOURCES, ...INSIDE_SOURCES] as unknown as Craft['sources'],
-  Inside: ({ part, onClose }) => <InsideView start={part === 'Cupola' ? 'cupola' : 'hatch'} onClose={onClose} />, rooms: ['Tranquility', 'Cupola'],
+  Inside: ({ part, onClose }) => <InsideView start={ENTRANCE[part]} onClose={onClose} />, rooms: Object.keys(ENTRANCE),
   overview: (
     <>
       <div className="sl-tiles">{TILES.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}</div>

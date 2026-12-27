@@ -8,6 +8,7 @@ import aebleskiver from './dishes/aebleskiver.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkGlogg from './drinks/glogg.jpg';
 import drinkAkvavit from './drinks/akvavit.jpg';
+import drinkCarlsberg from './drinks/carlsberg.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Denmark', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json' };
 
@@ -45,14 +46,14 @@ export const culture: Culture = {
       source: { name: 'TasteAtlas, 100 Best Cuisines in the World', url: 'https://www.tasteatlas.com/tag/top100?orderby=rating' },
     },
     dishes: [
-      { course: 'starter', name: 'Smørrebrød', detail: 'Open rye-bread sandwiches with toppings such as pickled herring, liver pâté, roast beef with remoulade or fried plaice; a lunch tradition eaten with a snaps', image: smorrebrod, imageCredit: 'Nillerdk, CC BY-SA 3.0' },
-      { course: 'main', name: 'Stegt flæsk med persillesovs', detail: 'Crisp fried pork belly with boiled potatoes and creamy parsley sauce, voted Denmark’s national dish in 2014', image: stegtFlaesk, imageCredit: 'ChildofMidnight (en.wikipedia), CC BY 2.0' },
+      { course: 'starter', name: 'Smørrebrød', detail: 'Open rye-bread sandwiches with toppings such as pickled herring, liver pâté, roast beef with remoulade or fried plaice; a lunch tradition eaten with a snaps', image: smorrebrod, imageCredit: 'cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0' },
+      { course: 'main', name: 'Stegt flæsk med persillesovs', detail: 'Crisp fried pork belly with boiled potatoes and creamy parsley sauce, voted Denmark’s national dish in 2014', image: stegtFlaesk, imageCredit: 'Nillerdk, CC BY 3.0' },
       { course: 'dessert', name: 'Æbleskiver', detail: 'Round, fluffy pancake balls cooked in a special pan and dusted with sugar, served with jam; eaten at Christmas', image: aebleskiver, imageCredit: 'Christian Ursilva, CC BY-SA 4.0' },
     ],
     drinks: [
       { name: 'Akvavit', kind: 'Spirit', detail: 'Caraway spirit taken as an ice-cold snaps with herring and a skål', imageCredit: 'Alex P. Kok, CC BY-SA 4.0', image: drinkAkvavit },
       { name: 'Gløgg', kind: 'Hot drink', detail: 'Mulled wine with raisins and almonds, the drink of December', image: drinkGlogg, imageCredit: 'Tiia Monto, CC BY-SA 4.0' },
-      { name: 'Carlsberg', kind: 'Beer', detail: 'Copenhagen lager; its lab first isolated pure lager yeast in 1883' },
+      { name: 'Carlsberg', kind: 'Beer', detail: 'Copenhagen lager; its lab first isolated pure lager yeast in 1883', imageCredit: 'Norrin strange, CC BY-SA 3.0', image: drinkCarlsberg },
     ],
   },
   music: [

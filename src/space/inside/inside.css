@@ -23,4 +23,19 @@
 .inside-card { position: absolute; left: 16px; bottom: 16px; max-width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 0.7rem 0.9rem; background: rgba(7,14,30,0.92); border: 1px solid var(--sp-cyan); border-radius: 6px; pointer-events: none; }
 .inside-card h3 { margin: 0; font-family: var(--display); font-size: 1rem; letter-spacing: 0.06em; color: var(--sp-cyan); }
 .inside-card p { margin: 0.25rem 0 0; line-height: 1.4; }
+/* The plan, bottom right */
+.inside-plan { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.inside-plan .iss-btn { position: static; pointer-events: auto; }
+.inside-map { width: 264px; height: auto; padding: 8px; background: rgba(7,14,30,0.86); border: 1px solid var(--sp-line); border-radius: 6px; pointer-events: auto; animation: inside-in 200ms; }
+.inside-map g { cursor: pointer; outline: none; }
+.inside-map rect { fill: rgba(140,165,205,0.12); stroke: rgba(160,185,220,0.55); stroke-width: 1; transition: fill 150ms; }
+.inside-map text { fill: var(--sp-ink); font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+.inside-map .folded rect { stroke-dasharray: 3 2; }
+.inside-map .been rect { fill: rgba(140,165,205,0.42); }
+.inside-map g:is(:hover, :focus-visible) rect { fill: rgba(120,220,240,0.5); stroke: #fff; }
+.inside-map .here { cursor: default; }
+.inside-map .here rect { fill: var(--sp-cyan); stroke: #fff; }
+.inside-map :is([aria-label$='here'], .here) text { fill: var(--sp-cyan); }
+/* A phone has room for the plan or a note, not both */
+@media (max-width: 899px) { .inside.asked .inside-plan { display: none; } .inside-map { width: min(300px, calc(100vw - 50px)); max-height: calc(100dvh - 160px); box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .inside, .inside * { animation: none !important; transition: none !important; } }

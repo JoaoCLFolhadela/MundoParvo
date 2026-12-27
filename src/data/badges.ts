@@ -25,6 +25,8 @@ export interface BadgeState extends Progress {
   perfects: number[];
   /** Quiz rounds finished without a right answer */
   blanks: number;
+  /** Quiz questions missed once and since answered right */
+  learned: string[];
   /** Sets that have been finished: they stay Laureatus */
   full: string[];
 }
@@ -62,7 +64,7 @@ export interface Badge {
 }
 
 /** Stars and galaxies, among the things out there; the rest are what people have sent */
-const SKY = new Set(['sun', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley']);
+const SKY = new Set(['here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley']);
 const CRAFT = THING_IDS.filter((id) => !SKY.has(id));
 
 const sum = (of: number[]) => of.reduce((a, b) => a + b, 0);
@@ -111,13 +113,15 @@ export function badges(p: BadgeState): Badge[] {
       (n) => sum(p.correct.slice(0, n).map((id) => p.worth[id] ?? 10)), false,
       at(p.correct.length, 1250)),
     growing('creature-of-habit', 'mind', 'Creature of Habit', 'Days with a fact of the day read.', p.factDays.length, [3, 7, 30, 100, 200], each(POINTS.day), false, at(p.factDays.length, 365)),
-    growing('wrong-again', 'mind', 'Wrong Again', 'Quiz questions got wrong.', p.misses, [10, 50, 100, 250, 500], each(POINTS.miss), false, at(p.misses, 1000)),
+    growing('lesson-learned', 'mind', 'Lesson Learned', 'Questions got right after missing them.', p.learned.length, [5, 15, 40, 80, 150],
+      (n) => sum(p.learned.slice(0, n).map((id) => p.worth[id] ?? 10)), false, at(p.learned.length, 300)),
     feat('true-parvo', 'mind', 'True Parvo', 'A quiz round without a single right answer.', p.blanks > 0, 10 * POINTS.miss, true),
 
     set('heavens', 'space', 'Stargazer', 'Planets, moons, stars and galaxies seen.', sky.length, WORLD_IDS.length + SKY.size, [1, 5, 12, 20, 25], (n) => sum(sky.slice(0, n))),
     set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, 10, 18, 24], each(POINTS.thing)),
     set('oldest-light', 'space', 'Far Enough', 'Views on the way out into space.', done.space.views.have, VIEWS, [1, 2, 3, 5, VIEWS - 1], each(POINTS.view)),
     feat('black-hole', 'space', 'Point of No Return', 'Fall into the black hole.', done.space.fall, POINTS.fall, true),
+    feat('icarus', 'space', 'Icarus', 'Fly too close to the Sun.', done.space.icarus, POINTS.icarus, true),
     feat('the-end', 'space', 'The End of It All', 'Go on past the oldest light.', done.space.ending, POINTS.ending, true),
   ];
 }
