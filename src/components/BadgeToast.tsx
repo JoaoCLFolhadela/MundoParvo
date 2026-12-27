@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { badges, METALS } from '../data/badges';
-import { useExplorer } from '../hooks/useExplorer';
+import { explorer, useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
 import { Sapientia } from './Sapientia';
 
@@ -12,6 +12,11 @@ export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => 
   const all = badges(useExplorer());
   // Each step of each badge is news once
   const got = all.flatMap((b) => Array.from({ length: b.level }, (_, i) => `${b.id}:${i + 1}`)).join(' ');
+  // Kept here, since this is always on screen: a finished set stays finished
+  const finished = all.filter((b) => b.whole && b.have >= b.steps[b.steps.length - 1]).map((b) => b.id).join(' ');
+  useEffect(() => {
+    if (finished) explorer.recordFull(finished.split(' '));
+  }, [finished]);
   const known = useRef(new Set(got.split(' ')));
   const [queue, setQueue] = useState<string[]>([]);
   useEffect(() => {

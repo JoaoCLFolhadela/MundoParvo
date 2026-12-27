@@ -37,6 +37,8 @@ export interface ExplorerState {
   perfects: number[];
   /** Map pins whose card has been read, as kind:name */
   pins: string[];
+  /** Badge sets finished, by id: they keep ornate gold when more is added */
+  full: string[];
   /** How many times the trends window was opened */
   trends: number;
   mode: Mode;
@@ -50,7 +52,7 @@ export const UNLOCK_COUNTRIES = 10;
 export const UNLOCK_TRENDS = 3;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, pins: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -122,6 +124,10 @@ export const explorer = {
   },
   recordPin(key: string) {
     if (!state.pins.includes(key)) set({ pins: [...state.pins, key] });
+  },
+  recordFull(ids: string[]) {
+    const fresh = ids.filter((id) => !state.full.includes(id));
+    if (fresh.length) set({ full: [...state.full, ...fresh] });
   },
   recordSpace() {
     if (!state.space) set({ space: true });
