@@ -111,7 +111,8 @@ export function badges(p: BadgeState): Badge[] {
       (n) => sum(p.correct.slice(0, n).map((id) => p.worth[id] ?? 10)), false,
       at(p.correct.length, 1250)),
     growing('creature-of-habit', 'mind', 'Creature of Habit', 'Days with a fact of the day read.', p.factDays.length, [3, 7, 30, 100, 200], each(POINTS.day), false, at(p.factDays.length, 365)),
-    growing('true-parvo', 'mind', 'True Parvo', 'Quiz rounds without a single right answer.', p.blanks, [1, 3, 5, 10, 25], () => 0, true, at(p.blanks, 50)),
+    growing('wrong-again', 'mind', 'Wrong Again', 'Quiz questions got wrong.', p.misses, [10, 50, 100, 250, 500], each(POINTS.miss), false, at(p.misses, 1000)),
+    feat('true-parvo', 'mind', 'True Parvo', 'A quiz round without a single right answer.', p.blanks > 0, 10 * POINTS.miss, true),
 
     set('heavens', 'space', 'Stargazer', 'Planets, moons, stars and galaxies seen.', sky.length, WORLD_IDS.length + SKY.size, [1, 5, 12, 20, 25], (n) => sum(sky.slice(0, n))),
     set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, 10, 18, 24], each(POINTS.thing)),

@@ -61,6 +61,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badg
     ['Space ledger tabs', of(space.tabs), each(POINTS.tab)],
     ['ISS modules', of(space.modules), each(POINTS.module)],
     ['Trivia', number(done.quiz), each(`${WORTH[0]} to ${WORTH[2]}`)],
+    ['Wrong answers', number(done.misses), each(POINTS.miss)],
   ];
   // The two secrets are named only once found
   if (space.fall) earn.push(['Into the black hole', 'Once', `+${POINTS.fall}`]);
