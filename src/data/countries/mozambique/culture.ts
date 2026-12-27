@@ -13,7 +13,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ] }, heritage: heritage, dress: dress, gastronomy: { about: 'Built on maize, cassava, coconut, peanuts and seafood, with Portuguese, Arab and Indian touches and a taste for piri-piri.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
 { course: 'starter', name: 'Chamussas', detail: 'Crisp fried triangles filled with spiced meat or seafood, of Indian origin.', image: chamussas, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
 { course: 'main', name: 'Matapa', detail: 'Pounded cassava leaves stewed with ground peanuts and coconut milk, often with prawns or crab.', image: matapa, imageCredit: 'PrestigiousSwazi, CC BY-SA 4.0' },
-{ course: 'dessert', name: 'Bolo polana', detail: 'A rich cake of cashew nuts and mashed potato, named after a district of Maputo.', image: bolopolana, imageCredit: 'CREDIT_bolopolana' },
+{ course: 'dessert', name: 'Bolo polana', detail: 'A rich cake of cashew nuts and mashed potato, named after a district of Maputo.', image: bolopolana, imageCredit: '' },
 ], drinks: [
 { name: '2M', kind: 'Beer', detail: 'A popular lager brewed in Maputo.' },
 { name: 'Tipo Tinto', kind: 'Spirit', detail: 'A local dark rum.' },

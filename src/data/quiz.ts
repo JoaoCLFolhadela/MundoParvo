@@ -212,7 +212,7 @@ const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => P
   },
   site: {
     text: 'Which country is this World Heritage site in?',
-    of: (c) => (c.culture.heritage?.sites ?? []).map((s) => ({ name: s.name, image: s.image, credit: s.imageCredit })),
+    of: (c) => (c.culture.heritage?.sites ?? []).filter((s) => s.image).map((s) => ({ name: s.name, image: s.image!, credit: s.imageCredit })),
   },
   drink: {
     text: 'Which country is this drink from?',

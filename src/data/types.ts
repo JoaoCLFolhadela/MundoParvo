@@ -174,11 +174,11 @@ export interface HeritageSite {
   place: string;
   /** Year inscribed on the UNESCO list */
   inscribed: string;
-  /** Bundled image URL */
-  image: string;
-  imageCredit: string;
+  /** Bundled image URL. Left out, with its credit, where no good free photo exists. */
+  image?: string;
+  imageCredit?: string;
   /** Commons file page, for the licence */
-  imagePage: string;
+  imagePage?: string;
   /** Shown when the card is opened */
   detail: string;
   wiki?: string;
