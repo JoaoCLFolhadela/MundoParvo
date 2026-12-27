@@ -3,7 +3,7 @@ import { riverIndicator } from './rivers';
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'litresFine' | 'litresPerAdult' | 'alcoholPerAdult' | 'kgFine' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -167,6 +167,10 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg per capita`;
     case 'litres': return `${big(v)} L`;
     case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per capita`;
+    case 'litresFine': return short ? `${v.toFixed(2)} L` : `${v.toFixed(2)} L per capita`;
+    case 'litresPerAdult': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per adult`;
+    case 'alcoholPerAdult': return short ? `${v.toFixed(2)} L` : `${v.toFixed(2)} L per adult`;
+    case 'kgFine': return short ? `${v.toFixed(2)} kg` : `${v.toFixed(2)} kg per capita`;
     case 'perPerson': return short ? (v < 0.005 ? '0' : v.toFixed(v < 1 ? 2 : 1)) : `${v.toFixed(v < 1 ? 2 : 1)} per capita`;
     case 'celsius': return `${v.toFixed(1)} °C`;
     case 'kcal': return `${Math.round(v).toLocaleString('en-GB')} kcal`;

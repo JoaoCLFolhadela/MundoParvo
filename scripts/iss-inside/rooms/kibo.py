@@ -139,7 +139,6 @@ def kit_():
         card(upright(side, x, z, .012), .16, .16, f'badge{k}'), card(upright(side, x + .26, z - .05, .012), .19, .26, ('notes', 'notes2')[k % 2])
     duct([(0, .36, .36), (.6, .4, .4), (1.1, .56, .6), (2.0, .74, .84), (4, .76, .86), (6, .76, .84), (6.9, .6, .82), (7.2, .3, .95), (7.25, .3, 2.0)], .06, 'cloth', 40, clips=(2, 4, 5))
     tangle(56, 1.2, 10.2, ('left', 'right', 'left', 'right', 'over'), clear=[('over', 6.3, 8.4)])
-    adrift((3.9, -.25, -.3), 'food1', .3), adrift((8.7, .3, .25), 'food9', -.5)
 
 
 def build():

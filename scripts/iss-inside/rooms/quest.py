@@ -68,13 +68,10 @@ def yellow_wall():
 
 
 def suits():
-    """On their stands, backs to the walls, turned a little to whoever comes in"""
-    for s, seed in ((1, 1), (-1, 5)):
-        m = frame((1.98, s * .69, .12), (-.72, -s, .04))
-        flip = {'left': ((.3, .2, .04), (.45, -.06, .1), (.34, .0, .35)), 'right': ((-.3, .2, .04), (-.43, -.1, .08), (-.36, -.24, .31))}
-        if s < 0:
-            flip = {'left': ((.3, .2, .04), (.43, -.1, .08), (.36, -.26, .3)), 'right': ((-.3, .2, .04), (-.46, -.06, .1), (-.35, .02, .35))}
-        emu(m, **flip, stripe='red' if s > 0 else None, seed=seed, knees=(.12, .06), feet=(-.04, -.12))
+    """On their stands, backs to the walls, turned a little to whoever comes in, their feet clear of the floor"""
+    for s in (1, -1):
+        m = frame((1.98, s * .69, .24), (-.72, -s, .04)) @ Matrix.Scale(.94, 4)
+        emu(m, 'whole' if s > 0 else 'dashed', ((32, 40), (20, 22)) if s > 0 else ((20, 22), (32, 40)), ((36, 80, 24), (26, 90, 30)) if s > 0 else ((24, 92, 30), (38, 82, 24)))
         # The stand
         back = m @ Matrix.Translation((0, 0, -.34))
         box((.5, .9, .05), back, 'grey', bevel=.01)
@@ -101,8 +98,10 @@ def tools():
     box((.86, .02, .03), Matrix.Translation((2.3, 0, -.78)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'sky', bevel=.006)
     for s in (-1, 1):
         rod((2.3, s * .42, -.78), (2.3, s * .42, -W), .012, 'steel', 'metal')
-    # The drill, on the left suit's stand
-    m = frame((1.62, .66, -.42), (-.5, -1, .1)) @ Matrix.Rotation(-.7, 4, 'Z')
+    # The drill, clipped to the wall
+    m = upright('left', 1.24, -.2, -.012) @ Matrix.Rotation(-.5, 4, 'Z')
+    for x in (-.1, .05):
+        box((.03, .1, .055), at(m, x, 0, .04), 'yellow', bevel=.006)
     rod(m @ Vector((-.16, 0, .05)), m @ Vector((.1, 0, .05)), .036, 'steel', 'metal', 20), rod(m @ Vector((.1, 0, .05)), m @ Vector((.27, 0, .05)), .016, 'steel', 'metal')
     box((.06, .16, .05), at(m, -.09, -.1, .05), 'sky', bevel=.012), box((.1, .06, .07), at(m, -.1, -.2, .05), 'dark', bevel=.01)
     # Left wall: patches of the crews who went out from here; right wall: a computer, a net of bags
@@ -123,7 +122,7 @@ def tools():
         handrail(upright(side, .36, -.5, .03).translation, upright(side, .36, .3, .03).translation, -Vector(SIDES[side][0]), 'sky')
     handrail((1.0, -.62, -W + .02), (1.0, .62, -W + .02), (0, 0, 1), 'sky')
     extinguisher(frame((.42, W - .02, -.62), (0, -1, 0)))
-    duct([(-.1, .2, .5), (.3, .26, .56), (.8, .34, .72), (1.5, .32, .78), (2.1, .34, .72), (2.55, .36, .5), (2.85, .34, .36), (3.3, .46, .4), (3.7, .55, .34)], .078, (.75, .13, .035), clips=(3, 6))
+    duct([(-.1, .2, .5), (.3, .26, .56), (.8, .34, .72), (1.5, .32, .78), (2.1, .34, .72), (2.55, .36, .5), (2.85, .34, .36), (3.3, .46, .4), (3.7, .55, .34)], .078, (.75, .13, .035), clips=(3, 6), mouth=True)
 
 
 def crew_lock():
@@ -231,7 +230,7 @@ def crew_lock():
     for a, b in ((35, 95), (100, 160)):
         hose([around(a + (b - a) * k / 4, 5.0 + .08 * math.sin(k * 2), .03 + .02 * (k % 2)).translation for k in range(5)], .009, 'red' if a > 90 else 'rail', sides=6)
     # One more suit, waiting at the far end, and the soft dark bags for tools
-    emu(frame((5.06, .1, .14), (-1, -.12, .1), (.0, .2, 1)), left=((.3, .2, .04), (.5, .12, .16), (.5, .36, .34)), right=((-.3, .2, .04), (-.48, .0, .12), (-.44, -.02, .4)), covered=False, seed=9, knees=(.24, .3), feet=(.0, .1))
+    emu(frame((5.08, .06, .26), (-1, -.12, .06), (.0, .1, 1)) @ Matrix.Scale(.9, 4), None, ((0, 5), (12, 20)), ((50, 116, 34), (40, 118, 36)))
     bag((.42, .38, .3), Matrix.Translation((3.5, .52, -.6)) @ Matrix.Rotation(.6, 4, 'X'), 'soot'), bag((.4, .34, .28), Matrix.Translation((3.4, -.45, -.68)) @ Matrix.Rotation(-.5, 4, 'X'), 'cloth')
 
 
@@ -239,5 +238,5 @@ def build():
     dressing_room(), yellow_wall(), suits(), tools(), crew_lock()
 
 
-LOOKS = {'f': ((1.45, .1, .15), (2.2, -.38, .05)), 'a': ((.15, 0, .15), (3, 0, 0)), 'b': ((3.7, 0, .05), (6, 0, -.05)), 'c': ((4.5, .1, .2), (0, 0, 0)), 'd': ((1.0, .1, .2), (2.2, -1, .1)), 'e': ((3.75, 0, .5), (4.6, 0, -1))}
+LOOKS = {'g': ((1.05, 0, .1), (1.86, .5, .15)), 'h': ((1.05, 0, .1), (1.86, -.5, .15)), 'f': ((1.45, .1, .15), (2.2, -.38, .05)), 'a': ((.15, 0, .15), (3, 0, 0)), 'b': ((3.7, 0, .05), (6, 0, -.05)), 'c': ((4.5, .1, .2), (0, 0, 0)), 'd': ((1.0, .1, .2), (2.2, -1, .1)), 'e': ((3.75, 0, .5), (4.6, 0, -1))}
 OPTIONS = {}

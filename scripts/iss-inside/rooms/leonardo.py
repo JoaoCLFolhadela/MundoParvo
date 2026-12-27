@@ -48,9 +48,8 @@ def way_in():
     """The wall one comes in by, seen on the way back"""
     m = frame((.5, 0, 0), (1, 0, 0))
     hole = .6
-    n = 56
-    out_ = [m @ Vector((R * math.cos(t), R * math.sin(t), .1)) for t in (-3 * math.pi / 4 + 2 * math.pi * k / 28 for k in range(28))]
-    skin([out_, square(m, hole + .22, .28, 0), square(m, hole, .2, 0)], ALU, 'metal')
+    # Flat round the hatch, then sloping out to the barrel, each corner straight away from the middle
+    flare(m, hole + .22, .28, 0, R, .1, ALU, 'metal'), skin([square(m, hole + .22, .28, 0), square(m, hole, .2, 0)], ALU, 'metal')
     rim(m, hole + .012, .5, 'grey')
     neighbour(at(m, 0, 0, -.48), .5)
     for k in range(28):
@@ -68,8 +67,15 @@ def way_in():
     for sx in (-1, 1):
         for sy in (-1, 1):
             rows = []
-            for i in range(8):
-                rows.append([m @ Vector((sx * (.72 + i * .055), sy * (.72 + j * .055), (.06 + .13 * noise.noise(Vector((i * .55, j * .55, sx * 3 + sy))) + .05 * noise.noise(Vector((i * 2.7, j * 2.7, sx)))) * min(1, min(i, j) / 2 + .2))) for j in range(8)])
+            for i in range(17):
+                row = []
+                for j in range(17):
+                    a, b, seed = i / 16, j / 16, sx * 3 + sy
+                    edge = min(1, 6 * min(a, b, 1 - a, 1 - b))
+                    ragged = noise.noise(Vector((a * 4, b * 4, seed + 9))) * .05
+                    lift = .05 + .1 * abs(noise.noise(Vector((a * 3, b * 3, seed)))) + .06 * abs(noise.noise(Vector((a * 9, b * 9, seed))))
+                    row.append(m @ Vector((sx * (.74 + a * .42 + ragged), sy * (.74 + b * .42 - ragged), .02 + .1 * (a + b) / 2 + lift * (.15 + .85 * edge))))
+                rows.append(row)
             cloth(rows, (.5, .16, .035), group='metal')
     lamp(frame((.72, 1.1, 1.18), (.3, -1, -.9), (0, 0, 1)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), .5, .1, 10)
 
@@ -102,6 +108,11 @@ def stowage():
                                 ('right', 1, -.54, .94, .94, .7), ('right', 1, .5, .94, .9, .82), ('right', 2, .54, .94, .86, .7), ('right', 2, -.3, .94, .55, .62), ('right', 2, -.8, .94, .4, .7)):
         m = upright(side, BAYS[k], z, -.5 + d / 2)
         cargo(lean(m, rnd.uniform(-1.5, 1.5), 'Z'), (w, h, d), white if (k + (z > 0)) % 3 else cream, across=(-.62, 0, .62) if h > .6 else (-.5, .5), along=(-.4, .4) if h > .6 else (0,))
+        # A bungee or two over each, hooked to the frames
+        front = d - .5 + .03
+        for v in (-.24, .22) if h > .6 else (.02,):
+            tilt = rnd.uniform(-.05, .05)
+            hose([upright(side, BAYS[k] + u, z + v * h + tilt * u, out).translation for u, out in ((-.5, .03), (-.475, front * .7), (-.4, front), (-.15, front + .012), (.15, front + .012), (.4, front), (.475, front * .7), (.5, .03))], .0065, 'black', sides=6, steps=4)
     # Two bays of small lockers
     x = BAYS[2]
     face('left', x, 'lockers'), gear('left', x, 3, low=-.6, high=.7)
@@ -145,14 +156,9 @@ def stowage():
     for q in range(5):
         hose([on('deck', x - .5, -.9 + q * .42, .02).translation, on('deck', x, -.8 + q * .42, .035).translation, on('deck', x + .5, -.95 + q * .44, .02).translation], .006, 'black', sides=5, steps=5)
     handrail(on('deck', x - .53, -.45, .0).translation, on('deck', x - .53, .45, .0).translation, (0, 0, 1))
-    # Bungees over the stacks
-    for side in ('left', 'right'):
-        for q in range(7):
-            x0, z0 = rnd.uniform(1.0, 4.3), rnd.uniform(-.8, .8)
-            hose([upright(side, x0 + .22 * j, z0 + rnd.uniform(-.12, .12), rnd.uniform(.3, .36)).translation for j in range(5)], .005, 'black', sides=5, steps=5)
-    # Two bags on the loose, and one small box
-    cargo(Matrix.Translation((3.9, .28, 1.25)) @ Matrix.Rotation(.5, 4, 'X') @ Matrix.Rotation(.3, 4, 'Y'), (.6, .44, .34), cream)
-    cargo(Matrix.Translation((2.3, -.2, 1.5)) @ Matrix.Rotation(-.35, 4, 'Z') @ Matrix.Rotation(.2, 4, 'Y'), (.8, .5, .36), white)
+    # Two bags strapped overhead
+    cargo(Matrix.Translation((3.9, .28, 1.83)) @ Matrix.Rotation(.3, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'X'), (.6, .44, .34), cream)
+    cargo(Matrix.Translation((2.3, -.2, 1.82)) @ Matrix.Rotation(-.12, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'X'), (.8, .5, .36), white)
 
 
 def lamps():

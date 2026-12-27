@@ -71,7 +71,7 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   const ranked = rank ?? (stat.indicator && data ? latestRank(data, stat.indicator, iso3, uncounted) : null);
   // Grid: rank medal, or the dot where nothing is ranked | name | value
   return (
-    <div className="stat ranked">
+    <div className="stat ranked" data-row={stat.label}>
       {ranked ? <RankLaurel rank={ranked.rank} of={ranked.of} />
         /* A row with no figure has no source to grade */
         : stat.value === 'No comparable figure' ? <span aria-hidden />
@@ -112,7 +112,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   // One decimal for every segment when any has one, so "16.0%" never shows as "16%" beside "15.6%"
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
-    <div className="share">
+    <div className="share" data-row={bar.title}>
       <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       <div className="share-bar">
         {bar.segments.map((s) => (
@@ -164,7 +164,7 @@ function Pie({ bar, side }: { bar: ShareBar; side?: boolean }) {
   const shown = segs[active ?? 0];
   const showLegend = side || open;
   return (
-    <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`}>
+    <div className={`pie${open ? ' open' : ''}${side ? ' side' : ''}${active !== null ? ' focus' : ''}`} data-row={bar.title}>
       {side ? (
         <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
       ) : (
@@ -761,7 +761,7 @@ function RealmCard({ label, stat, open, onToggle }: { label: string; stat?: Stat
   const total = realm && land !== undefined ? land + realm.overseas + realm.sea : undefined;
   const value = total !== undefined ? roundFigure('area', km2(total)) : '–';
   return (
-    <div className={`tile${open ? ' active' : ''}`}>
+    <div className={`tile${open ? ' active' : ''}`} data-row={label}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label"><Term text={DEFINITIONS.Realm} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
@@ -821,7 +821,7 @@ function OverviewCard({ k, label, stat, open, onToggle }: { k: IndicatorKey; lab
   const short = roundFigure(k, brief(value));
   const definition = definitionOf(k, label);
   return (
-    <div className={`tile${open ? ' active' : ''}`}>
+    <div className={`tile${open ? ' active' : ''}`} data-row={label}>
       <button className="tile-main" onClick={onToggle} aria-expanded={open}>
         <span className="tile-label"><Term text={definition} hoverOnly>{label}</Term><span className="stat-toggle" aria-hidden>{open ? '▾' : '▸'}</span></span>
         <span className="tile-line">
@@ -877,7 +877,7 @@ function OverviewView({ country, id }: { country: CountryProfile; id: string }) 
         {facts.map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{brief(v)}</dd></div>
         ))}
-        <div><dt>Local time</dt><dd><ClockTag id={id} name={country.name} capital={country.capital} /></dd></div>
+        <div data-row="Local time"><dt>Local time</dt><dd><ClockTag id={id} name={country.name} capital={country.capital} /></dd></div>
       </dl>
       {country.unusual && (
         <Fold title="Like nowhere else">
@@ -897,6 +897,8 @@ interface Props {
   fallbackName: string;
   /** No tab = the overview. Held by the app, as it is part of the country's link. */
   tab: LedgerTab | null;
+  /** What a press on the map was showing, to be found and marked in the ledger */
+  pointed: { id: string; row: string } | null;
   onTab: (tab: LedgerTab | null) => void;
   onClose: () => void;
   /** Opens the Trends window, on one figure if named */
@@ -1000,7 +1002,31 @@ function useLedgerPlace(ref: RefObject<HTMLDivElement | null>, id: string, view:
 /** The one flag that is not a rectangle: it takes a gold outline in place of the frame */
 const NEPAL = '524';
 
-export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, onOpenTrends }: Props) {
+/**
+ * A press on a map layer brings the ledger to that layer's figure: once the pressed country's ledger is up,
+ * its row is scrolled into view and lit for a moment. A row the country lacks leaves the tab at its top.
+ */
+function usePointed(ref: RefObject<HTMLDivElement | null>, shownId: string | null, pointed: Props['pointed'], closeSources: () => void) {
+  const done = useRef<Props['pointed']>(null);
+  useEffect(() => {
+    if (!pointed || pointed === done.current || pointed.id !== shownId) return;
+    const el = ref.current;
+    if (!el) return;
+    // The sources are over the ledger: close them first, and this runs again
+    if (el.querySelector('.sources-view')) return closeSources();
+    done.current = pointed;
+    const row = el.querySelector<HTMLElement>(`[data-row="${CSS.escape(pointed.row)}"]`);
+    if (!row) return;
+    // Only the ledger scrolls (scrollIntoView would move the whole page too), leaving the row's heading above it
+    const depth = row.getBoundingClientRect().top - el.getBoundingClientRect().top;
+    el.scrollTop += depth - Math.min(el.clientHeight / 3, 110);
+    row.classList.remove('pointed');
+    void row.offsetWidth; // restarts the light on a second press
+    row.classList.add('pointed');
+  });
+}
+
+export function CountryPanel({ country, id, fallbackName, tab, pointed, onTab, onClose, onOpenTrends }: Props) {
   const [sources, setSources] = useState(false);
   const [factOpen, setFactOpen] = useState(false);
   const god = useGodMode();
@@ -1011,6 +1037,7 @@ export function CountryPanel({ country, id, fallbackName, tab, onTab, onClose, o
   const drag = useSheetDrag(panelRef);
   const ledgerRef = useRef<HTMLDivElement>(null);
   const place = useLedgerPlace(ledgerRef, id, sources ? 'sources' : tab ?? 'overview');
+  usePointed(ledgerRef, country ? id : null, pointed, () => setSources(false));
   // Each tab read counts towards rank, also when the panel stays on a tab while you move between countries
   const charted = country?.id;
   useEffect(() => {

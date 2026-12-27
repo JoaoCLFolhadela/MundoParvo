@@ -29,10 +29,12 @@ const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 const loadStation = () => import('./IssStation');
 const IssStation = lazy(loadStation);
 const CraftStation = lazy(() => import('./CraftStation'));
+const loadRover = () => import('./rover/RoverStation');
+const RoverStation = lazy(loadRover);
 const loadIcarus = () => import('./Icarus');
 const Icarus = lazy(loadIcarus);
 /** How long the fall into the Sun lasts */
-const BURN_MS = 7600;
+const BURN_MS = 10_600;
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -129,6 +131,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   useEffect(() => { if (focus.planet === 'sun') loadIcarus().then((m) => m.preload(), () => {}); }, [focus]);
   /** Falling into it all the while, until the flash */
   const plunging = useRef(false);
+  /** The film of Icarus is over all of it, so nothing here needs drawing */
+  const covered = useRef(false);
+  const cover = useCallback(() => { covered.current = true; }, []);
   const throwBack = useCallback(() => {
     plunging.current = false;
     explorer.recordFound('icarus');
@@ -338,11 +343,19 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       return stop === 3 && !!sun && camera.bySun(flight.closeness.goal) && Math.hypot(sun.x - p.x, sun.y - p.y) < 80;
     };
     flight.burn = () => {
+      // On past Mars at its closest, while the landing place faces us: down to the rover
+      const rover = at.planet === 'mars' && spots.get('perseverance');
+      if (rover && !rover.hidden) {
+        setPicked(null);
+        setStation('perseverance');
+        return true;
+      }
       if (at.planet !== 'sun') return false;
       setBurning(true);
       setPicked(null);
       setLedger(null);
       plunging.current = true;
+      covered.current = false;
       return true;
     };
     flight.onZoom = (was, now) => {
@@ -356,7 +369,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     };
     glideTo.current = (id) => { if (galaxy) flight.glide(camera.glide(id)); };
     flight.dive = (x, y) => {
-      const id = aimedAt(FAMOUS.map((c) => c.id).filter((c) => STATIONS.has(c)), 56);
+      const id = aimedAt([...FAMOUS.map((c) => c.id), 'perseverance'].filter((c) => STATIONS.has(c)), 56);
       if (stop !== 0 || !id) return false;
       const s = spots.get(id)!;
       const edge = box.getBoundingClientRect();
@@ -423,6 +436,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       }
       // Behind the ending nothing needs drawing
       if (ending && box.dataset.past === 'dark') return;
+      if (plunging.current && covered.current) return;
       if (flight.past > 0) box.dataset.past = ending ? 'dark' : '';
       else delete box.dataset.past;
       if (galaxy && !flight.swallowed && stop === 3 && camera.fallen(flight.closeness.now)) flight.swallowed = true;
@@ -747,6 +761,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     const soon = setTimeout(() => Promise.all([loadStation(), import('./issModel').then((m) => m.fetchIss())]).catch(() => {}), 1200);
     return () => clearTimeout(soon);
   }, [byStation]);
+  // And the rover's pictures of the way down, while Mars is looked at up close
+  const byMars = arrived && resting && !level && focus.planet === 'mars' && !focus.moon;
+  useEffect(() => {
+    if (!byMars || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const soon = setTimeout(() => Promise.all([loadRover(), import('./rover/descend').then((m) => m.preloadDescent())]).catch(() => {}), 1200);
+    return () => clearTimeout(soon);
+  }, [byMars]);
   const stationRef = useRef(station);
   if (station) stationRef.current = station;
   const stationSpot = useCallback(() => labels.current.get(stationRef.current ?? '')?.querySelector('i')?.getBoundingClientRect(), []);
@@ -858,7 +879,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
           </section>
         )}
         <nav className="space-nav" aria-label="Zoom">
-          <button onClick={() => flight.step(-1)} disabled={!level && !home && closest && focus.planet !== 'sun'} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
+          <button onClick={() => flight.step(-1)} disabled={!level && !home && closest && focus.planet !== 'sun' && !(focus.planet === 'mars' && !focus.moon)} aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10M8 3v10" /></svg></button>
           <button className="space-title" aria-pressed={picked === about.id} onClick={() => pick(about.id)}><b>{title}</b>{line && <small>{line}</small>}</button>
           <button onClick={() => flight.step(1)} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
@@ -866,11 +887,12 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       {swallowed && <Catch onFail={() => onThrown(HOME)}><Suspense><Swallowed onOut={onThrown} /></Suspense></Catch>}
       {eclipse && <Catch onFail={() => flight.wake()}><Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense></Catch>}
     </div>
-    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
+    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onCover={cover} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
     {ledger && <Catch onFail={closeLedger}><Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense></Catch>}
     {station && (
       <Catch onFail={leaveStation}><Suspense>
-        {station === 'iss'
+        {station === 'perseverance' ? <RoverStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Mars" />
+          : station === 'iss'
           ? <IssStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Earth" />
           : <CraftStation id={station} onClose={leaveStation} behind={root} from={stationSpot} back={station === 'hubble' || station === 'webb' ? 'Back to Earth' : 'Back'} />}
       </Suspense></Catch>

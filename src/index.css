@@ -468,6 +468,9 @@ a.src-name:hover { color: #a33b25; }
   background: rgba(10,8,6,0.6); animation: fade 160ms ease-out;
 }
 @keyframes fade { from { opacity: 0; } }
+/* The row a press on a map layer led to: lit in gold, then left to settle */
+.pointed { animation: pointed 2.6s ease-out; }
+@keyframes pointed { 0%, 55% { background-color: rgba(214,170,70,0.45); box-shadow: 0 0 0 4px rgba(214,170,70,0.45); } 100% { background-color: transparent; box-shadow: 0 0 0 4px transparent; } }
 .trends-window {
   width: min(1100px, 94vw); height: min(680px, 90vh); padding: 0;
   border: 2px solid var(--bronze-dark);
@@ -721,21 +724,15 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   font-family: var(--display); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
   color: var(--parchment-dark); background: none; border: 0; cursor: pointer;
 }
-/* The seals carry no colour of their own: on this map colour means data. Only the open one is gilded */
-.layer-dock .dock-seal {
-  display: grid; place-items: center; position: relative; width: 44px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; color: var(--parchment);
-  background: radial-gradient(circle at 40% 28%, #4a3526, #1c130d 75%);
-  border: 2px solid #b08a38; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.35), 0 3px 5px rgba(0,0,0,0.65);
-}
-.layer-dock .dock-seal .layer-icon { width: 24px; height: 24px; --icon-cut: #2a1d14; }
+/* The seals are paintings (assets/layers), each with its rim drawn: the open one swaps to its red twin */
+.layer-dock .dock-seal { display: block; position: relative; width: 44px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 3px 5px rgba(0,0,0,0.65); }
+.layer-dock .dock-seal img { display: block; width: 100%; height: 100%; }
+.layer-dock .dock-seal img.lit, .layer-dock button.open .dock-seal img { display: none; }
+.layer-dock button.open .dock-seal img.lit { display: block; }
 .layer-dock button:hover { color: var(--bronze-light); }
-.layer-dock button:hover .dock-seal { border-color: var(--bronze-light); }
+.layer-dock button:hover .dock-seal img { filter: brightness(1.15); }
 .layer-dock button.open { color: var(--bronze-light); }
-.layer-dock button.open .dock-seal {
-  color: var(--ink); background: radial-gradient(circle at 40% 28%, #fff0bd, #e2bc5c 45%, #a07c2e);
-  border-color: #ffe9a8; box-shadow: 0 0 0 3px #c9a24a, 0 0 18px rgba(243,210,122,0.7);
-}
-.layer-dock button.open .dock-seal .layer-icon { --icon-cut: #d9b155; }
+.layer-dock button.open .dock-seal { box-shadow: 0 0 0 1px #ffe9a8, 0 0 16px rgba(243,210,122,0.75); }
 /* A gold pip marks another category with something on the map */
 .layer-dock button.holds::after {
   content: ''; position: absolute; top: 0; right: 7px; width: 7px; height: 7px; transform: rotate(45deg);
@@ -1130,7 +1127,6 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .night-sheet.lifting { animation: night-lifts 2s ease-in-out 0.4s both; }
 .night-sheet.late { animation-delay: 2.8s; }
 @keyframes night-lifts { to { opacity: 0; } }
-.density-borders { fill: none; stroke: #3a2a1a; stroke-opacity: 0.55; stroke-width: calc(0.5px / var(--k, 1)); }
 .megaregion { cursor: pointer; }
 .megaregion text {
   font-family: var(--body); font-style: italic; font-weight: 600; font-size: 13px; letter-spacing: 0.14em;
@@ -1167,13 +1163,20 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .stage:has(> .panel) .layer-dock { gap: 0; padding-inline: 10px; }
   .stage:has(> .panel) .layer-dock button { flex: 0 1 58px; }
 }
+/* Comparing, the legend moves up beside the graph rather than over it; where there is no room for both, the graph waits */
+@media (min-width: 1280px) {
+  .stage:has(> .panel):has(.compare-graph) .mode-key { left: 342px; }
+}
+@media (min-width: 701px) and (max-width: 1279px) {
+  .stage:has(> .panel) .compare-graph { display: none; }
+}
 /* Too tight for nine names: as on phones, only the open seal keeps its own */
 @media (min-width: 1001px) and (max-width: 1279px) {
   .stage:has(> .panel) .layer-dock button:not(.open) .cat-label { visibility: hidden; }
 }
-/* A tablet's ledger leaves no room for the dock, so it steps out until the ledger is closed */
+/* A tablet's ledger leaves no room for the dock or the legend, so they step out until the ledger is closed */
 @media (min-width: 701px) and (max-width: 1000px) {
-  .stage:has(> .panel) .layer-dock-area { display: none; }
+  .stage:has(> .panel) .layer-dock-area, .stage:has(> .panel) .mode-key { display: none; }
 }
 /* Narrower screens: the dock leaves the corner to the legend, or the legend sits above the dock */
 @media (min-width: 701px) and (max-width: 1279px) {
@@ -1189,9 +1192,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .layer-dock { width: 100%; gap: 0; justify-content: space-between; padding: 7px 4px 5px; border-radius: 26px; }
   /* All nine seals share the width; only the open one shows its name */
   .layer-dock button { flex: 1 1 0; width: auto; height: 50px; justify-content: flex-start; font-size: 0.5rem; letter-spacing: 0.02em; }
-  .layer-dock .dock-seal { width: 34px; border-width: 1.5px; }
-  .layer-dock .dock-seal .layer-icon { width: 19px; height: 19px; }
-  .layer-dock button.open .dock-seal { box-shadow: 0 0 0 2px #c9a24a, 0 0 12px rgba(243,210,122,0.7); }
+  .layer-dock .dock-seal { width: 34px; }
   .layer-dock button:not(.open) .cat-label { visibility: hidden; }
   .layer-dock button.holds::after { right: 2px; }
   /* The legend is docked over the seals */
@@ -1838,6 +1839,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-end .quiz-pips { flex: none; margin: 1rem 2.5rem 0.9rem; }
 .quiz-end .quiz-pips i { height: 10px; }
 .quiz-end .quiz-says { margin: 0.1rem 0 0; font-size: 1.15rem; font-style: italic; }
+.quiz-learnt { margin: -0.4rem 0 0.6rem; font-style: italic; color: #6b2a1d; }
 .quiz-rise { margin: 0 0 0.6rem; font-weight: 700; color: #6b2a1d; }
 .quiz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.4rem; }
 .quiz-buttons.one { grid-template-columns: minmax(0, 14rem); justify-content: center; }

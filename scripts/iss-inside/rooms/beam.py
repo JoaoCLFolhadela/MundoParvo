@@ -42,7 +42,7 @@ def collar():
         hose([m @ Vector((s * .82, .07, .1)), m @ Vector((s * .8, .2, .16)), m @ Vector((s * .66, .26, .1))], .016, 'black', sides=8)
     # Its other side, towards the room
     back = frame((.56, 0, 0), (1, 0, 0))
-    skin([[back @ Vector((1.0 * math.cos(t), 1.0 * math.sin(t), 0)) for t in (-3 * math.pi / 4 + 2 * math.pi * k / 28 for k in range(28))], square(back, hole + .1, .28, .02), square(back, hole, .22, .02)], 'steel', 'metal')
+    flare(back, hole + .1, .28, .02, 1.0, 0, 'steel', 'metal'), skin([square(back, hole + .1, .28, .02), square(back, hole, .22, .02)], 'steel', 'metal')
     for k in range(24):
         t = 2 * math.pi * k / 24
         d = Vector((math.cos(t), math.sin(t), 0))
@@ -153,7 +153,7 @@ def stores():
         a = math.asin(max(-1, min(1, z / 1.5)))
         cargo(lean(frame((x, 1.12 * math.cos(a), z), (0, -1, -.1 - z * .3)), rnd.uniform(-3, 3), 'Z'), size, white, across=(-.5, .5), along=(0,))
     bag((.5, .4, .3), Matrix.Translation((1.05, -.98, -.45)) @ Matrix.Rotation(-1.0, 4, 'X'), 'dark')
-    duct([(-.1, -.3, .3), (.3, -.32, .3), (.75, -.4, .32), (1.4, -.62, .4), (2.2, -.64, .36), (2.9, -.5, .2), (3.3, -.42, .06)], .08, (.6, .11, .04), clips=(2, 4))
+    duct([(-.1, -.3, .3), (.3, -.32, .3), (.75, -.4, .32), (1.4, -.62, .4), (2.2, -.64, .36), (2.9, -.5, .2), (3.3, -.42, .06)], .08, (.6, .11, .04), clips=(2, 4), mouth=True)
     tube(frame((3.27, -.425, .07), (1, .1, -.2)), [(.1, -.12), (.1, .06), (.11, .06), (.11, .08), (.085, .08)], 'steel', 'metal', 28, False)
     # Lamps brought along, clamped to the struts
     for a, x in ((52, 1.35), (128, 2.6), (308, 2.9)):

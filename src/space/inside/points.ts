@@ -47,7 +47,7 @@ export const POINTS: Point[] = [
 
   // Harmony
   { id: 'cabins', name: 'Sleeping cabins', note: 'There is room here for four people to sleep.', at: spot('harmony', 1.42, -0.92, 0.2), from: ['harmony'] },
-  { id: 'bag', name: 'Sleeping bag', note: 'It is strapped to the wall. With no up or down, sleeping upright or not makes no difference.', at: spot('harmony', 1.42, 1.6, 0), from: ['cabin'] },
+  { id: 'bag', name: 'Sleeping bag', note: 'With no up or down, sleeping upright or not makes no difference.', at: spot('harmony', 1.42, 1.6, 0), from: ['cabin'] },
   { id: 'name', name: 'Named by schoolchildren', note: 'The name Harmony won a contest that 2,200 schoolchildren from 32 US states took part in.', at: spot('harmony', 5.36, -1, -0.35), from: ['harmony'] },
   { id: 'dock', name: 'Docking port', note: 'Dragon and Starliner capsules dock beyond this shut hatch.', at: spot('harmony', 5.35, 0, 0), from: ['harmony'] },
 
@@ -57,14 +57,15 @@ export const POINTS: Point[] = [
   { id: 'price', name: 'Price tag', note: 'This European laboratory cost €1.4 bn.', at: spot('columbus', 6.25, 0, 0.74), from: ['columbus'] },
 
   // Kibo
-  { id: 'size', name: 'Biggest room', note: 'At 11.19 m long, this Japanese laboratory is the largest single module on the station.', at: spot('kibo', 3.2, 0.98, 0.5), from: ['kibo'] },
+  { id: 'size', name: 'Biggest room', note: 'This Japanese laboratory is the largest single module on the station.', at: spot('kibo', 3.2, 0.98, 0.5), from: ['kibo'] },
   { id: 'store', name: 'Store room', note: 'This hatch overhead leads up to a store room on the roof.', at: spot('kibo', 7.3, 0, 0.98), from: ['kibo'] },
   { id: 'arm2', name: 'Outdoor arm', note: 'Outside, a 10 m robot arm with a finer 2 m one at its tip tends a terrace with room for 12 experiments.', at: spot('kibo', 9.0, 0.92, 0.1), from: ['kibo', 'airlock'] },
   { id: 'lock', name: 'Small airlock', note: 'Experiments go outside through here. So do small satellites: a robot arm let the first five go on 4 October 2012.', at: spot('kibo', 10.45, 0, -0.33), from: ['kibo', 'airlock'] },
 
   // Quest
-  { id: 'suit', name: 'American spacesuit', note: 'It handles breathing and cooling for 8 hours, plus 30 minutes in reserve.', at: spot('quest', 1.86, 0.5, 0.15), from: ['quest'] },
-  { id: 'pressure', name: 'Suit pressure', note: 'Inside a spacesuit there is pure oxygen, at less than a third of the air pressure on the ground.', at: spot('quest', 1.86, -0.52, 0.62), from: ['quest'] },
+  { id: 'suit', name: 'American spacesuit', note: 'It handles breathing and cooling for 8 hours, plus 30 minutes in reserve.', at: spot('quest', 1.86, 0.59, 0.7), from: ['quest'] },
+  { id: 'mirror', name: 'Backward writing', note: 'The words on the chest are back to front: the astronaut reads them in a mirror worn on the wrist.', at: spot('quest', 1.9, 0.46, 0.27), from: ['quest'] },
+  { id: 'pressure', name: 'Suit pressure', note: 'Inside a spacesuit there is pure oxygen, at less than a third of the air pressure on the ground.', at: spot('quest', 1.86, -0.59, 0.7), from: ['quest'] },
   { id: 'sleepover', name: 'Camping out', note: 'Crews breathe oxygen and lower the pressure before going out, or they’d get the bends like divers. Some have camped here overnight.', at: spot('quest', 0.86, 0.98, 0.0), from: ['quest'] },
   { id: 'umbilical', name: 'Suit panel', note: 'Until they head out, two suits hang from this panel, which gives them power, water and oxygen.', at: spot('quest', 3.95, -0.9, 0.15), from: ['crewlock'] },
   { id: 'out', name: 'Way out', note: 'Once the air has been let out, this hatch opens straight into space.', at: spot('quest', 4.62, 0, -0.95), from: ['crewlock'] },
@@ -83,9 +84,9 @@ export const POINTS: Point[] = [
 
   // Zarya
   { id: 'lockers', name: 'Lockers', note: 'Today this is mostly a store room, with 16 fuel tanks fixed outside.', at: spot('zarya', 6.9, 0.9, 0.1), from: ['zarya'] },
-  { id: 'first', name: 'First piece', note: 'The whole station started with this module, launched on 20 November 1998.', at: spot('zarya', 6.3, -0.9, -0.1), from: ['zarya'] },
+  { id: 'first', name: 'First piece', note: 'The whole station started with this module. It flew alone for 16 days before the next piece was joined.', at: spot('zarya', 6.3, -0.9, -0.1), from: ['zarya'] },
   { id: 'machinery', name: 'Under the floor', note: 'The machinery runs beneath these boards. Six batteries here kept the young station alive.', at: spot('zarya', 4.6, 0.35, -1), from: ['zarya'] },
-  { id: 'money', name: 'Who paid', note: 'Russia built it, but the United States paid for it and owns it.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
+  { id: 'money', name: 'Who paid', note: 'Russia built it with American money.', at: spot('zarya', 2.2, 0.9, 0.1), from: ['zarya'] },
 
   // Zvezda
   { id: 'zvtable', name: 'First table', note: 'The first crews ate here. Everything needs velcro or a strap to stay put.', at: spot('zvezda', 4.72, -0.62, -0.18), from: ['zvezda'] },
@@ -93,13 +94,13 @@ export const POINTS: Point[] = [
   { id: 'belt', name: 'Treadmill', note: 'Without at least 2 hours of exercise a day, crews lose muscle and bone.', at: spot('zvezda', 6.02, 0.1, -1.08), from: ['zvezda'] },
   { id: 'leak', name: 'Slow leak', note: 'In September 2019 crews noticed that air was escaping, very slowly, from the tunnel behind the far hatch.', at: spot('zvezda', 0.95, 0, -0.12), from: ['zvezda'] },
   { id: 'zcabin', name: 'Cabin for one', note: 'This private cabin has its own window, 22.5 cm across.', at: spot('zvezda', 2.7, 2.0, 0.22), from: ['bunk'] },
+  { id: 'zbag', name: 'Sleeping bag', note: 'It is strapped to the wall, or the sleeper would drift away. A band holds the pillow in place.', at: spot('zvezda', 3.12, 1.68, -0.05), from: ['bunk'] },
   { id: 'zwindow', name: 'Largest window', note: 'At 40 cm across, this is the biggest of the module’s 13 windows.', at: spot('zvezda', 7.68, 0.1, -1.05), from: ['post'] },
   { id: 'pilot', name: 'Steering desk', note: 'If an arriving cargo ship’s autopilot fails, the crew can steer it in from here, watching on television.', at: spot('zvezda', 10.15, 0, -0.5), from: ['post'] },
 
   // Poisk
-  { id: 'orlan', name: 'Russian spacesuit', note: 'It opens at the back like a fridge. One person can climb in without help, in 5 minutes.', at: spot('poisk', 2.7, 0.45, 0.35), from: ['poisk'] },
+  { id: 'orlan', name: 'Russian spacesuit', note: 'It opens at the back like a fridge. One person can climb in without help, in 5 minutes.', at: spot('poisk', 2.67, 0.44, 0.66), from: ['poisk'] },
   { id: 'doors', name: 'Two ways out', note: 'Both of these round doors, a metre across, lead straight outside.', at: spot('poisk', 1.95, -1, 0), from: ['poisk'] },
-  { id: 'poiskname', name: 'Poisk', note: 'The name means search. It is both a docking port and an airlock.', at: spot('poisk', 3.45, 0, 0.62), from: ['poisk'] },
 
   // Rassvet
   { id: 'rassvetstore', name: 'Packed for later', note: 'It arrived full of cargo, with parts for the Nauka laboratory, which only came 11 years later.', at: spot('rassvet', 3.35, 0.12, -0.45), from: ['rassvet'] },
@@ -109,10 +110,9 @@ export const POINTS: Point[] = [
   { id: 'nbox', name: 'Experiment bench', note: 'Gloves reach into this sealed box, so experiments can be worked on without being touched.', at: spot('nauka', 5.2, 0.65, 0.15), from: ['nauka'] },
   { id: 'ncabin', name: 'Extra comforts', note: 'A new cabin and toilet for the Russian side arrived with this laboratory.', at: spot('nauka', 4.23, -1, 0.1), from: ['nauka'] },
   { id: 'spin', name: 'Surprise spin', note: 'Hours after docking, Nauka’s thrusters fired by mistake and turned the whole station round one and a half times.', at: spot('nauka', 8.7, -0.95, 0.25), from: ['nauka'] },
-  { id: 'naukaname', name: 'Nauka', note: 'The name means science. This Russian laboratory was launched on 21 July 2021.', at: spot('nauka', 1.24, 0.95, 0.5), from: ['nauka'] },
 
   // Prichal
-  { id: 'ports', name: 'Six ways out', note: 'This ball, 3.3 m across, has six round openings: one leads to Nauka, the others wait for ships.', at: spot('prichal', 3.3, 0, 0), from: ['prichal'] },
+  { id: 'ports', name: 'Six ways out', note: 'This ball has six round openings: one leads to Nauka, the others wait for ships.', at: spot('prichal', 3.3, 0, 0), from: ['prichal'] },
   { id: 'reuse', name: 'Spare plan', note: 'It was also meant for a Russian station of its own, called OPSEK, which was never built.', at: spot('prichal', 1.82, 1.4, 0), from: ['prichal'] },
 ]
 
@@ -130,6 +130,7 @@ export const INSIDE_SOURCES: [string, string][] = [
   ['Wikipedia, glovebox', 'https://en.wikipedia.org/wiki/Microgravity_Science_Glovebox'],
   ['Wikipedia, small satellites from Kibo', 'https://en.wikipedia.org/wiki/Nanoracks_CubeSat_Deployer'],
   ['Wikipedia, American suit', 'https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit'],
+  ['Ingenium, the chest of the American suit', 'https://ingeniumcanada.org/education/space-suit-hero-upper-torso-assembly'],
   ['Wikipedia, Russian suit', 'https://en.wikipedia.org/wiki/Orlan_space_suit'],
   ['Wikipedia, music in space', 'https://en.wikipedia.org/wiki/Music_in_space'],
   ['Wikipedia, exercise in space', 'https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body'],
@@ -137,5 +138,6 @@ export const INSIDE_SOURCES: [string, string][] = [
   ['Scientific American, lettuce in space', 'https://www.scientificamerican.com/article/astronauts-take-first-bites-of-lettuce-grown-in-space/'],
   ['Wikipedia, weight machine (ARED)', 'https://en.wikipedia.org/wiki/Advanced_Resistive_Exercise_Device'],
   ['Wikipedia, treadmill', 'https://en.wikipedia.org/wiki/Treadmill_with_Vibration_Isolation_Stabilization'],
+  ['NASA 3D Resources: American spacesuit, simplified', 'https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Extravehicular%20Mobility%20Unit'],
   ['Inside view: our own model, after NASA photographs. Ground: NASA Blue Marble', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/'],
 ]

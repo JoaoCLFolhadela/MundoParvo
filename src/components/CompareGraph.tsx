@@ -17,7 +17,7 @@ const TICK_GAP = 0.17;
 
 /** Short units go on each number; long ones would not fit beside the plot, so the axis title says them once */
 const SUFFIX: Partial<Record<Unit, string>> = {
-  pct: '%', pctGdp: '%', pctLand: '%', tonnes: ' t', litres: ' L', litresPerPerson: ' L', kgPerPerson: ' kg', celsius: '°', times: '×',
+  pct: '%', pctGdp: '%', pctLand: '%', tonnes: ' t', litres: ' L', litresPerPerson: ' L', litresFine: ' L', litresPerAdult: ' L', alcoholPerAdult: ' L', kgPerPerson: ' kg', kgFine: ' kg', celsius: '°', times: '×',
 };
 const SCALE_NOTE: Partial<Record<Unit, string>> = { score: ' (out of 10)', score100: ' (100 = cleanest)', km2: ' (km²)', mm: ' (mm a year)', kwh: ' (kWh)', twh: ' (TWh)' };
 const compact = new Intl.NumberFormat('en-GB', { notation: 'compact', maximumSignificantDigits: 3 });

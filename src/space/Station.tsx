@@ -5,7 +5,7 @@ import { explorer } from '../hooks/useExplorer';
 import { useSheetDrag } from '../hooks/useSheetDrag';
 import { flyIn } from './flyIn';
 import type { IssPart } from './iss';
-import { showIss } from './issViewer';
+import { showIss, type Surface } from './issViewer';
 import { onPhone } from './onPhone';
 import './ledger/ledger.css';
 import './issStation.css';
@@ -38,8 +38,9 @@ export interface Craft {
   Trends?: ComponentType<{ onClose: () => void }>;
   /** A part has been picked or tapped */
   onPart?: (part: IssPart) => void;
-  /** The model has ships docked to it that can be hidden */
-  ships?: boolean;
+  /** Stands on a world instead of floating in orbit: its surroundings, and the way down to it */
+  surface?: Surface;
+  arrive?: typeof flyIn;
   /** Its rooms: the view from within, and the parts it can be entered by */
   Inside?: ComponentType<{ part: string; onClose: () => void }>;
   rooms?: string[];
@@ -56,7 +57,7 @@ export interface StationProps {
 }
 
 export default function Station({ craft, onClose, behind, from, back }: StationProps & { craft: Craft }) {
-  const { load, Trends, onPart, Inside, rooms } = craft;
+  const { load, Trends, onPart, Inside, rooms, surface, arrive = flyIn } = craft;
   const box = useRef<HTMLDivElement>(null);
   const [flying, setFlying] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -64,7 +65,6 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
   const [parts, setParts] = useState<IssPart[]>([]);
   const [ready, setReady] = useState(false);
   const [part, setPart] = useState<IssPart | null>(null);
-  const [ships, setShips] = useState(true);
   const [failed, setFailed] = useState(false);
   // On a phone the ledger covers the whole view, so it waits to be asked for
   const [open, setOpen] = useState(() => !onPhone());
@@ -85,12 +85,12 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
   useEffect(() => {
     const view = behind.current!;
     const stage = canvas.current!;
-    const flight = flyIn(view, box.current!, stage, from());
+    const flight = arrive(view, box.current!, stage, from());
     const onFlight = (away: number) => {
       if (flight.move(away)) setFlying(away > 0.02);
     };
     try {
-      const v = showIss(stage, setPart, (p) => { setParts(p); setReady(true); }, { onFlight, onLeft: () => left.current() }, load);
+      const v = showIss(stage, setPart, (p) => { setParts(p); setReady(true); }, { onFlight, onLeft: () => left.current() }, load, surface);
       viewer.current = v;
       return () => {
         viewer.current = null;
@@ -100,10 +100,9 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
     } catch {
       view.style.visibility = 'hidden';
       queueMicrotask(() => { setFailed(true); setFlying(false); });
-      return () => { view.style.visibility = ''; };
+      return () => flight.end();
     }
-  }, [behind, from, load]);
-  useEffect(() => viewer.current?.showShips(ships), [ships]);
+  }, [behind, from, load, arrive, surface]);
   useEffect(() => viewer.current?.rest(!!room), [room]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -146,8 +145,11 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
             {enter(part) && <button className="iss-enter" onClick={enter(part)}>Look inside</button>}
           </section>
         )}
-        {!failed && ready && !part && Inside && rooms && <button className="iss-btn iss-in" onClick={() => setRoom(rooms[0])}>Go inside</button>}
-        {!failed && craft.ships && <label className="iss-ships"><input type="checkbox" checked={ships} onChange={(e) => setShips(e.target.checked)} /> Visiting ships</label>}
+        {!failed && ready && !part && Inside && rooms && (
+          <button className="iss-in" onClick={() => setRoom(rooms[0])}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 12h11M10 7.5l4.5 4.5-4.5 4.5" /></svg>Go inside
+          </button>
+        )}
       </div>
       {open && (
         <aside ref={panel} className="space-ledger" aria-label={`${craft.full} ledger`}>

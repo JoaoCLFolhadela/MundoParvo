@@ -137,13 +137,8 @@ def cabin():
         q = frame((x + s * half, (y0 + y1) / 2, (lo + hi) / 2), (-s, 0, 0))
         box((y1 - y0 + .1, hi - lo, .02), q, (.52, .46, .34) if s > 0 else (.55, .5, .4), bevel=0)
     box((2 * half, y1 - y0 + .1, .02), (x, (y0 + y1) / 2, lo), GREEN, bevel=0), box((2 * half, y1 - y0 + .1, .02), (x, (y0 + y1) / 2, hi), 'cream', bevel=0)
-    # Asleep standing: the bag is laced to the side wall
-    b = frame((x + half - .1, (y0 + y1) / 2 + .02, -.14), (-1, 0, 0))
-    soft([((0, -.62, 0), (0, .5, 0), .2, .24), ((0, .62, .0), (.2, .14, .1))], (.05, .12, .3), .01, .024, 14, faces=4400, tight=5)
-    made[-1].data.transform(b @ Matrix.Diagonal((1.25, 1, .48, 1)))
-    soft([((0, .62, .06), (.17, .11, .05))], 'cloth', .012, .02, 3, faces=900)
-    made[-1].data.transform(b)
-    box((.012, 1.1, .012), at(b, 0, -.1, .128), 'yellow', bevel=.003)
+    # Asleep standing: the bag is strapped to the side wall
+    sleeping_bag(frame((x + half - .012, (y0 + y1) / 2 + .02, -.1), (-1, 0, 0)), (.05, .14, .36), seed=1)
     # The other side: a shelf, a small computer, photographs, letters
     p = frame((x - half + .012, (y0 + y1) / 2, 0), (1, 0, 0))
     laptop(lean(at(p, .0, -.2, .15), -70), 'plan'), box((.4, .02, .26), at(p, 0, -.24, .13), 'steel', 'metal', bevel=.004)
@@ -216,17 +211,13 @@ def living():
     for k in range(4):       # spoons under a strap
         m = lean(frame((x + .1 + k * .06, y + .3, top + .034), (0, 0, 1), (0, 1, 0)), rnd.uniform(-9, 9), 'Z')
         rod(m @ Vector((0, -.09, 0)), m @ Vector((0, .05, 0)), .004, 'steel', 'metal', 8), ball(m @ Matrix.Translation((0, .07, 0)), .017, 'steel', 'metal', (1, 1.4, .35), 14)
-    # One tin and a slice of bread on the loose
-    m = Matrix.Translation((x - .1, y + .36, .12)) @ Matrix.Rotation(.7, 4, 'X') @ Matrix.Rotation(.5, 4, 'Y')
-    rod(m @ Vector((0, 0, -.022)), m @ Vector((0, 0, .022)), .05, 'steel', 'metal', 26), card(at(m, 0, 0, .0225), .066, .062, 'tin0')
-    pouch(Matrix.Translation((x + .42, y + .3, .22)) @ Matrix.Rotation(-.6, 4, 'X') @ Matrix.Rotation(1.0, 4, 'Z'), 'food7', .12, .16)
     # Onions growing in a jar, as crews have always done
     p = Vector((5.3, -1.06, -.2))
     rod(p, p + Vector((0, 0, .1)), .05, (.5, .5, .46), 'metal', 24)
     for k in range(9):
         a = 2.4 * k
         tip = p + Vector((.07 * math.cos(a), .07 * math.sin(a), .34 + .05 * math.sin(k * 3)))
-        hose([p + Vector((0, 0, .09)), p + Vector((.02 * math.cos(a), .02 * math.sin(a), .2)), tip], .006, (.09, .3, .04), sides=6)
+        hose([p + Vector((0, 0, .09)), p + Vector((.02 * math.cos(a), .02 * math.sin(a), .2)), tip], .006, (.09, .3, .04), sides=6, loose=True)
     # Left: the case that warms food, the oxygen maker, its grilles
     m = wall('left', 5.35, -.5, .13)
     box((.5, .36, .24), m, (.33, .34, .36), bevel=.03, segments=4), box((.51, .37, .012), at(m, 0, 0, .06), 'dark', bevel=.004), card(at(m, 0, .04, .1215), .24, .06, 'tag1')
@@ -249,8 +240,9 @@ def living():
     for k in range(20):
         box((.44, .006, .004), at(m, 0, -.56 + k * .059, .023), 'dark', bevel=0)
     rod(m @ Vector((-.3, .72, .05)), m @ Vector((.3, .72, .05)), .07, 'steel', 'metal', 24)
-    for s in (-1, 1):
-        hose([m @ Vector((s * .33, -.1, .02)), m @ Vector((s * .4, -.05, .24)), m @ Vector((s * .36, .05, .42)), m @ Vector((s * .3, .1, .5))], .012, 'yellow', sides=8)
+    # The bungee that holds the runner down, a belt in its middle
+    hose([m @ Vector(p) for p in ((-.33, -.1, .02), (-.35, -.04, .22), (-.26, .04, .4), (0, .08, .45), (.26, .04, .4), (.35, -.04, .22), (.33, -.1, .02))], .012, 'yellow', sides=8)
+    box((.3, .02, .07), at(m, 0, .08, .45), 'dark', bevel=.008)
     # Overhead: folded computers on arms, looms, a net with towels
     for x0, y0, turn, pic in ((4.4, .62, 30, 'page1'), (5.2, -.7, -25, 'cam1')):
         m = Matrix.Translation((x0, y0, .7)) @ Matrix.Rotation(math.radians(turn), 4, 'Z') @ Matrix.Rotation(math.radians(160), 4, 'Y')
@@ -383,12 +375,13 @@ def ball_():
     for x, t, name in ((12.45, .55, 'list0'), (12.4, 2.6, 'badge1'), (11.9, 1.0, 'badge3'), (11.95, 2.1, 'list3'), (12.35, -.75, 'badge0')):
         card(on_ball(x, t, .02), .17, .22 if name[0] == 'l' else .17, name)
     bag((.34, .3, .2), on_ball(11.7, -1.15, .1), 'cloth'), bag((.3, .3, .18), on_ball(11.75, 4.35, .1), (.03, .12, .42), straps=False)
-    duct([(9.3, .8, -.98), (10.0, .82, -.9), (10.25, .5, -.35), (10.35, .22, -.1), (10.8, .2, -.12), (11.5, .28, -.2), (12.2, .3, -.16), (12.8, .2, -.12), (13.2, .2, -.12)], .058, (.6, .6, .57), 24, clips=(1, 5))
+    duct([(9.72, .97, .46), (9.84, .87, .52), (10.08, .66, .5), (10.36, .36, .28), (10.75, .25, .02), (11.5, .28, -.2), (12.2, .3, -.16), (12.8, .2, -.12), (13.2, .2, -.12)], .058, (.6, .6, .57), 24, clips=(2, 5))
+    ring(wall('left', 9.73, .47, .012), .075, .014, 'steel', sides=28)
 
 
 def build():
     floor_and_ceiling(), walls(), cabin(), aft_wall(), living(), workshop(), command_post(), ball_()
 
 
-LOOKS = {'a': ((5.4, 0, .15), (0, 0, -.1)), 'b': ((6.4, 0, .15), (11, 0, -.1)), 'c': ((9.0, 0, .15), (11, 0, -.15)), 'd': ((2.7, .7, .15), (2.7, 3, .1)), 'e': ((11.2, 0, .1), (13, 0, -.1)), 'f': ((5.6, .5, .2), (4.4, -1.2, -.3)), 'h': ((8.6, .1, .2), (7.5, .1, -1.1)), 'g': ((3.0, -.3, .2), (4.7, 1.2, -.1))}
+LOOKS = {'i': ((2.5, 1.5, .3), (3.2, 1.7, .0)), 'j': ((9.2, 0, .15), (10.6, .3, 0)), 'a': ((5.4, 0, .15), (0, 0, -.1)), 'b': ((6.4, 0, .15), (11, 0, -.1)), 'c': ((9.0, 0, .15), (11, 0, -.15)), 'd': ((2.7, .7, .15), (2.7, 3, .1)), 'e': ((11.2, 0, .1), (13, 0, -.1)), 'f': ((5.6, .5, .2), (4.4, -1.2, -.3)), 'h': ((8.6, .1, .2), (7.5, .1, -1.1)), 'g': ((3.0, -.3, .2), (4.7, 1.2, -.1))}
 OPTIONS = {'size': 2048}

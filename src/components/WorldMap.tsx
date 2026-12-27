@@ -3,7 +3,7 @@ import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
-import { feature, mesh } from 'topojson-client';
+import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
@@ -27,6 +27,7 @@ import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compar
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
 import { loadZones, zoneTint, type TimeZone } from '../data/timezones';
+import { ledgerSpot, type LedgerSpot } from '../data/ledgerSpot';
 import { isTrivia, layerKey, type View, viewFor, viewsOf, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
@@ -197,10 +198,13 @@ const NIGHT_SEA = '#070b16';
 const NIGHT_LAND = '#151e31';
 /** Nations without a ledger yet stay blank, like unpainted land on an old chart. */
 const UNCHARTED = '#efe8da';
+/** A country that only shows its border (and a wash on hover) over a picture layer */
+const SEE_THROUGH = 'transparent';
 
 interface Props {
   selectedId: string | null;
-  onSelect: (id: string, name: string) => void;
+  /** `spot` is where the ledger has what the map is showing */
+  onSelect: (id: string, name: string, spot?: LedgerSpot) => void;
   /** Closes the ledger */
   onClose: () => void;
   /** A country asked for by name: the camera goes there, then it is treated as if pressed */
@@ -215,7 +219,7 @@ interface Props {
 type Hover = { id: string; name: string; x: number; y: number };
 
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
-function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onClose }: { opens?: boolean; onClose?: () => void; hover: Hover; mode: MapMode['id']; layer: string; second?: { mode: MapMode['id']; layer: string }; says?: PairPoint; faith?: Record<Faith, number> }) {
+function GlanceCard({ hover, mode, layer, second, says, faith, onClose }: { onClose?: () => void; hover: Hover; mode: MapMode['id']; layer: string; second?: { mode: MapMode['id']; layer: string }; says?: PairPoint; faith?: Record<Faith, number> }) {
   const data = useIndicators();
   const money = useMoney();
   const profile = countries[hover.id];
@@ -311,7 +315,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
           {gdp && <><dt>GDP per capita</dt><dd>{text('gdpPerCapita', gdp.value, 'eur')}</dd></>}
         </dl>
       )}
-      {profile && opens && <em className="glance-cta">Click to open the ledger</em>}
+      {profile && !onClose && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
 }
@@ -352,7 +356,7 @@ interface Comparing {
 
 /** A layer's name in the compare chips. */
 const layerName = (id: MapMode['id'], view: View) =>
-  `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? ' per capita' : ''}`;
+  `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? (id === 'wine' || id === 'spirits' ? ' per adult' : ' per capita') : ''}`;
 
 function MapModes({ mode, onMode, pick, view, pins, compare }: {
   mode: MapMode['id'];
@@ -596,6 +600,9 @@ function LayerList({ label, role = 'radiogroup', children }: { label: string; ro
   );
 }
 
+/** Each category's engraved seal, resting and open (red), by the category's icon name */
+const SEAL_ART = import.meta.glob<string>('../assets/layers/*.webp', { eager: true, import: 'default' });
+
 /** The seals along the foot of the map, one per category, and the list that rises from the open one. */
 function LayerDock({ ref, cats, open, onOpen, current, catState, count, children }: {
   ref: RefObject<HTMLDivElement | null>;
@@ -645,7 +652,11 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, count, children
             className={catState(c.id, open?.id ?? current.category)}
             {...hover.seal(c.id)}
           >
-            <span className="dock-seal"><LayerIcon id={c.icon} />{count(c.id)}</span>
+            <span className="dock-seal">
+              <img src={SEAL_ART[`../assets/layers/${c.icon}.webp`]} alt="" draggable={false} />
+              <img className="lit" src={SEAL_ART[`../assets/layers/${c.icon}-open.webp`]} alt="" draggable={false} />
+              {count(c.id)}
+            </span>
             <span className="cat-label">{c.short ?? c.label}</span>
           </button>
         ))}
@@ -777,9 +788,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
   // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
   const [graph, setGraph] = useState(() => window.innerWidth >= 700);
-  /** The ledger opens from the Land maps only. On every other layer a click or tap just shows the glance card. */
-  const ledgerOpens = !compareOn && MAP_MODES.find((m) => m.id === mode)?.category === 'land';
-  /** The country picked on such a layer, outlined on the map and lit on the graph; `card` while its card is up */
+  /** A country picked from the comparison graph, outlined on the map and lit on the graph; `card` while its card is up */
   const [picked, setPicked] = useState<(Hover & { card: boolean }) | null>(null);
   const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
@@ -897,7 +906,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, antarctica, path, graticule, outline, projection, borders } = useMemo(() => {
+  const { features, paths, antarctica, path, graticule, outline, projection } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
@@ -912,8 +921,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
       graticule: p(GRATICULE) ?? '',
-      // Every border as one path, redrawn above the density picture so nations stay readable under the ink
-      borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
       projection,
     };
@@ -1036,7 +1043,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const onBack = useCallback(() => setNightSheet((s) => s && 'lifting'), []);
 
   /** Flies the camera to a country and returns the point on screen where it lands */
-  const flyTo = useCallback((id: string, ledger: boolean) => {
+  const flyTo = useCallback((id: string) => {
     if (!svgRef.current || !zoomRef.current) return null;
     const f = features.find((x) => String(x.id) === id);
     // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
@@ -1058,15 +1065,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
-    const screenX = narrow || !ledger ? rect.width / 2 : (rect.width - 554) / 2;
+    const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
     // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
-    const screenY = narrow ? rect.height * (south ? 0.34 : ledger ? 0.16 : 0.4) : rect.height * (south ? 0.8 : 0.5);
+    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-    // The card hangs below this point: a little under the middle, so it leaves the country in sight
-    return { x: rect.left + screenX, y: rect.top + screenY + 45 };
+    return true;
   }, [features, path, projection, narrow]);
 
   /** Back from the black hole: the camera starts right on top of the place and draws back */
@@ -1089,7 +1095,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, [thrownOver]);
 
   useEffect(() => {
-    if (selectedId) flyTo(selectedId, true);
+    if (selectedId) flyTo(selectedId);
   }, [selectedId, flyTo]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
@@ -1288,26 +1294,23 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     [mode, energy, projection],
   );
 
-  const marked = !ledgerOpens && picked ? picked.id : selectedId;
+  const marked = selectedId ?? picked?.id ?? null;
   const selectedIndex = features.findIndex((f) => String(f.id) === marked);
   const selectedPath = marked === ANTARCTICA_ID ? antarctica : paths[selectedIndex];
   const seaZones = useSeaZones(selectedId !== null);
   const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
-  const onPickRef = useRef<(id: string, name: string, x: number, y: number) => void>(() => {});
+  const onPickRef = useRef<(id: string, name: string) => void>(() => {});
   useEffect(() => {
-    onPickRef.current = (id, name, x, y) => {
-      if (ledgerOpens) return onSelect(id, name);
-      // A ledger left open from a Land map would now show a different country from the card
-      if (selectedId) onClose();
-      setPicked({ id, name, x, y, card: true });
+    onPickRef.current = (id, name) => {
+      setPicked(null);
+      // The ledger opens on what the map is showing, where it has it (comparing: the first of the two)
+      onSelect(id, name, ledgerSpot(mode, layer));
     };
-  }, [ledgerOpens, selectedId, onSelect, onClose]);
-  const ledgerOpensRef = useRef(ledgerOpens);
+  }, [mode, layer, onSelect]);
   const flyRef = useRef(flyTo);
   useEffect(() => {
-    ledgerOpensRef.current = ledgerOpens;
     flyRef.current = flyTo;
   });
   /** Puts away whatever pin card is up, so none is left over something else */
@@ -1335,8 +1338,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   useEffect(() => {
     if (!find) return;
     closeCards();
-    const at = flyRef.current(find.id, ledgerOpensRef.current);
-    if (at) onPickRef.current(find.id, find.name, at.x, at.y);
+    if (flyRef.current(find.id)) onPickRef.current(find.id, find.name);
   }, [find, closeCards]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1370,18 +1372,19 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     setSpot(null);
     setWar(null);
     const c = countryAt(e);
-    if (c) onPickRef.current(c.id, c.name, e.clientX, e.clientY);
+    if (c) onPickRef.current(c.id, c.name);
   }, []);
 
   const fills = useMemo(
     () => features.map((f) => {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
-      if (density) return DENSITY_LAND;
+      // The picture layers lie under the countries, which only draw their borders over it
+      if (density || starsMode) return SEE_THROUGH;
       if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
-      if (zonesMode || starsMode) return DENSITY_LAND;
+      if (zonesMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
@@ -1410,8 +1413,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
             <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            {/* A picture of the whole land goes under the countries, so their own borders are drawn over it
+                once: a second copy of every border as one huge path made zooming lag */}
+            {(density || starsMode) && <g className="under-land" fill={DENSITY_LAND} pointerEvents="none">{paths.map((d, i) => <path key={i} d={d} />)}</g>}
+            {density && <PictureLayer name="density" tiles={tiles} />}
+            {starsMode && <StarsLayer />}
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
             {night && <PictureLayer name="night" tiles={tiles} />}
             {nightSheet && (
               <g className={`night-sheet ${nightSheet}`} pointerEvents="none" onAnimationEnd={() => setNightSheet(null)}>
@@ -1424,7 +1431,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
               </g>
             )}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
-            {starsMode && <StarsLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedPath && (
               <>
@@ -1446,7 +1452,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
                   // on a phone, with no hover, a tap shows the war's card
                   if (!narrow) {
                     const under = document.elementsFromPoint(x, y).find((el) => (el as SVGElement).dataset?.id) as SVGElement | undefined;
-                    if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? '', x, y); }
+                    if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? ''); }
                     return;
                   }
                   setSpot(null); setRoad(null); setCentre(null); setWar({ c, x, y, pinned: true });
@@ -1526,7 +1532,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       )}
       {(() => {
         // The card under the pointer, or else the one a tap pinned (never over the phone's graph)
-        const at = !narrow && hover ? hover : !ledgerOpens && picked?.card && !(narrow && graph && pair) ? picked : null;
+        const at = !narrow && hover ? hover : picked?.card && !(narrow && graph && pair) ? picked : null;
         if (!at || beltCard || site || spot || road || war || (god && centreOn && centre)) return null;
         return (
           <GlanceCard
@@ -1537,7 +1543,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             second={second && secondLayer ? { mode: second, layer: secondLayer } : undefined}
             says={pair?.byIso[NUMERIC_TO_ISO3[at.id]]}
             faith={religion?.countries[NUMERIC_TO_ISO3[at.id]]}
-            opens={ledgerOpens}
             onClose={at === picked ? () => setPicked({ ...picked, card: false }) : undefined}
           />
         );
@@ -1627,7 +1632,8 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
         const charted = id in countries;
         const selected = id === selectedId;
         const base = fills[i];
-        const fill = selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
+        const clear = base === SEE_THROUGH;
+        const fill = clear ? base : selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
         return (
           <path
             key={id + f.properties.name}
@@ -1636,7 +1642,7 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
             data-name={f.properties.name}
             className={`country${charted ? ' charted' : ''}${selected ? ' selected' : ''}`}
             fill={fill}
-            style={{ '--hover': !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
+            style={{ '--hover': clear ? 'rgba(255, 250, 235, 0.3)' : !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
           />
         );
       })}
@@ -1644,22 +1650,17 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
   );
 });
 
-/** The stargazing picture (scripts/fetch-stars.mjs), laid over the countries like the density one. */
-const StarsLayer = memo(function StarsLayer({ borders }: { borders: string }) {
-  return (
-    <g pointerEvents="none">
-      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} />
-      <path d={borders} className="density-borders" />
-    </g>
-  );
+/** The stargazing picture (scripts/fetch-stars.mjs), laid on the land like the density one. */
+const StarsLayer = memo(function StarsLayer() {
+  return <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" />;
 });
 
 /**
  * A picture layer: where people live (`npm run density`) or the night lights (`npm run night`), made
- * ahead of time in this map's projection and frame, so it lies exactly over the countries. It ignores
+ * ahead of time in this map's projection and frame, so it lies exactly on the countries. It ignores
  * the pointer, so hovering and clicking nations still work.
  */
-const PictureLayer = memo(function PictureLayer({ name, borders, tiles }: { name: 'density' | 'night'; borders?: string; tiles: string }) {
+const PictureLayer = memo(function PictureLayer({ name, tiles }: { name: 'density' | 'night'; tiles: string }) {
   const dir = `${import.meta.env.BASE_URL}${name}/`;
   const tw = WIDTH / TILE_COLS;
   const th = HEIGHT / TILE_ROWS;
@@ -1672,7 +1673,6 @@ const PictureLayer = memo(function PictureLayer({ name, borders, tiles }: { name
         const [c, r] = key.split('-').map(Number);
         return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
       })}
-      {borders && <path d={borders} className="density-borders" />}
     </g>
   );
 });
