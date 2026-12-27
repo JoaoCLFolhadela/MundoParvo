@@ -8,6 +8,7 @@ import { SettingsWindow } from './components/SettingsWindow';
 import { RankMedal } from './components/RankMedal';
 import { RankWindow } from './components/RankWindow';
 import { RankToast } from './components/RankToast';
+import { MissingToast } from './components/Catch';
 import { BadgeToast } from './components/BadgeToast';
 import { FirstPoints } from './components/FirstPoints';
 import { IntroWindow } from './components/IntroWindow';
@@ -180,6 +181,7 @@ export default function App() {
           <TrendsWindow iso3={profile.iso3} name={profile.name} start={trendsOn} onClose={() => setTrendsOpen(false)} />
         )}
         <div className="toasts">
+          <MissingToast />
           <RankToast index={rankIndex} hidden={rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
           <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
           <BadgeToast hidden={rankOpen !== null} onOpen={() => setRankOpen('badges')} />

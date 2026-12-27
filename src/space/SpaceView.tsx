@@ -14,6 +14,7 @@ import { makeLight } from './light';
 import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
+import { Catch } from '../components/Catch';
 import { explorer } from '../hooks/useExplorer';
 import { POINTS } from '../data/ranks';
 import { THING_IDS, WORLD_IDS } from '../data/spaceFinds';
@@ -839,17 +840,17 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           <button onClick={() => flight.step(1)} aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden><path d="M3 8h10" /></svg></button>
         </nav>
       </div>
-      {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
-      {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
+      {swallowed && <Catch onFail={() => onThrown(HOME)}><Suspense><Swallowed onOut={onThrown} /></Suspense></Catch>}
+      {eclipse && <Catch onFail={() => flight.wake()}><Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense></Catch>}
     </div>
-    {burning && <Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense>}
-    {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
+    {burning && <Catch onFail={() => { throwBack(); cooled(); }}><Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense></Catch>}
+    {ledger && <Catch onFail={closeLedger}><Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense></Catch>}
     {station && (
-      <Suspense>
+      <Catch onFail={leaveStation}><Suspense>
         {station === 'iss'
           ? <IssStation onClose={leaveStation} behind={root} from={stationSpot} back="Back to Earth" />
           : <CraftStation id={station} onClose={leaveStation} behind={root} from={stationSpot} back={station === 'hubble' || station === 'webb' ? 'Back to Earth' : 'Back'} />}
-      </Suspense>
+      </Suspense></Catch>
     )}
     </>
   );

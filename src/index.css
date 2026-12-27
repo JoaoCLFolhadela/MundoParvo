@@ -1856,6 +1856,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-toast-slot:empty { display: none; }
 .rank-toast { pointer-events: auto; display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.6rem; text-align: left; color: var(--ink); background: linear-gradient(180deg, #fbf3dd, var(--parchment)); border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: 0 0 0 2px var(--wood), 0 8px 22px rgba(0,0,0,0.55), 0 0 18px rgba(243,210,122,0.45); animation: drop 260ms ease-out; }
 .rank-toast .medal { font-size: 60px; margin: -4px 0; }
+/* A part of the atlas failed to load (Catch.tsx) */
+.rank-toast.missing { padding-left: 1.2rem; text-align: center; }
+.rank-toast.missing strong { text-decoration: underline; text-underline-offset: 3px; }
+.lost { height: 100%; display: grid; place-items: center; }
+/* Two fingers move a zoomed page, wherever they are (lockPage.ts) */
+.page-zoomed * { touch-action: auto !important; }
 /* A newcomer's first points: the same banner, with a sentence under the sum */
 .rank-toast.first-points { max-width: min(23rem, calc(100% - 24px)); }
 .rank-toast.first-points strong { white-space: normal; }
