@@ -14,6 +14,8 @@ import neptune from './maps/neptune.webp';
 import neptuneSmall from './maps/far/neptune.webp';
 import saturn from './maps/saturn.webp';
 import saturnSmall from './maps/far/saturn.webp';
+import sun from './maps/sun.webp';
+import sunSmall from './maps/far/sun.webp';
 import titan from './maps/titan.webp';
 import triton from './maps/triton.webp';
 import uranus from './maps/uranus.webp';
@@ -45,6 +47,8 @@ export interface Look {
   rings?: 'saturn' | 'uranus';
   /** All cloud, so it darkens softly towards the edge and has no hard shadow line */
   cloudy?: boolean;
+  /** Gives its own light: no night side */
+  glows?: boolean;
 }
 
 export interface Moon extends Card, Look {
@@ -80,6 +84,15 @@ export interface World extends Look {
 const card = (id: string, name: string, about: string, facts: Facts, full = name): Card => ({ id, name, full, about, facts });
 
 export const WORLDS: Record<string, World> = {
+  // Not a planet, but gone to in the same way. It spins once in 25.4 days at its middle
+  sun: {
+    map: sun, small: sunSmall, colour: '#f0a020', glows: true, r: 0.3, lean: 7.25, hours: 609, face: 0, line: 'Our star, up close', moons: [], sites: [],
+    probes: [
+      { ...card('parker', 'Parker Solar Probe', 'Flies closer to the Sun than anything before it, through its outer air.', [['From', 'United States'], ['Launched', '2018']]), far: 1.55, start: 1.2 },
+      { ...card('solarorbiter', 'Solar Orbiter', 'Takes the closest pictures of the Sun, and looks at its poles.', [['From', 'Europe and United States'], ['Launched', '2020']]), far: 2.3, start: 3.9 },
+      { ...card('soho', 'SOHO', 'Has watched the Sun without a break from a spot between it and us, and found thousands of comets on the way.', [['From', 'Europe and United States'], ['Launched', '1995']]), far: 3.1, start: 5.6 },
+    ],
+  },
   mercury: {
     map: mercury, small: mercurySmall, colour: '#a39a8d', r: 0.25, lean: 0, hours: 1407.6, face: 0, line: 'No air, no moons, many craters', moons: [], sites: [],
     probes: [

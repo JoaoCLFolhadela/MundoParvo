@@ -12,6 +12,10 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 - The windows and banners opened from space (rank, quiz, settings, sources, God mode offer) are the app's own, recoloured by `menus.css` under `.app.in-space`: a new one, or a new hard-coded colour in them, needs its line there. Medals, badges and the progress bar keep their Earth colours.
 - Everything must keep feeling like one long zoom out. Sizes and distances are squeezed; directions and proportions follow the real ones.
 
+## The Sun
+
+`WORLDS.sun` in `bodies.ts` makes it a world with no moons: pressed in the Solar System it is gone to like a planet, and has its ledger (`ledger/worlds/sun.ts`, tiles of its own, no habitability). Zooming on at its closest (a new zoom, or the zoom in button) is `Icarus.tsx` (`flight.burn`), which throws one back out and counts as a secret badge; its painting is still to come.
+
 ## Spacecraft up close
 
 `Station.tsx` is the shared view: a 3D model in the sky (`issViewer.ts`, `flyIn.ts`) with its ledger beside it, on phones behind a button. The ISS (`IssStation.tsx`) and, from `CraftStation.tsx`, Hubble, Webb, Voyager 1 and Juno (a short ledger each: overview and Journey) use it; their ids are in `stations.ts`, and pressing one opens it. Their models are NASA's, slimmed by `scripts/slim-craft.sh` into `public/space/` and fetched only when visited (`craftModel.ts`). Webb is a probe of the Earth, seen with the Moon, always on the side away from the Sun.

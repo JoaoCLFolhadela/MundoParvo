@@ -47,10 +47,12 @@ export interface WorldLedger {
   hero: Photo;
   /** One a day, in turn */
   facts: string[];
-  /** Rows under the six tiles of the overview. The tiles come from `planets.ts` */
+  /** The overview's tiles, for what is no planet. A planet's come from `planets.ts` */
+  tiles?: [label: string, value: string][];
+  /** Rows under the tiles of the overview */
   about: [label: string, value: string][];
   /** How long a person would last outside without a suit, and why: one or two sentences (Life tab) */
-  unprotected: string;
+  unprotected?: string;
   /** Life shows `lifeIntro`, this world's score from `habitability.ts`, then its blocks */
   tabs: Record<TabId, Block[]> & { life: Block[] };
   lifeIntro: string;

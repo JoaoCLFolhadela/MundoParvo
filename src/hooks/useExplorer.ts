@@ -27,7 +27,7 @@ export interface ExplorerState {
   best: number;
   /** Has zoomed all the way out into space, to the oldest light */
   space: boolean;
-  /** What has been found out there, as "view:3", "world:mars", "thing:sun", "tab:mars:life", "fall" or "ending" */
+  /** What has been found out there, as "view:3", "world:mars", "thing:sun", "tab:mars:life", "fall", "icarus" or "ending" */
   found: string[];
   /** No longer written: the first perfect and blank rounds, from before they were counted */
   feats: Record<string, number>;

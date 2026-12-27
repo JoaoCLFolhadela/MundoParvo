@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Curve } from './Blocks';
 import { Ranking } from './Life';
 import { FIGURES, TILES } from './planets';
+import { CONTENDERS } from './habitability';
 import type { Block, WorldLedger } from './types';
 
 const num = (v: number) => v.toLocaleString('en-GB');
@@ -34,13 +35,13 @@ function Ranks({ id }: { id: string }) {
 /** Where a planet's charts and comparisons live, as a country's do in its trends window */
 export function PlanetWindow({ world, onClose }: { world: WorldLedger; onClose: () => void }) {
   const curves = Object.values(world.tabs).flat().filter((b): b is Extract<Block, { type: 'curve' }> => b.type === 'curve');
-  const views = [...(FIGURES.some((p) => p.id === world.id) ? ['Planet ranks'] : []), 'Habitability', ...(curves.length ? ['Trends'] : [])];
+  const views = [...(FIGURES.some((p) => p.id === world.id) ? ['Planet ranks'] : []), ...(CONTENDERS.some((c) => c.id === world.id) ? ['Habitability'] : []), ...(curves.length ? ['Trends'] : [])];
   const [view, setView] = useState(views[0]);
   return createPortal(
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="trends-window sl-window" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`Trends and ranks of ${world.name}`}>
+      <div className="trends-window sl-window" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`${views.length > 1 ? 'Trends and ranks' : 'Trends'} of ${world.name}`}>
         <button className="sl-close" onClick={onClose} aria-label="Close">×</button>
-        <header className="window-head"><h2>{world.name}: trends &amp; ranks</h2></header>
+        <header className="window-head"><h2>{world.name}: {views.length > 1 ? 'trends & ranks' : 'trends'}</h2></header>
         <nav className="sl-tabs">
           {views.map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
         </nav>

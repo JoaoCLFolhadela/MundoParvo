@@ -7,9 +7,13 @@ const ART = import.meta.glob<string>('../assets/badges/*.webp', { eager: true, i
 export function BadgeMedal({ badge }: { badge: Badge }) {
   const got = badge.level > 0;
   if (!got && badge.secret) return <span className="badge-medal secret" aria-hidden><b>?</b></span>;
+  const art = ART[`../assets/badges/${badge.art}.webp`];
   return (
-    <span className={`badge-medal${got ? '' : ' unearned'}${badge.art.endsWith('-6') ? ' crowned' : ''}`} aria-hidden>
-      <img src={ART[`../assets/badges/${badge.art}.webp`]} alt="" draggable={false} />
+    <span className={`badge-medal${art ? '' : ' unpainted'}${got ? '' : ' unearned'}${badge.art.endsWith('-6') ? ' crowned' : ''}`} aria-hidden>
+      {art ? <img src={art} alt="" draggable={false} /> : (
+        // Stands in until the painting is made: a falling feather
+        <svg viewBox="0 0 24 24"><path d="M5 20C7 12 11 6 20 3c0 9-5 14-12 14M4 22l9-12" /></svg>
+      )}
     </span>
   );
 }

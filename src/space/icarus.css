@@ -1,0 +1,17 @@
+/* Too close to the Sun (Icarus.tsx): over everything, the ledger too */
+.space-icarus { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; overflow: hidden; border: 0; padding: 0; cursor: pointer; touch-action: none; background: radial-gradient(circle, rgba(255,236,180,0.96), rgba(255,150,30,0.85) 45%, rgba(120,30,0,0.9)); animation: icarus-glow 1.2s ease-in both; }
+.icarus-wax, .icarus-feathers { position: absolute; inset: 0; pointer-events: none; }
+.icarus-wax i { position: absolute; top: 0; width: 14px; margin-left: -7px; border-radius: 0 0 9px 9px; background: linear-gradient(180deg, #e9c46a, #f6e2a8); box-shadow: inset -3px 0 4px rgba(120,70,0,0.35); transform-origin: top; animation: icarus-drip 3.4s cubic-bezier(0.5,0,0.7,1) both; }
+.space-icarus svg { position: absolute; top: -60px; width: 26px; height: 72px; animation: icarus-fall 3s linear both; }
+.space-icarus .vane { fill: #fbf3df; }
+.space-icarus .quill { fill: none; stroke: #8a6a3a; stroke-width: 0.8; }
+.icarus-words { position: relative; max-width: 90vw; padding: 0.6rem 1rem; font-family: var(--display); font-size: clamp(1.2rem, 5vw, 2rem); letter-spacing: 0.06em; color: #3a1400; background: rgba(255,244,214,0.9); border: 1px solid #8a5a14; border-radius: 4px; animation: icarus-say 0.6s 1.4s both; }
+@keyframes icarus-glow { from { opacity: 0; } }
+@keyframes icarus-drip { from { transform: scaleY(0); } }
+@keyframes icarus-fall { 25% { transform: translate(22px, 28vh) rotate(38deg); } 50% { transform: translate(-18px, 58vh) rotate(-32deg); } 75% { transform: translate(16px, 88vh) rotate(30deg); } to { transform: translate(0, 118vh) rotate(-10deg); } }
+@keyframes icarus-say { from { opacity: 0; transform: translateY(10px); } }
+/* Calm: the glow and the words only */
+@media (prefers-reduced-motion: reduce) {
+  .icarus-wax, .icarus-feathers { display: none; }
+  .icarus-words { animation: none; }
+}

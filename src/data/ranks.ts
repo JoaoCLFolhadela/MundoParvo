@@ -7,7 +7,7 @@ import { MODULE_IDS, SPACE_LAYERS, SPACE_TABS, THING_IDS, VIEWS, WORLD_IDS } fro
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
  * Facts of the day take only a tap, so they are a small hidden bonus, plus a little for each day one is read.
  */
-export const POINTS = { country: 20, tab: 16, layer: 10, fact: 8, day: 10, pin: 1, miss: 1, view: 20, world: 20, thing: 10, module: 5, fall: 50, ending: 300 };
+export const POINTS = { country: 20, tab: 16, layer: 10, fact: 8, day: 10, pin: 1, miss: 1, view: 20, world: 20, thing: 10, module: 5, fall: 50, icarus: 50, ending: 300 };
 /** What a quiz answer is worth: easy, medium, hard */
 export const WORTH = [5, 10, 20] as const;
 /** Answers won before questions had levels were all worth this, and still are */
@@ -93,6 +93,7 @@ export function standing(p: Progress) {
     tabs: among('tab', SPACE_TABS),
     modules: among('module', MODULE_IDS),
     fall: found.has('fall'),
+    icarus: found.has('icarus'),
     ending: found.has('ending'),
   };
   const points =
@@ -105,8 +106,9 @@ export function standing(p: Progress) {
     space.things.have * POINTS.thing +
     space.tabs.have * POINTS.tab +
     space.modules.have * POINTS.module +
-    // Bonuses too, like pins: the ending and the black hole are not needed to fill the map of things
+    // Bonuses too, like pins: the ending, the black hole and Icarus are not needed to fill the map of things
     (space.fall ? POINTS.fall : 0) +
+    (space.icarus ? POINTS.icarus : 0) +
     (space.ending ? POINTS.ending : 0) +
     p.factDays.length * POINTS.day +
     p.correct.reduce((sum, id) => sum + (p.worth[id] ?? FLAT), 0) +

@@ -14,7 +14,7 @@ void main() { at = corner * reach; gl_Position = vec4((centre + at * 1.) / half_
 const FRAGMENT = `
 precision highp float;
 uniform sampler2D map;
-uniform float radius, shown, mapped, cloudy, rings, bare;
+uniform float radius, shown, mapped, cloudy, rings, bare, glows, pale;
 uniform vec3 colour, air, east, side, pole;   // the ball's own directions: longitude 0, longitude 90 east, north
 uniform vec3 light;   // where the sunlight comes from: right, up, towards us
 varying vec2 at;
@@ -58,7 +58,8 @@ void main() {
     float sun = dot(n, light);
     float lit = mix(smoothstep(-.06, .55, sun), smoothstep(-.35, .8, sun), cloudy);
     // Night is kept faintly visible, so there is something to look at on that side too
-    skin *= .09 + 1.05 * lit;
+    // The Sun lights itself: only dimmer and redder towards its edge
+    if (glows < .5) skin *= .09 + 1.05 * lit;
     skin *= mix(1., .5 + .5 * pow(n.z, .45), cloudy);
     if (rings > .5 && rings < 1.5) {
       // The rings' shadow on the clouds
@@ -67,6 +68,11 @@ void main() {
       if (s > 0.) skin *= 1. - .6 * ringAt(length(n + light * s), .02);
     }
     skin += air * pow(1. - n.z, 3.) * .55 * smoothstep(-.3, .6, sun);
+    if (glows > .5) {
+      skin = skin * vec3(1.25, 1.2, 1.05) * mix(vec3(.62, .42, .3), vec3(1.), pow(n.z, .5));
+      // From far off it is the same pale disc as among the planets
+      skin = mix(skin, vec3(1., .953, .839), pale);
+    }
     c = vec4(skin, 1.) * ball;
   }
   // A thin veil of air just outside the edge
@@ -104,6 +110,8 @@ export interface Shape {
   pole: Triple;
   /** Where the sunlight comes from, if not from the usual place for a close look */
   light?: Triple;
+  /** For the Sun: how much it has turned into a plain bright disc, 0–1 */
+  pale?: number;
 }
 
 /** Up close the Sun always stands over our left shoulder */
@@ -135,7 +143,7 @@ export function makeBalls(canvas: HTMLCanvasElement) {
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const u = Object.fromEntries(['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'colour', 'air', 'east', 'side', 'pole', 'light'].map((n) => [n, gl.getUniformLocation(program, n)]));
+  const u = Object.fromEntries(['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'glows', 'pale', 'colour', 'air', 'east', 'side', 'pole', 'light'].map((n) => [n, gl.getUniformLocation(program, n)]));
 
   /** Maps by address: asked for, then here, then faded in */
   const maps = new Map<string, { sizes: WebGLTexture[]; since: number }>();
@@ -215,6 +223,8 @@ export function makeBalls(canvas: HTMLCanvasElement) {
         gl.uniform1f(u.mapped, mapped);
         gl.uniform1f(u.cloudy, s.look.cloudy ? 1 : 0);
         gl.uniform1f(u.bare, s.look.map ? 0 : 1);
+        gl.uniform1f(u.glows, s.look.glows ? 1 : 0);
+        gl.uniform1f(u.pale, s.pale ?? 0);
         gl.uniform1f(u.rings, s.look.rings === 'saturn' ? 1 : s.look.rings ? 2 : 0);
         gl.uniform3fv(u.colour, rgb(s.look.colour));
         gl.uniform3fv(u.air, s.look.air ?? [0, 0, 0]);
