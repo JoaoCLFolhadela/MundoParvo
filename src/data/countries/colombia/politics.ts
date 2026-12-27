@@ -1,0 +1,72 @@
+import type { Politics, Leader } from '../../types';
+// Portrait from Wikimedia Commons
+import delaespriella from './portraits/delaespriella.jpg';
+
+const PRESIDENT: Omit<Leader, 'title'> = { name: 'Abelardo de la Espriella', since: '7 August 2026', portrait: delaespriella, portraitCredit: 'CREDIT_delaespriella', bio: 'Born in Bogotá in 1978 and raised in Montería, he is a lawyer and businessman who had held no elected office. He founded the Defenders of the Homeland movement and narrowly won the June 2026 runoff.', wiki: 'https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella' };
+
+export const politics: Politics = {
+system: 'Presidential republic',
+systemDefinition: 'The President is elected by the people for one four-year term and is both head of state and head of government. Congress has two houses, the Senate and the Chamber of Representatives. Departments and cities elect their own governors and mayors.',
+headOfState: { title: 'President', ...PRESIDENT },
+headOfGovernment: { title: 'President', party: 'Defenders of the Homeland', ...PRESIDENT },
+power: { holders: [
+{ name: 'President', role: 'Heads state and government', detail: 'Appoints ministers, commands the armed forces and may not be re-elected.' },
+{ name: 'Congress', role: 'Makes the laws', detail: 'No party has a majority, so governments build coalitions.' },
+{ name: 'Constitutional Court', role: 'Guards the constitution', detail: 'Its rulings have shaped rights on abortion, marriage and drugs.' },
+{ name: 'Governors and mayors', role: 'Run departments and cities', detail: 'The mayors of Bogotá and Medellín are national figures.' },
+{ name: 'Banco de la República', role: 'Sets interest rates', detail: 'Independent of the government under the constitution.' },
+], source: { name: 'Constitution of Colombia (1991)', url: 'https://en.wikipedia.org/wiki/Constitution_of_Colombia' } },
+parliament: { name: 'Chamber of Representatives', seats: 183, lastElection: 'March 2026', nextElection: 'March 2030',
+source: { name: 'Wikipedia: Congress of Colombia, current seats', url: 'https://en.wikipedia.org/wiki/Congress_of_Colombia' },
+parties: [
+{ short: 'PH', spectrum: -2, name: 'Historic Pact', seats: 43, color: '#8b2f8f', ideology: 'Left: the movement of former president Petro, main opposition' },
+{ short: 'MAIS', spectrum: -1, name: 'Indigenous and Social Alternative Movement', seats: 1, color: '#c95f2e', ideology: 'Indigenous rights' },
+{ short: 'Verde', spectrum: -1, name: 'Green Alliance', seats: 7, color: '#3d9b35', ideology: 'Centre-left and environment' },
+{ short: 'Afro', spectrum: 0, name: 'Afro-Colombian seats', seats: 2, color: '#7a5a3a', ideology: 'Reserved for Afro-Colombian communities' },
+{ short: 'Raizal', spectrum: 0, name: 'Raizal seat', seats: 1, color: '#2a9d8f', ideology: 'Reserved for the islanders of San Andrés and Providencia' },
+{ short: 'Víct', spectrum: 0, name: 'Conflict victims’ seats, independent', seats: 5, color: '#b8b0a0', ideology: 'Reserved for regions hit by the armed conflict' },
+{ short: 'NL', spectrum: 0, name: 'New Liberalism', seats: 2, color: '#d9534f', ideology: 'Centre' },
+{ short: 'Fuerza', spectrum: 0, name: 'La Fuerza', seats: 1, color: '#e42520', ideology: 'Centre' },
+{ short: 'MIRA', spectrum: 1, name: 'MIRA', seats: 1, color: '#1f4e8c', ideology: 'Centre-right, linked to an evangelical church' },
+{ short: 'VíctG', spectrum: 0, name: 'Conflict victims’ seats, with government', seats: 11, color: '#d8cdb0', ideology: 'Reserved for regions hit by the armed conflict', inGovernment: true },
+{ short: 'PL', spectrum: 0, name: 'Liberal Party', seats: 24, color: '#cc1f1f', ideology: 'Centre, one of the two old parties', inGovernment: true },
+{ short: 'ASI', spectrum: 0, name: 'Independent Social Alliance', seats: 2, color: '#00944a', ideology: 'Centre', inGovernment: true },
+{ short: 'CoR', spectrum: 0, name: 'Reborn Colombia', seats: 2, color: '#ff7f50', ideology: 'Centre', inGovernment: true },
+{ short: 'U', spectrum: 1, name: 'Union Party for the People', seats: 13, color: '#f28c28', ideology: 'Centre-right', inGovernment: true },
+{ short: 'CR', spectrum: 1, name: 'Radical Change', seats: 12, color: '#5aa0d8', ideology: 'Centre-right', inGovernment: true },
+{ short: 'PDC', spectrum: 1, name: 'Colombian Democratic Party', seats: 3, color: '#104786', ideology: 'Centre-right', inGovernment: true },
+{ short: 'PC', spectrum: 2, name: 'Conservative Party', seats: 20, color: '#254aa5', ideology: 'Right, one of the two old parties', inGovernment: true },
+{ short: 'CD', spectrum: 2, name: 'Democratic Center', seats: 30, color: '#1c2e6e', ideology: 'Right: the party of former president Uribe', inGovernment: true },
+{ short: 'Creem', spectrum: 2, name: 'Creemos', seats: 2, color: '#961a5d', ideology: 'Right, from Medellín', inGovernment: true },
+{ short: 'MSN', spectrum: 3, name: 'National Salvation Movement', seats: 1, color: '#4a3b2a', ideology: 'Hard right', inGovernment: true },
+] },
+ideas: [
+{ title: 'A split country', text: 'The 2026 runoff was the closest presidential contest in the country’s history, with 49.7% to 48.7% for Iván Cepeda.' },
+{ title: 'Security', text: 'Armed groups and drug gangs hold ground in several regions, and the new government promises a crackdown.' },
+{ title: 'Peace', text: 'Putting the 2016 peace accord with the FARC into practice remains unfinished work.' },
+{ title: 'Public finances', text: 'A wide deficit and lower credit ratings limit what the government can spend.' },
+{ title: 'Oil and coal', text: 'Exports lean on fuels, and whether to search for more oil and gas divides the parties.' },
+{ title: 'Inequality', text: 'The gap between rich and poor, and between cities and countryside, is among the widest anywhere.' },
+],
+laws: [
+{ topic: 'Same-sex marriage', status: 'legal', since: '2016', summary: 'Legal nationwide after a ruling of the Constitutional Court.', confidence: 'official' },
+{ topic: 'Abortion', status: 'legal', since: '2022', summary: 'On request up to the 24th week, by a Constitutional Court ruling. Later only on certain grounds.', confidence: 'official' },
+{ topic: "Women's rights", status: 'legal', since: '1991', summary: 'The constitution guarantees equal rights and opportunities for women and men. A 2008 law targets violence against women.', confidence: 'estimate' },
+{ topic: 'Gender self-identification', status: 'legal', since: '2015', summary: 'The sex on records can be changed before a notary, without surgery or a judge. Non-binary is an option.', confidence: 'official' },
+{ topic: 'Assisted dying', status: 'legal', since: '1997', summary: 'Euthanasia is allowed for serious incurable illness with intense suffering, under a court ruling and health ministry rules updated in 2026.', confidence: 'official' },
+{ topic: 'Drug possession', status: 'restricted', since: '1994', summary: 'Small amounts for personal use are not a crime, by court rulings. Selling and trafficking are, and use in some public places is punished.', confidence: 'estimate' },
+{ topic: 'Face coverings', status: 'legal', summary: 'No national ban on religious face veils.', confidence: 'estimate' },
+{ topic: 'Citizenship', status: 'restricted', summary: 'Birth on Colombian soil is not enough: a parent must be Colombian or living there. Naturalisation usually takes five years, fewer for Latin Americans and Spaniards.', confidence: 'official' },
+{ topic: 'Family reunification', status: 'legal', summary: 'Partners and close relatives of citizens and visa holders can apply for a dependant’s visa.', confidence: 'estimate' },
+{ topic: 'Death penalty', status: 'banned', since: '1910', summary: 'Abolished in 1910 and forbidden by the 1991 constitution.', confidence: 'official' },
+],
+lawSources: [
+{ name: 'Wikipedia: Same-sex marriage in Colombia', url: 'https://en.wikipedia.org/wiki/Same-sex_marriage_in_Colombia' },
+{ name: 'Wikipedia: Abortion in Colombia', url: 'https://en.wikipedia.org/wiki/Abortion_in_Colombia' },
+{ name: 'Wikipedia: LGBTQ rights in Colombia', url: 'https://en.wikipedia.org/wiki/LGBTQ_rights_in_Colombia' },
+{ name: 'El Cronista: new euthanasia rules, 2026', url: 'https://www.cronista.com/colombia/actualidad-co/colombia-cambia-las-reglas-para-acceder-a-la-eutanasia-quienes-pueden-pedirla-y-como-funciona-desde-ahora/' },
+{ name: 'Wikipedia: Cannabis in Colombia', url: 'https://en.wikipedia.org/wiki/Cannabis_in_Colombia' },
+{ name: 'Wikipedia: Colombian nationality law', url: 'https://en.wikipedia.org/wiki/Colombian_nationality_law' },
+{ name: 'Wikipedia: Capital punishment in Colombia', url: 'https://en.wikipedia.org/wiki/Capital_punishment_in_Colombia' },
+],
+};

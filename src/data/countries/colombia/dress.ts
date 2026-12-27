@@ -1,0 +1,11 @@
+import type { Dress } from '../../types';
+// Photos: Wikimedia Commons, credited on each card
+import cumbia from './dress/cumbia.jpg';
+import arriero from './dress/arriero.jpg';
+import sanjuanero from './dress/sanjuanero.jpg';
+
+export const dress: Dress[] = [
+{ name: 'Cumbia pollera', region: 'The Caribbean coast', image: cumbia, imageCredit: 'CREDIT_cumbia', imagePage: 'PAGE_cumbia', detail: 'A wide, swirling skirt and flowers in the hair, danced with a partner in white and a woven hat.' },
+{ name: 'Paisa muleteer dress', region: 'Antioquia and the coffee region', image: arriero, imageCredit: 'CREDIT_arriero', imagePage: 'PAGE_arriero', detail: 'Hat, poncho and a leather satchel called a carriel, as worn by the mule drivers.' },
+{ name: 'Sanjuanero costume', region: 'Huila and Tolima', image: sanjuanero, imageCredit: 'CREDIT_sanjuanero', imagePage: 'PAGE_sanjuanero', detail: 'A skirt covered in appliqué flowers and a lace blouse, for the June festival dances.' },
+];
