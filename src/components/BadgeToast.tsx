@@ -38,7 +38,7 @@ export function BadgeToast({ hidden, onOpen }: { hidden: boolean; onOpen: () => 
   return (
     <div className="rank-toast-slot" role="status">
       {next && !hidden && (
-        <button className="rank-toast" onClick={() => { setQueue([]); onOpen(); }}>
+        <button className="rank-toast" onClick={() => { setQueue((q) => q.slice(1)); onOpen(); }}>
           <BadgeMedal badge={next} />
           <span>
             <small>{next.level > 1 ? METALS[next.level - 1] : 'New badge'} · {next.worth.toLocaleString('en-GB')} <Sapientia /></small>
