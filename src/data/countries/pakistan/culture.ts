@@ -23,7 +23,7 @@ gastronomy: {
 about: 'Wheat breads, rice and slow-cooked meat, richly spiced, with Punjabi, Sindhi, Pashtun and Mughal strands.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Samosa', detail: 'Fried pastry parcels of spiced potato or minced meat.', image: samosa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'starter', name: 'Samosa', detail: 'Fried pastry parcels of spiced potato or minced meat.', image: samosa, imageCredit: 'Dev Jadiya, CC BY-SA 4.0' },
 { course: 'main', name: 'Sindhi biryani', detail: 'Layered rice and meat with potatoes, plums and plenty of spice.', image: biryani, imageCredit: 'Miansari66, Public domain' },
 { course: 'dessert', name: 'Gajar ka halwa', detail: 'Grated carrot slowly cooked in milk and sugar, a winter favourite.', image: gajarhalwa, imageCredit: 'AmanAgrahari01, CC BY-SA 4.0' },
 ],

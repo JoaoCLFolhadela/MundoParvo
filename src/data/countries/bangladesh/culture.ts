@@ -25,7 +25,7 @@ about: 'Rice and fish are the heart of it, with mustard oil, green chillies and 
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Fuchka', detail: 'Crisp hollow shells filled with spiced potato and chickpeas, with tangy tamarind water.', image: fuchka, imageCredit: 'Sruthi612, CC BY-SA 4.0' },
-{ course: 'main', name: 'Shorshe ilish', detail: 'Hilsa fish simmered in a sharp mustard sauce and eaten with rice.', image: shorsheilish, imageCredit: 'Roddur 123, CC BY 4.0' },
+{ course: 'main', name: 'Shorshe ilish', detail: 'Hilsa fish simmered in a sharp mustard sauce and eaten with rice.', image: shorsheilish, imageCredit: 'রিজওয়ান আহমেদ, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Mishti doi', detail: 'Sweetened yoghurt set in a clay pot; that of Bogura is famous.', image: mishtidoi, imageCredit: 'Kirti Poddar, CC BY 2.0' },
 ],
 drinks: [

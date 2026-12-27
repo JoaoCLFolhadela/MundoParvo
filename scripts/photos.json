@@ -1368,16 +1368,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sifi_Ghrieb,_August_2026.png"
  },
  "src/data/countries/algeria/dishes/chorba.jpg": {
-  "file": "File:Bean soup with tomatoes and red peppers.jpeg",
-  "author": "Gillgaramond",
+  "file": "File:Chorba frik algerienne.jpg",
+  "author": "Slothtysloth",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bean_soup_with_tomatoes_and_red_peppers.jpeg"
+  "page": "https://commons.wikimedia.org/wiki/File:Chorba_frik_algerienne.jpg"
  },
  "src/data/countries/algeria/dishes/couscous.jpg": {
-  "file": "File:Moroccan cuscus, from Casablanca, September 2018.jpg",
-  "author": "Lmmima",
+  "file": "File:Couscous algérien.jpg",
+  "author": "ABDERRAHMANE benamer",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_cuscus,_from_Casablanca,_September_2018.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Couscous_alg%C3%A9rien.jpg"
  },
  "src/data/countries/algeria/dishes/makroud.jpg": {
   "file": "File:Makrouds.JPG",
@@ -1392,10 +1392,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tunisian_Tea_with_pine_nuts.jpg"
  },
  "src/data/countries/algeria/drinks/selecto.jpg": {
-  "file": "File:HAMOUD BOUALEM LOGO.png",
-  "author": "Hamoud Boualem",
-  "licence": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HAMOUD_BOUALEM_LOGO.png"
+  "file": "File:Hamoud.jpg",
+  "author": "Estr4ng3d",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamoud.jpg"
  },
  "src/data/countries/algeria/drinks/lben.jpg": {
   "file": "File:Lben 1.jpg",
@@ -1404,10 +1404,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Lben_1.jpg"
  },
  "src/data/countries/algeria/heritage/casbah.jpg": {
-  "file": "File:AlgerCasbah.jpg",
-  "author": "toufik Lerari",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:AlgerCasbah.jpg"
+  "file": "File:The Casbah Of Algiers.jpg",
+  "author": "Thiguemi Abersi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Casbah_Of_Algiers.jpg"
  },
  "src/data/countries/algeria/heritage/tipasa.jpg": {
   "file": "File:View of Tipasa 01.jpg",
@@ -1434,22 +1434,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Ksar_Gharda%C3%AFa,_Algeria_2006.jpg"
  },
  "src/data/countries/algeria/heritage/tassili.jpg": {
-  "file": "File:Map of Tassili n'Ajjer and surroundings-en.jpg",
-  "author": "Heribertus2",
+  "file": "File:The Tanzoumaitak cave painting in Tassili n'ajjer.jpg",
+  "author": "IssamBarhoumi",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Tassili_n%27Ajjer_and_surroundings-en.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:The_Tanzoumaitak_cave_painting_in_Tassili_n%27ajjer.jpg"
  },
  "src/data/countries/algeria/dress/karakou.jpg": {
-  "file": "File:Algerian Karakou.jpg",
-  "author": "unkhown",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Algerian_Karakou.jpg"
+  "file": "File:Karakou Algérois 🇩🇿✨.jpg",
+  "author": "SABRINETR88",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Karakou_Alg%C3%A9rois_%F0%9F%87%A9%F0%9F%87%BF%E2%9C%A8.jpg"
  },
  "src/data/countries/algeria/dress/kabyle.jpg": {
-  "file": "File:WomanOfKabyleXIX-haik.jpg",
-  "author": "Unknown author",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:WomanOfKabyleXIX-haik.jpg"
+  "file": "File:Robe et fouta kabyle exposées à Alger.jpg",
+  "author": "Waran18",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Robe_et_fouta_kabyle_expos%C3%A9es_%C3%A0_Alger.jpg"
  },
  "src/data/countries/algeria/dress/chedda.jpg": {
   "file": "File:Chedda de Tlemcen Modern red 02.jpg",
@@ -1464,10 +1464,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG"
  },
  "src/data/countries/bangladesh/dishes/shorsheilish.jpg": {
-  "file": "File:BHilsa123.jpg",
-  "author": "Roddur 123",
-  "licence": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:BHilsa123.jpg"
+  "file": "File:ঐতিহ্যবাহী সর্ষে ইলিশ.jpg",
+  "author": "রিজওয়ান আহমেদ",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A7%87_%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%B6.jpg"
  },
  "src/data/countries/bangladesh/dishes/mishtidoi.jpg": {
   "file": "File:Mishti Doi.jpg",
@@ -1500,10 +1500,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%A6%E0%A6%BE%E0%A6%A8%E0%A6%BF_%E0%A6%B6%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg"
  },
  "src/data/countries/bangladesh/dress/lungi.jpg": {
-  "file": "File:LungiBoypagne.jpg",
-  "author": "Laportechicago at English Wikipedia (Paul La Porte).",
-  "licence": "CC BY 2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:LungiBoypagne.jpg"
+  "file": "File:Man fishing by a river in rural Bangladesh 03.jpg",
+  "author": "A S M Jobaer",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Man_fishing_by_a_river_in_rural_Bangladesh_03.jpg"
  },
  "src/data/countries/bangladesh/dress/pinon.jpg": {
   "file": "File:বিজু উৎসবে কাপ্তাই হ্রদে ফুল ভাসানোর দৃশ্য.jpg",
@@ -1560,10 +1560,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mirza_Fakhrul_Islam_Alamgir_at_Hazrat_Shahjalal_International_Airport,_2026-08-26_(cropped).jpg"
  },
  "src/data/countries/chile/dishes/empanada.jpg": {
-  "file": "File:Tapa de empanadillitas.JPG",
-  "author": "Tamorlan",
-  "licence": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tapa_de_empanadillitas.JPG"
+  "file": "File:Empanada de pino.jpg",
+  "author": "J B from Champaign, IL, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Empanada_de_pino.jpg"
  },
  "src/data/countries/chile/dishes/pasteldechoclo.jpg": {
   "file": "File:Pastel de choclo.jpg",
@@ -1590,10 +1590,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:CarmenereW.jpg"
  },
  "src/data/countries/chile/dress/huaso.jpg": {
-  "file": "File:Gauchowheat edit2.jpg",
-  "author": "Toni Frissell",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Gauchowheat_edit2.jpg"
+  "file": "File:Joven de Vicuña, Chile, vestido de huaso para las celebraciones conmemorativas del Combate Naval de Iquique.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Joven_de_Vicu%C3%B1a,_Chile,_vestido_de_huaso_para_las_celebraciones_conmemorativas_del_Combate_Naval_de_Iquique.jpg"
  },
  "src/data/countries/chile/dress/china.jpg": {
   "file": "File:Cueca en La Moneda.jpg",
@@ -1608,10 +1608,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ahu-Akivi-1.JPG"
  },
  "src/data/countries/chile/heritage/chiloe.jpg": {
-  "file": "File:Iglesia de Achao-fachada.jpg",
-  "author": "Rodrigo Basaure",
+  "file": "File:Church in Castro, Chiloe, Chile (154115860).jpg",
+  "author": "Ik T from Kanagawa, Japan",
   "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Achao-fachada.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Church_in_Castro,_Chiloe,_Chile_(154115860).jpg"
  },
  "src/data/countries/chile/heritage/valparaiso.jpg": {
   "file": "File:Historic Quarter of the Seaport City of Valparaíso 04.jpg",
@@ -1632,10 +1632,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Chile,_Sewell_en_nieve_(2959968911).jpg"
  },
  "src/data/countries/chile/heritage/chinchorro.jpg": {
-  "file": "File:Chinchorro mummy heads Arica.jpg",
-  "author": "Zorka Ostojic Espinoza",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chinchorro_mummy_heads_Arica.jpg"
+  "file": "File:Chinchorro mummy, south coast of Peru or north coast of Chile, 5000-2000 BC - San Diego Museum of Man - DSC06921.JPG",
+  "author": "Daderot",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinchorro_mummy,_south_coast_of_Peru_or_north_coast_of_Chile,_5000-2000_BC_-_San_Diego_Museum_of_Man_-_DSC06921.JPG"
  },
  "src/data/countries/chile/portraits/kast.jpg": {
   "file": "File:Retrato Presidente José Antonio Kast.png",
@@ -1673,12 +1673,6 @@
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Habesha_woman-b.jpg"
  },
- "src/data/countries/ethiopia/dress/gabi.jpg": {
-  "file": "File:Houston IFest 2008 Ethiopian Fashion 4.jpg",
-  "author": "Ed Schipul",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Houston_IFest_2008_Ethiopian_Fashion_4.jpg"
- },
  "src/data/countries/ethiopia/dress/oromo.jpg": {
   "file": "File:Oromo Cultural dressing.jpg",
   "author": "Mekonnen B.Gedefa",
@@ -1704,10 +1698,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Fasilides_Palace_01.jpg"
  },
  "src/data/countries/ethiopia/heritage/aksum.jpg": {
-  "file": "File:Aksum-107529.jpg",
-  "author": "Jim Williams",
-  "licence": "CC BY-SA 3.0 igo",
-  "page": "https://commons.wikimedia.org/wiki/File:Aksum-107529.jpg"
+  "file": "File:Large obelisk in Axum, Ethiopia.jpg",
+  "author": "Bair175",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Large_obelisk_in_Axum,_Ethiopia.jpg"
  },
  "src/data/countries/ethiopia/heritage/harar.jpg": {
   "file": "File:City Gate, Harar Jugol (14464345823).jpg",
@@ -1716,10 +1710,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:City_Gate,_Harar_Jugol_(14464345823).jpg"
  },
  "src/data/countries/ethiopia/heritage/konso.jpg": {
-  "file": "File:Konso.jpg",
-  "author": "Bernard Gagnon",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Konso.jpg"
+  "file": "File:Hilltop Village (11549489463).jpg",
+  "author": "David Stanley from Nanaimo, Canada",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hilltop_Village_(11549489463).jpg"
  },
  "src/data/countries/ethiopia/portraits/taye.jpg": {
   "file": "File:Taye Atske Selassie MFA Portrait.jpg",
@@ -1752,28 +1746,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sholezard_for_Nowruz.jpg"
  },
  "src/data/countries/iran/drinks/doogh.jpg": {
-  "file": "File:ТАН (напиток).jpg",
-  "author": "Schekinov Alexey Victorovich",
+  "file": "File:Doogh in Ankara.jpg",
+  "author": "E4024",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%90%D0%9D_(%D0%BD%D0%B0%D0%BF%D0%B8%D1%82%D0%BE%D0%BA).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Doogh_in_Ankara.jpg"
  },
  "src/data/countries/iran/drinks/sekanjabin.jpg": {
   "file": "File:Sekanjebin (drink).jpg",
   "author": "Rye-96",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sekanjebin_(drink).jpg"
- },
- "src/data/countries/iran/dress/gilaki.jpg": {
-  "file": "File:Map of Gilak-inhabited provinces of Iran, according to a poll in 2011.png",
-  "author": "Langroodi.gilak",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Map_of_Gilak-inhabited_provinces_of_Iran,_according_to_a_poll_in_2011.png"
- },
- "src/data/countries/iran/dress/bandari.jpg": {
-  "file": "File:2015 (Battula).jpg",
-  "author": "Ibraheem Al-Shiwaish from Al-Khobar, Saudi Arbia",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2015_(Battula).jpg"
  },
  "src/data/countries/iran/heritage/persepolis.jpg": {
   "file": "File:2018-09-21 Iran, Persepolis, Tachara (from the southeast).jpg",
@@ -1824,16 +1806,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Masoud_Pezeshkian_2025_(cropped).jpg"
  },
  "src/data/countries/kenya/dishes/samosa.jpg": {
-  "file": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
-  "author": "Moheen Reeyad",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+  "file": "File:Samosas San Francisco United States.jpg",
+  "author": "Ryan Snyder",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Samosas_San_Francisco_United_States.jpg"
  },
  "src/data/countries/kenya/dishes/nyamachoma.jpg": {
-  "file": "File:Goat meat being roasted.jpg",
+  "file": "File:Nyama Choma.jpg",
   "author": "Samuel Kiongo",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Goat_meat_being_roasted.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Nyama_Choma.jpg"
  },
  "src/data/countries/kenya/dishes/mahamri.jpg": {
   "file": "File:Bowl of mandazi.jpg",
@@ -1842,16 +1824,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_mandazi.jpg"
  },
  "src/data/countries/kenya/dress/shuka.jpg": {
-  "file": "File:Suka Dev and Parikshit.jpg",
-  "author": "Gita Press Gorakhpur",
-  "licence": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Suka_Dev_and_Parikshit.jpg"
+  "file": "File:Maasai Men 01.jpg",
+  "author": "Ninaras",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maasai_Men_01.jpg"
  },
  "src/data/countries/kenya/dress/kanga.jpg": {
-  "file": "File:Kanga, Tanzania, 2011.jpg",
-  "author": "Gavrosh",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kanga,_Tanzania,_2011.jpg"
+  "file": "File:Two women wearing Kangas.jpg",
+  "author": "Sophiestolle",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_women_wearing_Kangas.jpg"
  },
  "src/data/countries/kenya/dress/kikoi.jpg": {
   "file": "File:Traditional kikooyi.jpg",
@@ -1884,10 +1866,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Lake_turkana.jpg"
  },
  "src/data/countries/kenya/heritage/lakes.jpg": {
-  "file": "File:Lake Bogoria WW satellite image.png",
-  "author": "NASA",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Lake_Bogoria_WW_satellite_image.png"
+  "file": "File:Flamingos in Lake Nakuru 1.jpg",
+  "author": "Daryona",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flamingos_in_Lake_Nakuru_1.jpg"
  },
  "src/data/countries/kenya/portraits/ruto.jpg": {
   "file": "File:President Ruto Potrait 2022 (cropped).jpg",
@@ -1908,10 +1890,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Economic_Cooperation_Organization_July_2025_-_1751655083_(cropped).jpg"
  },
  "src/data/countries/pakistan/dishes/samosa.jpg": {
-  "file": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
-  "author": "Moheen Reeyad",
+  "file": "File:Crispy Punjabi samosa served with green mint chutney and sweet tamarind chutney at Manohar Dairy and Restaurant in Bhopal, India.jpg",
+  "author": "Dev Jadiya",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Crispy_Punjabi_samosa_served_with_green_mint_chutney_and_sweet_tamarind_chutney_at_Manohar_Dairy_and_Restaurant_in_Bhopal,_India.jpg"
  },
  "src/data/countries/pakistan/dishes/biryani.jpg": {
   "file": "File:Sindhi Biryani.JPG",
@@ -1944,10 +1926,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Doodh_Patti_Chai.JPG"
  },
  "src/data/countries/pakistan/dress/shalwarkameez.jpg": {
-  "file": "File:Schoolgirls in Shalwar Kameez, Abbotabad Pakistan - UK International Development.jpg",
-  "author": "Vicki Francis/Department for International Development, Unit",
+  "file": "File:Pakistani street vendor.jpg",
+  "author": "Unknown author",
   "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Schoolgirls_in_Shalwar_Kameez,_Abbotabad_Pakistan_-_UK_International_Development.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Pakistani_street_vendor.jpg"
  },
  "src/data/countries/pakistan/dress/ajrak.jpg": {
   "file": "File:Ajrak.jpg",
@@ -2034,10 +2016,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Marinera_dance_with_Peruvian_Paso_horse.jpg"
  },
  "src/data/countries/peru/dress/chinchero.jpg": {
-  "file": "File:Plaza Chinchero.jpg",
-  "author": "James Challco Palomino",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Chinchero.jpg"
+  "file": "File:Jill Biden visits Peru, June, 2016 07.jpg",
+  "author": "Creator:James Pan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jill_Biden_visits_Peru,_June,_2016_07.jpg"
  },
  "src/data/countries/peru/dress/shipibo.jpg": {
   "file": "File:Shipibo ladies.jpg",
@@ -2100,10 +2082,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg"
  },
  "src/data/countries/philippines/dishes/lumpia.jpg": {
-  "file": "File:Loenpia Semarang.JPG",
-  "author": "Midori",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Loenpia_Semarang.JPG"
+  "file": "File:Lumpiang Shanghai 2023.jpg",
+  "author": "Roderick Suñaz Sumalinog",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lumpiang_Shanghai_2023.jpg"
  },
  "src/data/countries/philippines/dishes/adobo.jpg": {
   "file": "File:Adobo DSCF4391.jpg",
@@ -2142,10 +2124,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Barong_made_of_pi%C3%B1a_fabric_displayed_at_the_National_Museum_in_the_Philippines.jpg"
  },
  "src/data/countries/philippines/dress/ternos.jpg": {
-  "file": "File:Tampuhan by Juan Luna.jpg",
-  "author": "Juan Luna",
+  "file": "File:Maria Clara Gown.jpg",
+  "author": "Underwood & Underwood (Strohmeyer & Wyman, publishers, New Y",
   "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Tampuhan_by_Juan_Luna.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Maria_Clara_Gown.jpg"
  },
  "src/data/countries/philippines/dress/malong.jpg": {
   "file": "File:Parangal Dance Co. performing Kappa Malong Malong at 14th AF-AFC 07.JPG",
@@ -2278,5 +2260,77 @@
   "author": "http://www.president.gov.ua/",
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mohammed_bin_Rashid_Al_Maktoum_(15-02-2021).jpg"
+ },
+ "src/data/countries/chile/drinks/terremoto.jpg": {
+  "file": "File:Terremoto trago 2.jpg",
+  "author": "David Berkowitz from New York, NY, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terremoto_trago_2.jpg"
+ },
+ "src/data/countries/chile/dress/mapuche.jpg": {
+  "file": "File:Joven Mapuche (1936).JPG",
+  "author": "Desconocido - Revista En Viaje",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joven_Mapuche_(1936).JPG"
+ },
+ "src/data/countries/ethiopia/drinks/tej.jpg": {
+  "file": "File:Addis-Abeba-Tej.jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Addis-Abeba-Tej.jpg"
+ },
+ "src/data/countries/ethiopia/drinks/tella.jpg": {
+  "file": "File:Lalibella-Tella.jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lalibella-Tella.jpg"
+ },
+ "src/data/countries/iran/drinks/chai.jpg": {
+  "file": "File:چای روی آتش.jpg",
+  "author": "Harold Krabs",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%DA%86%D8%A7%DB%8C_%D8%B1%D9%88%DB%8C_%D8%A2%D8%AA%D8%B4.jpg"
+ },
+ "src/data/countries/iran/dress/kurdish.jpg": {
+  "file": "File:Sanandaj Day 14 (Mehr, 2026).jpg",
+  "author": "Amy Inspiration",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sanandaj_Day_14_(Mehr,_2026).jpg"
+ },
+ "src/data/countries/kenya/drinks/chai.jpg": {
+  "file": "File:Chai-ya-maziwa-wikimania-2025-nairobi.jpg",
+  "author": "Kaethe17",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chai-ya-maziwa-wikimania-2025-nairobi.jpg"
+ },
+ "src/data/countries/kenya/drinks/tusker.jpg": {
+  "file": "File:Tusker East African Breweries.jpg",
+  "author": "Thisisjustmynewusername",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tusker_East_African_Breweries.jpg"
+ },
+ "src/data/countries/kenya/heritage/gedi.jpg": {
+  "file": "File:Great Mosque of Gede.jpg",
+  "author": "Mgiganteus",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Gede.jpg"
+ },
+ "src/data/countries/pakistan/dress/kalash.jpg": {
+  "file": "File:Kelash valley.jpg",
+  "author": "Yasir.umer4u",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kelash_valley.jpg"
+ },
+ "src/data/countries/united-arab-emirates/heritage/fahidi.jpg": {
+  "file": "File:Camello y campamento, Al Bastakiya, Dubai, 2009-11-23, DD 8878.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Camello_y_campamento,_Al_Bastakiya,_Dubai,_2009-11-23,_DD_8878.jpg"
+ },
+ "src/data/countries/united-arab-emirates/heritage/grandmosque.jpg": {
+  "file": "File:Sheikh Zayed Grand Mosque @ Abu Dhabi (15856602738).jpg",
+  "author": "Guilhem Vellut from Annecy, France",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg"
  }
 }

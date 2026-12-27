@@ -24,7 +24,7 @@ gastronomy: {
 about: 'Built on rice, with sour, salty and sweet flavours from native, Chinese, Spanish and American kitchens.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Lumpia', detail: 'Thin crisp rolls of pork and vegetables, a party favourite.', image: lumpia, imageCredit: 'Midori, CC BY-SA 3.0' },
+{ course: 'starter', name: 'Lumpia', detail: 'Thin crisp rolls of pork and vegetables, a party favourite.', image: lumpia, imageCredit: 'Roderick Suñaz Sumalinog, CC BY-SA 4.0' },
 { course: 'main', name: 'Adobo', detail: 'Chicken or pork simmered in vinegar, soy sauce and garlic.', image: adobo, imageCredit: 'Joy D. Ganaden, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Halo-halo', detail: 'Shaved ice with milk, sweet beans, fruit, jelly and purple yam.', image: halohalo, imageCredit: 'Herbertkikoy, CC BY-SA 4.0' },
 ],

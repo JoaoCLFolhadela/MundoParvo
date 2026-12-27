@@ -23,13 +23,13 @@ gastronomy: {
 about: 'Farm cooking of maize, beans and squash joined to Spanish meats and wine, with plenty of seafood from the long coast.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Empanada de pino', detail: 'A baked pastry filled with chopped beef, onion, egg and an olive.', image: empanada, imageCredit: 'Tamorlan, CC BY 3.0' },
+{ course: 'starter', name: 'Empanada de pino', detail: 'A baked pastry filled with chopped beef, onion, egg and an olive.', image: empanada, imageCredit: 'J B from Champaign, IL, USA, CC BY 2.0' },
 { course: 'main', name: 'Pastel de choclo', detail: 'A pie of beef and chicken under a sweet maize crust, baked in clay.', image: pasteldechoclo, imageCredit: 'Paloma Baytelman from Santiago, Chile, CC BY-SA 2.0' },
 { course: 'dessert', name: 'Leche asada', detail: 'A baked milk and egg custard with caramel.', image: lecheasada, imageCredit: 'Maythiare330, CC BY-SA 4.0' },
 ],
 drinks: [
 { name: 'Mote con huesillo', kind: 'Soft drink', detail: 'Sweet juice with dried peach and cooked wheat, sold on summer streets.', image: mote, imageCredit: 'Nellu Mazilu from Mobile, Terra, Sol, Milky Way, CC BY 2.0' },
-{ name: 'Terremoto', kind: 'Cocktail', detail: 'Young white wine with pineapple ice cream; the name means earthquake.', image: terremoto, imageCredit: 'CREDIT_terremoto' },
+{ name: 'Terremoto', kind: 'Cocktail', detail: 'Young white wine with pineapple ice cream; the name means earthquake.', image: terremoto, imageCredit: 'David Berkowitz from New York, NY, USA, CC BY 2.0' },
 { name: 'Carménère', kind: 'Wine', detail: 'A red grape from Bordeaux that was rediscovered in Chile in 1994.', image: carmenere, imageCredit: 'Lebowskyclone, CC BY-SA 3.0' },
 ],
 },

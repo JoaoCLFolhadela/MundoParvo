@@ -7,7 +7,6 @@ import nyamachoma from './dishes/nyamachoma.jpg';
 import mahamri from './dishes/mahamri.jpg';
 import chai from './drinks/chai.jpg';
 import tusker from './drinks/tusker.jpg';
-import dawa from './drinks/dawa.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Kenya', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ke.json' };
 
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Built on maize, beans, greens and grilled meat, with Swahili coast cooking shaped by Arab and Indian spice.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Samosa', detail: 'Crisp fried pastry triangles filled with spiced meat or vegetables.', image: samosa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'starter', name: 'Samosa', detail: 'Crisp fried pastry triangles filled with spiced meat or vegetables.', image: samosa, imageCredit: 'Ryan Snyder, CC BY 2.0' },
 { course: 'main', name: 'Nyama choma', detail: 'Charcoal-roasted goat or beef, shared with ugali and a tomato and onion salad.', image: nyamachoma, imageCredit: 'Samuel Kiongo, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Mahamri', detail: 'Soft fried sweet bread scented with coconut and cardamom.', image: mahamri, imageCredit: 'The original uploader was ChildofMidnight at English Wikiped, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Tusker', kind: 'Beer', detail: 'The best-known Kenyan lager, with an elephant on the label.', image: tusker, imageCredit: 'CREDIT_tusker' },
-{ name: 'Dawa', kind: 'Cocktail', detail: 'Vodka, lime and honey; the name means medicine in Swahili.', image: dawa, imageCredit: 'CREDIT_dawa' },
-{ name: 'Chai', kind: 'Hot drink', detail: 'Strong tea boiled with milk and sugar, drunk all day.', image: chai, imageCredit: 'CREDIT_chai' },
+{ name: 'Tusker', kind: 'Beer', detail: 'The best-known Kenyan lager, with an elephant on the label.', image: tusker, imageCredit: 'Thisisjustmynewusername, CC BY-SA 4.0' },
+{ name: 'Dawa', kind: 'Cocktail', detail: 'Vodka, lime and honey; the name means medicine in Swahili.' },
+{ name: 'Chai', kind: 'Hot drink', detail: 'Strong tea boiled with milk and sugar, drunk all day.', image: chai, imageCredit: 'Kaethe17, CC BY 4.0' },
 ],
 },
 music: [
