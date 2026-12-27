@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Creole cooking of maize, beans and fresh fish, joining Portuguese and West African habits on islands where food was often scarce.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Pastel com diabo dentro', detail: 'Crisp fried pastries of maize dough with a spicy fish filling.', image: pastel, imageCredit: 'CREDIT_pastel' },
-{ course: 'main', name: 'Cachupa', detail: 'A slow stew of hominy and beans with fish or pork, often fried again for breakfast.', image: cachupa, imageCredit: 'CREDIT_cachupa' },
-{ course: 'dessert', name: 'Doce de papaia com queijo', detail: 'Sweet papaya preserve served with fresh goat cheese.', image: doce, imageCredit: 'CREDIT_doce' },
+{ course: 'starter', name: 'Pastel com diabo dentro', detail: 'Crisp fried pastries of maize dough with a spicy fish filling.', image: pastel, imageCredit: 'Adriao, Public domain' },
+{ course: 'main', name: 'Cachupa', detail: 'A slow stew of hominy and beans with fish or pork, often fried again for breakfast.', image: cachupa, imageCredit: 'Adriao, Public domain' },
+{ course: 'dessert', name: 'Doce de papaia com queijo', detail: 'Sweet papaya preserve served with fresh goat cheese.', image: doce, imageCredit: 'Adriao, Public domain' },
 ],
 drinks: [
-{ name: 'Grogue', kind: 'Spirit', detail: 'A strong rum pressed and distilled from sugarcane, above all on Santo Antão.', image: grogue, imageCredit: 'CREDIT_grogue' },
-{ name: 'Ponche', kind: 'Liqueur', detail: 'Grogue sweetened with molasses or condensed milk.', image: ponche, imageCredit: 'CREDIT_ponche' },
-{ name: 'Strela', kind: 'Beer', detail: 'The best-known beer brewed on the islands.', image: strela, imageCredit: 'CREDIT_strela' },
+{ name: 'Grogue', kind: 'Spirit', detail: 'A strong rum pressed and distilled from sugarcane, above all on Santo Antão.', image: grogue, imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
+{ name: 'Ponche', kind: 'Liqueur', detail: 'Grogue sweetened with molasses or condensed milk.', image: ponche, imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
+{ name: 'Strela', kind: 'Beer', detail: 'The best-known beer brewed on the islands.', image: strela, imageCredit: 'Adriao, Public domain' },
 ],
 },
 music: [

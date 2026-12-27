@@ -14,13 +14,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { label: 'National day', value: '25 June', note: 'Independence from Portugal in 1975.', confidence: 'official', source: { name: 'CIA World Factbook: Mozambique', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mz.json' } },
 { label: 'UNESCO World Heritage sites', value: '2', year: '2026', note: 'The Island of Mozambique and, since 2025, Maputo National Park.', confidence: 'official', source: { name: 'Wikipedia: List of World Heritage Sites in Mozambique', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Mozambique' } },
 ] }, heritage: heritage, dress: dress, gastronomy: { about: 'Built on maize, cassava, coconut, peanuts and seafood, with Portuguese, Arab and Indian touches and a taste for piri-piri.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
-{ course: 'starter', name: 'Chamussas', detail: 'Crisp fried triangles filled with spiced meat or seafood, of Indian origin.', image: chamussas, imageCredit: 'CREDIT_chamussas' },
-{ course: 'main', name: 'Matapa', detail: 'Pounded cassava leaves stewed with ground peanuts and coconut milk, often with prawns or crab.', image: matapa, imageCredit: 'CREDIT_matapa' },
+{ course: 'starter', name: 'Chamussas', detail: 'Crisp fried triangles filled with spiced meat or seafood, of Indian origin.', image: chamussas, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: 'main', name: 'Matapa', detail: 'Pounded cassava leaves stewed with ground peanuts and coconut milk, often with prawns or crab.', image: matapa, imageCredit: 'PrestigiousSwazi, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Bolo polana', detail: 'A rich cake of cashew nuts and mashed potato, named after a district of Maputo.', image: bolopolana, imageCredit: 'CREDIT_bolopolana' },
 ], drinks: [
-{ name: '2M', kind: 'Beer', detail: 'A popular lager brewed in Maputo.', image: beer, imageCredit: 'CREDIT_beer' },
+{ name: '2M', kind: 'Beer', detail: 'A popular lager brewed in Maputo.', image: beer, imageCredit: 'Andrew Moore from Johannesburg, South Africa, CC BY-SA 2.0' },
 { name: 'Tipo Tinto', kind: 'Spirit', detail: 'A local dark rum.', image: tipotinto, imageCredit: 'CREDIT_tipotinto' },
-{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, mildly sour drink made from maize meal.', image: maheu, imageCredit: 'CREDIT_maheu' },
+{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, mildly sour drink made from maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
 ] }, music: [
 { name: 'Marrabenta', detail: 'The lively guitar dance music of Maputo and the south.' },
 { name: 'Timbila', detail: 'Chopi orchestras of wooden xylophones, on UNESCO’s list of intangible heritage.' },

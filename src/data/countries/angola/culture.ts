@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Cassava and maize porridge, palm oil, fish and leafy greens, with strong Portuguese touches.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Kizaka', detail: 'Pounded cassava leaves, often cooked with ground peanuts.', image: kizaka, imageCredit: 'CREDIT_kizaka' },
-{ course: 'main', name: 'Muamba de galinha', detail: 'Chicken stewed with palm paste, okra and garlic, eaten with funge.', image: muamba, imageCredit: 'CREDIT_muamba' },
-{ course: 'dessert', name: 'Cocada amarela', detail: 'A yellow pudding of coconut, egg yolks, sugar and cinnamon.', image: cocada, imageCredit: 'CREDIT_cocada' },
+{ course: 'starter', name: 'Kizaka', detail: 'Pounded cassava leaves, often cooked with ground peanuts.', image: kizaka, imageCredit: 'Ludmila.bose, CC BY-SA 4.0' },
+{ course: 'main', name: 'Muamba de galinha', detail: 'Chicken stewed with palm paste, okra and garlic, eaten with funge.', image: muamba, imageCredit: 'Rui Gabriel Correia, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Cocada amarela', detail: 'A yellow pudding of coconut, egg yolks, sugar and cinnamon.', image: cocada, imageCredit: 'Mysticgabian, CC0' },
 ],
 drinks: [
-{ name: 'Kissangua', kind: 'Soft drink', detail: 'A traditional drink made from maize flour, loved in the south.', image: kissangua, imageCredit: 'CREDIT_kissangua' },
-{ name: 'Cuca', kind: 'Beer', detail: 'The oldest beer brand in the country, brewed in Luanda.', image: cuca, imageCredit: 'CREDIT_cuca' },
-{ name: 'Maruvo', kind: 'Palm wine', detail: 'Fresh sap of the palm, fermented within hours.', image: maruvo, imageCredit: 'CREDIT_maruvo' },
+{ name: 'Kissangua', kind: 'Soft drink', detail: 'A traditional drink made from maize flour, loved in the south.', image: kissangua, imageCredit: 'Edgar freire, CC BY-SA 3.0' },
+{ name: 'Cuca', kind: 'Beer', detail: 'The oldest beer brand in the country, brewed in Luanda.', image: cuca, imageCredit: 'Erik Cleves Kristensen, CC BY 2.0' },
+{ name: 'Maruvo', kind: 'Palm wine', detail: 'Fresh sap of the palm, fermented within hours.', image: maruvo, imageCredit: 'Umasoyee, CC BY 4.0' },
 ],
 },
 music: [

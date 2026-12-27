@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import tinubu from './portraits/tinubu.jpg';
 
-const TINUBU: Omit<Leader, 'title'> = { name: 'Bola Ahmed Tinubu', since: '29 May 2023', portrait: tinubu, portraitCredit: 'CREDIT_tinubu', bio: 'Born in 1952, he worked as an accountant, became a senator and then governed Lagos State from 1999 to 2007. He helped found the All Progressives Congress and won the presidency in 2023. He is standing again in 2027.', wiki: 'https://en.wikipedia.org/wiki/Bola_Tinubu' };
+const TINUBU: Omit<Leader, 'title'> = { name: 'Bola Ahmed Tinubu', since: '29 May 2023', portrait: tinubu, portraitCredit: 'Nosa Asemota, CC BY-SA 4.0', bio: 'Born in 1952, he worked as an accountant, became a senator and then governed Lagos State from 1999 to 2007. He helped found the All Progressives Congress and won the presidency in 2023. He is standing again in 2027.', wiki: 'https://en.wikipedia.org/wiki/Bola_Tinubu' };
 
 export const politics: Politics = {
 system: 'Federal presidential republic',

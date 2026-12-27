@@ -184,5 +184,875 @@
   "author": "Nigab Pressbilder",
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:903838_Fino_Una_Palma.jpg"
+ },
+ "src/data/countries/angola/dishes/muamba.jpg": {
+  "file": "File:Moamba traditional dish in Luanda.JPG",
+  "author": "Rui Gabriel Correia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moamba_traditional_dish_in_Luanda.JPG"
+ },
+ "src/data/countries/angola/drinks/cuca.jpg": {
+  "file": "File:Cervejacuca.jpg",
+  "author": "Erik Cleves Kristensen",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cervejacuca.jpg"
+ },
+ "src/data/countries/angola/drinks/maruvo.jpg": {
+  "file": "File:Palm wine in a glass cup.jpg",
+  "author": "Umasoyee",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palm_wine_in_a_glass_cup.jpg"
+ },
+ "src/data/countries/angola/heritage/mbanzakongo.jpg": {
+  "file": "File:Kongocapital.jpg",
+  "author": "Thomas Astley",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Bansa,_or_residence_of_the_King_of_Kongo,_called_St._Salvador_(M%27Banza_Kongo),_Astley_1745.jpg"
+ },
+ "src/data/countries/angola/heritage/saomiguel.jpg": {
+  "file": "File:Luanda-SMiguelFort2.jpg",
+  "author": "Erik Cleves Kristensen",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luanda-SMiguelFort2.jpg"
+ },
+ "src/data/countries/angola/heritage/kalandula.jpg": {
+  "file": "File:Kalandula waterfalls of the Lucala-River in Malange, Angola.JPG",
+  "author": "Paulo César Santos",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG"
+ },
+ "src/data/countries/angola/portraits/lourenco.jpg": {
+  "file": "File:23.05.2025 - Chegada do Presidente da República de Angola, João Lourenço e da senhora Ana Dias Lourenço (54539887154) (cropped).jpg",
+  "author": "Lula Oficial",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:23.05.2025_-_Chegada_do_Presidente_da_Rep%C3%BAblica_de_Angola,_Jo%C3%A3o_Louren%C3%A7o_e_da_senhora_Ana_Dias_Louren%C3%A7o_(54539887154)_(cropped).jpg"
+ },
+ "src/data/countries/cape-verde/dishes/pastel.jpg": {
+  "file": "File:Cachupa 2.jpg",
+  "author": "Xandu",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg"
+ },
+ "src/data/countries/cape-verde/dishes/cachupa.jpg": {
+  "file": "File:Cachupa 2.jpg",
+  "author": "Xandu",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg"
+ },
+ "src/data/countries/cape-verde/dishes/doce.jpg": {
+  "file": "File:Cachupa 2.jpg",
+  "author": "Xandu",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cachupa_2.jpg"
+ },
+ "src/data/countries/cape-verde/drinks/grogue.jpg": {
+  "file": "File:Cap-Vert-Variétés de grogue.jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cap-Vert-Vari%C3%A9t%C3%A9s_de_grogue.jpg"
+ },
+ "src/data/countries/cape-verde/drinks/ponche.jpg": {
+  "file": "File:Grogue, uma bebida de Cabo Verde 03092007.jpg",
+  "author": "Adriao",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grogue,_uma_bebida_de_Cabo_Verde_03092007.jpg"
+ },
+ "src/data/countries/cape-verde/drinks/strela.jpg": {
+  "file": "File:Strela (cerveja).jpg",
+  "author": "Adriao",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Strela_(cerveja).jpg"
+ },
+ "src/data/countries/cape-verde/heritage/cidadevelha.jpg": {
+  "file": "File:Cidade Velha Pelourinho square b 2011.jpg",
+  "author": "Cayambe",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cidade_Velha_Pelourinho_square_b_2011.jpg"
+ },
+ "src/data/countries/cape-verde/heritage/fogo.jpg": {
+  "file": "File:Cape Verde Pico do Fogo b.jpg",
+  "author": "Cayambe",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Verde_Pico_do_Fogo_b.jpg"
+ },
+ "src/data/countries/cape-verde/heritage/tarrafal.jpg": {
+  "file": "File:Tarrafal Concentration Camp - inside.jpg",
+  "author": "Gagum",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarrafal_Concentration_Camp_-_inside.jpg"
+ },
+ "src/data/countries/cape-verde/heritage/pedradelume.jpg": {
+  "file": "File:Pedra Lume CV.jpg",
+  "author": "Ingo Wölbern",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pedra_Lume_CV.jpg"
+ },
+ "src/data/countries/cape-verde/heritage/saofilipe.jpg": {
+  "file": "File:Jardim Florido, S. Filipe. Fogo, Cape Verde - 1997.jpg",
+  "author": "Otimarte at Portuguese Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardim_Florido,_S._Filipe._Fogo,_Cape_Verde_-_1997.jpg"
+ },
+ "src/data/countries/cape-verde/heritage/novasintra.jpg": {
+  "file": "File:Vila Nova Sintra.jpg",
+  "author": "Ingo Wölbern",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vila_Nova_Sintra.jpg"
+ },
+ "src/data/countries/cape-verde/portraits/neves.jpg": {
+  "file": "File:José Maria Neves, 2023.jpg",
+  "author": "Ricardo Stuckert of Palácio do Planalto (Palace of Planalto,",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Maria_Neves,_2023.jpg"
+ },
+ "src/data/countries/cape-verde/portraits/carvalho.jpg": {
+  "file": "File:Francisco Carvalho 06072026.jpg",
+  "author": "Nha Terra Nha Cretcheu",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Francisco_Carvalho_06072026.jpg"
+ },
+ "src/data/countries/colombia/dishes/empanadas.jpg": {
+  "file": "File:Empanada tray.jpg",
+  "author": "Siliconred",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Empanada_tray.jpg"
+ },
+ "src/data/countries/colombia/dishes/bandejapaisa.jpg": {
+  "file": "File:Bandeja paisa 30062011.jpg",
+  "author": "Dtarazona",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa_30062011.jpg"
+ },
+ "src/data/countries/colombia/dishes/obleas.jpg": {
+  "file": "File:Nakousaná karlovarská oplatka.JPG",
+  "author": "Juan de Vojníkov",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nakousan%C3%A1_karlovarsk%C3%A1_oplatka.JPG"
+ },
+ "src/data/countries/colombia/drinks/tinto.jpg": {
+  "file": "File:Black Coffee and Tea in White Cup is Hot.png",
+  "author": "epSos.de",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Coffee_and_Tea_in_White_Cup_is_Hot.png"
+ },
+ "src/data/countries/colombia/drinks/lulada.jpg": {
+  "file": "File:Champús Titular.jpg",
+  "author": "Orcates",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Champ%C3%BAs_Titular.jpg"
+ },
+ "src/data/countries/colombia/drinks/aguapanela.jpg": {
+  "file": "File:Aguapanela-Colombiana-3-2.jpg",
+  "author": "Mappa Stellae",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aguapanela-Colombiana-3-2.jpg"
+ },
+ "src/data/countries/colombia/dress/cumbia.jpg": {
+  "file": "File:Bailando Cumbia.jpg",
+  "author": "Luis Pérez",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bailando_Cumbia.jpg"
+ },
+ "src/data/countries/colombia/dress/sanjuanero.jpg": {
+  "file": "File:Sanjuanero Dance.jpg",
+  "author": "Mendezma38",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sanjuanero_Dance.jpg"
+ },
+ "src/data/countries/colombia/heritage/cartagena.jpg": {
+  "file": "File:Baluarte de Santo Domingo, Cartagena 01.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baluarte_de_Santo_Domingo,_Cartagena_01.jpg"
+ },
+ "src/data/countries/colombia/heritage/mompox.jpg": {
+  "file": "File:Santa barbara dia.JPG",
+  "author": "cesar pineda",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_barbara_dia.JPG"
+ },
+ "src/data/countries/colombia/heritage/sanagustin.jpg": {
+  "file": "File:Parque Arqueológico de San Agustín - Tumb with deity.jpg",
+  "author": "Mario Carvajal",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn_-_Tumb_with_deity.jpg"
+ },
+ "src/data/countries/colombia/heritage/tierradentro.jpg": {
+  "file": "File:Tombs in Tierra Dentro.jpg",
+  "author": "inyucho",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tombs_in_Tierra_Dentro.jpg"
+ },
+ "src/data/countries/colombia/heritage/coffee.jpg": {
+  "file": "File:Cafetales, en Colombia.jpg",
+  "author": "Triángulo del Café Travel",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cafetales,_en_Colombia.jpg"
+ },
+ "src/data/countries/colombia/heritage/chiribiquete.jpg": {
+  "file": "File:Chiribiquete view.jpg",
+  "author": "Carlos Castaño Uribe",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chiribiquete_view.jpg"
+ },
+ "src/data/countries/colombia/portraits/delaespriella.jpg": {
+  "file": "File:Colombian Presidential Candidate Abelardo de la Espriella (cropped).jpg",
+  "author": "Abelardo de la Espriella",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colombian_Presidential_Candidate_Abelardo_de_la_Espriella_(cropped).jpg"
+ },
+ "src/data/countries/egypt/dishes/taameya.jpg": {
+  "file": "File:Fava falafel (6138972309).jpg",
+  "author": "Leslie Seaton from Seattle, WA, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fava_falafel_(6138972309).jpg"
+ },
+ "src/data/countries/egypt/dishes/koshary.jpg": {
+  "file": "File:Egyptian food Koshary.jpg",
+  "author": "Dina Said",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+ },
+ "src/data/countries/egypt/dishes/ummali.jpg": {
+  "file": "File:Umm Ali.JPG",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG"
+ },
+ "src/data/countries/egypt/drinks/stella.jpg": {
+  "file": "File:Bottle of Stella beer.JPG",
+  "author": "Wusel007",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bottle_of_Stella_beer.JPG"
+ },
+ "src/data/countries/egypt/drinks/karkade.jpg": {
+  "file": "File:Agua de Jamaica.jpg",
+  "author": "Meutia Chaerani / Indradi Soemardjan http://www.indrani.net",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Agua_de_Jamaica.jpg"
+ },
+ "src/data/countries/egypt/drinks/sahlab.jpg": {
+  "file": "File:Salep drink.jpg",
+  "author": "DesignbyNur",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salep_drink.jpg"
+ },
+ "src/data/countries/egypt/dress/galabeya.jpg": {
+  "file": "File:Egyptian galabeya.jpg",
+  "author": "عبدالرحمن",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Egyptian_galabeya.jpg"
+ },
+ "src/data/countries/egypt/dress/siwa.jpg": {
+  "file": "File:Traditional clothes, Siwa.jpg",
+  "author": "Annie Dumont",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_clothes,_Siwa.jpg"
+ },
+ "src/data/countries/egypt/dress/bedouin.jpg": {
+  "file": "File:Niqab dune bédouine du Sinaï (lOrient des femmes, musée du quai Branly) (5439036221).jpg",
+  "author": "dalbera from Paris, France",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Niqab_dune_b%C3%A9douine_du_Sina%C3%AF_(lOrient_des_femmes,_mus%C3%A9e_du_quai_Branly)_(5439036221).jpg"
+ },
+ "src/data/countries/egypt/heritage/memphis.jpg": {
+  "file": "File:All Gizah Pyramids.jpg",
+  "author": "Ricardo Liberato",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+ },
+ "src/data/countries/egypt/heritage/thebes.jpg": {
+  "file": "File:Pylons and obelisk Luxor temple.JPG",
+  "author": "Ad Meskens",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pylons_and_obelisk_Luxor_temple.JPG"
+ },
+ "src/data/countries/egypt/heritage/nubia.jpg": {
+  "file": "File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 26-28 HDR.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Rams%C3%A9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_26-28_HDR.jpg"
+ },
+ "src/data/countries/egypt/heritage/cairo.jpg": {
+  "file": "File:Qalawun Complex morning.jpg",
+  "author": "Mohamed abdelzaher",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qalawun_Complex_morning.jpg"
+ },
+ "src/data/countries/egypt/heritage/catherine.jpg": {
+  "file": "File:Katharinenkloster Sinai BW 2.jpg",
+  "author": "Berthold Werner",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katharinenkloster_Sinai_BW_2.jpg"
+ },
+ "src/data/countries/egypt/heritage/whales.jpg": {
+  "file": "File:The whales fossils at Wadi El-Hitan, Egypt 2017.jpg",
+  "author": "AhmedMosaad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_whales_fossils_at_Wadi_El-Hitan,_Egypt_2017.jpg"
+ },
+ "src/data/countries/egypt/portraits/sisi.jpg": {
+  "file": "File:AbdelFattah Elsisi (cropped).jpg",
+  "author": "Ministry of Communications and Information Technology in Egy",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi_(cropped).jpg"
+ },
+ "src/data/countries/egypt/portraits/madbouly.jpg": {
+  "file": "File:Mostafa Madbouly (cropped).jpg",
+  "author": "Office of the Prime Minister of Egypt",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mostafa_Madbouly_(cropped).jpg"
+ },
+ "src/data/countries/morocco/dishes/harira.jpg": {
+  "file": "File:Harira.png",
+  "author": "Kattusa24",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Harira.png"
+ },
+ "src/data/countries/morocco/dishes/couscous.jpg": {
+  "file": "File:MoroccanCouscous.jpg",
+  "author": "Khonsali",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MoroccanCouscous.jpg"
+ },
+ "src/data/countries/morocco/dishes/chebakia.jpg": {
+  "file": "File:Chebakia.jpg",
+  "author": "Indif",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chebakia.jpg"
+ },
+ "src/data/countries/morocco/drinks/minttea.jpg": {
+  "file": "File:Moroccan mint tea on a traditional tray.jpg",
+  "author": "Munfarid1",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_mint_tea_on_a_traditional_tray.jpg"
+ },
+ "src/data/countries/morocco/drinks/nousnous.jpg": {
+  "file": "File:Desayuno con tortitas en Becerril de la Sierra.jpg",
+  "author": "Verónica Ortega",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Desayuno_con_tortitas_en_Becerril_de_la_Sierra.jpg"
+ },
+ "src/data/countries/morocco/drinks/orangejuice.jpg": {
+  "file": "File:Orangejuice.jpg",
+  "author": "rawpixel.com",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"
+ },
+ "src/data/countries/morocco/dress/djellaba.jpg": {
+  "file": "File:Moroccan djellaba.jpg",
+  "author": "Amine Charnoubi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_djellaba.jpg"
+ },
+ "src/data/countries/morocco/dress/caftan.jpg": {
+  "file": "File:Moroccan Qaftan and Takchita.jpg",
+  "author": "مصطفى ملو",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_Qaftan_and_Takchita.jpg"
+ },
+ "src/data/countries/morocco/dress/amazigh.jpg": {
+  "file": "File:COLLECTIE TROPENMUSEUM Berbervrouw in feestkledij uit Tafraoute Zuid-Marokko TMnr 60033850.jpg",
+  "author": "Fotograaf / photographer: niet bekend / unknown",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Berbervrouw_in_feestkledij_uit_Tafraoute_Zuid-Marokko_TMnr_60033850.jpg"
+ },
+ "src/data/countries/morocco/heritage/fez.jpg": {
+  "file": "File:Fes, Old Medina.jpg",
+  "author": "Davide Cesare Veniani",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fes,_Old_Medina.jpg"
+ },
+ "src/data/countries/morocco/heritage/marrakesh.jpg": {
+  "file": "File:Marokko0112 (retouched).jpg",
+  "author": "Rol1000",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marokko0112_(retouched).jpg"
+ },
+ "src/data/countries/morocco/heritage/aitbenhaddou.jpg": {
+  "file": "File:Ait Benhaddou Qsar (588071549).jpg",
+  "author": "Maureen from Buffalo, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ait_Benhaddou_Qsar_(588071549).jpg"
+ },
+ "src/data/countries/morocco/heritage/meknes.jpg": {
+  "file": "File:Bab mansour DSCF5811.jpg",
+  "author": "Robert Prazeres",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bab_mansour_DSCF5811.jpg"
+ },
+ "src/data/countries/morocco/heritage/volubilis.jpg": {
+  "file": "File:Mosaics in Volubilis.jpg",
+  "author": "CarlOttersen",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mosaics_in_Volubilis.jpg"
+ },
+ "src/data/countries/morocco/heritage/essaouira.jpg": {
+  "file": "File:Ramparts of Essaouira.JPG",
+  "author": "Kayaky",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ramparts_of_Essaouira.JPG"
+ },
+ "src/data/countries/morocco/portraits/mansouri.jpg": {
+  "file": "File:Fatima Ezzahra El Mansouri Moscow 2026.jpg",
+  "author": "Author: Maxim Blinov/RIA Novosti",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fatima_Ezzahra_El_Mansouri_Moscow_2026.jpg"
+ },
+ "src/data/countries/mozambique/portraits/chapo.jpg": {
+  "file": "File:Daniel Chapo, November 2025.jpg",
+  "author": "Lula Oficial",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Chapo,_November_2025.jpg"
+ },
+ "src/data/countries/mozambique/dishes/chamussas.jpg": {
+  "file": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
+  "author": "Moheen Reeyad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+ },
+ "src/data/countries/mozambique/dishes/matapa.jpg": {
+  "file": "File:Matapa.jpg",
+  "author": "PrestigiousSwazi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Matapa.jpg"
+ },
+ "src/data/countries/mozambique/drinks/beer.jpg": {
+  "file": "File:2M Mac-Mahon Mozambique (3105533616).jpg",
+  "author": "Andrew Moore from Johannesburg, South Africa",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2M_Mac-Mahon_Mozambique_(3105533616).jpg"
+ },
+ "src/data/countries/mozambique/drinks/maheu.jpg": {
+  "file": "File:Mageu (carton and glass).JPG",
+  "author": "Garble at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mageu_(carton_and_glass).JPG"
+ },
+ "src/data/countries/mozambique/dress/capulana.jpg": {
+  "file": "File:Mozambique 01200 (5054130545).jpg",
+  "author": "Steve Evans from Citizen of the World",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mozambique_01200_(5054130545).jpg"
+ },
+ "src/data/countries/mozambique/dress/tufo.jpg": {
+  "file": "File:Tofo Danse - 2.jpg",
+  "author": "JCPBFerreira",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tofo_Danse_-_2.jpg"
+ },
+ "src/data/countries/mozambique/heritage/ilha.jpg": {
+  "file": "File:Ilha de Mocambique.jpg",
+  "author": "Stig Nygaard from Copenhagen, Denmark",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ilha_de_Mocambique.jpg"
+ },
+ "src/data/countries/mozambique/heritage/quirimbas.jpg": {
+  "file": "File:Quirimbas Fisherman on dhow safari.JPG",
+  "author": "Travel Local",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Quirimbas_Fisherman_on_dhow_safari.JPG"
+ },
+ "src/data/countries/mozambique/heritage/gorongosa.jpg": {
+  "file": "File:Gorongosa Park Gate.JPG",
+  "author": "Brian Dell",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gorongosa_Park_Gate.JPG"
+ },
+ "src/data/countries/mozambique/heritage/bazaruto.jpg": {
+  "file": "File:ISS059-E-92404 - View of Mozambique.jpg",
+  "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Ce",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ISS059-E-92404_-_View_of_Mozambique.jpg"
+ },
+ "src/data/countries/new-zealand/dishes/whitebait.jpg": {
+  "file": "File:Whitebait Fritter.JPG",
+  "author": "Inanga at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Whitebait_Fritter.JPG"
+ },
+ "src/data/countries/new-zealand/dishes/hangi.jpg": {
+  "file": "File:Hāngi dinner.jpg",
+  "author": "einalem",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:H%C4%81ngi_dinner.jpg"
+ },
+ "src/data/countries/new-zealand/dishes/pavlova.jpg": {
+  "file": "File:Pavlova dessert.JPG",
+  "author": "Hazel Fowler",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pavlova_dessert.JPG"
+ },
+ "src/data/countries/new-zealand/drinks/sauvignon.jpg": {
+  "file": "File:Montana Marlborough Sauvignon blanc in Iittala Glass.jpg",
+  "author": "Ras / Juha Makkonen",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Montana_Marlborough_Sauvignon_blanc_in_Iittala_Glass.jpg"
+ },
+ "src/data/countries/new-zealand/drinks/flatwhite.jpg": {
+  "file": "File:Flat white coffee with pretty feather pattern.jpg",
+  "author": "GeorgeMichaelFarewell",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg"
+ },
+ "src/data/countries/new-zealand/dress/korowai.jpg": {
+  "file": "File:Maori korowai at Pasifika Festival. (PASF-D-2015-080).jpg",
+  "author": "Adana Dobranis",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maori_korowai_at_Pasifika_Festival._(PASF-D-2015-080).jpg"
+ },
+ "src/data/countries/new-zealand/dress/piupiu.jpg": {
+  "file": "File:Miss Taipa plaiting tieke (cropped).jpg",
+  "author": "Helen Buttfield",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Miss_Taipa_plaiting_tieke_(cropped).jpg"
+ },
+ "src/data/countries/new-zealand/heritage/tongariro.jpg": {
+  "file": "File:Tongariro Mahuia River n.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Tongariro_Mahuia_River_n.jpg"
+ },
+ "src/data/countries/new-zealand/heritage/wahipounamu.jpg": {
+  "file": "File:Milford Sound (New Zealand).JPG",
+  "author": "Maros M r a z ( Maros )",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG"
+ },
+ "src/data/countries/new-zealand/heritage/subantarctic.jpg": {
+  "file": "File:EnderbyIsland5.JPG",
+  "author": "M. Murphy",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:EnderbyIsland5.JPG"
+ },
+ "src/data/countries/new-zealand/heritage/waitangi.jpg": {
+  "file": "File:Te whare runanga.jpg",
+  "author": "Vanderven",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Te_whare_runanga.jpg"
+ },
+ "src/data/countries/new-zealand/heritage/napier.jpg": {
+  "file": "File:T & G building and Masonic Hotel, Napier, September 2026.jpg",
+  "author": "Jakob (TheLoyalOrder)",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:T_%26_G_building_and_Masonic_Hotel,_Napier,_September_2026.jpg"
+ },
+ "src/data/countries/new-zealand/heritage/kerikeri.jpg": {
+  "file": "File:Kerikeri River mouth.jpg",
+  "author": "Kaiwhakahaere at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerikeri_River_mouth.jpg"
+ },
+ "src/data/countries/new-zealand/portraits/charles.jpg": {
+  "file": "File:King Charles III (July 2023).jpg",
+  "author": "White House",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg"
+ },
+ "src/data/countries/new-zealand/portraits/luxon.jpg": {
+  "file": "File:LUXON, Christopher - Botany (cropped).png",
+  "author": "New Zealand National Party",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LUXON,_Christopher_-_Botany_(cropped).png"
+ },
+ "src/data/countries/nigeria/dishes/jollof.jpg": {
+  "file": "File:Nigerian Jollof 02.jpg",
+  "author": "DebbieUfedo",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nigerian_Jollof_02.jpg"
+ },
+ "src/data/countries/nigeria/dishes/puffpuff.jpg": {
+  "file": "File:Nigerian-puff-puff-recipe cropped.jpg",
+  "author": "Afrolems ; cropped by Off-shell",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nigerian-puff-puff-recipe_cropped.jpg"
+ },
+ "src/data/countries/nigeria/drinks/palmwine.jpg": {
+  "file": "File:Refreshing palm wine.jpg",
+  "author": "Nick Hobgood Peace Corps Zaire",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Refreshing_palm_wine.jpg"
+ },
+ "src/data/countries/nigeria/drinks/zobo.jpg": {
+  "file": "File:Chilled Zobo drink.jpg",
+  "author": "Halima Waziri",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilled_Zobo_drink.jpg"
+ },
+ "src/data/countries/nigeria/dress/isiagu.jpg": {
+  "file": "File:Igbo hat and Isiagu.jpg",
+  "author": "William Murphy",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Igbo_hat_and_Isiagu.jpg"
+ },
+ "src/data/countries/nigeria/heritage/osun.jpg": {
+  "file": "File:Osun groove Osogbo.jpg",
+  "author": "ABORISADEADETONA",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Osun_groove_Osogbo.jpg"
+ },
+ "src/data/countries/nigeria/heritage/zuma.jpg": {
+  "file": "File:Zuma Rock.jpg",
+  "author": "Jeff Attaway",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zuma_Rock.jpg"
+ },
+ "src/data/countries/nigeria/heritage/olumo.jpg": {
+  "file": "File:Rock Abeokuta.jpg",
+  "author": "Caesarinho",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_Abeokuta.jpg"
+ },
+ "src/data/countries/nigeria/heritage/rumfa.jpg": {
+  "file": "File:Gate to the Gidan Rumfa (2009) in Kano, Nigeria..jpg",
+  "author": "Jonathan Riddell; Flickr User: jriddell; https://www.flickr.",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gate_to_the_Gidan_Rumfa_(2009)_in_Kano,_Nigeria..jpg"
+ },
+ "src/data/countries/nigeria/heritage/yankari.jpg": {
+  "file": "File:Water buck (Kobus ellipsiprymnus) -Yankari game reserve, Bauchi State (1).jpg",
+  "author": "Charles Emogor",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_buck_(Kobus_ellipsiprymnus)_-Yankari_game_reserve,_Bauchi_State_(1).jpg"
+ },
+ "src/data/countries/nigeria/portraits/tinubu.jpg": {
+  "file": "File:Bola Tinubu portrait.jpg",
+  "author": "Nosa Asemota",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bola_Tinubu_portrait.jpg"
+ },
+ "src/data/countries/thailand/portraits/vajiralongkorn.jpg": {
+  "file": "File:King Rama X official (cropped).png",
+  "author": "The Public Relations Department (กรมประชาสัมพันธ์)",
+  "licence": "CC BY 3.0 th",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Rama_X_official_(cropped).png"
+ },
+ "src/data/countries/thailand/portraits/anutin.jpg": {
+  "file": "File:Anutin Charnvirakul in 2025.jpg",
+  "author": "Daniel Torok / The White House",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_in_2025.jpg"
+ },
+ "src/data/countries/thailand/dishes/somtam.jpg": {
+  "file": "File:2013 Tam Lao.jpg",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2013_Tam_Lao.jpg"
+ },
+ "src/data/countries/thailand/dishes/greencurry.jpg": {
+  "file": "File:Thai green chicken curry and roti.jpg",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"
+ },
+ "src/data/countries/thailand/dishes/mangorice.jpg": {
+  "file": "File:Mango sticy rice (3859549574).jpg",
+  "author": "Dennis Wong from Hong Kong, Hong Kong",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"
+ },
+ "src/data/countries/thailand/drinks/chayen.jpg": {
+  "file": "File:Cha yen.JPG",
+  "author": "Takeaway",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cha_yen.JPG"
+ },
+ "src/data/countries/thailand/drinks/krachiap.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/thailand/drinks/sato.jpg": {
+  "file": "File:Sato thai devanom.jpg",
+  "author": "Napareetc",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sato_thai_devanom.jpg"
+ },
+ "src/data/countries/thailand/dress/phraratchathan.jpg": {
+  "file": "File:ชุดไทย (Chud Thai).webp",
+  "author": "Kloptersat",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2_(Chud_Thai).webp"
+ },
+ "src/data/countries/thailand/dress/mohom.jpg": {
+  "file": "File:Thai boy with turtle.jpg",
+  "author": "Hanumann",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thai_boy_with_turtle.jpg"
+ },
+ "src/data/countries/thailand/heritage/ayutthaya.jpg": {
+  "file": "File:Ayutthaya Wat Chaiwatthanaram 2.jpg",
+  "author": "Mr.Peerapong Prasutr",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Wat_Chaiwatthanaram_2.jpg"
+ },
+ "src/data/countries/thailand/heritage/sukhothai.jpg": {
+  "file": "File:วัดมหาธาตุ 003.jpg",
+  "author": "Chaiyathat",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8_003.jpg"
+ },
+ "src/data/countries/thailand/heritage/thungyai.jpg": {
+  "file": "File:Thung Yai Ramit-River.JPG",
+  "author": "Altaileopard",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thung_Yai_Ramit-River.JPG"
+ },
+ "src/data/countries/thailand/heritage/banchiang.jpg": {
+  "file": "File:Ban Chiang Museum Excavation.JPG",
+  "author": "Kiwiodysee",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ban_Chiang_Museum_Excavation.JPG"
+ },
+ "src/data/countries/thailand/heritage/khaoyai.jpg": {
+  "file": "File:Haeo Suwat waterfall.JPG",
+  "author": "Chris huh",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haeo_Suwat_waterfall.JPG"
+ },
+ "src/data/countries/thailand/heritage/sithep.jpg": {
+  "file": "File:Khao Khlang Nok (southwest view) July 2025.jpg",
+  "author": "Paul_012",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Khao_Khlang_Nok_(southwest_view)_July_2025.jpg"
+ },
+ "src/data/countries/vietnam/dishes/goicuon.jpg": {
+  "file": "File:Homemade spring rolls (7010969349).jpg",
+  "author": "pelican from Tokyo, Japan",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_spring_rolls_(7010969349).jpg"
+ },
+ "src/data/countries/vietnam/dishes/pho.jpg": {
+  "file": "File:Bowl of Meatball pho.jpg",
+  "author": "SerraKnightz",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg"
+ },
+ "src/data/countries/vietnam/dishes/che.jpg": {
+  "file": "File:Chè xoài.jpg",
+  "author": "Mạnh An",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8_xo%C3%A0i.jpg"
+ },
+ "src/data/countries/vietnam/drinks/caphe.jpg": {
+  "file": "File:Viet-coffee.jpg",
+  "author": "Mike Verdone",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Viet-coffee.jpg"
+ },
+ "src/data/countries/vietnam/drinks/biahoi.jpg": {
+  "file": "File:Bia hoi.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bia_hoi.jpg"
+ },
+ "src/data/countries/vietnam/drinks/ruoucan.jpg": {
+  "file": "File:Ruou can jars in E De long house.png",
+  "author": "Binh Giang",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruou_can_jars_in_E_De_long_house.png"
+ },
+ "src/data/countries/vietnam/dress/aodai.jpg": {
+  "file": "File:Áo dài hoa phượng - Phát Trương - 51231007393 (cropped).jpg",
+  "author": "Phát Trương",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%81o_d%C3%A0i_hoa_ph%C6%B0%E1%BB%A3ng_-_Ph%C3%A1t_Tr%C6%B0%C6%A1ng_-_51231007393_(cropped).jpg"
+ },
+ "src/data/countries/vietnam/dress/tuthan.jpg": {
+  "file": "File:Woman's garment, traditional Viet - Vietnam Museum of Ethnology - Hanoi, Vietnam - DSC02552.JPG",
+  "author": "Daderot",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Woman%27s_garment,_traditional_Viet_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC02552.JPG"
+ },
+ "src/data/countries/vietnam/dress/baba.jpg": {
+  "file": "File:Vietnam 2011.jpg",
+  "author": "4bangoai",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vietnam_2011.jpg"
+ },
+ "src/data/countries/vietnam/heritage/halong.jpg": {
+  "file": "File:Ha Long Bay in 2019.jpg",
+  "author": "Taewangkorea",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+ },
+ "src/data/countries/vietnam/heritage/hue.jpg": {
+  "file": "File:Huế (2024) - Meridian Gate - Ngọ Môn (Hoàng thành Huế) - img 02.jpg",
+  "author": "Chainwit.",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg"
+ },
+ "src/data/countries/vietnam/heritage/myson.jpg": {
+  "file": "File:Xã Mỹ Sơn, Ninh Sơn.jpg",
+  "author": "Nguyenthuanduc",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:X%C3%A3_M%E1%BB%B9_S%C6%A1n,_Ninh_S%C6%A1n.jpg"
+ },
+ "src/data/countries/vietnam/heritage/phongnha.jpg": {
+  "file": "File:Phongnhakebang6.jpg",
+  "author": "Genghiskhanviet",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg"
+ },
+ "src/data/countries/vietnam/heritage/trangan.jpg": {
+  "file": "File:Muaxuantamcoc.jpg",
+  "author": "Kien1980v ( thảo luận )",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Muaxuantamcoc.jpg"
+ },
+ "src/data/countries/angola/dishes/kizaka.jpg": {
+  "file": "File:Kizaka de Cabinda.JPG",
+  "author": "Ludmila.bose",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kizaka_de_Cabinda.JPG"
+ },
+ "src/data/countries/angola/dishes/cocada.jpg": {
+  "file": "File:Cocada amarela.jpg",
+  "author": "Mysticgabian",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocada_amarela.jpg"
+ },
+ "src/data/countries/angola/drinks/kissangua.jpg": {
+  "file": "File:Kissangua.jpg",
+  "author": "Edgar freire",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kissangua.jpg"
+ },
+ "src/data/countries/angola/dress/mwila.jpg": {
+  "file": "File:Mumuila Girl.jpg",
+  "author": "Paul Holden Lubango Angola",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mumuila_Girl.jpg"
+ },
+ "src/data/countries/angola/heritage/massangano.jpg": {
+  "file": "File:Fortaleza de Massangano, Angola - 2021-04-17.jpg",
+  "author": "Angel Tostado",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Massangano,_Angola_-_2021-04-17.jpg"
+ },
+ "src/data/countries/morocco/portraits/mohammed.jpg": {
+  "file": "File:King Mohammed VI (cropped).jpg",
+  "author": "UN Climate Change",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Mohammed_VI_(cropped).jpg"
+ },
+ "src/data/countries/mozambique/heritage/maputopark.jpg": {
+  "file": "File:Girafes et Zèbres.jpg",
+  "author": "Bilenekitecenter",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Girafes_et_Z%C3%A8bres.jpg"
+ },
+ "src/data/countries/new-zealand/drinks/lp.jpg": {
+  "file": "File:L&P 600ml bottle 2023.jpg",
+  "author": "Yvanyblog",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:L%26P_600ml_bottle_2023.jpg"
+ },
+ "src/data/countries/thailand/dress/chakkri.jpg": {
+  "file": "File:ชุดไทย (Chud Thai).webp",
+  "author": "Kloptersat",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2_(Chud_Thai).webp"
  }
 }

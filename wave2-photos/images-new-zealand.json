@@ -1,15 +1,14 @@
 [
  {
   "path": "dishes/whitebait.jpg",
-  "wiki": "Whitebait",
   "shows": "a New Zealand whitebait fritter on a plate",
   "credit": "CREDIT_whitebait",
-  "page": "PAGE_whitebait"
+  "page": "PAGE_whitebait",
+  "file": "File:Whitebait Fritter.JPG"
  },
  {
   "path": "dishes/hangi.jpg",
-  "file": "File:Hangi prepare.jpg",
-  "wiki": "Hāngī",
+  "file": "File:Hāngi dinner.jpg",
   "shows": "hangi food, ideally cooked and served or being lifted from the pit, no identifiable person",
   "credit": "CREDIT_hangi",
   "page": "PAGE_hangi"
@@ -23,18 +22,17 @@
  },
  {
   "path": "drinks/sauvignon.jpg",
-  "file": "File:New Zealand wines - a selection.jpg",
-  "wiki": "New Zealand wine",
+  "file": "File:Montana Marlborough Sauvignon blanc in Iittala Glass.jpg",
   "shows": "New Zealand white wine, glass or bottles",
   "credit": "CREDIT_sauvignon",
   "page": "PAGE_sauvignon"
  },
  {
   "path": "drinks/lp.jpg",
-  "wiki": "Lemon & Paeroa",
   "shows": "a bottle or glass of L&P, or the giant L&P bottle in Paeroa (not the logo)",
   "credit": "CREDIT_lp",
-  "page": "PAGE_lp"
+  "page": "PAGE_lp",
+  "file": "File:L&P 600ml bottle 2023.jpg"
  },
  {
   "path": "drinks/flatwhite.jpg",
@@ -45,10 +43,10 @@
  },
  {
   "path": "dress/korowai.jpg",
-  "wiki": "Māori traditional textiles",
   "shows": "a Maori korowai cloak",
   "credit": "CREDIT_korowai",
-  "page": "PAGE_korowai"
+  "page": "PAGE_korowai",
+  "file": "File:Maori korowai at Pasifika Festival. (PASF-D-2015-080).jpg"
  },
  {
   "path": "dress/piupiu.jpg",

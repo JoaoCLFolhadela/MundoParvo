@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import delaespriella from './portraits/delaespriella.jpg';
 
-const PRESIDENT: Omit<Leader, 'title'> = { name: 'Abelardo de la Espriella', since: '7 August 2026', portrait: delaespriella, portraitCredit: 'CREDIT_delaespriella', bio: 'Born in Bogotá in 1978 and raised in Montería, he is a lawyer and businessman who had held no elected office. He founded the Defenders of the Homeland movement and narrowly won the June 2026 runoff.', wiki: 'https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella' };
+const PRESIDENT: Omit<Leader, 'title'> = { name: 'Abelardo de la Espriella', since: '7 August 2026', portrait: delaespriella, portraitCredit: 'Abelardo de la Espriella, CC0', bio: 'Born in Bogotá in 1978 and raised in Montería, he is a lawyer and businessman who had held no elected office. He founded the Defenders of the Homeland movement and narrowly won the June 2026 runoff.', wiki: 'https://en.wikipedia.org/wiki/Abelardo_de_la_Espriella' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

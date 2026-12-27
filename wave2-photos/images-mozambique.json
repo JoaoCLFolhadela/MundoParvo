@@ -31,9 +31,9 @@
  },
  {
   "path": "drinks/beer.jpg",
-  "wiki": "Cervejas de Moçambique",
   "shows": "A bottle or glass of 2M beer, no identifiable person",
-  "credit": "CREDIT_beer"
+  "credit": "CREDIT_beer",
+  "file": "File:2M Mac-Mahon Mozambique (3105533616).jpg"
  },
  {
   "path": "drinks/tipotinto.jpg",
@@ -77,17 +77,17 @@
  },
  {
   "path": "heritage/maputopark.jpg",
-  "wiki": "Maputo National Park",
   "shows": "Landscape or wildlife in Maputo National Park (Maputo Special Reserve)",
   "credit": "CREDIT_maputopark",
-  "page": "PAGE_maputopark"
+  "page": "PAGE_maputopark",
+  "file": "File:Girafes et Zèbres.jpg"
  },
  {
   "path": "heritage/quirimbas.jpg",
-  "wiki": "Quirimbas Islands",
   "shows": "Islands or the old town of Ibo",
   "credit": "CREDIT_quirimbas",
-  "page": "PAGE_quirimbas"
+  "page": "PAGE_quirimbas",
+  "file": "File:Quirimbas Fisherman on dhow safari.JPG"
  },
  {
   "path": "heritage/manyikeni.jpg",

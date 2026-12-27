@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on beans, lentils, rice, wheat bread and Nile vegetables, much of it cheap, filling and meat-free.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Taameya', detail: 'Crisp fritters of mashed fava beans and herbs, the Egyptian cousin of falafel.', image: taameya, imageCredit: 'CREDIT_taameya' },
-{ course: 'main', name: 'Koshary', detail: 'Rice, lentils and pasta with tomato sauce, chickpeas and fried onions.', image: koshary, imageCredit: 'CREDIT_koshary' },
-{ course: 'dessert', name: 'Umm Ali', detail: 'A warm pudding of pastry, milk, nuts and raisins, browned in the oven.', image: ummali, imageCredit: 'CREDIT_ummali' },
+{ course: 'starter', name: 'Taameya', detail: 'Crisp fritters of mashed fava beans and herbs, the Egyptian cousin of falafel.', image: taameya, imageCredit: 'Leslie Seaton from Seattle, WA, USA, CC BY 2.0' },
+{ course: 'main', name: 'Koshary', detail: 'Rice, lentils and pasta with tomato sauce, chickpeas and fried onions.', image: koshary, imageCredit: 'Dina Said, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Umm Ali', detail: 'A warm pudding of pastry, milk, nuts and raisins, browned in the oven.', image: ummali, imageCredit: 'Miansari66, CC0' },
 ],
 drinks: [
-{ name: 'Stella', kind: 'Beer', detail: 'The best-known local lager, brewed since the 1890s.', image: stella, imageCredit: 'CREDIT_stella' },
-{ name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, served cold or hot.', image: karkade, imageCredit: 'CREDIT_karkade' },
-{ name: 'Sahlab', kind: 'Hot drink', detail: 'A thick, sweet milk drink topped with nuts and cinnamon for winter.', image: sahlab, imageCredit: 'CREDIT_sahlab' },
+{ name: 'Stella', kind: 'Beer', detail: 'The best-known local lager, brewed since the 1890s.', image: stella, imageCredit: 'Wusel007, CC BY-SA 3.0' },
+{ name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, served cold or hot.', image: karkade, imageCredit: 'Meutia Chaerani / Indradi Soemardjan http://www.indrani.net, CC BY 2.5' },
+{ name: 'Sahlab', kind: 'Hot drink', detail: 'A thick, sweet milk drink topped with nuts and cinnamon for winter.', image: sahlab, imageCredit: 'DesignbyNur, CC BY-SA 3.0' },
 ],
 },
 music: [

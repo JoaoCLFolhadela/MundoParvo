@@ -22,14 +22,14 @@ gastronomy: {
 about: 'A balance of hot, sour, salty and sweet, built on rice, fresh herbs, chilli and fish sauce, with strong regional styles.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Som tam', detail: 'Shredded green papaya pounded with chilli, lime, fish sauce and peanuts.', image: somtam, imageCredit: 'CREDIT_somtam' },
-{ course: 'main', name: 'Green curry', detail: 'Chicken or fish simmered in coconut milk with green chilli paste and Thai basil.', image: greencurry, imageCredit: 'CREDIT_greencurry' },
-{ course: 'dessert', name: 'Mango sticky rice', detail: 'Ripe mango beside sticky rice soaked in sweet coconut milk.', image: mangorice, imageCredit: 'CREDIT_mangorice' },
+{ course: 'starter', name: 'Som tam', detail: 'Shredded green papaya pounded with chilli, lime, fish sauce and peanuts.', image: somtam, imageCredit: 'Takeaway, CC BY-SA 3.0' },
+{ course: 'main', name: 'Green curry', detail: 'Chicken or fish simmered in coconut milk with green chilli paste and Thai basil.', image: greencurry, imageCredit: 'Takeaway, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Mango sticky rice', detail: 'Ripe mango beside sticky rice soaked in sweet coconut milk.', image: mangorice, imageCredit: 'Dennis Wong from Hong Kong, Hong Kong, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Thai iced tea', kind: 'Cold tea', detail: 'Strong black tea with condensed milk over ice, bright orange.', image: chayen, imageCredit: 'CREDIT_chayen' },
-{ name: 'Nam krachiap', kind: 'Herbal drink', detail: 'A deep red, tart drink brewed from roselle flowers.', image: krachiap, imageCredit: 'CREDIT_krachiap' },
-{ name: 'Sato', kind: 'Rice wine', detail: 'A cloudy country wine brewed from sticky rice, above all in the northeast.', image: sato, imageCredit: 'CREDIT_sato' },
+{ name: 'Thai iced tea', kind: 'Cold tea', detail: 'Strong black tea with condensed milk over ice, bright orange.', image: chayen, imageCredit: 'Takeaway, CC BY-SA 3.0' },
+{ name: 'Nam krachiap', kind: 'Herbal drink', detail: 'A deep red, tart drink brewed from roselle flowers.', image: krachiap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: 'Sato', kind: 'Rice wine', detail: 'A cloudy country wine brewed from sticky rice, above all in the northeast.', image: sato, imageCredit: 'Napareetc, CC BY-SA 4.0' },
 ],
 },
 music: [

@@ -19,9 +19,9 @@
  },
  {
   "path": "drinks/grogue.jpg",
-  "wiki": "Grogue",
   "shows": "a bottle or glass of grogue, or a sugarcane still on the islands",
-  "credit": "CREDIT_grogue"
+  "credit": "CREDIT_grogue",
+  "file": "File:Cap-Vert-Variétés de grogue.jpg"
  },
  {
   "path": "drinks/ponche.jpg",
@@ -31,9 +31,9 @@
  },
  {
   "path": "drinks/strela.jpg",
-  "wiki": "Cape Verdean cuisine",
   "shows": "Strela beer bottle or glass",
-  "credit": "CREDIT_strela"
+  "credit": "CREDIT_strela",
+  "file": "File:Strela (cerveja).jpg"
  },
  {
   "path": "dress/pano.jpg",

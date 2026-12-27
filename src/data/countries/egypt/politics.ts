@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import sisi from './portraits/sisi.jpg';
 import madbouly from './portraits/madbouly.jpg';
 
-const SISI: Omit<Leader, 'title'> = { name: 'Abdel Fattah el-Sisi', since: '8 June 2014', portrait: sisi, portraitCredit: 'CREDIT_sisi', bio: 'Born in Cairo in 1954, he was an army officer and became defence minister in 2012. He led the removal of President Mohamed Morsi in 2013, was elected in 2014 and won again in 2018 and 2023.', wiki: 'https://en.wikipedia.org/wiki/Abdel_Fattah_el-Sisi' };
+const SISI: Omit<Leader, 'title'> = { name: 'Abdel Fattah el-Sisi', since: '8 June 2014', portrait: sisi, portraitCredit: 'Ministry of Communications and Information Technology in Egy, CC BY 4.0', bio: 'Born in Cairo in 1954, he was an army officer and became defence minister in 2012. He led the removal of President Mohamed Morsi in 2013, was elected in 2014 and won again in 2018 and 2023.', wiki: 'https://en.wikipedia.org/wiki/Abdel_Fattah_el-Sisi' };
 
 export const politics: Politics = {
 system: 'Presidential republic',
 systemDefinition: 'The President is elected by the people, heads the state and the armed forces, and appoints the Prime Minister, who runs the cabinet. Parliament has two houses, the House of Representatives and the Senate. In practice power is highly concentrated in the presidency.',
 headOfState: { title: 'President', ...SISI },
-headOfGovernment: { title: 'Prime Minister', party: 'Independent', name: 'Mostafa Madbouly', since: '14 June 2018', portrait: madbouly, portraitCredit: 'CREDIT_madbouly', bio: 'An urban planner born in 1966, he was minister of housing from 2014 before becoming prime minister in 2018. He kept the post in the cabinet reshuffle of February 2026.', wiki: 'https://en.wikipedia.org/wiki/Mostafa_Madbouly' },
+headOfGovernment: { title: 'Prime Minister', party: 'Independent', name: 'Mostafa Madbouly', since: '14 June 2018', portrait: madbouly, portraitCredit: 'Office of the Prime Minister of Egypt, Public domain', bio: 'An urban planner born in 1966, he was minister of housing from 2014 before becoming prime minister in 2018. He kept the post in the cabinet reshuffle of February 2026.', wiki: 'https://en.wikipedia.org/wiki/Mostafa_Madbouly' },
 power: { holders: [
 { name: 'President', role: 'Holds the main power', detail: 'Commands the armed forces, appoints the cabinet and top judges, and part of both houses of parliament.' },
 { name: 'Armed forces', role: 'A state within the state', detail: 'The army has supplied most presidents since 1952 and runs a wide web of businesses.' },

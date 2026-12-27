@@ -49,10 +49,10 @@
  },
  {
   "path": "dress/chakkri.jpg",
-  "wiki": "Thai traditional clothing",
   "shows": "a woman wearing Thai chakkri silk dress",
   "credit": "CREDIT_chakkri",
-  "page": "PAGE_chakkri"
+  "page": "PAGE_chakkri",
+  "file": "File:ชุดไทย (Chud Thai).webp"
  },
  {
   "path": "dress/phraratchathan.jpg",

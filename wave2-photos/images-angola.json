@@ -2,7 +2,8 @@
  {
   "path": "dishes/kizaka.jpg",
   "shows": "Pounded cassava leaves, ideally with ground peanuts",
-  "credit": "CREDIT_kizaka"
+  "credit": "CREDIT_kizaka",
+  "file": "File:Kizaka de Cabinda.JPG"
  },
  {
   "path": "dishes/muamba.jpg",
@@ -16,12 +17,14 @@
  {
   "path": "dishes/cocada.jpg",
   "shows": "Cocada amarela, the yellow coconut and egg pudding",
-  "credit": "CREDIT_cocada"
+  "credit": "CREDIT_cocada",
+  "file": "File:Cocada amarela.jpg"
  },
  {
   "path": "drinks/kissangua.jpg",
   "shows": "Glass or pot of kissangua, the maize drink",
-  "credit": "CREDIT_kissangua"
+  "credit": "CREDIT_kissangua",
+  "file": "File:Kissangua.jpg"
  },
  {
   "path": "drinks/cuca.jpg",
@@ -31,10 +34,7 @@
  },
  {
   "path": "drinks/maruvo.jpg",
-  "file": "File:Refreshing palm wine.jpg",
-  "alt": [
-   "File:Palm wine bottle on palm.jpg"
-  ],
+  "file": "File:Palm wine in a glass cup.jpg",
   "shows": "Palm wine (generic, not necessarily from Angola)",
   "credit": "CREDIT_maruvo"
  },
@@ -48,7 +48,8 @@
   "path": "dress/mwila.jpg",
   "shows": "Mwila bead collar and hairstyle, Huila",
   "credit": "CREDIT_mwila",
-  "page": "PAGE_mwila"
+  "page": "PAGE_mwila",
+  "file": "File:Mumuila Girl.jpg"
  },
  {
   "path": "dress/samakaka.jpg",
@@ -96,7 +97,8 @@
   "path": "heritage/massangano.jpg",
   "shows": "Massangano Fort",
   "credit": "CREDIT_massangano",
-  "page": "PAGE_massangano"
+  "page": "PAGE_massangano",
+  "file": "File:Fortaleza de Massangano, Angola - 2021-04-17.jpg"
  },
  {
   "path": "portraits/lourenco.jpg",

@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import lourenco from './portraits/lourenco.jpg';
 
-const LOURENCO: Omit<Leader, 'title'> = { name: 'João Lourenço', since: '26 September 2017', portrait: lourenco, portraitCredit: 'CREDIT_lourenco', bio: 'Born in 1954, he is a former army general who was secretary-general of the MPLA and then defence minister. He succeeded José Eduardo dos Santos and was returned in 2022. His second and last term ends in 2027.', wiki: 'https://en.wikipedia.org/wiki/Jo%C3%A3o_Louren%C3%A7o' };
+const LOURENCO: Omit<Leader, 'title'> = { name: 'João Lourenço', since: '26 September 2017', portrait: lourenco, portraitCredit: 'Lula Oficial, CC BY-SA 2.0', bio: 'Born in 1954, he is a former army general who was secretary-general of the MPLA and then defence minister. He succeeded José Eduardo dos Santos and was returned in 2022. His second and last term ends in 2027.', wiki: 'https://en.wikipedia.org/wiki/Jo%C3%A3o_Louren%C3%A7o' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

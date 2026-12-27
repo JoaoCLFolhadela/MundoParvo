@@ -24,14 +24,14 @@ gastronomy: {
 about: 'British home cooking meets Māori earth ovens, fresh seafood, lamb and dairy, with strong Pacific and Asian influences.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Whitebait fritter', detail: 'Tiny young fish bound with egg and fried, a spring treat.', image: whitebait, imageCredit: 'CREDIT_whitebait' },
-{ course: 'main', name: 'Hāngī', detail: 'Meat and vegetables slowly cooked on hot stones in a pit, the Māori way.', image: hangi, imageCredit: 'CREDIT_hangi' },
-{ course: 'dessert', name: 'Pavlova', detail: 'Crisp meringue with a soft middle, topped with cream and fruit. Australia claims it too.', image: pavlova, imageCredit: 'CREDIT_pavlova' },
+{ course: 'starter', name: 'Whitebait fritter', detail: 'Tiny young fish bound with egg and fried, a spring treat.', image: whitebait, imageCredit: 'Inanga at English Wikipedia, Public domain' },
+{ course: 'main', name: 'Hāngī', detail: 'Meat and vegetables slowly cooked on hot stones in a pit, the Māori way.', image: hangi, imageCredit: 'einalem, CC BY-SA 2.0' },
+{ course: 'dessert', name: 'Pavlova', detail: 'Crisp meringue with a soft middle, topped with cream and fruit. Australia claims it too.', image: pavlova, imageCredit: 'Hazel Fowler, Public domain' },
 ],
 drinks: [
-{ name: 'Sauvignon blanc', kind: 'Wine', detail: 'Sharp, fruity white wine, above all from Marlborough.', image: sauvignon, imageCredit: 'CREDIT_sauvignon' },
-{ name: 'L&P', kind: 'Soft drink', detail: 'A lemon fizz first made with mineral water from Paeroa.', image: lp, imageCredit: 'CREDIT_lp' },
-{ name: 'Flat white', kind: 'Hot drink', detail: 'Espresso with silky milk. New Zealand and Australia both claim it.', image: flatwhite, imageCredit: 'CREDIT_flatwhite' },
+{ name: 'Sauvignon blanc', kind: 'Wine', detail: 'Sharp, fruity white wine, above all from Marlborough.', image: sauvignon, imageCredit: 'Ras / Juha Makkonen, CC BY-SA 4.0' },
+{ name: 'L&P', kind: 'Soft drink', detail: 'A lemon fizz first made with mineral water from Paeroa.', image: lp, imageCredit: 'Yvanyblog, CC BY-SA 4.0' },
+{ name: 'Flat white', kind: 'Hot drink', detail: 'Espresso with silky milk. New Zealand and Australia both claim it.', image: flatwhite, imageCredit: 'GeorgeMichaelFarewell, CC BY-SA 4.0' },
 ],
 },
 music: [

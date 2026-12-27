@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Rice, noodles, fresh herbs and fish sauce, balancing sour, salty, sweet and hot, with clear differences between north, centre and south.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Gỏi cuốn', detail: 'Fresh rice paper rolls with prawns, pork, herbs and a dipping sauce.', image: goicuon, imageCredit: 'CREDIT_goicuon' },
-{ course: 'main', name: 'Phở', detail: 'Rice noodles in a long-simmered broth with beef or chicken and herbs.', image: pho, imageCredit: 'CREDIT_pho' },
-{ course: 'dessert', name: 'Chè', detail: 'A sweet soup or pudding of beans, fruit, jellies and coconut milk.', image: che, imageCredit: 'CREDIT_che' },
+{ course: 'starter', name: 'Gỏi cuốn', detail: 'Fresh rice paper rolls with prawns, pork, herbs and a dipping sauce.', image: goicuon, imageCredit: 'pelican from Tokyo, Japan, CC BY-SA 2.0' },
+{ course: 'main', name: 'Phở', detail: 'Rice noodles in a long-simmered broth with beef or chicken and herbs.', image: pho, imageCredit: 'SerraKnightz, CC BY 4.0' },
+{ course: 'dessert', name: 'Chè', detail: 'A sweet soup or pudding of beans, fruit, jellies and coconut milk.', image: che, imageCredit: 'Mạnh An, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Cà phê sữa đá', kind: 'Coffee', detail: 'Strong dripped coffee with condensed milk over ice.', image: caphe, imageCredit: 'CREDIT_caphe' },
-{ name: 'Bia hơi', kind: 'Beer', detail: 'Light draught beer brewed daily and drunk on low stools at the kerb.', image: biahoi, imageCredit: 'CREDIT_biahoi' },
-{ name: 'Rượu cần', kind: 'Rice wine', detail: 'Fermented in a jar and shared through long straws in the highlands.', image: ruoucan, imageCredit: 'CREDIT_ruoucan' },
+{ name: 'Cà phê sữa đá', kind: 'Coffee', detail: 'Strong dripped coffee with condensed milk over ice.', image: caphe, imageCredit: 'Mike Verdone, Public domain' },
+{ name: 'Bia hơi', kind: 'Beer', detail: 'Light draught beer brewed daily and drunk on low stools at the kerb.', image: biahoi, imageCredit: 'Unknown author, CC BY-SA 2.0' },
+{ name: 'Rượu cần', kind: 'Rice wine', detail: 'Fermented in a jar and shared through long straws in the highlands.', image: ruoucan, imageCredit: 'Binh Giang, Public domain' },
 ],
 },
 music: [

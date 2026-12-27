@@ -21,9 +21,9 @@
  },
  {
   "path": "drinks/tinto.jpg",
-  "wiki": "Coffee production in Colombia",
   "shows": "a small cup of Colombian black coffee",
-  "credit": "CREDIT_tinto"
+  "credit": "CREDIT_tinto",
+  "file": "File:Black Coffee and Tea in White Cup is Hot.png"
  },
  {
   "path": "drinks/lulada.jpg",

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on wheat, olive oil, preserved lemon and spice blends, with Amazigh, Arab, Andalusian and Jewish roots and slow cooking in clay tagines.',
 ranking: { rank: 20, of: 100, score: 4.3, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Harira', detail: 'A thick tomato soup with lentils and chickpeas, the classic way to break the Ramadan fast.', image: harira, imageCredit: 'CREDIT_harira' },
-{ course: 'main', name: 'Couscous', detail: 'Steamed semolina heaped with vegetables and meat, traditionally shared on Fridays.', image: couscous, imageCredit: 'CREDIT_couscous' },
-{ course: 'dessert', name: 'Chebakia', detail: 'Flower-shaped fried pastry dipped in honey and scattered with sesame.', image: chebakia, imageCredit: 'CREDIT_chebakia' },
+{ course: 'starter', name: 'Harira', detail: 'A thick tomato soup with lentils and chickpeas, the classic way to break the Ramadan fast.', image: harira, imageCredit: 'Kattusa24, Public domain' },
+{ course: 'main', name: 'Couscous', detail: 'Steamed semolina heaped with vegetables and meat, traditionally shared on Fridays.', image: couscous, imageCredit: 'Khonsali, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Chebakia', detail: 'Flower-shaped fried pastry dipped in honey and scattered with sesame.', image: chebakia, imageCredit: 'Indif, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Mint tea', kind: 'Hot drink', detail: 'Green tea with fresh mint and plenty of sugar, poured from a height.', image: minttea, imageCredit: 'CREDIT_minttea' },
-{ name: 'Nous-nous', kind: 'Coffee', detail: 'A glass of half coffee, half milk, a café staple.', image: nousnous, imageCredit: 'CREDIT_nousnous' },
-{ name: 'Orange juice', kind: 'Soft drink', detail: 'Squeezed to order at stalls such as those on Jemaa el-Fnaa.', image: orangejuice, imageCredit: 'CREDIT_orangejuice' },
+{ name: 'Mint tea', kind: 'Hot drink', detail: 'Green tea with fresh mint and plenty of sugar, poured from a height.', image: minttea, imageCredit: 'Munfarid1, CC BY-SA 4.0' },
+{ name: 'Nous-nous', kind: 'Coffee', detail: 'A glass of half coffee, half milk, a café staple.', image: nousnous, imageCredit: 'Verónica Ortega, CC BY-SA 2.0' },
+{ name: 'Orange juice', kind: 'Soft drink', detail: 'Squeezed to order at stalls such as those on Jemaa el-Fnaa.', image: orangejuice, imageCredit: 'rawpixel.com, CC0' },
 ],
 },
 music: [
