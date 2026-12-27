@@ -15,7 +15,8 @@ const HIDDEN = { visibility: 'hidden' } as const;
 /** What a button that leads somewhere says */
 const words = (from: PlaceId, to: PlaceId) => {
   const { part, words } = PLACES[to];
-  return part === PLACES[from].part ? words ?? 'Back' : to === 'cupola' ? words : part;
+  if (part === PLACES[from].part) return PLACES[from].back === to ? 'Back' : words ?? 'Back';
+  return to === 'cupola' ? words : part;
 };
 
 export default function Inside({ start, onClose }: { start: PlaceId; onClose: () => void }) {
@@ -59,7 +60,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
             let at = spots.get(id);
             // A way out that is behind the visitor waits in the corner instead
             const docked = !at && id.startsWith('to:');
-            if (docked) at = [width - 16 - mark.offsetWidth / 2, 38 + 52 * row++];
+            if (docked) at = [width - 16 - mark.offsetWidth / 2, 34 + 52 * row++];
             else if (at && id.startsWith('to:')) {
               // Whole words, clear of the buttons along the top
               const half = mark.offsetWidth / 2 + 12;

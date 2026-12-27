@@ -3,7 +3,7 @@ import { PLACES, type PlaceId } from './places';
 
 /** Pixels to the metre, and where the middle of the long axis is */
 const M = 6;
-const X = 122;
+const X = 138;
 const Y = 96;
 
 interface Shape {
@@ -39,7 +39,7 @@ const SHAPES: Shape[] = [
 
 export default function StationMap({ here, visited, onGo }: { here?: string; visited: (part: string) => boolean; onGo: (to: PlaceId) => void }) {
   return (
-    <svg className="inside-map" viewBox="0 0 250 316" role="group" aria-label="Plan of the station">
+    <svg className="inside-map" viewBox="0 0 264 316" role="group" aria-label="Plan of the station">
       {SHAPES.map(({ to, at, size, name, round, folded }) => {
         const { part } = PLACES[to];
         const current = part === here;

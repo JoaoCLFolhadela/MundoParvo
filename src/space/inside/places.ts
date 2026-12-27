@@ -63,15 +63,15 @@ export const PLACES: Record<PlaceId, Place> = {
 }
 
 /** Two places and what to steer through between them. The first and last of these are also where the buttons hang */
-type Link = { ends: [PlaceId, PlaceId]; via: Spot[]; marks?: [Spot, Spot] }
-const link = (a: PlaceId, b: PlaceId, room: RoomId, via: Three[], marks?: [Three, Three]): Link => ({
-  ends: [a, b], via: via.map((v) => spot(room, ...v)), marks: marks && (marks.map((v) => spot(room, ...v)) as [Spot, Spot]),
+type Link = { ends: [PlaceId, PlaceId]; via: Spot[]; marks?: [Spot, Spot]; /** Only the first end has a button */ once?: boolean }
+const link = (a: PlaceId, b: PlaceId, room: RoomId, via: Three[], marks?: [Three, Three], once?: boolean): Link => ({
+  ends: [a, b], once, via: via.map((v) => spot(room, ...v)), marks: marks && (marks.map((v) => spot(room, ...v)) as [Spot, Spot]),
 })
 
 export const LINKS: Link[] = [
   link('hatch', 'middle', 'tranquility', [], [[4.3, 0, 0.72], [0.6, 0, -0.1]]),
   link('middle', 'cupola', 'tranquility', [[4.05, 0, -0.25], [4.3, 0, -1.1]], [[4.3, 0, -1.3], [4.3, 0, -1.05]]),
-  link('hatch', 'cupola', 'tranquility', [[2.8, 0, 0.1], [4.05, 0, -0.3], [4.3, 0, -1.1]], [[4.3, 0, -1.07], [4.3, 0, -1.05]]),
+  link('hatch', 'cupola', 'tranquility', [[2.8, 0, 0.1], [4.05, 0, -0.3], [4.3, 0, -1.1]], [[4.3, 0, -1.07], [4.3, 0, -1.05]], true),
   link('cupola', 'glass', 'tranquility', [], [[4.7, -0.69, -2.62], [4.05, 0.5, -1.7]]),
   link('unity', 'hatch', 'unity', [[3.5, 0.6, 0.02], [3.55, 1.2, 0], [3.55, 2.1, 0]]),
   link('unity', 'quest', 'unity', [[3.5, -0.6, 0.02], [3.55, -1.2, 0], [3.55, -2.1, 0]]),
@@ -99,7 +99,7 @@ export const LINKS: Link[] = [
 
 /** The links from a place: where each leads, through what, and where its button hangs */
 export function doors(from: PlaceId): { to: PlaceId; via: Spot[]; mark: Spot }[] {
-  return LINKS.filter((l) => l.ends.includes(from)).map(({ ends: [a, b], via, marks }) => {
+  return LINKS.filter((l) => l.ends[0] === from || (l.ends[1] === from && !l.once)).map(({ ends: [a, b], via, marks }) => {
     const there = a === from
     const path = there ? via : [...via].reverse()
     // Through a hatch the button hangs in it; within a room, where one ends up
