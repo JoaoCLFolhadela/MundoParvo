@@ -264,10 +264,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tarrafal_Concentration_Camp_-_inside.jpg"
  },
  "src/data/countries/cape-verde/heritage/pedradelume.jpg": {
-  "file": "File:Pedra Lume CV.jpg",
-  "author": "Ingo Wölbern",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Pedra_Lume_CV.jpg"
+  "file": "File:Salinas - Pedra Lume.JPG",
+  "author": "Catiaritaferreira",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salinas_-_Pedra_Lume.JPG"
  },
  "src/data/countries/cape-verde/heritage/saofilipe.jpg": {
   "file": "File:Jardim Florido, S. Filipe. Fogo, Cape Verde - 1997.jpg",
@@ -450,10 +450,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pylons_and_obelisk_Luxor_temple.JPG"
  },
  "src/data/countries/egypt/heritage/nubia.jpg": {
-  "file": "File:Templo de Ramsés II, Abu Simbel, Egipto, 2022-04-02, DD 26-28 HDR.jpg",
+  "file": "File:Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 153.jpg",
   "author": "Diego Delso",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Rams%C3%A9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_26-28_HDR.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Nefertari,_Abu_Simbel,_Egipto,_2022-04-02,_DD_153.jpg"
  },
  "src/data/countries/egypt/heritage/cairo.jpg": {
   "file": "File:Qalawun Complex morning.jpg",
@@ -508,12 +508,6 @@
   "author": "Munfarid1",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Moroccan_mint_tea_on_a_traditional_tray.jpg"
- },
- "src/data/countries/morocco/drinks/nousnous.jpg": {
-  "file": "File:Desayuno con tortitas en Becerril de la Sierra.jpg",
-  "author": "Verónica Ortega",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Desayuno_con_tortitas_en_Becerril_de_la_Sierra.jpg"
  },
  "src/data/countries/morocco/drinks/orangejuice.jpg": {
   "file": "File:Orangejuice.jpg",
@@ -599,18 +593,6 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Matapa.jpg"
  },
- "src/data/countries/mozambique/drinks/beer.jpg": {
-  "file": "File:2M Mac-Mahon Mozambique (3105533616).jpg",
-  "author": "Andrew Moore from Johannesburg, South Africa",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2M_Mac-Mahon_Mozambique_(3105533616).jpg"
- },
- "src/data/countries/mozambique/drinks/maheu.jpg": {
-  "file": "File:Mageu (carton and glass).JPG",
-  "author": "Garble at English Wikipedia",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Mageu_(carton_and_glass).JPG"
- },
  "src/data/countries/mozambique/dress/capulana.jpg": {
   "file": "File:Mozambique 01200 (5054130545).jpg",
   "author": "Steve Evans from Citizen of the World",
@@ -636,10 +618,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Quirimbas_Fisherman_on_dhow_safari.JPG"
  },
  "src/data/countries/mozambique/heritage/gorongosa.jpg": {
-  "file": "File:Gorongosa Park Gate.JPG",
-  "author": "Brian Dell",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Gorongosa_Park_Gate.JPG"
+  "file": "File:Waterbuck - Kobus ellipsiprymnus, Gorongosa National Park, Mozambique (42449955021).jpg",
+  "author": "Judy Gallagher",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waterbuck_-_Kobus_ellipsiprymnus,_Gorongosa_National_Park,_Mozambique_(42449955021).jpg"
  },
  "src/data/countries/mozambique/heritage/bazaruto.jpg": {
   "file": "File:ISS059-E-92404 - View of Mozambique.jpg",
@@ -846,10 +828,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sato_thai_devanom.jpg"
  },
  "src/data/countries/thailand/dress/mohom.jpg": {
-  "file": "File:2013 Yasothon Rocket Festival 02.jpg",
-  "author": "Takeaway",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2013_Yasothon_Rocket_Festival_02.jpg"
+  "file": "File:Siam Society - Bangkok - 2017-07-25 (072).jpg",
+  "author": "Iudexvivorum",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Siam_Society_-_Bangkok_-_2017-07-25_(072).jpg"
  },
  "src/data/countries/thailand/heritage/ayutthaya.jpg": {
   "file": "File:Ayutthaya Wat Chaiwatthanaram 2.jpg",
@@ -1026,16 +1008,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2_(Chud_Thai).webp"
  },
  "src/data/countries/nigeria/dishes/peppersoup.jpg": {
-  "file": "File:Catfish pepper soup with vegetables.jpg",
-  "author": "Halima Waziri",
+  "file": "File:Fish pepper soup.jpg",
+  "author": "Salma kyari",
   "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Catfish_pepper_soup_with_vegetables.jpg"
- },
- "src/data/countries/nigeria/drinks/kunu.jpg": {
-  "file": "File:Kunu zaki 04.jpg",
-  "author": "Next level19",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kunu_zaki_04.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_pepper_soup.jpg"
  },
  "src/data/countries/nigeria/dress/agbada.jpg": {
   "file": "File:Philip Emeagwali in white \"agbada.\".jpg",

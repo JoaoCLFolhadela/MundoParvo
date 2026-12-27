@@ -6,7 +6,6 @@ import harira from './dishes/harira.jpg';
 import couscous from './dishes/couscous.jpg';
 import chebakia from './dishes/chebakia.jpg';
 import minttea from './drinks/minttea.jpg';
-import nousnous from './drinks/nousnous.jpg';
 import orangejuice from './drinks/orangejuice.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Morocco', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mo.json' };
@@ -29,7 +28,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Mint tea', kind: 'Hot drink', detail: 'Green tea with fresh mint and plenty of sugar, poured from a height.', image: minttea, imageCredit: 'Munfarid1, CC BY-SA 4.0' },
-{ name: 'Nous-nous', kind: 'Coffee', detail: 'A glass of half coffee, half milk, a café staple.', image: nousnous, imageCredit: 'Verónica Ortega, CC BY-SA 2.0' },
+{ name: 'Nous-nous', kind: 'Coffee', detail: 'A glass of half coffee, half milk, a café staple.' },
 { name: 'Orange juice', kind: 'Soft drink', detail: 'Squeezed to order at stalls such as those on Jemaa el-Fnaa.', image: orangejuice, imageCredit: 'rawpixel.com, CC0' },
 ],
 },
