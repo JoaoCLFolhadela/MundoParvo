@@ -141,10 +141,10 @@ STRAIGHT = Legs((0, 0, 0), (0, 0, 0))
 # ---------------------------------------------------------------- sewing
 
 def sewn(name, colour, how=None, bands=(), keep=None, legs=STRAIGHT, dashed=False, group='paint', cuts=(), without=None):
-    """A piece of NASA's suit. A band is (middle, way along the limb, half its width, colour, how far it
-    reaches from its middle), cut into the cloth itself.
-    `keep` says by its middle which triangles to take; `cuts` are planes along which the cloth changes.
-    `without` leaves out the part that has so many triangles"""
+    """A piece of NASA's suit, in the cloth `how` lays on it. A band is (middle, way along the limb, half its width,
+    colour, how far it reaches from its middle), cut into the cloth itself. `keep` says by its middle which triangles to
+    take, `without` leaves out the part of so many triangles (some of NASA's are there twice), and `cuts` are planes
+    along which the cloth changes"""
     bm = bmesh.new()
     corners = [bm.verts.new(v) for v in BODY[name + ':corners'] / 1e4]
     for t in BODY[name + ':triangles']:
@@ -330,7 +330,7 @@ def arms(poses, colour, hands, tips, bands=(), left=None, right=None, trims=(Non
                 more(cap, sleeve)
         joint = Matrix.Translation((s * .25, .16, -.04)) @ Matrix.Diagonal((.95, 1, 1.03, 1))      # behind the seam at the shoulder
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=.129, matrix=joint)
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=.12, matrix=joint)
         bmesh.ops.triangulate(bm, faces=bm.faces)
         lay(bm, on_any(size=.4))
         finish(bm, colour, CLOTH, smooth=True, uv=True)
@@ -388,7 +388,7 @@ def emu(m, stripe=None, poses=((0, 0), (0, 0)), legs=((36, 80, 24), (26, 90, 30)
         soles = [((s * .145, -1.345, .2), (0, 1, .04), .034, SOLE) for s in (-1, 1)]
         sewn('leg.cloth', WHITE, on_leg, [*soles, *(((s * .145, -1.2, .12), (0, 1, .0), .006, STEEL_BLUE) for s in (-1, 1))], legs=bend)
         sewn('leg.band', WHITE if stripe != 'whole' else c, on_leg, legs=bend, dashed=c if stripe == 'dashed' else False)
-        sewn('head.cloth', WHITE, on_any('plain', .42, (0, .5, 0))), sewn('pack.cloth', WHITE, on_pack), sewn('chest.cloth', WHITE, on_any('plain', .3))
+        sewn('head.cloth', WHITE, on_any('plain', .42, (0, .5, 0))), sewn('pack.cloth', WHITE, on_pack), sewn('chest.cloth', WHITE, on_any('plain', .3), without=12)
         sewn('head.band', c if stripe else STEEL_BLUE), sewn('head.visor', (1, .62, .13), group='metal')
         sewn('chest.panel', (1, 1, 1), lambda p, n: ('front', min(1, max(0, (p.x - .006) / .151)), min(1, max(0, (.09 - p.y) / .108))))
         for name in ('chest.black', 'head.black'):
