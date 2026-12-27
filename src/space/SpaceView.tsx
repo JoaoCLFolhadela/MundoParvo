@@ -27,7 +27,10 @@ const WorldLedger = lazy(() => import('./ledger/WorldLedger'));
 const loadStation = () => import('./IssStation');
 const IssStation = lazy(loadStation);
 const CraftStation = lazy(() => import('./CraftStation'));
-const Icarus = lazy(() => import('./Icarus'));
+const loadIcarus = () => import('./Icarus');
+const Icarus = lazy(loadIcarus);
+/** How long the fall into the Sun lasts */
+const BURN_MS = 6400;
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');
@@ -117,10 +120,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const leaveStation = useCallback(() => setStation(null), []);
   /** Flown too close to the Sun */
   const [burning, setBurning] = useState(false);
+  // Fetched once we are at the Sun, so that the fall never waits for its wings
+  useEffect(() => { if (focus.planet === 'sun') loadIcarus().then((m) => m.preload(), () => {}); }, [focus]);
   /** Falling into it all the while, until the flash */
   const plunging = useRef(false);
   const throwBack = useCallback(() => {
     plunging.current = false;
+    explorer.recordFound('icarus');
     flight.go(1);
   }, [flight]);
   const cooled = useCallback(() => setBurning(false), []);
@@ -328,7 +334,6 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     };
     flight.burn = () => {
       if (at.planet !== 'sun') return false;
-      explorer.recordFound('icarus');
       setBurning(true);
       setPicked(null);
       setLedger(null);
@@ -471,7 +476,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (nowRests !== rests) setResting((rests = nowRests));
       if (flight.closest !== full) setClosest((full = flight.closest));
       // Under the flash we are let go of at once
-      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / 5200) : 0;
+      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / BURN_MS) : 0;
       const lens = flight.magnified * (1 + 1.6 * plunge ** 2);
 
       if (galaxy === undefined && deep > 1.4) {
@@ -837,7 +842,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
       {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
-    {burning && <Suspense><Icarus onThrown={throwBack} onOut={cooled} /></Suspense>}
+    {burning && <Suspense><Icarus lasts={BURN_MS} onThrown={throwBack} onOut={cooled} /></Suspense>}
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && (
       <Suspense>
