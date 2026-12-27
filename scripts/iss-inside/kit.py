@@ -475,6 +475,8 @@ def doorway(side, x, hole, depth, plates, word=None, shut=False, lining='cloth',
     rim(m, hole, depth, lining=lining)
     if shut:
         door(at(m, 0, 0, -depth + .1), hole - .08)
+    elif hole > .6:     # the next room's tunnel is a little narrower: nothing is to be seen round it
+        skin([square(m, hole - .06, .2, -depth + .01), square(m, .548, .2, -depth + .01)], lining)
     if word:
         sign(upright(side, x, hole + .12, .006, w) if side in ('left', 'right') else on(side, x - hole - .13, 0, .006, w), word)
     if rails:
