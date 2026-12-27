@@ -518,6 +518,42 @@ def bags(places):
         bag(size, lean(m, rnd.uniform(-6, 6), 'Z'), colour)
 
 
+WEBBING = (.46, .4, .26)
+
+
+def cargo(m, size, colour='white', across=(-.45, .45), along=(0,), strap=WEBBING, label=True, puff=.05):
+    """A big square bag, crumpled, with webbing round it both ways: `m` is at its middle, z out"""
+    half = Vector(size) / 2
+    seed = Vector((rnd.random() * 90, rnd.random() * 90, 0))
+
+    def skin_at(c, out=0.):
+        """Where a spot on the cube from -1 to 1 comes to lie"""
+        p = Vector(c[i] * (1 - .05 * (c[(i + 1) % 3] ** 6 + c[(i + 2) % 3] ** 6)) + c[i] * puff * (1 - c[(i + 1) % 3] ** 2) * (1 - c[(i + 2) % 3] ** 2) for i in range(3))
+        q = Vector((p.x * half.x, p.y * half.y, p.z * half.z))
+        w = noise.noise(q * 5 + seed) * .016 + (1 - min(1, abs(noise.noise(q * 9 + seed)) * 4)) ** 2 * -.011
+        n = Vector((c[0] ** 9, c[1] ** 9, c[2] ** 9)).normalized()
+        return m @ (q + n * (w + out))
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True)
+    for v in bm.verts:
+        v.co = skin_at(v.co.copy())
+    finish(bm, colour, smooth=True)
+    around = [(-1 + k / 4, 1) for k in range(8)] + [(1, 1 - k / 4) for k in range(8)] + [(1 - k / 4, -1) for k in range(8)] + [(-1, -1 + k / 4) for k in range(8)]
+    for axis, spots in ((0, across), (1, along)):
+        wide = .022 / half[axis]
+        for s in spots:
+            loops = []
+            for d in (-wide, wide):
+                loops.append([skin_at(Vector((s + d, a, b) if axis == 0 else (a, s + d, b)), .007) for a, b in around])
+            skin(loops, strap, smooth=True)
+            c = Vector((s, rnd.uniform(-.5, .5), 1)) if axis == 0 else Vector((rnd.uniform(-.25, .25), s, 1))
+            box((.05, .04, .012), Matrix.Translation(skin_at(c, .014) - m.translation) @ m, 'steel', 'metal', bevel=.004)
+    if label:
+        c = skin_at(Vector((.1, -.55, 1)), .012)
+        card(Matrix.Translation(c - m.translation) @ m, .15, .1, rnd.choice(['tag0', 'tag1', 'tag2']))
+
+
 def extinguisher(m):
     """Standing along the y of `m`"""
     rod(m @ Vector((0, -.2, .06)), m @ Vector((0, .18, .06)), .055, 'red', sides=24)
@@ -584,8 +620,11 @@ def tube(m, profile, colour, group='paint', sides=40, smooth=True, arc=None):
     return skin(loops, colour, group, smooth=smooth)
 
 
-def soft(parts, colour, folds=.008, fine=.022, seed=0, group='paint', faces=9000):
-    """Cloth or flesh round a set of limbs: (a, b, radius at a, radius at b) or (centre, (rx, ry, rz)), melted into one"""
+def soft(parts, colour, folds=.008, fine=.022, seed=0, group='paint', faces=9000, tight=11):
+    """Cloth round a set of limbs: (a, b, radius at a, radius at b) or (centre, (rx, ry, rz)), melted into one of at most
+    `faces` triangles. Its creases run round each limb, about `tight` a metre"""
+    limbs = [(Vector(p[0]), Vector(p[1]), max(p[2], p[3])) for p in parts if len(p) == 4 and (Vector(p[1]) - Vector(p[0])).length > .1]
+    limbs += [(c + Vector((0, -r[1], 0)), c + Vector((0, r[1], 0)), max(r[0], r[2])) for c, r in ((Vector(p[0]) if not isinstance(p[0], Matrix) else p[0].translation, p[1]) for p in parts if len(p) == 2)]
     bm = bmesh.new()
     for part in parts:
         if len(part) == 4:
@@ -610,23 +649,51 @@ def soft(parts, colour, folds=.008, fine=.022, seed=0, group='paint', faces=9000
     ease.factor, ease.iterations = .5, 6
     done = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bpy.data.objects.remove(obj)
+    shade = {}
     bm = bmesh.new()
     bm.from_mesh(done)
     bm.normal_update()
     off = Vector((seed * 3.7, seed * 1.3, seed))
+    c = Vector(COLOURS[colour] if isinstance(colour, str) else colour)
     for v in bm.verts:
         p = v.co + off
-        # Creases run round the limbs, tighter in some places than others
-        crease = noise.noise(Vector((p.x * 9, p.y * 9, p.z * 26))) * .7 + noise.noise(p * 11) * .6 + noise.noise(p * 27) * .25
-        v.co += v.normal * crease * folds
+        # Where on its limb it is: how far along, and which way round
+        best = None
+        for one, two, r in limbs:
+            d = two - one
+            t = max(0, min(1, (v.co - one).dot(d) / d.length_squared))
+            near = (v.co - one - d * t)
+            if best is None or near.length - r < best[0]:
+                best = (near.length - r, d.normalized(), (v.co - one).dot(d.normalized()), near)
+        _, d, along, near = best
+        flat = near.normalized() if near.length else Vector((1, 0, 0))
+        q = flat * 1.15 + d * along * tight + off
+        deep = (1 - min(1, abs(noise.noise(q)) * 3.4)) ** 2
+        fine_ = (1 - min(1, abs(noise.noise(flat * 2.6 + d * along * tight * 2.3 + off * 2)) * 3)) ** 2
+        v.co += v.normal * (noise.noise(p * 6) * .5 - deep - .45 * fine_) * folds
+        deep = min(1, deep + .4 * fine_)
+        v.co += v.normal * folds * .3
+        shade[tuple(round(q, 4) for q in v.co)] = 1 - .3 * min(1, deep) * min(1, folds / .012)
     obj = finish(bm, colour, group, smooth=True)
     count = len(obj.data.polygons)
-    if count > faces:
+    if count * 2 > faces:
         less = obj.modifiers.new('less', 'DECIMATE')
-        less.ratio = faces / count
+        less.ratio = faces / count / 2
         mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         obj.modifiers.clear()
         obj.data = mesh
+    # The depth of a crease is a little darker, painted on so that it shows however coarse the light is
+    from mathutils.kdtree import KDTree
+    tree = KDTree(len(shade))
+    values = list(shade.values())
+    for k, q in enumerate(shade):
+        tree.insert(q, k)
+    tree.balance()
+    dark = [values[tree.find(v.co)[1]] for v in obj.data.vertices]
+    attr = obj.data.color_attributes[0]
+    for loop, d in zip(obj.data.loops, attr.data):
+        k = dark[loop.vertex_index]
+        d.color = (c.x * k, c.y * k, c.z * k, 1)
     return obj
 
 
