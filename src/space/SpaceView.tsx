@@ -734,12 +734,12 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     if (id && THING_IDS.includes(id)) found('thing', id);
   }, [picked, station]);
 
-  /** Down to a planet or one of its moons, up close */
-  const fly = (planet: string, moon: string | null) => {
+  /** Down to a planet or one of its moons: up close (stop 0), or the planet among its moons (stop 1) */
+  const fly = (planet: string, moon: string | null, stop = 0) => {
     wish.current = { planet, moon };
-    asked.current = moon ?? planet;
+    asked.current = stop ? null : moon ?? planet;
     setPicked(null);
-    flight.go(0);
+    flight.go(stop);
   };
 
   const { title, line, card: about } = stopAt(level, focus);
@@ -750,21 +750,21 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const card = [about, ...places].find((c) => c.id === picked);
   /** Places that can be seen by themselves need no dot */
   const drawn = (c: Card) => (level === 1 && 'days' in c) || (level === 2 && c.id !== 'voyager') || level === 4;
-  /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card */
+  /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card.
+   * From the Solar System a planet is first seen among its moons */
   const pick = (id: string) => {
     if (STATIONS.has(id)) { setPicked(null); setStation(id); }
-    else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null);
+    else if (level === 2 && PLANETS.some((p) => p.id === id)) fly(id, null, 1);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
-    else if (level === 1 && LEDGERS.has(id)) fly(id, null);
-    else if (!level && LEDGERS.has(id)) setLedger(id);
+    else if (level <= 1 && LEDGERS.has(id)) setLedger(id);
     else if (home && id === about.id) setLedger('earth');
     else if (level === 3 && (id === 'sgr' || id === 'here') && picked !== id) { setPicked(id); glideTo.current(id); }
     else setPicked(picked === id ? null : id);
   };
   useEffect(() => {
     tapBall.current = () => {
-      if (level === 1) fly(focus.planet, null);
-      else if (!level && !focus.moon && LEDGERS.has(focus.planet)) setLedger(focus.planet);
+      if (level <= 1 && !focus.moon && LEDGERS.has(focus.planet)) setLedger(focus.planet);
+      else if (level === 1) fly(focus.planet, null);
     };
   });
   return (
