@@ -600,6 +600,9 @@ function LayerList({ label, role = 'radiogroup', children }: { label: string; ro
   );
 }
 
+/** Each category's engraved seal, resting and open (red), by the category's icon name */
+const SEAL_ART = import.meta.glob<string>('../assets/layers/*.webp', { eager: true, import: 'default' });
+
 /** The seals along the foot of the map, one per category, and the list that rises from the open one. */
 function LayerDock({ ref, cats, open, onOpen, current, catState, count, children }: {
   ref: RefObject<HTMLDivElement | null>;
@@ -649,7 +652,11 @@ function LayerDock({ ref, cats, open, onOpen, current, catState, count, children
             className={catState(c.id, open?.id ?? current.category)}
             {...hover.seal(c.id)}
           >
-            <span className="dock-seal"><LayerIcon id={c.icon} />{count(c.id)}</span>
+            <span className="dock-seal">
+              <img src={SEAL_ART[`../assets/layers/${c.icon}.webp`]} alt="" draggable={false} />
+              <img className="lit" src={SEAL_ART[`../assets/layers/${c.icon}-open.webp`]} alt="" draggable={false} />
+              {count(c.id)}
+            </span>
             <span className="cat-label">{c.short ?? c.label}</span>
           </button>
         ))}
