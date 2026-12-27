@@ -1,5 +1,5 @@
 /** Something in orbit up close: its 3D model in the sky, with its ledger beside it */
-import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type RefObject } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type RefObject } from 'react';
 import type * as THREE from 'three';
 import { explorer } from '../hooks/useExplorer';
 import { useSheetDrag } from '../hooks/useSheetDrag';
@@ -17,6 +17,8 @@ export interface Parts {
   parts: IssPart[];
   part: IssPart | null;
   choose: (p: IssPart) => void;
+  /** Goes inside, for the parts one can go inside of */
+  enter: (p: IssPart) => (() => void) | undefined;
 }
 
 export interface Craft {
@@ -38,6 +40,9 @@ export interface Craft {
   onPart?: (part: IssPart) => void;
   /** The model has ships docked to it that can be hidden */
   ships?: boolean;
+  /** Its rooms: the view from within, and the parts it can be entered by */
+  Inside?: ComponentType<{ part: string; onClose: () => void }>;
+  rooms?: string[];
 }
 
 export interface StationProps {
@@ -51,7 +56,7 @@ export interface StationProps {
 }
 
 export default function Station({ craft, onClose, behind, from, back }: StationProps & { craft: Craft }) {
-  const { load, Trends, onPart } = craft;
+  const { load, Trends, onPart, Inside, rooms } = craft;
   const box = useRef<HTMLDivElement>(null);
   const [flying, setFlying] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -66,6 +71,9 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
   const [tab, setTab] = useState<string | null>(null);
   const [factOpen, setFactOpen] = useState(false);
   const [trends, setTrends] = useState(false);
+  /** The part we are inside of */
+  const [room, setRoom] = useState<string | null>(null);
+  const comeOut = useCallback(() => setRoom(null), []);
   const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const drag = useSheetDrag(panel);
@@ -96,9 +104,11 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
     }
   }, [behind, from, load]);
   useEffect(() => viewer.current?.showShips(ships), [ships]);
+  useEffect(() => viewer.current?.rest(!!room), [room]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      // Inside, the key is the inside's
+      if (e.key !== 'Escape' || room) return;
       e.stopPropagation();
       if (trends) setTrends(false);
       else if (open && !flying) setOpen(false);
@@ -106,7 +116,7 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [leave, open, trends, flying]);
+  }, [leave, open, trends, flying, room]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [tab]);
   useEffect(() => { if (tab && tab !== 'sources') explorer.recordFound(`tab:${craft.id}:${tab}`); }, [tab, craft.id]);
 
@@ -117,6 +127,7 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
     viewer.current?.light(next?.name ?? null);
     setPart(next);
   };
+  const enter = (p: IssPart) => (Inside && rooms?.includes(p.name) ? () => setRoom(p.name) : undefined);
   const Body = craft.tabs.find((t) => t.id === tab)?.body;
 
   return (
@@ -132,8 +143,10 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
           <section className="iss-part" aria-live="polite">
             <h3>{part.name}</h3>
             <p>{part.note}</p>
+            {enter(part) && <button className="iss-enter" onClick={enter(part)}>Look inside</button>}
           </section>
         )}
+        {!failed && ready && !part && Inside && rooms && <button className="iss-btn iss-in" onClick={() => setRoom(rooms[0])}>Go inside</button>}
         {!failed && craft.ships && <label className="iss-ships"><input type="checkbox" checked={ships} onChange={(e) => setShips(e.target.checked)} /> Visiting ships</label>}
       </div>
       {open && (
@@ -167,7 +180,7 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
           </nav>
           <div className="sl-body" ref={body} key={tab ?? 'overview'}>
             {tab === null && craft.overview}
-            {Body && <Body parts={parts} part={part} choose={choose} />}
+            {Body && <Body parts={parts} part={part} choose={choose} enter={enter} />}
             {tab === 'sources' && (
               <section className="sl-block">
                 <h3>Sources</h3>
@@ -185,6 +198,7 @@ export default function Station({ craft, onClose, behind, from, back }: StationP
         </aside>
       )}
       {trends && Trends && <Trends onClose={closeTrends} />}
+      {room && Inside && <Suspense fallback={null}><Inside part={room} onClose={comeOut} /></Suspense>}
     </div>
   );
 }

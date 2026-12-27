@@ -266,7 +266,7 @@ export function showIss(
   canvas.addEventListener('pointerup', onUp)
 
   let last = 0
-  renderer.setAnimationLoop((now: number) => {
+  const frame = (now: number) => {
     const dt = Math.min(50, last ? now - last : 16)
     last = now
     if (way === 'in') {
@@ -295,11 +295,17 @@ export function showIss(
       left = true
       flight?.onLeft()
     }
-  })
+  }
+  renderer.setAnimationLoop(frame)
 
   return {
     light,
     leave,
+    /** Stop drawing while something covers the view */
+    rest(on: boolean) {
+      last = 0
+      renderer.setAnimationLoop(on ? null : frame)
+    },
     showShips(on: boolean) {
       shipsOn = on
       const ships = station.getObjectByName('ships')
