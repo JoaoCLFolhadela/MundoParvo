@@ -376,5 +376,83 @@
   "author": "Mmkay",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tea_glass_in_RZD_train.JPG"
+ },
+ "src/data/countries/ireland/dress/aran.jpg": {
+  "file": "File:Aran cardigan.jpg",
+  "author": "Lisa Dusseault from USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg"
+ },
+ "src/data/countries/spain/dress/flamenca.jpg": {
+  "file": "File:Feria abril 2011 0001.jpg",
+  "author": "Sevilla Congress & Convention Bureau",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feria_abril_2011_0001.jpg"
+ },
+ "src/data/countries/albania/dress/plis.jpg": {
+  "file": "File:Ethnographic museum kruja1.JPG",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ethnographic_museum_kruja1.JPG"
+ },
+ "src/data/countries/brazil/dress/baiana.jpg": {
+  "file": "File:Bahianatípica.JPG",
+  "author": "Jofrigerio",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bahianat%C3%ADpica.JPG"
+ },
+ "src/data/countries/brazil/dress/vaqueiro.jpg": {
+  "file": "File:Vaqueiro baiano, ano 1903, Riachão do Jacuípe, Bahia.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vaqueiro_baiano,_ano_1903,_Riach%C3%A3o_do_Jacu%C3%ADpe,_Bahia.jpg"
+ },
+ "src/data/countries/mexico/dress/huipil.jpg": {
+  "file": "File:Faustina Sumano García and her daughter Francisca Guillermina, San Juan Chilateca.jpg",
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Faustina_Sumano_Garc%C3%ADa_and_her_daughter_Francisca_Guillermina,_San_Juan_Chilateca.jpg"
+ },
+ "src/data/countries/albania/heritage/ohrid.jpg": {
+  "file": "File:Point above Ohrid Lake (31521075588).jpg",
+  "author": "David Stanley from Nanaimo, Canada",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Point_above_Ohrid_Lake_(31521075588).jpg"
+ },
+ "src/data/countries/greece/heritage/mystras.jpg": {
+  "file": "File:GR-mystras-pantanassa-kirche-aussen.jpg",
+  "author": "Bgabel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GR-mystras-pantanassa-kirche-aussen.jpg"
+ },
+ "src/data/countries/greece/heritage/rhodes.jpg": {
+  "file": "File:Rhodes, Grand Master Palace 02.JPG",
+  "author": "Go-2-nice-places",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhodes,_Grand_Master_Palace_02.JPG"
+ },
+ "src/data/countries/hungary/heritage/hortobagy.jpg": {
+  "file": "File:Hortobagy híd.jpg",
+  "author": "Original uploader was user:Lily15 at hu.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hortobagy_h%C3%ADd.jpg"
+ },
+ "src/data/countries/montenegro/heritage/stecci.jpg": {
+  "file": "File:Stećci south-east of Žabljak, Montenegro, September 2022 05.jpg",
+  "author": "Calistemon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ste%C4%87ci_south-east_of_%C5%BDabljak,_Montenegro,_September_2022_05.jpg"
+ },
+ "src/data/countries/sweden/heritage/drottningholm.jpg": {
+  "file": "File:D'Schloss Drottningholm vum Park aus gesinn.jpg",
+  "author": "Ernmuhl at Luxembourgish Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D%27Schloss_Drottningholm_vum_Park_aus_gesinn.jpg"
+ },
+ "src/data/countries/united-states/heritage/liberty.jpg": {
+  "file": "File:Lady Liberty under a blue sky (cropped).jpg",
+  "author": "Mcj1800",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lady_Liberty_under_a_blue_sky_(cropped).jpg"
  }
 }

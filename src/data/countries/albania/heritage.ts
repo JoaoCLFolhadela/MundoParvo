@@ -51,10 +51,10 @@ export const heritage: NonNullable<Culture['heritage']> = {
       place: 'Lake Ohrid, Pogradec',
       inscribed: '2019',
       image: ohrid,
-      imageCredit: 'idobi, CC BY-SA 3.0',
+      imageCredit: 'David Stanley from Nanaimo, Canada, CC BY 2.0',
       imagePage: commons('Pogradec,_Lake_Ohrid_-_Albania.jpg'),
       detail: 'One of Europe\'s oldest and deepest lakes, home to species found nowhere else. The North Macedonian side was inscribed in 1979–80; the Albanian shore was added in 2019.',
-      wiki: 'https://en.wikipedia.org/wiki/Lake_Ohrid',
+      wiki: 'https://en.wikipedia.org/wiki/Lake_Ohrid', imagePage: 'https://commons.wikimedia.org/wiki/File:Point_above_Ohrid_Lake_(31521075588).jpg'
     },
     {
       name: 'Krujë and its castle',
