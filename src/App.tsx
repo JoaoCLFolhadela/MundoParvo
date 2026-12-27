@@ -23,6 +23,7 @@ import { useCountry } from './hooks/useCountry';
 import { readLink, useCountryLink, type LedgerTab } from './hooks/useCountryLink';
 import { CountrySearch } from './components/CountrySearch';
 import type { CountryProfile } from './data/types';
+import type { LedgerSpot } from './data/ledgerSpot';
 import { explorer, useExplorer } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
 import wordmarkPhone from './assets/wordmark-phone.svg';
@@ -43,6 +44,8 @@ export default function App() {
   const [linked] = useState(() => readLink());
   const [selected, setSelected] = useState<{ id: string; name: string } | null>(linked.selected);
   const [tab, setTab] = useState<LedgerTab | null>(linked.tab);
+  /** The row the last map press points at in the ledger: a fresh object each press */
+  const [pointed, setPointed] = useState<{ id: string; row: string } | null>(null);
   /** The last search: a fresh object each time, so asking for the same country flies there again */
   const [found, setFound] = useState<{ id: string; name: string } | null>(null);
   const [trendsOpen, setTrendsOpen] = useState(false);
@@ -77,7 +80,11 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const select = (id: string, name: string) => setSelected({ id, name });
+  const select = (id: string, name: string, spot?: LedgerSpot) => {
+    setSelected({ id, name });
+    if (spot) setTab(spot.tab);
+    setPointed(spot ? { id, row: spot.row } : null);
+  };
   const closeLedger = useCallback(() => {
     setSelected(null);
     setTab(null);
@@ -172,6 +179,7 @@ export default function App() {
             id={shown.id}
             fallbackName={shown.name}
             tab={tab}
+            pointed={pointed}
             onTab={setTab}
             onClose={closeLedger}
             onOpenTrends={openTrends}

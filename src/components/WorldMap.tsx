@@ -27,6 +27,7 @@ import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compar
 import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
 import { loadZones, zoneTint, type TimeZone } from '../data/timezones';
+import { ledgerSpot, type LedgerSpot } from '../data/ledgerSpot';
 import { isTrivia, layerKey, type View, viewFor, viewsOf, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
@@ -202,7 +203,8 @@ const SEE_THROUGH = 'transparent';
 
 interface Props {
   selectedId: string | null;
-  onSelect: (id: string, name: string) => void;
+  /** `spot` is where the ledger has what the map is showing */
+  onSelect: (id: string, name: string, spot?: LedgerSpot) => void;
   /** Closes the ledger */
   onClose: () => void;
   /** A country asked for by name: the camera goes there, then it is treated as if pressed */
@@ -217,7 +219,7 @@ interface Props {
 type Hover = { id: string; name: string; x: number; y: number };
 
 /** The "glance" layer: a small card on hover with the essentials, and the current map mode's value in God mode. */
-function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onClose }: { opens?: boolean; onClose?: () => void; hover: Hover; mode: MapMode['id']; layer: string; second?: { mode: MapMode['id']; layer: string }; says?: PairPoint; faith?: Record<Faith, number> }) {
+function GlanceCard({ hover, mode, layer, second, says, faith, onClose }: { onClose?: () => void; hover: Hover; mode: MapMode['id']; layer: string; second?: { mode: MapMode['id']; layer: string }; says?: PairPoint; faith?: Record<Faith, number> }) {
   const data = useIndicators();
   const money = useMoney();
   const profile = countries[hover.id];
@@ -313,7 +315,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, opens = true, onC
           {gdp && <><dt>GDP per capita</dt><dd>{text('gdpPerCapita', gdp.value, 'eur')}</dd></>}
         </dl>
       )}
-      {profile && opens && <em className="glance-cta">Click to open the ledger</em>}
+      {profile && !onClose && <em className="glance-cta">Click to open the ledger</em>}
     </div>
   );
 }
@@ -779,9 +781,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const pair = useMemo(() => (data && secondLayer ? buildPair(data, layer, secondLayer) : null), [data, layer, secondLayer]);
   // The graph starts open beside the map; on a phone it would cover it, so there it waits for a tap
   const [graph, setGraph] = useState(() => window.innerWidth >= 700);
-  /** The ledger opens from the Land maps only. On every other layer a click or tap just shows the glance card. */
-  const ledgerOpens = !compareOn && MAP_MODES.find((m) => m.id === mode)?.category === 'land';
-  /** The country picked on such a layer, outlined on the map and lit on the graph; `card` while its card is up */
+  /** A country picked from the comparison graph, outlined on the map and lit on the graph; `card` while its card is up */
   const [picked, setPicked] = useState<(Hover & { card: boolean }) | null>(null);
   const scale = useMemo(() => (data && !CUSTOM_MODES.has(mode) ? choropleth(data, layer) : null), [data, mode, layer]);
   const density = mode === 'density';
@@ -1036,7 +1036,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const onBack = useCallback(() => setNightSheet((s) => s && 'lifting'), []);
 
   /** Flies the camera to a country and returns the point on screen where it lands */
-  const flyTo = useCallback((id: string, ledger: boolean) => {
+  const flyTo = useCallback((id: string) => {
     if (!svgRef.current || !zoomRef.current) return null;
     const f = features.find((x) => String(x.id) === id);
     // Antarctica runs the whole width of the map: the camera keeps its own zoom and drops to the pole
@@ -1058,15 +1058,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     // Where on screen the country should land: left of the ledger on desktop, above the bottom sheet on phones.
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
-    const screenX = narrow || !ledger ? rect.width / 2 : (rect.width - 554) / 2;
+    const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
     // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
-    const screenY = narrow ? rect.height * (south ? 0.34 : ledger ? 0.16 : 0.4) : rect.height * (south ? 0.8 : 0.5);
+    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
-    // The card hangs below this point: a little under the middle, so it leaves the country in sight
-    return { x: rect.left + screenX, y: rect.top + screenY + 45 };
+    return true;
   }, [features, path, projection, narrow]);
 
   /** Back from the black hole: the camera starts right on top of the place and draws back */
@@ -1089,7 +1088,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, [thrownOver]);
 
   useEffect(() => {
-    if (selectedId) flyTo(selectedId, true);
+    if (selectedId) flyTo(selectedId);
   }, [selectedId, flyTo]);
 
   // A phone's screen is too narrow for the whole line: bring it into view when the layer is switched on
@@ -1288,26 +1287,23 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     [mode, energy, projection],
   );
 
-  const marked = !ledgerOpens && picked ? picked.id : selectedId;
+  const marked = selectedId ?? picked?.id ?? null;
   const selectedIndex = features.findIndex((f) => String(f.id) === marked);
   const selectedPath = marked === ANTARCTICA_ID ? antarctica : paths[selectedIndex];
   const seaZones = useSeaZones(selectedId !== null);
   const selectedZone = selectedId ? seaZones?.[NUMERIC_TO_ISO3[selectedId]] : undefined;
 
   // One set of listeners for all countries; the hovered country is read from the path's data attributes.
-  const onPickRef = useRef<(id: string, name: string, x: number, y: number) => void>(() => {});
+  const onPickRef = useRef<(id: string, name: string) => void>(() => {});
   useEffect(() => {
-    onPickRef.current = (id, name, x, y) => {
-      if (ledgerOpens) return onSelect(id, name);
-      // A ledger left open from a Land map would now show a different country from the card
-      if (selectedId) onClose();
-      setPicked({ id, name, x, y, card: true });
+    onPickRef.current = (id, name) => {
+      setPicked(null);
+      // The ledger opens on what the map is showing, where it has it (comparing: the first of the two)
+      onSelect(id, name, ledgerSpot(mode, layer));
     };
-  }, [ledgerOpens, selectedId, onSelect, onClose]);
-  const ledgerOpensRef = useRef(ledgerOpens);
+  }, [mode, layer, onSelect]);
   const flyRef = useRef(flyTo);
   useEffect(() => {
-    ledgerOpensRef.current = ledgerOpens;
     flyRef.current = flyTo;
   });
   /** Puts away whatever pin card is up, so none is left over something else */
@@ -1335,8 +1331,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   useEffect(() => {
     if (!find) return;
     closeCards();
-    const at = flyRef.current(find.id, ledgerOpensRef.current);
-    if (at) onPickRef.current(find.id, find.name, at.x, at.y);
+    if (flyRef.current(find.id)) onPickRef.current(find.id, find.name);
   }, [find, closeCards]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1370,7 +1365,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     setSpot(null);
     setWar(null);
     const c = countryAt(e);
-    if (c) onPickRef.current(c.id, c.name, e.clientX, e.clientY);
+    if (c) onPickRef.current(c.id, c.name);
   }, []);
 
   const fills = useMemo(
@@ -1450,7 +1445,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
                   // on a phone, with no hover, a tap shows the war's card
                   if (!narrow) {
                     const under = document.elementsFromPoint(x, y).find((el) => (el as SVGElement).dataset?.id) as SVGElement | undefined;
-                    if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? '', x, y); }
+                    if (under?.dataset.id) { setWar(null); onPickRef.current(under.dataset.id, under.dataset.name ?? ''); }
                     return;
                   }
                   setSpot(null); setRoad(null); setCentre(null); setWar({ c, x, y, pinned: true });
@@ -1530,7 +1525,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       )}
       {(() => {
         // The card under the pointer, or else the one a tap pinned (never over the phone's graph)
-        const at = !narrow && hover ? hover : !ledgerOpens && picked?.card && !(narrow && graph && pair) ? picked : null;
+        const at = !narrow && hover ? hover : picked?.card && !(narrow && graph && pair) ? picked : null;
         if (!at || beltCard || site || spot || road || war || (god && centreOn && centre)) return null;
         return (
           <GlanceCard
@@ -1541,7 +1536,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             second={second && secondLayer ? { mode: second, layer: secondLayer } : undefined}
             says={pair?.byIso[NUMERIC_TO_ISO3[at.id]]}
             faith={religion?.countries[NUMERIC_TO_ISO3[at.id]]}
-            opens={ledgerOpens}
             onClose={at === picked ? () => setPicked({ ...picked, card: false }) : undefined}
           />
         );
