@@ -45,7 +45,11 @@ void main() {
   #endif
   #ifdef SHEET
     vUv2 = uv;
-    tint = vec3(1.);
+    #ifdef FABRIC
+      tint = color.rgb;
+    #else
+      tint = vec3(1.);
+    #endif
   #else
     vUv2 = vec2(0.);
     tint = color.rgb;
@@ -74,7 +78,7 @@ uniform float glow;
 void main() {
   vec3 base = tint;
   #ifdef SHEET
-    base = texture2D(sheet, vUv2).rgb;
+    base *= texture2D(sheet, vUv2).rgb;
   #endif
   #ifdef FABRIC
     vec3 a = lampsHere, b = earthHere;
@@ -212,9 +216,10 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     if (on) defines.SHEET = ''
     if (name === 'metal') defines.SHINY = ''
     // Cloth carries its light at its corners (light_corners in scripts/iss-inside/kit.py)
-    if (name === 'fabric') defines.FABRIC = ''
+    const fabric = name === 'fabric'
+    if (fabric) defines.FABRIC = ''
     mesh.material = new THREE.ShaderMaterial({
-      vertexShader: (on ? 'attribute vec2 uv1;\n' : '') + vertex, fragmentShader: fragment, defines, vertexColors: !on, side: THREE.DoubleSide,
+      vertexShader: (on && !fabric ? 'attribute vec2 uv1;\n' : '') + vertex, fragmentShader: fragment, defines, vertexColors: !on || fabric, side: THREE.DoubleSide,
       uniforms: { ...shared, ...light, sheet: on ? sheets.get(on)! : { value: none }, glow: { value: name === 'glow' ? 1.5 : 0 } },
     })
   }

@@ -14,6 +14,19 @@ import './inside.css';
 /** A phone has room for one card at a time */
 const narrow = () => !window.matchMedia('(min-width: 900px)').matches;
 
+/** Hangs a dot's card right above it. The view turns until the dot is in the middle: where there is no room above that, the card hangs under it */
+const hang = (card: HTMLElement | null, [x, y]: [number, number], width: number, height: number) => {
+  if (!card) return;
+  const w = card.offsetWidth, h = card.offsetHeight;
+  const left = Math.min(width - 12 - w, Math.max(12, x - w / 2));
+  const under = height / 2 - 28 - h < 60;
+  const top = Math.min(height - 12 - h, Math.max(60, under ? y + 28 : y - 28 - h));
+  card.classList.toggle('under', under);
+  card.style.setProperty('--beak', `${Math.min(w - 16, Math.max(16, x - left)).toFixed(1)}px`);
+  card.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+  card.style.visibility = '';
+};
+
 /** Until the first frame has placed it */
 const HIDDEN = { visibility: 'hidden' } as const;
 
@@ -28,6 +41,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const canvas = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<ReturnType<typeof showInside>>(null);
   const marks = useRef(new Map<string, HTMLButtonElement>());
+  const card = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [place, setPlace] = useState<PlaceId | null>(null);
@@ -77,6 +91,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
             }
             mark.classList.toggle('docked', docked);
             mark.style.visibility = at ? '' : 'hidden';
+            if (at && mark.ariaPressed === 'true') hang(card.current, at, width, canvas.current!.clientHeight);
             if (at) mark.style.transform = `translate(${at[0].toFixed(1)}px, ${at[1].toFixed(1)}px) translate(-50%, -50%)`;
           }
         },
@@ -117,7 +132,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const point = POINTS.find((p) => p.id === open);
 
   return (
-    <div className={`inside${ready ? ' ready' : ''}${point || about ? ' asked' : ''}`} role="dialog" aria-label="Inside the International Space Station">
+    <div className={`inside${ready ? ' ready' : ''}${about ? ' asked' : ''}`} role="dialog" aria-label="Inside the International Space Station">
       {failed ? <p className="iss-failed">This device can’t show the inside of the station.</p> : (
         <canvas ref={canvas} tabIndex={0} aria-label="Inside the station. Drag or use the arrow keys to look around" onPointerDown={() => { setTurned(true); setOpen(null); if (narrow()) setAbout(false); }} />
       )}
@@ -139,14 +154,14 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       <button className="iss-btn iss-back" onClick={onClose}>
         <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back outside
       </button>
-      {ready && !point && !about && (
+      {ready && !about && (
         <button className="inside-where" onClick={() => { setTurned(true); setAbout(true); }}>
           <b>{part}</b>
           <span className="inside-more">About this module<svg viewBox="0 0 16 16" aria-hidden><path d="M6 3l5 5-5 5" /></svg></span>
           {place && PLACES[place].view && under && <span>Now over: {under}</span>}
         </button>
       )}
-      {ready && !point && about && <AboutModule part={part} onClose={() => setAbout(false)} />}
+      {ready && about && <AboutModule part={part} onClose={() => setAbout(false)} />}
       {ready && (
         <div className="inside-plan">
           {map && <StationMap here={part} visited={(p) => found.includes(`module:${p}`)} onGo={(to) => { setTurned(true); setOpen(null); viewer.current?.go(to); if (narrow()) setMap(false); }} />}
@@ -164,7 +179,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
       {waiting && <p className="iss-wait">Opening the hatch…</p>}
       {!failed && !ready && <p className="iss-wait">Opening the hatch…</p>}
       {point && (
-        <section className="inside-card" aria-live="polite">
+        <section key={point.id} ref={card} className="inside-card inside-note" style={HIDDEN} aria-live="polite">
           <h3>{point.name}</h3>
           <p>{convertText(point.note, money)}</p>
         </section>
