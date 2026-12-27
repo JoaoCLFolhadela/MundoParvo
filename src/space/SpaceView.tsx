@@ -44,6 +44,8 @@ if (import.meta.env.DEV) {
 const found = (kind: 'view' | 'thing' | 'world', id: string | number) => explorer.recordFound(`${kind}:${id}`);
 /** How many times closer the close-up, the planet with its moons and the Solar System can be looked at */
 const CLOSEST = [2.5, 2.5, 4].map(Math.log);
+/** And the Sun, down to its boiling surface */
+const SUN_CLOSEST = Math.log(9);
 
 export interface SpaceViewProps {
   flight: Flight;
@@ -115,10 +117,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
   const leaveStation = useCallback(() => setStation(null), []);
   /** Flown too close to the Sun */
   const [burning, setBurning] = useState(false);
-  const cooled = useCallback(() => {
-    setBurning(false);
+  /** Falling into it all the while, until the flash */
+  const plunging = useRef(false);
+  const throwBack = useCallback(() => {
+    plunging.current = false;
     flight.go(1);
   }, [flight]);
+  const cooled = useCallback(() => setBurning(false), []);
   /** Past the oldest light */
   const [eclipse, setEclipse] = useState(false);
   /** What reaching it has just earned: nothing after the first time */
@@ -200,6 +205,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
     let away = false;
     let there = false;
     let raf = 0;
+    /** How long we have been falling into the Sun, 0–1 */
+    let plunge = 0;
     let last = 0;
     let wind = 0;
     let seconds = 0;
@@ -304,6 +311,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       // The Sun takes up the middle, so a zoom must be right on it, or nobody could look closer there
       if (stop === 2 && (aimedAt(PLANETS.map((p) => p.id), 16) || aimedAt(['sun'], 0))) return 0;
       if (stop === 1 && aimedAt(WORLDS[at.planet].moons.map((m) => m.id), 16) && !(flight.pointer && onPlanet(flight.pointer))) return 0;
+      if (!stop && at.planet === 'sun') return SUN_CLOSEST;
       if (stop < 3) return CLOSEST[stop];
       return galaxy ? camera.limit : 0;
     };
@@ -322,6 +330,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       if (at.planet !== 'sun') return false;
       explorer.recordFound('icarus');
       setBurning(true);
+      setPicked(null);
+      setLedger(null);
+      plunging.current = true;
       return true;
     };
     flight.onZoom = (was, now) => {
@@ -459,7 +470,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       }
       if (nowRests !== rests) setResting((rests = nowRests));
       if (flight.closest !== full) setClosest((full = flight.closest));
-      const lens = flight.magnified;
+      // Under the flash we are let go of at once
+      plunge = plunging.current ? plunge + (flight.still ? 0 : dt / 5200) : 0;
+      const lens = flight.magnified * (1 + 1.6 * plunge ** 2);
 
       if (galaxy === undefined && deep > 1.4) {
         galaxy = makeGalaxy(galaxyAt, false);
@@ -521,7 +534,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
           solid: !!galaxy, pan: camera.at, moonSize: Math.sqrt(fit),
         });
         ({ spots, earth } = drawn);
-        if (deep < 2.62) balls?.draw(drawn.shapes);
+        if (deep < 2.62) balls?.draw(drawn.shapes, seconds);
         const g = drawn.galaxy;
         galaxyAt.style.visibility = g && g.shown > 0 ? 'visible' : 'hidden';
         if (galaxy && g && g.shown > 0) {
@@ -824,7 +837,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, onAway, on
       {swallowed && <Suspense><Swallowed onOut={onThrown} /></Suspense>}
       {eclipse && <Suspense><Eclipse bonus={bonus} onBack={() => flight.wake()} onHome={() => onThrown(HOME)} /></Suspense>}
     </div>
-    {burning && <Suspense><Icarus onOut={cooled} /></Suspense>}
+    {burning && <Suspense><Icarus onThrown={throwBack} onOut={cooled} /></Suspense>}
     {ledger && <Suspense><WorldLedger id={ledger} onClose={closeLedger} /></Suspense>}
     {station && (
       <Suspense>

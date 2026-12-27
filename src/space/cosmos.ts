@@ -567,8 +567,9 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         else {
           const ball: Shape = { look: world, x: at.x - w / 2, y: at.y - h / 2, radius, shown: inWay, light, ...facing(poleOf, across, side, turn) };
           if (world.glows) {
-            ball.pale = smooth(ramp(1.3, 1.95, deep));
-            glow(sunGlow, at.x, at.y, radius * 2.9, 1);
+            ball.pale = smooth(ramp(1.35, 1.95, deep));
+            // Its own crown of light takes over from the plain glow it has among the planets
+            glow(sunGlow, at.x, at.y, radius * 2.9, ball.pale);
             // The planets between us and it stay in front of it
             shapes.unshift(ball);
           } else shapes.push(ball);

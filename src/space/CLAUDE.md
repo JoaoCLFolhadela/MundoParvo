@@ -14,7 +14,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 ## The Sun
 
-`WORLDS.sun` in `bodies.ts` makes it a world with no moons: pressed in the Solar System it is gone to like a planet, and has its ledger (`ledger/worlds/sun.ts`, tiles of its own, no habitability). Zooming on at its closest (a new zoom, or the zoom in button) is `Icarus.tsx` (`flight.burn`), which throws one back out and counts as a secret badge; its painting is still to come.
+`WORLDS.sun` in `bodies.ts` makes it a world with no moons: pressed in the Solar System it is gone to like a planet, and has its ledger (`ledger/worlds/sun.ts`, tiles of its own, no habitability). Its surface and crown are worked out in `sunShader.ts` (the map only says where it is bright), finer grains coming in the closer one gets, on fewer points where a device is slow (`pace` in `ball.ts`). Zooming on at its closest (a new zoom, or the zoom in button) is `Icarus.tsx` (`flight.burn`): the picture goes on falling in (`plunge` in `SpaceView`) until a flash throws one back out. It counts as a secret badge; its painting is still to come.
 
 ## Spacecraft up close
 

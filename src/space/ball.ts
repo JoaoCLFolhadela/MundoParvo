@@ -1,4 +1,5 @@
 import type { Look } from './bodies';
+import { SUN, SUN_REACH } from './sunShader';
 
 /*
  * Planets and moons, near or far, as round, lit balls with their real surface. Each is a flat square facing us on which the graphics
@@ -14,7 +15,7 @@ void main() { at = corner * reach; gl_Position = vec4((centre + at * 1.) / half_
 const FRAGMENT = `
 precision highp float;
 uniform sampler2D map;
-uniform float radius, shown, mapped, cloudy, rings, bare, glows, pale;
+uniform float radius, shown, mapped, cloudy, rings, bare;
 uniform vec3 colour, air, east, side, pole;   // the ball's own directions: longitude 0, longitude 90 east, north
 uniform vec3 light;   // where the sunlight comes from: right, up, towards us
 varying vec2 at;
@@ -58,8 +59,7 @@ void main() {
     float sun = dot(n, light);
     float lit = mix(smoothstep(-.06, .55, sun), smoothstep(-.35, .8, sun), cloudy);
     // Night is kept faintly visible, so there is something to look at on that side too
-    // The Sun lights itself: only dimmer and redder towards its edge
-    if (glows < .5) skin *= .09 + 1.05 * lit;
+    skin *= .09 + 1.05 * lit;
     skin *= mix(1., .5 + .5 * pow(n.z, .45), cloudy);
     if (rings > .5 && rings < 1.5) {
       // The rings' shadow on the clouds
@@ -68,11 +68,6 @@ void main() {
       if (s > 0.) skin *= 1. - .6 * ringAt(length(n + light * s), .02);
     }
     skin += air * pow(1. - n.z, 3.) * .55 * smoothstep(-.3, .6, sun);
-    if (glows > .5) {
-      skin = skin * vec3(1.25, 1.2, 1.05) * mix(vec3(.62, .42, .3), vec3(1.), pow(n.z, .5));
-      // From far off it is the same pale disc as among the planets
-      skin = mix(skin, vec3(1., .953, .839), pale);
-    }
     c = vec4(skin, 1.) * ball;
   }
   // A thin veil of air just outside the edge
@@ -120,30 +115,38 @@ export const CLOSE_LIGHT: Triple = [-0.56, 0.42, 0.714];
 /** Smaller copies of a map, so a far-off ball doesn't sparkle */
 const WIDTHS = [2048, 512, 128, 32];
 
+const UNIFORMS = ['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'pale', 'time', 'colour', 'air', 'east', 'side', 'pole', 'light'];
+
 export function makeBalls(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
   if (!gl) return null;
-  const program = gl.createProgram();
-  for (const [type, code] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, code);
-    gl.compileShader(s);
-    gl.attachShader(program, s);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+  const build = (fragment: string) => {
+    const program = gl.createProgram();
+    for (const [type, code] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]] as const) {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, code);
+      gl.compileShader(s);
+      gl.attachShader(program, s);
+    }
+    gl.bindAttribLocation(program, 0, 'corner');
+    gl.linkProgram(program);
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const u = Object.fromEntries(UNIFORMS.map((n) => [n, gl.getUniformLocation(program, n)]));
+      return { program, u };
+    }
     console.warn('Planets could not be drawn', gl.getProgramInfoLog(program));
     return null;
-  }
-  gl.useProgram(program);
+  };
+  const plain = build(FRAGMENT);
+  if (!plain) return null;
+  /** The Sun's own, made when it is first gone to */
+  let sun: typeof plain | null = null;
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const corner = gl.getAttribLocation(program, 'corner');
-  gl.enableVertexAttribArray(corner);
-  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const u = Object.fromEntries(['half_', 'centre', 'reach', 'radius', 'shown', 'mapped', 'cloudy', 'rings', 'bare', 'glows', 'pale', 'colour', 'air', 'east', 'side', 'pole', 'light'].map((n) => [n, gl.getUniformLocation(program, n)]));
 
   /** Maps by address: asked for, then here, then faded in */
   const maps = new Map<string, { sizes: WebGLTexture[]; since: number }>();
@@ -187,22 +190,42 @@ export function makeBalls(canvas: HTMLCanvasElement) {
   let w = 1;
   let h = 1;
   let dpr = 1;
+  /** The Sun fills the screen with sums: a device that can't keep up draws it on fewer points */
+  let ease = 1;
+  let late = 0;
+  let before = 0;
+  const fit = () => {
+    dpr = Math.min(2, window.devicePixelRatio || 1) * ease;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+  const pace = () => {
+    const now = performance.now();
+    const took = now - before;
+    before = now;
+    // Longer gaps are a hidden tab, not a slow frame
+    if (took > 1000) return;
+    late = Math.max(0, late + (took > 26 ? 1 : -2));
+    if (late < 25 || ease < 0.4) return;
+    late = 0;
+    ease *= 0.75;
+    fit();
+  };
   return {
     /** Fetches a surface ahead of time */
     load: (look: Look | undefined) => { if (look?.map) load(look.map); },
     resize(width: number, height: number) {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
       w = width;
       h = height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      fit();
     },
-    /** Furthest first */
-    draw(all: Shape[]) {
+    /** Furthest first. `seconds` moves the Sun's gas */
+    draw(all: Shape[], seconds: number) {
+      if (all.some((s) => s.look.glows && s.pale !== 1)) pace();
       gl.clear(gl.COLOR_BUFFER_BIT);
       for (const s of all) {
-        const reach = s.radius * (s.look.rings ? 2.4 : 1.2) + 2;
+        const reach = s.radius * (s.look.glows ? SUN_REACH : s.look.rings ? 2.4 : 1.2) + 2;
         if (s.shown <= 0 || Math.abs(s.x) - reach > w / 2 || Math.abs(s.y) - reach > h / 2) continue;
         const need = s.radius * dpr * 2.6;
         // From far off the tiny copy shows all there is to see; it also stands in while the full one is on its way
@@ -215,6 +238,8 @@ export function makeBalls(canvas: HTMLCanvasElement) {
           mapped = near && far ? 1 : Math.min(1, (performance.now() - m.since) / 400);
           gl.bindTexture(gl.TEXTURE_2D, m.sizes[need > 512 ? 0 : need > 128 ? 1 : need > 40 ? 2 : 3] ?? m.sizes[0]);
         }
+        const { program, u } = (s.look.glows && (sun ??= build(SUN))) || plain;
+        gl.useProgram(program);
         gl.uniform2f(u.half_, (w / 2) * dpr, (h / 2) * dpr);
         gl.uniform2f(u.centre, s.x * dpr, -s.y * dpr);
         gl.uniform1f(u.reach, reach * dpr);
@@ -223,8 +248,8 @@ export function makeBalls(canvas: HTMLCanvasElement) {
         gl.uniform1f(u.mapped, mapped);
         gl.uniform1f(u.cloudy, s.look.cloudy ? 1 : 0);
         gl.uniform1f(u.bare, s.look.map ? 0 : 1);
-        gl.uniform1f(u.glows, s.look.glows ? 1 : 0);
         gl.uniform1f(u.pale, s.pale ?? 0);
+        gl.uniform1f(u.time, seconds);
         gl.uniform1f(u.rings, s.look.rings === 'saturn' ? 1 : s.look.rings ? 2 : 0);
         gl.uniform3fv(u.colour, rgb(s.look.colour));
         gl.uniform3fv(u.air, s.look.air ?? [0, 0, 0]);
