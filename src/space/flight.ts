@@ -270,9 +270,9 @@ export class Flight {
       this.past = 1;
       return;
     }
-    // Two presses from the usual view to the closest
+    // Two presses from the usual view to the closest. But from a planet among its moons, one press in goes to the planet
     const stop = Math.max(0, Math.min(3, Math.round(this.goal) - 1));
-    if (this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
+    if (!(by < 0 && stop === 1) && this.look(-by * (stop === 3 ? 1.3 : this.room(stop) / 2))) return;
     if (by < 0 && this.atClosest && this.burn()) return;
     if (by < 0 && stop === 3 && Math.round(this.goal) === 4 && this.stopsHere) return;
     const to = (this.aim ?? Math.round(this.goal)) + by;
