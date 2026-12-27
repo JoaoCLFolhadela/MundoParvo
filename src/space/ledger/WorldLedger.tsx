@@ -5,6 +5,7 @@ import { Blocks, Picture } from './Blocks';
 import { Score } from './Life';
 import { PlanetWindow } from './PlanetWindow';
 import { FIGURES, TILES, rankOf } from './planets';
+import { CONTENDERS } from './habitability';
 import { RankLaurel } from '../../components/RankLaurel';
 import type { TabId, WorldLedger as Ledger } from './types';
 import './ledger.css';
@@ -42,15 +43,15 @@ function Overview({ world }: { world: Ledger }) {
   return (
     <>
       <Picture photo={world.hero} className="hero" />
-      {f && (
+      {(f || world.tiles) && (
         <div className="sl-tiles">
-          {TILES.map((t) => (
+          {f ? TILES.map((t) => (
             <div key={t.key}>
               <span>{t.label}</span>
               <b>{t.value(f)}</b>
               <RankLaurel {...rankOf(f, t)} />
             </div>
-          ))}
+          )) : world.tiles!.map(([label, value]) => <div key={label}><span>{label}</span><b>{value}</b></div>)}
         </div>
       )}
       <dl className="sl-rows">{world.about.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -101,7 +102,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
             <div className="sl-actions">
               <button className="sl-trends" onClick={() => setTrends(true)}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
-                Trends &amp; <span className="sl-long">planet </span>ranks
+                {FIGURES.some((p) => p.id === world.id) ? <>Trends &amp; <span className="sl-long">planet </span>ranks</> : 'Trends'}
               </button>
               <button aria-expanded={factOpen} onClick={() => setFactOpen(!factOpen)}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4zM6 4a2 2 0 0 0-2 2v2h2M10 9h6M10 13h6" /></svg>
@@ -122,14 +123,14 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
                 <section className="sl-block">
                   <h3>Sources</h3>
                   <p className="sl-small sl-reviewed">Reviewed {world.updated}</p>
-                  <p className="sl-small">The habitability score is our own judgement, out of 100, of how well a place suits life as we know it. It is not a measurement, nor the chance that anything lives there.</p>
+                  {CONTENDERS.some((c) => c.id === world.id) && <p className="sl-small">The habitability score is our own judgement, out of 100, of how well a place suits life as we know it. It is not a measurement, nor the chance that anything lives there.</p>}
                   <ul className="sl-sources">{world.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a><span>{s.for}</span></li>)}</ul>
                 </section>
               ) : tab === null ? <Overview world={world} /> : (
                 <>
                   {tab === 'life' && <><p className="sl-intro">{world.lifeIntro}</p><Score here={world.id} /></>}
                   <Blocks blocks={world.tabs[tab]} />
-                  {tab === 'life' && (
+                  {tab === 'life' && world.unprotected && (
                     <section className="sl-block">
                       <h3>Living there</h3>
                       {/* Weight and age over there: on the Earth they are only your own */}

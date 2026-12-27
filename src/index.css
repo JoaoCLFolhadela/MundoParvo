@@ -1838,6 +1838,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-end .quiz-pips { flex: none; margin: 1rem 2.5rem 0.9rem; }
 .quiz-end .quiz-pips i { height: 10px; }
 .quiz-end .quiz-says { margin: 0.1rem 0 0; font-size: 1.15rem; font-style: italic; }
+.quiz-learnt { margin: -0.4rem 0 0.6rem; font-style: italic; color: #6b2a1d; }
 .quiz-rise { margin: 0 0 0.6rem; font-weight: 700; color: #6b2a1d; }
 .quiz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.4rem; }
 .quiz-buttons.one { grid-template-columns: minmax(0, 14rem); justify-content: center; }
@@ -1856,6 +1857,12 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-toast-slot:empty { display: none; }
 .rank-toast { pointer-events: auto; display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.6rem; text-align: left; color: var(--ink); background: linear-gradient(180deg, #fbf3dd, var(--parchment)); border: 1px solid var(--bronze-dark); border-radius: 3px; box-shadow: 0 0 0 2px var(--wood), 0 8px 22px rgba(0,0,0,0.55), 0 0 18px rgba(243,210,122,0.45); animation: drop 260ms ease-out; }
 .rank-toast .medal { font-size: 60px; margin: -4px 0; }
+/* A part of the atlas failed to load (Catch.tsx) */
+.rank-toast.missing { padding-left: 1.2rem; text-align: center; }
+.rank-toast.missing strong { text-decoration: underline; text-underline-offset: 3px; }
+.lost { height: 100%; display: grid; place-items: center; }
+/* Two fingers move a zoomed page, wherever they are (lockPage.ts) */
+.page-zoomed * { touch-action: auto !important; }
 /* A newcomer's first points: the same banner, with a sentence under the sum */
 .rank-toast.first-points { max-width: min(23rem, calc(100% - 24px)); }
 .rank-toast.first-points strong { white-space: normal; }
@@ -2023,6 +2030,8 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 /* The tabs already part the first group from what is above it */
 .rank-page > section:first-child > .rank-earn-title { margin-top: 0; padding-top: 0; border-top: 0; }
 .badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 0; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+/* Six on one row where there is room; a phone wraps the sixth */
+@media (min-width: 520px) { .badge-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .badge-grid button { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; padding: 0.3rem 0; border: 0; background: none; }
 .badge-grid .badge-medal { font-size: 62px; transition: transform 120ms ease-out; }
 .badge-grid button:hover .badge-medal { transform: translateY(-3px); }
@@ -2031,3 +2040,6 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .rank-card .badge-medal { margin: 0 auto 0.6rem; font-size: 140px; }
 .rank-toast .badge-medal { font-size: 52px; }
 @media (prefers-reduced-motion: reduce) { .badge-grid .badge-medal { transition: none; } }
+
+/* Coming back to a view after a refresh: dark until it is drawn, never the map */
+.space-resume { position: absolute; inset: 0; z-index: 4; background: rgb(4,6,13); }

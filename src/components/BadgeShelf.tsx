@@ -59,7 +59,7 @@ export function BadgeShelf() {
       {BADGE_GROUPS.map(([group, label]) => (
         <section key={group}>
           <h3 className="rank-earn-title">{label}</h3>
-          <ul className="badge-grid">
+          <ul className={`badge-grid${all.filter((b) => b.group === group).length > 5 ? ' six' : ''}`}>
             {all.filter((b) => b.group === group).map((b) => {
               const got = b.level > 0;
               const name = b.secret && !got ? 'Secret badge' : b.name;

@@ -4,23 +4,23 @@
  */
 /** The stops on the way out, from the Earth to the oldest light */
 export const VIEWS = 7;
-/** Planets and moons seen up close. The Earth is the first stop, so it is not one of them */
+/** The Sun, planets and moons seen up close. The Earth is the first stop, so it is not one of them */
 export const WORLD_IDS = [
-  'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
   'moon', 'phobos', 'deimos', 'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'miranda', 'titania', 'triton',
 ];
 /** Spacecraft, landing places, stars and galaxies whose card can be opened */
 export const THING_IDS = [
   'iss', 'tiangong', 'hubble', 'webb',
-  'bepi', 'messenger', 'akatsuki', 'mro', 'maven', 'juno', 'clipper', 'juice', 'cassini', 'voyager2u', 'voyager2n',
+  'parker', 'solarorbiter', 'soho', 'bepi', 'messenger', 'akatsuki', 'mro', 'maven', 'juno', 'clipper', 'juice', 'cassini', 'voyager2u', 'voyager2n',
   'venera7', 'venera13', 'apollo11', 'apollo17', 'luna9', 'chandrayaan3', 'change4',
   'perseverance', 'curiosity', 'zhurong', 'opportunity', 'viking1',
-  'sun', 'voyager', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley',
+  'voyager', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley',
 ];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
-  ...['earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
-  'iss:modules', 'iss:partners', 'iss:inside',
+  ...['sun', 'earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
+  'iss:modules', 'iss:partners', 'iss:inside', 'perseverance:instruments', 'perseverance:journey',
   ...['hubble', 'webb', 'voyager', 'juno'].map((c) => `${c}:journey`),
 ];
 /** The station's pressurised modules, by the names in space/iss.ts. Trusses, wings and ships earn nothing */

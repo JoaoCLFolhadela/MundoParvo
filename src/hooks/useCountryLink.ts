@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { nationById, nations } from '../data/nations';
+import { isSpaceLink } from '../space/link';
 
 /*
  * Each country has its own link: #/portugal, or #/portugal/economy with a tab open.
@@ -50,7 +51,8 @@ export function useCountryLink(place: Place, inSpace: boolean, go: (place: Place
   const id = place.selected?.id;
   useEffect(() => {
     document.title = id ? `${nationById.get(id)?.name} · Mundo Parvo` : 'Mundo Parvo';
-    if (link === window.location.hash) return;
+    // An address in space is looked after out there (space/link.ts)
+    if (link === window.location.hash || (!link && isSpaceLink())) return;
     // A change of tab replaces the entry, so "back" goes to the last country rather than the last tab
     const sameCountry = readLink().selected?.id === id;
     const url = link || window.location.pathname + window.location.search;

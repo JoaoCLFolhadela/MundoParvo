@@ -63,8 +63,9 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badg
     ['Trivia', number(done.quiz), each(`${WORTH[0]} to ${WORTH[2]}`)],
     ['Wrong answers', number(done.misses), each(POINTS.miss)],
   ];
-  // The two secrets are named only once found
+  // The secrets are named only once found
   if (space.fall) earn.push(['Into the black hole', 'Once', `+${POINTS.fall}`]);
+  if (space.icarus) earn.push(['Too close to the Sun', 'Once', `+${POINTS.icarus}`]);
   if (space.ending) earn.push(['The end of it all', 'Once', `+${number(POINTS.ending)}`]);
 
   return (
