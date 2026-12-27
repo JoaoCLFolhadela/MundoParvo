@@ -32,7 +32,7 @@ const CraftStation = lazy(() => import('./CraftStation'));
 const loadIcarus = () => import('./Icarus');
 const Icarus = lazy(loadIcarus);
 /** How long the fall into the Sun lasts */
-const BURN_MS = 6400;
+const BURN_MS = 7600;
 const Swallowed = lazy(() => import('./Swallowed'));
 // The ending, fetched once the oldest light is in sight
 const loadEclipse = () => import('./Eclipse');

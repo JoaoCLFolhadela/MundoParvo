@@ -11,9 +11,9 @@ export function preload() {
 }
 
 /**
- * Flown too far into the Sun: the picture keeps falling into it (see `burning` in SpaceView) while the wax of our
- * wings melts and their feathers come loose (icarusScene.ts), until a flash throws us back. One tap goes straight to
- * the flash. Without motion, or where it can't be drawn, there is only the growing light and the words.
+ * Flown too far into the Sun: the picture keeps falling into it (see `burning` in SpaceView) while Icarus overtakes us,
+ * climbs ahead, loses his wings and falls (icarusScene.ts), until a flash throws us back. One tap goes straight to the
+ * flash. Without motion, or where it can't be drawn, there is only the growing light and the words.
  */
 export default function Icarus({ lasts, onThrown, onOut }: { lasts: number; onThrown: () => void; onOut: () => void }) {
   const [thrown, setThrown] = useState(false);
