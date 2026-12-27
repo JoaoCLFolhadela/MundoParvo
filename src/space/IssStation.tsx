@@ -1,5 +1,5 @@
 /** The International Space Station up close (see Station.tsx) */
-import { useEffect, useRef } from 'react';
+import { lazy, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { explorer } from '../hooks/useExplorer';
 import { MODULE_IDS } from '../data/spaceFinds';
@@ -9,7 +9,10 @@ import { SOURCES, fillTrends } from './issTrends';
 import type { IssPart } from './iss';
 import { loadIss } from './issModel';
 import Station, { type Craft, type Parts, type StationProps } from './Station';
+import { INSIDE_SOURCES } from './inside/places';
 import './issCharts.css';
+
+const InsideView = lazy(() => import('./inside/Inside'));
 
 const latest = (points: number[][]) => points[points.length - 1][1];
 
@@ -59,13 +62,14 @@ const count = (part: IssPart) => {
   if (MODULE_IDS.includes(part.name)) explorer.recordFound(`module:${part.name}`);
 };
 
-function Modules({ parts, part, choose }: Parts) {
+function Modules({ parts, part, choose, enter }: Parts) {
   return (
     <ul className="iss-parts">
       {parts.map((p) => (
         <li key={p.name}>
           <button aria-pressed={part?.name === p.name} onClick={() => choose(p)}>{p.name}</button>
           {part?.name === p.name && <p>{p.note}</p>}
+          {part?.name === p.name && enter(p) && <button className="iss-enter" onClick={enter(p)}>Look inside</button>}
         </li>
       ))}
     </ul>
@@ -74,7 +78,8 @@ function Modules({ parts, part, choose }: Parts) {
 
 const ISS: Craft = {
   id: 'iss', name: 'ISS', full: 'International Space Station', load: loadIss, ships: true, onPart: count, facts: FACTS, Trends,
-  reviewed: 'Reviewed December 2026', sources: SOURCES as unknown as Craft['sources'],
+  reviewed: 'Reviewed December 2026', sources: [...SOURCES, ...INSIDE_SOURCES] as unknown as Craft['sources'],
+  Inside: ({ part, onClose }) => <InsideView start={part === 'Cupola' ? 'cupola' : 'hatch'} onClose={onClose} />, rooms: ['Tranquility', 'Cupola'],
   overview: (
     <>
       <div className="sl-tiles">{TILES.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}</div>
