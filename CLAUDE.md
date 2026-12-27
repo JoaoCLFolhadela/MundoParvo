@@ -30,7 +30,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - **Layers**: `data/mapModes.ts` lists categories (`LAYER_CATEGORIES`) and modes (`MAP_MODES`), and has `choropleth()` (colour scale) and `glance()` (hover value and rank). Modes in `CUSTOM_MODES` draw their own legend.
 - **Pins and overlays** sit on top of any mode: `data/landmarks.ts` (+ `battles.ts`), `pilgrimages.ts`, `conflicts.ts`, `econCentre.ts` (+ `components/EconCentre.tsx`), `density.ts` (named belts). `night` is the other picture layer (`scripts/fetch-night.mjs`), also a switch among the space layers.
 - **Compare two layers**: `data/compare.ts`, `components/CompareBar.tsx`, `CompareGraph.tsx`. Each compared layer keeps its own Total / Per capita / % of GDP (`comparing.views`).
-- **The ledger opens only from the Land category's layers** (`ledgerOpens`). On other layers a click just pins the glance card. Observer mode is always the Political layer.
+- **A press on any layer opens the ledger**, on the layer's figure where the ledger has it (`data/ledgerSpot.ts`: tab and row label, found by `data-row`; a new layer with a ledger row gets a line there). Observer mode is always the Political layer.
 
 **Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:
 - World Bank/IMF/Our World in Data series (`WB`, `IMF`, `OWID` lists): `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest. Countries it lacks are filled by `scripts/second-sources.mjs` + `found.json`; give a new stat a range in `plausible.mjs`.
