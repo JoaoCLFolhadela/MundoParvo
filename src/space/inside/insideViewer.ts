@@ -7,6 +7,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { fetchIss } from '../issModel'
 import { earthView } from './earthView'
 import { LAP, START, SUN, axes, below } from './lap'
+import { driftingThings } from './drift'
 import { PUNCH } from './punch'
 import { PLACES, POINTS, doors, route, type PlaceId } from './places'
 import { HATCHES, ROOMS, STATION, WINDOWS, seenFrom, spot, way, type RoomId, type Spot } from './rooms'
@@ -26,12 +27,22 @@ const NEAR = 1.2
 const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10)
 
 const vertex = /* glsl */ `
-varying vec2 lit;
+#ifdef FABRIC
+  attribute vec3 _lamps, _earth;
+  varying vec3 lampsHere, earthHere;
+#else
+  varying vec2 lit;
+#endif
 varying vec3 at, way;
 varying vec2 vUv2;
 varying vec3 tint;
 void main() {
-  lit = LIGHT_UV;
+  #ifdef FABRIC
+    lampsHere = _lamps;
+    earthHere = _earth;
+  #else
+    lit = LIGHT_UV;
+  #endif
   #ifdef SHEET
     vUv2 = uv;
     tint = vec3(1.);
@@ -48,7 +59,11 @@ void main() {
 }`
 
 const fragment = /* glsl */ `
-varying vec2 lit;
+#ifdef FABRIC
+  varying vec3 lampsHere, earthHere;
+#else
+  varying vec2 lit;
+#endif
 varying vec3 at, way;
 varying vec2 vUv2;
 varying vec3 tint;
@@ -61,7 +76,11 @@ void main() {
   #ifdef SHEET
     base = texture2D(sheet, vUv2).rgb;
   #endif
-  vec3 a = texture2D(lamps, lit).rgb, b = texture2D(earth, lit).rgb;
+  #ifdef FABRIC
+    vec3 a = lampsHere, b = earthHere;
+  #else
+    vec3 a = texture2D(lamps, lit).rgb, b = texture2D(earth, lit).rgb;
+  #endif
   vec3 light = (a * a + b * b * daylight) * ${LIGHT_TOP.toFixed(1)};
   vec3 col = base * (light + glow);
   #ifdef SHINY
@@ -192,6 +211,8 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     const defines: Record<string, string> = { LIGHT_UV: on ? 'uv1' : 'uv' }
     if (on) defines.SHEET = ''
     if (name === 'metal') defines.SHINY = ''
+    // Cloth carries its light at its corners (light_corners in scripts/iss-inside/kit.py)
+    if (name === 'fabric') defines.FABRIC = ''
     mesh.material = new THREE.ShaderMaterial({
       vertexShader: (on ? 'attribute vec2 uv1;\n' : '') + vertex, fragmentShader: fragment, defines, vertexColors: !on, side: THREE.DoubleSide,
       uniforms: { ...shared, ...light, sheet: on ? sheets.get(on)! : { value: none }, glow: { value: name === 'glow' ? 1.5 : 0 } },
@@ -267,6 +288,15 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     scene.add(mesh)
     return { a, b, mesh }
   })
+  /** What floats about in the rooms, once it is there */
+  let things: ReturnType<typeof driftingThings> | null = null
+  const letGo = async () => {
+    const [model] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${BASE}space/inside/drift.glb`), sheet('lab')])
+    if (gone) return
+    things = driftingThings(model, shared.round, (name) => sheets.get(name)!)
+    scene.add(things.root)
+    show()
+  }
   /** What is drawn: everything that can be seen from the room one is in, or from those a trip passes */
   let wanted = new Set<RoomId>()
   const show = () => {
@@ -277,6 +307,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     }
     const drawn = (id: RoomId) => wanted.has(id) && rooms.has(id)
     for (const p of plugs) p.mesh.visible = drawn(p.a) !== drawn(p.b)
+    things?.show(drawn)
   }
   const want = (ids: RoomId[]) => {
     wanted = new Set(ids.flatMap((id) => [...seenFrom(id, small)]))
@@ -361,7 +392,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   const reflect = () => {
     const drawn = [...rooms.values()].filter((r) => r.group.visible)
     // The outside needs the windows' marks, which this picture has no room for
-    const hidden = [earth.sheet, afresh, station, ...drawn.flatMap((r) => [...r.shiny, ...r.panes])].filter((o) => o?.visible) as THREE.Object3D[]
+    const hidden = [earth.sheet, afresh, station, things?.root, ...drawn.flatMap((r) => [...r.shiny, ...r.panes])].filter((o) => o?.visible) as THREE.Object3D[]
     for (const o of hidden) o.visible = false
     mirror.position.copy(eye)
     const tone = renderer.toneMapping
@@ -444,6 +475,8 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   let ready = false
   const fingers = new Map<number, [number, number]>()
   let gap = 0
+  /** Where and when a press began, as long as it hasn't turned into a drag */
+  let press: { x: number; y: number; at: number } | null = null
   /** Zooming out from the widest view leads back the way we came */
   let past = 0
   let quiet = 0
@@ -472,12 +505,14 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   const down = (e: PointerEvent) => {
     canvas.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId, [e.clientX, e.clientY])
+    press = fingers.size === 1 ? { x: e.clientX, y: e.clientY, at: performance.now() } : null
     if (fingers.size === 2) gap = spread()
   }
   const move = (e: PointerEvent) => {
     const was = fingers.get(e.pointerId)
     if (!was) return
     fingers.set(e.pointerId, [e.clientX, e.clientY])
+    if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) press = null
     if (fingers.size === 2) {
       const now = spread()
       zoom(Math.log(gap / now) * 1.3)
@@ -492,6 +527,11 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
   const up = (e: PointerEvent) => {
     fingers.delete(e.pointerId)
     if (!fingers.size) past = 0
+    if (e.type === 'pointerup' && press && performance.now() - press.at < 400) {
+      const r = canvas.getBoundingClientRect()
+      things?.poke(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera)
+    }
+    press = null
   }
   const wheel = (e: WheelEvent) => {
     e.preventDefault()
@@ -536,6 +576,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     // The rooms next door can come after
     await ensure(seenFrom(here, small)).catch(() => {})
     if (!gone && !trip) reflect()
+    letGo().catch(() => {})
   }
   load().catch(() => !gone && on.onFailed())
 
@@ -580,6 +621,7 @@ export function showInside(canvas: HTMLCanvasElement, start: PlaceId, on: Inside
     if (!still) camera.position.add(v.set(Math.sin(now / 2900), Math.sin(now / 3700), Math.sin(now / 3300)).multiplyScalar(0.012))
     camera.updateMatrixWorld()
 
+    things?.move(now, dt, still)
     earth.move(phase, camera)
     axes(phase, toStars)
     // The Sun in the station's own axes, and how bright the ground below is

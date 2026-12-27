@@ -68,8 +68,6 @@ def garden():
             p = at(m, (i - 1.5) * .118, -h / 2 + .03, .08 + j * .15) @ Matrix.Rotation(-math.pi / 2, 4, 'X')
             box((.1, .12, .035), p, 'cloth', bevel=.015)
             leaves(at(p, 0, 0, .015), 9, rnd.uniform(.075, .105), 'leaf' if (i + j) % 3 else (.32, .05, .1))
-    # Some have been picked
-    leaves(Matrix.Translation((GARDEN + .25, .55, .02)) @ Matrix.Rotation(1.2, 4, 'X'), 4, .06)
 
 
 def kit_():
@@ -95,7 +93,6 @@ def kit_():
     for x in (BAYS[1], BAYS[3]):
         handrail((x - .5, 0, W - .03), (x + .5, 0, W - .03), (0, 0, -1)), handrail((x + .53, -.55, -W + .02), (x + .53, .55, -W + .02), (0, 0, 1))
     card(upright('right', BAYS[2] + .2, .82, .012), .19, .26, 'notes'), card(upright('left', BAYS[0], .8, .012), .17, .17, 'badge0'), card(upright('left', BAYS[0] + .3, .78, .012), .19, .26, 'notes2')
-    adrift((2.4, .2, -.3), 'food3', -.3)
 
 
 def build():

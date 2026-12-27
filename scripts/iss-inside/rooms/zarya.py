@@ -198,14 +198,14 @@ def stores():
                 rung(upright(side, x, z - .24, 0, W).translation, upright(side, x, z + .24, 0, W).translation, n)
             else:
                 rung(upright(side, x - .24, z, 0, W).translation, upright(side, x + .24, z, 0, W).translation, n)
-    # Soft bags in every colour, tied down with brown webbing
+    # Soft bags in every colour, tied down with brown webbing, clear of the hose along the left of the floor
     blue, orange, violet, mint = (.03, .13, .5), (.7, .17, .03), (.07, .05, .22), (.35, .5, .36)
-    lots = [('left', 1.75, .5, (.4, .46, .2), blue), ('left', 2.2, -.62, (.5, .36, .26), 'cloth'), ('left', 3.1, .52, (.44, .4, .22), mint), ('left', 6.75, -.6, (.52, .42, .3), blue), ('left', 7.4, -.66, (.42, .34, .26), orange), ('left', 8.3, .5, (.46, .42, .24), 'cloth'), ('left', 9.55, -.5, (.4, .52, .3), violet),
+    lots = [('left', 1.75, .5, (.4, .46, .2), blue), ('left', 2.2, -.36, (.5, .36, .26), 'cloth'), ('left', 3.1, .52, (.44, .4, .22), mint), ('left', 6.75, -.36, (.52, .42, .3), blue), ('left', 7.4, -.38, (.42, .34, .26), orange), ('left', 8.3, .5, (.46, .42, .24), 'cloth'), ('left', 9.55, -.22, (.4, .52, .3), violet),
             ('right', 1.6, -.6, (.52, .4, .3), orange), ('right', 2.15, -.64, (.4, .34, .26), blue), ('right', 3.0, .55, (.46, .36, .22), violet), ('right', 6.0, .5, (.5, .42, .24), 'cloth'), ('right', 7.05, -.62, (.5, .4, .3), 'cloth'), ('right', 7.6, .56, (.4, .34, .2), blue), ('right', 8.6, .5, (.62, .4, .16), mint), ('right', 9.6, .55, (.42, .4, .24), orange)]
     for side, x, z, size, c in lots:
         m = lean(upright(side, x, z, size[2] / 2, W), rnd.uniform(-8, 8), 'Z')
         cargo(m, size, c, across=(-.4, .4), along=(), strap=WEB, label=False, puff=.14)
-    for x, y, size, c in ((1.5, .62, (.4, .34, .28), 'cloth'), (2.9, -.66, (.36, .3, .26), blue), (3.4, .64, (.42, .36, .3), 'grey'), (6.2, -.64, (.44, .36, .3), 'cloth'), (7.9, .66, (.4, .36, .28), violet), (9.3, -.64, (.44, .34, .28), blue)):
+    for x, y, size, c in ((1.5, .4, (.4, .34, .28), 'cloth'), (2.9, -.66, (.36, .3, .26), blue), (3.4, .45, (.42, .36, .3), 'grey'), (6.2, -.64, (.44, .36, .3), 'cloth'), (7.9, .45, (.4, .36, .28), violet), (9.3, -.64, (.44, .34, .28), blue)):
         bag(size, lean(on('deck', x, -y, size[2] / 2, W), rnd.uniform(-14, 14), 'Z'), c)
     # Cameras and their lenses, stuck to the walls near the front
     for side in ('left', 'right'):
