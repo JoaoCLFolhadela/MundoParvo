@@ -211,10 +211,6 @@ def living():
     for k in range(4):       # spoons under a strap
         m = lean(frame((x + .1 + k * .06, y + .3, top + .034), (0, 0, 1), (0, 1, 0)), rnd.uniform(-9, 9), 'Z')
         rod(m @ Vector((0, -.09, 0)), m @ Vector((0, .05, 0)), .004, 'steel', 'metal', 8), ball(m @ Matrix.Translation((0, .07, 0)), .017, 'steel', 'metal', (1, 1.4, .35), 14)
-    # One tin and a slice of bread on the loose
-    m = Matrix.Translation((x - .1, y + .36, .12)) @ Matrix.Rotation(.7, 4, 'X') @ Matrix.Rotation(.5, 4, 'Y')
-    rod(m @ Vector((0, 0, -.022)), m @ Vector((0, 0, .022)), .05, 'steel', 'metal', 26), card(at(m, 0, 0, .0225), .066, .062, 'tin0')
-    pouch(Matrix.Translation((x + .42, y + .3, .22)) @ Matrix.Rotation(-.6, 4, 'X') @ Matrix.Rotation(1.0, 4, 'Z'), 'food7', .12, .16)
     # Onions growing in a jar, as crews have always done
     p = Vector((5.3, -1.06, -.2))
     rod(p, p + Vector((0, 0, .1)), .05, (.5, .5, .46), 'metal', 24)

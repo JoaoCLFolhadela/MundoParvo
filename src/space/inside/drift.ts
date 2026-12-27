@@ -16,7 +16,7 @@ const THINGS: [RoomId, Thing, [number, number, number]][] = [
   ['kibo', 'spanner', [6.2, -0.5, 0.42]], ['kibo', 'water', [7.0, 0.5, 0.3]], ['quest', 'spanner', [1.5, 0.05, -0.62]],
   ['leonardo', 'torch', [2.6, 0.1, 0.62]], ['beam', 'pen', [2.0, 0.55, 0.45]],
   ['zarya', 'torch', [6.0, 0.4, 0.45]], ['zarya', 'spanner', [4.5, -0.4, -0.3]],
-  ['zvezda', 'water', [3.9, -0.35, 0.3]], ['zvezda', 'spoon', [4.0, -0.75, 0.1]], ['zvezda', 'pen', [9.95, -0.45, 0.2]],
+  ['zvezda', 'water', [3.9, -0.35, 0.3]], ['zvezda', 'spoon', [4.0, -0.75, 0.1]], ['zvezda', 'drink', [5.15, -0.35, 0.25]], ['zvezda', 'pen', [9.95, -0.45, 0.2]],
   ['nauka', 'pen', [6.6, 0.42, 0.42]], ['nauka', 'soup', [7.4, -0.4, -0.4]], ['prichal', 'spoon', [2.3, 0.6, -0.5]],
 ]
 /** Metres each drifts from its spot */

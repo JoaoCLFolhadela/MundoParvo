@@ -150,9 +150,9 @@ def stowage():
         for q in range(7):
             x0, z0 = rnd.uniform(1.0, 4.3), rnd.uniform(-.8, .8)
             hose([upright(side, x0 + .22 * j, z0 + rnd.uniform(-.12, .12), rnd.uniform(.3, .36)).translation for j in range(5)], .005, 'black', sides=5, steps=5)
-    # Two bags on the loose, and one small box
-    cargo(Matrix.Translation((3.9, .28, 1.25)) @ Matrix.Rotation(.5, 4, 'X') @ Matrix.Rotation(.3, 4, 'Y'), (.6, .44, .34), cream)
-    cargo(Matrix.Translation((2.3, -.2, 1.5)) @ Matrix.Rotation(-.35, 4, 'Z') @ Matrix.Rotation(.2, 4, 'Y'), (.8, .5, .36), white)
+    # Two bags strapped overhead
+    cargo(Matrix.Translation((3.9, .28, 1.83)) @ Matrix.Rotation(.3, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'X'), (.6, .44, .34), cream)
+    cargo(Matrix.Translation((2.3, -.2, 1.82)) @ Matrix.Rotation(-.12, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'X'), (.8, .5, .36), white)
 
 
 def lamps():

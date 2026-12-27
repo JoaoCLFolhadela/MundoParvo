@@ -82,7 +82,7 @@ def bedroom(m, w, h):
     for y, z, picture in ((.28, .16, 'page1'), (-.12, .16, 'map')):
         q = at(right, -.05, y, z)
         laptop(lean(q, -80), picture)
-        arm([q @ Vector((0, 0, -.02)), q @ Vector((.03, .03, -.1)), q @ Vector((.02, .02, -.15))])
+        arm([q @ Vector((0, -.02, -.01)), q @ Vector((.03, -.08, -.08)), q @ Vector((.02, -.06, -.15))])
     for x, y, name, size in ((-.16, .62, 'drawing', (.22, .16)), (.1, .66, 'badge1', (.13, .13)), (.14, .5, 'patch', (.16, .12)), (-.2, -.5, 'notes', (.17, .23))):
         card(at(right, x, y, .024), *size, name)
     card(at(back, .3, .5, .026), .2, .15, 'cam2'), card(at(back, .31, .28, .026), .15, .15, 'badge2')
