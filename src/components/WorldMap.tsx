@@ -3,7 +3,7 @@ import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
-import { feature, mesh } from 'topojson-client';
+import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
@@ -197,6 +197,8 @@ const NIGHT_SEA = '#070b16';
 const NIGHT_LAND = '#151e31';
 /** Nations without a ledger yet stay blank, like unpainted land on an old chart. */
 const UNCHARTED = '#efe8da';
+/** A country that only shows its border (and a wash on hover) over a picture layer */
+const SEE_THROUGH = 'transparent';
 
 interface Props {
   selectedId: string | null;
@@ -897,7 +899,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, antarctica, path, graticule, outline, projection, borders } = useMemo(() => {
+  const { features, paths, antarctica, path, graticule, outline, projection } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
@@ -912,8 +914,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
       graticule: p(GRATICULE) ?? '',
-      // Every border as one path, redrawn above the density picture so nations stay readable under the ink
-      borders: p(mesh(topo, topo.objects.countries)) ?? '',
       outline: p({ type: 'Sphere' }) ?? '',
       projection,
     };
@@ -1377,11 +1377,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     () => features.map((f) => {
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
-      if (density) return DENSITY_LAND;
+      // The picture layers lie under the countries, which only draw their borders over it
+      if (density || starsMode) return SEE_THROUGH;
       if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
-      if (zonesMode || starsMode) return DENSITY_LAND;
+      if (zonesMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
@@ -1410,8 +1411,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
             <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            {/* A picture of the whole land goes under the countries, so their own borders are drawn over it
+                once: a second copy of every border as one huge path made zooming lag */}
+            {(density || starsMode) && <g className="under-land" fill={DENSITY_LAND} pointerEvents="none">{paths.map((d, i) => <path key={i} d={d} />)}</g>}
+            {density && <PictureLayer name="density" tiles={tiles} />}
+            {starsMode && <StarsLayer />}
             <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
-            {density && <PictureLayer name="density" borders={borders} tiles={tiles} />}
             {night && <PictureLayer name="night" tiles={tiles} />}
             {nightSheet && (
               <g className={`night-sheet ${nightSheet}`} pointerEvents="none" onAnimationEnd={() => setNightSheet(null)}>
@@ -1424,7 +1429,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
               </g>
             )}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
-            {starsMode && <StarsLayer borders={borders} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {selectedPath && (
               <>
@@ -1627,7 +1631,8 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
         const charted = id in countries;
         const selected = id === selectedId;
         const base = fills[i];
-        const fill = selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
+        const clear = base === SEE_THROUGH;
+        const fill = clear ? base : selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
         return (
           <path
             key={id + f.properties.name}
@@ -1636,7 +1641,7 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
             data-name={f.properties.name}
             className={`country${charted ? ' charted' : ''}${selected ? ' selected' : ''}`}
             fill={fill}
-            style={{ '--hover': !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
+            style={{ '--hover': clear ? 'rgba(255, 250, 235, 0.3)' : !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
           />
         );
       })}
@@ -1644,22 +1649,17 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
   );
 });
 
-/** The stargazing picture (scripts/fetch-stars.mjs), laid over the countries like the density one. */
-const StarsLayer = memo(function StarsLayer({ borders }: { borders: string }) {
-  return (
-    <g pointerEvents="none">
-      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} />
-      <path d={borders} className="density-borders" />
-    </g>
-  );
+/** The stargazing picture (scripts/fetch-stars.mjs), laid on the land like the density one. */
+const StarsLayer = memo(function StarsLayer() {
+  return <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" />;
 });
 
 /**
  * A picture layer: where people live (`npm run density`) or the night lights (`npm run night`), made
- * ahead of time in this map's projection and frame, so it lies exactly over the countries. It ignores
+ * ahead of time in this map's projection and frame, so it lies exactly on the countries. It ignores
  * the pointer, so hovering and clicking nations still work.
  */
-const PictureLayer = memo(function PictureLayer({ name, borders, tiles }: { name: 'density' | 'night'; borders?: string; tiles: string }) {
+const PictureLayer = memo(function PictureLayer({ name, tiles }: { name: 'density' | 'night'; tiles: string }) {
   const dir = `${import.meta.env.BASE_URL}${name}/`;
   const tw = WIDTH / TILE_COLS;
   const th = HEIGHT / TILE_ROWS;
@@ -1672,7 +1672,6 @@ const PictureLayer = memo(function PictureLayer({ name, borders, tiles }: { name
         const [c, r] = key.split('-').map(Number);
         return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
       })}
-      {borders && <path d={borders} className="density-borders" />}
     </g>
   );
 });

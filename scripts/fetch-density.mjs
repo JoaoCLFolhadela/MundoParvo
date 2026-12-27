@@ -36,8 +36,8 @@ const H = HEIGHT * SCALE;
 
 /** Class floors in people per km² (below the first stays transparent: empty land). Mirrors DENSITY_CLASSES in src/data/density.ts. */
 const BREAKS = [5, 25, 50, 100, 250, 500, 1000];
-/** Ink from pale ochre to near-black oxblood, as on an old atlas. Mirrors src/data/density.ts. */
-const COLOURS = ['#ead6a4', '#dcb878', '#cd9455', '#b86b3a', '#984326', '#6e2219', '#3d0c0e'];
+/** Ink from straw through orange and crimson to deep indigo, so neighbouring classes differ in hue too. Mirrors src/data/density.ts. */
+const COLOURS = ['#f3dc8b', '#f2b552', '#ea8238', '#d24b32', '#a9243f', '#72154f', '#2e0b45'];
 
 async function source() {
   if (process.argv[2]) return process.argv[2];
