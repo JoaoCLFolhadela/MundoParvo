@@ -98,9 +98,10 @@ button { font: inherit; cursor: pointer; }
   stroke: #fff3c4; stroke-linejoin: round; stroke-width: calc(1.1px / var(--k, 1));
   transform: translate(calc(-1.5px / var(--k, 1)), calc(-3px / var(--k, 1)));
 }
-.ocean-names { pointer-events: none; user-select: none; -webkit-user-select: none; }
-.ocean-names text { font-family: var(--body); font-style: italic; font-weight: 500; letter-spacing: 0.3em; text-anchor: middle; fill: #f1f2e6; fill-opacity: 0.72; }
-.world-map.night .ocean-names text { fill: #7f94c0; fill-opacity: 0.5; }
+.sea-names { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.sea-names text { font-family: var(--body); font-style: italic; font-weight: 500; letter-spacing: 0.3em; text-anchor: middle; fill: #f1f2e6; fill-opacity: 0.72; }
+.sea-names .sea text { letter-spacing: 0.12em; fill-opacity: 0.66; }
+.world-map.night .sea-names text { fill: #7f94c0; fill-opacity: 0.5; }
 .selected-outline { stroke-width: calc(2px / var(--k, 1)); }
 .selected-glow { stroke-width: calc(7px / var(--k, 1)); stroke-opacity: 0.35; stroke-linejoin: round; }
 .city text {
