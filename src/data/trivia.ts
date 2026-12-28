@@ -82,7 +82,7 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
 
 /**
  * Our own list of wars between states since 1816 with about 1,000 or more killed in battle, compiled war by war
- * from Wikipedia. `states` sent forces; `started` struck first; a draw or an unfinished war is in neither
+ * from Wikipedia. `states` sent forces (not a handful of advisers or pilots); `started` struck first; a draw or an unfinished war is in neither
  * `won` nor `lost`. Prussia counts as Germany, the Ottoman Empire as Turkey, the USSR as Russia and Yugoslavia
  * as Serbia; states that are gone (Austria-Hungary, South Vietnam…) count for nobody.
  */
