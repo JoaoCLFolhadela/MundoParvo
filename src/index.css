@@ -71,7 +71,8 @@ button { font: inherit; cursor: pointer; }
   border: 6px solid transparent;
   border-image: linear-gradient(135deg, var(--bronze-light), var(--bronze-dark) 30%, var(--bronze) 50%, var(--bronze-dark) 70%, var(--bronze-light)) 1;
   box-shadow: 0 0 0 2px #000, 0 10px 40px rgba(0,0,0,0.7);
-  background: #1d2b2d;
+  /* The sea: it fills the whole frame and stays put while the map moves */
+  background: radial-gradient(ellipse 75% 85% at 50% 45%, #5f7680, #3f545e);
   cursor: grab;
 }
 .world-map { touch-action: none; }
@@ -79,14 +80,25 @@ button { font: inherit; cursor: pointer; }
 /* --k is the live zoom, set on .map-view while zooming: these keep lines a constant width on screen */
 .paper-grain {
   position: absolute; top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px);
-  pointer-events: none;
+  pointer-events: none; opacity: 0.55;
 }
-.graticule { fill: none; stroke: #9fc1bd; stroke-opacity: 0.18; stroke-width: calc(0.6px / var(--k, 1)); }
-.sphere-edge { pointer-events: none; fill: none; stroke: #1d2b2d; stroke-width: calc(2px / var(--k, 1)); }
 .country { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
 .country:hover { fill: var(--hover); }
-.antarctica { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
+.antarctica { cursor: pointer; }
 .antarctica:hover { filter: brightness(1.08); }
+/* The picked country, lifted off the map by a few pixels at any zoom */
+.lifted-shadow {
+  fill: #04141c; stroke: #04141c; fill-opacity: 0.18; stroke-opacity: 0.12; stroke-linejoin: round; stroke-width: calc(4px / var(--k, 1));
+  transform: translate(calc(3px / var(--k, 1)), calc(5px / var(--k, 1)));
+}
+.lifted-shadow.wide { fill-opacity: 0.08; stroke-opacity: 0.07; stroke-width: calc(9px / var(--k, 1)); }
+.lifted-land {
+  stroke: #fff3c4; stroke-linejoin: round; stroke-width: calc(1.1px / var(--k, 1));
+  transform: translate(calc(-1.5px / var(--k, 1)), calc(-3px / var(--k, 1)));
+}
+.ocean-names { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.ocean-names text { font-family: var(--body); font-style: italic; font-weight: 500; letter-spacing: 0.3em; text-anchor: middle; fill: #f1f2e6; fill-opacity: 0.72; }
+.world-map.night .ocean-names text { fill: #7f94c0; fill-opacity: 0.5; }
 .selected-outline { stroke-width: calc(2px / var(--k, 1)); }
 .selected-glow { stroke-width: calc(7px / var(--k, 1)); stroke-opacity: 0.35; stroke-linejoin: round; }
 .city text {
@@ -95,7 +107,8 @@ button { font: inherit; cursor: pointer; }
 }
 .city.capital text { font-family: var(--display); font-size: 10.5px; font-weight: 700; }
 .city circle { fill: #2b1d12; stroke: #f3e8cd; stroke-width: 1; }
-.city.capital rect { fill: #8c2a1c; stroke: #f3d27a; stroke-width: 1.2; }
+.city.capital circle { fill: #7e2318; stroke: #f3d27a; stroke-width: 0.9; }
+.city.capital path { fill: #ffe9ae; }
 
 
 .map-tooltip {
@@ -1131,9 +1144,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 /* God mode layer: where people live */
 .density-image { image-rendering: auto; }
 /* Night lights: the sun is down, so coasts and borders are faint moonlit lines */
-.world-map.night .country, .world-map.night .antarctica, .night-sheet .country, .night-sheet .antarctica { stroke: #5c74a6; stroke-opacity: 0.55; }
-.world-map.night .graticule, .night-sheet .graticule { stroke-opacity: 0.08; }
-.world-map.night { background: #0b111c; }
+.world-map.night .country, .night-sheet .country { stroke: #5c74a6; stroke-opacity: 0.55; }
+.world-map.night { background: #070b16; }
 /* Back from space: the night lights give way to the political map */
 .night-sheet.lifting { animation: night-lifts 2s ease-in-out 0.4s both; }
 .night-sheet.late { animation-delay: 2.8s; }
@@ -1286,7 +1298,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (hover: hover) { .note-tag:hover > .note-tag-pop { display: block; } }
 
 /* The opened nation's sea zone on the map: a paler wash of sea inside a dashed gold line */
-.eez-zone { fill: #9cc3bd; fill-opacity: 0.32; stroke: #f3d27a; stroke-opacity: 0.85; stroke-width: calc(1.1px / var(--k, 1)); stroke-dasharray: calc(4px / var(--k, 1)) calc(3px / var(--k, 1)); stroke-linejoin: round; pointer-events: none; }
+.eez-zone { fill: #f3d27a; fill-opacity: 0.06; stroke: #f3d27a; stroke-opacity: 0.65; stroke-width: calc(1.1px / var(--k, 1)); stroke-dasharray: calc(4px / var(--k, 1)) calc(3px / var(--k, 1)); stroke-linejoin: round; pointer-events: none; }
 
 /* ---------- Phones: a one-line top bar, and the ledger as a sheet dragged by its diamond ---------- */
 .sheet-handle { display: none; }
@@ -1387,6 +1399,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 /* Time zones map (Land): bands tinted in turn over plain land and sea, offsets along the top */
 :root { --zone-even: #c98f52; --zone-odd: #6f8f86; --zone-odd-hour: #b8565a; }
+.zones-sea { fill: #50656d; }
 .zones-layer .zone { mix-blend-mode: multiply; fill-opacity: 0.42; stroke: #2b1d12; stroke-opacity: 0.45; stroke-width: calc(0.45px / var(--k, 1)); }
 .zones-layer .zone-label {
   font-family: 'Cinzel', serif; font-weight: 700; font-size: calc(9px / var(--k, 1)); text-anchor: middle;
