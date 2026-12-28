@@ -8,11 +8,15 @@ import { THING_IDS, VIEWS, WORLD_IDS } from './spaceFinds';
  * Badges mark discoveries. They give no Sapientia of their own: each shows what the discoveries it counts
  * brought in. A growing badge changes its painting at each of five fixed steps; a single feat has one.
  * Most go on to a sixth, Laureatus. Where there is an end, it is everything, ornate gold stops just short, and
- * a set once finished is kept (`full`). The quiz and the daily facts have no end: theirs is a big number.
+ * a set once finished is kept (`full`). The country badges count every country that exists. The upper steps of the
+ * other sets are shares of the whole (`shares`), so they move up as content is added. The quiz and the daily facts have no end: theirs is a big number.
  */
 export type BadgeGroup = 'earth' | 'mind' | 'space';
 
 export const BADGE_GROUPS: [BadgeGroup, string][] = [['earth', 'Terra'], ['mind', 'Ingenium'], ['space', 'Astra']];
+
+/** The countries there are in the world. The two country badges are measured against this, not against those charted so far */
+const WORLD_COUNTRIES = 195;
 
 /** Every set of pins on the map. Reactors and space incidents are not sets of pins there */
 const MAP_PINS = [...LANDMARKS.map(pinKey), ...PILGRIMAGES.map((r) => `road:${r.name}`), ...CONFLICTS.map((c) => `war:${c.name}`)];
@@ -69,9 +73,14 @@ const CRAFT = THING_IDS.filter((id) => !SKY.has(id));
 
 const sum = (of: number[]) => of.reduce((a, b) => a + b, 0);
 
+/** Steps at these shares of a set, in fives when the set is a big one */
+const shares = (all: number, ...of: number[]) => of.map((s) => (all >= 50 ? 5 * Math.round((all * s) / 5) : Math.round(all * s)));
+
 export function badges(p: BadgeState): Badge[] {
   const { done } = standing(p);
   const found = new Set(p.found);
+  // Never less than what is charted, should the atlas come to hold more
+  const lands = Math.max(WORLD_COUNTRIES, done.countries.of);
   const flag = (yes: boolean) => (yes ? 1 : 0);
   // What has been seen of the sky, in the order found, at what each brought
   const sky = p.found.flatMap((key) => {
@@ -103,9 +112,9 @@ export function badges(p: BadgeState): Badge[] {
   return [
     growing('pins', 'earth', 'Pin Collector', 'Pins read on the map.', p.pins.length, [1, 25, 100, 250, 500], each(POINTS.pin), false,
       { have: pins, need: MAP_PINS.length, of: 'pins on the map', held: allPins || p.full.includes('pins'), finished: allPins }),
-    set('cartographer', 'earth', 'Cartographer', 'Maps and layers tried.', done.layers.have, done.layers.of, [5, 15, 30, 50, 65], each(POINTS.layer)),
-    set('grand-tour', 'earth', 'Grand Tour', 'Countries opened.', done.countries.have, done.countries.of, [5, 10, 20, 35, 50], each(POINTS.country)),
-    set('cover-to-cover', 'earth', 'Cover to Cover', 'Countries read through, every tab.', done.explored, done.countries.of, [1, 5, 15, 30, 50], each(POINTS.country + TABS_PER_COUNTRY * POINTS.tab)),
+    set('cartographer', 'earth', 'Cartographer', 'Maps and layers tried.', done.layers.have, done.layers.of, [5, 15, ...shares(done.layers.of, 0.4, 0.65, 0.9)], each(POINTS.layer)),
+    set('grand-tour', 'earth', 'Grand Tour', 'Countries opened.', done.countries.have, lands, [5, 25, 75, 125, 175], each(POINTS.country)),
+    set('cover-to-cover', 'earth', 'Cover to Cover', 'Countries read through, every tab.', done.explored, lands, [1, 10, 40, 90, 175], each(POINTS.country + TABS_PER_COUNTRY * POINTS.tab)),
     feat('night-owl', 'earth', 'Night Owl', 'See the world by night.', p.layers.includes('night'), POINTS.layer),
 
     growing('perfect', 'mind', 'Not a Parvo', 'Quiz rounds with all ten right.', p.perfects.length, [1, 3, 5, 10, 25], (n) => sum(p.perfects.slice(0, n)), false, at(p.perfects.length, 50)),
@@ -117,8 +126,8 @@ export function badges(p: BadgeState): Badge[] {
       (n) => sum(p.learned.slice(0, n).map((id) => p.worth[id] ?? 10)), false, at(p.learned.length, 300)),
     feat('true-parvo', 'mind', 'True Parvo', 'A quiz round without a single right answer.', p.blanks > 0, 10 * POINTS.miss, true),
 
-    set('heavens', 'space', 'Stargazer', 'Planets, moons, stars and galaxies seen.', sky.length, WORLD_IDS.length + SKY.size, [1, 5, 12, 20, 25], (n) => sum(sky.slice(0, n))),
-    set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, 10, 18, 24], each(POINTS.thing)),
+    set('heavens', 'space', 'Stargazer', 'Planets, moons, stars and galaxies seen.', sky.length, WORLD_IDS.length + SKY.size, [1, 5, ...shares(WORLD_IDS.length + SKY.size, 0.4, 0.65, 0.9)], (n) => sum(sky.slice(0, n))),
+    set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, ...shares(CRAFT.length, 0.4, 0.65, 0.9)], each(POINTS.thing)),
     set('oldest-light', 'space', 'Far Enough', 'Views on the way out into space.', done.space.views.have, VIEWS, [1, 2, 3, 5, VIEWS - 1], each(POINTS.view)),
     feat('black-hole', 'space', 'Point of No Return', 'Fall into the black hole.', done.space.fall, POINTS.fall, true),
     feat('icarus', 'space', 'Icarus', 'Fly too close to the Sun.', done.space.icarus, POINTS.icarus, true),
