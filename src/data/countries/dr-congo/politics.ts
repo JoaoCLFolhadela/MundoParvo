@@ -1,0 +1,42 @@
+import type { Politics, Leader } from '../../types';
+import tshisekedi from './portraits/tshisekedi.jpg';
+import suminwa from './portraits/suminwa.jpg';
+
+const TSHI: Omit<Leader, 'title'> = { name: "Félix Tshisekedi", since: "24 January 2019", portrait: tshisekedi, portraitCredit: 'CREDIT_tshisekedi', bio: "Born in Kinshasa in 1963, he is the son of the veteran opposition leader Étienne Tshisekedi and took over his party, the UDPS. He won the disputed election of 2018, the first peaceful handover of power since independence, and was re-elected in December 2023.", wiki: 'https://en.wikipedia.org/wiki/F%C3%A9lix_Tshisekedi' };
+const SUMI: Omit<Leader, 'title'> = { name: "Judith Suminwa Tuluka", since: "12 June 2024", portrait: suminwa, portraitCredit: 'CREDIT_suminwa', bio: "Born in 1967 in Kongo Central, she is an economist who was Minister of Planning before her appointment. She is the first woman to head the government.", wiki: 'https://en.wikipedia.org/wiki/Judith_Suminwa' };
+
+export const politics: Politics = {
+system: 'Semi-presidential republic',
+systemDefinition: 'The President is elected by the people and shares executive power with a Prime Minister drawn from the parliamentary majority. Parliament has two houses, the National Assembly and the Senate, and the 26 provinces have their own assemblies.',
+headOfState: { title: 'President', ...TSHI },
+headOfGovernment: { title: 'Prime Minister', party: 'Union for Democracy and Social Progress', ...SUMI },
+power: { holders: [{"name": "President", "role": "Head of state", "detail": "Commands the army, appoints the prime minister and leads on defence and foreign affairs."}, {"name": "Prime Minister", "role": "Runs the government", "detail": "Comes from the parliamentary majority and answers to the National Assembly."}, {"name": "Parliament", "role": "Makes the laws", "detail": "The National Assembly can topple the government; the Senate is chosen by provincial assemblies."}, {"name": "Constitutional Court", "role": "Guards the constitution", "detail": "Rules on laws and election disputes."}, {"name": "Provincial governors", "role": "Run 26 provinces", "detail": "Elected by provincial assemblies; military rule replaced civilians in two eastern provinces in 2021."}], source: {"name": "Wikipedia: Constitution of the Democratic Republic of the Congo", "url": "https://en.wikipedia.org/wiki/Constitution_of_the_Democratic_Republic_of_the_Congo"} },
+parliament: { name: 'National Assembly', seats: 500, lastElection: 'December 2023', nextElection: 'Due December 2028',
+source: {"name": "Wikipedia: National Assembly of the Democratic Republic of the Congo", "url": "https://en.wikipedia.org/wiki/National_Assembly_of_the_Democratic_Republic_of_the_Congo"},
+parties: [
+{"short": "UDPS", "spectrum": -1, "name": "Union for Democracy and Social Progress (Tshisekedi list)", "seats": 70, "color": "#1f4e8c", "ideology": "The President's party: social democratic", "inGovernment": true},
+{"short": "AFDC-A", "spectrum": 0, "name": "Alliance of Democratic Forces of Congo and allies", "seats": 35, "color": "#3a8f3a", "ideology": "Centre, allied with the President", "inGovernment": true},
+{"short": "A/A-UNC", "spectrum": 0, "name": "Union for the Congolese Nation and allies", "seats": 34, "color": "#c9312b", "ideology": "Centre; the group of Vital Kamerhe", "inGovernment": true},
+{"short": "AB", "spectrum": 0, "name": "Act and Build", "seats": 26, "color": "#f26522", "ideology": "Centre, allied with the President", "inGovernment": true},
+{"short": "AAAP", "spectrum": 0, "name": "Alliance of Actors Attached to the People", "seats": 22, "color": "#2a9d8f", "ideology": "Centre, allied with the President", "inGovernment": true},
+{"short": "2A/TDC", "spectrum": 0, "name": "All for the Development of Congo and allies", "seats": 21, "color": "#6cbf4b", "ideology": "Centre, allied with the President", "inGovernment": true},
+{"short": "A/B50", "spectrum": 0, "name": "Alliance Bloc 50", "seats": 20, "color": "#d14d8c", "ideology": "Centre, allied with the President", "inGovernment": true},
+{"short": "MLC", "spectrum": 1, "name": "Movement for the Liberation of the Congo", "seats": 19, "color": "#5aa0d8", "ideology": "Liberal; led by Jean-Pierre Bemba", "inGovernment": true},
+{"short": "Ensemble", "spectrum": 1, "name": "Together for the Republic", "seats": 18, "color": "#e9b400", "ideology": "Opposition party of Moïse Katumbi"},
+{"short": "Small lists", "spectrum": 0, "name": "Other alliances, parties and holdover members", "seats": 235, "color": "#9a8f7a", "ideology": "Many small groups, most of them backing the government", "inGovernment": true},
+] },
+ideas: [{"title": "War in the east", "text": "Dozens of armed groups are active. The M23 took Goma and Bukavu in early 2025. The government and UN experts say Rwanda backs it; Rwanda denies this and points to hostile militias in Congo."}, {"title": "Peace talks", "text": "The United States and Qatar have hosted talks, and accords were signed in 2025, but fighting and mistrust continue."}, {"title": "A new constitution", "text": "A law of November 2026 eases the way to a referendum. The opposition says it is meant to allow a third term."}, {"title": "Minerals", "text": "Who mines cobalt and copper, and who benefits, shapes politics and foreign ties."}, {"title": "Displacement", "text": "Millions have been driven from their homes, and health services are under strain."}, {"title": "Corruption", "text": "Public money often fails to reach roads, schools and clinics."}],
+laws: [
+{"topic": "Same-sex marriage", "status": "banned", "since": "2006", "summary": "The constitution defines marriage as between a man and a woman.", "confidence": "official"},
+{"topic": "Abortion", "status": "restricted", "since": "2018", "summary": "The penal code makes it a crime, but health law and the Maputo Protocol allow it for risks to life or health, grave fetal defects, rape or incest. Access is limited.", "confidence": "official"},
+{"topic": "Women's rights", "status": "restricted", "since": "2016", "summary": "The constitution guarantees equality and a 2016 reform ended the need for a husband’s consent in many matters. Custom and violence still weigh heavily.", "confidence": "official"},
+{"topic": "Gender self-identification", "status": "banned", "summary": "There is no legal way to change the recorded sex.", "confidence": "estimate"},
+{"topic": "Assisted dying", "status": "banned", "summary": "No law permits euthanasia or assisted suicide.", "confidence": "estimate"},
+{"topic": "Drug possession", "status": "banned", "summary": "Possessing cannabis and other drugs for personal use is an offence.", "confidence": "official"},
+{"topic": "Face coverings", "status": "legal", "summary": "No national ban on religious face veils was found.", "confidence": "estimate"},
+{"topic": "Citizenship", "status": "restricted", "since": "2004", "summary": "Passed on by a Congolese parent. Adults may not hold a second nationality. Naturalisation needs approval by government and parliament.", "confidence": "official"},
+{"topic": "Family reunification", "status": "restricted", "summary": "Spouses and children of residents can get permits, case by case.", "confidence": "estimate"},
+{"topic": "Death penalty", "status": "legal", "since": "2024", "summary": "The government ended a long pause on executions in March 2024. Courts have handed down many death sentences since; no execution has been officially confirmed.", "confidence": "official"},
+],
+lawSources: [{"name": "Wikipedia: LGBT rights in the Democratic Republic of the Congo", "url": "https://en.wikipedia.org/wiki/LGBT_rights_in_the_Democratic_Republic_of_the_Congo"}, {"name": "Wikipedia: Abortion in the Democratic Republic of the Congo", "url": "https://en.wikipedia.org/wiki/Abortion_in_the_Democratic_Republic_of_the_Congo"}, {"name": "Wikipedia: Democratic Republic of the Congo nationality law", "url": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo_nationality_law"}, {"name": "Wikipedia: Cannabis in the Democratic Republic of the Congo", "url": "https://en.wikipedia.org/wiki/Cannabis_in_the_Democratic_Republic_of_the_Congo"}, {"name": "Equality Now: family law in DR Congo", "url": "https://equalitynow.org/wp-content/uploads/2024/05/EN-Africa-Family-Laws-Democratic-Republic-of-Congo.pdf"}, {"name": "Africanews: death sentences after the moratorium", "url": "https://www.africanews.com/amp/2026/04/22/death-sentences-soar-in-dr-congo-after-moratorium-lifted-report-warns/"}],
+};
