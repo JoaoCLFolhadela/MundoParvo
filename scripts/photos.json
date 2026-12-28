@@ -2598,10 +2598,10 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cape_Coast_Castle,_Cape_Coast,_Ghana.JPG"
  },
  "src/data/countries/ghana/heritage/asante.jpg": {
-  "file": "File:Ashant architecture.jpg",
-  "author": "Thomas Edward Bowdich",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Ashant_architecture.jpg"
+  "file": "File:Ejisu Bebease Shrine 4.jpg",
+  "author": "Joy Agyepong",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ejisu_Bebease_Shrine_4.jpg"
  },
  "src/data/countries/ghana/heritage/kakum.jpg": {
   "file": "File:Kakum.jpg",
@@ -2746,12 +2746,6 @@
   "author": "Upyernoz on Flickr",
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Shubat_vs_Kumis.jpg"
- },
- "src/data/countries/kazakhstan/drinks/milktea.jpg": {
-  "file": "File:Chai (Tea) 2.jpg",
-  "author": "Gannu03",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chai_(Tea)_2.jpg"
  },
  "src/data/countries/kazakhstan/dress/shapan.jpg": {
   "file": "File:Kazakh man in traditional costume.jpg",
@@ -3166,12 +3160,6 @@
   "author": "Tokatosha",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tamgaly_Petroglyphs_Horses_and_humans.jpg"
- },
- "src/data/countries/kazakhstan/heritage/saryarka.jpg": {
-  "file": "File:Astana-steppe-7748.jpg",
-  "author": "Vmenkov",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Astana-steppe-7748.jpg"
  },
  "src/data/countries/kazakhstan/heritage/silkroad.jpg": {
   "file": "File:Akyrtas 05-2020.jpg",
