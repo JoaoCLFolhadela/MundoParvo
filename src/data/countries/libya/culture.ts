@@ -21,14 +21,14 @@ gastronomy: {
 about: 'North African cooking built on barley and wheat, lamb, olive oil, tomato and hot spice, with Italian pasta and Turkish touches.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Sharba", detail: "A spiced lamb and tomato soup with orzo and dried mint, a fixture of Ramadan evenings.", image: sharba, imageCredit: '' },
-{ course: "main", name: "Bazin", detail: "A firm dome of barley dough with lamb, potatoes, eggs and tomato sauce, eaten by hand from one bowl.", image: bazin, imageCredit: '' },
+{ course: "starter", name: "Sharba", detail: "A spiced lamb and tomato soup with orzo and dried mint, a fixture of Ramadan evenings.", image: sharba, imageCredit: 'Gillgaramond, CC BY-SA 4.0' },
+{ course: "main", name: "Bazin", detail: "A firm dome of barley dough with lamb, potatoes, eggs and tomato sauce, eaten by hand from one bowl.", image: bazin, imageCredit: 'Libiya11, CC BY-SA 3.0' },
 { course: "dessert", name: "Asida", detail: "A smooth mound of cooked wheat dough with date syrup or honey and melted butter.", image: asida, imageCredit: '' },
 ],
 drinks: [
-{ name: "Libyan tea", kind: "Hot drink", detail: "Strong sweet tea poured from a height, often served in rounds, the last with peanuts.", image: shahi, imageCredit: '' },
-{ name: "Karkadeh", kind: "Soft drink", detail: "A chilled red drink of hibiscus flowers, popular in summer.", image: karkadeh, imageCredit: '' },
-{ name: "Qamar al-Din", kind: "Soft drink", detail: "A thick apricot drink made from dried fruit sheets, loved in Ramadan.", image: qamaraldin, imageCredit: '' },
+{ name: "Libyan tea", kind: "Hot drink", detail: "Strong sweet tea poured from a height, often served in rounds, the last with peanuts.", image: shahi, imageCredit: 'sky#walker, CC BY-SA 2.0' },
+{ name: "Karkadeh", kind: "Soft drink", detail: "A chilled red drink of hibiscus flowers, popular in summer.", image: karkadeh, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: "Qamar al-Din", kind: "Soft drink", detail: "A thick apricot drink made from dried fruit sheets, loved in Ramadan.", image: qamaraldin, imageCredit: 'Galjundi7, CC BY-SA 4.0' },
 ],
 },
 music: [

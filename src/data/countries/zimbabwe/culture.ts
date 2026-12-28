@@ -6,8 +6,6 @@ import madora from './dishes/madora.jpg';
 import sadza from './dishes/sadza.jpg';
 import mapopo from './dishes/mapopo.jpg';
 import maheu from './drinks/maheu.jpg';
-import chibuku from './drinks/chibuku.jpg';
-import zambezi from './drinks/zambezi.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Zimbabwe', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/zi.json' };
 
@@ -24,13 +22,13 @@ about: 'Built on maize porridge with greens, beans and meat, plus older grains a
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Madora', detail: 'Mopane caterpillars, dried and then fried or stewed with tomato.', image: madora, imageCredit: '' },
-{ course: 'main', name: 'Sadza nenyama', detail: 'Stiff white maize porridge with meat stew and leafy greens.', image: sadza, imageCredit: '' },
+{ course: 'main', name: 'Sadza nenyama', detail: 'Stiff white maize porridge with meat stew and leafy greens.', image: sadza, imageCredit: 'Paresh Jai from Nairobi, Kenya, CC BY 2.0' },
 { course: 'dessert', name: 'Mapopo candy', detail: 'Chewy sweets of grated papaya cooked in sugar.', image: mapopo, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: '' },
-{ name: 'Chibuku', kind: 'Beer', detail: 'Cloudy sorghum and maize beer, shaken before pouring.', image: chibuku, imageCredit: '' },
-{ name: 'Zambezi Lager', kind: 'Beer', detail: 'The best-known bottled lager.', image: zambezi, imageCredit: '' },
+{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
+{ name: 'Chibuku', kind: 'Beer', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
+{ name: 'Zambezi Lager', kind: 'Beer', detail: 'The best-known bottled lager.' },
 ],
 },
 music: [

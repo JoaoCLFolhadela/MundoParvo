@@ -74,21 +74,24 @@
   "wiki": "Nyungwe Forest",
   "shows": "misty forest or canopy walkway in Nyungwe",
   "credit": "CREDIT_nyungwe",
-  "page": "PAGE_nyungwe"
+  "page": "PAGE_nyungwe",
+  "file": "File:Nyungwe canopywalk-way View.jpg"
  },
  {
   "path": "heritage/volcanoes.jpg",
   "wiki": "Volcanoes National Park (Rwanda)",
   "shows": "Virunga volcanoes or mountain gorillas",
   "credit": "CREDIT_volcanoes",
-  "page": "PAGE_volcanoes"
+  "page": "PAGE_volcanoes",
+  "file": "File:Mountain gorilla (Gorilla beringei beringei) female with baby.jpg"
  },
  {
   "path": "heritage/nyanza.jpg",
   "wiki": "King's Palace Museum",
   "shows": "the rebuilt royal thatched palace at Nyanza",
   "credit": "CREDIT_nyanza",
-  "page": "PAGE_nyanza"
+  "page": "PAGE_nyanza",
+  "file": "File:Rwanda Nyanza Mwami Palace.jpg"
  },
  {
   "path": "heritage/museum.jpg",

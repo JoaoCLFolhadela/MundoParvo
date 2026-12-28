@@ -1,0 +1,119 @@
+[
+ {
+  "path": "dishes/quesillo.jpg",
+  "wiki": "Quesillo",
+  "shows": "Nicaraguan quesillo: cheese in a tortilla with onion and cream",
+  "credit": "CREDIT_quesillo",
+  "page": "PAGE_quesillo"
+ },
+ {
+  "path": "dishes/nacatamal.jpg",
+  "wiki": "Nacatamal",
+  "shows": "a nacatamal opened on its leaf",
+  "credit": "CREDIT_nacatamal",
+  "page": "PAGE_nacatamal"
+ },
+ {
+  "path": "dishes/pioquinto.jpg",
+  "wiki": "Pío Quinto (dessert)",
+  "shows": "Pío Quinto cake with custard and cinnamon",
+  "credit": "CREDIT_pioquinto",
+  "page": "PAGE_pioquinto"
+ },
+ {
+  "path": "drinks/pinolillo.jpg",
+  "wiki": "Pinolillo",
+  "shows": "a cup or gourd of pinolillo",
+  "credit": "CREDIT_pinolillo",
+  "page": "PAGE_pinolillo"
+ },
+ {
+  "path": "drinks/macua.jpg",
+  "wiki": "Macuá (cocktail)",
+  "shows": "a glass of macuá cocktail, pink-orange",
+  "credit": "CREDIT_macua",
+  "page": "PAGE_macua"
+ },
+ {
+  "path": "drinks/ron.jpg",
+  "wiki": "Flor de Caña",
+  "shows": "a bottle or glass of Nicaraguan rum",
+  "credit": "CREDIT_ron",
+  "page": "PAGE_ron"
+ },
+ {
+  "path": "dress/mestizaje.jpg",
+  "wiki": "Culture of Nicaragua",
+  "shows": "woman in Nicaraguan folk dress with flounced skirt",
+  "credit": "CREDIT_mestizaje",
+  "page": "PAGE_mestizaje"
+ },
+ {
+  "path": "dress/gueguense.jpg",
+  "wiki": "El Güegüense",
+  "shows": "Güegüense dancers in masks and ribboned hats",
+  "credit": "CREDIT_gueguense",
+  "page": "PAGE_gueguense"
+ },
+ {
+  "path": "dress/cotona.jpg",
+  "wiki": "Culture of Nicaragua",
+  "shows": "man in cotona shirt and straw hat in folk costume",
+  "credit": "CREDIT_cotona",
+  "page": "PAGE_cotona"
+ },
+ {
+  "path": "heritage/leonviejo.jpg",
+  "wiki": "León Viejo",
+  "shows": "ruins of León Viejo",
+  "credit": "CREDIT_leonviejo",
+  "page": "PAGE_leonviejo"
+ },
+ {
+  "path": "heritage/catedral.jpg",
+  "wiki": "León Cathedral, Nicaragua",
+  "shows": "León Cathedral",
+  "credit": "CREDIT_catedral",
+  "page": "PAGE_catedral"
+ },
+ {
+  "path": "heritage/granada.jpg",
+  "wiki": "Granada, Nicaragua",
+  "shows": "colonial Granada",
+  "credit": "CREDIT_granada",
+  "page": "PAGE_granada"
+ },
+ {
+  "path": "heritage/elcastillo.jpg",
+  "wiki": "Fortress of the Immaculate Conception",
+  "shows": "the fort at El Castillo above the river",
+  "credit": "CREDIT_elcastillo",
+  "page": "PAGE_elcastillo"
+ },
+ {
+  "path": "heritage/masaya.jpg",
+  "wiki": "Masaya Volcano",
+  "shows": "Masaya crater",
+  "credit": "CREDIT_masaya",
+  "page": "PAGE_masaya"
+ },
+ {
+  "path": "heritage/bosawas.jpg",
+  "wiki": "Bosawás Biosphere Reserve",
+  "shows": "Bosawás rainforest",
+  "credit": "CREDIT_bosawas",
+  "page": "PAGE_bosawas"
+ },
+ {
+  "path": "portraits/ortega.jpg",
+  "wiki": "Daniel Ortega",
+  "shows": "portrait of Daniel Ortega",
+  "credit": "CREDIT_ortega"
+ },
+ {
+  "path": "portraits/murillo.jpg",
+  "wiki": "Rosario Murillo",
+  "shows": "portrait of Rosario Murillo",
+  "credit": "CREDIT_murillo"
+ }
+]

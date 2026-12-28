@@ -5566,5 +5566,611 @@
   "author": "Maris Teteris",
   "licence": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gissar_(Hisor)_fortress_-_panoramio_(2).jpg"
+ },
+ "src/data/countries/burkina-faso/portraits/traore.jpg": {
+  "file": "File:Ibrahim Traoré portrait.jpg",
+  "author": "Bamjo226",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ibrahim_Traor%C3%A9_portrait.jpg"
+ },
+ "src/data/countries/burkina-faso/portraits/ouedraogo.jpg": {
+  "file": "File:Jean-Emmanuel Ouédraogo.jpg",
+  "author": "Bamjo226",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-Emmanuel_Ou%C3%A9draogo.jpg"
+ },
+ "src/data/countries/burkina-faso/heritage/loropeni.jpg": {
+  "file": "File:2016.05-441-131ap wall Loropéni Ruins nr.Loropéni(Poni Prv.),BF sun15may2016-1106h.jpg",
+  "author": "Rik Schuiling / TropCrop-TCS",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2016.05-441-131ap_wall_Lorop%C3%A9ni_Ruins_nr.Lorop%C3%A9ni(Poni_Prv.),BF_sun15may2016-1106h.jpg"
+ },
+ "src/data/countries/burkina-faso/heritage/arly.jpg": {
+  "file": "File:Elephants bath park w Niger 2006.jpg",
+  "author": "Roland Hunziker https://www.flickr.com/photos/rolandh/",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephants_bath_park_w_Niger_2006.jpg"
+ },
+ "src/data/countries/burkina-faso/heritage/bobomosque.jpg": {
+  "file": "File:Moschee von Bobo-Dioulasso.jpg",
+  "author": "qiv",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moschee_von_Bobo-Dioulasso.jpg"
+ },
+ "src/data/countries/burkina-faso/dishes/samsa.jpg": {
+  "file": "File:Beans Ball-Akara.jpg",
+  "author": "AkinkuotuFunmi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beans_Ball-Akara.jpg"
+ },
+ "src/data/countries/burkina-faso/dishes/degue.jpg": {
+  "file": "File:Gambia Chakery 0001.jpg",
+  "author": "Atamari",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_Chakery_0001.jpg"
+ },
+ "src/data/countries/chad/dishes/boule.jpg": {
+  "file": "File:La boule au sorgho rouge.jpg",
+  "author": "YACOUB DOUNGOUS",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_boule_au_sorgho_rouge.jpg"
+ },
+ "src/data/countries/chad/drinks/karkanji.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/chad/dress/turban.jpg": {
+  "file": "File:Niger, Toubou people at Koulélé (04).jpg",
+  "author": "Vincent van Zeijst",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Niger,_Toubou_people_at_Koul%C3%A9l%C3%A9_(04).jpg"
+ },
+ "src/data/countries/chad/heritage/ounianga.jpg": {
+  "file": "File:Lake Yoa 2018 01.jpg",
+  "author": "anmede",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Yoa_2018_01.jpg"
+ },
+ "src/data/countries/chad/heritage/ennedi.jpg": {
+  "file": "File:24 Kamele ziehen zur Wasserstelle im Ennedi-Gebirge im Tschad.jpg",
+  "author": "Desertman",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:24_Kamele_ziehen_zur_Wasserstelle_im_Ennedi-Gebirge_im_Tschad.jpg"
+ },
+ "src/data/countries/chad/heritage/zakouma.jpg": {
+  "file": "File:Tiang at Rigueik, Zakouma National Park, Chad.jpg",
+  "author": "inyathi",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiang_at_Rigueik,_Zakouma_National_Park,_Chad.jpg"
+ },
+ "src/data/countries/chad/heritage/ouara.jpg": {
+  "file": "File:Ancienne ville d'Ouara, Ouaddaï, Chad.jpg",
+  "author": "Robertgrafl",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancienne_ville_d%27Ouara,_Ouadda%C3%AF,_Chad.jpg"
+ },
+ "src/data/countries/chad/heritage/emikoussi.jpg": {
+  "file": "File:Emi Koussi Volcano, Chad From ISS.JPG",
+  "author": "ISS Expedition 26 crew",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Emi_Koussi_Volcano,_Chad_From_ISS.JPG"
+ },
+ "src/data/countries/chad/portraits/deby.jpg": {
+  "file": "File:Mahamat Déby (2).jpg",
+  "author": "United States Department of State Africa U.S.-Africa Leaders",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahamat_D%C3%A9by_(2).jpg"
+ },
+ "src/data/countries/chad/portraits/halina.jpg": {
+  "file": "File:Premier Ministre, Allamaye Halina.jpg",
+  "author": "Mahmoud Sabir97",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Premier_Ministre,_Allamaye_Halina.jpg"
+ },
+ "src/data/countries/libya/dishes/sharba.jpg": {
+  "file": "File:Bean soup with tomatoes and red peppers.jpeg",
+  "author": "Gillgaramond",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bean_soup_with_tomatoes_and_red_peppers.jpeg"
+ },
+ "src/data/countries/libya/dishes/bazin.jpg": {
+  "file": "File:Bazin.jpg",
+  "author": "Libiya11",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bazin.jpg"
+ },
+ "src/data/countries/libya/drinks/shahi.jpg": {
+  "file": "File:Tunisian Tea with pine nuts.jpg",
+  "author": "sky#walker",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tunisian_Tea_with_pine_nuts.jpg"
+ },
+ "src/data/countries/libya/drinks/karkadeh.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/libya/drinks/qamaraldin.jpg": {
+  "file": "File:QAMAR AD-DIN.jpg",
+  "author": "Galjundi7",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:QAMAR_AD-DIN.jpg"
+ },
+ "src/data/countries/libya/heritage/leptis.jpg": {
+  "file": "File:Leptis Magna Theatre.jpg",
+  "author": "Daviegunn",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Leptis_Magna_Theatre.jpg"
+ },
+ "src/data/countries/libya/heritage/sabratha.jpg": {
+  "file": "File:Archaeological Site of Sabratha-108976.jpg",
+  "author": "Giovanni Boccardi",
+  "licence": "CC BY-SA 3.0 igo",
+  "page": "https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Sabratha-108976.jpg"
+ },
+ "src/data/countries/libya/heritage/cyrene.jpg": {
+  "file": "File:Temple of Zeus - Cyrene.jpg",
+  "author": "David Stanley",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Zeus_-_Cyrene.jpg"
+ },
+ "src/data/countries/libya/heritage/acacus.jpg": {
+  "file": "File:Tadrart Acacus 1.jpg",
+  "author": "Roberto D'Angelo (roberdan)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tadrart_Acacus_1.jpg"
+ },
+ "src/data/countries/libya/heritage/ghadames.jpg": {
+  "file": "File:Old Ghadames (5282815851).jpg",
+  "author": "David Stanley from Nanaimo, Canada",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Ghadames_(5282815851).jpg"
+ },
+ "src/data/countries/libya/heritage/redcastle.jpg": {
+  "file": "File:Al-Saraya al-Hamra Fortress, Tripoli (5282695461).jpg",
+  "author": "David Stanley from Nanaimo, Canada",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Al-Saraya_al-Hamra_Fortress,_Tripoli_(5282695461).jpg"
+ },
+ "src/data/countries/libya/portraits/dbeibeh.jpg": {
+  "file": "File:Visit of Abdul Hamid Dbeibah, Prime Minister of the Government of National Unity of Libya, to the European Commission 04 (cropped).jpg",
+  "author": "© European Union, 2024",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Visit_of_Abdul_Hamid_Dbeibah,_Prime_Minister_of_the_Government_of_National_Unity_of_Libya,_to_the_European_Commission_04_(cropped).jpg"
+ },
+ "src/data/countries/mali/dishes/tigadegena.jpg": {
+  "file": "File:Mafe.malien.jpg",
+  "author": "Marshiayers",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mafe.malien.jpg"
+ },
+ "src/data/countries/mali/drinks/bissap.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/mali/dress/bogolan.jpg": {
+  "file": "File:Traditional mud cloth.jpg",
+  "author": "Malidirect at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_mud_cloth.jpg"
+ },
+ "src/data/countries/mali/heritage/djenne.jpg": {
+  "file": "File:Djenne great mud mosque.jpg",
+  "author": "Ruud Zwart",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Djenne_great_mud_mosque.jpg"
+ },
+ "src/data/countries/mali/heritage/timbuktu.jpg": {
+  "file": "File:Djingareiber cour.jpg",
+  "author": "KaTeznik",
+  "licence": "CC BY-SA 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Djingareiber_cour.jpg"
+ },
+ "src/data/countries/mali/heritage/bandiagara.jpg": {
+  "file": "File:Les Falaises de Bandiagara.jpg",
+  "author": "Timm Guenther",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_Falaises_de_Bandiagara.jpg"
+ },
+ "src/data/countries/mali/heritage/askia.jpg": {
+  "file": "File:Askia.jpg",
+  "author": "Taguelmoust",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Askia.jpg"
+ },
+ "src/data/countries/mali/portraits/goita.jpg": {
+  "file": "File:Assimi Goita at the Kremlin (2026-10-30) (cropped).jpg",
+  "author": "Presidential Press and Information Office of Russia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Assimi_Goita_at_the_Kremlin_(2026-10-30)_(cropped).jpg"
+ },
+ "src/data/countries/mali/portraits/maiga.jpg": {
+  "file": "File:Deputy PM Abdoulaye Maïga in 2024 (cropped).png",
+  "author": "VOA Africa",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Deputy_PM_Abdoulaye_Ma%C3%AFga_in_2024_(cropped).png"
+ },
+ "src/data/countries/niger/portraits/tiani.jpg": {
+  "file": "File:Abdourahamane Tiani in 2024 (cropped).png",
+  "author": "Unknown author Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Abdourahamane_Tiani_in_2024_(cropped).png"
+ },
+ "src/data/countries/niger/portraits/zeine.jpg": {
+  "file": "File:Ali Lamine Zeine (2024) (cropped).jpg",
+  "author": "U.S. Department of State",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ali_Lamine_Zeine_(2024)_(cropped).jpg"
+ },
+ "src/data/countries/niger/dishes/dambou.jpg": {
+  "file": "File:Dambu.jpg",
+  "author": "Saliousoft",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dambu.jpg"
+ },
+ "src/data/countries/niger/dishes/degue.jpg": {
+  "file": "File:Gambia Chakery 0001.jpg",
+  "author": "Atamari",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_Chakery_0001.jpg"
+ },
+ "src/data/countries/niger/drinks/fura.jpg": {
+  "file": "File:Fura da nono.jpg",
+  "author": "Umaruyusuf",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fura_da_nono.jpg"
+ },
+ "src/data/countries/niger/drinks/tea.jpg": {
+  "file": "File:Tunisian Tea with pine nuts.jpg",
+  "author": "sky#walker",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tunisian_Tea_with_pine_nuts.jpg"
+ },
+ "src/data/countries/niger/drinks/bissap.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/niger/heritage/wpark.jpg": {
+  "file": "File:Mekrou river in W-National Park MS 6380.JPG",
+  "author": "Marco Schmidt",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mekrou_river_in_W-National_Park_MS_6380.JPG"
+ },
+ "src/data/countries/niger/heritage/djado.jpg": {
+  "file": "File:Niger Djado.jpg",
+  "author": "Maireymaradi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Niger_Djado.jpg"
+ },
+ "src/data/countries/paraguay/dishes/sopa-paraguaya.jpg": {
+  "file": "File:Sopa Paraguaya 2.jpg",
+  "author": "Aterovi",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sopa_Paraguaya_2.jpg"
+ },
+ "src/data/countries/paraguay/drinks/terere.jpg": {
+  "file": "File:Terere ñana.jpg",
+  "author": "Genialnico",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terere_%C3%B1ana.jpg"
+ },
+ "src/data/countries/paraguay/drinks/mosto.jpg": {
+  "file": "File:Sugarcanejuice.jpg",
+  "author": "Food Trails",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg"
+ },
+ "src/data/countries/paraguay/portraits/alliana.jpg": {
+  "file": "File:Pedro Alliana 2026.jpg",
+  "author": "9364837@N06",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pedro_Alliana_2026.jpg"
+ },
+ "src/data/countries/paraguay/dress/nanduti.jpg": {
+  "file": "File:Nanduti lace.jpg",
+  "author": "Trey Jones",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nanduti_lace.jpg"
+ },
+ "src/data/countries/paraguay/heritage/panteon.jpg": {
+  "file": "File:ASUNCION PANTEON NACIONAL DE LOS HÉROES.jpg",
+  "author": "Felipe Antonio",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ASUNCION_PANTEON_NACIONAL_DE_LOS_H%C3%89ROES.jpg"
+ },
+ "src/data/countries/paraguay/heritage/palacio.jpg": {
+  "file": "File:Palacio de los López Asunción 1.jpg",
+  "author": "MosheA",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_1.jpg"
+ },
+ "src/data/countries/paraguay/heritage/caacupe.jpg": {
+  "file": "File:Caacupe.JPG",
+  "author": "Signals",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caacupe.JPG"
+ },
+ "src/data/countries/paraguay/heritage/itaipu.jpg": {
+  "file": "File:Itaipu geral.jpg",
+  "author": "Jonas de Carvalho",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Itaipu_geral.jpg"
+ },
+ "src/data/countries/rwanda/dishes/isombe.jpg": {
+  "file": "File:ISOMBE.jpg",
+  "author": "Mutiganda",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ISOMBE.jpg"
+ },
+ "src/data/countries/rwanda/dishes/mandazi.jpg": {
+  "file": "File:Bowl of mandazi.jpg",
+  "author": "The original uploader was ChildofMidnight at English Wikiped",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_mandazi.jpg"
+ },
+ "src/data/countries/rwanda/drinks/tea.jpg": {
+  "file": "File:Kivu lake view from Rutsiro tea plantations.jpg",
+  "author": "RebeccaRwanda",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kivu_lake_view_from_Rutsiro_tea_plantations.jpg"
+ },
+ "src/data/countries/rwanda/dress/intore.jpg": {
+  "file": "File:Rwanda IntoreDancers.jpg",
+  "author": "configmanager from Greenbelt, MD",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rwanda_IntoreDancers.jpg"
+ },
+ "src/data/countries/rwanda/heritage/memorial.jpg": {
+  "file": "File:אתר ההנצחה לרצח העם ברואנדה בקיגאלי 12.jpg",
+  "author": "Hanay",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%AA%D7%A8_%D7%94%D7%94%D7%A0%D7%A6%D7%97%D7%94_%D7%9C%D7%A8%D7%A6%D7%97_%D7%94%D7%A2%D7%9D_%D7%91%D7%A8%D7%95%D7%90%D7%A0%D7%93%D7%94_%D7%91%D7%A7%D7%99%D7%92%D7%90%D7%9C%D7%99_12.jpg"
+ },
+ "src/data/countries/rwanda/heritage/museum.jpg": {
+  "file": "File:RwandaNationalMuseum.jpg",
+  "author": "Amakuru",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RwandaNationalMuseum.jpg"
+ },
+ "src/data/countries/rwanda/heritage/akagera.jpg": {
+  "file": "File:Parc National d'Akagera.jpg",
+  "author": "Louis Dewame",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parc_National_d%27Akagera.jpg"
+ },
+ "src/data/countries/rwanda/portraits/kagame.jpg": {
+  "file": "File:Paul Kagame 2024 (cropped).jpg",
+  "author": "Saeima",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_Kagame_2024_(cropped).jpg"
+ },
+ "src/data/countries/rwanda/portraits/nsengiyumva.jpg": {
+  "file": "File:Justin Nsengiyumva in June 2026 (cropped).jpg",
+  "author": "BTN TV Rwanda",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Justin_Nsengiyumva_in_June_2026_(cropped).jpg"
+ },
+ "src/data/countries/somalia/dishes/sambuus.jpg": {
+  "file": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
+  "author": "Moheen Reeyad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+ },
+ "src/data/countries/somalia/drinks/qaxwo.jpg": {
+  "file": "File:A dallah a traditional Arabic coffee pot with cups and coffee beans.jpg",
+  "author": "Canbel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg"
+ },
+ "src/data/countries/somalia/drinks/camelmilk.jpg": {
+  "file": "File:Fresh camel milk (Dubai) (cropped).jpg",
+  "author": "krebsmaus07 from Flickr",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_camel_milk_(Dubai)_(cropped).jpg"
+ },
+ "src/data/countries/somalia/heritage/laasgeel.jpg": {
+  "file": "File:Laas Geel.jpg",
+  "author": "Abdullah Geelah",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Laas_Geel.jpg"
+ },
+ "src/data/countries/somalia/heritage/hamarweyne.jpg": {
+  "file": "File:Lido beach from the sea in Mogadishu.jpg",
+  "author": "AMISOM",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lido_beach_from_the_sea_in_Mogadishu.jpg"
+ },
+ "src/data/countries/somalia/heritage/zeila.jpg": {
+  "file": "File:Zeila, Somaliland.jpg",
+  "author": "islamic-art-and-quotes.tumblr.com",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeila,_Somaliland.jpg"
+ },
+ "src/data/countries/somalia/heritage/taleh.jpg": {
+  "file": "File:Taleh Castle.jpg",
+  "author": "Scoobycentric",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Taleh_Castle.jpg"
+ },
+ "src/data/countries/somalia/heritage/berbera.jpg": {
+  "file": "File:Berbera 6666.png",
+  "author": "Seepsimon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berbera_6666.png"
+ },
+ "src/data/countries/somalia/portraits/hassansheikh.jpg": {
+  "file": "File:His Excellency President Hassan Sheikh Mohamud (3x4 cropped).jpg",
+  "author": "Villa Somalia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:His_Excellency_President_Hassan_Sheikh_Mohamud_(3x4_cropped).jpg"
+ },
+ "src/data/countries/somalia/portraits/barre.jpg": {
+  "file": "File:Hamza Abdi Barre 2025 official portrait.jpg",
+  "author": "Government of Somalia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamza_Abdi_Barre_2025_official_portrait.jpg"
+ },
+ "src/data/countries/zambia/dishes/chikanda.jpg": {
+  "file": "File:Chikanda2.jpg",
+  "author": "LittleT889",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chikanda2.jpg"
+ },
+ "src/data/countries/zambia/dishes/ifisashi.jpg": {
+  "file": "File:Ifisashi.jpg",
+  "author": "LittleT889",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ifisashi.jpg"
+ },
+ "src/data/countries/zambia/dishes/vitumbuwa.jpg": {
+  "file": "File:Nigerian-puff-puff-recipe cropped.jpg",
+  "author": "Afrolems ; cropped by Off-shell",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nigerian-puff-puff-recipe_cropped.jpg"
+ },
+ "src/data/countries/zambia/drinks/munkoyo.jpg": {
+  "file": "File:Local Brew.jpg",
+  "author": "Pearson",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Local_Brew.jpg"
+ },
+ "src/data/countries/zambia/drinks/thobwa.jpg": {
+  "file": "File:Cup of thobwa, Malawi.JPG",
+  "author": "David Atherton",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cup_of_thobwa,_Malawi.JPG"
+ },
+ "src/data/countries/zambia/dress/chitenge.jpg": {
+  "file": "File:Kitenge.jpg",
+  "author": "Fanny Schertzer",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kitenge.jpg"
+ },
+ "src/data/countries/zambia/heritage/victoriafalls.jpg": {
+  "file": "File:Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 04.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg"
+ },
+ "src/data/countries/zambia/heritage/southluangwa.jpg": {
+  "file": "File:Luangwa River crossing.jpg",
+  "author": "Geoff Gallice",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luangwa_River_crossing.jpg"
+ },
+ "src/data/countries/zambia/heritage/kafue.jpg": {
+  "file": "File:Kafue National Park.jpg",
+  "author": "LittleT889",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kafue_National_Park.jpg"
+ },
+ "src/data/countries/zambia/heritage/kalambo.jpg": {
+  "file": "File:Kalambo Falls.jpg",
+  "author": "Worldtraveller at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalambo_Falls.jpg"
+ },
+ "src/data/countries/zambia/heritage/lowerzambezi.jpg": {
+  "file": "File:Lower Zambezi, Zambia (2518067857).jpg",
+  "author": "Joachim Huber from Switzerland",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lower_Zambezi,_Zambia_(2518067857).jpg"
+ },
+ "src/data/countries/zimbabwe/dishes/sadza.jpg": {
+  "file": "File:Ugali & Sukuma Wiki.jpg",
+  "author": "Paresh Jai from Nairobi, Kenya",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+ },
+ "src/data/countries/zimbabwe/drinks/maheu.jpg": {
+  "file": "File:Mageu (carton and glass).JPG",
+  "author": "Garble at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mageu_(carton_and_glass).JPG"
+ },
+ "src/data/countries/zimbabwe/heritage/greatzimbabwe.jpg": {
+  "file": "File:Conical Tower - Great Enclosure III (33736918448).jpg",
+  "author": "Andrew Moore from Johannesburg, South Africa",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg"
+ },
+ "src/data/countries/zimbabwe/heritage/victoriafalls.jpg": {
+  "file": "File:Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 04.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg"
+ },
+ "src/data/countries/zimbabwe/heritage/khami.jpg": {
+  "file": "File:ZW Khami Ruins.JPG",
+  "author": "Digr",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ZW_Khami_Ruins.JPG"
+ },
+ "src/data/countries/zimbabwe/heritage/matobo.jpg": {
+  "file": "File:Balancing Rocks in Matopos National Park.jpg",
+  "author": "Susan Adams",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Balancing_Rocks_in_Matopos_National_Park.jpg"
+ },
+ "src/data/countries/zimbabwe/heritage/manapools.jpg": {
+  "file": "File:Island in the Zambezi River at Mana Pools National Park.jpg",
+  "author": "Babakathy",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Island_in_the_Zambezi_River_at_Mana_Pools_National_Park.jpg"
+ },
+ "src/data/countries/zimbabwe/heritage/gonarezhou.jpg": {
+  "file": "File:Makokwani.JPG",
+  "author": "Babakathy",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Makokwani.JPG"
+ },
+ "src/data/countries/zimbabwe/portraits/mnangagwa.jpg": {
+  "file": "File:Emmerson Mnangagwa at US-Africa Business Summit, 2023 (3x4).jpg",
+  "author": "Mqondisi Dube / VOA",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmerson_Mnangagwa_at_US-Africa_Business_Summit,_2023_(3x4).jpg"
+ },
+ "src/data/countries/burkina-faso/heritage/sindou.jpg": {
+  "file": "File:Pics de Sindou WP32 SDr9756.JPG",
+  "author": "Stefan Dressler",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Pics_de_Sindou_WP32_SDr9756.JPG"
+ },
+ "src/data/countries/niger/heritage/koure.jpg": {
+  "file": "File:West African Giraffes near Kouré.jpg",
+  "author": "Yann Fauché and Alma Mulalic",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:West_African_Giraffes_near_Kour%C3%A9.jpg"
+ },
+ "src/data/countries/paraguay/heritage/monday.jpg": {
+  "file": "File:Saltos del Monday.jpg",
+  "author": "Cverascuderi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saltos_del_Monday.jpg"
+ },
+ "src/data/countries/rwanda/heritage/nyungwe.jpg": {
+  "file": "File:Nyungwe canopywalk-way View.jpg",
+  "author": "Dusabinemaclaire",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nyungwe_canopywalk-way_View.jpg"
+ },
+ "src/data/countries/rwanda/heritage/volcanoes.jpg": {
+  "file": "File:Mountain gorilla (Gorilla beringei beringei) female with baby.jpg",
+  "author": "Charles J. Sharp",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_female_with_baby.jpg"
+ },
+ "src/data/countries/rwanda/heritage/nyanza.jpg": {
+  "file": "File:Rwanda Nyanza Mwami Palace.jpg",
+  "author": "Amakuru",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rwanda_Nyanza_Mwami_Palace.jpg"
  }
 }

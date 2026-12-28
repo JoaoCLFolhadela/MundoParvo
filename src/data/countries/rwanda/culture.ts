@@ -5,8 +5,6 @@ import { dress } from './dress';
 import sambaza from './dishes/sambaza.jpg';
 import isombe from './dishes/isombe.jpg';
 import mandazi from './dishes/mandazi.jpg';
-import urwagwa from './drinks/urwagwa.jpg';
-import ikivuguto from './drinks/ikivuguto.jpg';
 import tea from './drinks/tea.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Rwanda', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/rw.json' };
@@ -25,13 +23,13 @@ about: 'Built on what the hill farms grow: beans, bananas, sweet potatoes and ca
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Sambaza', detail: 'Small fish from Lake Kivu, fried until crisp.', image: sambaza, imageCredit: '' },
-{ course: 'main', name: 'Isombe', detail: 'Pounded cassava leaves stewed, often with groundnuts, meat or fish.', image: isombe, imageCredit: '' },
-{ course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: '' },
+{ course: 'main', name: 'Isombe', detail: 'Pounded cassava leaves stewed, often with groundnuts, meat or fish.', image: isombe, imageCredit: 'Mutiganda, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: 'The original uploader was ChildofMidnight at English Wikiped, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Urwagwa', kind: 'Beer', detail: 'Banana beer brewed with sorghum, shared at family gatherings.', image: urwagwa, imageCredit: '' },
-{ name: 'Ikivuguto', kind: 'Milk drink', detail: 'Thick fermented milk, a mark of hospitality.', image: ikivuguto, imageCredit: '' },
-{ name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: '' },
+{ name: 'Urwagwa', kind: 'Beer', detail: 'Banana beer brewed with sorghum, shared at family gatherings.' },
+{ name: 'Ikivuguto', kind: 'Milk drink', detail: 'Thick fermented milk, a mark of hospitality.' },
+{ name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: 'RebeccaRwanda, CC BY-SA 4.0' },
 ],
 },
 music: [

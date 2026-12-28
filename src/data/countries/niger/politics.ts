@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import tiani from './portraits/tiani.jpg';
 import zeine from './portraits/zeine.jpg';
 
-const TIANI: Leader = { title: 'President', name: 'Abdourahamane Tiani', since: '26 July 2023', portrait: tiani, portraitCredit: '', bio: 'An army general who commanded the Presidential Guard. He took power in the coup of July 2023 and was sworn in as president in March 2025 for a five-year transition.', wiki: 'https://en.wikipedia.org/wiki/Abdourahamane_Tchiani' };
+const TIANI: Leader = { title: 'President', name: 'Abdourahamane Tiani', since: '26 July 2023', portrait: tiani, portraitCredit: 'Unknown author Unknown author, Public domain', bio: 'An army general who commanded the Presidential Guard. He took power in the coup of July 2023 and was sworn in as president in March 2025 for a five-year transition.', wiki: 'https://en.wikipedia.org/wiki/Abdourahamane_Tchiani' };
 
 export const politics: Politics = {
 system: 'Military government',
 systemDefinition: 'Officers who took power in 2023 govern by decree. A 2025 charter replaced the constitution, set a five-year transition and created an appointed advisory council in place of the elected National Assembly.',
 headOfState: TIANI,
-headOfGovernment: { title: 'Prime Minister', name: 'Ali Mahamane Lamine Zeine', party: 'No party', since: '9 August 2023', portrait: zeine, portraitCredit: '', bio: 'An economist born in Zinder in 1965. He was finance minister in the 2000s and worked for the African Development Bank before the military appointed him prime minister.', wiki: 'https://en.wikipedia.org/wiki/Ali_Lamine_Zeine' },
+headOfGovernment: { title: 'Prime Minister', name: 'Ali Mahamane Lamine Zeine', party: 'No party', since: '9 August 2023', portrait: zeine, portraitCredit: 'U.S. Department of State, Public domain', bio: 'An economist born in Zinder in 1965. He was finance minister in the 2000s and worked for the African Development Bank before the military appointed him prime minister.', wiki: 'https://en.wikipedia.org/wiki/Ali_Lamine_Zeine' },
 power: { holders: [
 { name: 'President', role: 'Heads the state', detail: 'Rules by decree, commands the armed forces and appoints the government and the advisory council.' },
 { name: 'National Council for the Safeguard of the Homeland', role: 'Military council', detail: 'The body of officers formed in the 2023 coup.' },

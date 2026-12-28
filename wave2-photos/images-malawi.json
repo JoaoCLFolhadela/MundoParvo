@@ -1,0 +1,114 @@
+[
+ {
+  "path": "dishes/usipa.jpg",
+  "wiki": "Engraulicypris sardella",
+  "shows": "a heap or plate of small dried or fried lake sardines (usipa)",
+  "credit": "CREDIT_usipa",
+  "page": "PAGE_usipa"
+ },
+ {
+  "path": "dishes/chambo.jpg",
+  "wiki": "Nsima",
+  "shows": "nsima (white maize porridge) served with fish and greens",
+  "credit": "CREDIT_chambo",
+  "page": "PAGE_chambo"
+ },
+ {
+  "path": "dishes/mbatata.jpg",
+  "wiki": "Malawian cuisine",
+  "shows": "sweet potato biscuits or, failing that, baked sweet potato sweets",
+  "credit": "CREDIT_mbatata",
+  "page": "PAGE_mbatata"
+ },
+ {
+  "path": "drinks/thobwa.jpg",
+  "wiki": "Thobwa",
+  "shows": "a cup of thobwa, the pale maize and millet drink",
+  "credit": "CREDIT_thobwa",
+  "page": "PAGE_thobwa"
+ },
+ {
+  "path": "drinks/gin.jpg",
+  "wiki": "Gin and tonic",
+  "shows": "a glass of gin and tonic, no identifiable person",
+  "credit": "CREDIT_gin",
+  "page": "PAGE_gin"
+ },
+ {
+  "path": "drinks/tea.jpg",
+  "wiki": "Tea production in Malawi",
+  "shows": "tea estate in Thyolo or Mulanje, or a cup of black tea",
+  "credit": "CREDIT_tea",
+  "page": "PAGE_tea"
+ },
+ {
+  "path": "dress/chitenje.jpg",
+  "wiki": "Kitenge",
+  "shows": "women wearing printed chitenje wraps, ideally in Malawi",
+  "credit": "CREDIT_chitenje",
+  "page": "PAGE_chitenje"
+ },
+ {
+  "path": "dress/ingoma.jpg",
+  "wiki": "Ngoni people",
+  "shows": "Ngoni ingoma dancers in skins and feathers",
+  "credit": "CREDIT_ingoma",
+  "page": "PAGE_ingoma"
+ },
+ {
+  "path": "dress/gule.jpg",
+  "wiki": "Gule Wamkulu",
+  "shows": "masked Gule Wamkulu dancer in full costume",
+  "credit": "CREDIT_gule",
+  "page": "PAGE_gule"
+ },
+ {
+  "path": "heritage/lake.jpg",
+  "wiki": "Lake Malawi National Park",
+  "shows": "shore and clear water of Lake Malawi National Park at Cape Maclear",
+  "credit": "CREDIT_lake",
+  "page": "PAGE_lake"
+ },
+ {
+  "path": "heritage/chongoni.jpg",
+  "wiki": "Chongoni Rock Art Area",
+  "shows": "painted rock art at Chongoni",
+  "credit": "CREDIT_chongoni",
+  "page": "PAGE_chongoni"
+ },
+ {
+  "path": "heritage/mulanje.jpg",
+  "wiki": "Mount Mulanje",
+  "shows": "the granite peaks of Mount Mulanje",
+  "credit": "CREDIT_mulanje",
+  "page": "PAGE_mulanje"
+ },
+ {
+  "path": "heritage/nyika.jpg",
+  "wiki": "Nyika National Park",
+  "shows": "rolling grassland of the Nyika Plateau",
+  "credit": "CREDIT_nyika",
+  "page": "PAGE_nyika"
+ },
+ {
+  "path": "heritage/chilwa.jpg",
+  "wiki": "Lake Chilwa",
+  "shows": "Lake Chilwa wetland",
+  "credit": "CREDIT_chilwa",
+  "page": "PAGE_chilwa"
+ },
+ {
+  "path": "heritage/nkhotakota.jpg",
+  "wiki": "Nkhotakota",
+  "shows": "Nkhotakota town or its old fig tree linked to Livingstone",
+  "credit": "CREDIT_nkhotakota",
+  "page": "PAGE_nkhotakota"
+ },
+ {
+  "path": "portraits/mutharika.jpg",
+  "wiki": "Peter Mutharika",
+  "shows": "portrait of President Peter Mutharika",
+  "credit": "CREDIT_mutharika",
+  "page": "PAGE_mutharika"
+ }
+]

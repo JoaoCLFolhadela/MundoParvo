@@ -1,0 +1,118 @@
+[
+ {
+  "path": "dishes/aloko.jpg",
+  "wiki": "Fried plantain",
+  "shows": "Fried ripe plantain slices",
+  "credit": "CREDIT_aloko"
+ },
+ {
+  "path": "dishes/cassavaleaf.jpg",
+  "wiki": "Cassava leaves",
+  "shows": "Green cassava leaf sauce with rice",
+  "credit": "CREDIT_cassavaleaf"
+ },
+ {
+  "path": "dishes/thiakry.jpg",
+  "wiki": "Thiakry",
+  "shows": "A bowl of millet with sweet yoghurt",
+  "credit": "CREDIT_thiakry"
+ },
+ {
+  "path": "drinks/ginger.jpg",
+  "wiki": "Ginger juice",
+  "shows": "A glass or bottle of West African ginger juice",
+  "credit": "CREDIT_ginger"
+ },
+ {
+  "path": "drinks/bissap.jpg",
+  "wiki": "Hibiscus tea",
+  "shows": "Red hibiscus drink in a glass",
+  "credit": "CREDIT_bissap"
+ },
+ {
+  "path": "drinks/attaya.jpg",
+  "wiki": "Attaya",
+  "shows": "Green tea being poured into small glasses",
+  "credit": "CREDIT_attaya"
+ },
+ {
+  "path": "dress/boubou.jpg",
+  "wiki": "Boubou (clothing)",
+  "shows": "A person in a grand boubou, ideally in West Africa",
+  "credit": "CREDIT_boubou",
+  "page": "PAGE_boubou"
+ },
+ {
+  "path": "dress/leppi.jpg",
+  "wiki": "Fula people",
+  "shows": "Fula indigo-striped woven leppi cloth or garment from Guinea",
+  "credit": "CREDIT_leppi",
+  "page": "PAGE_leppi"
+ },
+ {
+  "path": "dress/indigo.jpg",
+  "wiki": "Tie-dye",
+  "shows": "Guinean indigo tie-dyed cloth",
+  "credit": "CREDIT_indigo",
+  "page": "PAGE_indigo"
+ },
+ {
+  "path": "heritage/nimba.jpg",
+  "file": "File:Nimba Range.jpg",
+  "wiki": "Mount Nimba Strict Nature Reserve",
+  "shows": "The Nimba mountain ridge and forest",
+  "credit": "CREDIT_nimba",
+  "page": "PAGE_nimba"
+ },
+ {
+  "path": "heritage/fouta.jpg",
+  "wiki": "Fouta Djallon",
+  "shows": "Plateau or waterfall landscape of Fouta Djallon",
+  "credit": "CREDIT_fouta",
+  "page": "PAGE_fouta"
+ },
+ {
+  "path": "heritage/niani.jpg",
+  "wiki": "Niani, Guinea",
+  "shows": "The village or site of Niani, Guinea",
+  "credit": "CREDIT_niani",
+  "page": "PAGE_niani"
+ },
+ {
+  "path": "heritage/mosque.jpg",
+  "file": "File:Mosquée Fayçal corrigée.jpg",
+  "wiki": "Grand Mosque of Conakry",
+  "shows": "The Grand Mosque of Conakry",
+  "credit": "CREDIT_mosque",
+  "page": "PAGE_mosque"
+ },
+ {
+  "path": "heritage/los.jpg",
+  "file": "File:Los Islands, Guinea.jpg",
+  "wiki": "Îles de Los",
+  "shows": "Beach or view of the Îles de Los",
+  "credit": "CREDIT_los",
+  "page": "PAGE_los"
+ },
+ {
+  "path": "heritage/veil.jpg",
+  "wiki": "Kindia",
+  "shows": "Bride's Veil waterfall (Voile de la Mariée) near Kindia",
+  "credit": "CREDIT_veil",
+  "page": "PAGE_veil"
+ },
+ {
+  "path": "portraits/doumbouya.jpg",
+  "file": "File:Mamadi Doumbouya 2022.jpg",
+  "wiki": "Mamady Doumbouya",
+  "shows": "Portrait of Mamady Doumbouya",
+  "credit": "CREDIT_doumbouya"
+ },
+ {
+  "path": "portraits/bahoury.jpg",
+  "file": "File:Bah Oury (cropped2).jpg",
+  "wiki": "Bah Oury",
+  "shows": "Portrait of Amadou Oury Bah",
+  "credit": "CREDIT_bahoury"
+ }
+]

@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import alliana from './portraits/alliana.jpg';
 
-const ALLIANA: Omit<Leader, 'title'> = { name: 'Pedro Alliana', since: '6 November 2026', portrait: alliana, portraitCredit: '', bio: 'Born in Pilar in 1974, he was governor of Ñeembucú, president of the Chamber of Deputies and of the Colorado Party, then vice president from 2023. He took office when the Senate removed Santiago Peña after the collapse of Ueno Bank.', wiki: 'https://en.wikipedia.org/wiki/Pedro_Alliana' };
+const ALLIANA: Omit<Leader, 'title'> = { name: 'Pedro Alliana', since: '6 November 2026', portrait: alliana, portraitCredit: '9364837@N06, Public domain', bio: 'Born in Pilar in 1974, he was governor of Ñeembucú, president of the Chamber of Deputies and of the Colorado Party, then vice president from 2023. He took office when the Senate removed Santiago Peña after the collapse of Ueno Bank.', wiki: 'https://en.wikipedia.org/wiki/Pedro_Alliana' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

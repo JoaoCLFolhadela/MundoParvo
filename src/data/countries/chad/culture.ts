@@ -6,8 +6,6 @@ import salanga from './dishes/salanga.jpg';
 import boule from './dishes/boule.jpg';
 import bouillie from './dishes/bouillie.jpg';
 import karkanji from './drinks/karkanji.jpg';
-import gala from './drinks/gala.jpg';
-import bilibili from './drinks/bilibili.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Chad', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cd.json' };
 
@@ -24,13 +22,13 @@ about: 'Built on millet and sorghum, eaten with sauces of okra, leaves, meat or 
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Salanga', detail: 'Small fish from Lake Chad and the rivers, dried or smoked, then fried or added to sauce.', image: salanga, imageCredit: '' },
-{ course: 'main', name: 'Boule', detail: 'A firm ball of millet or sorghum, broken by hand and dipped in okra or meat sauce.', image: boule, imageCredit: '' },
+{ course: 'main', name: 'Boule', detail: 'A firm ball of millet or sorghum, broken by hand and dipped in okra or meat sauce.', image: boule, imageCredit: 'YACOUB DOUNGOUS, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Bouillie', detail: 'A sweet, thin porridge of rice or millet with milk or peanut.', image: bouillie, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Karkanji', kind: 'Soft drink', detail: 'A red hibiscus drink with ginger and cloves.', image: karkanji, imageCredit: '' },
-{ name: 'Gala', kind: 'Beer', detail: 'A lager brewed in Chad.', image: gala, imageCredit: '' },
-{ name: 'Bili-bili', kind: 'Millet beer', detail: 'A cloudy home brew of the south, often served in a calabash.', image: bilibili, imageCredit: '' },
+{ name: 'Karkanji', kind: 'Soft drink', detail: 'A red hibiscus drink with ginger and cloves.', image: karkanji, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: 'Gala', kind: 'Beer', detail: 'A lager brewed in Chad.' },
+{ name: 'Bili-bili', kind: 'Millet beer', detail: 'A cloudy home brew of the south, often served in a calabash.' },
 ],
 },
 music: [
