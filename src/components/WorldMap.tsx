@@ -1434,7 +1434,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   );
 
   const iceColour = night ? NIGHT_LAND : density || zonesMode || starsMode || landPicture ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : ICE;
-  /** The picked country's own colour, where the land is painted: it is lifted off the map in it (gold on the political map) */
+  /** The picked country's own colour, where the land is painted: it is lifted off the map in it, brightened on the political map (a data layer's colour is its figure) */
   const painted = marked !== ANTARCTICA_ID && !night && !density && !starsMode && !zonesMode && !landPicture ? fills[selectedIndex] : undefined;
   const recoloured = Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode || landPicture !== null;
 
@@ -1454,10 +1454,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             <IceFade id="ice-shown" colour="#fff" />
             <mask id="ice-foot" maskUnits="userSpaceOnUse" x={0} y={ICE_FADE[0]} width={WIDTH} height={HEIGHT - ICE_FADE[0]}><rect y={ICE_FADE[0]} width={WIDTH} height={HEIGHT - ICE_FADE[0]} fill="url(#ice-shown)" /></mask>
             <clipPath id="above-ice"><rect width={WIDTH} height={ICE_FADE[0]} /></clipPath>
-            <linearGradient id="picked-gold" x1="0" y1="0" x2="0.6" y2="1">
-              <stop offset="0" stopColor="#f6d987" />
-              <stop offset="1" stopColor="#e2b04a" />
-            </linearGradient>
           </defs>
           <g ref={viewRef} className="map-view">
             {/* The hour bands end where the world does, so there the sea does too */}
@@ -1493,7 +1489,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
             {/* Drawn under the cities so names stay readable */}
-            {selectedPath && painted && <LiftedCountry d={selectedPath} fill={recoloured ? painted : 'url(#picked-gold)'} />}
+            {selectedPath && painted && <LiftedCountry d={selectedPath} fill={recoloured ? painted : tint(painted, 1.19, 1.2)} />}
             {selectedPath && !painted && (
               <>
                 {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
