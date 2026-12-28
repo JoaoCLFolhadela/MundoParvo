@@ -46,10 +46,14 @@ shared['CO2 per capita'],
 ], bars: [
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
-{ title: 'Great companies', companies: [], bars: [
+{ title: 'Great companies', companies: [
+{ name: 'Enacol', initials: 'EN', color: '#1f7a4d', sector: 'Fuel', figure: '€114 m', figureLabel: 'revenue 2021', detail: 'Sells fuel across the islands; its shares trade in Praia', note: 'Revenue of more than 113.7 million euros, the latest figure found.', confidence: 'official', source: { name: 'Forbes África Lusófona', url: 'https://forbesafricalusofona.com/?p=35259' } },
+{ name: 'Electra', initials: 'EL', color: '#c9a400', sector: 'Power and water', figure: '€77 m', figureLabel: 'turnover 2020', detail: 'The public utility for electricity and water', note: 'Turnover of 8,492 million escudos, the latest figure found.', confidence: 'official', source: { name: 'Forbes África Lusófona', url: 'https://forbesafricalusofona.com/?p=20493' } },
+{ name: 'Cabo Verde Telecom', initials: 'CV', color: '#1f4e8c', sector: 'Telecoms', figure: '€46 m', figureLabel: 'revenue 2021', detail: 'The historic phone and internet group', note: 'Consolidated revenue of 45.9 million euros, the latest figure found.', confidence: 'official', source: { name: 'Forbes África Lusófona', url: 'https://forbesafricalusofona.com/?p=39977' } },
+], shareTitle: 'Their share of the economy', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent revenues of the largest firms could not be gathered.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenue figures were found for only three large firms.', confidence: 'official' },
 { label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
 ] },
 ];
