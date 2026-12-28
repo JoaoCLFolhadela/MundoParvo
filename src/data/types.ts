@@ -156,6 +156,8 @@ export interface Dress {
   /** Shown when the card is opened */
   detail: string;
   wiki?: string;
+  /** 'top' where the usual crop would cut off a hat */
+  frame?: 'top';
 }
 
 /** Yearly visitors to a heritage site */
