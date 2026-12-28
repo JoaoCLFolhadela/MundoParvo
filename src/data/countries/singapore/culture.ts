@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: "Ice kachang", detail: "A mound of shaved ice with bright syrups over red beans and jellies.", image: icekacang, imageCredit: 'Andrew Bogott, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Kopi", kind: 'Hot drink', detail: "Strong coffee from beans roasted with butter, usually with condensed milk.", image: kopi, imageCredit: 'ReySussy, CC BY-SA 4.0' },
 { name: "Singapore Sling", kind: 'Cocktail', detail: "A pink gin cocktail created at the Raffles Hotel in the early 1900s.", image: sling, imageCredit: 'Paul2520, CC BY 4.0' },
+{ name: "Kopi", kind: 'Hot drink', detail: "Strong coffee from beans roasted with butter, usually with condensed milk.", image: kopi, imageCredit: 'ReySussy, CC BY-SA 4.0' },
 { name: "Bandung", kind: 'Soft drink', detail: "Milk flavoured and coloured with rose syrup, served cold.", image: bandung, imageCredit: 'Kyle Lam, CC BY-SA 2.0' },
 ],
 },

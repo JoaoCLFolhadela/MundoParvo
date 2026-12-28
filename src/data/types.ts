@@ -205,6 +205,9 @@ export interface Drink {
   frame?: 'drawn';
 }
 
+/** The one drink a country is shown with, after its dessert */
+export const signatureDrink = (culture: Culture): Drink | undefined => culture.gastronomy.drinks?.[0];
+
 export interface Culture {
   customs: StatSection;
   /** UNESCO World Heritage: well-known sites, with pictures */
@@ -228,7 +231,7 @@ export interface Culture {
       /** Set when a centred 4:3 crop cuts the dish: keep the top, or show the photo whole */
       frame?: 'top' | 'whole' | 'drawn';
     }[];
-    /** Exactly three known drinks: a mix of spirits, wine or beer and something soft or hot */
+    /** The signature drink comes first and is the only one shown (`signatureDrink`); any after it are kept unshown */
     drinks?: Drink[];
   };
   music: { name: string; detail: string }[];

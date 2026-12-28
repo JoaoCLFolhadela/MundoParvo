@@ -37,7 +37,7 @@ export function NextRank({ since }: { since?: number }) {
 }
 
 /** Your rank, every rank and its points, or the quiz. Everything is kept on this device. */
-export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badges'; onClose: () => void }) {
+export function RankWindow({ start, inSpace, onClose }: { start: 'ranks' | 'quiz' | 'badges'; inSpace: boolean; onClose: () => void }) {
   const ex = useExplorer();
   const { points, marks, done, index, rank } = standing(ex);
   const [playing, setPlaying] = useState(start === 'quiz');
@@ -67,7 +67,7 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badg
       <div className={`rank-window panel-inner${playing ? ' playing' : ''}`} role="dialog" aria-modal="true" aria-label={playing ? 'Quiz' : 'Your rank'}>
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         {playing ? (
-          <Quiz onDone={() => setPlaying(false)} />
+          <Quiz inSpace={inSpace} onDone={() => setPlaying(false)} />
         ) : (
           <div className="rank-body">
             <div className="rank-tabs" role="tablist">

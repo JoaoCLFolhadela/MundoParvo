@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: 'Cocada amarela', detail: 'A yellow pudding of coconut, egg yolks, sugar and cinnamon.', image: cocada, imageCredit: 'Mysticgabian, CC0' },
 ],
 drinks: [
-{ name: 'Kissangua', kind: 'Soft drink', detail: 'A traditional drink made from maize flour, loved in the south.', image: kissangua, imageCredit: 'Edgar freire, CC BY-SA 3.0' },
 { name: 'Cuca', kind: 'Beer', detail: 'The oldest beer brand in the country, brewed in Luanda.', image: cuca, imageCredit: 'Erik Cleves Kristensen, CC BY 2.0' },
+{ name: 'Kissangua', kind: 'Soft drink', detail: 'A traditional drink made from maize flour, loved in the south.', image: kissangua, imageCredit: 'Edgar freire, CC BY-SA 3.0' },
 { name: 'Maruvo', kind: 'Palm wine', detail: 'Fresh sap of the palm, fermented within hours.', image: maruvo, imageCredit: 'Umasoyee, CC BY 4.0' },
 ],
 },

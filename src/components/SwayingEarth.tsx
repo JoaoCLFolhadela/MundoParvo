@@ -16,6 +16,8 @@ const REACH = 22;
 const PERIOD = 40;
 /** Fine for a disc this small, which moves a pixel or two a second. */
 const TICK_MS = 80;
+/** A press sends it once round, fast at first and easing to rest */
+const SPIN_MS = 1800;
 
 /** The land mask is a flat map, one pixel to a degree. */
 const W = 360;
@@ -77,10 +79,11 @@ export function SwayingEarth({ look, still = false }: { look: Look; still?: bool
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas || still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer = 0, gone = false;
+    let timer = 0, frame = 0, gone = false, press: (() => void) | undefined;
     loadMask().then((land) => {
       if (gone) return;
       let draw: ReturnType<typeof makeDisc> | undefined;
+      let spunAt = -Infinity;
       const tick = () => {
         const size = Math.round(canvas.offsetWidth * window.devicePixelRatio);
         if (!size) return;
@@ -89,12 +92,28 @@ export function SwayingEarth({ look, still = false }: { look: Look; still?: bool
           draw = makeDisc(canvas, look, land);
         }
         // One clock for every logo on the page, so they never disagree
-        draw(HOME.lon - REACH * Math.sin((performance.now() / 1000 / PERIOD) * 2 * Math.PI));
+        const now = performance.now(), left = 1 - Math.min(1, (now - spunAt) / SPIN_MS);
+        draw(HOME.lon - REACH * Math.sin((now / 1000 / PERIOD) * 2 * Math.PI) - 360 * (1 - left ** 3));
       };
+      const whirl = () => {
+        tick();
+        if (performance.now() - spunAt < SPIN_MS) frame = requestAnimationFrame(whirl);
+      };
+      press = () => {
+        if (performance.now() - spunAt < SPIN_MS) return;
+        spunAt = performance.now();
+        whirl();
+      };
+      canvas.addEventListener('pointerdown', press);
       tick();
       timer = window.setInterval(tick, TICK_MS);
     });
-    return () => { gone = true; window.clearInterval(timer); };
+    return () => {
+      gone = true;
+      window.clearInterval(timer);
+      cancelAnimationFrame(frame);
+      if (press) canvas.removeEventListener('pointerdown', press);
+    };
   }, [look, still]);
   return <canvas ref={ref} className="swaying-earth" width={0} height={0} aria-hidden />;
 }

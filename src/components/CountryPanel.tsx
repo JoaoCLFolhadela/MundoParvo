@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Company, CountryProfile, Dress, HeritageSite, Leader, ShareBar, Stat, StatSection, Visitors } from '../data/types';
+import { signatureDrink } from '../data/types';
 import { formatValue, latest, latestRank, type IndicatorKey, type Point } from '../data/indicators';
 import { createPortal } from 'react-dom';
 import { Sparkline } from './TrendsWindow';
@@ -45,7 +46,7 @@ type Tab = LedgerTab;
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'economy', label: 'Economy', icon: 'M4 18h16M6 18v-6m4 6V8m4 10v-4m4 4V5' },
-  { id: 'politics', label: 'Politics', icon: 'M3 9l9-5 9 5M5 9v9m4-9v9m6-9v9m4-9v9M3 20h18' },
+  { id: 'politics', label: 'Politics', icon: 'M3 9l9-6 9 6zM6 12v5m6-5v5m6-5v5M3 21h18' },
   { id: 'population', label: 'Society', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-6 6-6s6 3 6 6m0-5c1-1 2-1 2-1 3 0 6 3 6 6' },
   { id: 'geography', label: 'Land', icon: 'M2 20l7-12 4 6 3-4 6 10z' },
   { id: 'culture', label: 'Culture', icon: 'M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5' },
@@ -547,13 +548,13 @@ function Dimension({ d }: { d: Dim }) {
 
 const COURSE = { starter: 'Starter', main: 'Main', dessert: 'Dessert' } as const;
 
-interface Plate { name: string; label: string; detail: string; image?: string; imageCredit?: string; frame?: 'top' | 'whole' | 'drawn' }
+interface Plate { name: string; label: string; /** A drink's plain kind, for the glass drawn when it has no photo */ kind?: string; detail: string; image?: string; imageCredit?: string; frame?: 'top' | 'whole' | 'drawn' }
 
-/** One picture in a strip; a tap opens it full size. Drinks without a photo show a drawn glass. */
+/** One picture of the meal; a tap opens it full size. A drink without a photo shows a drawn glass. */
 const PlateTile = ({ p, onOpen }: { p: Plate; onOpen: () => void }) => (
   <button className="plate" onClick={onOpen} aria-label={`${p.name}: show larger`}>
     <small className="course">{p.label}</small>
-    {!p.image ? <span className="plate-blank" aria-hidden><GlassIcon kind={p.label} /></span>
+    {!p.image ? <span className="plate-blank" aria-hidden><GlassIcon kind={p.kind ?? ''} /></span>
       : p.frame === 'drawn' ? <span className="plate-pic drawn"><img src={p.image} alt="" loading="lazy" /></span>
       : p.frame === 'whole' ? (
         /* A glass, bottle or tall cake is shown whole, over a blurred copy of itself, so nothing (foam, cork) is cut off */
@@ -584,21 +585,14 @@ const GlassIcon = ({ kind }: { kind: string }) => {
   );
 };
 
-/** Dishes and drinks: short intro, two horizontal strips, and a full-size viewer with arrows. */
-function Plates({ about, dishes, drinks }: { about?: string; dishes: Plate[]; drinks: Plate[] }) {
-  const all = [...dishes, ...drinks];
+/** The meal: a short intro, then the three courses and the drink after them, with a full-size viewer with arrows. */
+function Plates({ about, items }: { about?: string; items: Plate[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
       {about && <p className="heritage-intro">{about}</p>}
-      <div className="plates">{dishes.map((p, i) => <PlateTile key={p.name} p={p} onOpen={() => setOpen(i)} />)}</div>
-      {drinks.length > 0 && (
-        <>
-          <h4 className="subhead">To drink</h4>
-          <div className={`plates${drinks.some((d) => d.image) ? '' : ' no-photos'}`}>{drinks.map((p, i) => <PlateTile key={p.name} p={p} onOpen={() => setOpen(dishes.length + i)} />)}</div>
-        </>
-      )}
-      {open !== null && <Lightbox items={all} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
+      <div className="plates">{items.map((p, i) => <PlateTile key={p.name} p={p} onOpen={() => setOpen(i)} />)}</div>
+      {open !== null && <Lightbox items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }
@@ -621,7 +615,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
       <figure onClick={(e) => e.stopPropagation()}>
         {/* The arrows are centred on this box, so they never reach the text under the picture */}
         <div className="lightbox-photo">
-          {p.image ? <img src={p.image} alt={p.name} className={p.frame} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+          {p.image ? <img src={p.image} alt={p.name} className={p.frame} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.kind ?? ''} /></span>}
           <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
           <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
         </div>
@@ -654,6 +648,7 @@ function DietPie({ iso3 }: { iso3: string }) {
 function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking?.hidden ? undefined : c.gastronomy.ranking;
+  const drink = signatureDrink(c);
   const [openCard, setOpenCard] = useState<string | null>(null);
   const card = (name: string): CardState => ({ open: openCard === name, onToggle: () => setOpenCard((o) => (o === name ? null : name)) });
   return (
@@ -678,7 +673,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         </ol>
       </Fold>
 
-      <Fold title="Gastronomy" count={c.gastronomy.dishes.length + (c.gastronomy.drinks?.length ?? 0)}>
+      <Fold title="Gastronomy" count={c.gastronomy.dishes.length + (drink ? 1 : 0)}>
         {r && (
           <StatRow
             rank={r}
@@ -693,8 +688,10 @@ function CultureView({ country }: { country: CountryProfile }) {
         )}
         <Plates
           about={c.gastronomy.about}
-          dishes={c.gastronomy.dishes.map((d) => ({ name: d.name, label: COURSE[d.course], frame: d.frame, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
-          drinks={(c.gastronomy.drinks ?? []).map((d) => ({ name: d.name, label: d.kind, frame: d.frame ?? ('whole' as const), detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
+          items={[
+            ...c.gastronomy.dishes.map((d) => ({ name: d.name, label: COURSE[d.course], frame: d.frame, detail: d.detail, image: d.image, imageCredit: d.imageCredit })),
+            ...(drink ? [{ name: drink.name, label: 'Drink', kind: drink.kind, frame: drink.frame ?? ('whole' as const), detail: drink.detail, image: drink.image, imageCredit: drink.imageCredit }] : []),
+          ]}
         />
         <DietPie iso3={country.iso3} />
       </Fold>
