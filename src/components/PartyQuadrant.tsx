@@ -45,6 +45,9 @@ function placeLabels(dots: { x: number; y: number; r: number, bold: boolean; tex
     const spots = ([
       [c, -c - h, 'start'], [c, c, 'start'], [-c, -c - h, 'end'], [-c, c, 'end'],
       [r + 2, -h / 2, 'start'], [-r - 2, -h / 2, 'end'], [0, -r - h - 1, 'middle'], [0, r + 1, 'middle'],
+      // Further out, for a knot of dots where every near spot is taken (a tie keeps the nearer one)
+      [c, -c - 2 * h, 'start'], [c, c + h, 'start'], [-c, -c - 2 * h, 'end'], [-c, c + h, 'end'],
+      [0, -r - 2 * h - 1, 'middle'], [0, r + h + 1, 'middle'], [r + 12, -h / 2, 'start'], [-r - 12, -h / 2, 'end'],
     ] as const).map(([dx, dy, anchor]) => ({
       x: d.x + dx - (anchor === 'end' ? w : anchor === 'middle' ? w / 2 : 0), y: d.y + dy, w, h, at: d.x + dx, anchor,
     }));
@@ -95,6 +98,15 @@ export function compassDetails(iso3: string) {
 function isLight(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3;
+}
+
+/** The party's colour for its name, darkened until it reads on parchment (yellows and other pale ones). */
+function inkOf(hex: string) {
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const light = (c: number[]) => c.reduce((a, v, i) => a + [0.2126, 0.7152, 0.0722][i] * (v / 255) ** 2.2, 0);
+  let k = 1;
+  while (k > 0.2 && light(rgb.map((v) => v * k)) > 0.11) k -= 0.04;
+  return `rgb(${rgb.map((v) => Math.round(v * k)).join(' ')})`;
 }
 
 /** Parties on two axes, the ones in government crowned. A party with no position is left out. */
@@ -151,7 +163,7 @@ export function PartyQuadrant({ iso3, parties }: { iso3: string; parties: Party[
             {p.inGovernment && (
               <g className={`quadrant-crown${isLight(p.color) ? ' dark' : ''}`} transform={`translate(${dots[i].x} ${dots[i].y}) scale(${(dots[i].r * 1.15) / 19})`}><CrownShape /></g>
             )}
-            <text x={labels[i].x} y={labels[i].y} textAnchor={labels[i].anchor}>{p.short}</text>
+            <text x={labels[i].x} y={labels[i].y} textAnchor={labels[i].anchor} style={{ fill: inkOf(p.color) }}>{p.short}</text>
           </g>
         ))}
       </svg>
