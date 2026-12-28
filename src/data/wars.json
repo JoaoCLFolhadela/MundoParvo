@@ -1,0 +1,42 @@
+{
+ "wars": {
+  "source": {
+   "name": "Correlates of War: Inter-State War Data 4.0 (Sarkees and Wayman, 2010)",
+   "url": "https://correlatesofwar.org/data-sets/cow-war/"
+  },
+  "year": 2007,
+  "confidence": "official",
+  "note": "Wars between states, 1816-2007",
+  "values": {}
+ },
+ "warsStarted": {
+  "source": {
+   "name": "Correlates of War: Inter-State War Data 4.0 (Sarkees and Wayman, 2010)",
+   "url": "https://correlatesofwar.org/data-sets/cow-war/"
+  },
+  "year": 2007,
+  "confidence": "official",
+  "note": "Wars between states, 1816-2007",
+  "values": {}
+ },
+ "warsWon": {
+  "source": {
+   "name": "Correlates of War: Inter-State War Data 4.0 (Sarkees and Wayman, 2010)",
+   "url": "https://correlatesofwar.org/data-sets/cow-war/"
+  },
+  "year": 2007,
+  "confidence": "official",
+  "note": "Wars between states, 1816-2007",
+  "values": {}
+ },
+ "warsLost": {
+  "source": {
+   "name": "Correlates of War: Inter-State War Data 4.0 (Sarkees and Wayman, 2010)",
+   "url": "https://correlatesofwar.org/data-sets/cow-war/"
+  },
+  "year": 2007,
+  "confidence": "official",
+  "note": "Wars between states, 1816-2007",
+  "values": {}
+ }
+}

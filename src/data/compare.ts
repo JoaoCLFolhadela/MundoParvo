@@ -69,6 +69,10 @@ const WORDS: Record<string, [string, string]> = {
   holidays: ['few holidays', 'many holidays'],
   religiosity: ['less religious', 'religious'],
   saints: ['few saints', 'many saints'],
+  wars: ['few wars', 'many wars'],
+  warsStarted: ['started few wars', 'started many wars'],
+  warsWon: ['few wars won', 'many wars won'],
+  warsLost: ['few wars lost', 'many wars lost'],
 };
 /** Scores that count the opposite of their name (Corruption's 100 is the cleanest): "high" is the low number. */
 const BACKWARDS = new Set(['cleanGovernment']);

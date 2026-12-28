@@ -35,6 +35,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 **Adding a layer**: a `MAP_MODES` line with a `category`, its data, an icon in `components/LayerIcons.tsx` (original SVG, no emoji), and for numbered layers its words in `WORDS` in `compare.ts`. The data is one of:
 - World Bank/IMF/Our World in Data series (`WB`, `IMF`, `OWID` lists): `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest. Countries it lacks are filled by `scripts/second-sources.mjs` + `found.json`; give a new stat a range in `plausible.mjs`.
 - Hand-collected totals: `data/trivia.ts` + `trivia.json`.
+- Wars (one layer, switched Fought/Started/Won/Lost): counts in `data/wars.json`, made by `scripts/fetch-wars.mjs` from a downloaded Correlates of War CSV.
 - Longest river (`data/rivers.ts` + `rivers.json`): the longest one through or along each country, whole length, one length per river. Ledger rows are `longestRiver('ISO3', note)`. Highest point likewise: `data/peaks.ts` + `peaks.json`, `highestPoint('ISO3', note)`.
 - One group per country (e.g. death penalty): `data/society.ts` + `society.json`. These also appear in the ledger's Society tab under Rights.
 

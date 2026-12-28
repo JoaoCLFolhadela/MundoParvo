@@ -1,16 +1,18 @@
 import { latest, valueAt, type Indicator, type IndicatorData, type Point, type Unit } from './indicators';
 import raw from './trivia.json';
+import wars from './wars.json';
 
 /**
  * Curiosity layers for God mode: Nobel laureates, Eurovision and Olympic medals, plus the Parvo
  * category's silly stats (Super Bowls, chocolate, drinks, sheep, McDonald's, time zones, islands,
- * public holidays), and the Faith tab's patron saints.
+ * public holidays), the Faith tab's patron saints, and the Military tab's wars (wars.json, from scripts/fetch-wars.mjs).
  * Snapshot in trivia.json (gathered by hand from the sources it names). Most have a "per capita"
  * twin, made here from the latest World Bank population.
  */
 export type TriviaKey =
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
-  | 'beer' | 'wine' | 'spirits' | 'coffee' | 'tea' | 'milk' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
+  | 'beer' | 'wine' | 'spirits' | 'coffee' | 'tea' | 'milk' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity'
+  | 'wars' | 'warsStarted' | 'warsWon' | 'warsLost';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -62,9 +64,13 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   islands: { label: 'Islands', unit: 'count', perCapitaLabel: 'Islands per million people', perCapitaUnit: 'perMillion', absentIsNone: false },
   holidays: { label: 'Public holidays a year', unit: 'count', absentIsNone: false },
   saints: { label: 'Patron saints', unit: 'count', absentIsNone: false },
+  wars: { label: 'Wars fought', unit: 'count', absentIsNone: true },
+  warsStarted: { label: 'Wars started', unit: 'count', absentIsNone: true },
+  warsWon: { label: 'Wars won', unit: 'count', absentIsNone: true },
+  warsLost: { label: 'Wars lost', unit: 'count', absentIsNone: true },
 };
 
-const SNAPSHOTS = raw as Record<TriviaKey, Snapshot>;
+const SNAPSHOTS = { ...raw, ...wars } as unknown as Record<TriviaKey, Snapshot>;
 export const isTrivia = (k: string): k is TriviaKey => k in TRIVIA;
 export const triviaSnapshot = (k: TriviaKey) => SNAPSHOTS[k];
 /** The names behind a country's count on a layer that keeps them (patron saints), if any. */
@@ -128,10 +134,15 @@ function combine(data: IndicatorData, a: string, b: string, of: (a: number, b: n
 }
 
 /** How an amount is shown: in all, per capita, or as a share of GDP. */
-export type View = 'total' | 'perCapita' | 'share';
+export type View = 'total' | 'perCapita' | 'share' | WarView;
+
+/** The Wars layer switches between these rather than between amounts: the layer behind each. */
+export const WAR_VIEWS = { fought: 'wars', started: 'warsStarted', won: 'warsWon', lost: 'warsLost' } as const;
+export type WarView = keyof typeof WAR_VIEWS;
 
 /** The views a layer can switch between. None for rates, scores and pictures, which get no switch. */
 export function viewsOf(mode: string): View[] {
+  if (mode === 'wars') return Object.keys(WAR_VIEWS) as WarView[];
   if (isShare(mode)) return ['total', 'perCapita', 'share'];
   if (mode in TWINS) return ['total', 'perCapita'];
   if (mode === 'population') return ['total'];
@@ -148,12 +159,14 @@ export function viewFor(mode: string, picked: View | null, comparing = false): V
   const views = viewsOf(mode);
   if (picked && views.includes(picked)) return picked;
   if (views.includes('share')) return 'share';
+  if (mode === 'wars') return 'fought';
   return comparing && views.includes('perCapita') ? 'perCapita' : 'total';
 }
 
 /** A layer key: an indicator, a trivia layer, or a trivia layer per capita ("nobel/pc"). */
 export const hasPerCapita = (k: string) => viewsOf(k).includes('perCapita');
 export const layerKey = (mode: string, view: View) => {
+  if (mode === 'wars') return WAR_VIEWS[view as WarView] ?? mode;
   if (isShare(mode)) return view === 'share' ? mode : `${mode}${view === 'total' ? 'Total' : 'PerPerson'}`;
   const twin = TWINS[mode];
   if (twin) return view === 'perCapita' ? twin.perCapita : twin.total;
