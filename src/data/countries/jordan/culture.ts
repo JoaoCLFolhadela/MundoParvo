@@ -7,6 +7,7 @@ import mansaf from './dishes/mansaf.jpg';
 import knafeh from './dishes/knafeh.jpg';
 import qahwa from './drinks/qahwa.jpg';
 import limonana from './drinks/limonana.jpg';
+import sageTea from './drinks/sage-tea.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Jordan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json' };
 
@@ -28,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Arabic coffee', kind: 'Hot drink', detail: 'Bitter coffee with cardamom, poured in small cups to welcome guests.', image: qahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
-{ name: 'Sage tea', kind: 'Hot drink', detail: 'Sweet black tea scented with sage or mint.' },
+{ name: 'Sage tea', kind: 'Hot drink', image: sageTea, imageCredit: '', detail: 'Sweet black tea scented with sage or mint.' },
 { name: 'Limonana', kind: 'Soft drink', detail: 'Iced lemonade blended with fresh mint.', image: limonana, imageCredit: 'Mervat, CC BY-SA 4.0' },
 ],
 },

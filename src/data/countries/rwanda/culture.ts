@@ -6,6 +6,8 @@ import sambaza from './dishes/sambaza.jpg';
 import isombe from './dishes/isombe.jpg';
 import mandazi from './dishes/mandazi.jpg';
 import tea from './drinks/tea.jpg';
+import urwagwa from './drinks/urwagwa.jpg';
+import ikivuguto from './drinks/ikivuguto.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Rwanda', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/rw.json' };
 const EAST_AFRICA: Source = { name: 'Hofstede country comparison: East Africa regional scores', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -27,8 +29,8 @@ dishes: [
 { course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: 'The original uploader was ChildofMidnight at English Wikiped, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Urwagwa', kind: 'Beer', detail: 'Banana beer brewed with sorghum, shared at family gatherings.' },
-{ name: 'Ikivuguto', kind: 'Milk drink', detail: 'Thick fermented milk, a mark of hospitality.' },
+{ name: 'Urwagwa', kind: 'Beer', image: urwagwa, imageCredit: '', detail: 'Banana beer brewed with sorghum, shared at family gatherings.' },
+{ name: 'Ikivuguto', kind: 'Milk drink', image: ikivuguto, imageCredit: '', detail: 'Thick fermented milk, a mark of hospitality.' },
 { name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: 'RebeccaRwanda, CC BY-SA 4.0' },
 ],
 },

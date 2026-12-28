@@ -7,6 +7,7 @@ import mutabbaq from './dishes/mutabbaq.jpg';
 import gersogaili from './dishes/gersogaili.jpg';
 import gahwa from './drinks/gahwa.jpg';
 import laban from './drinks/laban.jpg';
+import driedLimeTea from './drinks/dried-lime-tea.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -24,7 +25,7 @@ dishes: [
 ],
 drinks: [
 { name: "Gahwa", kind: 'Hot drink', detail: "Light coffee with cardamom and saffron, poured for guests.", image: gahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
-{ name: "Dried lime tea", kind: 'Hot drink', detail: "A sharp, fragrant tea brewed from dried black limes." },
+{ name: "Dried lime tea", kind: 'Hot drink', image: driedLimeTea, imageCredit: '', detail: "A sharp, fragrant tea brewed from dried black limes." },
 { name: "Laban", kind: 'Soft drink', detail: "A cool, tangy buttermilk, welcome in the heat.", image: laban, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },

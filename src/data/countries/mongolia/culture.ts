@@ -7,6 +7,7 @@ import khorkhog from './dishes/khorkhog.jpg';
 import boov from './dishes/boov.jpg';
 import airag from './drinks/airag.jpg';
 import suuteitsai from './drinks/suuteitsai.jpg';
+import mongolianVodka from './drinks/mongolian-vodka.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Mongolia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/mg.json' };
 
@@ -29,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Airag', kind: 'Fermented milk', detail: 'Lightly alcoholic, sour mare’s milk, the drink of summer.', image: airag, imageCredit: 'A.Savin, CC BY-SA 3.0' },
 { name: 'Süütei tsai', kind: 'Hot drink', detail: 'Salted milk tea, offered to every guest.', image: suuteitsai, imageCredit: 'user:takoradee, CC BY-SA 3.0' },
-{ name: 'Mongolian vodka', kind: 'Spirit', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.' },
+{ name: 'Mongolian vodka', kind: 'Spirit', image: mongolianVodka, imageCredit: '', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.' },
 ],
 },
 music: [

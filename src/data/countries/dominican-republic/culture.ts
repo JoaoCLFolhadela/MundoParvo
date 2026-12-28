@@ -7,6 +7,7 @@ import bandera from './dishes/bandera.jpg';
 import habichuelas from './dishes/habichuelas.jpg';
 import presidente from './drinks/presidente.jpg';
 import mamajuana from './drinks/mamajuana.jpg';
+import morirSonando from './drinks/morir-sonando.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Dominican Republic', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/dr.json' };
 
@@ -29,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Presidente', kind: 'Beer', detail: 'The national lager, served so cold the bottle frosts.', image: presidente, imageCredit: 'Enmanuelgac, CC BY-SA 4.0' },
 { name: 'Mamajuana', kind: 'Spirit', detail: 'Rum, red wine and honey steeped with bark and herbs.', image: mamajuana, imageCredit: 'Anna Cervova, Public Domain' },
-{ name: 'Morir soñando', kind: 'Soft drink', detail: 'Orange juice and milk over ice; the name means "to die dreaming".' },
+{ name: 'Morir soñando', kind: 'Soft drink', image: morirSonando, imageCredit: '', detail: 'Orange juice and milk over ice; the name means "to die dreaming".' },
 ],
 },
 music: [

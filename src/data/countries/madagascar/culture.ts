@@ -6,6 +6,8 @@ import compose from './dishes/compose.jpg';
 import romazava from './dishes/romazava.jpg';
 import koba from './dishes/koba.jpg';
 import thb from './drinks/thb.jpg';
+import ranonampango from './drinks/ranonampango.jpg';
+import rhumArrange from './drinks/rhum-arrange.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Madagascar', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ma.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (Madagascar not covered)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -27,9 +29,9 @@ dishes: [
 { course: 'dessert', name: 'Koba', detail: 'Ground peanuts, sugar and rice flour wrapped in banana leaves, boiled for many hours and sliced.', image: koba, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Ranon’ampango', kind: 'Hot drink', detail: 'Water boiled with the toasted rice left at the bottom of the pot.' },
+{ name: 'Ranon’ampango', kind: 'Hot drink', image: ranonampango, imageCredit: '', detail: 'Water boiled with the toasted rice left at the bottom of the pot.' },
 { name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: 'Diorit at German Wikipedia, Public domain' },
-{ name: 'Rhum arrangé', kind: 'Spirit', detail: 'Rum steeped with fruit and spices such as vanilla.' },
+{ name: 'Rhum arrangé', kind: 'Spirit', image: rhumArrange, imageCredit: '', detail: 'Rum steeped with fruit and spices such as vanilla.' },
 ],
 },
 music: [

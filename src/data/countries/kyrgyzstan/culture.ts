@@ -7,6 +7,7 @@ import beshbarmak from './dishes/beshbarmak.jpg';
 import chakchak from './dishes/chakchak.jpg';
 import kymyz from './drinks/kymyz.jpg';
 import bozo from './drinks/bozo.jpg';
+import maksym from './drinks/maksym.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -26,7 +27,7 @@ dishes: [
 ],
 drinks: [
 { name: "Kymyz", kind: "Fermented milk", detail: "Slightly sour, lightly alcoholic mare’s milk, fresh in summer.", image: kymyz, imageCredit: 'A.Savin, CC BY-SA 3.0' },
-{ name: "Maksym", kind: "Soft drink", detail: "A cool, slightly fizzy drink of fermented grain." },
+{ name: "Maksym", kind: "Soft drink", image: maksym, imageCredit: '', detail: "A cool, slightly fizzy drink of fermented grain." },
 { name: "Bozo", kind: "Grain drink", detail: "A thick, mildly alcoholic winter drink made from grain.", image: bozo, imageCredit: 'FoPen, CC BY-SA 3.0' },
 ],
 },

@@ -6,6 +6,8 @@ import madora from './dishes/madora.jpg';
 import sadza from './dishes/sadza.jpg';
 import mapopo from './dishes/mapopo.jpg';
 import maheu from './drinks/maheu.jpg';
+import chibuku from './drinks/chibuku.jpg';
+import zambeziLager from './drinks/zambezi-lager.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Zimbabwe', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/zi.json' };
 
@@ -27,8 +29,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
-{ name: 'Chibuku', kind: 'Beer', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
-{ name: 'Zambezi Lager', kind: 'Beer', detail: 'The best-known bottled lager.' },
+{ name: 'Chibuku', kind: 'Beer', image: chibuku, imageCredit: '', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
+{ name: 'Zambezi Lager', kind: 'Beer', image: zambeziLager, imageCredit: '', detail: 'The best-known bottled lager.' },
 ],
 },
 music: [

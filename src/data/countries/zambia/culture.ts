@@ -7,6 +7,7 @@ import ifisashi from './dishes/ifisashi.jpg';
 import vitumbuwa from './dishes/vitumbuwa.jpg';
 import munkoyo from './drinks/munkoyo.jpg';
 import thobwa from './drinks/thobwa.jpg';
+import mosi from './drinks/mosi.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Zambia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/za.json' };
 
@@ -27,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Vitumbuwa', detail: 'Small fried balls of sweet dough sold by street vendors.', image: vitumbuwa, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Mosi', kind: 'Beer', detail: 'A pale lager named after Victoria Falls.' },
+{ name: 'Mosi', kind: 'Beer', image: mosi, imageCredit: '', detail: 'A pale lager named after Victoria Falls.' },
 { name: 'Munkoyo', kind: 'Fermented drink', detail: 'A sweet-sour drink of maize porridge and a wild root.', image: munkoyo, imageCredit: 'Pearson, CC BY-SA 4.0' },
 { name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, filling drink of millet or sorghum, popular in the east.', image: thobwa, imageCredit: 'David Atherton, CC BY-SA 4.0' },
 ],

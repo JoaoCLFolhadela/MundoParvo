@@ -6,6 +6,7 @@ import chambo from './dishes/chambo.jpg';
 import mbatata from './dishes/mbatata.jpg';
 import thobwa from './drinks/thobwa.jpg';
 import gin from './drinks/gin.jpg';
+import malawiTea from './drinks/malawi-tea.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Malawi', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mi.json' };
 const AFRICA_EAST: Source = { name: 'Geert Hofstede: regional scores for East Africa', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -30,7 +31,7 @@ dishes: [
 drinks: [
 { name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, lightly fermented drink of white maize and millet or sorghum.', image: thobwa, imageCredit: 'David Atherton, CC BY-SA 4.0' },
 { name: 'Malawi gin and tonic', kind: 'Spirit', detail: 'Locally made gin with tonic, a bar favourite.', image: gin, imageCredit: 'NotFromUtrecht, CC BY-SA 3.0' },
-{ name: 'Malawi tea', kind: 'Hot drink', detail: 'Black tea from the estates of Thyolo and Mulanje.' },
+{ name: 'Malawi tea', kind: 'Hot drink', image: malawiTea, imageCredit: '', detail: 'Black tea from the estates of Thyolo and Mulanje.' },
 ],
 },
 music: [

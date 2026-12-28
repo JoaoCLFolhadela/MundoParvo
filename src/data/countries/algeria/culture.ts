@@ -7,6 +7,7 @@ import couscous from './dishes/couscous.jpg';
 import makroud from './dishes/makroud.jpg';
 import selecto from './drinks/selecto.jpg';
 import lben from './drinks/lben.jpg';
+import mintTea from './drinks/mint-tea.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Algeria', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ag.json' };
 const NEIGHBOUR = 'Algeria has not been scored; these are the figures for neighbouring Morocco.';
@@ -28,7 +29,7 @@ dishes: [
 { course: 'dessert', name: "Makroud", detail: "Semolina pastry filled with dates, fried and dipped in honey.", image: makroud, imageCredit: 'Credits to Mourad Ben Abdallah / Wikimedia Commons, Public domain' },
 ],
 drinks: [
-{ name: "Mint tea", kind: "Hot drink", detail: "Green tea with fresh mint and sugar, poured from a height." },
+{ name: "Mint tea", kind: "Hot drink", image: mintTea, imageCredit: '', detail: "Green tea with fresh mint and sugar, poured from a height." },
 { name: "Selecto", kind: "Soft drink", detail: "An apple-flavoured soda from Hamoud Boualem, a firm founded in Algiers in the 1800s.", image: selecto, imageCredit: 'Estr4ng3d, CC BY-SA 4.0' },
 { name: "Lben", kind: "Cultured milk", detail: "Tangy buttermilk, often drunk with couscous.", image: lben, imageCredit: 'Sabah HAANA, CC BY-SA 4.0' },
 ],

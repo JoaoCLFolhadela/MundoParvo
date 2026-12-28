@@ -7,6 +7,7 @@ import kibbeh from './dishes/kibbeh.jpg';
 import maamoul from './dishes/maamoul.jpg';
 import arak from './drinks/arak.jpg';
 import jallab from './drinks/jallab.jpg';
+import lebaneseWine from './drinks/lebanese-wine.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Lebanon', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/le.json' };
 
@@ -28,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: 'Preacher lad, CC BY-SA 4.0' },
-{ name: 'Lebanese wine', kind: 'Wine', detail: 'Reds and whites, many from the Bekaa Valley.' },
+{ name: 'Lebanese wine', kind: 'Wine', image: lebaneseWine, imageCredit: '', detail: 'Reds and whites, many from the Bekaa Valley.' },
 { name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: 'Adam Jung, CC BY 2.0' },
 ],
 },

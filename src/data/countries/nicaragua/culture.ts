@@ -6,6 +6,8 @@ import quesillo from './dishes/quesillo.jpg';
 import nacatamal from './dishes/nacatamal.jpg';
 import pioquinto from './dishes/pioquinto.jpg';
 import pinolillo from './drinks/pinolillo.jpg';
+import macua from './drinks/macua.jpg';
+import florDeCana from './drinks/flor-de-cana.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Nicaragua', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/nu.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (neighbouring countries)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -28,8 +30,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: 'LittleT889, CC BY-SA 4.0' },
-{ name: 'Macuá', kind: 'Cocktail', detail: 'White rum with guava and lemon juice.' },
-{ name: 'Flor de Caña', kind: 'Rum', detail: 'The best-known rum, made at Chichigalpa.' },
+{ name: 'Macuá', kind: 'Cocktail', image: macua, imageCredit: '', detail: 'White rum with guava and lemon juice.' },
+{ name: 'Flor de Caña', kind: 'Rum', image: florDeCana, imageCredit: '', detail: 'The best-known rum, made at Chichigalpa.' },
 ],
 },
 music: [

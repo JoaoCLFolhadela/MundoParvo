@@ -3371,12 +3371,6 @@
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kong3.jpg"
  },
- "src/data/countries/ivory-coast/dress/kita.jpg": {
-  "file": "File:Kent wove.jpg",
-  "author": "Bottracker",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kent_wove.jpg"
- },
  "src/data/countries/ivory-coast/dress/boubou.jpg": {
   "file": "File:Le port du Boubou et chapeau traditionnel en pays Yacouba.JPG",
   "author": "Neverdie225",
@@ -3484,12 +3478,6 @@
   "author": "Producer ( talk )",
   "licence": "CC BY 2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Bethany_(5).JPG"
- },
- "src/data/countries/jordan/heritage/salt.jpg": {
-  "file": "File:AS-SALT 2.png",
-  "author": "Freedom's Falcon",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:AS-SALT_2.png"
  },
  "src/data/countries/jordan/heritage/aqaba.jpg": {
   "file": "File:Gulf of Eilat (Red Sea) coral reefs.jpg",
@@ -4463,12 +4451,6 @@
   "licence": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:YaxhaNorthAcropolis.jpg"
  },
- "src/data/countries/guatemala/heritage/atitlan.jpg": {
-  "file": "File:Lago de Atitlan seen from orbit.jpg",
-  "author": "NASA",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Lago_de_Atitlan_seen_from_orbit.jpg"
- },
  "src/data/countries/guatemala/portraits/arevalo.jpg": {
   "file": "File:Retrato oficial de Presidente Bernardo Arévalo (cropped).jpg",
   "author": "Gobierno de Guatemala",
@@ -4498,12 +4480,6 @@
   "author": "Editor161994",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicheme-y-leche-agria-1.jpg"
- },
- "src/data/countries/panama/drinks/geisha.jpg": {
-  "file": "File:Coffee Farm.jpg",
-  "author": "Frank_am_Main",
-  "licence": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Coffee_Farm.jpg"
  },
  "src/data/countries/panama/dress/pollera.jpg": {
   "file": "File:PanamenianPollera.JPG",

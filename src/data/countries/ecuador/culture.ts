@@ -7,6 +7,7 @@ import encebollado from './dishes/encebollado.jpg';
 import espumilla from './dishes/espumilla.jpg';
 import canelazo from './drinks/canelazo.jpg';
 import coladamorada from './drinks/coladamorada.jpg';
+import pilsener from './drinks/pilsener.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Ecuador', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json' };
 const HOF: Source = { name: 'CORE, Hofstede scores', url: 'https://core.ac.uk/download/353952264.pdf' };
@@ -30,7 +31,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Canelazo', kind: 'Hot drink', detail: 'Cane spirit warmed with cinnamon, sugar and fruit on cold Andean nights.', image: canelazo, imageCredit: 'momentcaptured1 from NYC, USA, CC BY 2.0' },
-{ name: 'Pilsener', kind: 'Beer', detail: 'The best-known national lager, brewed since 1913.' },
+{ name: 'Pilsener', kind: 'Beer', image: pilsener, imageCredit: '', detail: 'The best-known national lager, brewed since 1913.' },
 { name: 'Colada morada', kind: 'Hot drink', detail: 'A thick purple maize and fruit drink for the Day of the Dead.', image: coladamorada, imageCredit: 'Juan Jorge Arellano Lima, Perú, CC BY-SA 2.0' },
 ],
 },

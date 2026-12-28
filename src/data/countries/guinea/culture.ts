@@ -6,6 +6,8 @@ import aloko from './dishes/aloko.jpg';
 import cassavaleaf from './dishes/cassavaleaf.jpg';
 import thiakry from './dishes/thiakry.jpg';
 import bissap from './drinks/bissap.jpg';
+import gingerJuice from './drinks/ginger-juice.jpg';
+import attaya from './drinks/attaya.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Guinea', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gv.json' };
 
@@ -26,9 +28,9 @@ dishes: [
 { course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Ginger juice', kind: 'Soft drink', detail: 'Fiery pressed ginger, sweetened and served cold.' },
+{ name: 'Ginger juice', kind: 'Soft drink', image: gingerJuice, imageCredit: '', detail: 'Fiery pressed ginger, sweetened and served cold.' },
 { name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
-{ name: 'Attaya', kind: 'Hot drink', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.' },
+{ name: 'Attaya', kind: 'Hot drink', image: attaya, imageCredit: '', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.' },
 ],
 },
 music: [

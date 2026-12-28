@@ -5,6 +5,7 @@ import ennedi from './heritage/ennedi.jpg';
 import zakouma from './heritage/zakouma.jpg';
 import ouara from './heritage/ouara.jpg';
 import emikoussi from './heritage/emikoussi.jpg';
+import lakeChad from './heritage/lake-chad.jpg';
 
 export const heritage: NonNullable<Culture['heritage']> = {
   total: 2,
@@ -16,6 +17,6 @@ export const heritage: NonNullable<Culture['heritage']> = {
     { name: 'Zakouma National Park', place: 'Salamat', inscribed: 'Not inscribed', image: zakouma, imageCredit: 'inyathi, CC BY-SA 2.0', imagePage: 'https://commons.wikimedia.org/wiki/File:Tiang_at_Rigueik,_Zakouma_National_Park,_Chad.jpg', detail: 'A refuge for elephants, giraffes, buffalo and lions, rescued from heavy poaching.', wiki: 'https://en.wikipedia.org/wiki/Zakouma_National_Park' },
     { name: 'Ruins of Ouara', place: 'Ouaddaï', inscribed: 'Not inscribed', image: ouara, imageCredit: 'Robertgrafl, Public domain', imagePage: 'https://commons.wikimedia.org/wiki/File:Ancienne_ville_d%27Ouara,_Ouadda%C3%AF,_Chad.jpg', detail: 'Brick remains of the old capital of the Wadai sultans.', wiki: 'https://en.wikipedia.org/wiki/Ouara' },
     { name: 'Emi Koussi', place: 'Tibesti', inscribed: 'Not inscribed', image: emikoussi, imageCredit: 'ISS Expedition 26 crew, Public domain', imagePage: 'https://commons.wikimedia.org/wiki/File:Emi_Koussi_Volcano,_Chad_From_ISS.JPG', detail: 'A vast, broad volcano crowned by two craters, one inside the other.', wiki: 'https://en.wikipedia.org/wiki/Emi_Koussi' },
-    { name: 'Lake Chad', place: 'Lac', inscribed: 'Not inscribed', detail: 'A shallow inland lake of islands and reeds, far smaller than it once was.', wiki: 'https://en.wikipedia.org/wiki/Lake_Chad' },
+    { name: 'Lake Chad', place: 'Lac', inscribed: 'Not inscribed', image: lakeChad, imageCredit: '', detail: 'A shallow inland lake of islands and reeds, far smaller than it once was.', wiki: 'https://en.wikipedia.org/wiki/Lake_Chad' },
   ],
 };

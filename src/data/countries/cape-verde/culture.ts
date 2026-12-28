@@ -7,6 +7,7 @@ import cachupa from './dishes/cachupa.jpg';
 import doce from './dishes/doce.jpg';
 import grogue from './drinks/grogue.jpg';
 import strela from './drinks/strela.jpg';
+import ponche from './drinks/ponche.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Cabo Verde', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cv.json' };
 const NO_HOF = 'No Hofstede score exists here for Cape Verde; this is Angola’s, another Portuguese-speaking African country.';
@@ -29,7 +30,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Grogue', kind: 'Spirit', detail: 'A strong rum pressed and distilled from sugarcane, above all on Santo Antão.', image: grogue },
-{ name: 'Ponche', kind: 'Liqueur', detail: 'Grogue sweetened with molasses or condensed milk.' },
+{ name: 'Ponche', kind: 'Liqueur', image: ponche, imageCredit: '', detail: 'Grogue sweetened with molasses or condensed milk.' },
 { name: 'Strela', kind: 'Beer', detail: 'The best-known beer brewed on the islands.', image: strela, imageCredit: 'Adriao, Public domain' },
 ],
 },

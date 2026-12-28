@@ -7,6 +7,7 @@ import nyamachoma from './dishes/nyamachoma.jpg';
 import mahamri from './dishes/mahamri.jpg';
 import chai from './drinks/chai.jpg';
 import tusker from './drinks/tusker.jpg';
+import dawa from './drinks/dawa.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Kenya', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ke.json' };
 
@@ -28,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Tusker', kind: 'Beer', detail: 'The best-known Kenyan lager, with an elephant on the label.', image: tusker, imageCredit: 'Thisisjustmynewusername, CC BY-SA 4.0' },
-{ name: 'Dawa', kind: 'Cocktail', detail: 'Vodka, lime and honey; the name means medicine in Swahili.' },
+{ name: 'Dawa', kind: 'Cocktail', image: dawa, imageCredit: '', detail: 'Vodka, lime and honey; the name means medicine in Swahili.' },
 { name: 'Chai', kind: 'Hot drink', detail: 'Strong tea boiled with milk and sugar, drunk all day.', image: chai, imageCredit: 'Kaethe17, CC BY 4.0' },
 ],
 },

@@ -6,6 +6,8 @@ import salanga from './dishes/salanga.jpg';
 import boule from './dishes/boule.jpg';
 import bouillie from './dishes/bouillie.jpg';
 import karkanji from './drinks/karkanji.jpg';
+import gala from './drinks/gala.jpg';
+import biliBili from './drinks/bili-bili.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Chad', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cd.json' };
 
@@ -27,8 +29,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Karkanji', kind: 'Soft drink', detail: 'A red hibiscus drink with ginger and cloves.', image: karkanji, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
-{ name: 'Gala', kind: 'Beer', detail: 'A lager brewed in Chad.' },
-{ name: 'Bili-bili', kind: 'Millet beer', detail: 'A cloudy home brew of the south, often served in a calabash.' },
+{ name: 'Gala', kind: 'Beer', image: gala, imageCredit: '', detail: 'A lager brewed in Chad.' },
+{ name: 'Bili-bili', kind: 'Millet beer', image: biliBili, imageCredit: '', detail: 'A cloudy home brew of the south, often served in a calabash.' },
 ],
 },
 music: [

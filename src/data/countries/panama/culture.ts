@@ -22,7 +22,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Seco', kind: 'Spirit', detail: 'A clear sugarcane spirit, often mixed with milk or juice.', image: seco, imageCredit: '' },
 { name: 'Chicheme', kind: 'Maize drink', detail: 'A thick, sweet drink of cracked maize, milk and cinnamon.', image: chicheme, imageCredit: 'Editor161994, CC BY-SA 4.0' },
-{ name: 'Geisha coffee', kind: 'Hot drink', detail: 'A prized, flowery coffee grown in the Boquete highlands.', image: geisha, imageCredit: 'Frank_am_Main, CC BY-SA 2.0' },
+{ name: 'Geisha coffee', kind: 'Hot drink', detail: 'A prized, flowery coffee grown in the Boquete highlands.', image: geisha, imageCredit: '' },
 ] }, music: [
 { name: 'Tamborito', detail: 'Drums, hand clapping and call-and-response singing; the national dance.' },
 { name: 'Cumbia', detail: 'A circle dance with its own Panamanian style.' },
