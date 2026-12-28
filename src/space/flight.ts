@@ -33,6 +33,11 @@ const EARTH_HOLD_MS = 900;
 const SETTLE = 0.0034;
 /** Let go past this much of the way and it goes on to the next stop, otherwise back */
 const CARRY_ON = 0.12;
+/** The climb eases for this far past each thing met on the way up, to this share of its speed */
+const LINGER_FOR = 0.035;
+const LINGER_PACE = 0.3;
+/** The fastest a trip to something searched for goes, in stops per millisecond, so the places in between can be seen */
+const CRUISE = 0.0018;
 /** How fast the same zoom looks closer at a stop: two fingers keep pace with the picture */
 const LENS_GAIN = 3.5;
 
@@ -83,6 +88,10 @@ export class Flight {
   private closeAt = 0;
   /** Flying in by itself, which takes its time */
   private gliding = false;
+  /** On the way to something searched for */
+  private cruising = false;
+  /** The visitor zooms or presses a zoom button, which ends such a trip */
+  onSteer: () => void = () => {};
   /** Fallen into the black hole */
   swallowed = false;
   /** How far we have zoomed on past the oldest light into the dark, 0–1. At 1 comes the ending */
@@ -106,9 +115,17 @@ export class Flight {
   /** Away in such a view: zooms are its business. And after it, the rest of that same zoom is nobody's */
   private docked = false;
   private muted = false;
+  /** Heights on the way up where there is something not yet read: the climb eases past each, never stops */
+  linger: number[] = [];
+  /** Something met on the way up is being read: the climb waits, though a zoom still moves it */
+  reading = false;
   onZoom: (was: number, now: number) => void = () => {};
   onTake: () => void = () => {};
   onSlide: (x: number, y: number, dx: number, dy: number) => void = () => {};
+
+  private get ease() {
+    return this.linger.some((at) => this.goal >= at && this.goal < at + LINGER_FOR) ? LINGER_PACE : 1;
+  }
 
   /** How many times bigger than usual the picture is */
   get magnified() {
@@ -189,6 +206,7 @@ export class Flight {
   /** Zooming out is positive. */
   push(d: number, x: number, y: number) {
     if (this.failed || this.swallowed || this.eclipsed || this.docked || !d) return;
+    this.steer();
     if (performance.now() - this.pushed > PAUSE_MS) {
       this.muted = false;
       // Only a new zoom, from rest: never the one that got us to the Earth
@@ -236,6 +254,7 @@ export class Flight {
       this.wanted = Math.max(0, Math.min(most, this.wanted + d));
       return;
     }
+    if (d > 0 && this.goal < 1) d *= this.ease;
     this.goal = Math.max(d < 0 && this.stopsHere ? 4 : this.grounded ? this.low : 1, Math.min(this.high, this.goal + d * (this.goal >= 1 ? DEEP_GAIN : 1)));
     if (d > 0) this.heading = this.goal < 1 ? 'out' : null;
     else if (this.goal < TURN_BACK) this.heading = 'home';
@@ -255,6 +274,7 @@ export class Flight {
   }
 
   home() {
+    this.steer();
     this.aim = null;
     this.close = 0;
     this.heading = 'home';
@@ -272,6 +292,7 @@ export class Flight {
    * Only the close-up of another world has nothing further in: there + looks closer (and at the Sun's, falls in) */
   step(by: 1 | -1) {
     if (this.swallowed) return;
+    this.steer();
     this.pointer = null;
     if (by > 0 && this.goal === FAR) {
       this.eclipsed = true;
@@ -283,12 +304,7 @@ export class Flight {
       if (this.look(this.room(0) / 2)) return;
       if (this.atClosest && this.burn()) return;
     }
-    // Leaving the galaxy from somewhere inside it: the picture draws back on the way
-    if (this.closeAt === 3 && this.close > 0) {
-      this.onZoom(this.close, 0);
-      this.close = 0;
-      this.gliding = false;
-    }
+    this.drawBack();
     const to = (this.aim ?? Math.round(this.goal)) + by;
     if (to < 1) {
       if (this.grounded) this.home();
@@ -297,6 +313,29 @@ export class Flight {
     this.heading = null;
     this.idle = PAUSE_MS;
     this.aim = Math.min(FAR, to);
+  }
+
+  /** Leaving the galaxy from somewhere inside it: the picture draws back on the way */
+  private drawBack() {
+    if (this.closeAt !== 3 || this.close <= 0) return;
+    this.onZoom(this.close, 0);
+    this.close = 0;
+    this.gliding = false;
+  }
+
+  private steer() {
+    this.cruising = false;
+    this.onSteer();
+  }
+
+  /** To something searched for: out or in to its stop at an even pace, from however close we were looking */
+  travel(stop: number) {
+    this.drawBack();
+    this.close = 0;
+    this.go(stop);
+    this.cruising = true;
+    // Turning round starts from rest, without carrying on the old way first
+    if ((1 + stop - this.goal) * this.pace < 0) this.pace = 0;
   }
 
   private settle(dt: number) {
@@ -312,11 +351,13 @@ export class Flight {
       if (this.still) this.t = this.goal;
       this.aim = null;
       this.pace = 0;
+      this.cruising = false;
       return;
     }
     // Sets off gently and arrives gently. The last leg shows the most, so it takes its time
     const settle = this.goal > FAR - 1 ? SETTLE * 0.5 : SETTLE;
     this.pace += (left * settle * settle - 2 * settle * this.pace) * dt;
+    if (this.cruising) this.pace = Math.max(-CRUISE, Math.min(CRUISE, this.pace));
     this.goal += this.pace * dt;
   }
 
@@ -347,7 +388,7 @@ export class Flight {
     } else this.arrived = 0;
     const held = this.t > CLEAR && (this.touching || this.idle < 160);
     if (this.heading === 'out') {
-      if (!held && this.goal < 1) this.goal = Math.min(1, this.goal + dt / OUT_MS);
+      if (!held && !this.reading && this.goal < 1) this.goal = Math.min(1, this.goal + (dt / OUT_MS) * this.ease);
     } else if (this.heading === 'home') {
       // From another planet the way home first leads out, until the Earth is what lies below (see SpaceView)
       if (!this.grounded) this.goal = Math.min(3, this.goal + dt / 900);
@@ -355,7 +396,7 @@ export class Flight {
     } else if (this.goal >= 1 && this.t >= FULL) {
       this.settle(dt);
     } else if (this.t >= FULL) {
-      if (this.goal < 1 && !this.touching && this.idle > 300) this.goal = Math.min(1, this.goal + dt / HOME_MS);
+      if (this.goal < 1 && !this.touching && !this.reading && this.idle > 300) this.goal = Math.min(1, this.goal + dt / HOME_MS);
     } else {
       // Zoomed all the way: the bar fills to the end even if the fingers have left
       const committed = this.wanted >= FULL;

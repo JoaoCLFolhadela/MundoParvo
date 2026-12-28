@@ -52,7 +52,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Rupjmaizes kārtojums', detail: 'Layered dessert of crumbled dark rye bread, whipped cream and berry jam, often lingonberry or cranberry. A sweet version of the bread that is Latvia’s everyday staple.', image: rupjmaizes, imageCredit: 'Krists Luhaers, CC BY 2.0' },
     ],
     drinks: [
-      { name: 'Riga Black Balsam', kind: 'Liqueur', detail: 'Black herbal bitters in a clay bottle, made in Riga since 1752', image: drinkRigaBlackBalsam, imageCredit: 'Turaids, CC BY-SA 4.0' },
+      { name: 'Riga Black Balsam', kind: 'Liqueur', detail: 'Black herbal bitters in a clay bottle, made in Riga since 1752', image: drinkRigaBlackBalsam, imageCredit: 'kishjar?, CC BY 2.0' },
       { name: 'Kvass', kind: 'Soft drink', detail: 'Fermented rye bread drink, sold in summer', image: drinkKvass, imageCredit: 'Mr.Icon (Mricon), CC BY-SA 3.0' },
       { name: 'Kefir', kind: 'Soft drink', detail: 'Sour fermented milk, drunk daily', image: drinkKefir, imageCredit: 'Quijote at Russian Wikipedia, CC BY-SA 3.0' },
     ],

@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Churchkhela', detail: 'Strings of walnuts coated in thickened grape juice and dried.', image: churchkhela, imageCredit: 'Levan Gokadze (uploaded by Giorgi Balakhadze ), CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: 'Lebowskyclone, CC BY-SA 3.0' },
+{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: 'Mutialulu, CC0' },
 { name: 'Chacha', kind: 'Spirit', detail: 'A strong clear spirit distilled from grape skins.', image: chacha, imageCredit: 'Popo le Chien, CC0' },
 { name: 'Borjomi', kind: 'Mineral water', detail: 'Salty sparkling water from the Borjomi springs.', image: borjomi, imageCredit: 'Ninuca1212, CC BY-SA 3.0' },
 ],

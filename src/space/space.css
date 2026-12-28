@@ -36,7 +36,11 @@
 .space-btn[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-btn[aria-pressed='true'] i { opacity: 1; }
 .space-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.space-home { position: absolute; left: 16px; top: 16px; }
+/* A square with the flat map in it */
+.space-home { position: absolute; left: 16px; top: 16px; justify-content: center; width: 44px; padding: 0; }
+.space-home svg { width: 34px; height: auto; stroke-width: 0.8; }
+.space-home .sea { fill: #0f2a4d; }
+.space-home .land { fill: var(--sp-cyan); stroke: none; }
 .space-toggles { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 0.6rem; }
 
 /* Where we are, with a step further in or out on either side */
@@ -89,6 +93,19 @@
 .app.in-space :is(.rank-btn, .settings-btn):hover { border-color: #55e6e6; }
 .app.in-space .rank-btn-quiz { color: #04121f; background: linear-gradient(180deg, #8df3f0, #45c4d8); }
 .app.in-space .topbar button:focus-visible { outline-color: #55e6e6; }
+/* Find in space: the same box as the map's, in space's colours */
+#space-search:empty { display: none; }
+/* The list of finds drops over a world's ledger */
+.app.in-space .topbar:has(.search.open) { z-index: 4; }
+.app.in-space :is(.search-field, .search-btn) { color: #e6f0ff; background: linear-gradient(180deg, #0f2342, #081226); border-color: #2a5ea8; box-shadow: inset 0 1px 0 rgba(85,230,230,0.18); }
+.app.in-space .search-field:focus-within, .app.in-space .search-btn:hover { border-color: #55e6e6; }
+.app.in-space .search-field :is(svg, input::placeholder) { color: #a9bddb; }
+.app.in-space .search-results { color: #e6f0ff; background: #081226; border-color: #55e6e6; box-shadow: 0 0 0 2px #04060d, 0 8px 22px rgba(0,0,0,0.7); }
+.app.in-space .search-results li[aria-selected='true']:not([aria-disabled='true']) { background: rgba(85,230,230,0.16); }
+.app.in-space .search-results :is(small, .search-none) { color: #a9bddb; }
+/* A ball of the world's colour, or a ring for anything else */
+.search-orb { flex: none; width: 14px; height: 14px; margin: 0 6px; border-radius: 50%; box-shadow: inset -4px -3px 5px rgba(0,0,0,0.55); }
+.search-orb.ring { width: 10px; height: 10px; margin: 0 8px; box-shadow: 0 0 0 2px #55e6e6; }
 
 /* Falling into the black hole (Swallowed.tsx): the fall is drawn on the galaxy's canvas, and these are the dark and the words after it */
 .space-view.falling .space-places, .space-view.falling .space-ui { visibility: hidden; }

@@ -6790,5 +6790,203 @@
   "author": "Intellect'Art",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bassin_bleu_(Jacmel).jpg"
+ },
+ "src/data/countries/cameroon/heritage/lobe.jpg": {
+  "file": "File:Chutes de la Lobe.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chutes_de_la_Lobe.jpg"
+ },
+ "src/data/countries/guinea/heritage/grand-mosque-of-conakry.jpg": {
+  "file": "File:Grande Mosquée Fayçal de Conakry 1.jpg",
+  "author": "Mohamed Finando",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_Fay%C3%A7al_de_Conakry_1.jpg"
+ },
+ "src/data/countries/dominican-republic/heritage/pomier-caves.jpg": {
+  "file": "File:Cueva El Pomier.jpg",
+  "author": "Tom crawshaw",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cueva_El_Pomier.jpg"
+ },
+ "src/data/countries/guatemala/heritage/atitlan.jpg": {
+  "file": "File:1 lake atitlan panorama 2009.jpg",
+  "author": "chensiyuan",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1_lake_atitlan_panorama_2009.jpg"
+ },
+ "src/data/countries/guinea/heritage/brides-veil-falls.jpg": {
+  "file": "File:Le \"Voile\" de la mariée à Kindia.png",
+  "author": "Fatoumata D",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_%22Voile%22_de_la_mari%C3%A9e_%C3%A0_Kindia.png"
+ },
+ "src/data/countries/jordan/heritage/salt.jpg": {
+  "file": "File:Al-Salt City.jpg",
+  "author": "Hassan Bushnaq",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Al-Salt_City.jpg"
+ },
+ "src/data/countries/kuwait/heritage/failaka-island.jpg": {
+  "file": "File:Antiquities of Failaka island 02.JPG",
+  "author": "Bo hessin",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Antiquities_of_Failaka_island_02.JPG"
+ },
+ "src/data/countries/madagascar/heritage/royal-hill-of-ambohimanga.jpg": {
+  "file": "File:Ambohimanga.jpg",
+  "author": "Jose Antonio",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambohimanga.jpg"
+ },
+ "src/data/countries/madagascar/heritage/mahafaly-country.jpg": {
+  "file": "File:Mahafaly tomb with aloalo detail south Madagascar 2.jpg",
+  "author": "salymfayad",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahafaly_tomb_with_aloalo_detail_south_Madagascar_2.jpg"
+ },
+ "src/data/countries/madagascar/heritage/industrial-site-of-mantasoa.jpg": {
+  "file": "File:Four à cementer , Mantasoa Madagascar.jpg",
+  "author": "Fitax212",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_%C3%A0_cementer_,_Mantasoa_Madagascar.jpg"
+ },
+ "src/data/countries/malawi/heritage/lake-chilwa-wetland.jpg": {
+  "file": "File:Lakechilwa.jpg",
+  "author": "Felefuchs",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lakechilwa.jpg"
+ },
+ "src/data/countries/mongolia/heritage/petroglyphic-complexes-of-the-mongolian-altai.jpg": {
+  "file": "File:Petroglyphic Complexes of the Altai, Mongolia.jpg",
+  "author": "AyanTravel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Petroglyphic_Complexes_of_the_Altai,_Mongolia.jpg"
+ },
+ "src/data/countries/niger/heritage/historic-centre-of-agadez.jpg": {
+  "file": "File:1997 277-9A Agadez mosque cropped.jpg",
+  "author": "Dan Lundberg",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1997_277-9A_Agadez_mosque_cropped.jpg"
+ },
+ "src/data/countries/panama/heritage/cruces.jpg": {
+  "file": "File:Restos de empedrado del Camino Real de Cruces - Panamá.jpg",
+  "author": "Ciorraga",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Restos_de_empedrado_del_Camino_Real_de_Cruces_-_Panam%C3%A1.jpg"
+ },
+ "src/data/countries/qatar/heritage/mia.jpg": {
+  "file": "File:Doha - towards the islamic art museum.jpg",
+  "author": "Chainwit.",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Doha_-_towards_the_islamic_art_museum.jpg"
+ },
+ "src/data/countries/senegal/heritage/niokolo.jpg": {
+  "file": "File:Parc de Niokolo-Koba, Sénégal - COD260725-011.jpg",
+  "author": "COD photographer",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parc_de_Niokolo-Koba,_S%C3%A9n%C3%A9gal_-_COD260725-011.jpg"
+ },
+ "src/data/countries/senegal/heritage/saloum.jpg": {
+  "file": "File:Arbre dans les eaux aux îles du Saloum.jpg",
+  "author": "Ourytima",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbre_dans_les_eaux_aux_%C3%AEles_du_Saloum.jpg"
+ },
+ "src/data/countries/tajikistan/heritage/cultural-heritage-sites-of-ancient-khuttal.jpg": {
+  "file": "File:Hulbuk fortress (7) (30916942155).jpg",
+  "author": "Hans Birger Nilsen",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hulbuk_fortress_(7)_(30916942155).jpg"
+ },
+ "src/data/countries/united-arab-emirates/heritage/wadi-wurayah.jpg": {
+  "file": "File:Wadi Wurayah in Fujairah - United Arab Emirates - panoramio (1).jpg",
+  "author": "Bin Al Stroker",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wadi_Wurayah_in_Fujairah_-_United_Arab_Emirates_-_panoramio_(1).jpg"
+ },
+ "src/data/countries/cameroon/heritage/waza.jpg": {
+  "file": "File:Korrigum (Damaliscus korrigum).jpg",
+  "author": "Mark Piazzi",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korrigum_(Damaliscus_korrigum).jpg"
+ },
+ "src/data/countries/zambia/portraits/hichilema.jpg": {
+  "file": "File:Hakainde Hichilema in Japan on February 6, 2025 (cropped).jpg",
+  "author": "Cabinet Public Relations Office of the Cabinet Secretariat",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hakainde_Hichilema_in_Japan_on_February_6,_2025_(cropped).jpg"
+ },
+ "src/data/countries/yemen/portraits/zindani.jpg": {
+  "file": "File:Fagin and Zindani, Sep 2024.jpg",
+  "author": "U.S. Embassy Yemen",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fagin_and_Zindani,_Sep_2024.jpg"
+ },
+ "src/data/countries/taiwan/portraits/lai.jpg": {
+  "file": "File:Former U.S. Vice President Mike Pence meets with Taiwan President Lai Ching-te, 2025 (54271236999).jpg",
+  "author": "總統府 (Office of the President of Taiwan)",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Former_U.S._Vice_President_Mike_Pence_meets_with_Taiwan_President_Lai_Ching-te,_2025_(54271236999).jpg"
+ },
+ "src/data/countries/panama/portraits/mulino.jpg": {
+  "file": "File:08.07.2024 - Chegada ao Edifício Histórico do Porto de Assunção (53842718877).jpg",
+  "author": "Lula Oficial",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:08.07.2024_-_Chegada_ao_Edif%C3%ADcio_Hist%C3%B3rico_do_Porto_de_Assun%C3%A7%C3%A3o_(53842718877).jpg"
+ },
+ "src/data/countries/oman/portraits/haitham.jpg": {
+  "file": "File:State visit of Sultan Haitham bin Tariq Al Said of Oman to Russia 01.jpg",
+  "author": "Presidential Executive Office of Russia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:State_visit_of_Sultan_Haitham_bin_Tariq_Al_Said_of_Oman_to_Russia_01.jpg"
+ },
+ "src/data/countries/libya/portraits/menfi.jpg": {
+  "file": "File:Ilham Aliyev attends Summit of NAM Contact Group on fight against COVID-19 73.jpg",
+  "author": "Press Service of the President of the Republic of Azerbaijan",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ilham_Aliyev_attends_Summit_of_NAM_Contact_Group_on_fight_against_COVID-19_73.jpg"
+ },
+ "src/data/countries/kuwait/portraits/mishal.jpg": {
+  "file": "File:Marco Rubio meets with Crown Prince Sheikh Sabah Khaled Al-Hamad Al Sabah in Kuwait City, Kuwait, June 24, 2026 - 08.jpg",
+  "author": "U.S. Department of State",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marco_Rubio_meets_with_Crown_Prince_Sheikh_Sabah_Khaled_Al-Hamad_Al_Sabah_in_Kuwait_City,_Kuwait,_June_24,_2026_-_08.jpg"
+ },
+ "src/data/countries/benin/heritage/royal-palace-of-porto-novo.jpg": {
+  "file": "File:Musee Honmè de Porto-Novo au Bénin.jpg",
+  "author": "Adoscam",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Musee_Honm%C3%A8_de_Porto-Novo_au_B%C3%A9nin.jpg"
+ },
+ "src/data/countries/north-korea/heritage/mount-chilbo.jpg": {
+  "file": "File:Chilbo Mountains (14561374852).jpg",
+  "author": "Uri Tours",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilbo_Mountains_(14561374852).jpg"
+ },
+ "src/data/countries/paraguay/heritage/jesuit-missions-of-trinidad-and-jesus.jpg": {
+  "file": "File:Bell tower of the old church at La Santísima Trinidad de Paraná, Paraguay.jpg",
+  "author": "Josep M. Gracia",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bell_tower_of_the_old_church_at_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg"
+ },
+ "src/data/countries/syria/heritage/ancient-city-of-bosra.jpg": {
+  "file": "File:Bosra theatre cavea 0675.jpg",
+  "author": "Dosseman",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bosra_theatre_cavea_0675.jpg"
+ },
+ "src/data/countries/tajikistan/heritage/tugay-forests-of-tigrovaya-balka.jpg": {
+  "file": "File:Tigrovaya Balka Nature Reserve Tulips.jpg",
+  "author": "RefMasterX",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tigrovaya_Balka_Nature_Reserve_Tulips.jpg"
+ },
+ "src/data/countries/cambodia/portraits/sihamoni.jpg": {
+  "file": "File:26859017486 981e359b5f o - Copy.jpg",
+  "author": "United States Embassy, Phnom Penh, Cambodia photographs by Un Yarat",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:26859017486_981e359b5f_o_-_Copy.jpg"
  }
 }
