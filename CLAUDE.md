@@ -37,6 +37,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - A scale with negatives (growth) sets `diverging` so zero is the middle colour.
 - World Bank/IMF/Our World in Data series (`WB`, `IMF`, `OWID` lists): `scripts/fetch-indicators.mjs` + `IndicatorKey` in `data/indicators.ts` (`npm run data -- --only=key`). Add to `LOWER_IS_BETTER` if 1st should be the lowest. Countries it lacks are filled by `scripts/second-sources.mjs` + `found.json`; give a new stat a range in `plausible.mjs`.
 - Hand-collected totals: `data/trivia.ts` + `trivia.json`.
+- Wars (one layer, switched Fought/Started/Won/Lost): our own list in `data/warList.json`, one war a line, counted in `trivia.ts`. Do not copy the Correlates of War dataset (no commercial use).
 - Longest river (`data/rivers.ts` + `rivers.json`): the longest one through or along each country, whole length, one length per river. Ledger rows are `longestRiver('ISO3', note)`. Highest point likewise: `data/peaks.ts` + `peaks.json`, `highestPoint('ISO3', note)`.
 - One group per country (e.g. death penalty): `data/society.ts` + `society.json`. Those in `RIGHTS` also appear in the ledger's Society tab under Rights (main language does not).
 

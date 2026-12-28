@@ -127,6 +127,7 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'cannon' },
 
+  { id: 'wars', label: 'Wars', category: 'military', icon: 'helmet' },
   { id: 'nuclearTests', label: 'Nuclear tests', category: 'military', icon: 'blast' },
 
   { id: 'stars', label: 'Stargazing', category: 'science', icon: 'stars' },

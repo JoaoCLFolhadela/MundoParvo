@@ -33,7 +33,7 @@ import { CompareBar, CompareKey } from './CompareBar';
 import { CompareGraph } from './CompareGraph';
 import { loadZones, zoneTint, type TimeZone } from '../data/timezones';
 import { ledgerSpot, type LedgerSpot } from '../data/ledgerSpot';
-import { isTrivia, layerKey, type View, viewFor, viewsOf, triviaNames, triviaSnapshot, layerIndicator } from '../data/trivia';
+import { isTrivia, layerKey, type View, viewFor, viewsOf, triviaNames, triviaSnapshot, layerIndicator, TRIVIA, type TriviaKey } from '../data/trivia';
 import { mixSlices, POWER_SOURCES, type EnergyData, type Mix, type NuclearSite } from '../data/energy';
 import { useEnergy } from '../hooks/useEnergy';
 import { DENSITY_BREAKS, DENSITY_COLOURS, DENSITY_LAND, MEGAREGIONS, type Megaregion } from '../data/density';
@@ -338,6 +338,8 @@ interface BeltPick { region: Megaregion | null; belts: BeltLabel[]; onPick: (r: 
 
 /** The switch under an amount layer's legend, in this order; what a layer can't show is darkened. */
 const VIEWS: [View, string][] = [['total', 'Total'], ['perCapita', 'Per capita'], ['share', '% of GDP']];
+/** The Wars layer's own switch, in the same place */
+const WAR_SWITCH: [View, string][] = [['fought', 'Fought'], ['started', 'Started'], ['won', 'Won'], ['lost', 'Lost']];
 
 /** A switch under a category's Pins tab: a kind of pin, or lines or an area drawn over any map mode. */
 interface PinSwitch {
@@ -364,7 +366,7 @@ interface Comparing {
 
 /** A layer's name in the compare chips. */
 const layerName = (id: MapMode['id'], view: View) =>
-  `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? (id === 'wine' || id === 'spirits' ? ' per adult' : ' per capita') : ''}`;
+  id === 'wars' ? TRIVIA[layerKey(id, view) as TriviaKey].label : `${MAP_MODES.find((m) => m.id === id)!.label}${view === 'perCapita' ? (id === 'wine' || id === 'spirits' ? ' per adult' : ' per capita') : ''}`;
 
 function MapModes({ mode, onMode, pick, view, pins, compare }: {
   mode: MapMode['id'];
@@ -384,7 +386,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   const scale = data && !CUSTOM_MODES.has(mode) && !compare.pair ? choropleth(data, layer) : null;
   const unit = scale && data ? layerIndicator(data, layer)?.unit : undefined;
   /** The year of a layer that is a snapshot of one */
-  const year = mode === 'night' ? NIGHT_YEAR : isTrivia(mode) ? triviaSnapshot(mode).year : undefined;
+  const year = mode === 'night' ? NIGHT_YEAR : isTrivia(mode) && mode !== 'wars' ? triviaSnapshot(mode).year : undefined;
   const current = MAP_MODES.find((m) => m.id === mode) ?? MAP_MODES[0];
   // The category whose list is up, if any: a picked layer or a press anywhere else puts it away
   const [open, setOpen] = useState<LayerCategoryId | null>(null);
@@ -421,7 +423,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
   /** One layer's Total / Per capita / % of GDP switch. All three always, so two of them line up when comparing */
   const amounts = (slot: 0 | 1, id: MapMode['id'], on: View) => (
     <div className="amount-switch" role="radiogroup" aria-label={`${MAP_MODES.find((m) => m.id === id)!.label} shown as`}>
-      {VIEWS.map(([v, label]) => (
+      {(id === 'wars' ? WAR_SWITCH : VIEWS).map(([v, label]) => (
         <button key={v} role="radio" aria-checked={on === v} disabled={!viewsOf(id).includes(v)} onClick={() => view.set(slot, v)}>{label}</button>
       ))}
     </div>
@@ -485,6 +487,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
       {mode === 'stars' && <StarsLegend />}
+      {mode === 'wars' && <p className="legend-note">Wars between states since 1816 with about 1,000 or more killed in battle. Civil and colonial wars are not counted.</p>}
       {mode === 'climate' && <ClimateLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
