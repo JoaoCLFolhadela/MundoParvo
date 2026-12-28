@@ -19,7 +19,7 @@ export const THING_IDS = [
 ];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
-  ...['sun', 'earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
+  ...['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
   'iss:modules', 'iss:partners', 'iss:inside', 'perseverance:instruments', 'perseverance:journey',
   ...['hubble', 'webb', 'voyager', 'juno'].map((c) => `${c}:journey`),
 ];

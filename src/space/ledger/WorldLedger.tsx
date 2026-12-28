@@ -22,18 +22,21 @@ const TABS: { id: TabId; label: string; icon: string }[] = [
 ];
 
 /** What you would weigh, and how old you would be, over there */
-function You({ id }: { id: string }) {
+function You({ id, gravity }: { id: string; gravity?: number }) {
   const [kg, setKg] = useState('70');
   const [age, setAge] = useState('30');
-  const f = FIGURES.find((p) => p.id === id)!;
+  // A moon has no year of its own round the Sun to count an age by
+  const f = FIGURES.find((p) => p.id === id);
   const earth = FIGURES.find((p) => p.id === 'earth')!;
   const round = (v: number) => (Number.isFinite(v) && v > 0 ? Number(v.toFixed(v < 10 ? 1 : 0)).toLocaleString('en-GB') : '–');
   return (
     <div className="sl-you">
       <label>Your weight <span><input inputMode="numeric" value={kg} onChange={(e) => setKg(e.target.value)} /> kg</span></label>
-      <p>feels like <b>{round(Number(kg) * f.gravity)} kg</b></p>
-      <label>Your age <span><input inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} /> years</span></label>
-      <p>is <b>{round((Number(age) * earth.year) / f.year)} years</b> there</p>
+      <p>feels like <b>{round(Number(kg) * (f?.gravity ?? gravity!))} kg</b></p>
+      {f && <>
+        <label>Your age <span><input inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} /> years</span></label>
+        <p>is <b>{round((Number(age) * earth.year) / f.year)} years</b> there</p>
+      </>}
     </div>
   );
 }
@@ -134,7 +137,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
                     <section className="sl-block">
                       <h3>Living there</h3>
                       {/* Weight and age over there: on the Earth they are only your own */}
-                      {world.id !== 'earth' && <You id={world.id} />}
+                      {world.id !== 'earth' && <You id={world.id} gravity={world.gravity} />}
                       <p className="sl-small">{world.unprotected}</p>
                     </section>
                   )}
