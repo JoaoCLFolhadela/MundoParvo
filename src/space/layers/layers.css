@@ -30,7 +30,7 @@
 @media (pointer: coarse) { .space-hold { display: block; } }
 
 /* Whose satellites: a legend that can be dragged elsewhere, and folded to its title */
-.space-key { position: absolute; right: 16px; top: 16px; width: 270px; padding: 6px 8px 8px; font-family: var(--body); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 8px; pointer-events: auto; -webkit-touch-callout: none; }
+.space-key { display: flex; flex-direction: column; max-height: calc(100% - 100px); position: absolute; right: 16px; top: 16px; width: 270px; padding: 6px 8px 8px; font-family: var(--body); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 8px; pointer-events: auto; -webkit-touch-callout: none; }
 .space-key[data-floats] { cursor: grab; touch-action: none; }
 .space-key[data-floats][data-dragging] { cursor: grabbing; }
 .space-key[data-min] { width: auto; min-width: 180px; }
@@ -38,7 +38,9 @@
 .space-key .key-grip button { color: var(--sp-soft); }
 .space-key h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 2px 0 0; padding-left: 0.4rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.06em; }
 .space-key .key-min { color: var(--sp-cyan); }
-.space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; margin-top: 4px; }
+/* Appears once something is picked; the title takes what room is left */
+.space-key .space-all { margin-left: auto; padding: 0 6px; font-size: 0.82rem; color: var(--sp-cyan); background: none; border: 1px solid var(--sp-line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; margin-top: 4px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #2f5ea8 transparent; }
 .space-fleets button { display: flex; align-items: center; gap: 0.45rem; min-height: 30px; padding: 0 0.4rem; font-size: 0.92rem; line-height: 1.1; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
 .space-fleets button[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-fleets i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
@@ -78,14 +80,16 @@
   .space-layers-ui.with-menu .space-months, .space-layers-ui:has(.space-card) .space-months, .space-layers-ui.busy .space-months { visibility: hidden; }
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
   /* A finger drags nothing here: the legend keeps the corner under the top */
-  .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); overflow-y: auto; }
+  .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); }
+  /* Small enough to leave the Earth in sight: the half row says there is more */
+  .space-fleets { max-height: 170px; }
   .space-layers-ui.with-menu .space-key, .space-layers-ui:has(.space-card) .space-key, .space-layers-ui.busy .space-key { visibility: hidden; }
 }
 /* A phone on its side: less height for the list */
 @media (max-height: 510px) {
   .space-list { max-height: calc(100vh - 190px); }
   .space-months { left: auto; right: 12px; bottom: 76px; width: 270px; transform: none; }
-  .space-key { top: 12px; max-height: calc(100% - 100px); overflow-y: auto; }
+  .space-key { top: 12px; }
   .space-layers-ui:has(.space-card) .space-key { visibility: hidden; }
   .space-ui.with-menu .space-card { display: none; }
 }
