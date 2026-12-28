@@ -10,7 +10,7 @@ import raw from './trivia.json';
  */
 export type TriviaKey =
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
-  | 'beer' | 'cider' | 'wine' | 'spirits' | 'coffee' | 'tea' | 'milk' | 'juice' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
+  | 'beer' | 'wine' | 'spirits' | 'coffee' | 'tea' | 'milk' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
 export type Confidence = 'official' | 'computed' | 'estimate';
 
 interface Snapshot {
@@ -50,13 +50,11 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   nfl: { label: 'Super Bowl wins', unit: 'count', perCapitaLabel: 'Super Bowl wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   olympics: { label: 'Olympic medals', unit: 'count', perCapitaLabel: 'Olympic medals per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   beer: { label: 'Beer drunk per year', unit: 'litres', perCapitaLabel: 'Beer drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
-  cider: { label: 'Cider drunk per year', unit: 'litres', perCapitaLabel: 'Cider drunk per capita, per year', perCapitaUnit: 'litresFine', absentIsNone: false, storedPerPerson: true },
   wine: { label: 'Wine drunk per year', unit: 'litres', perCapitaLabel: 'Wine drunk per adult, per year', perCapitaUnit: 'litresPerAdult', absentIsNone: false, storedPerPerson: true },
   spirits: { label: 'Alcohol drunk as spirits per year', unit: 'litres', perCapitaLabel: 'Alcohol from spirits per adult, per year', perCapitaUnit: 'alcoholPerAdult', absentIsNone: false, storedPerPerson: true },
   coffee: { label: 'Coffee drunk per year', unit: 'tonnes', perCapitaLabel: 'Coffee drunk per capita, per year', perCapitaUnit: 'kgFine', absentIsNone: false, storedPerPerson: true },
   tea: { label: 'Tea drunk per year', unit: 'tonnes', perCapitaLabel: 'Tea drunk per capita, per year', perCapitaUnit: 'kgFine', absentIsNone: false, storedPerPerson: true },
-  milk: { label: 'Milk drunk per year', unit: 'tonnes', perCapitaLabel: 'Milk drunk per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
-  juice: { label: 'Fruit juice drunk per year', unit: 'litres', perCapitaLabel: 'Fruit juice drunk per capita, per year', perCapitaUnit: 'litresPerPerson', absentIsNone: false, storedPerPerson: true },
+  milk: { label: 'Milk and dairy per year', unit: 'tonnes', perCapitaLabel: 'Milk and dairy per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   sheep: { label: 'Sheep', unit: 'count', perCapitaLabel: 'Sheep per capita', perCapitaUnit: 'perPerson', perPeople: 1, absentIsNone: false },
   mcdonalds: { label: "McDonald's restaurants", unit: 'count', perCapitaLabel: "McDonald's per million people", perCapitaUnit: 'perMillion', absentIsNone: true },
   timezones: { label: 'Time zone count', unit: 'count', absentIsNone: false },
