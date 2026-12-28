@@ -93,6 +93,21 @@ const HAND = {
     note: 'No survey rates Somalia, whose seats are shared by clan and not by party. The President is placed from his form of rule and economic policy.',
     parties: { Hassan: [6, 6.5, null, 'https://en.wikipedia.org/wiki/Hassan_Sheikh_Mohamud'] },
   },
+  PRK: {
+    // Our estimate: one-party dynastic rule; a state-owned, planned economy
+    note: 'No survey rates North Korea, where no opposition is allowed. The ruling party is placed from its form of rule and economic policy.',
+    parties: { WPK: [0.5, 10, null, 'https://en.wikipedia.org/wiki/Workers%27_Party_of_Korea'] },
+  },
+  HTI: {
+    // Our estimate: an unelected interim cabinet run by a business leader; security first, reliant on foreign support
+    note: 'No survey rates Haiti, which has had no parliament since 2020. The interim Prime Minister is placed from his form of rule and economic policy.',
+    parties: { 'Fils-Aimé': [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Alix_Didier_Fils-Aim%C3%A9'] },
+  },
+  MDG: {
+    // Our estimate: a president brought to power by the army; a mixed economy still tied to foreign lenders
+    note: 'No survey rates Madagascar’s loose alliances. The President is placed from his form of rule and economic policy.',
+    parties: { Randrianirina: [4.5, 7, null, 'https://en.wikipedia.org/wiki/Michael_Randrianirina'] },
+  },
 };
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
@@ -282,6 +297,58 @@ const JUDGED = {
     PPH: [5, 4, null, 'https://en.wikipedia.org/wiki/Hagamos_Party'],
     PEN: [5, 4, null, 'https://en.wikipedia.org/wiki/National_Encounter_Party'],
     PPS: [3, 3, null, 'https://en.wikipedia.org/wiki/Party_for_a_Country_of_Solidarity'],
+  },
+  KHM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CPP: [6, 8, null, 'https://en.wikipedia.org/wiki/Cambodian_People%27s_Party'],
+    FUNCINPEC: [6, 7, null, 'https://en.wikipedia.org/wiki/FUNCINPEC'],
+    CP: [5, 4, null, 'https://en.wikipedia.org/wiki/Candlelight_Party'],
+    NPP: [5, 4.5, null, 'https://en.wikipedia.org/wiki/Nation_Power_Party'],
+  },
+  MNG: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    MPP: [4.5, 6, null, 'https://en.wikipedia.org/wiki/Mongolian_People%27s_Party'],
+    HUN: [5.5, 4, null, 'https://en.wikipedia.org/wiki/HUN_Party'],
+    NC: [5, 4, null, 'https://en.wikipedia.org/wiki/National_Coalition_(Mongolia)'],
+    CWGP: [4, 3, null, 'https://en.wikipedia.org/wiki/Civil_Will%E2%80%93Green_Party'],
+    DP: [6.5, 5, null, 'https://en.wikipedia.org/wiki/Democratic_Party_(Mongolia)'],
+  },
+  HND: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    LIBRE: [2.5, 4.5, null, 'https://en.wikipedia.org/wiki/Liberty_and_Refoundation'],
+    PINU: [4, 4.5, null, 'https://en.wikipedia.org/wiki/Innovation_and_Unity_Party'],
+    PL: [5.5, 5.5, null, 'https://en.wikipedia.org/wiki/Liberal_Party_of_Honduras'],
+    DC: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Christian_Democratic_Party_of_Honduras'],
+    PN: [7, 7.5, null, 'https://en.wikipedia.org/wiki/National_Party_of_Honduras'],
+  },
+  NIC: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    FSLN: [3, 9, null, 'https://en.wikipedia.org/wiki/Sandinista_National_Liberation_Front'],
+    PLI: [6, 5, null, 'https://en.wikipedia.org/wiki/Independent_Liberal_Party_(Nicaragua)'],
+    APRE: [5, 6, null, 'https://en.wikipedia.org/wiki/Alliance_for_the_Republic_(Nicaragua)'],
+    PLC: [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Constitutionalist_Liberal_Party'],
+    ALN: [6.5, 6, null, 'https://en.wikipedia.org/wiki/Nicaraguan_Liberal_Alliance'],
+  },
+  MWI: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    MCP: [5, 6, null, 'https://en.wikipedia.org/wiki/Malawi_Congress_Party'],
+    DPP: [4.5, 6, null, 'https://en.wikipedia.org/wiki/Democratic_Progressive_Party_(Malawi)'],
+    UDF: [6, 5.5, null, 'https://en.wikipedia.org/wiki/United_Democratic_Front_(Malawi)'],
+    UTM: [5.5, 4.5, null, 'https://en.wikipedia.org/wiki/United_Transformation_Movement'],
+    PP: [4.5, 5, null, 'https://en.wikipedia.org/wiki/People%27s_Party_(Malawi)'],
+    AFORD: [5, 5, null, 'https://en.wikipedia.org/wiki/Alliance_for_Democracy_(Malawi)'],
+  },
+  GIN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    GMD: [5, 8, null, 'https://en.wikipedia.org/wiki/Generation_for_Modernity_and_Development'],
+  },
+  BEN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    'UP-R': [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Progressive_Union_for_Renewal'],
+    BR: [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Republican_Bloc_(Benin)'],
+    MOELE: [6, 6, null, 'https://en.wikipedia.org/wiki/Movement_of_Committed_Elites'],
+    LD: [4.5, 5, null, 'https://en.wikipedia.org/wiki/The_Democrats_(Benin)'],
+    FCBE: [5.5, 5.5, null, 'https://en.wikipedia.org/wiki/Cowry_Forces_for_an_Emerging_Benin'],
   },
 };
 
