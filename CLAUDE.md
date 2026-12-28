@@ -12,7 +12,7 @@ Read this before opening source files, then open only what your task needs. Vite
 
 **World ranks**: only the 200 in `data/counted.ts` (195 states + Taiwan, Kosovo, Hong Kong, Greenland, Puerto Rico) get ledgers, ranks, a place in an "of N" and count for badges. Settings can leave microstates out (`data/tiny.ts`, `hooks/useUncounted.ts`). Anything that works out a rank takes that set.
 
-**Search and links**: `components/CountrySearch.tsx` (top bar) matches names from `data/nations.ts` (every land on the map, charted or not). A pick reaches `WorldMap` as `find` and acts like a press on that country. The camera (`flyTo`) frames the mainland when the rest is small. `hooks/useCountryLink.ts` keeps the address in step with the open ledger and tab (`#/portugal/economy`); `ShareButton.tsx` sends it.
+**Search and links**: `components/CountrySearch.tsx` (top bar) matches names from `data/nations.ts` (every land on the map, charted or not). A pick reaches `WorldMap` as `find` and acts like a press on that country (the box itself is `SearchBox.tsx`, shared with space's own search). The camera (`flyTo`) frames the mainland when the rest is small. `hooks/useCountryLink.ts` keeps the address in step with the open ledger and tab (`#/portugal/economy`); `ShareButton.tsx` sends it.
 
 ## Space (`src/space/`)
 
