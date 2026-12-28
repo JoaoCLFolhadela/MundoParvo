@@ -10,8 +10,6 @@ import mbege from './drinks/mbege.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Tanzania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (East Africa group)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
-const OWN: Source = { name: 'Geert Hofstede, dimension data matrix (Tanzania)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
-const GROUP = 'Shared score for East Africa.';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -56,12 +54,6 @@ history: [
 behaviour: {
 source: HOF,
 dimensions: [
-{ id: 'powerDistance', name: 'Power distance', score: 64, low: 'Flat, equal', high: 'Hierarchical', note: GROUP, example: 'Younger people greet elders with the respectful “shikamoo”.' },
-{ id: 'individualism', name: 'Individualism', score: 27, low: 'Group & family first', high: 'Self first', note: GROUP, example: 'Relatives and neighbours pool money for weddings and funerals.' },
-{ id: 'achievement', name: 'Achievement drive', score: 41, low: 'Consensus, quality of life', high: 'Competition, success', note: GROUP, example: 'Getting along often matters more than standing out.' },
-{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 52, low: 'Relaxed with risk', high: 'Needs rules & security', note: GROUP, example: 'Plans stay flexible, while custom gives a steady guide.' },
-{ id: 'longTerm', name: 'Long-term orientation', score: 34, low: 'Tradition, quick results', high: 'Pragmatic, saves', source: OWN, example: 'Custom matters and pressing needs often come first.' },
-{ id: 'indulgence', name: 'Indulgence', score: 38, low: 'Restrained', high: 'Enjoys life freely', source: OWN, example: 'Enjoyment is balanced by duty and religious restraint.' },
 { id: 'trust', name: 'Trust in strangers', score: 8, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2004', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'Few say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [

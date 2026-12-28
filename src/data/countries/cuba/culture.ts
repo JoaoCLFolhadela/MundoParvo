@@ -39,13 +39,6 @@ export const culture: Culture = { customs: { title: "Customs", stats: [
 { year: "2019", event: "A new constitution keeps one-party rule and allows private property." },
 { year: "2026", event: "Oil supplies are cut off under United States pressure, and blackouts spread." },
 ], behaviour: { source: { name: "The Culture Factor (Hofstede), country comparison", url: "https://www.theculturefactor.com/country-comparison-tool" }, dimensions: [
-{ id: "powerDistance", name: "Power distance", score: 65, low: "Flat, equal", high: "Hierarchical", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "Big decisions tend to come from the top." },
-{ id: "individualism", name: "Individualism", score: 30, low: "Group & family first", high: "Self first", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "Family and neighbours swap goods and favours." },
-{ id: "achievement", name: "Achievement drive", score: 65, low: "Consensus, quality of life", high: "Competition, success", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "Pride in success at sport, medicine and the arts." },
-{ id: "uncertainty", name: "Uncertainty avoidance", score: 45, low: "Relaxed with risk", high: "Needs rules & security", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "People improvise to get round shortages." },
-{ id: "longTerm", name: "Long-term orientation", score: 13, low: "Tradition, quick results", high: "Pragmatic, saves", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "Daily needs come before distant plans." },
-{ id: "indulgence", name: "Indulgence", score: 54, low: "Restrained", high: "Enjoys life freely", note: "Not measured for Cuba; this is the score of the neighbouring Dominican Republic.", example: "Music and company are enjoyed even in hard times." },
-{ id: "trust", name: "Trust in strangers", score: 25, low: "Careful with strangers", high: "Most people can be trusted", note: "No survey covers Cuba; this is the neighbouring Dominican Republic’s share who say most people can be trusted (25.2%, Integrated Values Surveys).", example: "Trust rests on family, friends and the block.", year: "1998", source: { name: "Our World in Data, Trust in others (Dominican Republic)", url: "https://ourworldindata.org/grapher/self-reported-trust-attitudes" } },
 ], traits: [
 { title: "Resolver", text: "The knack of finding a way to get what is needed." },
 { title: "Warmth", text: "Greetings are close and talk is lively." },

@@ -54,12 +54,6 @@ history: [
 behaviour: {
 source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' },
 dimensions: [
-{ id: 'powerDistance', name: 'Power distance', score: 74, low: 'Flat, equal', high: 'Hierarchical', example: "Seniority and official authority are respected." },
-{ id: 'individualism', name: 'Individualism', score: 20, low: 'Group & family first', high: 'Self first', example: "Family and group duties come before personal wishes." },
-{ id: 'achievement', name: 'Achievement drive', score: 48, low: 'Consensus, quality of life', high: 'Competition, success', example: "Success matters, but open boasting is avoided." },
-{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 8, low: 'Relaxed with risk', high: 'Needs rules & security', example: "Among the lowest scores anywhere: change is taken in stride." },
-{ id: 'longTerm', name: 'Long-term orientation', score: 72, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: "Saving and planning far ahead are normal." },
-{ id: 'indulgence', name: 'Indulgence', score: 46, low: 'Restrained', high: 'Enjoys life freely', example: "Leisure is balanced against duty." },
 { id: 'trust', name: 'Trust in strangers', score: 34, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2022', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'About one in three say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [

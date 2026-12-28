@@ -54,12 +54,6 @@ history: [
 behaviour: {
 source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' },
 dimensions: [
-{ id: 'powerDistance', name: 'Power distance', score: 95, low: 'Flat, equal', high: 'Hierarchical', example: 'Age, rank and title command respect.' },
-{ id: 'individualism', name: 'Individualism', score: 30, low: 'Group & family first', high: 'Self first', example: 'Family and tribe are the first source of help.' },
-{ id: 'achievement', name: 'Achievement drive', score: 70, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Success and standing matter a good deal.' },
-{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 85, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Custom and clear rules give security.' },
-{ id: 'longTerm', name: 'Long-term orientation', score: 25, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: 'Tradition carries great weight.' },
-{ id: 'indulgence', name: 'Indulgence', score: 17, low: 'Restrained', high: 'Enjoys life freely', example: 'Restraint and duty come before pleasure.' },
 { id: 'trust', name: 'Trust in strangers', score: 11, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2022', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'Few say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [
