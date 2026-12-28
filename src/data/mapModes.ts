@@ -1,4 +1,5 @@
 import { latest, latestValues, LOWER_IS_BETTER, type IndicatorData, type IndicatorKey } from './indicators';
+import { COUNTED } from './counted';
 import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
 import type { SocietyKey } from './society';
 
@@ -206,7 +207,7 @@ export function glance(data: IndicatorData, key: string, iso3: string, uncounted
   let of = 0;
   // Every country's latest figure, as in the ledger's rank
   const all = trivia
-    ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q ? [{ iso, v: q[1] }] : []; })
+    ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q && COUNTED.has(iso) ? [{ iso, v: q[1] }] : []; })
     // A layer made from two series (CO2 in all, spending per capita) is not among the data's own
     : latestValues({ ...data, indicators: { ...data.indicators, [key]: ind } }, key);
   for (const { iso, v } of all) {
@@ -217,6 +218,6 @@ export function glance(data: IndicatorData, key: string, iso3: string, uncounted
     if (LOWER_IS_BETTER.has(key) ? v < p[1] : v > p[1]) higher++;
   }
   // A series held only for Europe has no world rank
-  const rank = ind.europeOnly || uncounted.has(iso3) || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
+  const rank = ind.europeOnly || !COUNTED.has(iso3) || uncounted.has(iso3) || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
   return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank };
 }

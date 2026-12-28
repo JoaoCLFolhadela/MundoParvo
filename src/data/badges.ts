@@ -3,6 +3,7 @@ import { LANDMARKS, pinKey } from './landmarks';
 import { PILGRIMAGES } from './pilgrimages';
 import { POINTS, standing, TABS_PER_COUNTRY, type Progress } from './ranks';
 import { THING_IDS, VIEWS, WORLD_IDS } from './spaceFinds';
+import { COUNTED } from './counted';
 
 /**
  * Badges mark discoveries. They give no Sapientia of their own: each shows what the discoveries it counts
@@ -15,8 +16,8 @@ export type BadgeGroup = 'earth' | 'mind' | 'space';
 
 export const BADGE_GROUPS: [BadgeGroup, string][] = [['earth', 'Terra'], ['mind', 'Ingenium'], ['space', 'Astra']];
 
-/** The countries there are in the world. The two country badges are measured against this, not against those charted so far */
-const WORLD_COUNTRIES = 195;
+/** The places that count (counted.ts). The two country badges are measured against them all, not those charted so far */
+const WORLD_COUNTRIES = COUNTED.size;
 
 /** Every set of pins on the map. Reactors and space incidents are not sets of pins there */
 const MAP_PINS = [...LANDMARKS.map(pinKey), ...PILGRIMAGES.map((r) => `road:${r.name}`), ...CONFLICTS.map((c) => `war:${c.name}`)];
