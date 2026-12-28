@@ -28,7 +28,7 @@ ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, sour
 dishes: [
 { course: 'starter', name: 'Rolex', detail: 'A chapati rolled around an omelette with tomato and cabbage, the favourite street snack.', image: rolex, imageCredit: 'Roxanne.heston, CC0' },
 { course: 'main', name: 'Luwombo', detail: 'Chicken, beef or groundnut stew steamed in banana leaves, a royal dish of Buganda served with matoke.', image: luwombo, imageCredit: 'Namuganyi, CC BY-SA 4.0' },
-{ course: 'dessert', name: 'Kabalagala', detail: 'Small fried pancakes of sweet banana and cassava flour.', image: kabalagala, imageCredit: 'Alvinategyeka, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Kabalagala', detail: 'Small fried pancakes of sweet banana and cassava flour.', image: kabalagala, imageCredit: '' },
 ],
 drinks: [
 { name: 'Waragi', kind: 'Spirit', detail: 'A local gin, made both in distilleries and in village stills.', image: waragi, imageCredit: 'Iwoelbern, Public domain' },

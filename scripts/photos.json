@@ -4145,12 +4145,6 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Garden_of_Babur_By_Dani.jpg"
  },
- "src/data/countries/afghanistan/dress/gand.jpg": {
-  "file": "File:Rug shopping in Nangarhar.jpg",
-  "author": "Todd Huffman",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rug_shopping_in_Nangarhar.jpg"
- },
  "src/data/countries/afghanistan/dishes/bolani.jpg": {
   "file": "File:Bolani.jpg",
   "author": "Tunshi",
@@ -4234,12 +4228,6 @@
   "author": "Melchior2006",
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cholita2013.jpg"
- },
- "src/data/countries/bolivia/dress/chapaca.jpg": {
-  "file": "File:La Ciudad de Tarija, Bolivia.jpg",
-  "author": "Parallelepiped09",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:La_Ciudad_de_Tarija,_Bolivia.jpg"
  },
  "src/data/countries/bolivia/dishes/saltena.jpg": {
   "file": "File:Salteñas de Bolivia.jpg",
@@ -4337,12 +4325,6 @@
   "licence": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:BOOK_OF_CONDOLENCE_(52364883717)_(cropped).jpg"
  },
- "src/data/countries/costa-rica/dishes/patacones.jpg": {
-  "file": "File:Buenos Aires - Manifestación contra el Corralito - 20020206-10m.JPG",
-  "author": "Taken by the uploader, w:es:Usuario:Barcex",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Manifestaci%C3%B3n_contra_el_Corralito_-_20020206-10m.JPG"
- },
  "src/data/countries/costa-rica/dishes/casado.jpg": {
   "file": "File:Casado Tico.jpg",
   "author": "Richie Diesterheft from Chicago, IL, USA",
@@ -4366,18 +4348,6 @@
   "author": "Mappa Stellae",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Aguapanela-Colombiana-3-2.jpg"
- },
- "src/data/countries/costa-rica/dress/campesina.jpg": {
-  "file": "File:Stone sphere.jpg",
-  "author": "WAvegetarian at English Wikipedia",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Stone_sphere.jpg"
- },
- "src/data/countries/costa-rica/dress/limon.jpg": {
-  "file": "File:Limón - Panoramic view from Downtown Limón.jpg",
-  "author": "AndSalx95",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lim%C3%B3n_-_Panoramic_view_from_Downtown_Lim%C3%B3n.jpg"
  },
  "src/data/countries/costa-rica/heritage/amistad.jpg": {
   "file": "File:Cloud forest panama 1.jpg",
@@ -4462,12 +4432,6 @@
   "author": "Yves Picq http://veton.picq.fr",
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Guatemala_todos_santos_2981a.jpg"
- },
- "src/data/countries/guatemala/dress/tocoyal.jpg": {
-  "file": "File:Volcan-San-Pedro-Panorama.JPG",
-  "author": "Bjørn Christian Tørrissen",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Volcan-San-Pedro-Panorama.JPG"
  },
  "src/data/countries/guatemala/heritage/tikal.jpg": {
   "file": "File:Tikal Temple II, 2022 02.jpg",
@@ -4697,18 +4661,6 @@
   "licence": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Mamadou_Tandja_2005.jpg"
  },
- "src/data/countries/senegal/dress/ndockette.jpg": {
-  "file": "File:Richard W. Nelson at lamidat of Marou.JPG",
-  "author": "Unknown author",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Richard_W._Nelson_at_lamidat_of_Marou.JPG"
- },
- "src/data/countries/senegal/dress/bayefall.jpg": {
-  "file": "File:Djiby Fall (cropped).jpg",
-  "author": "Hayden Schiff",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Djiby_Fall_(cropped).jpg"
- },
  "src/data/countries/senegal/heritage/goree.jpg": {
   "file": "File:Ile-de-goree.jpg",
   "author": "Gregor Rom",
@@ -4745,12 +4697,6 @@
   "licence": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ahmadou_Al_Aminou_Lo_in_February_2020.jpg"
  },
- "src/data/countries/sudan/dishes/salataaswad.jpg": {
-  "file": "File:Tepelná úprava jídla (Súdán) 001.jpg",
-  "author": "Dominik HES",
-  "licence": "CC BY-SA 3.0 cz",
-  "page": "https://commons.wikimedia.org/wiki/File:Tepeln%C3%A1_%C3%BAprava_j%C3%ADdla_(S%C3%BAd%C3%A1n)_001.jpg"
- },
  "src/data/countries/sudan/dishes/kisra.jpg": {
   "file": "File:Kisra maker.jpeg",
   "author": "Mohamed Elfatih Hamadien",
@@ -4775,23 +4721,11 @@
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9.jpg"
  },
- "src/data/countries/sudan/drinks/hilumur.jpg": {
-  "file": "File:Tepelná úprava jídla (Súdán) 001.jpg",
-  "author": "Dominik HES",
-  "licence": "CC BY-SA 3.0 cz",
-  "page": "https://commons.wikimedia.org/wiki/File:Tepeln%C3%A1_%C3%BAprava_j%C3%ADdla_(S%C3%BAd%C3%A1n)_001.jpg"
- },
  "src/data/countries/sudan/dress/jalabiya.jpg": {
   "file": "File:Egyptian galabeya.jpg",
   "author": "عبدالرحمن",
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Egyptian_galabeya.jpg"
- },
- "src/data/countries/sudan/dress/toub.jpg": {
-  "file": "File:Dishdasha.jpg",
-  "author": "Mary Paulose from Muscat, Oman",
-  "licence": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dishdasha.jpg"
  },
  "src/data/countries/sudan/dress/beja.jpg": {
   "file": "File:البجا.jpg",
@@ -4852,12 +4786,6 @@
   "author": "Namuganyi",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Luwombo.JPG"
- },
- "src/data/countries/uganda/dishes/kabalagala.jpg": {
-  "file": "File:Kabalagala slum.jpg",
-  "author": "Alvinategyeka",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Kabalagala_slum.jpg"
  },
  "src/data/countries/uganda/drinks/waragi.jpg": {
   "file": "File:Waragi small.jpg",

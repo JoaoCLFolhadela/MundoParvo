@@ -24,7 +24,7 @@ gastronomy: {
 about: 'Home cooking built on rice, beans, plantain, maize and fresh fruit, mild rather than spicy.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Patacones', detail: 'Green plantain rounds, fried, flattened and fried again, often with bean dip.', image: patacones, imageCredit: 'Taken by the uploader, w:es:Usuario:Barcex, CC BY-SA 3.0' },
+{ course: 'starter', name: 'Patacones', detail: 'Green plantain rounds, fried, flattened and fried again, often with bean dip.', image: patacones, imageCredit: '' },
 { course: 'main', name: 'Casado', detail: 'A full plate of rice, beans, plantain, salad and meat or fish.', image: casado, imageCredit: 'Richie Diesterheft from Chicago, IL, USA, CC BY 2.0' },
 { course: 'dessert', name: 'Tres leches', detail: 'Sponge cake soaked in three kinds of milk.', image: tresleches, imageCredit: '@joefoodie, CC BY 2.0' },
 ],
