@@ -102,7 +102,7 @@ export const economy: StatSection[] = [
     intro: 'How much of the economy the biggest firms account for. Sales and bank income are not value added, and most are earned abroad.',
     bars: [
       {
-        title: 'Who makes the business economy', year: '2023', confidence: 'computed', source: GOV_DATA,
+        title: 'Who makes the business economy', measure: 'by jobs', year: '2023', confidence: 'computed', source: GOV_DATA,
         note: 'Share of all jobs, not of value added: the 19 firms with 250 or more jobs had 14,790.',
         segments: [
           { label: 'Large (250+ jobs)', value: 33, color: '#8c3b2e' },

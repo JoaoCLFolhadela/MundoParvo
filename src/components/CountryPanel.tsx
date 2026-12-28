@@ -102,7 +102,11 @@ function Fold({ title, count, children }: { title: string; count?: number; child
 
 /** Tiles show the gist of a long value ("Portuguese; Mirandese (…)" → "Portuguese"); the rest is in the detail. */
 const brief = (v: string) => (v.length > 22 ? v.split(/[;(]/)[0].trim() || v : v);
-const sectionCount = (s: StatSection) => (s.stats?.length ?? 0) + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
+/** The rows worth drawing: not "Large firms" when a bar below already shows that share (its note stays in Sources). */
+const shownStats = (s: StatSection) => (s.stats ?? []).filter((st) => st.label !== 'Large firms' || !s.bars?.some((b) =>
+  b.segments.some((g) => g.label.startsWith('Large') && Math.abs(g.value - parseFloat(st.value)) <= 0.5)));
+
+const sectionCount = (s: StatSection) => shownStats(s).length + (s.items?.length ?? 0) + (s.bars?.length ?? 0);
 
 /** A split with no sourced figures stays hidden (its note is still in the Sources view). */
 const withFigures = (bars: ShareBar[] = []) => bars.filter((b) => b.segments.length > 0);
@@ -113,7 +117,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className="share" data-row={bar.title}>
-      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
+      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term>{bar.measure && `, ${bar.measure}`}</div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
@@ -122,7 +126,7 @@ function Bar({ bar }: { bar: ShareBar }) {
       <div className="share-legend">
         {bar.segments.map((s) => (
           <span key={s.label}>
-            <i style={{ background: s.color }} /> {s.label} <b>{s.value.toFixed(dp)}%</b>
+            <i style={{ background: s.color }} /> <Term text={!bar.measure && s.label.startsWith('Large') ? DEFINITIONS['Large firms'] : undefined}>{s.label}</Term> <b>{s.value.toFixed(dp)}%</b>
           </span>
         ))}
       </div>
@@ -343,7 +347,7 @@ function Section({ section }: { section: StatSection }) {
       )}
       {section.shareTitle && <h4 className="subhead">{section.shareTitle}</h4>}
       {/* Headline rows (ranked ones first) lead; breakdown bars and lists follow them */}
-      {section.stats?.filter((s) => hasFigure(iso3, s)).map((s) => <StatRow key={s.label} stat={s} />)}
+      {shownStats(section).filter((s) => hasFigure(iso3, s)).map((s) => <StatRow key={s.label} stat={s} />)}
       {withFigures(section.bars).filter((b) => !b.pie).map((b) => <Bar key={b.title} bar={b} />)}
       {section.items && (
         <ol className="roster">

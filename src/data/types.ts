@@ -27,6 +27,8 @@ export interface Stat {
 /** A proportional bar, e.g. "share of GVA" or "age structure". Values are percentages. */
 export interface ShareBar {
   title: string;
+  /** Said after the title when the split counts something other than what the title suggests */
+  measure?: 'by jobs' | 'by sales';
   year?: string;
   confidence: Confidence;
   source?: Source;

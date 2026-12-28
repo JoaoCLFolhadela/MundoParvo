@@ -185,7 +185,7 @@ export const economy: StatSection[] = [
       'How much of the economy the biggest firms account for. Revenue is not value added, so it can rival GDP. Energy traders and state utilities dominate the list.',
     bars: [
       {
-        title: 'Who makes the business economy',
+        title: 'Who makes the business economy', measure: 'by sales',
         year: '2022',
         confidence: 'computed',
         source: DERZHSTAT_SIZE,

@@ -176,7 +176,7 @@ export const economy: StatSection[] = [
         'How much of the economy the biggest firms account for. Sales are not value added, so they can rival GDP. Ranked by 2025 revenue among firms headquartered in the UK.',
       bars: [
         {
-          title: 'Who makes the business economy',
+          title: 'Who makes the business economy', measure: 'by sales',
           year: '2026',
           confidence: 'official',
           source: GOV_BPE_2026,
