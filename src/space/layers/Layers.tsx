@@ -6,7 +6,7 @@ import { drawAurora, drawShields, see, sunAbove, type View } from './fields';
 import { explorer } from '../../hooks/useExplorer';
 import { useHoverOpen } from '../../hooks/useHoverOpen';
 import { useFloating } from '../../hooks/useFloating';
-import { SpaceIcon, type SpaceIconId } from './icons';
+import { SpaceIcon } from './icons';
 import './layers.css';
 
 export interface LayerLook extends View {
@@ -51,7 +51,9 @@ const LOOKS: [Look, string, Info][] = [
 ];
 /** Each group is a seal on the dock, and the looks have one too */
 const LOOK = 'Look';
-const SEALS: Record<string, SpaceIconId> = { [LOOK]: 'look', 'In orbit': 'orbit', Unseen: 'unseen', Places: 'places' };
+const SEALS: Record<string, string> = { [LOOK]: 'look', 'In orbit': 'orbit', Unseen: 'unseen', Places: 'places' };
+/** Each seal, resting and open (lit), seals/<name>.webp */
+const SEAL_ART = import.meta.glob<string>('./seals/*.webp', { eager: true, import: 'default' });
 const DOCK = [LOOK, ...GROUPS.map(([title]) => title)];
 /** How long a finger rests on a row to read about it */
 const HOLD_MS = 450;
@@ -413,7 +415,11 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
                   const lit = GROUPS.find(([t]) => t === title)?.[1].filter(([id]) => on[id]).length ?? 0;
                   return (
                     <button key={title} aria-expanded={open === title} {...press(title)}>
-                      <span className="dock-seal"><SpaceIcon id={SEALS[title]} />{lit > 0 && <b>{lit}</b>}</span>
+                      <span className="dock-seal">
+                        <img src={SEAL_ART[`./seals/${SEALS[title]}.webp`]} alt="" draggable={false} />
+                        <img className="lit" src={SEAL_ART[`./seals/${SEALS[title]}-open.webp`]} alt="" draggable={false} />
+                        {lit > 0 && <b>{lit}</b>}
+                      </span>
                       <span>{title}</span>
                     </button>
                   );

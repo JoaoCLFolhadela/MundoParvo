@@ -1,13 +1,8 @@
 /*
- * Original line drawings for the menu around the Earth: one per seal and one per row.
+ * Original line drawings for the rows of the menu around the Earth (the seals are paintings, seals/).
  * Kept here rather than in components/LayerIcons so they load only on the way out.
  */
 const PATHS = {
-  // The seals
-  orbit: <><circle cx="12" cy="12" r="4.2" /><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)" /><circle cx="20.2" cy="7.3" r="1.7" fill="currentColor" stroke="none" /></>,
-  unseen: <><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" /><path d="M10.5 9C7 3.5 2.5 6.5 2.5 12s4.5 8.5 8 3M13.5 9C17 3.5 21.500 6.5 21.5 12s-4.500 8.500-8 3" /></>,
-  places: <><path d="M12 2.500c-3.600 0-6 2.700-6 6 0 4.200 6 10.500 6 10.500s6-6.300 6-10.500c0-3.300-2.400-6-6-6z" /><circle cx="12" cy="8.500" r="2.200" /><path d="M6 21.500c3.500 1 8.500 1 12 0" /></>,
-  look: <><circle cx="12" cy="12" r="9.500" /><path d="M12 2.500a9.500 9.500 0 0 1 0 19c3-2.500 4.500-5.800 4.500-9.500S15 5 12 2.500z" fill="currentColor" stroke="none" /></>,
   // In orbit
   sats: <><path d="M9.200 9.200l5.600 5.600M12 8l4 4-4 4-4-4z" /><path d="M2.500 6.500l4-4 3.500 3.500-4 4zM14 18l4-4 3.500 3.500-4 4zM4 20a5 5 0 0 0 5-1" /></>,
   junk: <><path d="M4 7l5-3 2 5-4 2zM14 4l6 2-4 4zM6 15l5 1-2 5-4-2zM15 13l5 3-3 4-4-3z" /></>,
