@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import feathers from './feathers.webp';
 import { loadFigure } from './icarusBody';
 import { makeIcarus } from './icarusScene';
+import { compose, play } from './score';
 import './icarus.css';
 
 /** How long the flash that hides the way back takes to clear, in milliseconds */
@@ -10,6 +11,7 @@ const CLEAR_MS = 1100;
 export function preload() {
   new Image().src = feathers;
   loadFigure().catch(() => {});
+  compose('icarus')?.catch(() => {});
 }
 
 /**
@@ -24,6 +26,12 @@ export default function Icarus({ lasts, onCover, onThrown, onOut }: { lasts: num
   useEffect(() => {
     to.current = { onCover, onThrown, onOut };
   });
+  const music = useRef<ReturnType<typeof play>>(null);
+  useEffect(() => {
+    const playing = (music.current = play('icarus', 0));
+    // The last chord is left to ring after the picture has gone
+    return () => playing.stop(2.5);
+  }, []);
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // A canvas of its own each time: one whose graphics were let go of can't be drawn on again
@@ -60,7 +68,7 @@ export default function Icarus({ lasts, onCover, onThrown, onOut }: { lasts: num
     return () => clearTimeout(wait);
   }, [thrown, lasts]);
   return (
-    <button type="button" className={`space-icarus${thrown ? ' thrown' : ''}`} style={{ '--lasts': `${lasts}ms` } as React.CSSProperties} onClick={() => setThrown(true)} autoFocus>
+    <button type="button" className={`space-icarus${thrown ? ' thrown' : ''}`} style={{ '--lasts': `${lasts}ms` } as React.CSSProperties} onClick={() => { if (!thrown) music.current?.seek(9.8); setThrown(true); }} autoFocus>
       <span ref={stage} className="icarus-stage" aria-hidden />
       <span className="icarus-words" role="status">Icarus tried this too.</span>
       <span className="icarus-flash" aria-hidden />

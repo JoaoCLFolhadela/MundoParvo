@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Sapientia } from '../components/Sapientia';
 import { WORDS } from './eclipseWords';
+import { setSound, soundWanted } from '../sound';
+import { compose, play } from './score';
 
 /*
  * The ending, for whoever zooms out past the oldest light: black, a silence, then the Eclipse. The Sun passes behind
@@ -25,6 +27,7 @@ const src = (name: string) => `${import.meta.env.BASE_URL}space/eclipse/${name}.
 /** Fetches the pictures on the way there, so that the ending never starts half drawn */
 export function preload() {
   for (const name of ['stars', 'ring', 'earth', 'lights', 'flare']) new Image().src = src(name);
+  compose('ending')?.catch(() => {});
 }
 
 interface Props {
@@ -39,6 +42,7 @@ interface Props {
 export default function Eclipse({ bonus, onBack, onHome }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
+  const [sound, setOn] = useState(soundWanted);
   const acts = useRef({ back: () => {}, tap: (_onEarth: boolean) => {} });
   const out = useRef({ onBack, onHome });
   useEffect(() => {
@@ -53,7 +57,12 @@ export default function Eclipse({ bonus, onBack, onHome }: Props) {
     let start = opened + SILENCE * 1000;
 
     let fit = 1;
-    const resize = () => { fit = fitOf(box.clientWidth, box.clientHeight); };
+    const resize = () => {
+      fit = fitOf(box.clientWidth, box.clientHeight);
+      // The words go under the Earth, wherever it lands
+      box.style.setProperty('--under', `${R * fit}px`);
+    };
+    const music = play('ending', calm ? DONE - 0.3 : -SILENCE);
     const sizes = new ResizeObserver(resize);
     sizes.observe(box);
     resize();
@@ -69,7 +78,11 @@ export default function Eclipse({ bonus, onBack, onHome }: Props) {
     let finished = false;
 
     const earthAt = (x: number, y: number) => Math.hypot(x - box.clientWidth / 2, y - box.clientHeight / 2) < Math.max(70, R * fit * 1.6);
-    const leave = (home: boolean) => { leaving ??= { home, since: performance.now() }; };
+    const leave = (home: boolean) => {
+      if (leaving) return;
+      leaving = { home, since: performance.now() };
+      music.stop(home ? 1.2 : 0.6);
+    };
     const zoom = (by: number, x: number, y: number) => {
       // The fingers that brought us here may still be moving
       if (leaving || performance.now() - opened < 900) return;
@@ -82,9 +95,15 @@ export default function Eclipse({ bonus, onBack, onHome }: Props) {
       back: () => leave(false),
       tap: (earth) => {
         const t = (performance.now() - start) / 1000;
-        if (t < DONE) start = performance.now() - DONE * 1000;
+        if (t < DONE) {
+          start = performance.now() - DONE * 1000;
+          music.seek(DONE - 0.3);
+        }
         // The Earth plays it again
-        else if (earth && !calm) start = performance.now();
+        else if (earth && !calm) {
+          start = performance.now();
+          music.seek(0);
+        }
       },
     };
 
@@ -171,6 +190,7 @@ export default function Eclipse({ bonus, onBack, onHome }: Props) {
     box.focus();
     return () => {
       cancelAnimationFrame(raf);
+      music.stop();
       sizes.disconnect();
       box.removeEventListener('wheel', wheel);
       box.removeEventListener('touchstart', touch);
@@ -211,11 +231,27 @@ export default function Eclipse({ bonus, onBack, onHome }: Props) {
       </div>
       <div data-part="dark" className="eclipse-dark" />
       {done && (
-        <p className="eclipse-hint">
-          {bonus > 0 && <b>+{bonus} <Sapientia /></b>}
-          Zoom into the Earth to go home
-        </p>
+        <div className="eclipse-after">
+          <p className="eclipse-edge">
+            You have reached the edge of space and time.
+            <span>Now look closer: there is a whole world still to discover.</span>
+          </p>
+          <p className="eclipse-hint">
+            {bonus > 0 && <b>+{bonus} <Sapientia /></b>}
+            Zoom into the Earth to go home
+          </p>
+        </div>
       )}
+      <button
+        type="button"
+        className="eclipse-sound"
+        aria-label="Sound"
+        aria-pressed={sound}
+        title={sound ? 'Sound off' : 'Sound on'}
+        onClick={(e) => { e.stopPropagation(); setSound(!sound); setOn(!sound); }}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden><path d="M2 6v4h2.5L8 13V3L4.5 6z" />{sound ? <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" /> : <path d="m11 6 4 4m0-4-4 4" />}</svg>
+      </button>
       <button type="button" className="eclipse-close" aria-label="Back to the oldest light" onClick={(e) => { e.stopPropagation(); acts.current.back(); }}>×</button>
     </div>,
     document.body,
