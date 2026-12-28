@@ -13,6 +13,15 @@ export interface Step {
   to: number;
 }
 
+/** Where each sits in the box it can be pressed by: [width, height] as shares of its size, and its size beside the others */
+export const SHAPES: Record<string, { box: [number, number]; size: number }> = {
+  balloon: { box: [0.62, 1], size: 1 },
+  sounding: { box: [0.6, 1], size: 0.95 },
+  wright: { box: [1, 0.5], size: 1.1 },
+  v2: { box: [0.34, 1], size: 1.1 },
+  saturn: { box: [0.3, 1], size: 1.35 },
+};
+
 const WORDS: Record<string, Omit<Step, 'id' | 'from' | 'to'>> = {
   balloon: {
     year: '1783', name: 'First crewed balloon', who: 'The Montgolfiers, France', fact: ['Time aloft', '25 minutes'],
@@ -36,5 +45,5 @@ const WORDS: Record<string, Omit<Step, 'id' | 'from' | 'to'>> = {
   },
 };
 
-/** One after another, from where the clouds clear to just short of the Earth, the next coming as one leaves */
-export const STEPS: Step[] = STEP_IDS.map((id, i) => ({ id, ...WORDS[id], from: 0.5 + i * 0.08, to: 0.62 + i * 0.08 }));
+/** One after another, from inside the clouds to just short of the Earth, the next coming as one leaves */
+export const STEPS: Step[] = STEP_IDS.map((id, i) => ({ id, ...WORDS[id], from: 0.4 + i * 0.09, to: 0.55 + i * 0.09 }));

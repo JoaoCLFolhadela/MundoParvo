@@ -1,7 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { explorer, useExplorer } from '../hooks/useExplorer';
-import { STEPS } from './ascent';
-import { Craft } from './Craft';
+import { SHAPES, STEPS } from './ascent';
+import type { Sky } from './ascent3d/stage';
 import './ascent.css';
 
 export interface AscentHandle {
@@ -18,24 +18,65 @@ interface Props {
   onOpen: (step: number | null) => void;
 }
 
+/** The three.js drawing is fetched only when it is needed */
+const stage3d = () => import('./ascent3d/stage');
+
+/** One craft on its card, to be turned by hand */
+function CraftView({ id }: { id: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let done = false;
+    let stop: (() => void) | undefined;
+    stage3d().then((m) => { if (!done && canvas.current) stop = m.makeViewer(canvas.current, id); }).catch(() => {});
+    return () => {
+      done = true;
+      stop?.();
+    };
+  }, [id]);
+  return <canvas ref={canvas} className="craft-view" aria-hidden="true" />;
+}
+
 /** The way to space: five craft that drift down past on the climb, and the card of whichever is pressed */
 export function Ascent({ ref, atEarth, open, onOpen }: Props) {
   const flyers = useRef<(HTMLButtonElement | null)[]>([]);
+  const skyAt = useRef<HTMLCanvasElement>(null);
+  const sky = useRef<Sky | null>(null);
+  // The one whose card is up is drawn there, not a second time behind it
+  const shown = useRef(open);
+  useEffect(() => { shown.current = open; }, [open]);
+  useEffect(() => {
+    let done = false;
+    stage3d().then((m) => { if (!done && skyAt.current) sky.current = m.makeSky(skyAt.current); }).catch(() => {});
+    return () => {
+      done = true;
+      sky.current?.dispose();
+      sky.current = null;
+    };
+  }, []);
   // Written straight to the page each frame: they move with every step of the zoom
   useImperativeHandle(ref, () => ({
-    fly: (t, w, h) => STEPS.forEach((s, i) => {
-      const el = flyers.current[i];
-      if (!el) return;
-      const u = (t - s.from) / (s.to - s.from);
-      const on = u > 0 && u < 1;
-      el.style.visibility = on ? 'visible' : 'hidden';
-      if (!on) return;
-      // Down past us as we climb, slowest in the middle of the screen. Left and right by turns, clear of the Earth
-      const v = 2 * u - 1;
-      const x = w * (i % 2 ? 0.74 : 0.26) + Math.sin(t * 40) * 4;
-      const y = h * (0.47 + 0.72 * (0.3 * v + 0.7 * v ** 3));
-      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -40%)`;
-    }),
+    fly: (t, w, h) => {
+      const base = Math.min(280, h * 0.34, w * 0.5);
+      const at = STEPS.map((s, i) => {
+        const el = flyers.current[i];
+        const u = (t - s.from) / (s.to - s.from);
+        const on = u > 0 && u < 1 && shown.current !== i;
+        if (el) el.style.visibility = on ? 'visible' : 'hidden';
+        if (!on) return null;
+        // Down past us as we climb, slowest in the middle of the screen. Left and right by turns, clear of the Earth
+        const v = 2 * u - 1;
+        const x = w * (i % 2 ? 0.74 : 0.26) + Math.sin(t * 40) * 4;
+        const y = h * (0.47 + 0.72 * (0.3 * v + 0.7 * v ** 3));
+        const { box, size } = SHAPES[s.id];
+        if (el) {
+          el.style.width = `${Math.max(64, base * size * box[0])}px`;
+          el.style.height = `${base * size * box[1]}px`;
+          el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+        }
+        return { x, y, size: base * size, u };
+      });
+      sky.current?.draw(t, w, h, at);
+    },
   }), []);
   const found = useExplorer().found;
   const read = (i: number) => found.includes(`step:${STEPS[i].id}`);
@@ -59,7 +100,7 @@ export function Ascent({ ref, atEarth, open, onOpen }: Props) {
     card = (
       <section className="space-card ascent-card" aria-label={step.name}>
         <button className="space-close" onClick={() => onOpen(null)} aria-label="Close">×</button>
-        <Craft id={step.id} />
+        <CraftView key={step.id} id={step.id} />
         <p className="ascent-year">{step.year} · {step.who}</p>
         <h2>{step.name}</h2>
         <p>{step.about}</p>
@@ -81,9 +122,9 @@ export function Ascent({ ref, atEarth, open, onOpen }: Props) {
   }
   return (
     <>
+      <canvas ref={skyAt} className="ascent-sky" aria-hidden="true" />
       {STEPS.map((s, i) => (
         <button key={s.id} ref={(el) => { flyers.current[i] = el; }} className={`ascent-craft${read(i) ? ' read' : ''}`} onClick={() => onOpen(i)}>
-          <Craft id={s.id} />
           <span><b>{s.year}</b> {s.name}</span>
         </button>
       ))}

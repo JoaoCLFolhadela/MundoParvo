@@ -1,10 +1,10 @@
 /* The climb to space: the craft drifting past, their cards, and at the Earth the way back to them */
-.ascent-craft { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; visibility: hidden; padding: 0; font-family: var(--body); color: var(--sp-ink); background: none; border: 0; cursor: pointer; }
-.ascent-craft .craft-art { width: 130px; height: 133px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
-.ascent-craft span { padding: 0.35rem 0.8rem; font-size: 1rem; white-space: nowrap; background: var(--sp-panel); border: 1px solid var(--sp-cyan); border-radius: 99px; }
+.ascent-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ascent-craft { position: absolute; left: 0; top: 0; visibility: hidden; padding: 0; font-family: var(--body); color: var(--sp-ink); background: none; border: 0; cursor: pointer; }
+.ascent-craft span { position: absolute; top: calc(100% - 6px); left: 50%; transform: translateX(-50%); padding: 0.35rem 0.8rem; font-size: 1rem; white-space: nowrap; background: var(--sp-panel); border: 1px solid var(--sp-cyan); border-radius: 99px; }
 .ascent-craft.read span { border-color: var(--sp-line); }
 .ascent-craft b { font-family: var(--display); color: var(--sp-cyan); }
-.ascent-card > .craft-art { float: right; width: 64px; height: 66px; margin: 1.9rem 0 0.2rem 0.6rem; }
+.ascent-card .craft-view { display: block; width: 100%; height: 200px; margin: 0 0 0.4rem; touch-action: none; cursor: grab; }
 
 /* Under "Back to the map" */
 .space-view .ascent-again { position: absolute; left: 16px; top: 68px; color: var(--sp-ink); }
@@ -23,6 +23,6 @@
 
 @media (max-width: 700px) {
   .space-view .ascent-again { left: 12px; top: 68px; }
-  .ascent-craft .craft-art { width: 104px; height: 106px; }
-  .ascent-craft span { font-size: 0.9rem; }
+  .ascent-card .craft-view { height: 150px; }
+  .ascent-craft span { position: absolute; top: calc(100% - 6px); left: 50%; transform: translateX(-50%); font-size: 0.9rem; }
 }
