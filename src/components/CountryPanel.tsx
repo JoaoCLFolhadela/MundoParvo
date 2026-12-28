@@ -117,7 +117,7 @@ function Bar({ bar }: { bar: ShareBar }) {
   const dp = bar.segments.some((s) => !Number.isInteger(s.value)) ? 1 : 0;
   return (
     <div className="share" data-row={bar.title}>
-      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term></div>
+      <div className="share-title"><SourceDot c={bar.confidence} /> <Term text={DEFINITIONS[bar.title]}>{bar.title}</Term>{bar.measure && `, ${bar.measure}`}</div>
       <div className="share-bar">
         {bar.segments.map((s) => (
           <div key={s.label} style={{ width: `${s.value}%`, background: s.color }} title={`${s.label}: ${s.value.toFixed(dp)}%`} />
