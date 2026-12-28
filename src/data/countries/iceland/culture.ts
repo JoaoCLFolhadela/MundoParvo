@@ -7,6 +7,8 @@ import hangikjot from './dishes/hangikjot.jpg';
 import vinarterta from './dishes/vinarterta.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkBrennivin from './drinks/brennivin.jpg';
+import drinkCoffee from './drinks/coffee.jpg';
+import drinkJolaol from './drinks/jolaol.jpg';
 
 const FACTBOOK: Source = {
   name: 'CIA World Factbook (final edition, Jan 2026): Iceland',
@@ -54,8 +56,8 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Brennivín', kind: 'Spirit', detail: 'Caraway schnapps nicknamed \'Black Death\', drunk with fermented shark', imageCredit: 'No machine-readable author provided. Paglop~commonswiki assu, CC BY 2.5', image: drinkBrennivin },
-      { name: 'Jólaöl', kind: 'Soft drink', detail: 'Christmas mix of malt drink and orange soda' },
-      { name: 'Coffee', kind: 'Hot drink', detail: 'Icelanders are among the world\'s biggest coffee drinkers' },
+      { name: 'Jólaöl', kind: 'Soft drink', detail: 'Christmas mix of malt drink and orange soda', image: drinkJolaol },
+      { name: 'Coffee', kind: 'Hot drink', detail: 'Icelanders are among the world\'s biggest coffee drinkers', image: drinkCoffee },
     ],
   },
   music: [

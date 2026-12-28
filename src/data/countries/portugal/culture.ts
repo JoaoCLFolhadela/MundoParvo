@@ -8,6 +8,7 @@ import ameijoas from './dishes/ameijoas.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkPort from './drinks/port.jpg';
 import drinkGinjinha from './drinks/ginjinha.jpg';
+import drinkVinhoVerde from './drinks/vinho-verde.jpg';
 
 export const culture: Culture = {
     customs: {
@@ -42,7 +43,7 @@ export const culture: Culture = {
       ],
       drinks: [
         { name: 'Port wine', kind: 'Wine', detail: 'Fortified wine of the Douro valley, aged in Porto\'s cellars', image: drinkPort, imageCredit: 'Jon Sullivan, Public domain' },
-        { name: 'Vinho Verde', kind: 'Wine', detail: 'Light, young wine from the green northwest' },
+        { name: 'Vinho Verde', kind: 'Wine', detail: 'Light, young wine from the green northwest', image: drinkVinhoVerde },
         { name: 'Ginjinha', kind: 'Liqueur', detail: 'Sour cherry liqueur sold by the shot in Lisbon and Óbidos', image: drinkGinjinha, imageCredit: 'MiguelAlanCS, CC BY-SA 4.0' },
       ],
     },
