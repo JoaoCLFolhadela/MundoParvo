@@ -1168,7 +1168,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 
 /* A ledger beside the map: the dock moves into what is left, and the legend goes up out of its way */
 @media (min-width: 1001px) {
-  .stage:has(> .panel) .layer-dock-area { right: 582px; }
+  /* The panel and its two margins: the dock then stands in the middle of the map still showing */
+  .stage:has(> .panel) .layer-dock-area { right: 568px; }
   .stage:has(> .panel) .mode-key { top: 26px; bottom: auto; }
   .stage:has(> .panel) .layer-dock { gap: 0; padding-inline: 10px; }
   .stage:has(> .panel) .layer-dock button { flex: 0 1 58px; }
@@ -1188,11 +1189,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 @media (min-width: 701px) and (max-width: 1000px) {
   .stage:has(> .panel) .layer-dock-area, .stage:has(> .panel) .mode-key { display: none; }
 }
-/* Narrower screens: the dock leaves the corner to the legend, or the legend sits above the dock */
-@media (min-width: 701px) and (max-width: 1279px) {
-  .stage:not(:has(> .panel)) .layer-dock-area { justify-content: flex-end; }
-}
-@media (min-width: 701px) and (max-width: 1099px) {
+/* Where the legend's corner reaches under the centred dock, the legend sits above it */
+@media (min-width: 701px) and (max-width: 1399px) {
   .mode-key { bottom: 110px; }
 }
 
