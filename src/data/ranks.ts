@@ -1,7 +1,7 @@
 import { countries } from './index';
 import { LANDMARK_LAYERS } from './landmarks';
 import { MAP_MODES } from './mapModes';
-import { MODULE_IDS, SPACE_LAYERS, SPACE_TABS, THING_IDS, VIEWS, WORLD_IDS } from './spaceFinds';
+import { MODULE_IDS, SPACE_LAYERS, SPACE_TABS, STEP_IDS, THING_IDS, VIEWS, WORLD_IDS } from './spaceFinds';
 
 /**
  * Rank comes from points, which are only ever earned, never lost. There is no ceiling.
@@ -92,6 +92,7 @@ export function standing(p: Progress) {
     things: among('thing', THING_IDS),
     tabs: among('tab', SPACE_TABS),
     modules: among('module', MODULE_IDS),
+    steps: among('step', STEP_IDS),
     fall: found.has('fall'),
     icarus: found.has('icarus'),
     ending: found.has('ending'),
@@ -106,6 +107,7 @@ export function standing(p: Progress) {
     space.things.have * POINTS.thing +
     space.tabs.have * POINTS.tab +
     space.modules.have * POINTS.module +
+    space.steps.have * POINTS.thing +
     // Bonuses too, like pins: the ending, the black hole and Icarus are not needed to fill the map of things
     (space.fall ? POINTS.fall : 0) +
     (space.icarus ? POINTS.icarus : 0) +
@@ -115,7 +117,7 @@ export function standing(p: Progress) {
     // Bonuses on top: pins and wrong answers are left out of the whole, so they never raise the marks
     p.pins.length * POINTS.pin +
     p.misses * POINTS.miss;
-  const out = VIEWS * POINTS.view + WORLD_IDS.length * POINTS.world + THING_IDS.length * POINTS.thing + SPACE_TABS.length * POINTS.tab + MODULE_IDS.length * POINTS.module;
+  const out = VIEWS * POINTS.view + WORLD_IDS.length * POINTS.world + THING_IDS.length * POINTS.thing + SPACE_TABS.length * POINTS.tab + MODULE_IDS.length * POINTS.module + STEP_IDS.length * POINTS.thing;
   const whole = (lands * (POINTS.country + TABS_PER_COUNTRY * POINTS.tab + POINTS.fact) + LAYERS.size * POINTS.layer + out) / EXPLORE_SHARE;
   // Round hundreds read better than exact shares
   const marks = RANKS.map((r) => Math.round((r.at * whole) / 10_000) * 100);

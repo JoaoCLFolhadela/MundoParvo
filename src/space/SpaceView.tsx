@@ -1,4 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { Ascent } from './Ascent';
+import { STEPS } from './ascent';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
 import { writeSpaceLink, type SpacePlace } from './link';
@@ -156,11 +158,18 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   const glideTo = useRef<(id: 'sgr' | 'here') => void>(() => {});
 
   const layers = useRef<LayersHandle>(null);
+  /** The discovery the climb to the Earth has just passed, and the one being read */
+  const [passing, setPassing] = useState(-1);
+  const [step, setStep] = useState<number | null>(null);
+  const openStep = useCallback((i: number | null) => {
+    if (i !== null) setPicked(null);
+    setStep(i);
+  }, []);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, ledger, station, onAway, onArrived, onHome });
+  const live = useRef({ picked, ledger, station, step, onAway, onArrived, onHome });
   useEffect(() => {
-    live.current = { picked, ledger, station, onAway, onArrived, onHome };
+    live.current = { picked, ledger, station, step, onAway, onArrived, onHome };
   });
 
   useEffect(() => {
@@ -221,6 +230,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     let away = false;
     let there = false;
     let raf = 0;
+    let met = -1;
+    /** Where the zoom was when a discovery's card opened: zooming on puts it away */
+    let readingAt: number | null = null;
     /** How long we have been falling into the Sun, 0–1 */
     let plunge = 0;
     let last = 0;
@@ -429,7 +441,16 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       const dt = Math.min(50, last ? now - last : 16);
       last = now;
       choose();
+      const reading = live.current.step !== null;
+      flight.reading = reading;
+      flight.linger = STEPS.filter((s) => !explorer.foundSoFar().includes(`step:${s.id}`)).map((s) => s.at);
       flight.tick(dt);
+      if (!reading) readingAt = null;
+      else if (Math.abs(flight.goal - (readingAt ??= flight.goal)) > 0.07) setStep(null);
+      // On the way out only: coming home nobody is stopped
+      const climbing = flight.grounded && flight.heading !== 'home' && flight.t < THERE;
+      const passed = climbing ? STEPS.filter((s) => flight.t >= s.at).length - 1 : -1;
+      if (passed !== met) setPassing((met = passed));
       if (flight.eclipsed !== ending) {
         setEclipse((ending = flight.eclipsed));
         if (ending) setBonus(explorer.recordFound('ending') ? POINTS.ending : 0);
@@ -476,7 +497,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
           lamplit = true;
           live.current.onArrived();
         }
-        if (!there) { setPicked(null); setLedger(null); setStation(null); }
+        if (!there) { setPicked(null); if (flight.heading === 'home') setStep(null); setLedger(null); setStation(null); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -484,6 +505,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         stop = Math.round(deep);
         setLevel(stop);
         setPicked(null);
+        setStep(null);
         setLedger(null);
         setStation(null);
       }
@@ -712,6 +734,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       if (drag?.id !== e.pointerId) return;
       // A tap on empty sky or on the Earth puts the card away
       if (drag.moved < 6 && e.type === 'pointerup') {
+        setStep(null);
         if (!live.current.picked && stop === 1 && onPlanet({ x: e.clientX, y: e.clientY })) tapBall.current();
         else if (!live.current.picked && !stop) {
           const edge = box.getBoundingClientRect();
@@ -780,7 +803,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     if (pressed) asked.current = null;
     if (LEDGERS.has(id)) {
       // The Earth's only where there is room beside it for its legend and menu
-      if (pressed || (!onPhone() && !(id === 'earth' && (greeted.current || window.innerWidth < 1100)))) setLedger(id);
+      if (pressed || (!onPhone() && !(id === 'earth' && live.current.step !== null) && !(id === 'earth' && (greeted.current || window.innerWidth < 1100)))) setLedger(id);
       if (id === 'earth') greeted.current = true;
     } else if (pressed && id !== 'earth') setPicked(id);
   }, [level, resting, arrived, focus]);
@@ -831,6 +854,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card.
    * From the Solar System a planet is first seen among its moons */
   const pick = (id: string) => {
+    setStep(null);
     if (STATIONS.has(id)) { setPicked(null); setStation(id); }
     else if (level === 2 && (id === 'sun' || PLANETS.some((p) => p.id === id))) fly(id, null, 1);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
@@ -853,6 +877,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         <span><i /></span>
       </div>
       <Layers ref={layers} atEarth={ours} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
+      <Ascent passing={passing} atEarth={arrived && resting && home && !picked && !station && !(ledger && onPhone())} open={step} onOpen={openStep} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (
