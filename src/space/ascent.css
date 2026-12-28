@@ -22,7 +22,9 @@
 .ascent-card nav i.here { box-shadow: 0 0 0 3px rgba(85,230,230,0.35); }
 
 @media (max-width: 700px) {
-  .space-view .ascent-again { left: 12px; top: 68px; }
+  .space-view .ascent-again { left: 12px; }
+  /* The satellites’ key, once open, needs this corner */
+  .space-view:has(.space-key:not([data-min])) .ascent-again { visibility: hidden; }
   .ascent-card .craft-view { height: 150px; }
-  .ascent-craft span { position: absolute; top: calc(100% - 6px); left: 50%; transform: translateX(-50%); font-size: 0.9rem; }
+  .ascent-craft span { font-size: 0.9rem; }
 }
