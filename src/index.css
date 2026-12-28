@@ -56,7 +56,9 @@ button { font: inherit; cursor: pointer; }
 .wordmark-space, .app.in-space .wordmark > span { opacity: 0; }
 .app.in-space .wordmark > .wordmark-space { opacity: 1; }
 /* The moving Earth lies exactly over the still one in the logo's drawing */
-.swaying-earth { position: absolute; left: 46.41%; top: 50%; width: 11.65%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.swaying-earth { position: absolute; left: 46.41%; top: 50%; width: 11.65%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; touch-action: manipulation; }
+/* The logo that is faded out must not take the press meant for the one on show */
+.app:not(.in-space) .wordmark > .wordmark-space, .app.in-space .wordmark > span:not(.wordmark-space) { pointer-events: none; }
 
 /* ---------- Map ---------- */
 .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
@@ -1807,10 +1809,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .rank-grid button:hover .medal { transform: translateY(-3px); }
 .rank-earn-title { margin: 1.1rem 0 0; padding-top: 0.8rem; border-top: 1px solid rgba(122,90,34,0.35); font-family: var(--display); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color: #6b2a1d; }
 .rank-earn { margin: 0.4rem 0 0; display: grid; gap: 0.2rem; text-align: left; }
-.rank-earn div { display: grid; grid-template-columns: 1fr auto 5.8rem; align-items: baseline; gap: 0.6rem; }
+.rank-earn div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.6rem; }
 .rank-earn dt { font-size: 1rem; }
 .rank-earn dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.rank-earn dd + dd { font-size: 0.92rem; color: var(--ink-soft); white-space: nowrap; }
 
 /* A rank's own card, over the window */
 .rank-card-back { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 14px; background: rgba(30,18,8,0.55); }
@@ -1977,7 +1978,6 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .src-from small { font-size: 0.72rem; line-height: 1.3; color: var(--ink-soft); }
 
 /* Antarctica's ledger */
-.polar-crest { width: 32px; height: 32px; fill: none; stroke: #33545c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .polar-photo { margin: 0.6rem 0 0.7rem; }
 .polar-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--bronze); filter: sepia(0.15) saturate(0.95); }
 .polar-photo figcaption { display: flex; flex-direction: column; margin-top: 0.25rem; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
@@ -2077,12 +2077,17 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .badge-medal.unearned { filter: grayscale(1) sepia(0.6); opacity: 0.45; }
 .badge-medal.secret { border-radius: 50%; background: rgba(43,29,18,0.72); font-family: var(--display); color: var(--parchment); }
 .badge-medal.secret b { font-size: 0.45em; }
+/* The groups sit in the middle of the page, and the count stays at its foot */
+.badge-groups { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.badge-groups section:first-child .rank-earn-title { margin-top: 0; padding-top: 0; border-top: 0; }
+.badge-groups .rank-earn-title { text-align: center; }
 .badge-note { margin: 0.5rem 0 0; font-size: 0.9rem; font-style: italic; color: var(--ink-soft); }
 /* The tabs already part the first group from what is above it */
 .rank-page > section:first-child > .rank-earn-title { margin-top: 0; padding-top: 0; border-top: 0; }
-.badge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 0; margin: 0.3rem 0 0; padding: 0; list-style: none; }
-/* Six on one row where there is room; a phone wraps the sixth */
-@media (min-width: 520px) { .badge-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Every badge takes the same room, and a row short of the full width is centred */
+.badge-grid { --cols: var(--narrow); --room: 5; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; width: min(100%, calc(var(--cols) * 100% / var(--room))); margin: 0.3rem auto 0; padding: 0; list-style: none; }
+.badge-grid li { flex: 0 0 calc(100% / var(--cols) - 0.01px); min-width: 0; }
+@media (min-width: 520px) { .badge-grid { --cols: var(--wide); --room: 6; } }
 .badge-grid button { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; padding: 0.3rem 0; border: 0; background: none; }
 .badge-grid .badge-medal { font-size: 62px; transition: transform 120ms ease-out; }
 .badge-grid button:hover .badge-medal { transform: translateY(-3px); }
@@ -2091,6 +2096,12 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 .rank-card .badge-medal { margin: 0 auto 0.6rem; font-size: 140px; }
 .rank-toast .badge-medal { font-size: 52px; }
 @media (prefers-reduced-motion: reduce) { .badge-grid .badge-medal { transition: none; } }
+/* The narrowest phones: the three tabs stay clear of the close button, and five badges still fit a row */
+@media (max-width: 380px) {
+  .rank-tabs { justify-content: flex-start; gap: 0; margin: -0.3rem 2.2rem 0.9rem -0.3rem; }
+  .rank-tabs button { padding: 0 0.4rem; letter-spacing: 0.02em; }
+  .badge-grid .badge-medal { font-size: 54px; }
+}
 
 /* Coming back to a view after a refresh: dark until it is drawn, never the map */
 .space-resume { position: absolute; inset: 0; z-index: 4; background: rgb(4,6,13); }

@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import {
-  ANTARCTICA_ID, CLAIMS, CLAIMS_NOTE, CLIMATE, FACTS, ICE, INTRO, LIFE, OVERVIEW, PEOPLE, PHOTOS, REVIEWED, SOURCES,
+  ANTARCTICA_FLAG, ANTARCTICA_ID, CLAIMS, CLAIMS_NOTE, CLIMATE, FACTS, ICE, INTRO, LIFE, OVERVIEW, PEOPLE, PHOTOS, REVIEWED, SOURCES,
   STATIONS, TIMELINE, TREATY, type Photo, type Row,
 } from '../data/antarctica';
 import { factOfTheDay } from '../data/factOfTheDay';
@@ -130,8 +130,8 @@ export function AntarcticaPanel({ onClose }: { onClose: () => void }) {
       <div className="panel-inner">
         <button className="close" onClick={onClose} aria-label="Close">✕</button>
         <header className="panel-head" {...drag}>
-          <div className="crest">
-            <svg className="polar-crest" viewBox="0 0 24 24" aria-hidden><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" /></svg>
+          <div className="flag-slot">
+            <img className="flag-frame" src={ANTARCTICA_FLAG} alt="Flag of Antarctica" />
           </div>
           <h2>Antarctica</h2>
         </header>

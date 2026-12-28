@@ -8,7 +8,7 @@ import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
-import { ANTARCTICA_ID } from '../data/antarctica';
+import { ANTARCTICA_FLAG, ANTARCTICA_ID } from '../data/antarctica';
 import { colourFor, GREENLAND_ID, ICE, UNCHARTED } from '../data/mapColours';
 import { seaNames, type SeaName } from '../data/oceans';
 import { VATICAN_ID } from '../data/vatican/id';
@@ -110,6 +110,8 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 
 const WIDTH = 1000;
 const HEIGHT = 520;
+/** Where the view of the map ends: short of its full height, so that Antarctica sits on the bottom edge of the screen */
+const FOOT = 500;
 
 /** A picture layer: a half-size base for the whole world, then full-size tiles (see scripts/fetch-{density,night}.mjs). */
 const TILE_COLS = 8;
@@ -121,10 +123,14 @@ const FINE_ROWS = 16;
 /** Screen pixels per map unit past which the full-size tiles (6 to a unit) begin to show their pixels */
 const FINE_FROM = 8;
 
+/** An upright screen keeps the map in its middle: at the foot it would leave most of the screen bare above */
+const upright = (rect: { width: number; height: number }) => rect.height > rect.width;
+
 /** Screen scale of the map's viewBox, and its offset inside the svg (the box is fitted or cropped on phones). */
 function viewBoxFit(rect: { width: number; height: number }, narrow: boolean) {
-  const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
-  return { s, offX: (rect.width - WIDTH * s) / 2, offY: (rect.height - HEIGHT * s) / 2 };
+  const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / FOOT);
+  // A whole view rests on the bottom of a screen that lies on its side, with any spare sea above it
+  return { s, offX: (rect.width - WIDTH * s) / 2, offY: (rect.height - FOOT * s) * (narrow || upright(rect) ? 0.5 : 1) };
 }
 
 /**
@@ -134,12 +140,12 @@ function viewBoxFit(rect: { width: number; height: number }, narrow: boolean) {
  */
 function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]] {
   const rect = svg.getBoundingClientRect();
-  if (!rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
+  if (!rect.width || !rect.height) return [[0, 0], [WIDTH, FOOT]];
   const cropped = svg.getAttribute('preserveAspectRatio')?.endsWith('slice') ?? false;
   const { s, offX, offY } = viewBoxFit(rect, cropped);
   const x0 = Math.max(0, -offX / s);
   const y0 = Math.max(0, -offY / s);
-  return [[x0, y0], [WIDTH - x0, HEIGHT - y0]];
+  return [[x0, y0], [WIDTH - x0, FOOT - y0]];
 }
 
 /** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
@@ -157,11 +163,11 @@ const LEGEND_GAP = 8;
  */
 function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number, number]] {
   const rect = svg.getBoundingClientRect();
-  if (window.innerWidth >= 700 || !god || !rect.width || !rect.height) return [[0, 0], [WIDTH, HEIGHT]];
+  if (window.innerWidth >= 700 || !god || !rect.width || !rect.height) return [[0, 0], [WIDTH, FOOT]];
   const { s } = viewBoxFit(rect, true);
   const key = svg.closest('.stage')?.querySelector('.mode-key')?.getBoundingClientRect();
   const bottom = key?.height ? rect.bottom - key.top + LEGEND_GAP : PHONE_MENU;
-  return [[0, 0], [WIDTH, HEIGHT + bottom / s]];
+  return [[0, 0], [WIDTH, FOOT + bottom / s]];
 }
 
 /**
@@ -170,7 +176,7 @@ function panExtent(svg: SVGSVGElement, god: boolean): [[number, number], [number
  */
 function minZoomFor(svg: SVGSVGElement) {
   const [[x0, y0], [x1, y1]] = visibleExtent(svg);
-  return Math.min(1, (x1 - x0) / WIDTH, (y1 - y0) / HEIGHT);
+  return Math.min(1, (x1 - x0) / WIDTH, (y1 - y0) / FOOT);
 }
 
 /**
@@ -204,8 +210,9 @@ const NIGHT_SEA = '#070b16';
 const NIGHT_LAND = '#151e31';
 /** A country that only shows its border (and a wash on hover) over a picture layer */
 const SEE_THROUGH = 'transparent';
-/** The foot of the map, where Antarctica fades into the sea (scripts/draw-shadow.mjs ends its shadow there) */
-const ICE_FADE = [476, 509];
+/** Antarctica is solid to the foot of the view and fades only below it, seen when one pulls back or drags past
+ *  (scripts/draw-shadow.mjs ends its shadow there) */
+const ICE_FADE = [FOOT, 512];
 /** The land's shadow is drawn for the whole map: closer in than this it would only be a blur, so it fades away */
 const SHADOW_FADE = [6, 14];
 
@@ -267,7 +274,7 @@ function GlanceCard({ hover, mode, layer, second, says, faith, onClose }: { onCl
     <div className={`map-tooltip glance${top < hover.y ? ' above' : ''}${onClose ? ' pinned' : ''}`} style={{ left, top }}>
       {onClose && <button className="glance-close" onClick={onClose} aria-label="Close">×</button>}
       <div className="glance-head">
-        {profile && <img className="glance-flag" src={profile.flag} alt="" />}
+        {(profile || hover.id === ANTARCTICA_ID) && <img className="glance-flag" src={profile?.flag ?? ANTARCTICA_FLAG} alt="" />}
         <div>
           <strong>{hover.name}</strong>
           <span>{profile ? `Capital: ${profile.capital}` : hover.id === ANTARCTICA_ID ? 'No nation · set aside for science' : hover.id === VATICAN_ID ? 'The Pope’s own state' : 'Uncharted · no ledger yet'}</span>
@@ -990,11 +997,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
 
   /** Screen pixels per map unit at zoom 1 */
   const [fitScale, setFitScale] = useState(1);
+  const [tall, setTall] = useState(false);
   useEffect(() => {
     const onResize = () => {
       const isNarrow = window.innerWidth < 700;
       setNarrow(isNarrow);
-      if (svgRef.current) setFitScale(viewBoxFit(svgRef.current.getBoundingClientRect(), isNarrow).s);
+      const rect = svgRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      setFitScale(viewBoxFit(rect, isNarrow).s);
+      setTall(upright(rect));
     };
     onResize();
     window.addEventListener('resize', onResize);
@@ -1043,7 +1054,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
         return visibleExtent(this);
       })
       .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
-      .translateExtent([[0, 0], [WIDTH, HEIGHT]])
+      .translateExtent([[0, 0], [WIDTH, FOOT]])
       // The wheel has its own handler below
       .filter((e) => e.type !== 'wheel' && !e.ctrlKey && !e.button)
       .on('start', (e) => {
@@ -1152,11 +1163,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     const rect = svgRef.current.getBoundingClientRect();
     const { s, offX, offY } = viewBoxFit(rect, narrow);
     const screenX = narrow ? rect.width / 2 : (rect.width - 554) / 2;
-    // Antarctica sits at the bottom edge of the world, so it lands low: no empty space under the map
-    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : rect.height * (south ? 0.8 : 0.5);
+    const zoomTo = Math.max(1.5, k);
+    // Antarctica sits at the bottom edge of the world, so the map's foot goes to the screen's (above a phone's sheet)
+    const screenY = narrow ? rect.height * (south ? 0.34 : 0.16) : south ? rect.height - (FOOT - cy) * zoomTo * s : rect.height * 0.5;
     const tx = (screenX - offX) / s;
     const ty = (screenY - offY) / s;
-    const target = zoomIdentity.translate(tx, ty).scale(Math.max(1.5, k)).translate(-cx, -cy);
+    const target = zoomIdentity.translate(tx, ty).scale(zoomTo).translate(-cx, -cy);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
     return true;
   }, [features, path, projection, narrow]);
@@ -1218,17 +1230,17 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     const [x0, x1, y0, y1] = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad, Math.max(...ys) + pad];
     const k = Math.max(1.6, Math.min(6, 0.45 / Math.max((x1 - x0) / WIDTH, (y1 - y0) / HEIGHT)));
     const rect = svgRef.current.getBoundingClientRect();
-    const s = (narrow ? Math.max : Math.min)(rect.width / WIDTH, rect.height / HEIGHT);
+    const { s, offX, offY } = viewBoxFit(rect, narrow);
     const screenX = narrow ? rect.width / 2 : rect.width * 0.55;
     const screenY = narrow ? rect.height * 0.32 : rect.height * 0.4;
-    const tx = (screenX - (rect.width - WIDTH * s) / 2) / s;
-    const ty = (screenY - (rect.height - HEIGHT * s) / 2) / s;
+    const tx = (screenX - offX) / s;
+    const ty = (screenY - offY) / s;
     const target = zoomIdentity.translate(tx, ty).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, target);
     // Open the belt's card beside where the belt will sit once the camera arrives
     const toScreen = (x: number, y: number) => {
       const [px, py] = target.apply([x, y]);
-      return [rect.left + (rect.width - WIDTH * s) / 2 + px * s, rect.top + (rect.height - HEIGHT * s) / 2 + py * s];
+      return [rect.left + offX + px * s, rect.top + offY + py * s];
     };
     const [left, top] = toScreen(x0, y0);
     const [right, bottom] = toScreen(x1, y1);
@@ -1497,7 +1509,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       {thrownOver && !inSpace && <p className="keep-going" role="status">You landed over {thrownOver}</p>}
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode || landPicture ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${FOOT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : tall ? 'xMidYMid meet' : 'xMidYMax meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode || landPicture ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <IceFade id="ice" colour={iceColour} />
             <IceFade id="ice-line" colour="#f3d27a" />
@@ -2355,7 +2367,7 @@ const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; 
  */
 const PaperGrain = memo(function PaperGrain({ narrow }: { narrow: boolean }) {
   return (
-    <svg className="paper-grain" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} aria-hidden>
+    <svg className="paper-grain" viewBox={`0 0 ${WIDTH} ${FOOT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} aria-hidden>
       <filter id="paper" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
         <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.10 0" />

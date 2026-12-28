@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Leche asada', detail: 'A baked milk and egg custard with caramel.', image: lecheasada, imageCredit: 'Maythiare330, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Carménère', kind: 'Wine', detail: 'A red grape from Bordeaux that was rediscovered in Chile in 1994.', image: carmenere, imageCredit: 'Lebowskyclone, CC BY-SA 3.0' },
+{ name: 'Carménère', kind: 'Wine', detail: 'A red grape from Bordeaux that was rediscovered in Chile in 1994.', image: carmenere, imageCredit: 'Daniel Lobo, CC BY 2.0' },
 { name: 'Mote con huesillo', kind: 'Soft drink', detail: 'Sweet juice with dried peach and cooked wheat, sold on summer streets.', image: mote, imageCredit: 'Nellu Mazilu from Mobile, Terra, Sol, Milky Way, CC BY 2.0' },
 { name: 'Terremoto', kind: 'Cocktail', detail: 'Young white wine with pineapple ice cream; the name means earthquake.', image: terremoto, imageCredit: 'David Berkowitz from New York, NY, USA, CC BY 2.0' },
 ],

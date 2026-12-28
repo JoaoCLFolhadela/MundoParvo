@@ -18,7 +18,7 @@ gastronomy: {"about": "Rice, lentils and pickles at the centre, with Newar, hill
 {"course": "main", "name": "Dal bhat", "detail": "Rice with lentil soup, vegetable curry and pickle, eaten twice a day by many.", "imageCredit": 'Subhashish Panigrahi, CC BY-SA 4.0', image: dalbhat },
 {"course": "dessert", "name": "Yomari", "detail": "A Newar rice-flour dumpling with a sweet filling of molasses and sesame.", "imageCredit": 'Ritesh Man Tamrakar, CC BY 2.0', image: yomari },
 ], drinks: [
-{"name": "Tongba", "kind": "Millet beer", "detail": "Fermented millet topped with hot water and sipped through a straw.", "imageCredit": 'Jweatherley, Public domain', image: tongba },
+{"name": "Tongba", "kind": "Millet beer", "detail": "Fermented millet topped with hot water and sipped through a straw.", "imageCredit": 'Bhattaraibinod3, CC BY-SA 4.0', image: tongba },
 {"name": "Raksi", "kind": "Spirit", "detail": "A clear home-distilled liquor made from rice or millet.", "imageCredit": 'Gaurav Dhwaj Khadka, CC BY-SA 4.0', image: raksi },
 {"name": "Chiya", "kind": "Hot drink", "detail": "Milk tea boiled with sugar and spices.", "imageCredit": 'Dadhichbittu007, CC BY-SA 4.0', image: chiya },
 ] },

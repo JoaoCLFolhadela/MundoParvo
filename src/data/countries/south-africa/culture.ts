@@ -18,7 +18,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { course: 'main', name: 'Bobotie', detail: 'Curried minced meat baked under an egg custard, from Cape cooking.', image: bobotie, imageCredit: 'Olga Ernst, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Melktert', detail: 'A milk custard tart dusted with cinnamon.', image: melktert, imageCredit: 'DimiTalen, CC BY-SA 3.0' },
 ], drinks: [
-{ name: 'Rooibos', kind: 'Hot drink', detail: 'A caffeine-free tea from a shrub that grows in the Cederberg.', image: rooibos, imageCredit: 'soultea.de/André Helbig, CC BY-SA 3.0' },
+{ name: 'Rooibos', kind: 'Hot drink', detail: 'A caffeine-free tea from a shrub that grows in the Cederberg.', image: rooibos, imageCredit: 'soultea.de /André Helbig, CC BY-SA 3.0' },
 { name: 'Pinotage', kind: 'Wine', detail: 'A red grape bred in South Africa in 1925.', image: pinotage, imageCredit: 'Please note: This photo can be reproduced. Please quote the , CC BY-SA 4.0' },
 { name: 'Amarula', kind: 'Liqueur', detail: 'A cream liqueur made with the fruit of the marula tree.', image: amarula, imageCredit: 'WebGap, CC BY-SA 4.0' },
 ] }, music: [

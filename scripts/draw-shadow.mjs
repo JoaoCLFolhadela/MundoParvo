@@ -16,7 +16,7 @@ const W = 1000 * PX;
 const H = 520 * PX;
 const FINE = 4; // rows sampled per pixel, for smooth coasts
 /** Antarctica fades into the sea at the foot of the map (`ice` in WorldMap.tsx), so its shadow does too */
-const FADE = [458, 474];
+const FADE = [482, 498];
 /** How far the shadow falls and how soft it is, in map units, and how dark */
 const SHADOWS = [{ fall: 0.63, soft: 0.5, dark: 0.34 }, { fall: 2, soft: 2, dark: 0.3 }];
 const COLOUR = [6, 14, 24];

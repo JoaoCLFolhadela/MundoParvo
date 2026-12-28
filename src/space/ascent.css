@@ -1,0 +1,29 @@
+/* The climb to space: a name tag at each discovery, its card, and at the Earth the way back to them */
+.ascent-tag { position: absolute; left: 50%; bottom: 18%; display: flex; align-items: center; gap: 0.8rem; width: max-content; max-width: calc(100% - 24px); padding: 0.55rem 1rem; transform: translateX(-50%); text-align: left; font-family: var(--body); color: var(--sp-ink); background: var(--sp-panel); border: 1px solid var(--sp-cyan); border-radius: 6px; box-shadow: 0 0 18px rgba(85,230,230,0.25); cursor: pointer; animation: ascent-in 260ms ease-out; }
+.ascent-tag.read { border-color: var(--sp-line); box-shadow: none; }
+.ascent-tag b { font-family: var(--display); font-size: 1.15rem; color: var(--sp-cyan); }
+.ascent-tag span { display: grid; font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+.ascent-tag small { font-size: 0.85rem; font-weight: 400; color: var(--sp-soft); }
+@keyframes ascent-in { from { opacity: 0; transform: translate(-50%, -10px); } }
+
+/* Under "Back to the map" */
+.space-view .ascent-again { position: absolute; left: 16px; top: 68px; color: var(--sp-ink); }
+.ascent-again small { font-family: var(--body); font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--sp-soft); }
+
+.space-card.ascent-card { z-index: 3; }
+.ascent-card button { font-family: var(--body); color: var(--sp-ink); }
+.ascent-card dl { grid-template-columns: 1fr; }
+.space-card .ascent-year { margin: 0 2rem 0.2rem 0; font-size: 0.9rem; color: var(--sp-cyan); }
+.ascent-card nav { display: flex; align-items: center; justify-content: space-between; margin-top: 0.7rem; }
+.ascent-card nav .space-btn { justify-content: center; width: 44px; height: 40px; padding: 0; font-size: 1.4rem; }
+.ascent-card nav span { display: flex; gap: 7px; }
+.ascent-card nav i { width: 8px; height: 8px; border: 1px solid var(--sp-cyan); border-radius: 50%; }
+.ascent-card nav i.read { background: var(--sp-cyan); }
+.ascent-card nav i.here { box-shadow: 0 0 0 3px rgba(85,230,230,0.35); }
+
+@media (max-width: 700px) {
+  /* Below the row the satellites' key sits in */
+  .space-view .ascent-again { left: 12px; top: 116px; }
+  .ascent-tag { bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .ascent-tag { animation: none; } }

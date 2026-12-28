@@ -46,7 +46,7 @@ type Tab = LedgerTab;
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'economy', label: 'Economy', icon: 'M4 18h16M6 18v-6m4 6V8m4 10v-4m4 4V5' },
-  { id: 'politics', label: 'Politics', icon: 'M3 9l9-5 9 5M5 9v9m4-9v9m6-9v9m4-9v9M3 20h18' },
+  { id: 'politics', label: 'Politics', icon: 'M3 9l9-6 9 6zM6 12v5m6-5v5m6-5v5M3 21h18' },
   { id: 'population', label: 'Society', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-6 6-6s6 3 6 6m0-5c1-1 2-1 2-1 3 0 6 3 6 6' },
   { id: 'geography', label: 'Land', icon: 'M2 20l7-12 4 6 3-4 6 10z' },
   { id: 'culture', label: 'Culture', icon: 'M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13M8 7h7M8 11h5' },
