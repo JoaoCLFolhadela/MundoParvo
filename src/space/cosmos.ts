@@ -24,6 +24,8 @@ export interface Spot { x: number; y: number; hidden: boolean; gap?: number }
 export interface Placed { x: number; y: number; size: number; shown: number; /** The spot of it in the middle of the view */ at: Vec }
 
 export interface Outlook {
+  /** A landing place to be turned towards us */
+  seek?: string | null;
   w: number;
   h: number;
   x: number;
@@ -294,9 +296,10 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
       if (!web) work.next();
     },
     /** The middle of a level's picture on screen, measured from the middle of the view, and its size */
-    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean; light?: Triple }; shapes: Shape[]; galaxy?: Placed } {
+    draw(o: Outlook): { spots: Map<string, Spot>; earth: { x: number; y: number; size: number; shown: number; under: boolean; light?: Triple }; shapes: Shape[]; galaxy?: Placed; /** The yaw and pitch that face the place sought */ face?: [number, number] } {
       const { w, h, unit, deep } = o;
       const spots = new Map<string, Spot>();
+      let face: [number, number] | undefined;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       const [cy, sy, cp, sp] = [Math.cos(o.yaw), Math.sin(o.yaw), Math.cos(o.pitch), Math.sin(o.pitch)];
@@ -615,6 +618,11 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
             const [la, lo] = [site.lat * DEG, site.lon * DEG];
             const [x, y, z] = [0, 1, 2].map((i) => Math.cos(la) * Math.cos(lo) * ground.east[i] + Math.cos(la) * Math.sin(lo) * ground.side[i] + Math.sin(la) * ground.pole[i]);
             spots.set(site.id, { x: w / 2 + ground.x + x * ground.radius, y: h / 2 + ground.y - y * ground.radius, hidden: z < 0.08 });
+            if (site.id === o.seek) {
+              // Back from the screen's directions to the planet's
+              const [up, back] = [y * cp + z * sp, y * sp - z * cp];
+              face = [Math.atan2(-(x * cy + back * sy), -(back * cy - x * sy)), Math.asin(Math.max(-1, Math.min(1, up)))];
+            }
           }
         }
       }
@@ -629,7 +637,7 @@ export function makeCosmos(canvas: HTMLCanvasElement) {
         }
       }
       g.globalAlpha = 1;
-      return { spots, earth, shapes, galaxy };
+      return { spots, earth, shapes, galaxy, face };
     },
   };
 }

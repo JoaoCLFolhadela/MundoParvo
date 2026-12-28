@@ -1711,6 +1711,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   color: var(--ink); background: var(--parchment); border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 8px 18px rgba(0,0,0,0.55);
 }
 .search-results li { display: flex; align-items: center; gap: 0.55rem; min-height: 2.2rem; padding: 0.1rem 0.45rem; line-height: 1.2; cursor: pointer; }
+.search-results li > span small { display: block; font-size: 0.74rem; font-style: italic; color: var(--ink-soft); }
+.search-results li[aria-disabled="true"] { cursor: default; opacity: 0.55; background: none; }
 .search-results li[aria-selected="true"] { background: rgba(176,135,60,0.28); }
 .search-results img, .search-noflag { flex: none; width: 26px; max-height: 20px; object-fit: contain; }
 .search-results .search-none { font-style: italic; color: var(--ink-soft); cursor: default; }
