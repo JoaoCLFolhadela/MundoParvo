@@ -1,0 +1,758 @@
+[
+ {
+  "country": "Antigua and Barbuda",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Rodney Williams)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Gaston Browne",
+   "title": "Prime Minister",
+   "wiki": "Gaston Browne"
+  },
+  "note": "Head of state is the King; the Governor-General is his representative, not head of state."
+ },
+ {
+  "country": "Burundi",
+  "headOfState": {
+   "name": "Évariste Ndayishimiye",
+   "title": "President",
+   "wiki": "Évariste Ndayishimiye"
+  },
+  "headOfGovernment": {
+   "name": "Nestor Ntahontuye",
+   "title": "Prime Minister",
+   "wiki": "Nestor Ntahontuye"
+  },
+  "note": "Pre-existing list; PM not re-verified against a dated source."
+ },
+ {
+  "country": "Bahrain",
+  "headOfState": {
+   "name": "Hamad bin Isa Al Khalifa",
+   "title": "King",
+   "wiki": "Hamad bin Isa Al Khalifa"
+  },
+  "headOfGovernment": {
+   "name": "Salman bin Hamad Al Khalifa",
+   "title": "Prime Minister",
+   "wiki": "Salman bin Hamad Al Khalifa"
+  },
+  "note": ""
+ },
+ {
+  "country": "Bahamas",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Cynthia Pratt)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Philip Davis",
+   "title": "Prime Minister",
+   "wiki": "Philip Davis"
+  },
+  "note": "Davis's PLP won the snap general election of May 2026 and he was re-elected PM."
+ },
+ {
+  "country": "Belize",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Froyla Tzalam)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Johnny Briceño",
+   "title": "Prime Minister",
+   "wiki": "Johnny Briceño"
+  },
+  "note": ""
+ },
+ {
+  "country": "Barbados",
+  "headOfState": {
+   "name": "Jeffrey Bostic",
+   "title": "President",
+   "wiki": "Jeffrey Bostic"
+  },
+  "headOfGovernment": {
+   "name": "Mia Mottley",
+   "title": "Prime Minister",
+   "wiki": "Mia Mottley"
+  },
+  "note": "Mottley won a third term in the February 2026 election."
+ },
+ {
+  "country": "Brunei",
+  "headOfState": {
+   "name": "Hassanal Bolkiah",
+   "title": "Sultan and Prime Minister",
+   "wiki": "Hassanal Bolkiah"
+  },
+  "headOfGovernment": null,
+  "note": "Sultan also holds the office of Prime Minister."
+ },
+ {
+  "country": "Bhutan",
+  "headOfState": {
+   "name": "Jigme Khesar Namgyel Wangchuck",
+   "title": "King",
+   "wiki": "Jigme Khesar Namgyel Wangchuck"
+  },
+  "headOfGovernment": {
+   "name": "Tshering Tobgay",
+   "title": "Prime Minister",
+   "wiki": "Tshering Tobgay"
+  },
+  "note": ""
+ },
+ {
+  "country": "Botswana",
+  "headOfState": {
+   "name": "Duma Boko",
+   "title": "President",
+   "wiki": "Duma Boko"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Central African Republic",
+  "headOfState": {
+   "name": "Faustin-Archange Touadéra",
+   "title": "President",
+   "wiki": "Faustin-Archange Touadéra"
+  },
+  "headOfGovernment": {
+   "name": "Félix Moloua",
+   "title": "Prime Minister",
+   "wiki": "Félix Moloua"
+  },
+  "note": "Moloua was reappointed PM in May 2026 with a new government."
+ },
+ {
+  "country": "Republic of the Congo",
+  "headOfState": {
+   "name": "Denis Sassou Nguesso",
+   "title": "President",
+   "wiki": "Denis Sassou Nguesso"
+  },
+  "headOfGovernment": {
+   "name": "Anatole Collinet Makosso",
+   "title": "Prime Minister",
+   "wiki": "Anatole Collinet Makosso"
+  },
+  "note": ""
+ },
+ {
+  "country": "Comoros",
+  "headOfState": {
+   "name": "Azali Assoumani",
+   "title": "President",
+   "wiki": "Azali Assoumani"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Djibouti",
+  "headOfState": {
+   "name": "Ismaïl Omar Guelleh",
+   "title": "President",
+   "wiki": "Ismaïl Omar Guelleh"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Dominica",
+  "headOfState": {
+   "name": "Sylvanie Burton",
+   "title": "President",
+   "wiki": "Sylvanie Burton"
+  },
+  "headOfGovernment": {
+   "name": "Roosevelt Skerrit",
+   "title": "Prime Minister",
+   "wiki": "Roosevelt Skerrit"
+  },
+  "note": ""
+ },
+ {
+  "country": "Eritrea",
+  "headOfState": {
+   "name": "Isaias Afwerki",
+   "title": "President",
+   "wiki": "Isaias Afwerki"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Fiji",
+  "headOfState": {
+   "name": "Naiqama Lalabalavu",
+   "title": "President",
+   "wiki": "Naiqama Lalabalavu"
+  },
+  "headOfGovernment": {
+   "name": "Sitiveni Rabuka",
+   "title": "Prime Minister",
+   "wiki": "Sitiveni Rabuka"
+  },
+  "note": "General election and constitution referendum set for 3 February 2027; Rabuka is current PM."
+ },
+ {
+  "country": "Micronesia",
+  "headOfState": {
+   "name": "Wesley Simina",
+   "title": "President",
+   "wiki": "Wesley Simina"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Gabon",
+  "headOfState": {
+   "name": "Brice Oligui Nguema",
+   "title": "President",
+   "wiki": "Brice Oligui Nguema"
+  },
+  "headOfGovernment": {
+   "name": "Hermann Immongault",
+   "title": "Vice President of the Government",
+   "wiki": "Hermann Immongault"
+  },
+  "note": "Immongault was named Vice President of the Government in January 2026; the Wikipedia list shows no head of government, so this rests on the news reports. Confirm the title and that no Prime Minister post exists."
+ },
+ {
+  "country": "Gambia",
+  "headOfState": {
+   "name": "Adama Barrow",
+   "title": "President",
+   "wiki": "Adama Barrow"
+  },
+  "headOfGovernment": null,
+  "note": "Barrow was declared re-elected on 5 December 2026 for a third term; the inauguration date should be checked."
+ },
+ {
+  "country": "Guinea-Bissau",
+  "headOfState": {
+   "name": "Horta Inta-A",
+   "title": "Transitional President",
+   "wiki": "Horta Inta-A"
+  },
+  "headOfGovernment": {
+   "name": "Ilídio Vieira Té",
+   "title": "Prime Minister (transitional)",
+   "wiki": "Ilídio Vieira Té"
+  },
+  "note": "Military junta in power since the November 2025 coup. Elections postponed to 2028 (Nov 2026 report). Highly uncertain; both posts may change."
+ },
+ {
+  "country": "Equatorial Guinea",
+  "headOfState": {
+   "name": "Teodoro Obiang Nguema Mbasogo",
+   "title": "President",
+   "wiki": "Teodoro Obiang Nguema Mbasogo"
+  },
+  "headOfGovernment": {
+   "name": "Manuel Osa Nsue Nsua",
+   "title": "Prime Minister",
+   "wiki": "Manuel Osa Nsue Nsua"
+  },
+  "note": "Government resigned in June 2026 over missed targets; the PM was reappointed (June 2026) and most ministers were replaced. The name is inferred from the reappointment report, not confirmed in the source read."
+ },
+ {
+  "country": "Grenada",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Cécile La Grenade)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Dickon Mitchell",
+   "title": "Prime Minister",
+   "wiki": "Dickon Mitchell"
+  },
+  "note": ""
+ },
+ {
+  "country": "Guyana",
+  "headOfState": {
+   "name": "Irfaan Ali",
+   "title": "President",
+   "wiki": "Irfaan Ali"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Israel",
+  "headOfState": {
+   "name": "Isaac Herzog",
+   "title": "President",
+   "wiki": "Isaac Herzog"
+  },
+  "headOfGovernment": {
+   "name": "Gadi Eisenkot",
+   "title": "Prime Minister",
+   "wiki": "Gadi Eisenkot"
+  },
+  "note": "Changed recently: Eisenkot won a Knesset confidence vote 58-50 on 10 December 2026 and replaced Netanyahu after the 2026 election."
+ },
+ {
+  "country": "Jamaica",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Patrick Allen)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Andrew Holness",
+   "title": "Prime Minister",
+   "wiki": "Andrew Holness"
+  },
+  "note": ""
+ },
+ {
+  "country": "Kiribati",
+  "headOfState": {
+   "name": "Taneti Maamau",
+   "title": "President",
+   "wiki": "Taneti Maamau"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Saint Kitts and Nevis",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Marcella Liburd)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Terrance Drew",
+   "title": "Prime Minister",
+   "wiki": "Terrance Drew"
+  },
+  "note": ""
+ },
+ {
+  "country": "Laos",
+  "headOfState": {
+   "name": "Thongloun Sisoulith",
+   "title": "President",
+   "wiki": "Thongloun Sisoulith"
+  },
+  "headOfGovernment": {
+   "name": "Saleumxay Kommasith",
+   "title": "Prime Minister",
+   "wiki": "Saleumxay Kommasith"
+  },
+  "note": "Thongloun re-elected president by the new National Assembly in March 2026. Kommasith was elected PM in October 2026 (Assembly session)."
+ },
+ {
+  "country": "Liberia",
+  "headOfState": {
+   "name": "Joseph Boakai",
+   "title": "President",
+   "wiki": "Joseph Boakai"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Saint Lucia",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by acting Governor-General Felix Finisterre)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Philip J. Pierre",
+   "title": "Prime Minister",
+   "wiki": "Philip J. Pierre"
+  },
+  "note": "Pierre re-elected December 2025. Governor-General post shown as acting in the source list; not re-verified."
+ },
+ {
+  "country": "Lesotho",
+  "headOfState": {
+   "name": "Letsie III",
+   "title": "King",
+   "wiki": "Letsie III"
+  },
+  "headOfGovernment": {
+   "name": "Sam Matekane",
+   "title": "Prime Minister",
+   "wiki": "Sam Matekane"
+  },
+  "note": ""
+ },
+ {
+  "country": "Maldives",
+  "headOfState": {
+   "name": "Mohamed Muizzu",
+   "title": "President",
+   "wiki": "Mohamed Muizzu"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Marshall Islands",
+  "headOfState": {
+   "name": "Hilda Heine",
+   "title": "President",
+   "wiki": "Hilda Heine"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Mauritania",
+  "headOfState": {
+   "name": "Mohamed Ould Ghazouani",
+   "title": "President",
+   "wiki": "Mohamed Ould Ghazouani"
+  },
+  "headOfGovernment": {
+   "name": "Mokhtar Ould Djay",
+   "title": "Prime Minister",
+   "wiki": "Mokhtar Ould Djay"
+  },
+  "note": ""
+ },
+ {
+  "country": "Mauritius",
+  "headOfState": {
+   "name": "Dharam Gokhool",
+   "title": "President",
+   "wiki": "Dharam Gokhool"
+  },
+  "headOfGovernment": {
+   "name": "Navin Ramgoolam",
+   "title": "Prime Minister",
+   "wiki": "Navin Ramgoolam"
+  },
+  "note": ""
+ },
+ {
+  "country": "Namibia",
+  "headOfState": {
+   "name": "Netumbo Nandi-Ndaitwah",
+   "title": "President",
+   "wiki": "Netumbo Nandi-Ndaitwah"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Nauru",
+  "headOfState": {
+   "name": "David Adeang",
+   "title": "President",
+   "wiki": "David Adeang"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Palau",
+  "headOfState": {
+   "name": "Surangel Whipps Jr.",
+   "title": "President",
+   "wiki": "Surangel Whipps Jr."
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Papua New Guinea",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Bob Dadae)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "James Marape",
+   "title": "Prime Minister",
+   "wiki": "James Marape"
+  },
+  "note": ""
+ },
+ {
+  "country": "Palestine",
+  "headOfState": {
+   "name": "Mahmoud Abbas",
+   "title": "President",
+   "wiki": "Mahmoud Abbas"
+  },
+  "headOfGovernment": {
+   "name": "Mohammad Mustafa",
+   "title": "Prime Minister",
+   "wiki": "Mohammad Mustafa"
+  },
+  "note": "DOUBTFUL. Mustafa has been PM since March 2024 per the list; no dated 2026 source confirmed he still holds the post, and the Wikipedia PM article could not be read. Check for any 2026 cabinet change."
+ },
+ {
+  "country": "Solomon Islands",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General David Tiva Kapu)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Matthew Wale",
+   "title": "Prime Minister",
+   "wiki": "Matthew Wale"
+  },
+  "note": "Wale elected PM by parliament on 15 May 2026."
+ },
+ {
+  "country": "Sierra Leone",
+  "headOfState": {
+   "name": "Julius Maada Bio",
+   "title": "President",
+   "wiki": "Julius Maada Bio"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "El Salvador",
+  "headOfState": {
+   "name": "Nayib Bukele",
+   "title": "President",
+   "wiki": "Nayib Bukele"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "South Sudan",
+  "headOfState": {
+   "name": "Salva Kiir",
+   "title": "President",
+   "wiki": "Salva Kiir Mayardit"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "São Tomé and Príncipe",
+  "headOfState": {
+   "name": "Carlos Vila Nova",
+   "title": "President",
+   "wiki": "Carlos Vila Nova"
+  },
+  "headOfGovernment": {
+   "name": "Américo Ramos",
+   "title": "Prime Minister",
+   "wiki": "Américo Ramos"
+  },
+  "note": ""
+ },
+ {
+  "country": "Suriname",
+  "headOfState": {
+   "name": "Jennifer Geerlings-Simons",
+   "title": "President",
+   "wiki": "Jennifer Geerlings-Simons"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Eswatini",
+  "headOfState": {
+   "name": "Mswati III",
+   "title": "King",
+   "wiki": "Mswati III"
+  },
+  "headOfGovernment": {
+   "name": "Russell Dlamini",
+   "title": "Prime Minister",
+   "wiki": "Russell Dlamini"
+  },
+  "note": ""
+ },
+ {
+  "country": "Seychelles",
+  "headOfState": {
+   "name": "Patrick Herminie",
+   "title": "President",
+   "wiki": "Patrick Herminie"
+  },
+  "headOfGovernment": null,
+  "note": "President is both head of state and government."
+ },
+ {
+  "country": "Togo",
+  "headOfState": {
+   "name": "Jean-Lucien Savi de Tové",
+   "title": "President",
+   "wiki": "Jean-Lucien Savi de Tové"
+  },
+  "headOfGovernment": {
+   "name": "Faure Gnassingbé",
+   "title": "President of the Council of Ministers",
+   "wiki": "Faure Gnassingbé"
+  },
+  "note": "Gnassingbé holds the head of government office under the parliamentary system."
+ },
+ {
+  "country": "Turkmenistan",
+  "headOfState": {
+   "name": "Serdar Berdimuhamedow",
+   "title": "President",
+   "wiki": "Serdar Berdimuhamedow"
+  },
+  "headOfGovernment": null,
+  "note": "Gurbanguly Berdimuhamedow holds Chairman of the People's Council; not verified against a dated source."
+ },
+ {
+  "country": "Timor-Leste",
+  "headOfState": {
+   "name": "José Ramos-Horta",
+   "title": "President",
+   "wiki": "José Ramos-Horta"
+  },
+  "headOfGovernment": {
+   "name": "Xanana Gusmão",
+   "title": "Prime Minister",
+   "wiki": "Xanana Gusmão"
+  },
+  "note": ""
+ },
+ {
+  "country": "Tonga",
+  "headOfState": {
+   "name": "Tupou VI",
+   "title": "King",
+   "wiki": "King Tupou VI"
+  },
+  "headOfGovernment": {
+   "name": "Fatafehi Fakafānua",
+   "title": "Prime Minister",
+   "wiki": "Fatafehi Fakafānua"
+  },
+  "note": ""
+ },
+ {
+  "country": "Trinidad and Tobago",
+  "headOfState": {
+   "name": "Christine Kangaloo",
+   "title": "President",
+   "wiki": "Christine Kangaloo"
+  },
+  "headOfGovernment": {
+   "name": "Kamla Persad-Bissessar",
+   "title": "Prime Minister",
+   "wiki": "Kamla Persad-Bissessar"
+  },
+  "note": ""
+ },
+ {
+  "country": "Tunisia",
+  "headOfState": {
+   "name": "Kais Saied",
+   "title": "President",
+   "wiki": "Kais Saied"
+  },
+  "headOfGovernment": {
+   "name": "Sara Zaafarani",
+   "title": "Prime Minister",
+   "wiki": "Sara Zaafarani"
+  },
+  "note": "Not re-verified against a 2026 source."
+ },
+ {
+  "country": "Tuvalu",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Temukisa Auina Penehuro Hauma)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Feleti Teo",
+   "title": "Prime Minister",
+   "wiki": "Feleti Teo"
+  },
+  "note": ""
+ },
+ {
+  "country": "Saint Vincent and the Grenadines",
+  "headOfState": {
+   "name": "Charles III",
+   "title": "King (represented by Governor-General Stanley John)",
+   "wiki": "Charles III"
+  },
+  "headOfGovernment": {
+   "name": "Godwin Friday",
+   "title": "Prime Minister",
+   "wiki": "Godwin Friday"
+  },
+  "note": ""
+ },
+ {
+  "country": "Vanuatu",
+  "headOfState": {
+   "name": "Nikenike Vurobaravu",
+   "title": "President",
+   "wiki": "Nikenike Vurobaravu"
+  },
+  "headOfGovernment": {
+   "name": "Jotham Napat",
+   "title": "Prime Minister",
+   "wiki": "Jotham Napat"
+  },
+  "note": "Napat survived a no-confidence motion in December 2025."
+ },
+ {
+  "country": "Samoa",
+  "headOfState": {
+   "name": "Tuimalealiʻifano Vaʻaletoʻa Sualauvi II",
+   "title": "Head of State",
+   "wiki": "Tuimalealiʻifano Vaʻaletoʻa Sualauvi II"
+  },
+  "headOfGovernment": {
+   "name": "Laʻauli Leuatea Schmidt",
+   "title": "Prime Minister",
+   "wiki": "Laʻauli Leuatea Schmidt"
+  },
+  "note": "Laʻauli sworn in September 2025."
+ },
+ {
+  "country": "Greenland",
+  "headOfState": {
+   "name": "Frederik X",
+   "title": "King of Denmark (Greenland is part of the Realm)",
+   "wiki": "Frederik X"
+  },
+  "headOfGovernment": {
+   "name": "Jens-Frederik Nielsen",
+   "title": "Premier (Naalakkersuisut chair)",
+   "wiki": "Jens-Frederik Nielsen"
+  },
+  "note": "Greenland is not a sovereign state; the Premier is the head of its self-government. Nielsen shown as incumbent since April 2025 on Wikipedia; not confirmed against a 2026 dated source."
+ },
+ {
+  "country": "Puerto Rico",
+  "headOfState": {
+   "name": "Donald Trump",
+   "title": "President of the United States (sovereign)",
+   "wiki": "Donald Trump"
+  },
+  "headOfGovernment": {
+   "name": "Jenniffer González-Colón",
+   "title": "Governor",
+   "wiki": "Jenniffer González-Colón"
+  },
+  "note": "Puerto Rico is a US territory; the Governor is the head of its government. Sworn in January 2025."
+ }
+]
