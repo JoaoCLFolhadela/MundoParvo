@@ -286,5 +286,29 @@
   "name": "Arriero Colombia",
   "why": "no good free photo found to replace the weak one",
   "pexels": "https://www.pexels.com/search/Arriero%20Colombia/"
+ },
+ {
+  "path": "central-african-republic/portraits/Félix Moloua",
+  "name": "Félix Moloua",
+  "why": "no free photo that clearly shows this person",
+  "pexels": "https://www.pexels.com/search/F%C3%A9lix%20Moloua/"
+ },
+ {
+  "path": "mauritania/portraits/Mokhtar Ould Djay",
+  "name": "Mokhtar Ould Djay",
+  "why": "no free photo that clearly shows this person",
+  "pexels": "https://www.pexels.com/search/Mokhtar%20Ould%20Djay/"
+ },
+ {
+  "path": "palestine/portraits/Mohammad Mustafa",
+  "name": "Mohammad Mustafa",
+  "why": "no free photo that clearly shows this person",
+  "pexels": "https://www.pexels.com/search/Mohammad%20Mustafa/"
+ },
+ {
+  "path": "togo/portraits/Jean-Lucien Savi de Tové",
+  "name": "Jean-Lucien Savi de Tové",
+  "why": "no free photo that clearly shows this person",
+  "pexels": "https://www.pexels.com/search/Jean-Lucien%20Savi%20de%20Tov%C3%A9/"
  }
 ]
