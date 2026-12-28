@@ -2,8 +2,7 @@ import { explorer, type UnlockReason } from '../hooks/useExplorer';
 
 /** What the explorer did to earn it, in the prompt's opening line. */
 const DEED: Record<UnlockReason, string> = {
-  countries: 'You have walked many lands, explorer, and seen more of the world than most mortals ever will.',
-  trends: 'You have read the tides of nations, explorer, and seen further than most mortals ever will.',
+  countries: 'You have walked the lands, explorer, and read one of them from end to end.',
   secret: 'You have spoken the old word, explorer. Few mortals know it.',
 };
 

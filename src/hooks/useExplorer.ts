@@ -1,12 +1,13 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import type { LedgerTab } from './useCountryLink';
 
 /**
  * Exploration progress and God mode, kept in localStorage.
- * Simple ("observer") mode is the default. After enough exploring the visitor is offered God mode,
+ * Simple ("observer") mode is the default. After a little exploring the visitor is offered God mode,
  * which shows everything at once. Typing "olympus" anywhere unlocks it early.
  */
 export type Mode = 'observer' | 'god';
-export type UnlockReason = 'countries' | 'trends' | 'secret';
+export type UnlockReason = 'countries' | 'secret';
 
 export interface ExplorerState {
   /** Map ids of the lands opened so far */
@@ -44,8 +45,6 @@ export interface ExplorerState {
   pins: string[];
   /** Badge sets finished, by id: they keep ornate gold when more is added */
   full: string[];
-  /** How many times the trends window was opened */
-  trends: number;
   mode: Mode;
   /** Set once God mode has been earned; Settings offers the choice from then on */
   unlockedBy: UnlockReason | null;
@@ -53,11 +52,13 @@ export interface ExplorerState {
   prompt: boolean;
 }
 
-export const UNLOCK_COUNTRIES = 10;
-export const UNLOCK_TRENDS = 3;
+/** God mode is offered once all three are met: lands opened, one of them read in every tab, and time played */
+const UNLOCK_COUNTRIES = 3;
+const UNLOCK_TABS: LedgerTab[] = ['economy', 'politics', 'population', 'geography', 'culture'];
+const UNLOCK_SECONDS = 120;
 
 const KEY = 'mundoparvo.explorer.v1';
-const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, missed: [], learned: [], pins: [], full: [], trends: 0, mode: 'observer', unlockedBy: null, prompt: false };
+const initial: ExplorerState = { seen: [], tabs: [], layers: [], facts: [], factDays: [], correct: [], asked: [], worth: {}, best: 0, space: false, found: [], feats: {}, perfects: [], blanks: 0, misses: 0, missed: [], learned: [], pins: [], full: [], mode: 'observer', unlockedBy: null, prompt: false };
 
 function load(): ExplorerState {
   try {
@@ -67,6 +68,8 @@ function load(): ExplorerState {
     // A perfect round from before they were counted one by one still counts
     if (!kept.perfects.length && ('perfect' in kept.feats || kept.best >= 10)) kept.perfects = [kept.feats.perfect ?? 100];
     if (!kept.blanks && 'blank' in kept.feats) kept.blanks = 1;
+    // Unlocked the old way, by opening the trends window
+    if ((kept.unlockedBy as string) === 'trends') kept.unlockedBy = 'countries';
     return kept;
   } catch {
     return initial;
@@ -86,11 +89,41 @@ function set(next: Partial<ExplorerState>) {
   listeners.forEach((l) => l());
 }
 
-/** Offers God mode the first time a threshold is crossed. */
+/** Seconds with the atlas on screen, over all visits. Kept apart so that each tick redraws nothing. */
+const PLAYED_KEY = 'mundoparvo.played';
+let played = 0;
+try {
+  played = Number(localStorage.getItem(PLAYED_KEY)) || 0;
+} catch {
+  /* private mode */
+}
+
+/** One of the lands opened has had all its tabs read */
+const readWhole = () => state.seen.some((id) => UNLOCK_TABS.every((tab) => state.tabs.includes(`${id}:${tab}`)));
+
+/** Offers God mode the first time all its conditions are met. */
 function checkUnlock() {
   if (state.unlockedBy) return;
-  if (state.seen.length >= UNLOCK_COUNTRIES) set({ unlockedBy: 'countries', prompt: true });
-  else if (state.trends >= UNLOCK_TRENDS) set({ unlockedBy: 'trends', prompt: true });
+  if (state.seen.length >= UNLOCK_COUNTRIES && played >= UNLOCK_SECONDS && readWhole()) set({ unlockedBy: 'countries', prompt: true });
+}
+
+/** Counts time played while the page is in view, until God mode is earned */
+export function usePlayTime() {
+  useEffect(() => {
+    checkUnlock();
+    const tick = setInterval(() => {
+      if (state.unlockedBy || played >= UNLOCK_SECONDS) return clearInterval(tick);
+      if (document.visibilityState !== 'visible') return;
+      played += 1;
+      try {
+        localStorage.setItem(PLAYED_KEY, String(played));
+      } catch {
+        /* private mode */
+      }
+      if (played >= UNLOCK_SECONDS) checkUnlock();
+    }, 1000);
+    return () => clearInterval(tick);
+  }, []);
 }
 
 export const explorer = {
@@ -102,6 +135,7 @@ export const explorer = {
   recordTab(id: string, tab: string) {
     const key = `${id}:${tab}`;
     if (!state.tabs.includes(key)) set({ tabs: [...state.tabs, key] });
+    checkUnlock();
   },
   recordLayer(layer: string) {
     if (!state.layers.includes(layer)) set({ layers: [...state.layers, layer] });
@@ -158,10 +192,6 @@ export const explorer = {
     if (state.found.includes(key)) return false;
     set({ found: [...state.found, key] });
     return true;
-  },
-  recordTrends() {
-    set({ trends: state.trends + 1 });
-    checkUnlock();
   },
   /** The hidden shortcut: always shows the prompt, even if it was declined before. */
   secret() {
