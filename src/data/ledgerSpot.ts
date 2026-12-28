@@ -18,6 +18,7 @@ const SPOTS: Partial<Record<MapMode['id'] | 'gdpPerCapita' | 'powerPerPerson', L
   forest: at('geography', 'Forest cover'),
   rain: at('geography', 'Rainfall'),
   zones: at(null, 'Local time'),
+  elevation: at('geography', 'Mean elevation'),
 
   population: at('population', 'Population'),
   density: at('population', 'Population'),

@@ -702,6 +702,69 @@ const ICONS = {
       ))}
     </>
   ),
+  // A mountain with its snow cap, and a height mark beside it
+  summit: (
+    <>
+      <path d="M1.800 20.500 9.400 6.500l7.600 14z" />
+      <path d="m7.300 10.400 2.100 1.700 2.100-1.700" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.300" />
+      <path d="M20.200 6.200v14.300M18 8.600l2.200-2.600 2.200 2.600" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  // Two arms pointing opposite ways on a post
+  signpost: (
+    <>
+      <path d="M11 2.500h2v19h-2z" />
+      <path d="M4 4.500h12.500l3 2.700-3 2.700H4zM20 12h-12.500l-3 2.700 3 2.700H20z" />
+      <path d="M8 21h8v1.400H8z" />
+    </>
+  ),
+  // A motorway running to the horizon, its middle line broken
+  road: (
+    <>
+      <path d="M8.200 3h7.600L22 21H2z" />
+      <path d="M12 4.800v2.400M12 10v3.200M12 16v3.800" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.700" />
+    </>
+  ),
+  // Rails and sleepers running to the horizon
+  track: (
+    <>
+      <path d="M8.600 2.500 4.400 21.500M15.400 2.500l4.200 19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M7.400 5.500h9.200M6.200 10h11.600M5 15h14M3.800 20h16.400" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
+    </>
+  ),
+  // A unicorn's head in profile, horn first
+  unicorn: (
+    <>
+      <path d="M7 21.500c.2-4 1.400-6 3.200-7.600-1.400.8-3 1.400-4.600 1.800l-2-2.600 6.200-5 .6-3.400 2.200 2.400c4.400.4 7 3.800 7.4 8.400.2 2.400 0 4.4-.4 6z" />
+      <path d="M11.600 6.200 5.200 1.200l3.800 6.600z" />
+      <circle cx="10.600" cy="9.600" r="1" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A tall house of business with its flag and lit windows
+  tower: (
+    <>
+      <path d="M6 7h12v14.500H6zM3.500 21h17v1.600h-17z" />
+      <path d="M11.300 1.500h1.4V7h-1.4zM12.700 1.800h4.500l-1.3 1.400 1.3 1.400h-4.5z" />
+      <path d="M8.600 9.600h2v2.200h-2zM13.400 9.600h2v2.200h-2zM8.600 14h2v2.200h-2zM13.400 14h2v2.200h-2zM10.800 18h2.400v3.500h-2.4z" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A suitcase with a coin before it: money from visitors
+  till: (
+    <>
+      <path d="M5.600 6V4.400c0-.7.5-1.2 1.2-1.2h3.400c.7 0 1.2.5 1.2 1.2V6" fill="none" stroke="currentColor" strokeWidth="1.600" />
+      <path d="M1.800 6.400h13.400v12H1.800z" />
+      <circle cx="16.200" cy="15.600" r="6" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" />
+      <path d="M18.400 13.600c-2.200-1.400-4.200.2-4.2 2s2 3.4 4.200 2M12.600 14.800h3.600M12.600 16.600h3.2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" strokeLinecap="round" />
+    </>
+  ),
+  // A barrel on end with its two hoops
+  barrel: (
+    <>
+      <path d="M6.200 2.500h11.6c2 3 2.700 6.2 2.7 9.500s-.7 6.500-2.7 9.500H6.200c-2-3-2.7-6.2-2.7-9.500s.7-6.500 2.7-9.500z" />
+      <path d="M4.400 7.400h15.200M4.400 16.600h15.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.500" />
+      <circle cx="12" cy="12" r="1.600" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;

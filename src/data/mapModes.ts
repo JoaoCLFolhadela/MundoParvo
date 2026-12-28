@@ -35,6 +35,8 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 
 /** Layers of a kind, folded under one row of their category's list. */
 export const LAYER_GROUPS = {
+  transport: { label: 'Transport', icon: 'signpost' },
+  companies: { label: 'Companies', icon: 'tower' },
   food: { label: 'Food', icon: 'cloche' },
   drinks: { label: 'Drinks', icon: 'glasses' },
 } satisfies Record<string, { label: string; icon: LayerIconId }>;
@@ -65,6 +67,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
   { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree', ramp: ['#efe8c8', '#d9dcae', '#b9c78f', '#93ad70', '#6c9055', '#46703e', '#27502b'] },
   { id: 'rain', label: 'Rainfall', category: 'land', icon: 'rain', ramp: ['#f2e8c9', '#d9dcc8', '#b6c9cb', '#8eaec2', '#6690b0', '#3f6e96', '#21486d'] },
+  { id: 'elevation', label: 'Mean elevation', category: 'land', icon: 'summit', ramp: ['#e9ecd0', '#d8d6a6', '#c9b97c', '#b4945a', '#956f42', '#704f30', '#4a3320'] },
   { id: 'zones', label: 'Time zones', category: 'land', icon: 'meridians' },
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
@@ -96,6 +99,11 @@ export const MAP_MODES: MapMode[] = [
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
   { id: 'hours', label: 'Hours worked', category: 'economy', icon: 'anvil' },
   { id: 'tourists', label: 'Tourists', category: 'economy', icon: 'suitcase' },
+  { id: 'tourismRevenue', label: 'Tourism revenue', category: 'economy', icon: 'till' },
+  { id: 'unicorns', label: 'Unicorns', category: 'economy', group: 'companies', icon: 'unicorn' },
+  { id: 'bigCompanies', label: 'Worth over $10 bn', category: 'economy', group: 'companies', icon: 'tower' },
+  { id: 'motorways', label: 'Motorways', category: 'economy', group: 'transport', icon: 'road' },
+  { id: 'rail', label: 'Railways', category: 'economy', group: 'transport', icon: 'track' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'religiousFreedom', label: 'Religious freedom', category: 'faith', icon: 'dove' },
@@ -122,6 +130,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo', group: 'drinks' },
   { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo', group: 'drinks' },
   { id: 'spirits', icon: 'bottle', label: 'Spirits drunk', category: 'parvo', group: 'drinks' },
+  { id: 'alcohol', icon: 'barrel', label: 'Alcohol drunk', category: 'parvo', group: 'drinks' },
   { id: 'coffee', icon: 'cup', label: 'Coffee drunk', category: 'parvo', group: 'drinks' },
   { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo', group: 'drinks' },
   { id: 'milk', icon: 'churn', label: 'Milk and dairy', category: 'parvo', group: 'food' },
@@ -220,7 +229,7 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   const ramp = rampOf(key);
   const place = placer(sorted);
   for (const [iso, v] of vals) colour[iso] = along(ramp, place(v));
-  return { colour, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
+  return { colour, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && (TRIVIA[mode as TriviaKey].absentIsNone || Object.values(colour).includes(NONE)) };
 }
 
 /** Latest value + world rank (ties share a rank), for the hover glance card. */
