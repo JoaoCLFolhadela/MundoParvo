@@ -245,6 +245,20 @@ async function main() {
     console.log(`${ind.key}: ${Object.keys(series).length} countries (OWID)`);
   }
 
+  // Exchange rates: euros per US$ for each year (euro area from 1999, Deutsche Mark before), and
+  // each country's own currency per euro for the latest year, for the "in your money" conversion.
+  const fxRows = await worldBankRows(FX_CODE, true);
+  const eurPerUsd = {};
+  for (const [y, v] of fxRows.DEU ?? []) if (y < 1999) eurPerUsd[y] = v / DEM_PER_EUR;
+  for (const [y, v] of fxRows.EMU ?? []) eurPerUsd[y] = v;
+  const toEuros = (series) => {
+    for (const [iso, pts] of Object.entries(series)) {
+      series[iso] = pts.filter(([y]) => eurPerUsd[y]).map(([y, v]) => [y, round(v * eurPerUsd[y])]);
+      if (!series[iso].length) delete series[iso];
+    }
+    return series;
+  };
+
   if (ONLY) {
     const snapshot = JSON.parse(await readFile(OUT, 'utf8'));
     for (const ind of IMF.filter((i) => ONLY.includes(i.key))) {
@@ -266,6 +280,10 @@ async function main() {
       await addOwid(ind);
       if (indicators[ind.key]) snapshot.indicators[ind.key] = indicators[ind.key];
     }
+    if (ONLY.includes('tourismRevenue')) {
+      await addTourismRevenue(toEuros);
+      snapshot.indicators.tourismRevenue = indicators.tourismRevenue;
+    }
     if (ONLY.includes('gap')) await addGap();
     if (ONLY.includes('housePrices')) await addHousePrices();
     for (const key of ['gap', 'housePrices']) if (indicators[key]) snapshot.indicators[key] = indicators[key];
@@ -279,20 +297,6 @@ async function main() {
     console.log(`Updated ${OUT.pathname}`);
     return;
   }
-
-  // Exchange rates: euros per US$ for each year (euro area from 1999, Deutsche Mark before), and
-  // each country's own currency per euro for the latest year, for the "in your money" conversion.
-  const fxRows = await worldBankRows(FX_CODE, true);
-  const eurPerUsd = {};
-  for (const [y, v] of fxRows.DEU ?? []) if (y < 1999) eurPerUsd[y] = v / DEM_PER_EUR;
-  for (const [y, v] of fxRows.EMU ?? []) eurPerUsd[y] = v;
-  const toEuros = (series) => {
-    for (const [iso, pts] of Object.entries(series)) {
-      series[iso] = pts.filter(([y]) => eurPerUsd[y]).map(([y, v]) => [y, round(v * eurPerUsd[y])]);
-      if (!series[iso].length) delete series[iso];
-    }
-    return series;
-  };
 
   const csv = await (await fetch(CURRENCY_CSV)).text();
   const [head, ...lines] = csv.trim().split('\n');
@@ -340,6 +344,24 @@ async function main() {
     console.log(`${ind.key}: ${Object.keys(series).length} countries`);
   }
   for (const ind of WB) await addWorldBank(ind);
+  await addTourismRevenue(toEuros);
+
+  // Money earned from visitors: the World Bank gives travel only as a share of service exports
+  async function addTourismRevenue(convert) {
+    const [share, services] = await Promise.all(['BX.GSR.TRVL.ZS', 'BX.GSR.NFSV.CD'].map((c) => worldBankRows(c)));
+    const series = {};
+    for (const [iso, pts] of Object.entries(share)) {
+      const total = new Map(services[iso] ?? []);
+      const out = pts.flatMap(([year, pct]) => (total.has(year) ? [[year, (pct / 100) * total.get(year)]] : []));
+      if (out.length) series[iso] = out;
+    }
+    indicators.tourismRevenue = {
+      label: 'Tourism revenue', unit: 'eur', group: 'Economy',
+      source: { name: 'IMF balance of payments (travel), via World Bank', url: 'https://data.worldbank.org/indicator/BX.GSR.TRVL.ZS' },
+      series: convert(series),
+    };
+    console.log(`tourismRevenue: ${Object.keys(series).length} countries`);
+  }
 
   // Fallback for public debt: Eurostat general-government gross debt, % of GDP (EU + EFTA countries)
   async function addEurostatDebt(ind) {

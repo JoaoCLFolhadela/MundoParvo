@@ -19,7 +19,7 @@ const loadExtra = () =>
 
 /** The list, grouped and ordered like the ledger's tabs. Keys with no data are skipped. */
 export const TREND_GROUPS: { title: string; keys: string[] }[] = [
-  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance', 'military', 'education', 'health', 'hours', 'tourists'] },
+  { title: 'Economy', keys: ['gdp', 'gdpPerCapita', 'gdpGrowth', 'unemployment', 'inflation', 'exports', 'debt', 'budgetBalance', 'military', 'education', 'health', 'hours', 'tourists', 'tourismRevenue'] },
   { title: 'Energy', keys: ['power', 'powerPerPerson', 'renewableShare', 'energyPerPerson', 'powerImports', 'co2'] },
   {
     title: 'Population',
