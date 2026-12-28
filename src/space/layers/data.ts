@@ -63,7 +63,7 @@ export const FLEETS: Fleet[] = [
     'Everyone else', 'Companies, armies, universities and countries with a few satellites each.', []),
 ];
 export const SATELLITES: Info = {
-  title: 'Working satellites', about: 'One dot for each. Pick an operator in the list to see only theirs. Heights are stretched and positions are not live.',
+  title: 'Working satellites', about: 'One dot for each. Pick operators in the list to see only theirs. Heights are stretched and positions are not live.',
   facts: [['Working now', 'About 17,000'], ['Starlink’s share', '2 in 3']],
 };
 

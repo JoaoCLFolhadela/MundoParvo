@@ -84,8 +84,8 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
     };
 
     const onWheel = (e: WheelEvent) => {
-      // The ledger and the layer list scroll and the station zooms; none of them flies
-      if ((e.target as Element).closest?.('.space-ledger, .space-pop, .iss-stage')) return;
+      // The ledger, the layer list and the satellites' owners scroll and the station zooms; none of them flies
+      if ((e.target as Element).closest?.('.space-ledger, .space-pop, .space-key, .iss-stage')) return;
       const away = flight.current;
       let ranOn = false;
       if (!away) {
@@ -103,7 +103,7 @@ export function SpaceGate({ svgRef, viewRef, mapCentre, night, atEdge, onLeaving
 
     const spread = (e: TouchEvent) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
     const onTouchStart = (e: TouchEvent) => {
-      if ((e.target as Element).closest?.('.space-ledger, .iss-stage')) { gap = 0; return; }
+      if ((e.target as Element).closest?.('.space-ledger, .space-key, .iss-stage')) { gap = 0; return; }
       gap = e.touches.length === 2 && (flight.current || onMap(e)) ? spread(e) : 0;
       fromMap = false;
       if (gap) mid = between(e);
