@@ -194,7 +194,7 @@ export default function App() {
           <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
           <BadgeToast hidden={rankOpen !== null} onOpen={() => setRankOpen('badges')} />
         </div>
-        {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
+        {rankOpen && <RankWindow start={rankOpen} inSpace={inSpace} onClose={() => setRankOpen(null)} />}
         {settingsOpen && (
           <SettingsWindow
             onClose={() => setSettingsOpen(false)}

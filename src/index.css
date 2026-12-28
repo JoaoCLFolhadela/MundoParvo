@@ -1888,6 +1888,9 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-rise { margin: 0 0 0.6rem; font-weight: 700; color: #6b2a1d; }
 .quiz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.4rem; }
 .quiz-buttons.one { grid-template-columns: minmax(0, 14rem); justify-content: center; }
+.quiz-topics { flex: none; align-self: center; display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.quiz-topics button { min-height: 40px; padding: 0 0.9rem; font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; }
+.quiz-topics button[aria-pressed='true'] { color: #6b2a1d; border-bottom-color: var(--bronze); }
 
 @media (max-width: 420px) {
   .rank-body { padding: 1rem 0.9rem 0.8rem; }

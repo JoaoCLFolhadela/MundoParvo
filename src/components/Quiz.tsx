@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question } from '../data/quiz';
+import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question, type Topic } from '../data/quiz';
 import { formatValue } from '../data/indicators';
 import { EURO } from '../data/money';
 import { POINTS, standing, WORTH } from '../data/ranks';
@@ -62,9 +62,12 @@ function Pips({ results, of }: { results: boolean[]; of: number }) {
   );
 }
 
-export function Quiz({ onDone }: { onDone: () => void }) {
+export function Quiz({ inSpace, onDone }: { inSpace: boolean; onDone: () => void }) {
   const ex = useExplorer();
   const money = useCurrency().current ?? EURO;
+  // Space is not asked about, or even named, until the visitor has been there
+  const flown = ex.space || ex.found.some((k) => k.startsWith('view:'));
+  const [topic, setTopic] = useState<Topic>(inSpace ? 'space' : 'world');
   const [round, setRound] = useState<Question[] | null>(null);
   /** The clock only runs once the visitor says so; playing again is saying so */
   const [going, setGoing] = useState(false);
@@ -80,6 +83,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
   const [ready, setReady] = useState(false);
   const [before, setBefore] = useState(() => standing(ex));
   const answered = useRef(false);
+  const asking = useRef(0);
 
   const start = useCallback(() => {
     setRound(null);
@@ -90,8 +94,12 @@ export function Quiz({ onDone }: { onDone: () => void }) {
     setReady(false);
     answered.current = false;
     const me = explorer.get();
-    makeRound(me, standing(me).index).then(setRound);
-  }, []);
+    const mine = ++asking.current;
+    // A round asked for before the topic was changed may arrive late
+    makeRound(me, standing(me).index, topic)
+      .catch(() => makeRound(me, standing(me).index))
+      .then((r) => { if (mine === asking.current) setRound(r); });
+  }, [topic]);
   useEffect(start, [start]);
 
   const q = round?.[at];
@@ -147,6 +155,13 @@ export function Quiz({ onDone }: { onDone: () => void }) {
       <div className="rank-body quiz-end">
         <RankMedal index={standing(ex).index} />
         <h2>Ready?</h2>
+        {flown && (
+          <div className="quiz-topics" role="group" aria-label="What to be asked about">
+            {(['world', 'space'] as const).map((t) => (
+              <button key={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t === 'world' ? 'The world' : 'Space'}</button>
+            ))}
+          </div>
+        )}
         <div className="quiz-buttons one">
           <button className="gold-btn" onClick={() => setGoing(true)} autoFocus>Start</button>
         </div>
@@ -211,6 +226,7 @@ export function Quiz({ onDone }: { onDone: () => void }) {
               <button key={o} className={state} disabled={done || waiting} onClick={() => answer(o)}>
                 {o}
                 {done && q.figures && <small>{formatValue(q.figures.of[o], q.figures.unit, false, money)}</small>}
+                {done && q.notes && <small>{q.notes[o]}</small>}
               </button>
             );
           })}
