@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import filsaime from './portraits/filsaime.jpg';
 
-const PM: Omit<Leader, 'title'> = { name: 'Alix Didier Fils-Aimé', since: '11 November 2024', portrait: filsaime, portraitCredit: 'CREDIT_filsaime', bio: 'Born in 1971, he is a businessman who headed the Port-au-Prince chamber of commerce. He became Prime Minister in November 2024, and has led the executive alone since the Transitional Presidential Council’s mandate ended on 7 February 2026.', wiki: 'https://en.wikipedia.org/wiki/Alix_Didier_Fils-Aim%C3%A9' };
+const PM: Omit<Leader, 'title'> = { name: 'Alix Didier Fils-Aimé', since: '11 November 2024', portrait: filsaime, portraitCredit: '', bio: 'Born in 1971, he is a businessman who headed the Port-au-Prince chamber of commerce. He became Prime Minister in November 2024, and has led the executive alone since the Transitional Presidential Council’s mandate ended on 7 February 2026.', wiki: 'https://en.wikipedia.org/wiki/Alix_Didier_Fils-Aim%C3%A9' };
 
 export const politics: Politics = {
 system: 'Semi-presidential republic, under transition',

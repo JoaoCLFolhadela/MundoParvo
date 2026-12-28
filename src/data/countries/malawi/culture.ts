@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Built on nsima, a stiff maize porridge, eaten with greens, beans and fish from the lake.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Usipa', detail: 'Tiny lake fish, dried or fried crisp.', image: usipa, imageCredit: 'CREDIT_usipa' },
-{ course: 'main', name: 'Nsima with chambo', detail: 'Maize porridge with the prized tilapia of Lake Malawi and greens.', image: chambo, imageCredit: 'CREDIT_chambo' },
-{ course: 'dessert', name: 'Mbatata biscuits', detail: 'Soft, spiced biscuits made with sweet potato.', image: mbatata, imageCredit: 'CREDIT_mbatata' },
+{ course: 'starter', name: 'Usipa', detail: 'Tiny lake fish, dried or fried crisp.', image: usipa, imageCredit: '' },
+{ course: 'main', name: 'Nsima with chambo', detail: 'Maize porridge with the prized tilapia of Lake Malawi and greens.', image: chambo, imageCredit: '' },
+{ course: 'dessert', name: 'Mbatata biscuits', detail: 'Soft, spiced biscuits made with sweet potato.', image: mbatata, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, lightly fermented drink of white maize and millet or sorghum.', image: thobwa, imageCredit: 'CREDIT_thobwa' },
-{ name: 'Malawi gin and tonic', kind: 'Spirit', detail: 'Locally made gin with tonic, a bar favourite.', image: gin, imageCredit: 'CREDIT_gin' },
-{ name: 'Malawi tea', kind: 'Hot drink', detail: 'Black tea from the estates of Thyolo and Mulanje.', image: tea, imageCredit: 'CREDIT_tea' },
+{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, lightly fermented drink of white maize and millet or sorghum.', image: thobwa, imageCredit: '' },
+{ name: 'Malawi gin and tonic', kind: 'Spirit', detail: 'Locally made gin with tonic, a bar favourite.', image: gin, imageCredit: '' },
+{ name: 'Malawi tea', kind: 'Hot drink', detail: 'Black tea from the estates of Thyolo and Mulanje.', image: tea, imageCredit: '' },
 ],
 },
 music: [

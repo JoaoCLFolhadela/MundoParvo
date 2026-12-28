@@ -3,8 +3,8 @@ import type { Politics } from '../../types';
 import kim from './portraits/kim.jpg';
 import pak from './portraits/pak.jpg';
 
-const KIM = { name: "Kim Jong Un", since: "17 December 2011", portrait: kim, portraitCredit: "CREDIT_kim", bio: "Born in the 1980s and schooled partly in Switzerland, he succeeded his father Kim Jong Il in December 2011. He is general secretary of the Workers’ Party, and the Supreme People’s Assembly appointed him head of state again in March 2026. He has built up the nuclear and missile forces.", wiki: "https://en.wikipedia.org/wiki/Kim_Jong_Un" };
-const PAK = { name: "Pak Thae Song", since: "December 2024", portrait: pak, portraitCredit: "CREDIT_pak", bio: "A Workers’ Party official who has chaired the Supreme People’s Assembly and led party work on science and education. He became premier, head of the cabinet, in December 2024 and was reappointed in March 2026.", wiki: "https://en.wikipedia.org/wiki/Pak_Thae-song" };
+const KIM = { name: "Kim Jong Un", since: "17 December 2011", portrait: kim, portraitCredit: "", bio: "Born in the 1980s and schooled partly in Switzerland, he succeeded his father Kim Jong Il in December 2011. He is general secretary of the Workers’ Party, and the Supreme People’s Assembly appointed him head of state again in March 2026. He has built up the nuclear and missile forces.", wiki: "https://en.wikipedia.org/wiki/Kim_Jong_Un" };
+const PAK = { name: "Pak Thae Song", since: "December 2024", portrait: pak, portraitCredit: "", bio: "A Workers’ Party official who has chaired the Supreme People’s Assembly and led party work on science and education. He became premier, head of the cabinet, in December 2024 and was reappointed in March 2026.", wiki: "https://en.wikipedia.org/wiki/Pak_Thae-song" };
 
 export const politics: Politics = {
 system: 'One-party socialist state',

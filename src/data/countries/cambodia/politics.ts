@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import sihamoni from './portraits/sihamoni.jpg';
 import hunmanet from './portraits/hunmanet.jpg';
 
-const KING: Leader = { title: 'King', name: 'Norodom Sihamoni', since: '14 October 2004', portrait: sihamoni, portraitCredit: 'CREDIT_sihamoni', bio: 'Born in Phnom Penh in 1953, a son of Norodom Sihanouk, he studied dance and music in Czechoslovakia and later represented Cambodia at UNESCO. The Royal Council of the Throne chose him after his father stepped down.', wiki: 'https://en.wikipedia.org/wiki/Norodom_Sihamoni' };
-const PM: Leader & { party: string } = { title: 'Prime Minister', name: 'Hun Manet', party: 'Cambodian People’s Party', since: '22 August 2023', portrait: hunmanet, portraitCredit: 'CREDIT_hunmanet', bio: 'Born in 1977, the eldest son in politics of Hun Sen, he trained at the US Military Academy at West Point and commanded the army before succeeding his father.', wiki: 'https://en.wikipedia.org/wiki/Hun_Manet' };
+const KING: Leader = { title: 'King', name: 'Norodom Sihamoni', since: '14 October 2004', portrait: sihamoni, portraitCredit: '', bio: 'Born in Phnom Penh in 1953, a son of Norodom Sihanouk, he studied dance and music in Czechoslovakia and later represented Cambodia at UNESCO. The Royal Council of the Throne chose him after his father stepped down.', wiki: 'https://en.wikipedia.org/wiki/Norodom_Sihamoni' };
+const PM: Leader & { party: string } = { title: 'Prime Minister', name: 'Hun Manet', party: 'Cambodian People’s Party', since: '22 August 2023', portrait: hunmanet, portraitCredit: '', bio: 'Born in 1977, the eldest son in politics of Hun Sen, he trained at the US Military Academy at West Point and commanded the army before succeeding his father.', wiki: 'https://en.wikipedia.org/wiki/Hun_Manet' };
 
 export const politics: Politics = {
 system: 'Constitutional monarchy',

@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Rice at nearly every meal, with a side dish of greens, meat or fish, and Asian, African and French touches.',
 ranking: { rank: 50, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Composé', detail: 'A cold salad of macaroni and blanched vegetables, a highland take on a French one.', image: compose, imageCredit: 'CREDIT_compose' },
-{ course: 'main', name: 'Romazava', detail: 'A broth of beef and leafy greens, with flowers that leave the mouth tingling; often called the national dish.', image: romazava, imageCredit: 'CREDIT_romazava' },
-{ course: 'dessert', name: 'Koba', detail: 'Ground peanuts, sugar and rice flour wrapped in banana leaves, boiled for many hours and sliced.', image: koba, imageCredit: 'CREDIT_koba' },
+{ course: 'starter', name: 'Composé', detail: 'A cold salad of macaroni and blanched vegetables, a highland take on a French one.', image: compose, imageCredit: '' },
+{ course: 'main', name: 'Romazava', detail: 'A broth of beef and leafy greens, with flowers that leave the mouth tingling; often called the national dish.', image: romazava, imageCredit: '' },
+{ course: 'dessert', name: 'Koba', detail: 'Ground peanuts, sugar and rice flour wrapped in banana leaves, boiled for many hours and sliced.', image: koba, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Ranon’ampango', kind: 'Hot drink', detail: 'Water boiled with the toasted rice left at the bottom of the pot.', image: ranonapango, imageCredit: 'CREDIT_ranonapango' },
-{ name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: 'CREDIT_thb' },
-{ name: 'Rhum arrangé', kind: 'Spirit', detail: 'Rum steeped with fruit and spices such as vanilla.', image: rhumarrange, imageCredit: 'CREDIT_rhumarrange' },
+{ name: 'Ranon’ampango', kind: 'Hot drink', detail: 'Water boiled with the toasted rice left at the bottom of the pot.', image: ranonapango, imageCredit: '' },
+{ name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: '' },
+{ name: 'Rhum arrangé', kind: 'Spirit', detail: 'Rum steeped with fruit and spices such as vanilla.', image: rhumarrange, imageCredit: '' },
 ],
 },
 music: [

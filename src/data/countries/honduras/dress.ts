@@ -5,7 +5,7 @@ import garifuna from './dress/garifuna.jpg';
 import folk from './dress/folk.jpg';
 
 export const dress: Dress[] = [
-{ name: 'Lenca dress', region: 'Intibucá and La Paz', image: lenca, imageCredit: 'CREDIT_lenca', imagePage: 'PAGE_lenca', detail: 'Bright headscarves and full skirts worn by Lenca women in the western highlands.' },
-{ name: 'Garífuna dress', region: 'Caribbean coast', image: garifuna, imageCredit: 'CREDIT_garifuna', imagePage: 'PAGE_garifuna', detail: 'Checked or bright dresses and matching headwraps, worn for dances and feast days.' },
-{ name: 'Folk dance dress', region: 'Nationwide', image: folk, imageCredit: 'CREDIT_folk', imagePage: 'PAGE_folk', detail: 'Wide coloured skirts with ribbons for women, white clothes, a neckerchief and straw hat for men.' },
+{ name: 'Lenca dress', region: 'Intibucá and La Paz', image: lenca, imageCredit: '', imagePage: '', detail: 'Bright headscarves and full skirts worn by Lenca women in the western highlands.' },
+{ name: 'Garífuna dress', region: 'Caribbean coast', image: garifuna, imageCredit: '', imagePage: '', detail: 'Checked or bright dresses and matching headwraps, worn for dances and feast days.' },
+{ name: 'Folk dance dress', region: 'Nationwide', image: folk, imageCredit: '', imagePage: '', detail: 'Wide coloured skirts with ribbons for women, white clothes, a neckerchief and straw hat for men.' },
 ];

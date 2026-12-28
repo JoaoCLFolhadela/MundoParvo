@@ -23,14 +23,14 @@ gastronomy: {
 about: 'French, African and Indigenous roots: rice and beans, root crops, plantains and bold citrus and chilli seasoning.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Accra', detail: 'Crisp fritters of grated malanga root with herbs and pepper.', image: accra, imageCredit: 'CREDIT_accra' },
-{ course: 'main', name: 'Griot', detail: 'Pork marinated in citrus and spice, simmered and then fried, served with spicy pickled slaw.', image: griot, imageCredit: 'CREDIT_griot' },
-{ course: 'dessert', name: 'Pain patate', detail: 'A dense, spiced cake of sweet potato, banana and coconut milk.', image: painpatate, imageCredit: 'CREDIT_painpatate' },
+{ course: 'starter', name: 'Accra', detail: 'Crisp fritters of grated malanga root with herbs and pepper.', image: accra, imageCredit: '' },
+{ course: 'main', name: 'Griot', detail: 'Pork marinated in citrus and spice, simmered and then fried, served with spicy pickled slaw.', image: griot, imageCredit: '' },
+{ course: 'dessert', name: 'Pain patate', detail: 'A dense, spiced cake of sweet potato, banana and coconut milk.', image: painpatate, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Cremas', kind: 'Liqueur', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.', image: cremas, imageCredit: 'CREDIT_cremas' },
-{ name: 'Clairin', kind: 'Spirit', detail: 'A raw cane spirit from small rural distilleries.', image: clairin, imageCredit: 'CREDIT_clairin' },
-{ name: 'Akasan', kind: 'Hot or cold drink', detail: 'A thick maize drink with milk, cinnamon and star anise.', image: akasan, imageCredit: 'CREDIT_akasan' },
+{ name: 'Cremas', kind: 'Liqueur', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.', image: cremas, imageCredit: '' },
+{ name: 'Clairin', kind: 'Spirit', detail: 'A raw cane spirit from small rural distilleries.', image: clairin, imageCredit: '' },
+{ name: 'Akasan', kind: 'Hot or cold drink', detail: 'A thick maize drink with milk, cinnamon and star anise.', image: akasan, imageCredit: '' },
 ],
 },
 music: [

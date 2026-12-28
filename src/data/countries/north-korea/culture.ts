@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Korean cooking of rice, noodles and kimchi, milder in the north, with maize and potatoes as everyday staples.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Nokdu jijim", detail: "A crisp mung bean pancake, a Pyongyang favourite.", image: bindaetteok, imageCredit: "CREDIT_bindaetteok" },
-{ course: "main", name: "Pyongyang raengmyon", detail: "Cold buckwheat noodles in a clear, chilled broth.", image: raengmyon, imageCredit: "CREDIT_raengmyon" },
-{ course: "dessert", name: "Yakgwa", detail: "Deep-fried honey cakes of wheat flour and sesame oil, linked with Kaesong.", image: yakgwa, imageCredit: "CREDIT_yakgwa" },
+{ course: "starter", name: "Nokdu jijim", detail: "A crisp mung bean pancake, a Pyongyang favourite.", image: bindaetteok, imageCredit: "" },
+{ course: "main", name: "Pyongyang raengmyon", detail: "Cold buckwheat noodles in a clear, chilled broth.", image: raengmyon, imageCredit: "" },
+{ course: "dessert", name: "Yakgwa", detail: "Deep-fried honey cakes of wheat flour and sesame oil, linked with Kaesong.", image: yakgwa, imageCredit: "" },
 ],
 drinks: [
-{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: "CREDIT_soju" },
-{ name: "Taedonggang beer", kind: "Beer", detail: "The best-known North Korean beer, brewed in Pyongyang.", image: taedonggang, imageCredit: "CREDIT_taedonggang" },
-{ name: "Sikhye", kind: "Soft drink", detail: "A sweet, cold rice drink served at holidays.", image: sikhye, imageCredit: "CREDIT_sikhye" },
+{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: "" },
+{ name: "Taedonggang beer", kind: "Beer", detail: "The best-known North Korean beer, brewed in Pyongyang.", image: taedonggang, imageCredit: "" },
+{ name: "Sikhye", kind: "Soft drink", detail: "A sweet, cold rice drink served at holidays.", image: sikhye, imageCredit: "" },
 ],
 },
 music: [

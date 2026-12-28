@@ -6,8 +6,6 @@ import alloco from './dishes/alloco.jpg';
 import tigadegena from './dishes/tigadegena.jpg';
 import degue from './dishes/degue.jpg';
 import bissap from './drinks/bissap.jpg';
-import ginger from './drinks/ginger.jpg';
-import attaya from './drinks/attaya.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -22,13 +20,13 @@ about: 'Built on millet, rice, sorghum and maize, eaten with sauces of peanut or
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: "Alloco", detail: "Ripe plantain fried golden, often with chilli sauce and onion.", image: alloco, imageCredit: '' },
-{ course: 'main', name: "Tigadèguèna", detail: "Meat and vegetables simmered in a thick peanut sauce, served over rice.", image: tigadegena, imageCredit: '' },
+{ course: 'main', name: "Tigadèguèna", detail: "Meat and vegetables simmered in a thick peanut sauce, served over rice.", image: tigadegena, imageCredit: 'Marshiayers, CC0' },
 { course: 'dessert', name: "Dèguè", detail: "Grains of millet in sweetened sour milk or yoghurt.", image: degue, imageCredit: '' },
 ],
 drinks: [
-{ name: "Dabileni", kind: "Soft drink", detail: "A cold red drink of hibiscus flowers, sweetened and often minted.", image: bissap, imageCredit: '' },
-{ name: "Ginger juice", kind: "Soft drink", detail: "Fresh ginger with sugar and lemon, sharp and fiery.", image: ginger, imageCredit: '' },
-{ name: "Attaya", kind: "Hot drink", detail: "Strong sweet green tea, brewed in three slow rounds among friends.", image: attaya, imageCredit: '' },
+{ name: "Dabileni", kind: "Soft drink", detail: "A cold red drink of hibiscus flowers, sweetened and often minted.", image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: "Ginger juice", kind: "Soft drink", detail: "Fresh ginger with sugar and lemon, sharp and fiery." },
+{ name: "Attaya", kind: "Hot drink", detail: "Strong sweet green tea, brewed in three slow rounds among friends." },
 ],
 },
 music: [{"name": "Griot song", "detail": "Hereditary singers and praise-keepers who carry history in music."}, {"name": "Kora", "detail": "A 21-string harp-lute; Toumani Diabaté made it widely known."}, {"name": "Desert blues", "detail": "Guitar music of the north, linked to Ali Farka Touré and to Tinariwen."}, {"name": "Wassoulou", "detail": "Women-led songs of the south, with Oumou Sangaré as its star."}, {"name": "Ngoni", "detail": "A small plucked lute, an ancestor of the banjo."}, {"name": "Balafon", "detail": "A wooden xylophone with gourd resonators."}, {"name": "Afro-pop", "detail": "Salif Keita took Mandé singing to world stages."}],

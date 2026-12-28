@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import mnangagwa from './portraits/mnangagwa.jpg';
 
-const ED: Omit<Leader, 'title'> = { name: 'Emmerson Mnangagwa', since: '24 November 2017', portrait: mnangagwa, portraitCredit: '', bio: 'A veteran of the independence war, he served for decades as a minister under Robert Mugabe. He took power in 2017 after the army moved against Mugabe, won elections in 2018 and 2023, and in 2026 had his term extended to 2030.', wiki: 'https://en.wikipedia.org/wiki/Emmerson_Mnangagwa' };
+const ED: Omit<Leader, 'title'> = { name: 'Emmerson Mnangagwa', since: '24 November 2017', portrait: mnangagwa, portraitCredit: 'Mqondisi Dube / VOA, Public domain', bio: 'A veteran of the independence war, he served for decades as a minister under Robert Mugabe. He took power in 2017 after the army moved against Mugabe, won elections in 2018 and 2023, and in 2026 had his term extended to 2030.', wiki: 'https://en.wikipedia.org/wiki/Emmerson_Mnangagwa' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

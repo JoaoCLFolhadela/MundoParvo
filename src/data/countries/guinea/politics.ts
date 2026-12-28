@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import doumbouya from './portraits/doumbouya.jpg';
 import bahoury from './portraits/bahoury.jpg';
 
-const DOUMBOUYA: Omit<Leader, 'title'> = { name: 'Mamady Doumbouya', since: '5 September 2021', portrait: doumbouya, portraitCredit: 'CREDIT_doumbouya', bio: 'Born in the Kankan region in 1984, he served in the French Foreign Legion and then led Guinea’s special forces. He seized power in 2021, won the December 2025 election with 87% of the vote and was sworn in as civilian president in January 2026.', wiki: 'https://en.wikipedia.org/wiki/Mamady_Doumbouya' };
+const DOUMBOUYA: Omit<Leader, 'title'> = { name: 'Mamady Doumbouya', since: '5 September 2021', portrait: doumbouya, portraitCredit: '', bio: 'Born in the Kankan region in 1984, he served in the French Foreign Legion and then led Guinea’s special forces. He seized power in 2021, won the December 2025 election with 87% of the vote and was sworn in as civilian president in January 2026.', wiki: 'https://en.wikipedia.org/wiki/Mamady_Doumbouya' };
 
 export const politics: Politics = {
 system: 'Presidential republic',
 systemDefinition: 'The President is elected by the people for seven years, renewable once, and appoints the Prime Minister. Parliament has two houses, the National Assembly and a new Senate.',
 headOfState: { title: 'President', ...DOUMBOUYA },
-headOfGovernment: { title: 'Prime Minister', party: 'No party confirmed', name: 'Amadou Oury Bah', since: '27 February 2024', portrait: bahoury, portraitCredit: 'CREDIT_bahoury', bio: 'Born in Pita in 1958, he grew up partly in exile in Senegal and was a founder of an opposition party. The junta made him Prime Minister in 2024, and he was reappointed in January 2026.', wiki: 'https://en.wikipedia.org/wiki/Bah_Oury' },
+headOfGovernment: { title: 'Prime Minister', party: 'No party confirmed', name: 'Amadou Oury Bah', since: '27 February 2024', portrait: bahoury, portraitCredit: '', bio: 'Born in Pita in 1958, he grew up partly in exile in Senegal and was a founder of an opposition party. The junta made him Prime Minister in 2024, and he was reappointed in January 2026.', wiki: 'https://en.wikipedia.org/wiki/Bah_Oury' },
 power: { holders: [
 { name: 'President', role: 'Head of state', detail: 'Holds the main powers, appoints the government and a third of the Senate.' },
 { name: 'Prime Minister', role: 'Runs the government', detail: 'Appointed by the President.' },

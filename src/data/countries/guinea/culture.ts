@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Rice at the centre, with sauces of leaves, peanuts or palm oil, plus cassava, fonio, plantain and fish from the coast.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Aloko', detail: 'Fried ripe plantain, often with a hot pepper sauce, sold at street stalls.', image: aloko, imageCredit: 'CREDIT_aloko' },
-{ course: 'main', name: 'Rice with cassava leaf sauce', detail: 'Pounded cassava leaves stewed with palm oil or peanut and often smoked fish.', image: cassavaleaf, imageCredit: 'CREDIT_cassavaleaf' },
-{ course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: 'CREDIT_thiakry' },
+{ course: 'starter', name: 'Aloko', detail: 'Fried ripe plantain, often with a hot pepper sauce, sold at street stalls.', image: aloko, imageCredit: '' },
+{ course: 'main', name: 'Rice with cassava leaf sauce', detail: 'Pounded cassava leaves stewed with palm oil or peanut and often smoked fish.', image: cassavaleaf, imageCredit: '' },
+{ course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Ginger juice', kind: 'Soft drink', detail: 'Fiery pressed ginger, sweetened and served cold.', image: ginger, imageCredit: 'CREDIT_ginger' },
-{ name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: 'CREDIT_bissap' },
-{ name: 'Attaya', kind: 'Hot drink', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.', image: attaya, imageCredit: 'CREDIT_attaya' },
+{ name: 'Ginger juice', kind: 'Soft drink', detail: 'Fiery pressed ginger, sweetened and served cold.', image: ginger, imageCredit: '' },
+{ name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: '' },
+{ name: 'Attaya', kind: 'Hot drink', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.', image: attaya, imageCredit: '' },
 ],
 },
 music: [

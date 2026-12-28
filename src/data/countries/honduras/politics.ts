@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import asfura from './portraits/asfura.jpg';
 
-const ASFURA: Omit<Leader, 'title'> = { name: 'Nasry Asfura', since: '27 January 2026', portrait: asfura, portraitCredit: 'CREDIT_asfura', bio: 'Born in 1958, he is a construction businessman of the National Party and was mayor of Tegucigalpa from 2014 to 2022. He narrowly won the November 2025 election.', wiki: 'https://en.wikipedia.org/wiki/Nasry_Asfura' };
+const ASFURA: Omit<Leader, 'title'> = { name: 'Nasry Asfura', since: '27 January 2026', portrait: asfura, portraitCredit: '', bio: 'Born in 1958, he is a construction businessman of the National Party and was mayor of Tegucigalpa from 2014 to 2022. He narrowly won the November 2025 election.', wiki: 'https://en.wikipedia.org/wiki/Nasry_Asfura' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

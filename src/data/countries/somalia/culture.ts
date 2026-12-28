@@ -5,7 +5,6 @@ import { dress } from './dress';
 import sambuus from './dishes/sambuus.jpg';
 import bariis from './dishes/bariis.jpg';
 import xalwo from './dishes/xalwo.jpg';
-import shaah from './drinks/shaah.jpg';
 import qaxwo from './drinks/qaxwo.jpg';
 import camelmilk from './drinks/camelmilk.jpg';
 
@@ -21,14 +20,14 @@ gastronomy: {
 about: 'Herders’ milk and meat meet the rice, spices and pasta brought by ocean trade and Italian rule.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Sambuus", detail: "Crisp fried triangles filled with spiced meat or fish, much eaten in Ramadan.", image: sambuus, imageCredit: '' },
+{ course: "starter", name: "Sambuus", detail: "Crisp fried triangles filled with spiced meat or fish, much eaten in Ramadan.", image: sambuus, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
 { course: "main", name: "Bariis iskukaris", detail: "Fragrant rice cooked with spices, served with goat or camel meat and often a banana.", image: bariis, imageCredit: '' },
 { course: "dessert", name: "Xalwo", detail: "A dense sweet of sugar, starch, oil and cardamom, served at feasts.", image: xalwo, imageCredit: '' },
 ],
 drinks: [
-{ name: "Shaah", kind: "Hot drink", detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk.", image: shaah, imageCredit: '' },
-{ name: "Qaxwo", kind: "Hot drink", detail: "Spiced coffee, offered to guests.", image: qaxwo, imageCredit: '' },
-{ name: "Camel milk", kind: "Milk drink", detail: "The herder’s staple, drunk fresh or soured.", image: camelmilk, imageCredit: '' },
+{ name: "Shaah", kind: "Hot drink", detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk." },
+{ name: "Qaxwo", kind: "Hot drink", detail: "Spiced coffee, offered to guests.", image: qaxwo, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: "Camel milk", kind: "Milk drink", detail: "The herder’s staple, drunk fresh or soured.", image: camelmilk, imageCredit: 'krebsmaus07 from Flickr, CC BY 2.0' },
 ],
 },
 music: [

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'A herders’ table of meat and dairy, rich in summer with white foods and in winter with mutton.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Buuz', detail: 'Steamed dumplings filled with mutton or beef, made by the hundred for the Lunar New Year.', image: buuz, imageCredit: 'CREDIT_buuz' },
-{ course: 'main', name: 'Khorkhog', detail: 'Mutton cooked with hot stones inside a sealed can.', image: khorkhog, imageCredit: 'CREDIT_khorkhog' },
-{ course: 'dessert', name: 'Ul boov', detail: 'Long fried biscuits stacked in tiers and topped with sweets for the New Year.', image: boov, imageCredit: 'CREDIT_boov' },
+{ course: 'starter', name: 'Buuz', detail: 'Steamed dumplings filled with mutton or beef, made by the hundred for the Lunar New Year.', image: buuz, imageCredit: '' },
+{ course: 'main', name: 'Khorkhog', detail: 'Mutton cooked with hot stones inside a sealed can.', image: khorkhog, imageCredit: '' },
+{ course: 'dessert', name: 'Ul boov', detail: 'Long fried biscuits stacked in tiers and topped with sweets for the New Year.', image: boov, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Airag', kind: 'Fermented milk', detail: 'Lightly alcoholic, sour mare’s milk, the drink of summer.', image: airag, imageCredit: 'CREDIT_airag' },
-{ name: 'Süütei tsai', kind: 'Hot drink', detail: 'Salted milk tea, offered to every guest.', image: suuteitsai, imageCredit: 'CREDIT_suuteitsai' },
-{ name: 'Mongolian vodka', kind: 'Spirit', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.', image: arkhi, imageCredit: 'CREDIT_arkhi' },
+{ name: 'Airag', kind: 'Fermented milk', detail: 'Lightly alcoholic, sour mare’s milk, the drink of summer.', image: airag, imageCredit: '' },
+{ name: 'Süütei tsai', kind: 'Hot drink', detail: 'Salted milk tea, offered to every guest.', image: suuteitsai, imageCredit: '' },
+{ name: 'Mongolian vodka', kind: 'Spirit', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.', image: arkhi, imageCredit: '' },
 ],
 },
 music: [

@@ -5,7 +5,6 @@ import { dress } from './dress';
 import chikanda from './dishes/chikanda.jpg';
 import ifisashi from './dishes/ifisashi.jpg';
 import vitumbuwa from './dishes/vitumbuwa.jpg';
-import mosi from './drinks/mosi.jpg';
 import munkoyo from './drinks/munkoyo.jpg';
 import thobwa from './drinks/thobwa.jpg';
 
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Built on nshima, a stiff maize porridge eaten by hand with greens, groundnuts, beans, fish or meat.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Chikanda', detail: 'A sliced loaf of pounded orchid tubers, groundnuts and chilli.', image: chikanda, imageCredit: '' },
-{ course: 'main', name: 'Nshima with ifisashi', detail: 'Maize porridge with greens stewed in ground peanuts.', image: ifisashi, imageCredit: '' },
-{ course: 'dessert', name: 'Vitumbuwa', detail: 'Small fried balls of sweet dough sold by street vendors.', image: vitumbuwa, imageCredit: '' },
+{ course: 'starter', name: 'Chikanda', detail: 'A sliced loaf of pounded orchid tubers, groundnuts and chilli.', image: chikanda, imageCredit: 'LittleT889, CC BY-SA 4.0' },
+{ course: 'main', name: 'Nshima with ifisashi', detail: 'Maize porridge with greens stewed in ground peanuts.', image: ifisashi, imageCredit: 'LittleT889, CC BY 4.0' },
+{ course: 'dessert', name: 'Vitumbuwa', detail: 'Small fried balls of sweet dough sold by street vendors.', image: vitumbuwa, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Mosi', kind: 'Beer', detail: 'A pale lager named after Victoria Falls.', image: mosi, imageCredit: '' },
-{ name: 'Munkoyo', kind: 'Fermented drink', detail: 'A sweet-sour drink of maize porridge and a wild root.', image: munkoyo, imageCredit: '' },
-{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, filling drink of millet or sorghum, popular in the east.', image: thobwa, imageCredit: '' },
+{ name: 'Mosi', kind: 'Beer', detail: 'A pale lager named after Victoria Falls.' },
+{ name: 'Munkoyo', kind: 'Fermented drink', detail: 'A sweet-sour drink of maize porridge and a wild root.', image: munkoyo, imageCredit: 'Pearson, CC BY-SA 4.0' },
+{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, filling drink of millet or sorghum, popular in the east.', image: thobwa, imageCredit: 'David Atherton, CC BY-SA 4.0' },
 ],
 },
 music: [

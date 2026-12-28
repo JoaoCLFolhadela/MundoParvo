@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Maize and beans are the base, with Indigenous and Spanish roots and coconut cooking on the Caribbean coast.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank not read; kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Quesillo', detail: 'Soft cheese wrapped in a tortilla with pickled onion and sour cream.', image: quesillo, imageCredit: 'CREDIT_quesillo' },
-{ course: 'main', name: 'Nacatamal', detail: 'A large maize parcel with pork, rice and potato, steamed in plantain leaves.', image: nacatamal, imageCredit: 'CREDIT_nacatamal' },
-{ course: 'dessert', name: 'Pío Quinto', detail: 'Sponge cake soaked in rum syrup under a custard with cinnamon.', image: pioquinto, imageCredit: 'CREDIT_pioquinto' },
+{ course: 'starter', name: 'Quesillo', detail: 'Soft cheese wrapped in a tortilla with pickled onion and sour cream.', image: quesillo, imageCredit: '' },
+{ course: 'main', name: 'Nacatamal', detail: 'A large maize parcel with pork, rice and potato, steamed in plantain leaves.', image: nacatamal, imageCredit: '' },
+{ course: 'dessert', name: 'Pío Quinto', detail: 'Sponge cake soaked in rum syrup under a custard with cinnamon.', image: pioquinto, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: 'CREDIT_pinolillo' },
-{ name: 'Macuá', kind: 'Cocktail', detail: 'White rum with guava and lemon juice.', image: macua, imageCredit: 'CREDIT_macua' },
-{ name: 'Flor de Caña', kind: 'Rum', detail: 'The best-known rum, made at Chichigalpa.', image: ron, imageCredit: 'CREDIT_ron' },
+{ name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: '' },
+{ name: 'Macuá', kind: 'Cocktail', detail: 'White rum with guava and lemon juice.', image: macua, imageCredit: '' },
+{ name: 'Flor de Caña', kind: 'Rum', detail: 'The best-known rum, made at Chichigalpa.', image: ron, imageCredit: '' },
 ],
 },
 music: [

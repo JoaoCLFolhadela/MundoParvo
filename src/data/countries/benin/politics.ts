@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import wadagni from './portraits/wadagni.jpg';
 
-const WADAGNI: Omit<Leader, 'title'> = { name: 'Romuald Wadagni', since: '24 May 2026', portrait: wadagni, portraitCredit: 'CREDIT_wadagni', bio: 'Born in Lokossa in 1976, he studied finance in Grenoble and became a partner at the accounting firm Deloitte. He was finance minister from 2016 to 2026 and won the April 2026 presidential election with about 94% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Romuald_Wadagni' };
+const WADAGNI: Omit<Leader, 'title'> = { name: 'Romuald Wadagni', since: '24 May 2026', portrait: wadagni, portraitCredit: '', bio: 'Born in Lokossa in 1976, he studied finance in Grenoble and became a partner at the accounting firm Deloitte. He was finance minister from 2016 to 2026 and won the April 2026 presidential election with about 94% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Romuald_Wadagni' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

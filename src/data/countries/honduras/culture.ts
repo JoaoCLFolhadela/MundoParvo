@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on maize, beans and plantain, with coconut and seafood on the Caribbean coast.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Tajadas', detail: 'Crisp slices of fried green banana, often topped with cabbage and sauce.', image: tajadas, imageCredit: 'CREDIT_tajadas' },
-{ course: 'main', name: 'Baleada', detail: 'A soft wheat tortilla folded over refried beans, cream and cheese.', image: baleada, imageCredit: 'CREDIT_baleada' },
-{ course: 'dessert', name: 'Tres leches cake', detail: 'Sponge soaked in three kinds of milk.', image: tresleches, imageCredit: 'CREDIT_tresleches' },
+{ course: 'starter', name: 'Tajadas', detail: 'Crisp slices of fried green banana, often topped with cabbage and sauce.', image: tajadas, imageCredit: '' },
+{ course: 'main', name: 'Baleada', detail: 'A soft wheat tortilla folded over refried beans, cream and cheese.', image: baleada, imageCredit: '' },
+{ course: 'dessert', name: 'Tres leches cake', detail: 'Sponge soaked in three kinds of milk.', image: tresleches, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Coffee', kind: 'Hot drink', detail: 'Grown in the highlands and drunk sweet, often with pastries.', image: coffee, imageCredit: 'CREDIT_coffee' },
-{ name: 'Horchata', kind: 'Soft drink', detail: 'A cool drink of rice or seeds with cinnamon.', image: horchata, imageCredit: 'CREDIT_horchata' },
-{ name: 'Gifiti', kind: 'Liqueur', detail: 'A Garífuna rum steeped with herbs and roots.', image: guifiti, imageCredit: 'CREDIT_guifiti' },
+{ name: 'Coffee', kind: 'Hot drink', detail: 'Grown in the highlands and drunk sweet, often with pastries.', image: coffee, imageCredit: '' },
+{ name: 'Horchata', kind: 'Soft drink', detail: 'A cool drink of rice or seeds with cinnamon.', image: horchata, imageCredit: '' },
+{ name: 'Gifiti', kind: 'Liqueur', detail: 'A Garífuna rum steeped with herbs and roots.', image: guifiti, imageCredit: '' },
 ],
 },
 music: [

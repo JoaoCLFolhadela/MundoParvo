@@ -5,9 +5,6 @@ import { dress } from './dress';
 import samsa from './dishes/samsa.jpg';
 import to from './dishes/to.jpg';
 import degue from './dishes/degue.jpg';
-import zoomkoom from './drinks/zoomkoom.jpg';
-import dolo from './drinks/dolo.jpg';
-import bissap from './drinks/bissap.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -21,14 +18,14 @@ gastronomy: {
 about: 'A cuisine of grains and sauces: millet, sorghum, maize and rice, with leaves, okra, groundnuts and beans, and grilled meat by the roadside.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Samsa", detail: "Small golden fritters of ground beans, eaten hot with chilli.", image: samsa, imageCredit: '' },
+{ course: 'starter', name: "Samsa", detail: "Small golden fritters of ground beans, eaten hot with chilli.", image: samsa, imageCredit: 'AkinkuotuFunmi, CC BY-SA 4.0' },
 { course: 'main', name: "Tô", detail: "A firm porridge of millet, sorghum or maize, dipped into a sauce of leaves or okra.", image: to, imageCredit: '' },
-{ course: 'dessert', name: "Dèguè", detail: "Little grains of millet in sweetened soured milk, served cold.", image: degue, imageCredit: '' },
+{ course: 'dessert', name: "Dèguè", detail: "Little grains of millet in sweetened soured milk, served cold.", image: degue, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Zoom-koom", kind: "Soft drink", detail: "Millet flour and water with ginger and tamarind, offered to guests.", image: zoomkoom, imageCredit: '' },
-{ name: "Dolo", kind: "Beer", detail: "A cloudy sorghum beer, brewed mostly by women and drunk from calabashes.", image: dolo, imageCredit: '' },
-{ name: "Bissap", kind: "Soft drink", detail: "A deep red drink of hibiscus flowers, served cold and sweet.", image: bissap, imageCredit: '' },
+{ name: "Zoom-koom", kind: "Soft drink", detail: "Millet flour and water with ginger and tamarind, offered to guests." },
+{ name: "Dolo", kind: "Beer", detail: "A cloudy sorghum beer, brewed mostly by women and drunk from calabashes." },
+{ name: "Bissap", kind: "Soft drink", detail: "A deep red drink of hibiscus flowers, served cold and sweet." },
 ],
 },
 music: [{"name": "Balafon music", "detail": "Wooden xylophones over gourds, central to the south-west."}, {"name": "Mossi court drums", "detail": "Drummers recite royal history with calabash and talking drums."}, {"name": "Warba", "detail": "A fast Mossi dance with rolling hips and sharp rhythm."}, {"name": "Djembe ensembles", "detail": "Hand drums and percussion, carried abroad by groups such as Farafina."}, {"name": "Liwaga", "detail": "A Mossi dance style taken up in modern pop."}, {"name": "Burkinabè rap", "detail": "Outspoken hip hop that has often voiced political protest."}],

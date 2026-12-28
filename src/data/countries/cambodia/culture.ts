@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Rice and freshwater fish at the centre, with lemongrass, galangal, palm sugar and fermented fish paste.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Plea sach ko', detail: 'A sharp salad of beef cured in lime juice with herbs and peanuts.', image: pleasachko, imageCredit: 'CREDIT_pleasachko' },
-{ course: 'main', name: 'Fish amok', detail: 'Fish in a soft coconut curry steamed in banana leaf.', image: amok, imageCredit: 'CREDIT_amok' },
-{ course: 'dessert', name: 'Num ansom', detail: 'Sticky rice rolled around banana, wrapped in leaves and boiled, made for festivals.', image: numansom, imageCredit: 'CREDIT_numansom' },
+{ course: 'starter', name: 'Plea sach ko', detail: 'A sharp salad of beef cured in lime juice with herbs and peanuts.', image: pleasachko, imageCredit: '' },
+{ course: 'main', name: 'Fish amok', detail: 'Fish in a soft coconut curry steamed in banana leaf.', image: amok, imageCredit: '' },
+{ course: 'dessert', name: 'Num ansom', detail: 'Sticky rice rolled around banana, wrapped in leaves and boiled, made for festivals.', image: numansom, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: 'CREDIT_sugarcane' },
-{ name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: 'CREDIT_palm' },
-{ name: 'Iced coffee', kind: 'Coffee', detail: 'Strong dark coffee over ice with sweetened condensed milk.', image: coffee, imageCredit: 'CREDIT_coffee' },
+{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: '' },
+{ name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: '' },
+{ name: 'Iced coffee', kind: 'Coffee', detail: 'Strong dark coffee over ice with sweetened condensed milk.', image: coffee, imageCredit: '' },
 ],
 },
 music: [
