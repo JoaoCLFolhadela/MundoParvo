@@ -93,19 +93,18 @@ export const economy: StatSection[] = [
   {
     title: 'Great companies',
     companies: [
-      { name: 'Andbank', initials: 'AB', color: '#1f3f6b', sector: 'Private banking', figure: '€66 bn', figureLabel: 'client business 2025', detail: 'The largest banking group, active well beyond Andorra', note: 'Money managed and lent, not sales. Profit €50.6 million.', confidence: 'official', source: DIARI('260410/andbank-assoleix-volum-record-negoci-s-enfila-als-66-150-milions_193713.html') },
-      { name: 'Creand', initials: 'CR', color: '#7a2a4a', sector: 'Banking', figure: '€38.8 bn', figureLabel: 'client business 2025', detail: 'Formerly Crèdit Andorrà, founded in 1949', note: 'Money managed and lent, not sales. Profit €63.2 million.', confidence: 'official', source: DIARI('260408/creand-obte-benefici-63-milions-d-euros-2025_193582.html') },
-      { name: 'MoraBanc', initials: 'MB', color: '#c8602a', sector: 'Banking', figure: '€20.1 bn', figureLabel: 'assets managed 2025', detail: 'Family-rooted bank in business since the 1950s', note: 'Money managed for clients, not sales. Profit €62.5 million.', confidence: 'official', source: { name: 'MoraBanc, 2025 results', url: 'https://www.morabanc.ad/en/thinkbank/press-room/morabanc-reaches-62-5-million-eur-profit-10-consecutive-years-growth' } },
-      { name: 'Andorra Telecom', initials: 'AT', color: '#2f6b5a', sector: 'Telecommunications', figure: '€84.5 m', figureLabel: 'revenue 2025', detail: 'The state-owned phone and internet operator', note: 'Net profit €29.2 million.', confidence: 'estimate', source: ALTO('andorra-telecom-29-2m-profit-2025-5g-10gpon-260331') },
-      { name: 'FEDA', initials: 'FE', color: '#34698c', sector: 'Electricity', figure: '€25.4 m', figureLabel: 'profit 2025', detail: 'The public power company', note: 'Group profit, not sales.', confidence: 'estimate', source: ALTO('andorra-feda-25-4m-profit-2025-equity-growt-260402') },
-    ],
+{ name: 'Andbank', initials: 'AB', color: '#1f3f6b', sector: 'Private banking', figure: '€319 m', figureLabel: 'banking income 2025', detail: 'The largest banking group, active well beyond Andorra', note: 'Gross margin from ordinary activities.', confidence: 'official', source: { name: 'Andbank, 2025 results', url: 'https://www.andbank.com/en/the-andbank-group-increases-profits-by-10-to-e50-6-million-and-reaches-turnover-of-e66-15-billion-up-26-3/' } },
+{ name: 'Creand', initials: 'CR', color: '#7a2a4a', sector: 'Banking', figure: '€214 m', figureLabel: 'operating income 2025', detail: 'Formerly Crèdit Andorrà, founded in 1949', note: 'Total operating income, net of expenses.', confidence: 'official', source: { name: 'Creand, financial statements 2025', url: 'https://creandgroup.com/wp-content/uploads/ENG_Creand-Group_Financial-Statements-2025_WEB.pdf' } },
+{ name: 'FEDA', initials: 'FE', color: '#34698c', sector: 'Electricity', figure: '€106 m', figureLabel: 'turnover 2025', detail: 'The public power company', note: 'Turnover of the FEDA group.', confidence: 'estimate', source: { name: 'FEDA, annual report 2025', url: 'https://www.feda.ad/fitxers/documents/Memoria2025.pdf' } },
+{ name: 'Andorra Telecom', initials: 'AT', color: '#2f6b5a', sector: 'Telecommunications', figure: '€84.5 m', figureLabel: 'revenue 2025', detail: 'The state-owned phone and internet operator', note: 'Net profit €29.2 million.', confidence: 'estimate', source: ALTO('andorra-telecom-29-2m-profit-2025-5g-10gpon-260331') },
+],
     shareTitle: 'Their share of the economy',
-    intro: 'Banks, the two public utilities and big retailers lead a country of very small firms. Banks report the money they look after rather than sales, so they cannot be set against GDP.',
+    intro: 'Banks, the two public utilities and big retailers lead a country of very small firms. A bank’s revenue is its banking income.',
     bars: [
       { title: 'Who makes the business economy', confidence: 'estimate', segments: [], note: 'No split of output by firm size is published. In April 2026 only 81 employers had more than 100 workers.' },
     ],
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official', note: 'The banks publish no sales figure, so no honest total can be made.' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official', note: 'Revenue figures were found for only four large firms.' },
       { label: 'Large firms', value: 'No comparable figure', confidence: 'official', note: 'No figure for their share of output. Employers with over 100 workers numbered 81 of about 19,400 in April 2026.' },
     ],
   },

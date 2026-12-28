@@ -147,22 +147,17 @@ export const economy: StatSection[] = [
       },
       {
         name: 'Enel', initials: 'ENEL', color: '#e2001a', sector: 'Electricity & networks',
-        figure: '€80.4 bn', figureLabel: 'revenues 2025', detail: 'One of the world\u2019s largest private power utilities',
+        figure: '€80.3 bn', figureLabel: 'revenues 2025', detail: 'One of the world\u2019s largest private power utilities',
         note: 'Revenues up 1.8% from €78.95 bn in 2024, helped by wholesale volumes. Enel operates in Europe and the Americas; the Treasury owns about 24%.',
         confidence: 'official', sourceName: 'Enel, 2025 results press release (Mar 2026)',
       },
       {
         name: 'Intesa Sanpaolo', initials: 'ISP', color: '#00a651', sector: 'Banking',
-        figure: '€9.3 bn', figureLabel: 'net income 2025', detail: 'Italy\u2019s largest bank; a record profit, cost/income ratio 42.2%',
-        note: 'A bank reports income, not sales, so this is net profit and is not comparable with the revenue of the other cards. Customer financial assets are about €1.5 trillion.',
+        figure: '€27.3 bn', figureLabel: 'operating income 2025', detail: 'Italy’s largest bank',
+        note: 'A bank’s revenue is its operating income. Customer financial assets are about €1.5 trillion.',
         confidence: 'official', sourceName: 'Intesa Sanpaolo, full-year 2025 results',
       },
-      {
-        name: 'Ferrari', initials: 'F', color: '#d40000', sector: 'Luxury sports cars',
-        figure: '€7.1 bn', figureLabel: 'net revenues 2025', detail: 'Maranello; net profit €1.6 bn',
-        note: 'Net revenues €7,146 m, up 7%, with net profit of €1,600 m. Ferrari N.V. is registered in the Netherlands, but its factories, workers and brand are Italian. Stellantis, the former Fiat group, is the larger carmaker but is headquartered in Amsterdam.',
-        confidence: 'official', sourceName: 'Ferrari, FY 2025 results press release (10 Feb 2026)',
-      },
+      { name: 'UniCredit', initials: 'UC', color: '#d2001e', sector: 'Banking', figure: '€24.5 bn', figureLabel: 'operating income 2025', detail: 'Milan bank with branches across central and eastern Europe', note: 'A bank’s revenue is its operating income.', confidence: 'official', source: { name: 'UniCredit, full-year 2025 results', url: 'https://www.unicreditgroup.eu/en/press-media/press-releases-price-sensitive/2026/february/unicredit--4q25-and-fy25-group-results-transitioning-from-unicre.html' } },
     ],
     shareTitle: 'Their share of the economy',
     intro:
@@ -185,10 +180,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '12% of GDP',
+        value: '14% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€98.1 + 82.2 + 80.4 + 7.1 bn) = €267.8 bn in premiums, sales and revenues for four of the five firms \u00f7 GDP of €2.26 trillion. The bank is left out because it reports profit. Much of it is earned abroad.',
+        note: '(€98.1 + 82.2 + 80.3 + 27.3 + 24.5 bn) = €312.4 bn in premiums, sales and bank operating income ÷ GDP of €2.26 trillion. Much of it is earned abroad.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {
