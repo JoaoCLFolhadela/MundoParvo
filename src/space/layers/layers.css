@@ -41,6 +41,7 @@
 /* Appears once something is picked; the title takes what room is left */
 .space-key .space-all { margin-left: auto; padding: 0 6px; font-size: 0.82rem; color: var(--sp-cyan); background: none; border: 1px solid var(--sp-line); border-radius: 4px; cursor: pointer; white-space: nowrap; }
 .space-fleets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; margin-top: 4px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #2f5ea8 transparent; }
+.space-fleets.more { mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
 .space-fleets button { display: flex; align-items: center; gap: 0.45rem; min-height: 30px; padding: 0 0.4rem; font-size: 0.92rem; line-height: 1.1; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
 .space-fleets button[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-fleets i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
@@ -81,7 +82,7 @@
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
   /* A finger drags nothing here: the legend keeps the corner under the top */
   .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); }
-  /* Small enough to leave the Earth in sight: the half row says there is more */
+  /* Small enough to leave the Earth in sight */
   .space-fleets { max-height: 170px; }
   .space-layers-ui.with-menu .space-key, .space-layers-ui:has(.space-card) .space-key, .space-layers-ui.busy .space-key { visibility: hidden; }
 }

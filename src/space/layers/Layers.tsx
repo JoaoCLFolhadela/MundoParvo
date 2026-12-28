@@ -60,6 +60,11 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const MONTH_MS = 1100;
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
+/** Fades the foot of a list that goes on below */
+const fade = (l: HTMLElement | null) => {
+  l?.classList.toggle('more', l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+};
+
 interface Pin extends Info {
   layer: Id;
   /** The same as the map's pin of the same place, so it counts once */
@@ -360,7 +365,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
               {legend.toggle}
             </h3>
             {!legend.min && (
-              <div className="space-fleets">
+              <div className="space-fleets" ref={fade} onScroll={(e) => fade(e.currentTarget)}>
                 {FLEETS.map((f, i) => (
                   <button key={f.id} aria-pressed={picks.includes(i)} {...read(f, () => pickFleet(i), true)}>
                     <i style={{ background: f.colour }} />{f.name}
