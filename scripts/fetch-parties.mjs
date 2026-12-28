@@ -85,6 +85,55 @@ const PARTIES = {
   GBR: ['2024', { Labour: 1102, Con: 1101, LD: 1104, SNP: 1105, Reform: 1110, Green: 1107, PC: 1106 }],
 };
 
+// Governing parties whose infobox gives the rubric too little to read, so placed by hand from wider reading
+// (our judgement on the same 0–10 axes; the comment says what each rests on).
+const JUDGED = {
+  COL: {
+    // Its representative is quoted as wanting a centre option built around peace and Afro-Colombian causes; its 2026 runoff endorsement of the right's candidate blurs this.
+    CoR: [5, 5, null, 'https://www.eltiempo.com/politica/partidos-politicos/la-historia-del-partido-afro-que-hoy-no-sabe-quienes-son-sus-directivos-441924'],
+    // My judgement: it backed Miguel Uribe Londoño and then De la Espriella, citing security, institutions and entrepreneurship; no source gives a left-right label.
+    PDC: [6.5, 6.5, null, 'https://www.infobae.com/colombia/2026/06/04/partido-que-avalo-a-miguel-uribe-londono-anuncio-que-respaldara-a-abelardo-de-la-espriella-para-la-segunda-vuelta-presidencial/'],
+    // El Colombiano places it in Antioquia's centre-right and right; the ideology terms are my reading of its security-first platform and alliances.
+    Creem: [7, 7, null, 'https://www.elcolombiano.com/medellin/pulso-de-la-derecha-paisa-para-las-elecciones-al-congreso-y-presidencia-2026-AI33084949'],
+  },
+  NZL: {
+    // The article calls it right-wing populist with broadly centrist, interventionist economics and conservative morals; the range is my summary.
+    NZF: [6, 8, null, 'https://en.wikipedia.org/wiki/New_Zealand_First'],
+  },
+  PAK: {
+    // My judgement from its welfare-leaning pledges and establishment-friendly, non-confrontational line; Wikiwand lists only Pakistani nationalism.
+    IPP: [5, 6, null, 'https://www.dawn.com/news/1786302/ipp-unveils-ambitious-agenda-for-economic-social-reforms'],
+  },
+  THA: {
+    // The party declared itself moderate progressive liberal and pro-decentralisation at its 2023 relaunch; it has since sat in government coalitions.
+    TRP: [5, 4, null, 'https://www.thaipbs.or.th/news/content/339208'],
+    // My judgement from its 2022 platform (no change to the monarchy chapter or Section 112, drug crackdown, cheap fuel) and its 2026 backing of Anutin.
+    PCT: [6.5, 7.5, null, 'https://www.naewna.com/politic/694676'],
+  },
+  EGY: {
+    // Wikipedia calls it centrist (flagged as needing a better source) and pro-Sisi; nationalism is my reading of its state-first principles.
+    HDP: [5, 7.5, null, 'https://en.wikipedia.org/wiki/Homeland_Defenders_Party'],
+    // The party presents itself as centrist; independent reporting ties it to the state and security-linked business.
+    NF: [5, 7, null, 'https://www.newarab.com/news/egypt-tycoon-security-ties-launches-national-front-party'],
+    // Wikipedia's infobox states centre-left and secularism; in practice it is a government-list loyalist, so the left lean is doubtful.
+    Congress: [4, 6, null, 'https://en.wikipedia.org/wiki/Egyptian_Congress_Party'],
+    // Stated by its chairman: a balanced centrist liberal current.
+    Waai: [5, 5, null, 'https://www.youm7.com/story/2025/2/10/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%86%D8%A7-%D9%86%D8%AA%D8%A7%D8%AC-%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%88%D9%86%D8%B3%D8%B9%D9%89-%D9%84%D9%86%D9%83%D9%88%D9%86/6879245'],
+  },
+  IRQ: {
+    // My judgement only: it is the political arm of an Iran-aligned PMF brigade in the Shia conservative camp; no source gives a left-right position.
+    Babylon: [6, 7, null, 'https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats'],
+  },
+  BGD: {
+    // Stated by Wikipedia; The Daily Star also calls it left-leaning.
+    GSA: [2.5, 4, null, 'https://en.wikipedia.org/wiki/Ganosamhati_Andolan'],
+    // Stated: Jamhoor calls it a centrist party, matching Wikipedia.
+    GOP: [5, 5, null, 'https://www.jamhoor.org/read/militant-centrism-in-post-revolution-bangladesh'],
+    // Stated by Wikipedia's infobox.
+    BJP: [5.75, 5.5, null, 'https://en.wikipedia.org/wiki/Bangladesh_Jatiya_Party'],
+  },
+};
+
 // Parties no survey rates are estimated from their English Wikipedia infobox (src/data/partyEstimates.json)
 // and drawn like any other dot (the UI never labels estimates). Economy comes from "Political position", society from the ideology list.
 // A party missing either one is left off.
@@ -150,7 +199,7 @@ try {
   await server.ssrLoadModule('/src/data/indicators.ts');
   const { loadAllCountries } = await server.ssrLoadModule('/src/data/index.ts');
   const countries = new Map((await loadAllCountries()).map((c) => [c.iso3, c]));
-  for (const iso3 of new Set([...Object.keys(PARTIES), ...Object.keys(ESTIMATES)])) {
+  for (const iso3 of new Set([...Object.keys(PARTIES), ...Object.keys(ESTIMATES), ...Object.keys(JUDGED)])) {
     const [key, map] = PARTIES[iso3] ?? [undefined, {}];
     const edition = EDITIONS[key];
     const shorts = new Set(countries.get(iso3).politics.parliament.parties.map((p) => p.short));
@@ -174,6 +223,10 @@ try {
       if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
       const at = !parties[short] && estimate(wiki);
       if (at) parties[short] = [...at, null, wiki.url];
+    }
+    for (const [short, at] of Object.entries(JUDGED[iso3] ?? {})) {
+      if (!shorts.has(short)) console.warn(`${iso3}: the ledger no longer has a party "${short}"`);
+      parties[short] ??= at;
     }
     out[iso3] = { ...(edition && { source: { name: edition.name, url: edition.url, year: edition.year ?? key } }), parties };
   }

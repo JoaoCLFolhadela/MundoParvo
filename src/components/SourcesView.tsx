@@ -69,7 +69,9 @@ function groupsFor(c: CountryProfile): Group[] {
   const { articles, stoodIn } = charted ? compassDetails(c.iso3) : { articles: [], stoodIn: [] };
   const compass = quadrantNote(c.iso3) ?? [
     stoodIn.length && `${stoodIn.join('; ')}.`,
-    articles.length && "Parties linked by name below are placed from Wikipedia's political position and ideology.",
+    articles.length && (articles.every((e) => e.url.includes('wikipedia.org'))
+      ? "Parties linked by name below are placed from Wikipedia's political position and ideology."
+      : 'Parties linked by name below are placed from published accounts of their positions.'),
     'Parties without enough information are left off.',
   ].filter(Boolean).join(' ');
   const politics: Entry[] = [

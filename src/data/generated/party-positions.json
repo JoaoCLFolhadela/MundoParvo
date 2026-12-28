@@ -2459,6 +2459,24 @@
     8.25,
     null,
     "https://en.wikipedia.org/wiki/National_Salvation_Movement"
+   ],
+   "CoR": [
+    5,
+    5,
+    null,
+    "https://www.eltiempo.com/politica/partidos-politicos/la-historia-del-partido-afro-que-hoy-no-sabe-quienes-son-sus-directivos-441924"
+   ],
+   "PDC": [
+    6.5,
+    6.5,
+    null,
+    "https://www.infobae.com/colombia/2026/06/04/partido-que-avalo-a-miguel-uribe-londono-anuncio-que-respaldara-a-abelardo-de-la-espriella-para-la-segunda-vuelta-presidencial/"
+   ],
+   "Creem": [
+    7,
+    7,
+    null,
+    "https://www.elcolombiano.com/medellin/pulso-de-la-derecha-paisa-para-las-elecciones-al-congreso-y-presidencia-2026-AI33084949"
    ]
   }
  },
@@ -2573,6 +2591,12 @@
     4.33,
     null,
     "https://en.wikipedia.org/wiki/ACT_New_Zealand"
+   ],
+   "NZF": [
+    6,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/New_Zealand_First"
    ]
   }
  },
@@ -2643,6 +2667,12 @@
     8.5,
     null,
     "https://en.wikipedia.org/wiki/Jamiat_Ulema-e-Islam_%E2%80%93_F"
+   ],
+   "IPP": [
+    5,
+    6,
+    null,
+    "https://www.dawn.com/news/1786302/ipp-unveils-ambitious-agenda-for-economic-social-reforms"
    ]
   }
  },
@@ -2763,6 +2793,24 @@
     8.5,
     null,
     "https://en.wikipedia.org/wiki/Khelafat_Majlis"
+   ],
+   "GSA": [
+    2.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Ganosamhati_Andolan"
+   ],
+   "GOP": [
+    5,
+    5,
+    null,
+    "https://www.jamhoor.org/read/militant-centrism-in-post-revolution-bangladesh"
+   ],
+   "BJP": [
+    5.75,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Bangladesh_Jatiya_Party"
    ]
   }
  },
@@ -3085,6 +3133,18 @@
     7,
     null,
     "https://en.wikipedia.org/wiki/Thai_Sang_Thai_Party"
+   ],
+   "TRP": [
+    5,
+    4,
+    null,
+    "https://www.thaipbs.or.th/news/content/339208"
+   ],
+   "PCT": [
+    6.5,
+    7.5,
+    null,
+    "https://www.naewna.com/politic/694676"
    ]
   }
  },
@@ -3143,6 +3203,30 @@
     7,
     null,
     "https://en.wikipedia.org/wiki/Al-Nour_Party"
+   ],
+   "HDP": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Homeland_Defenders_Party"
+   ],
+   "NF": [
+    5,
+    7,
+    null,
+    "https://www.newarab.com/news/egypt-tycoon-security-ties-launches-national-front-party"
+   ],
+   "Congress": [
+    4,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Egyptian_Congress_Party"
+   ],
+   "Waai": [
+    5,
+    5,
+    null,
+    "https://www.youm7.com/story/2025/2/10/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%86%D8%A7-%D9%86%D8%AA%D8%A7%D8%AC-%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%88%D9%86%D8%B3%D8%B9%D9%89-%D9%84%D9%86%D9%83%D9%88%D9%86/6879245"
    ]
   }
  },
@@ -3349,6 +3433,12 @@
     6.5,
     null,
     "https://en.wikipedia.org/wiki/Ishraqat_Kanoon"
+   ],
+   "Babylon": [
+    6,
+    7,
+    null,
+    "https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats"
    ]
   }
  },
