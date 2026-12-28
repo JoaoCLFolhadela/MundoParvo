@@ -9,7 +9,7 @@ import raw from './trivia.json';
  * twin, made here from the latest World Bank population.
  */
 export type TriviaKey =
-  | 'alcohol' | 'rail' | 'motorways' | 'elevation' | 'unicorns' | 'bigCompanies'
+  | 'alcohol' | 'rail' | 'motorways' | 'elevation' | 'unicorns' | 'bigCompanies' | 'wealthMedian' | 'wealthMean' | 'nuclearTests'
   | 'nobel' | 'chocolate' | 'eurovision' | 'nfl' | 'olympics'
   | 'beer' | 'wine' | 'spirits' | 'coffee' | 'tea' | 'milk' | 'sheep' | 'mcdonalds' | 'timezones' | 'islands' | 'holidays' | 'saints' | 'religiosity';
 export type Confidence = 'official' | 'computed' | 'estimate';
@@ -51,6 +51,9 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   elevation: { label: 'Mean elevation', unit: 'm', absentIsNone: false },
   unicorns: { label: 'Start-ups that reached $1 bn', unit: 'count', perCapitaLabel: '$1 bn start-ups per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   bigCompanies: { label: 'Companies worth over $10 bn', unit: 'count', perCapitaLabel: '$10 bn companies per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
+  wealthMedian: { label: 'Median wealth per adult', unit: 'eur', absentIsNone: false },
+  wealthMean: { label: 'Mean wealth per adult', unit: 'eur', absentIsNone: false },
+  nuclearTests: { label: 'Nuclear tests', unit: 'count', absentIsNone: true },
   nobel: { label: 'Nobel laureates', unit: 'count', perCapitaLabel: 'Nobel laureates per million people', perCapitaUnit: 'perMillion', absentIsNone: true },
   chocolate: { label: 'Chocolate eaten per year', unit: 'tonnes', perCapitaLabel: 'Chocolate eaten per capita, per year', perCapitaUnit: 'kgPerPerson', absentIsNone: false, storedPerPerson: true },
   eurovision: { label: 'Eurovision wins', unit: 'count', perCapitaLabel: 'Eurovision wins per million people', perCapitaUnit: 'perMillion', absentIsNone: true },

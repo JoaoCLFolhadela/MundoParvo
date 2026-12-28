@@ -765,6 +765,44 @@ const ICONS = {
       <circle cx="12" cy="12" r="1.600" fill="var(--icon-cut, #2b1d12)" />
     </>
   ),
+  // A banded chest with its lock: what people own
+  chest: (
+    <>
+      <path d="M3 11V9.5C3 6.5 5.2 4.5 8 4.5h8c2.800 0 5 2 5 5V11zM3 12.500h18v8H3z" />
+      <path d="M7 5v15.500M17 5v15.500" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" />
+      <path d="M10.400 10h3.200v4.600h-3.200z" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+    </>
+  ),
+  // A mushroom cloud
+  blast: (
+    <>
+      <path d="M7 11.500c-2.600 0-4.400-1.500-4.400-3.4 0-1.800 1.500-3 3.300-3 .6-1.800 2.500-3 4.600-2.600 1-.9 3.200-1 4.400.2 2-.4 3.800.6 4.200 2.3 1.600.2 2.600 1.4 2.600 3.1 0 1.9-1.800 3.400-4.400 3.400-1 .8-2.400.8-3.500.2v1.6h-3.600v-1.6c-1.100.6-2.400.5-3.200-.2z" />
+      <path d="M10.2 13.3h3.600c-.2 2.8.4 4.6 1.4 6H8.800c1-1.4 1.6-3.200 1.4-6zM3 20h18v1.800H3z" />
+    </>
+  ),
+  // Two speech bubbles
+  speech: (
+    <>
+      <path d="M2.5 3.5h13v9h-6l-4 4v-4h-3z" />
+      <path d="M17.500 8.5h4v9h-2.500v3.500l-3.500-3.500h-5v-3h7z" />
+    </>
+  ),
+  // Two hills with a river winding out between them
+  hills: (
+    <>
+      <path d="M1.500 14 8 4.500 13 12l2.800-3.500 6.700 5.500z" />
+      <path d="M12 14.500c-4 1.6 3 2.700 0 4.300-1.600.9-4 1.2-5 2.700" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" />
+    </>
+  ),
+  // A thermometer beside a little sun
+  thermometer: (
+    <>
+      <path d="M6 4.500a2.500 2.500 0 0 1 5 0v9.200a4.500 4.500 0 1 1-5 0z" />
+      <path d="M8.500 8v9" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" strokeLinecap="round" />
+      <circle cx="17.500" cy="8" r="3" />
+      <path d="M17.500 2v1.6M17.500 12.400V14M22.500 8h-1.600M21 4.500l-1.1 1.100M21 11.500l-1.1-1.100" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" />
+    </>
+  ),
 } satisfies Record<string, React.ReactNode>;
 
 export type LayerIconId = keyof typeof ICONS;
