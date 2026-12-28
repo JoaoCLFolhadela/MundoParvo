@@ -7,6 +7,8 @@ import cepelinai from './dishes/cepelinai.jpg';
 import sakotis from './dishes/sakotis.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkGira from './drinks/gira.jpg';
+import drinkMidus from './drinks/midus.jpg';
+import drinkTrauktine from './drinks/trauktine.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Lithuania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json' };
 
@@ -50,8 +52,8 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Šakotis', detail: 'A tall, branched egg-and-butter cake baked turning on a spit before an open fire, so that its spikes look like a tree; a fixture at weddings', image: sakotis, frame: 'whole', imageCredit: 'Sven Teschke, CC BY-SA 3.0 de' },
     ],
     drinks: [
-      { name: 'Midus', kind: 'Mead', detail: 'Honey wine, one of the oldest drinks of the Baltic' },
-      { name: 'Trauktinė', kind: 'Liqueur', detail: 'Herbal bitters steeped from dozens of plants and roots' },
+      { name: 'Midus', kind: 'Mead', detail: 'Honey wine, one of the oldest drinks of the Baltic', image: drinkMidus },
+      { name: 'Trauktinė', kind: 'Liqueur', detail: 'Herbal bitters steeped from dozens of plants and roots', image: drinkTrauktine },
       { name: 'Gira', kind: 'Soft drink', detail: 'Lithuanian kvass of fermented bread', imageCredit: 'Liftarn, CC BY 2.5', image: drinkGira },
     ],
   },

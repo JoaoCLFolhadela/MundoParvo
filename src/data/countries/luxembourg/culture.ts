@@ -8,6 +8,7 @@ import quetschentaart from './dishes/quetschentaart.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkCremant from './drinks/cremant.jpg';
 import drinkBofferding from './drinks/bofferding.jpg';
+import drinkMirabelle from './drinks/mirabelle.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -54,7 +55,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Crémant de Luxembourg', kind: 'Wine', detail: 'Sparkling wine of the Moselle, made like Champagne', image: drinkCremant, imageCredit: 'bgvjpe, CC BY 2.0' },
-      { name: 'Mirabelle', kind: 'Spirit', detail: 'Eau-de-vie distilled from small yellow plums' },
+      { name: 'Mirabelle', kind: 'Spirit', detail: 'Eau-de-vie distilled from small yellow plums', image: drinkMirabelle },
       { name: 'Bofferding', kind: 'Beer', detail: 'The country\'s best-selling lager, brewed since 1842', image: drinkBofferding, imageCredit: 'Bdx, CC BY-SA 4.0' },
     ],
   },

@@ -8,6 +8,7 @@ import imqaret from './dishes/imqaret.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkKinnie from './drinks/kinnie.jpg';
 import drinkCisk from './drinks/cisk.jpg';
+import drinkBajtra from './drinks/bajtra.jpg';
 
 const FACTBOOK: { name: string; url: string } = { name: 'CIA World Factbook (final edition, Jan 2026): Malta', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mt.json' };
 
@@ -53,7 +54,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Kinnie', kind: 'Soft drink', detail: 'Bittersweet orange and herb soda created in Malta in 1952', image: drinkKinnie, imageCredit: 'Rhododendrites, CC BY-SA 4.0' },
       { name: 'Cisk', kind: 'Beer', detail: 'Maltese lager brewed since 1928', image: drinkCisk, imageCredit: 'Flazaza, CC BY-SA 4.0' },
-      { name: 'Bajtra', kind: 'Liqueur', detail: 'Sweet prickly pear liqueur' },
+      { name: 'Bajtra', kind: 'Liqueur', detail: 'Sweet prickly pear liqueur', image: drinkBajtra },
     ],
   },
   music: [

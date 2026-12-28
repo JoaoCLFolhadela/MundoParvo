@@ -8,6 +8,7 @@ import gibanica from './dishes/gibanica.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkLasko from './drinks/lasko.jpg';
 import drinkCvicek from './drinks/cvicek.jpg';
+import drinkTeran from './drinks/teran.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -56,7 +57,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Cviček', kind: 'Wine', detail: 'Light red blend from Dolenjska, low in alcohol', imageCredit: 'ModriDirkac, CC0', image: drinkCvicek },
-      { name: 'Teran', kind: 'Wine', detail: 'Deep red from the Karst\'s red soil' },
+      { name: 'Teran', kind: 'Wine', detail: 'Deep red from the Karst\'s red soil', image: drinkTeran },
       { name: 'Laško', kind: 'Beer', detail: 'Lager brewed in Laško since 1825', image: drinkLasko, imageCredit: 'Isiwal, CC BY-SA 4.0' },
     ],
   },

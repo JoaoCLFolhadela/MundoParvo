@@ -8,6 +8,7 @@ import princessCake from './dishes/princess-cake.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkJulmust from './drinks/julmust.jpg';
 import drinkSnaps from './drinks/snaps.jpg';
+import drinkPunsch from './drinks/punsch.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -50,7 +51,7 @@ export const culture: Culture = {
     ],
     drinks: [
       { name: 'Julmust', kind: 'Soft drink', detail: 'Christmas soda that outsells cola every December', image: drinkJulmust, imageCredit: 'Tage Olsin, CC BY-SA 2.5' },
-      { name: 'Punsch', kind: 'Liqueur', detail: 'Sweet arrack liqueur, served warm with Thursday pea soup' },
+      { name: 'Punsch', kind: 'Liqueur', detail: 'Sweet arrack liqueur, served warm with Thursday pea soup', image: drinkPunsch },
       { name: 'Snaps', kind: 'Spirit', detail: 'Flavoured brännvin, drunk in short shots after a drinking song', image: drinkSnaps, imageCredit: 'User:JIP, CC BY-SA 4.0' },
     ],
   },

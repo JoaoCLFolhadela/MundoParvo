@@ -7,6 +7,7 @@ import baklava from './dishes/baklava.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkBirraKorca from './drinks/birra-korca.jpg';
 import drinkDhalle from './drinks/dhalle.jpg';
+import drinkRaki from './drinks/raki.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -48,7 +49,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Bakllava', detail: 'Thin pastry layers with walnuts and syrup, made for holidays across Albania. A shared Ottoman-era sweet, in Albania typically with 30 or more layers', image: baklava, imageCredit: 'BlerimBalaj, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Raki', kind: 'Spirit', detail: 'Clear grape or mulberry brandy, poured for every guest and every toast' },
+      { name: 'Raki', kind: 'Spirit', detail: 'Clear grape or mulberry brandy, poured for every guest and every toast', image: drinkRaki },
       { name: 'Dhallë', kind: 'Soft drink', detail: 'Salted yoghurt and water, the summer drink beside grilled meat', imageCredit: 'Vyolltsa, CC0', image: drinkDhalle },
       { name: 'Birra Korça', kind: 'Beer', detail: 'Lager from Korçë, brewed since 1928 by the country\'s oldest brewery', image: drinkBirraKorca, imageCredit: 'Karelj, CC BY-SA 4.0' },
     ],
