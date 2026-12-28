@@ -215,7 +215,7 @@ const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|d
 type Pictured = { name: string; image: string; credit?: string };
 type PictureKind = 'dish' | 'site' | 'drink';
 /** Drinks too widespread to belong to one country */
-const ANYWHERE = /^(tea|green tea|coffee|lager|vodka|kefir|soy milk|shiraz|malbec|kvass|ayran|birch sap|jenever|šljivovica|horchata|california wine)$/i;
+const ANYWHERE = /^(tea|green tea|coffee|lager|vodka|kefir|soy milk|shiraz|malbec|kvass|ayran|birch sap|jenever|šljivovica|horchata|california wine|mate|gahwa|arak|soju|chai|palm wine|milk tea|mint tea|karak tea|karkade|bissap)$/i;
 const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => Pictured[] }> = {
   dish: {
     text: 'Which country is this dish from?',
@@ -227,7 +227,7 @@ const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => P
   },
   drink: {
     text: 'Which country is this drink from?',
-    of: (c) => (c.culture.gastronomy.drinks ?? [])
+    of: (c) => (c.culture.gastronomy.drinks ?? []).slice(0, 1)
       .filter((d) => d.image && !ANYWHERE.test(d.name))
       .map((d) => ({ name: d.name, image: d.image!, credit: d.imageCredit })),
   },

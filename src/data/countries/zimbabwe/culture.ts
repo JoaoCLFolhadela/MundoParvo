@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: 'Mapopo candy', detail: 'Chewy sweets of grated papaya cooked in sugar.', image: mapopo, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
 { name: 'Chibuku', kind: 'Beer', image: chibuku, frame: 'drawn', imageCredit: '', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
+{ name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
 { name: 'Zambezi Lager', kind: 'Beer', image: zambeziLager, frame: 'drawn', imageCredit: '', detail: 'The best-known bottled lager.' },
 ],
 },

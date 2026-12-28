@@ -287,12 +287,11 @@ button { font: inherit; cursor: pointer; }
 .roster li { margin-bottom: 0.3rem; }
 .roster li::marker { font-family: var(--display); color: #6b2a1d; }
 .roster strong { display: block; }
-.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0.5rem 0 0.8rem; }
+.plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0.5rem 0 0.8rem; }
 .plate { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: zoom-in; }
 .plate img, .plate-blank { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--bronze); border-radius: 3px; filter: sepia(0.15) saturate(0.95); transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
 .plate:hover img, .plate:hover .plate-blank, .plate:focus-visible img { transform: translateY(-2px); box-shadow: 0 3px 6px rgba(60,40,20,0.3); }
 .plate-blank { display: flex; align-items: center; justify-content: center; background: linear-gradient(#efe4cb, #e2d3b1); color: #6b2a1d; box-sizing: border-box; }
-.plates.no-photos .plate-blank { aspect-ratio: 5 / 2; }
 .plate img.top { object-position: 50% 0; }
 .plate .course { text-align: center; margin: 0 0 2px; }
 .plate strong { text-align: center; }

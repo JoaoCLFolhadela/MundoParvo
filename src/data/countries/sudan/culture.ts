@@ -26,9 +26,9 @@ dishes: [
 { course: 'dessert', name: 'Basbousa', detail: 'Semolina cake soaked in syrup.', image: basbousa, imageCredit: 'stu_spivack, CC BY-SA 2.0' },
 ],
 drinks: [
+{ name: 'Hilu-mur', kind: 'Soft drink', detail: 'A sweet-sour Ramadan drink made from sprouted, spiced sorghum.', image: hilumur, frame: 'drawn', imageCredit: '' },
 { name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, often served cold.', image: karkade, imageCredit: 'Nsfcom, CC BY-SA 4.0' },
 { name: 'Jabana coffee', kind: 'Hot drink', detail: 'Strong spiced coffee poured from a small clay pot.', image: jabana, imageCredit: 'Alzain Mohammed, CC BY-SA 4.0' },
-{ name: 'Hilu-mur', kind: 'Soft drink', detail: 'A sweet-sour Ramadan drink made from sprouted, spiced sorghum.', image: hilumur, frame: 'drawn', imageCredit: '' },
 ],
 },
 music: [
