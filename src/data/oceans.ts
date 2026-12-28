@@ -76,7 +76,7 @@ export interface SeaName {
   name: string;
   /** Letter size in map units */
   size: number;
-  /** The curve the name is written along */
+  /** The curve the name is written along, centred on it */
   d: string;
   ocean: boolean;
   /** Points along the curve, from its start (0) to its end (1), to keep the letters clear of other names */
@@ -98,13 +98,19 @@ export function seaNames(projection: GeoProjection): SeaName[] {
     const bend = [2 * b[0] - (a[0] + c[0]) / 2, 2 * b[1] - (a[1] + c[1]) / 2];
     const at = (p: number[]) => p.map((v) => v.toFixed(2)).join(' ');
     const long = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]);
+    // The curve runs straight on past both ends: a letter that falls off its line is not drawn at all,
+    // and a stand-in font can be wider than ours (Firefox then dropped the first and last letters)
+    const past = (end: number[]) => {
+      const reach = (long * 0.4) / Math.hypot(end[0] - bend[0], end[1] - bend[1]);
+      return [end[0] + (end[0] - bend[0]) * reach, end[1] + (end[1] - bend[1]) * reach];
+    };
     const full = long / (name.length * (fixed ? LETTER.ocean : LETTER.sea));
     return {
       name,
       ocean: fixed !== undefined,
       size: fixed ?? Math.min(SEA_SIZE, full),
       full,
-      d: `M${at(a)}Q${at(bend)} ${at(c)}`,
+      d: `M${at(past(a))}L${at(a)}Q${at(bend)} ${at(c)}L${at(past(c))}`,
       along: Array.from({ length: 13 }, (_, i) => {
         const t = i / 12;
         const mix = (k: 0 | 1) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * bend[k] + t ** 2 * c[k];
