@@ -24,7 +24,7 @@ import { readLink, useCountryLink, type LedgerTab } from './hooks/useCountryLink
 import { CountrySearch } from './components/CountrySearch';
 import type { CountryProfile } from './data/types';
 import type { LedgerSpot } from './data/ledgerSpot';
-import { explorer, useExplorer } from './hooks/useExplorer';
+import { explorer, useExplorer, usePlayTime } from './hooks/useExplorer';
 import wordmark from './assets/wordmark.svg';
 import wordmarkPhone from './assets/wordmark-phone.svg';
 import wordmarkPhoneSpace from './assets/wordmark-phone-space.svg';
@@ -103,12 +103,11 @@ export default function App() {
   const openTrends = (key?: string) => {
     setTrendsOn(key);
     setTrendsOpen(true);
-    explorer.recordTrends();
   };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || ex.prompt) return;
+      if (e.key !== 'Escape' || (ex.prompt && !rankOpen)) return;
       // Close the top-most layer only: the intro, settings, rank or trends window first, then the ledger
       if (intro.open) intro.close();
       else if (settingsOpen) setSettingsOpen(false);
@@ -119,6 +118,7 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [intro, settingsOpen, rankOpen, trendsOpen, ex.prompt, closeLedger]);
+  usePlayTime();
 
   return (
     <div className={`app${god ? ' god' : ''}${inSpace ? ' in-space' : ''}`}>
@@ -208,7 +208,8 @@ export default function App() {
           />
         )}
         {intro.open && <IntroWindow onClose={intro.close} />}
-        {ex.prompt && ex.unlockedBy && <AscensionPrompt reason={ex.unlockedBy} />}
+        {/* Not over a quiz: the time played can run out in the middle of a question */}
+        {ex.prompt && ex.unlockedBy && !rankOpen && <AscensionPrompt reason={ex.unlockedBy} />}
       </main>
     </div>
   );
