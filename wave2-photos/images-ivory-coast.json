@@ -1,0 +1,121 @@
+[
+ {
+  "path": "heritage/nimba.jpg",
+  "wiki": "Mount Nimba Strict Nature Reserve",
+  "shows": "Mount Nimba Strict Nature Reserve, landscape",
+  "credit": "CREDIT_nimba",
+  "page": "PAGE_nimba"
+ },
+ {
+  "path": "heritage/tai.jpg",
+  "wiki": "Taï National Park",
+  "shows": "Taï National Park, landscape",
+  "credit": "CREDIT_tai",
+  "page": "PAGE_tai"
+ },
+ {
+  "path": "heritage/comoe.jpg",
+  "wiki": "Comoé National Park",
+  "shows": "Comoé National Park, landscape",
+  "credit": "CREDIT_comoe",
+  "page": "PAGE_comoe"
+ },
+ {
+  "path": "heritage/bassam.jpg",
+  "wiki": "Grand-Bassam",
+  "shows": "Historic Town of Grand-Bassam, landscape",
+  "credit": "CREDIT_bassam",
+  "page": "PAGE_bassam"
+ },
+ {
+  "path": "heritage/mosques.jpg",
+  "wiki": "Sudanese style mosques in northern Côte d'Ivoire",
+  "shows": "Sudanese-style mosques, landscape",
+  "credit": "CREDIT_mosques",
+  "page": "PAGE_mosques"
+ },
+ {
+  "path": "heritage/basilica.jpg",
+  "wiki": "Basilica of Our Lady of Peace",
+  "shows": "Basilica of Our Lady of Peace, landscape",
+  "credit": "CREDIT_basilica",
+  "page": "PAGE_basilica"
+ },
+ {
+  "path": "dress/kita.jpg",
+  "wiki": "Kente cloth",
+  "shows": "People wearing Akan kita (kente-like) woven cloth in Côte d’Ivoire",
+  "credit": "CREDIT_kita",
+  "page": "PAGE_kita"
+ },
+ {
+  "path": "dress/boubou.jpg",
+  "wiki": "Boubou (clothing)",
+  "shows": "A West African grand boubou robe",
+  "credit": "CREDIT_boubou",
+  "page": "PAGE_boubou"
+ },
+ {
+  "path": "dress/zaouli.jpg",
+  "wiki": "Zaouli",
+  "shows": "A Zaouli masked dancer of the Guro",
+  "credit": "CREDIT_zaouli",
+  "page": "PAGE_zaouli"
+ },
+ {
+  "path": "dishes/aloco.jpg",
+  "wiki": "Fried plantain",
+  "shows": "Fried ripe plantain (alloco), landscape",
+  "credit": "CREDIT_aloco",
+  "page": "PAGE_aloco"
+ },
+ {
+  "path": "dishes/attieke.jpg",
+  "wiki": "Attiéké",
+  "shows": "A plate of attiéké with grilled fish, landscape",
+  "credit": "CREDIT_attieke",
+  "page": "PAGE_attieke"
+ },
+ {
+  "path": "dishes/degue.jpg",
+  "wiki": "Thiakry",
+  "shows": "A bowl of dèguè (millet and yoghurt), landscape",
+  "credit": "CREDIT_degue",
+  "page": "PAGE_degue"
+ },
+ {
+  "path": "drinks/bandji.jpg",
+  "wiki": "Palm wine",
+  "shows": "Palm wine in a calabash or glass",
+  "credit": "CREDIT_bandji",
+  "page": "PAGE_bandji"
+ },
+ {
+  "path": "drinks/bissap.jpg",
+  "wiki": "Hibiscus tea",
+  "shows": "A glass of red hibiscus drink",
+  "credit": "CREDIT_bissap",
+  "page": "PAGE_bissap"
+ },
+ {
+  "path": "drinks/gnamakoudji.jpg",
+  "wiki": "Ginger beer",
+  "shows": "A glass or bottle of West African ginger juice",
+  "credit": "CREDIT_gnamakoudji",
+  "page": "PAGE_gnamakoudji"
+ },
+ {
+  "path": "portraits/ouattara.jpg",
+  "wiki": "Alassane Ouattara",
+  "shows": "Official or clear portrait of President Alassane Ouattara",
+  "credit": "CREDIT_ouattara",
+  "page": "PAGE_ouattara"
+ },
+ {
+  "path": "portraits/mambe.jpg",
+  "wiki": "Robert Beugré Mambé",
+  "shows": "Portrait of Prime Minister Robert Beugré Mambé",
+  "credit": "CREDIT_mambe",
+  "page": "PAGE_mambe"
+ }
+]

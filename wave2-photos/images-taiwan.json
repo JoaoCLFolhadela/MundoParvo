@@ -1,0 +1,121 @@
+[
+ {
+  "path": "portraits/lai.jpg",
+  "wiki": "Lai Ching-te",
+  "shows": "official portrait of Lai Ching-te",
+  "credit": "CREDIT_lai",
+  "page": "PAGE_lai"
+ },
+ {
+  "path": "portraits/cho.jpg",
+  "wiki": "Cho Jung-tai",
+  "shows": "portrait of Cho Jung-tai",
+  "credit": "CREDIT_cho",
+  "page": "PAGE_cho"
+ },
+ {
+  "path": "heritage/taroko.jpg",
+  "wiki": "Taroko National Park",
+  "shows": "the marble gorge of Taroko",
+  "credit": "CREDIT_taroko",
+  "page": "PAGE_taroko"
+ },
+ {
+  "path": "heritage/alishan.jpg",
+  "wiki": "Alishan Forest Railway",
+  "shows": "Alishan forest railway or sea of clouds",
+  "credit": "CREDIT_alishan",
+  "page": "PAGE_alishan"
+ },
+ {
+  "path": "heritage/sunmoon.jpg",
+  "wiki": "Sun Moon Lake",
+  "shows": "view of Sun Moon Lake",
+  "credit": "CREDIT_sunmoon",
+  "page": "PAGE_sunmoon"
+ },
+ {
+  "path": "heritage/museum.jpg",
+  "wiki": "National Palace Museum",
+  "shows": "the National Palace Museum building",
+  "credit": "CREDIT_museum",
+  "page": "PAGE_museum"
+ },
+ {
+  "path": "heritage/chihkan.jpg",
+  "wiki": "Fort Provintia",
+  "shows": "Chihkan Tower in Tainan",
+  "credit": "CREDIT_chihkan",
+  "page": "PAGE_chihkan"
+ },
+ {
+  "path": "heritage/jiufen.jpg",
+  "wiki": "Jiufen",
+  "shows": "Jiufen old street with red lanterns",
+  "credit": "CREDIT_jiufen",
+  "page": "PAGE_jiufen"
+ },
+ {
+  "path": "dress/indigenous.jpg",
+  "wiki": "Amis people",
+  "shows": "Amis or other Taiwanese Indigenous people in festival dress",
+  "credit": "CREDIT_indigenous",
+  "page": "PAGE_indigenous"
+ },
+ {
+  "path": "dress/hakka.jpg",
+  "wiki": "Hakka people",
+  "shows": "Hakka blue shirt garment",
+  "credit": "CREDIT_hakka",
+  "page": "PAGE_hakka"
+ },
+ {
+  "path": "dress/qipao.jpg",
+  "wiki": "Cheongsam",
+  "shows": "a woman’s cheongsam, garment shown",
+  "credit": "CREDIT_qipao",
+  "page": "PAGE_qipao"
+ },
+ {
+  "path": "dishes/guabao.jpg",
+  "wiki": "Gua bao",
+  "shows": "a filled gua bao bun",
+  "credit": "CREDIT_guabao",
+  "page": "PAGE_guabao"
+ },
+ {
+  "path": "dishes/beefnoodle.jpg",
+  "wiki": "Beef noodle soup",
+  "shows": "a bowl of Taiwanese beef noodle soup",
+  "credit": "CREDIT_beefnoodle",
+  "page": "PAGE_beefnoodle"
+ },
+ {
+  "path": "dishes/pineapplecake.jpg",
+  "wiki": "Pineapple cake",
+  "shows": "Taiwanese pineapple cakes",
+  "credit": "CREDIT_pineapplecake",
+  "page": "PAGE_pineapplecake"
+ },
+ {
+  "path": "drinks/bubbletea.jpg",
+  "wiki": "Bubble tea",
+  "shows": "a glass of bubble tea with pearls",
+  "credit": "CREDIT_bubbletea",
+  "page": "PAGE_bubbletea"
+ },
+ {
+  "path": "drinks/oolong.jpg",
+  "wiki": "Taiwanese tea",
+  "shows": "oolong tea in cups or pot",
+  "credit": "CREDIT_oolong",
+  "page": "PAGE_oolong"
+ },
+ {
+  "path": "drinks/kaoliang.jpg",
+  "wiki": "Kinmen Kaoliang Liquor",
+  "shows": "bottle of Kinmen kaoliang",
+  "credit": "CREDIT_kaoliang",
+  "page": "PAGE_kaoliang"
+ }
+]

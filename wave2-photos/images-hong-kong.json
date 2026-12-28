@@ -1,0 +1,121 @@
+[
+ {
+  "path": "dishes/hargow.jpg",
+  "wiki": "Har gow",
+  "shows": "shrimp dumplings in a bamboo steamer",
+  "credit": "CREDIT_hargow",
+  "page": "PAGE_hargow"
+ },
+ {
+  "path": "dishes/charsiu.jpg",
+  "wiki": "Char siu",
+  "shows": "sliced glazed roast pork, plated",
+  "credit": "CREDIT_charsiu",
+  "page": "PAGE_charsiu"
+ },
+ {
+  "path": "dishes/eggtart.jpg",
+  "wiki": "Egg tart",
+  "shows": "Hong Kong egg tarts",
+  "credit": "CREDIT_eggtart",
+  "page": "PAGE_eggtart"
+ },
+ {
+  "path": "drinks/milktea.jpg",
+  "wiki": "Hong Kong-style milk tea",
+  "shows": "a cup of Hong Kong milk tea",
+  "credit": "CREDIT_milktea",
+  "page": "PAGE_milktea"
+ },
+ {
+  "path": "drinks/yuenyeung.jpg",
+  "wiki": "Yuenyeung",
+  "shows": "a cup or glass of yuenyeung",
+  "credit": "CREDIT_yuenyeung",
+  "page": "PAGE_yuenyeung"
+ },
+ {
+  "path": "drinks/herbaltea.jpg",
+  "wiki": "Chinese herb tea",
+  "shows": "a herbal tea shop or bowl, ideally in Hong Kong",
+  "credit": "CREDIT_herbaltea",
+  "page": "PAGE_herbaltea"
+ },
+ {
+  "path": "dress/cheongsam.jpg",
+  "wiki": "Cheongsam",
+  "shows": "a cheongsam, ideally Hong Kong, not centred on a famous person",
+  "credit": "CREDIT_cheongsam",
+  "page": "PAGE_cheongsam"
+ },
+ {
+  "path": "dress/tangsuit.jpg",
+  "wiki": "Tangzhuang",
+  "shows": "a Tang suit jacket",
+  "credit": "CREDIT_tangsuit",
+  "page": "PAGE_tangsuit"
+ },
+ {
+  "path": "dress/hakka.jpg",
+  "wiki": "Hakka people",
+  "shows": "Hakka woman's fringed flat straw hat in Hong Kong",
+  "credit": "CREDIT_hakka",
+  "page": "PAGE_hakka"
+ },
+ {
+  "path": "heritage/buddha.jpg",
+  "wiki": "Tian Tan Buddha",
+  "shows": "the bronze Buddha on its terrace",
+  "credit": "CREDIT_buddha",
+  "page": "PAGE_buddha"
+ },
+ {
+  "path": "heritage/peak.jpg",
+  "wiki": "Victoria Peak",
+  "shows": "view from the Peak over the harbour",
+  "credit": "CREDIT_peak",
+  "page": "PAGE_peak"
+ },
+ {
+  "path": "heritage/manmo.jpg",
+  "wiki": "Man Mo Temple (Hong Kong)",
+  "shows": "interior with incense coils or facade",
+  "credit": "CREDIT_manmo",
+  "page": "PAGE_manmo"
+ },
+ {
+  "path": "heritage/chilin.jpg",
+  "wiki": "Chi Lin Nunnery",
+  "shows": "timber halls and garden",
+  "credit": "CREDIT_chilin",
+  "page": "PAGE_chilin"
+ },
+ {
+  "path": "heritage/taikwun.jpg",
+  "wiki": "Tai Kwun",
+  "shows": "the restored police station compound",
+  "credit": "CREDIT_taikwun",
+  "page": "PAGE_taikwun"
+ },
+ {
+  "path": "heritage/kathingwai.jpg",
+  "wiki": "Kat Hing Wai",
+  "shows": "walls and gate of the village",
+  "credit": "CREDIT_kathingwai",
+  "page": "PAGE_kathingwai"
+ },
+ {
+  "path": "portraits/xi.jpg",
+  "wiki": "Xi Jinping",
+  "shows": "official-style portrait of Xi Jinping",
+  "credit": "CREDIT_xi",
+  "page": "PAGE_xi"
+ },
+ {
+  "path": "portraits/lee.jpg",
+  "wiki": "John Lee Ka-chiu",
+  "shows": "portrait of John Lee",
+  "credit": "CREDIT_lee",
+  "page": "PAGE_lee"
+ }
+]

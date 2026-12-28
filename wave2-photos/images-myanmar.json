@@ -1,0 +1,119 @@
+[
+ {
+  "path": "portraits/minaunghlaing.jpg",
+  "file": "File:President Min Aung Hlaing 2026 (cropped).jpg",
+  "shows": "portrait of Min Aung Hlaing",
+  "credit": "CREDIT_minaunghlaing"
+ },
+ {
+  "path": "dishes/lahpetthoke.jpg",
+  "file": "File:Laphet thoke.JPG",
+  "wiki": "Lahpet",
+  "shows": "a plate of tea leaf salad",
+  "credit": "CREDIT_lahpetthoke"
+ },
+ {
+  "path": "dishes/mohinga.jpg",
+  "file": "File:Mohinga.jpg",
+  "wiki": "Mohinga",
+  "shows": "a bowl of mohinga noodle soup",
+  "credit": "CREDIT_mohinga"
+ },
+ {
+  "path": "dishes/shweyinaye.jpg",
+  "file": "File:Shweyin-aye.JPG",
+  "wiki": "Shwe yin aye",
+  "shows": "a bowl of shwe yin aye dessert",
+  "credit": "CREDIT_shweyinaye"
+ },
+ {
+  "path": "drinks/milktea.jpg",
+  "wiki": "Burmese milk tea",
+  "shows": "a cup of Burmese milk tea",
+  "credit": "CREDIT_milktea"
+ },
+ {
+  "path": "drinks/toddy.jpg",
+  "wiki": "Palm wine",
+  "shows": "toddy palm wine in a pot or cup, ideally from Myanmar",
+  "credit": "CREDIT_toddy"
+ },
+ {
+  "path": "drinks/beer.jpg",
+  "wiki": "Myanmar Beer",
+  "shows": "a bottle or glass of Myanmar Beer",
+  "credit": "CREDIT_beer"
+ },
+ {
+  "path": "dress/paso.jpg",
+  "file": "File:Burmese man.jpg",
+  "wiki": "Longyi",
+  "shows": "a man wearing a paso longyi",
+  "credit": "CREDIT_paso",
+  "page": "PAGE_paso"
+ },
+ {
+  "path": "dress/acheik.jpg",
+  "file": "File:Acheik htamains.jpg",
+  "wiki": "Acheik",
+  "shows": "women’s htamein skirts with wavy acheik patterns",
+  "credit": "CREDIT_acheik",
+  "page": "PAGE_acheik"
+ },
+ {
+  "path": "dress/gaungbaung.jpg",
+  "file": "File:Shan man in gaung baung.jpg",
+  "wiki": "Gaung baung",
+  "shows": "a man wearing a gaung baung headdress",
+  "credit": "CREDIT_gaungbaung",
+  "page": "PAGE_gaungbaung"
+ },
+ {
+  "path": "heritage/bagan.jpg",
+  "file": "File:Ruins of Bagan, 1999.jpg",
+  "wiki": "Bagan",
+  "shows": "temples across the Bagan plain",
+  "credit": "CREDIT_bagan",
+  "page": "PAGE_bagan"
+ },
+ {
+  "path": "heritage/pyu.jpg",
+  "file": "File:20160810 Bawbawgyi Pogoda Sri Ksetra Pyay Myanmar 9252.jpg",
+  "wiki": "Pyu city-states",
+  "shows": "the Bawbawgyi stupa at Sri Ksetra",
+  "credit": "CREDIT_pyu",
+  "page": "PAGE_pyu"
+ },
+ {
+  "path": "heritage/shwedagon.jpg",
+  "file": "File:Shwedagon Pagoda 2017.jpg",
+  "wiki": "Shwedagon Pagoda",
+  "shows": "the golden Shwedagon stupa",
+  "credit": "CREDIT_shwedagon",
+  "page": "PAGE_shwedagon"
+ },
+ {
+  "path": "heritage/mrauku.jpg",
+  "file": "File:MysticalMraukU.jpg",
+  "wiki": "Mrauk U",
+  "shows": "misty temples of Mrauk U",
+  "credit": "CREDIT_mrauku",
+  "page": "PAGE_mrauku"
+ },
+ {
+  "path": "heritage/inle.jpg",
+  "file": "File:Inle Lake (Myanmar).jpg",
+  "wiki": "Inle Lake",
+  "shows": "stilt houses on Inle Lake",
+  "credit": "CREDIT_inle",
+  "page": "PAGE_inle"
+ },
+ {
+  "path": "heritage/goldenrock.jpg",
+  "file": "File:Golden Rock.JPG",
+  "wiki": "Kyaiktiyo Pagoda",
+  "shows": "the Golden Rock",
+  "credit": "CREDIT_goldenrock",
+  "page": "PAGE_goldenrock"
+ }
+]

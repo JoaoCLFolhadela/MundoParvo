@@ -1,0 +1,115 @@
+[
+ {
+  "path": "dishes/empanadas.jpg",
+  "file": "File:Empanada Frita.jpg",
+  "wiki": "Uruguayan cuisine",
+  "shows": "A plate of baked or fried empanadas",
+  "credit": "CREDIT_empanadas"
+ },
+ {
+  "path": "dishes/chivito.jpg",
+  "file": "File:Chivito al pan uruguayo.jpg",
+  "wiki": "Chivito (sandwich)",
+  "shows": "A Uruguayan chivito sandwich",
+  "credit": "CREDIT_chivito"
+ },
+ {
+  "path": "dishes/chaja.jpg",
+  "wiki": "Chajá (dessert)",
+  "shows": "Chaja cake with cream, meringue and peach",
+  "credit": "CREDIT_chaja"
+ },
+ {
+  "path": "drinks/mate.jpg",
+  "file": "File:Mate amargo y tortas fritas.jpg",
+  "wiki": "Mate (drink)",
+  "shows": "A mate gourd with metal straw",
+  "credit": "CREDIT_mate"
+ },
+ {
+  "path": "drinks/tannat.jpg",
+  "wiki": "Tannat",
+  "shows": "A glass of dark red Tannat wine or Tannat grapes",
+  "credit": "CREDIT_tannat"
+ },
+ {
+  "path": "drinks/medioymedio.jpg",
+  "wiki": "Medio y medio",
+  "shows": "Glass or bottle of medio y medio; else the Mercado del Puerto",
+  "credit": "CREDIT_medioymedio"
+ },
+ {
+  "path": "dress/gaucho.jpg",
+  "wiki": "Gaucho",
+  "shows": "A Uruguayan gaucho in traditional clothes",
+  "credit": "CREDIT_gaucho",
+  "page": "PAGE_gaucho"
+ },
+ {
+  "path": "dress/paisana.jpg",
+  "wiki": "Culture of Uruguay",
+  "shows": "Women in long rural folk dresses, Uruguay",
+  "credit": "CREDIT_paisana",
+  "page": "PAGE_paisana"
+ },
+ {
+  "path": "dress/candombe.jpg",
+  "file": "File:Candombe Montevideo Uruguay.jpg",
+  "wiki": "Candombe",
+  "shows": "Candombe troupe in costume, Montevideo",
+  "credit": "CREDIT_candombe",
+  "page": "PAGE_candombe"
+ },
+ {
+  "path": "heritage/colonia.jpg",
+  "file": "File:Colo do sac 1.jpg",
+  "wiki": "Colonia del Sacramento",
+  "shows": "Old town of Colonia del Sacramento",
+  "credit": "CREDIT_colonia",
+  "page": "PAGE_colonia"
+ },
+ {
+  "path": "heritage/fraybentos.jpg",
+  "file": "File:Envasadora de Corned beef - Frigorifico Anglo - Fray Bentos - Rio Negro - Uruguay.JPG",
+  "wiki": "Fray Bentos",
+  "shows": "The Anglo meat works at Fray Bentos",
+  "credit": "CREDIT_fraybentos",
+  "page": "PAGE_fraybentos"
+ },
+ {
+  "path": "heritage/atlantida.jpg",
+  "file": "File:Iglesia Atlántida Dieste 7.jpg",
+  "shows": "Brick church of Eladio Dieste at Atlantida",
+  "credit": "CREDIT_atlantida",
+  "page": "PAGE_atlantida"
+ },
+ {
+  "path": "heritage/rambla.jpg",
+  "wiki": "Rambla of Montevideo",
+  "shows": "The Rambla shoreline of Montevideo",
+  "credit": "CREDIT_rambla",
+  "page": "PAGE_rambla"
+ },
+ {
+  "path": "heritage/chamanga.jpg",
+  "file": "File:Afloramiento rocoso 3.jpg",
+  "shows": "Granite outcrops or rock art at Chamanga",
+  "credit": "CREDIT_chamanga",
+  "page": "PAGE_chamanga"
+ },
+ {
+  "path": "heritage/isladeflores.jpg",
+  "file": "File:R.O.U. 27 Banco Ortiz atracado en Isla de Flores, Uruguay..JPG",
+  "wiki": "Isla de Flores",
+  "shows": "Isla de Flores lighthouse",
+  "credit": "CREDIT_isladeflores",
+  "page": "PAGE_isladeflores"
+ },
+ {
+  "path": "portraits/orsi.jpg",
+  "file": "File:Yamandú Orsi dic 2025.jpg",
+  "wiki": "Yamandú Orsi",
+  "shows": "President Yamandu Orsi",
+  "credit": "CREDIT_orsi"
+ }
+]

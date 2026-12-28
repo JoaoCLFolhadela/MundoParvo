@@ -1,0 +1,121 @@
+[
+ {
+  "path": "dishes/hummus.jpg",
+  "wiki": "Hummus",
+  "shows": "A bowl of hummus with olive oil",
+  "credit": "CREDIT_hummus",
+  "page": "PAGE_hummus"
+ },
+ {
+  "path": "dishes/mansaf.jpg",
+  "wiki": "Mansaf",
+  "shows": "A platter of mansaf: lamb on rice with yoghurt sauce, no person as subject",
+  "credit": "CREDIT_mansaf",
+  "page": "PAGE_mansaf"
+ },
+ {
+  "path": "dishes/knafeh.jpg",
+  "wiki": "Knafeh",
+  "shows": "Orange knafeh with pistachios",
+  "credit": "CREDIT_knafeh",
+  "page": "PAGE_knafeh"
+ },
+ {
+  "path": "drinks/qahwa.jpg",
+  "wiki": "Arabic coffee",
+  "shows": "Dallah pot and small cups",
+  "credit": "CREDIT_qahwa",
+  "page": "PAGE_qahwa"
+ },
+ {
+  "path": "drinks/sagetea.jpg",
+  "wiki": "Maghrebi mint tea",
+  "shows": "A glass of tea with sage or mint leaves (Levantine if possible, not Moroccan setting)",
+  "credit": "CREDIT_sagetea",
+  "page": "PAGE_sagetea"
+ },
+ {
+  "path": "drinks/limonana.jpg",
+  "wiki": "Limonana",
+  "shows": "A glass of mint lemonade",
+  "credit": "CREDIT_limonana",
+  "page": "PAGE_limonana"
+ },
+ {
+  "path": "dress/khalaqa.jpg",
+  "wiki": "Jordanian dress",
+  "shows": "Very long layered dress of As-Salt",
+  "credit": "CREDIT_khalaqa",
+  "page": "PAGE_khalaqa"
+ },
+ {
+  "path": "dress/shemagh.jpg",
+  "wiki": "Keffiyeh",
+  "shows": "Red-and-white Jordanian shemagh with black agal",
+  "credit": "CREDIT_shemagh",
+  "page": "PAGE_shemagh"
+ },
+ {
+  "path": "dress/madraqa.jpg",
+  "wiki": "Jordanian dress",
+  "shows": "Embroidered Bedouin madraqa",
+  "credit": "CREDIT_madraqa",
+  "page": "PAGE_madraqa"
+ },
+ {
+  "path": "heritage/petra.jpg",
+  "wiki": "Petra",
+  "shows": "The Treasury",
+  "credit": "CREDIT_petra",
+  "page": "PAGE_petra"
+ },
+ {
+  "path": "heritage/amra.jpg",
+  "wiki": "Qusayr Amra",
+  "shows": "Exterior or painted interior",
+  "credit": "CREDIT_amra",
+  "page": "PAGE_amra"
+ },
+ {
+  "path": "heritage/wadirum.jpg",
+  "wiki": "Wadi Rum",
+  "shows": "Red desert and sandstone mountains",
+  "credit": "CREDIT_wadirum",
+  "page": "PAGE_wadirum"
+ },
+ {
+  "path": "heritage/maghtas.jpg",
+  "wiki": "Al-Maghtas",
+  "shows": "Baptism site pools or church",
+  "credit": "CREDIT_maghtas",
+  "page": "PAGE_maghtas"
+ },
+ {
+  "path": "heritage/salt.jpg",
+  "wiki": "As-Salt",
+  "shows": "Yellow stone town view",
+  "credit": "CREDIT_salt",
+  "page": "PAGE_salt"
+ },
+ {
+  "path": "heritage/aqaba.jpg",
+  "wiki": "Aqaba Marine Reserve",
+  "shows": "Coral reef off Aqaba",
+  "credit": "CREDIT_aqaba",
+  "page": "PAGE_aqaba"
+ },
+ {
+  "path": "portraits/abdullah.jpg",
+  "wiki": "Abdullah II of Jordan",
+  "shows": "Recent official portrait of King Abdullah II",
+  "credit": "CREDIT_abdullah",
+  "page": "PAGE_abdullah"
+ },
+ {
+  "path": "portraits/hassan.jpg",
+  "wiki": "Jafar Hassan",
+  "shows": "Portrait of Prime Minister Jafar Hassan; leave empty if no free photo",
+  "credit": "CREDIT_hassan",
+  "page": "PAGE_hassan"
+ }
+]

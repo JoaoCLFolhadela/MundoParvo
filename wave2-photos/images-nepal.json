@@ -1,0 +1,133 @@
+[
+ {
+  "path": "heritage/kathmandu.jpg",
+  "file": "File:Patan Durbar Square-2644.jpg",
+  "wiki": "Kathmandu_Valley",
+  "shows": "Patan Durbar Square temples",
+  "credit": "CREDIT_kathmandu",
+  "page": "PAGE_kathmandu"
+ },
+ {
+  "path": "heritage/sagarmatha.jpg",
+  "file": "File:Amazing Sunset of Pheriche.jpg",
+  "wiki": "Sagarmatha_National_Park",
+  "shows": "mountain valley in the Everest region",
+  "credit": "CREDIT_sagarmatha",
+  "page": "PAGE_sagarmatha"
+ },
+ {
+  "path": "heritage/chitwan.jpg",
+  "file": "File:USAID Measuring Impact Conservation Enterprise Retrospective (Nepal; National Trust for Nature Conservation) (40301455971).jpg",
+  "wiki": "Chitwan_National_Park",
+  "shows": "Chitwan lake or rhino",
+  "credit": "CREDIT_chitwan",
+  "page": "PAGE_chitwan"
+ },
+ {
+  "path": "heritage/lumbini.jpg",
+  "file": "File:BRP Lumbini Mayadevi temple.jpg",
+  "wiki": "Lumbini",
+  "shows": "Maya Devi temple and pool",
+  "credit": "CREDIT_lumbini",
+  "page": "PAGE_lumbini"
+ },
+ {
+  "path": "heritage/lomanthang.jpg",
+  "file": "File:Lo Manthang.jpg",
+  "wiki": "Lo_Manthang",
+  "shows": "the walled town",
+  "credit": "CREDIT_lomanthang",
+  "page": "PAGE_lomanthang"
+ },
+ {
+  "path": "heritage/janaki.jpg",
+  "file": "File:Janki Mandir.JPG",
+  "wiki": "Janaki_Mandir",
+  "shows": "temple facade",
+  "credit": "CREDIT_janaki",
+  "page": "PAGE_janaki"
+ },
+ {
+  "path": "dress/daura.jpg",
+  "wiki": "Daura-Suruwal",
+  "shows": "man in daura suruwal and Dhaka topi",
+  "credit": "CREDIT_daura",
+  "page": "PAGE_daura"
+ },
+ {
+  "path": "dress/gunyu.jpg",
+  "wiki": "Gunyu cholo",
+  "shows": "woman in gunyu cholo",
+  "credit": "CREDIT_gunyu",
+  "page": "PAGE_gunyu"
+ },
+ {
+  "path": "dress/haku.jpg",
+  "wiki": "Haku patasi",
+  "shows": "Newar women in black sari with red border",
+  "credit": "CREDIT_haku",
+  "page": "PAGE_haku"
+ },
+ {
+  "path": "dishes/momo.jpg",
+  "file": "File:Plateful of Momo in Nepal.jpg",
+  "alt": [
+   "File:Jhol Momo.jpg"
+  ],
+  "wiki": "Momo (food)",
+  "shows": "plate of momo",
+  "credit": "CREDIT_momo",
+  "page": "PAGE_momo"
+ },
+ {
+  "path": "dishes/dalbhat.jpg",
+  "wiki": "Dal bhat",
+  "shows": "dal bhat platter",
+  "credit": "CREDIT_dalbhat",
+  "page": "PAGE_dalbhat"
+ },
+ {
+  "path": "dishes/yomari.jpg",
+  "file": "File:Yomari.jpg",
+  "wiki": "Yomari",
+  "shows": "yomari on a plate",
+  "credit": "CREDIT_yomari",
+  "page": "PAGE_yomari"
+ },
+ {
+  "path": "drinks/raksi.jpg",
+  "wiki": "Raksi",
+  "shows": "glass or bowl of raksi",
+  "credit": "CREDIT_raksi",
+  "page": "PAGE_raksi"
+ },
+ {
+  "path": "drinks/tongba.jpg",
+  "file": "File:Tongba - Nepalese fermented millet beer.jpg",
+  "wiki": "Tongba",
+  "shows": "tongba vessel with straw",
+  "credit": "CREDIT_tongba",
+  "page": "PAGE_tongba"
+ },
+ {
+  "path": "drinks/chiya.jpg",
+  "wiki": "Masala chai",
+  "shows": "glass of milk tea",
+  "credit": "CREDIT_chiya",
+  "page": "PAGE_chiya"
+ },
+ {
+  "path": "portraits/paudel.jpg",
+  "file": "File:President Ram Chandra Poudel, Official portrait (January 2024).jpg",
+  "wiki": "Ram Chandra Paudel",
+  "shows": "official portrait",
+  "credit": "CREDIT_paudel"
+ },
+ {
+  "path": "portraits/shah.jpg",
+  "file": "File:The Prime Minister, Shri Narendra Modi meets the Prime Minister of Nepal, Mr. Balendra Shah at Hyderabad House, in New Delhi on November 23, 2026 (1) (cropped).jpg",
+  "wiki": "Balen Shah",
+  "shows": "Balendra Shah, cropped",
+  "credit": "CREDIT_shah"
+ }
+]
