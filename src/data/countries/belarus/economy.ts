@@ -100,6 +100,7 @@ export const economy: StatSection[] = [
   {
     title: 'Great companies',
     companies: [
+      { name: 'Eurotorg', initials: 'ET', color: '#8c3b2e', sector: 'Retail', figure: '€2.4 bn', figureLabel: 'revenue 2024', detail: 'The largest retailer, owner of the Euroopt shops', note: 'Revenue of 8.475 billion Belarusian rubles, converted at 3.52 rubles per euro.', confidence: 'computed', source: { name: 'REFORM.news: Eurotorg results 2024', url: 'https://reform.news/evrotorg-otchitalsja-o-roste-vyruchki-i-snizhenii-pribyli/' } },
       {
         name: 'Belaruskali', initials: 'BK', color: '#2f6b5a', sector: 'Potash fertiliser',
         figure: '€2.1 bn', figureLabel: 'revenue 2019', detail: 'State-owned; about 16,000 staff; Soligorsk mines',
@@ -112,6 +113,7 @@ export const economy: StatSection[] = [
         note: 'Revenue as listed on Wikipedia, which gives no filing; headcount was 9,927 in 2016.',
         confidence: 'estimate', sourceName: 'Wikipedia', source: { name: 'Wikipedia: BelAZ', url: 'https://en.wikipedia.org/wiki/BelAZ' },
       },
+      { name: 'A1 Belarus', initials: 'A1', color: '#c0392b', sector: 'Telecoms', figure: '€530 m', figureLabel: 'revenue 2025', detail: 'Mobile and internet operator, part of Austria’s A1 group', note: 'Revenue of 530.2 million euros, up 18%.', confidence: 'official', source: { name: 'PrimePress: A1 results 2025', url: 'https://primepress.by/news/kompanii/belorusskiy_operator_a1_uvelichil_vyruchku_do_530_2_mln_evro_v_2025_godu-53723/' } },
     ],
     shareTitle: 'Their share of the economy',
     intro:
