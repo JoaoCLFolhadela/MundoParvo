@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Silk Road cooking built on wheat bread, rice and lamb, with melons and dried fruit from the oases.',
 ranking: {"rank": 50, "of": 100, "score": 4.0, "edition": "2026/27", "hidden": true, "source": {"name": "TasteAtlas (rank and score not read; placeholder kept hidden)", "url": "https://www.tasteatlas.com/best/cuisines"}},
 dishes: [
- { "course": "starter", "name": "Samsa", "detail": "Flaky pastries filled with meat and onion, baked against the wall of a clay oven.", "image": samsa, "imageCredit": "CREDIT_samsa" },
- { "course": "main", "name": "Plov", "detail": "Rice cooked with lamb, carrot and spices in a great iron cauldron.", "image": plov, "imageCredit": "CREDIT_plov" },
- { "course": "dessert", "name": "Holva", "detail": "Dense sweets of flour or sugar with butter and nuts, served with tea.", "image": halva, "imageCredit": "CREDIT_halva" },
+ { "course": "starter", "name": "Samsa", "detail": "Flaky pastries filled with meat and onion, baked against the wall of a clay oven.", "image": samsa, "imageCredit": 'Shuhrataxmedov, CC BY-SA 3.0' },
+ { "course": "main", "name": "Plov", "detail": "Rice cooked with lamb, carrot and spices in a great iron cauldron.", "image": plov, "imageCredit": '赤猫法師, CC BY-SA 4.0' },
+ { "course": "dessert", "name": "Holva", "detail": "Dense sweets of flour or sugar with butter and nuts, served with tea.", "image": halva, "imageCredit": 'Shuhrenataxmedov, CC BY-SA 3.0' },
 ],
 drinks: [
- { "name": "Green tea", "kind": "Hot drink", "detail": "Poured into small bowls at every meal and for every guest.", "image": greentea, "imageCredit": "CREDIT_greentea" },
- { "name": "Ayran", "kind": "Dairy drink", "detail": "Cool salted yoghurt thinned with water.", "image": ayran, "imageCredit": "CREDIT_ayran" },
- { "name": "Kumis", "kind": "Fermented milk", "detail": "Sour, faintly alcoholic mare’s milk from the steppe.", "image": kumis, "imageCredit": "CREDIT_kumis" },
+ { "name": "Green tea", "kind": "Hot drink", "detail": "Poured into small bowls at every meal and for every guest.", "image": greentea, "imageCredit": 'Alessandro Martini, CC0' },
+ { "name": "Ayran", "kind": "Dairy drink", "detail": "Cool salted yoghurt thinned with water.", "image": ayran, "imageCredit": 'Mavigogun, CC BY-SA 3.0' },
+ { "name": "Kumis", "kind": "Fermented milk", "detail": "Sour, faintly alcoholic mare’s milk from the steppe.", "image": kumis, "imageCredit": 'A.Savin, CC BY-SA 3.0' },
 ],
 },
 music: [

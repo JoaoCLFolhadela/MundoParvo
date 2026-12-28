@@ -14,13 +14,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { label: 'National day', value: '7 August', note: 'Independence from France in 1960.', confidence: 'official', source: { name: 'CIA World Factbook: Côte d’Ivoire', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/iv.json' } },
 { label: 'UNESCO World Heritage sites', value: '5', year: '2026', confidence: 'official', source: { name: 'Wikipedia: List of World Heritage Sites in Côte d’Ivoire', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_C%C3%B4te_d%27Ivoire' } },
 ] }, heritage, dress, gastronomy: { about: 'Built on cassava, plantain, yam and rice, with rich sauces, grilled fish and chicken, and lively open-air eateries called maquis.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
-{ course: 'starter', name: 'Alloco', detail: 'Ripe plantain fried until golden, often with chilli sauce and onion.', image: aloco, imageCredit: 'CREDIT_aloco' },
-{ course: 'main', name: 'Attiéké with fish', detail: 'Fluffy steamed grains of fermented cassava with grilled fish, tomato and onion.', image: attieke, imageCredit: 'CREDIT_attieke' },
-{ course: 'dessert', name: 'Dèguè', detail: 'Millet grains in sweetened yoghurt, eaten cold.', image: degue, imageCredit: 'CREDIT_degue' },
+{ course: 'starter', name: 'Alloco', detail: 'Ripe plantain fried until golden, often with chilli sauce and onion.', image: aloco, imageCredit: 'Krista, CC BY 2.0' },
+{ course: 'main', name: 'Attiéké with fish', detail: 'Fluffy steamed grains of fermented cassava with grilled fish, tomato and onion.', image: attieke, imageCredit: 'Serein, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Dèguè', detail: 'Millet grains in sweetened yoghurt, eaten cold.', image: degue, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ], drinks: [
-{ name: 'Bandji', kind: 'Palm wine', detail: 'Sweet sap tapped from palm trees that ferments within hours.', image: bandji, imageCredit: 'CREDIT_bandji' },
-{ name: 'Bissap', kind: 'Cold drink', detail: 'A deep red infusion of hibiscus flowers, sweetened and chilled.', image: bissap, imageCredit: 'CREDIT_bissap' },
-{ name: 'Gnamakoudji', kind: 'Ginger juice', detail: 'Fiery ginger pressed with water, sugar and often pineapple or lemon.', image: gnamakoudji, imageCredit: 'CREDIT_gnamakoudji' },
+{ name: 'Bandji', kind: 'Palm wine', detail: 'Sweet sap tapped from palm trees that ferments within hours.', image: bandji, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Bissap', kind: 'Cold drink', detail: 'A deep red infusion of hibiscus flowers, sweetened and chilled.', image: bissap, imageCredit: 'Ghay O, CC BY-SA 4.0' },
+{ name: 'Gnamakoudji', kind: 'Ginger juice', detail: 'Fiery ginger pressed with water, sugar and often pineapple or lemon.', image: gnamakoudji, imageCredit: 'Cheikh cherif, CC BY-SA 4.0' },
 ] }, music: [
 { name: 'Coupé-décalé', detail: 'Fast, showy dance music born among Ivorians in Paris and Abidjan in the early 2000s.' },
 { name: 'Zouglou', detail: 'Witty songs about daily life that began among Abidjan students.' },

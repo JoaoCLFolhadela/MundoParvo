@@ -14,13 +14,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { label: 'National day', value: '10 October', note: 'Double Ten Day, marking the 1911 uprising that led to the Republic of China.', confidence: 'official', source: { name: 'CIA World Factbook: Taiwan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/tw.json' } },
 { label: 'UNESCO World Heritage sites', value: '0', year: '2026', note: 'Taiwan is not part of the UNESCO convention.', confidence: 'official', source: { name: 'Wikipedia: List of potential World Heritage Sites in Taiwan', url: 'https://en.wikipedia.org/wiki/List_of_potential_World_Heritage_Sites_in_Taiwan' } },
 ] }, heritage, dress, gastronomy: { about: 'Built on the cooking of Fujian and Hakka settlers, with Japanese and mainland Chinese influences, and famous for night markets.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
-{ course: 'starter', name: 'Gua bao', detail: 'A soft steamed bun folded around braised pork belly, pickled greens and peanut.', image: guabao, imageCredit: 'CREDIT_guabao' },
-{ course: 'main', name: 'Beef noodle soup', detail: 'Tender beef and wheat noodles in a rich, often spicy, broth.', image: beefnoodle, imageCredit: 'CREDIT_beefnoodle' },
-{ course: 'dessert', name: 'Pineapple cake', detail: 'Small buttery pastry squares with a pineapple filling, a favourite gift.', image: pineapplecake, imageCredit: 'CREDIT_pineapplecake' },
+{ course: 'starter', name: 'Gua bao', detail: 'A soft steamed bun folded around braised pork belly, pickled greens and peanut.', image: guabao, imageCredit: 'LeoAlmighty, CC BY 2.0' },
+{ course: 'main', name: 'Beef noodle soup', detail: 'Tender beef and wheat noodles in a rich, often spicy, broth.', image: beefnoodle, imageCredit: 'MDRX, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Pineapple cake', detail: 'Small buttery pastry squares with a pineapple filling, a favourite gift.', image: pineapplecake, imageCredit: 'Ocdp, CC0' },
 ], drinks: [
-{ name: 'Bubble tea', kind: 'Soft drink', detail: 'Iced milk tea with chewy tapioca pearls, invented in Taiwan in the 1980s.', image: bubbletea, imageCredit: 'CREDIT_bubbletea' },
-{ name: 'High mountain oolong', kind: 'Hot drink', detail: 'A fragrant, lightly oxidised tea grown high in the central hills.', image: oolong, imageCredit: 'CREDIT_oolong' },
-{ name: 'Kinmen kaoliang', kind: 'Spirit', detail: 'A strong clear spirit distilled from sorghum on Kinmen.', image: kaoliang, imageCredit: 'CREDIT_kaoliang' },
+{ name: 'Bubble tea', kind: 'Soft drink', detail: 'Iced milk tea with chewy tapioca pearls, invented in Taiwan in the 1980s.', image: bubbletea, imageCredit: 'Howief, CC BY-SA 3.0' },
+{ name: 'High mountain oolong', kind: 'Hot drink', detail: 'A fragrant, lightly oxidised tea grown high in the central hills.', image: oolong, imageCredit: 'Crisco 1492, CC BY-SA 3.0' },
+{ name: 'Kinmen kaoliang', kind: 'Spirit', detail: 'A strong clear spirit distilled from sorghum on Kinmen.', image: kaoliang, imageCredit: 'Gilsinan at English Wikipedia, Public domain' },
 ] }, music: [
 { name: 'Mandopop', detail: 'Mandarin pop; Teresa Teng and Jay Chou are among its great names.' },
 { name: 'Taiwanese pop', detail: 'Songs in Taiwanese Hokkien, from old ballads to new bands.' },

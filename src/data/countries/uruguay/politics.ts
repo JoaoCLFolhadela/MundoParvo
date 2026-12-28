@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import orsi from './portraits/orsi.jpg';
 
-const ORSI: Omit<Leader, 'title'> = { name: 'Yamandú Orsi', since: '1 March 2025', portrait: orsi, portraitCredit: 'CREDIT_orsi', bio: 'Born in rural Canelones in 1967, he taught history before governing the department of Canelones. The Broad Front candidate won the runoff of November 2024.', wiki: 'https://en.wikipedia.org/wiki/Yamand%C3%BA_Orsi' };
+const ORSI: Omit<Leader, 'title'> = { name: 'Yamandú Orsi', since: '1 March 2025', portrait: orsi, portraitCredit: 'Lula Oficial, CC BY-SA 4.0', bio: 'Born in rural Canelones in 1967, he taught history before governing the department of Canelones. The Broad Front candidate won the runoff of November 2024.', wiki: 'https://en.wikipedia.org/wiki/Yamand%C3%BA_Orsi' };
 
 export const politics: Politics = {
 system: 'Presidential republic',
