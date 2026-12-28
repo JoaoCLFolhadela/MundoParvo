@@ -43,7 +43,8 @@ const Swallowed = lazy(() => import('./Swallowed'));
 const loadEclipse = () => import('./Eclipse');
 const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
-const LEDGERS = new Set(['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
+const LEDGERS = new Set(['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'triton']);
 // A place added out here but not to the list would earn nothing
 if (import.meta.env.DEV) {
   const listed = new Set([...WORLD_IDS, ...THING_IDS, 'earth', 'milky-way']);

@@ -33,9 +33,16 @@ function Ranks({ id }: { id: string }) {
 }
 
 /** Where a planet's charts and comparisons live, as a country's do in its trends window */
+/** What the trends window can show of a world. With nothing, its button is left out */
+const viewsOf = (world: WorldLedger) => {
+  const curves = Object.values(world.tabs).flat().some((b) => b.type === 'curve');
+  return [...(FIGURES.some((p) => p.id === world.id) ? ['Planet ranks'] : []), ...(CONTENDERS.some((c) => c.id === world.id) ? ['Habitability'] : []), ...(curves ? ['Trends'] : [])];
+};
+export const hasViews = (world: WorldLedger) => viewsOf(world).length > 0;
+
 export function PlanetWindow({ world, onClose }: { world: WorldLedger; onClose: () => void }) {
   const curves = Object.values(world.tabs).flat().filter((b): b is Extract<Block, { type: 'curve' }> => b.type === 'curve');
-  const views = [...(FIGURES.some((p) => p.id === world.id) ? ['Planet ranks'] : []), ...(CONTENDERS.some((c) => c.id === world.id) ? ['Habitability'] : []), ...(curves.length ? ['Trends'] : [])];
+  const views = viewsOf(world);
   const [view, setView] = useState(views[0]);
   return createPortal(
     <div className="modal-backdrop" onClick={onClose}>

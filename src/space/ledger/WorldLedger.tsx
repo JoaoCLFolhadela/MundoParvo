@@ -3,7 +3,7 @@ import { explorer } from '../../hooks/useExplorer';
 import { useSheetDrag } from '../../hooks/useSheetDrag';
 import { Blocks, Picture } from './Blocks';
 import { Score } from './Life';
-import { PlanetWindow } from './PlanetWindow';
+import { PlanetWindow, hasViews } from './PlanetWindow';
 import { FIGURES, TILES, rankOf } from './planets';
 import { CONTENDERS } from './habitability';
 import { RankLaurel } from '../../components/RankLaurel';
@@ -103,10 +103,12 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               <p>{world.line}</p>
             </header>
             <div className="sl-actions">
-              <button className="sl-trends" onClick={() => setTrends(true)}>
-                <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
-                {FIGURES.some((p) => p.id === world.id) ? <>Trends &amp; <span className="sl-long">planet </span>ranks</> : 'Trends'}
-              </button>
+              {hasViews(world) && (
+                <button className="sl-trends" onClick={() => setTrends(true)}>
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
+                  {FIGURES.some((p) => p.id === world.id) ? <>Trends &amp; <span className="sl-long">planet </span>ranks</> : 'Trends'}
+                </button>
+              )}
               <button aria-expanded={factOpen} onClick={() => setFactOpen(!factOpen)}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4zM6 4a2 2 0 0 0-2 2v2h2M10 9h6M10 13h6" /></svg>
                 Fact of the day
