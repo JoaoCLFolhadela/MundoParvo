@@ -81,6 +81,8 @@ button { font: inherit; cursor: pointer; }
 .paper-grain {
   position: absolute; top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px);
   pointer-events: none; opacity: 0.55;
+  /* A layer of its own, so its noise filter is not run again each time the map under it moves */
+  will-change: transform;
 }
 .country { stroke: #3a2a1a; stroke-opacity: 0.75; stroke-width: calc(0.5px / var(--k, 1)); cursor: pointer; }
 .country:hover { fill: var(--hover); }
