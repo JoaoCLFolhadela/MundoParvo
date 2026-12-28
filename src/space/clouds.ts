@@ -29,12 +29,9 @@ export function blob(g: CanvasRenderingContext2D, x: number, y: number, inner: n
   g.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
-export function makeClouds(canvas: HTMLCanvasElement) {
-  const g = canvas.getContext('2d')!;
-  let w = 0;
-  let h = 0;
-
-  const puffs = [61, 67, 73, 79].map((seed) => sprite(256, (p) => {
+/** The four shapes of cloud */
+export function cloudPuffs() {
+  return [61, 67, 73, 79].map((seed) => sprite(256, (p) => {
     const r = seeded(seed * 991);
     const lumps = Array.from({ length: 24 }, () => {
       const a = r() * TAU;
@@ -46,6 +43,17 @@ export function makeClouds(canvas: HTMLCanvasElement) {
       for (const [x, y, q] of lumps) blob(p, x, y + dy, q * 0.3, q, rgb, 0.85);
     }
   }));
+}
+
+/** How far inside the cloud you are at this point of the trip: 1 where all is white */
+export const whiteOut = (t: number) => Math.min(ramp(SWAP - 0.07, SWAP - 0.015, t), 1 - ramp(SWAP + 0.01, SWAP + 0.06, t));
+
+export function makeClouds(canvas: HTMLCanvasElement) {
+  const g = canvas.getContext('2d')!;
+  let w = 0;
+  let h = 0;
+
+  const puffs = cloudPuffs();
   const r = seeded(7177);
   /** How fast you rise: the height doubles every 0.19 of the trip */
   const RISE = 3.6;
@@ -98,7 +106,7 @@ export function makeClouds(canvas: HTMLCanvasElement) {
       }
 
       // Inside the cloud: white all round with the sun behind it. Everything swaps behind this.
-      const white = Math.min(ramp(SWAP - 0.07, SWAP - 0.015, t), 1 - ramp(SWAP + 0.01, SWAP + 0.06, t));
+      const white = whiteOut(t);
       if (white <= 0) return;
       g.globalAlpha = white;
       g.fillStyle = '#e9f1fa';
