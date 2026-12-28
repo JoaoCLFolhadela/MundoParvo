@@ -120,6 +120,11 @@ const JUDGED = {
     // Stated by its chairman: a balanced centrist liberal current.
     Waai: [5, 5, null, 'https://www.youm7.com/story/2025/2/10/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%86%D8%A7-%D9%86%D8%AA%D8%A7%D8%AC-%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%88%D9%86%D8%B3%D8%B9%D9%89-%D9%84%D9%86%D9%83%D9%88%D9%86/6879245'],
   },
+  UZB: {
+    // Economy: the infobox's centre to centre-right. Society: its ideology list says nothing on authority; my judgement
+    // from the article calling it historically an authoritarian party of power.
+    UzLiDeP: [5.75, 7.5, null, 'https://en.wikipedia.org/wiki/New_Uzbekistan_Party'],
+  },
   IRQ: {
     // My judgement only: it is the political arm of an Iran-aligned PMF brigade in the Shia conservative camp; no source gives a left-right position.
     Babylon: [6, 7, null, 'https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats'],

@@ -3714,5 +3714,341 @@
    ],
    "url": "https://en.wikipedia.org/wiki/Pencil_Alliance"
   }
+ },
+ "TWN": {
+  "DPP": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social liberalism",
+    "Progressivism (Taiwanese)",
+    "Taiwanese nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Progressive_Party"
+  },
+  "TPP": {
+   "position": "Centre-left",
+   "ideology": [
+    "Civic nationalism",
+    "Social liberalism",
+    "Populism",
+    "Catch-all party"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Taiwan_People's_Party"
+  },
+  "KMT": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Chinese nationalism",
+    "Three Principles of the People",
+    "Conservatism (Taiwanese)"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Kuomintang"
+  }
+ },
+ "HKG": {
+  "FTU": {
+   "position": "Left-wing",
+   "ideology": [
+    "Socialism (HK)",
+    "Labourism",
+    "Left-conservatism",
+    "Chinese nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Hong_Kong_Federation_of_Trade_Unions"
+  },
+  "DAB": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Chinese nationalism",
+    "Conservatism (HK)",
+    "Social conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Alliance_for_the_Betterment_and_Progress_of_Hong_Kong"
+  },
+  "KWND": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism (HK)",
+    "Economic liberalism",
+    "Kowloon West Regionalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Kowloon_West_New_Dynamic"
+  },
+  "BPA": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Conservatism (HK)",
+    "Economic liberalism",
+    "Chinese nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Business_and_Professionals_Alliance_for_Hong_Kong"
+  },
+  "LP": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism (HK)",
+    "Economic liberalism",
+    "Liberal conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Liberal_Party_(Hong_Kong)"
+  }
+ },
+ "MMR": {
+  "USDP": {
+   "position": "Far-right",
+   "ideology": [
+    "Militarism",
+    "Ultranationalism",
+    "Buddhist nationalism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Union_Solidarity_and_Development_Party"
+  },
+  "AFP": {
+   "position": "Right-wing to Far-right",
+   "ideology": [
+    "Arakanese self-determination",
+    "Anti-Rohingya",
+    "Anti-Islam",
+    "Ultranationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Arakan_Front_Party"
+  }
+ },
+ "COD": {
+  "UDPS": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Union_for_Democracy_and_Social_Progress"
+  },
+  "A/A-UNC": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Union_for_the_Congolese_Nation"
+  },
+  "MLC": {
+   "position": "Right-wing",
+   "ideology": [
+    "Christian democracy",
+    "Nationalism",
+    "Economic liberalism",
+    "Solidarism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Movement_for_the_Liberation_of_the_Congo"
+  }
+ },
+ "UZB": {
+  "PDP": {
+   "position": "Centre-left to centre-right",
+   "ideology": [
+    "Civic nationalism",
+    "Secularism",
+    "Social democracy",
+    "Social conservatism",
+    "Statism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/People's_Democratic_Party_of_Uzbekistan"
+  },
+  "Adolat": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Labourism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Justice_Social_Democratic_Party"
+  },
+  "MT": {
+   "position": "Right-wing",
+   "ideology": [
+    "National conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Milliy_Tiklanish"
+  }
+ },
+ "NPL": {
+  "NCP": {
+   "position": "Left-wing",
+   "ideology": [
+    "Communism (Nepali)",
+    "Marxism–Leninism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Nepali_Communist_Party"
+  },
+  "UML": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Communism (Nepali)",
+    "Marxism–Leninism",
+    "People's Multiparty Democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Marxist–Leninist)"
+  },
+  "NC": {
+   "position": "Centre to centre-left",
+   "ideology": [
+    "Social democracy",
+    "Democratic socialism",
+    "Third Way"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Nepali_Congress"
+  },
+  "RSP": {
+   "position": "Centre",
+   "ideology": [
+    "Liberalism",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party"
+  },
+  "RPP": {
+   "position": "Right-wing",
+   "ideology": [
+    "Hindu nationalism",
+    "Constitutional monarchism",
+    "Economic liberalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party"
+  }
+ },
+ "LKA": {
+  "NPP": {
+   "position": "Left-wing",
+   "ideology": [
+    "Socialism",
+    "Anti-neoliberalism",
+    "Progressivism",
+    "Left-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_People's_Power"
+  },
+  "SJB": {
+   "position": "Centre-right",
+   "ideology": [
+    "Third Way",
+    "Social democracy",
+    "Populism",
+    "Progressivism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Samagi_Jana_Balawegaya"
+  },
+  "SLPP": {
+   "position": "Right-wing",
+   "ideology": [
+    "National conservatism",
+    "Sinhalese Buddhist nationalism",
+    "Right-wing populism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Sri_Lanka_Podujana_Peramuna"
+  },
+  "UNP": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberalism",
+    "Liberal conservatism",
+    "Economic liberalism",
+    "Nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/United_National_Party"
+  }
+ },
+ "CIV": {
+  "FPI": {
+   "position": "Centre-left",
+   "ideology": [
+    "Social democracy",
+    "Democratic socialism",
+    "Left-wing nationalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Ivorian_Popular_Front"
+  },
+  "PDCI": {
+   "position": "Centre-right",
+   "ideology": [
+    "Conservatism",
+    "Economic liberalism",
+    "Houphouëtism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Democratic_Party_of_Ivory_Coast_–_African_Democratic_Rally"
+  },
+  "RHDP": {
+   "position": "Centre-right to right-wing",
+   "ideology": [
+    "Liberal conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Rally_of_Houphouëtists_for_Democracy_and_Peace"
+  }
+ },
+ "URY": {
+  "FA": {
+   "position": "Centre-left to left-wing",
+   "ideology": [
+    "Progressivism",
+    "Social democracy",
+    "Democratic socialism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Broad_Front_(Uruguay)"
+  },
+  "IS": {
+   "position": "Far-right",
+   "ideology": [
+    "Nationalism",
+    "Conspiracy theorism",
+    "Sovereigntism",
+    "Identitarianism",
+    "Anti-establishment",
+    "Anti-globalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Sovereign_Identity"
+  },
+  "PN": {
+   "position": "Centre-right",
+   "ideology": [
+    "Liberal conservatism",
+    "Christian democracy"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Party_(Uruguay)"
+  },
+  "PC": {
+   "position": "Right-wing",
+   "ideology": [
+    "Conservatism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Colorado_Party_(Uruguay)"
+  },
+  "CA": {
+   "position": "Far-right",
+   "ideology": [
+    "National conservatism",
+    "Right-wing populism",
+    "Militarism",
+    "Economic interventionism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Cabildo_Abierto"
+  }
+ },
+ "JOR": {
+  "Charter": {
+   "position": "Centre",
+   "ideology": [
+    "Civic nationalism",
+    "Monarchism",
+    "Anti-corruption",
+    "Welfarism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/National_Charter_Party"
+  },
+  "Eradah": {
+   "position": "Center",
+   "ideology": [
+    "Social market economy",
+    "Social liberalism",
+    "Environmentalism"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Eradah_Party"
+  }
  }
 }

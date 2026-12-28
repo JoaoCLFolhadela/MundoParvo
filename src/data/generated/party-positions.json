@@ -3654,6 +3654,262 @@
    ]
   }
  },
+ "TWN": {
+  "parties": {
+   "DPP": [
+    4.25,
+    4.17,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Progressive_Party"
+   ],
+   "TPP": [
+    3.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Taiwan_People's_Party"
+   ],
+   "KMT": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Kuomintang"
+   ]
+  }
+ },
+ "HKG": {
+  "parties": {
+   "FTU": [
+    2.5,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Hong_Kong_Federation_of_Trade_Unions"
+   ],
+   "DAB": [
+    7,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Alliance_for_the_Betterment_and_Progress_of_Hong_Kong"
+   ],
+   "KWND": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Kowloon_West_New_Dynamic"
+   ],
+   "BPA": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Business_and_Professionals_Alliance_for_Hong_Kong"
+   ],
+   "LP": [
+    6.5,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_(Hong_Kong)"
+   ]
+  }
+ },
+ "MMR": {
+  "parties": {
+   "USDP": [
+    8.5,
+    8.33,
+    null,
+    "https://en.wikipedia.org/wiki/Union_Solidarity_and_Development_Party"
+   ],
+   "AFP": [
+    8,
+    9,
+    null,
+    "https://en.wikipedia.org/wiki/Arakan_Front_Party"
+   ]
+  }
+ },
+ "COD": {
+  "parties": {
+   "UDPS": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Union_for_Democracy_and_Social_Progress"
+   ],
+   "A/A-UNC": [
+    6.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Union_for_the_Congolese_Nation"
+   ],
+   "MLC": [
+    7.5,
+    7.25,
+    null,
+    "https://en.wikipedia.org/wiki/Movement_for_the_Liberation_of_the_Congo"
+   ]
+  }
+ },
+ "UZB": {
+  "parties": {
+   "PDP": [
+    5,
+    6.67,
+    null,
+    "https://en.wikipedia.org/wiki/People's_Democratic_Party_of_Uzbekistan"
+   ],
+   "Adolat": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Justice_Social_Democratic_Party"
+   ],
+   "MT": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Milliy_Tiklanish"
+   ],
+   "UzLiDeP": [
+    5.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/New_Uzbekistan_Party"
+   ]
+  }
+ },
+ "NPL": {
+  "parties": {
+   "NCP": [
+    2.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Nepali_Communist_Party"
+   ],
+   "UML": [
+    3,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Nepal_(Unified_Marxist–Leninist)"
+   ],
+   "NC": [
+    4.25,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Nepali_Congress"
+   ],
+   "RSP": [
+    5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Rastriya_Swatantra_Party"
+   ],
+   "RPP": [
+    7.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Rastriya_Prajatantra_Party"
+   ]
+  }
+ },
+ "LKA": {
+  "parties": {
+   "NPP": [
+    2.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/National_People's_Power"
+   ],
+   "SJB": [
+    6.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Samagi_Jana_Balawegaya"
+   ],
+   "SLPP": [
+    7.5,
+    8.17,
+    null,
+    "https://en.wikipedia.org/wiki/Sri_Lanka_Podujana_Peramuna"
+   ],
+   "UNP": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/United_National_Party"
+   ]
+  }
+ },
+ "CIV": {
+  "parties": {
+   "FPI": [
+    3.5,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Ivorian_Popular_Front"
+   ],
+   "PDCI": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Party_of_Ivory_Coast_–_African_Democratic_Rally"
+   ],
+   "RHDP": [
+    7,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Rally_of_Houphouëtists_for_Democracy_and_Peace"
+   ]
+  }
+ },
+ "URY": {
+  "parties": {
+   "FA": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Broad_Front_(Uruguay)"
+   ],
+   "IS": [
+    8.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Sovereign_Identity"
+   ],
+   "PN": [
+    6.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/National_Party_(Uruguay)"
+   ],
+   "PC": [
+    7.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Colorado_Party_(Uruguay)"
+   ],
+   "CA": [
+    8.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Cabildo_Abierto"
+   ]
+  }
+ },
+ "JOR": {
+  "parties": {
+   "Charter": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Charter_Party"
+   ],
+   "Eradah": [
+    5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Eradah_Party"
+   ]
+  }
+ },
  "CHN": {
   "source": {
    "name": "V-Party (V-Dem Institute)",
