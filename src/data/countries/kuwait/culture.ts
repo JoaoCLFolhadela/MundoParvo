@@ -6,7 +6,6 @@ import jireesh from './dishes/jireesh.jpg';
 import mutabbaq from './dishes/mutabbaq.jpg';
 import gersogaili from './dishes/gersogaili.jpg';
 import gahwa from './drinks/gahwa.jpg';
-import loomi from './drinks/loomi.jpg';
 import laban from './drinks/laban.jpg';
 
 export const culture: Culture = {
@@ -24,9 +23,9 @@ dishes: [
 { course: 'dessert', name: "Gers ogaili", detail: "A light cake scented with saffron and cardamom, topped with sesame.", image: gersogaili, imageCredit: '' },
 ],
 drinks: [
-{ name: "Gahwa", kind: 'Hot drink', detail: "Light coffee with cardamom and saffron, poured for guests.", image: gahwa, imageCredit: '' },
-{ name: "Dried lime tea", kind: 'Hot drink', detail: "A sharp, fragrant tea brewed from dried black limes.", image: loomi, imageCredit: '' },
-{ name: "Laban", kind: 'Soft drink', detail: "A cool, tangy buttermilk, welcome in the heat.", image: laban, imageCredit: '' },
+{ name: "Gahwa", kind: 'Hot drink', detail: "Light coffee with cardamom and saffron, poured for guests.", image: gahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: "Dried lime tea", kind: 'Hot drink', detail: "A sharp, fragrant tea brewed from dried black limes." },
+{ name: "Laban", kind: 'Soft drink', detail: "A cool, tangy buttermilk, welcome in the heat.", image: laban, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },
 music: [{"name": "Sawt", "detail": "City songs with oud and small drums, the classic Kuwaiti style."}, {"name": "Fijiri", "detail": "Deep-voiced songs of the pearl divers."}, {"name": "Nahma", "detail": "The lead singing that set the pace of work at sea."}, {"name": "Ardah", "detail": "A sword dance with drums and chanted verse, for national occasions."}, {"name": "Samri", "detail": "Seated singing with clapping and hand drums."}, {"name": "Khaleeji pop", "detail": "Gulf dance songs, with Kuwaiti singers such as Nawal."}],

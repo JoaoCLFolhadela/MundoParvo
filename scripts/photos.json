@@ -4852,5 +4852,713 @@
   "author": "Ssemmanda will",
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Nabbanja_Robinah.jpg"
+ },
+ "src/data/countries/armenia/portraits/khachaturyan.jpg": {
+  "file": "File:President of the RA Vahagn Khachaturyan.jpg",
+  "author": "Press service of the President of Armenia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:President_of_the_RA_Vahagn_Khachaturyan.jpg"
+ },
+ "src/data/countries/armenia/portraits/pashinyan.jpg": {
+  "file": "File:Kätlemine Armeenia peaminister Pashinyan'iga (552477480461).jpg",
+  "author": "Stenbocki maja",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%A4tlemine_Armeenia_peaminister_Pashinyan%27iga_(552477480461).jpg"
+ },
+ "src/data/countries/armenia/heritage/haghpat.jpg": {
+  "file": "File:Haghpat aerial 2023.3.jpg",
+  "author": "Yerevantsi",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haghpat_aerial_2023.3.jpg"
+ },
+ "src/data/countries/armenia/heritage/geghard.jpg": {
+  "file": "File:Monasterio de Geghard, Armenia, 2016-10-02, DD 63.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monasterio_de_Geghard,_Armenia,_2016-10-02,_DD_63.jpg"
+ },
+ "src/data/countries/armenia/heritage/etchmiadzin.jpg": {
+  "file": "File:Etchmiadzin 2025-3.jpg",
+  "author": "Yerevantsi",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Etchmiadzin_2025-3.jpg"
+ },
+ "src/data/countries/armenia/heritage/tatev.jpg": {
+  "file": "File:-2025.05 Татевский монастырь 1.jpg",
+  "author": "Well-read MountainMan",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:-2025.05_%D0%A2%D0%B0%D1%82%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_1.jpg"
+ },
+ "src/data/countries/armenia/heritage/noravank.jpg": {
+  "file": "File:Noravank.JPG",
+  "author": "Eupator",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Noravank.JPG"
+ },
+ "src/data/countries/armenia/heritage/garni.jpg": {
+  "file": "File:Garni temple 2021 drone.jpg",
+  "author": "Yerevantsi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garni_temple_2021_drone.jpg"
+ },
+ "src/data/countries/armenia/dishes/harissa.jpg": {
+  "file": "File:Armenian Harisa.JPG",
+  "author": "Ketone16",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG"
+ },
+ "src/data/countries/armenia/dishes/gata.jpg": {
+  "file": "File:Suikerbrood van Geghard. - Armenia (2910350766).jpg",
+  "author": "Rita Willaert from 9890 Gavere, Belgium",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Suikerbrood_van_Geghard._-_Armenia_(2910350766).jpg"
+ },
+ "src/data/countries/armenia/drinks/wine.jpg": {
+  "file": "File:KhorVirap-view.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KhorVirap-view.jpg"
+ },
+ "src/data/countries/armenia/drinks/tan.jpg": {
+  "file": "File:Fresh ayran.jpg",
+  "author": "Mavigogun",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_ayran.jpg"
+ },
+ "src/data/countries/azerbaijan/heritage/walledcity.jpg": {
+  "file": "File:Torre de la Doncella, Baku, Azerbaiyán, 2016-09-26, DD 08.jpg",
+  "author": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Torre_de_la_Doncella,_Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_08.jpg"
+ },
+ "src/data/countries/azerbaijan/heritage/gobustan.jpg": {
+  "file": "File:Qobustan.jpg",
+  "author": "No machine-readable author provided. KristianEllisWood assum",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Qobustan.jpg"
+ },
+ "src/data/countries/azerbaijan/heritage/sheki.jpg": {
+  "file": "File:Shaki khan palace 1.jpg",
+  "author": "Urek Meniashvili",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shaki_khan_palace_1.jpg"
+ },
+ "src/data/countries/azerbaijan/heritage/hyrcanian.jpg": {
+  "file": "File:Lerik Azerbaijan 03.JPG",
+  "author": "Emin Bashirov",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lerik_Azerbaijan_03.JPG"
+ },
+ "src/data/countries/azerbaijan/heritage/khinalig.jpg": {
+  "file": "File:Хыналыг - место, история которой насчитывает более 5000 лет.jpg",
+  "author": "Chingiz khalafov",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%8B%D0%BD%D0%B0%D0%BB%D1%8B%D0%B3_-_%D0%BC%D0%B5%D1%81%D1%82%D0%BE,_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%B9_%D0%BD%D0%B0%D1%81%D1%87%D0%B8%D1%82%D1%8B%D0%B2%D0%B0%D0%B5%D1%82_%D0%B1%D0%BE%D0%BB%D0%B5%D0%B5_5000_%D0%BB%D0%B5%D1%82.jpg"
+ },
+ "src/data/countries/azerbaijan/heritage/ateshgah.jpg": {
+  "file": "File:Ateshgah Fire Temple.jpg",
+  "author": "Nick Taylor",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ateshgah_Fire_Temple.jpg"
+ },
+ "src/data/countries/azerbaijan/dress/women.jpg": {
+  "file": "File:Azerbaijani woman from Shusha in silk national garments.jpg",
+  "author": "Konstantin Zanis (1864 - 1947)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Azerbaijani_woman_from_Shusha_in_silk_national_garments.jpg"
+ },
+ "src/data/countries/azerbaijan/dress/kelaghayi.jpg": {
+  "file": "File:Azerigirl ira.JPG",
+  "author": "Irada",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Azerigirl_ira.JPG"
+ },
+ "src/data/countries/azerbaijan/dishes/dovga.jpg": {
+  "file": "File:Dovga e-citizen.JPG",
+  "author": "Moonsun1981",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dovga_e-citizen.JPG"
+ },
+ "src/data/countries/azerbaijan/dishes/plov.jpg": {
+  "file": "File:Shireen Pulao (Shirin Plov).JPG",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shireen_Pulao_(Shirin_Plov).JPG"
+ },
+ "src/data/countries/azerbaijan/dishes/shekerbura.jpg": {
+  "file": "File:Shekerbura by Liya.jpg",
+  "author": "Liya Pyatakova",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shekerbura_by_Liya.jpg"
+ },
+ "src/data/countries/azerbaijan/drinks/tea.jpg": {
+  "file": "File:Mili-chay-sufresi-samavar-armudu-stekan.jpg",
+  "author": "azerbaijani photographer",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mili-chay-sufresi-samavar-armudu-stekan.jpg"
+ },
+ "src/data/countries/azerbaijan/drinks/ayran.jpg": {
+  "file": "File:Fresh ayran.jpg",
+  "author": "Mavigogun",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_ayran.jpg"
+ },
+ "src/data/countries/azerbaijan/portraits/aliyev.jpg": {
+  "file": "File:Ilham Aliyev, December 2025 (cropped).jpg",
+  "author": "Press Service of the President of the Republic of Azerbaijan",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ilham_Aliyev,_December_2025_(cropped).jpg"
+ },
+ "src/data/countries/azerbaijan/portraits/asadov.jpg": {
+  "file": "File:Ali Asadov at the 2026 Moscow CIS meeting (cropped).jpg",
+  "author": "Қазақстан премьер-министрі",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ali_Asadov_at_the_2026_Moscow_CIS_meeting_(cropped).jpg"
+ },
+ "src/data/countries/georgia/dishes/pkhali.jpg": {
+  "file": "File:Pkhali, Badrijani and Ajika.jpg",
+  "author": "salvagekat",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pkhali,_Badrijani_and_Ajika.jpg"
+ },
+ "src/data/countries/georgia/dishes/khinkali.jpg": {
+  "file": "File:Khinkali, Restaurant Aragvi.jpg",
+  "author": "Sandra C from Canada",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Khinkali,_Restaurant_Aragvi.jpg"
+ },
+ "src/data/countries/georgia/dishes/churchkhela.jpg": {
+  "file": "File:Kakheti, Georgia — Churchkhela.jpg",
+  "author": "Levan Gokadze (uploaded by Giorgi Balakhadze )",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kakheti,_Georgia_%E2%80%94_Churchkhela.jpg"
+ },
+ "src/data/countries/georgia/drinks/saperavi.jpg": {
+  "file": "File:Saperavibunch.jpg",
+  "author": "Lebowskyclone",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saperavibunch.jpg"
+ },
+ "src/data/countries/georgia/drinks/chacha.jpg": {
+  "file": "File:Chacha.jpg",
+  "author": "Popo le Chien",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chacha.jpg"
+ },
+ "src/data/countries/georgia/drinks/borjomi.jpg": {
+  "file": "File:0.5 GL Borjomi Glass Bottle.jpg",
+  "author": "Ninuca1212",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:0.5_GL_Borjomi_Glass_Bottle.jpg"
+ },
+ "src/data/countries/georgia/dress/chokha.jpg": {
+  "file": "File:Константин Геловани (A).JPG",
+  "author": "Pyotr Gankevich",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%93%D0%B5%D0%BB%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8_(A).JPG"
+ },
+ "src/data/countries/georgia/dress/adjarian.jpg": {
+  "file": "File:Adjarian men's clothing.jpg",
+  "author": "Surprizi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adjarian_men%27s_clothing.jpg"
+ },
+ "src/data/countries/georgia/heritage/mtskheta.jpg": {
+  "file": "File:Georgia Jvari monastery IMG 9345 2070.jpg",
+  "author": "Alexxx1979",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Georgia_Jvari_monastery_IMG_9345_2070.jpg"
+ },
+ "src/data/countries/georgia/heritage/gelati.jpg": {
+  "file": "File:Gelati Monastery, Georgia, Sept. 2007-2.jpg",
+  "author": "ilan molcho from israel",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gelati_Monastery,_Georgia,_Sept._2007-2.jpg"
+ },
+ "src/data/countries/georgia/heritage/svaneti.jpg": {
+  "file": "File:Village Chazhashi.jpg",
+  "author": "Jaba1977",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Village_Chazhashi.jpg"
+ },
+ "src/data/countries/georgia/heritage/colchic.jpg": {
+  "file": "File:Kolkheti National Park, Western Georgia, Sept. 2017.jpg",
+  "author": "Paata vardanashvili",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kolkheti_National_Park,_Western_Georgia,_Sept._2017.jpg"
+ },
+ "src/data/countries/georgia/heritage/vardzia.jpg": {
+  "file": "File:Vardzia, Georgia.jpg",
+  "author": "Levan Gokadze , uploader Giorgi Balakhadze",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vardzia,_Georgia.jpg"
+ },
+ "src/data/countries/georgia/heritage/uplistsikhe.jpg": {
+  "file": "File:Uplistsikhe cave city.jpg",
+  "author": "Dudva",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Uplistsikhe_cave_city.jpg"
+ },
+ "src/data/countries/georgia/portraits/kavelashvili.jpg": {
+  "file": "File:Mikheil Kavelashvili - President of Georgia.jpg",
+  "author": "Giorgi Abdaladze",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mikheil_Kavelashvili_-_President_of_Georgia.jpg"
+ },
+ "src/data/countries/georgia/portraits/kobakhidze.jpg": {
+  "file": "File:Irakli Kobakhidze, Georgian Prime Minister, at the European Commission.jpg",
+  "author": "Jennifer Jacquemart / European Union",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Irakli_Kobakhidze,_Georgian_Prime_Minister,_at_the_European_Commission.jpg"
+ },
+ "src/data/countries/kuwait/drinks/gahwa.jpg": {
+  "file": "File:A dallah a traditional Arabic coffee pot with cups and coffee beans.jpg",
+  "author": "Canbel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg"
+ },
+ "src/data/countries/kuwait/drinks/laban.jpg": {
+  "file": "File:Fresh ayran.jpg",
+  "author": "Mavigogun",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_ayran.jpg"
+ },
+ "src/data/countries/kuwait/dress/dishdasha.jpg": {
+  "file": "File:Dishdasha.jpg",
+  "author": "Mary Paulose from Muscat, Oman",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dishdasha.jpg"
+ },
+ "src/data/countries/kuwait/heritage/souq.jpg": {
+  "file": "File:Kuwait City Souq al-Mubarakeya at Night 01.jpg",
+  "author": "Zairon",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuwait_City_Souq_al-Mubarakeya_at_Night_01.jpg"
+ },
+ "src/data/countries/kyrgyzstan/dishes/samsa.jpg": {
+  "file": "File:Ouzbékistan-Samsas.jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ouzb%C3%A9kistan-Samsas.jpg"
+ },
+ "src/data/countries/kyrgyzstan/dishes/beshbarmak.jpg": {
+  "file": "File:Бешбармак.jpg",
+  "author": "Arthoum",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D1%88%D0%B1%D0%B0%D1%80%D0%BC%D0%B0%D0%BA.jpg"
+ },
+ "src/data/countries/kyrgyzstan/dishes/chakchak.jpg": {
+  "file": "File:Chak-chak shirinligi.jpg",
+  "author": "Solijon Solayev",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chak-chak_shirinligi.jpg"
+ },
+ "src/data/countries/kyrgyzstan/drinks/kymyz.jpg": {
+  "file": "File:Kumys-bottle.jpg",
+  "author": "A.Savin",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kumys-bottle.jpg"
+ },
+ "src/data/countries/kyrgyzstan/drinks/bozo.jpg": {
+  "file": "File:Boza.jpg",
+  "author": "FoPen",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boza.jpg"
+ },
+ "src/data/countries/kyrgyzstan/dress/akkalpak.jpg": {
+  "file": "File:Kyrgyz man with ak-kalpak hat (ак-калпак шапкa).jpg",
+  "author": "Petar Milošević",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kyrgyz_man_with_ak-kalpak_hat_(%D0%B0%D0%BA-%D0%BA%D0%B0%D0%BB%D0%BF%D0%B0%D0%BA_%D1%88%D0%B0%D0%BF%D0%BAa).jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/burana.jpg": {
+  "file": "File:Burana Tower, Kyrgyzstan.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burana_Tower,_Kyrgyzstan.jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/sarychelek.jpg": {
+  "file": "File:Sary Chelek Nature Reserve.jpg",
+  "author": "Kondephy",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sary_Chelek_Nature_Reserve.jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/tashrabat.jpg": {
+  "file": "File:Tash Rabat in mountains.jpg",
+  "author": "Firespeaker",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tash_Rabat_in_mountains.jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/issykkul.jpg": {
+  "file": "File:Issykkul plyag.jpg",
+  "author": "Қайырқан Әсем",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Issykkul_plyag.jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/alaarcha.jpg": {
+  "file": "File:Ala archa.JPG",
+  "author": "The original uploader was Garthwillis at English Wikipedia .",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Ala_archa.JPG"
+ },
+ "src/data/countries/kyrgyzstan/portraits/japarov.jpg": {
+  "file": "File:Official Photo of the President of the Kyrgyz Republic H.E. Mr. Sadyr Zhaparov.jpg",
+  "author": "Ermek Sydykov https://president.kg/president/biography",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_Photo_of_the_President_of_the_Kyrgyz_Republic_H.E._Mr._Sadyr_Zhaparov.jpg"
+ },
+ "src/data/countries/kyrgyzstan/portraits/kasymaliev.jpg": {
+  "file": "File:Adylbek Kasymaliev (2024-14-05).jpg",
+  "author": "Марсель Бадыкшин",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adylbek_Kasymaliev_(2024-14-05).jpg"
+ },
+ "src/data/countries/lebanon/dishes/tabbouleh.jpg": {
+  "file": "File:Tabouleh 1.JPG",
+  "author": "Miansari66",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tabouleh_1.JPG"
+ },
+ "src/data/countries/lebanon/dishes/kibbeh.jpg": {
+  "file": "File:Kibbeh3.jpg",
+  "author": "Bazel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg"
+ },
+ "src/data/countries/lebanon/dishes/maamoul.jpg": {
+  "file": "File:Mamoul biscotti libanesi.jpg",
+  "author": "fugzu",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mamoul_biscotti_libanesi.jpg"
+ },
+ "src/data/countries/lebanon/drinks/arak.jpg": {
+  "file": "File:Arak with water and ice.jpg",
+  "author": "Preacher lad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arak_with_water_and_ice.jpg"
+ },
+ "src/data/countries/lebanon/drinks/jallab.jpg": {
+  "file": "File:Jallab.jpg",
+  "author": "Adam Jung",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jallab.jpg"
+ },
+ "src/data/countries/lebanon/heritage/anjar.jpg": {
+  "file": "File:Anjar - Cardo vu du nord 2.jpg",
+  "author": "Eusebius",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anjar_-_Cardo_vu_du_nord_2.jpg"
+ },
+ "src/data/countries/lebanon/heritage/baalbek.jpg": {
+  "file": "File:Temple of Bacchus, Baalbek, Lebanon (49890013476).jpg",
+  "author": "Lodo from Moscow, Russia",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Bacchus,_Baalbek,_Lebanon_(49890013476).jpg"
+ },
+ "src/data/countries/lebanon/heritage/byblos.jpg": {
+  "file": "File:Byblos Libanon 2003.JPG",
+  "author": "Orient at de.wikipedia",
+  "licence": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Byblos_Libanon_2003.JPG"
+ },
+ "src/data/countries/lebanon/heritage/tyre.jpg": {
+  "file": "File:SubmergedEgyptianHarbour TyreSour Lebanon RomanDeckert04112019.jpg",
+  "author": "RomanDeckert",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg"
+ },
+ "src/data/countries/lebanon/heritage/qadisha.jpg": {
+  "file": "File:Qadisha Valley, Aerial View From Qannoubine Monastery.jpg",
+  "author": "Evan Williams",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qadisha_Valley,_Aerial_View_From_Qannoubine_Monastery.jpg"
+ },
+ "src/data/countries/lebanon/heritage/beaufort.jpg": {
+  "file": "File:The ruins of Beaufort Castle in 2022..jpg",
+  "author": "ElysianEzryn",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Beaufort_Castle_in_2022..jpg"
+ },
+ "src/data/countries/lebanon/portraits/aoun.jpg": {
+  "file": "File:Official Portrait of the President of the Republic of Lebanon (cropped).jpg",
+  "author": "Republic of Lebanon",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_the_President_of_the_Republic_of_Lebanon_(cropped).jpg"
+ },
+ "src/data/countries/lebanon/portraits/salam.jpg": {
+  "file": "File:Participation of Nawaf Salam, in the UNGA (P-070489-00-14) (cropped).jpg",
+  "author": "Andrea Renault",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Participation_of_Nawaf_Salam,_in_the_UNGA_(P-070489-00-14)_(cropped).jpg"
+ },
+ "src/data/countries/oman/drinks/kahwa.jpg": {
+  "file": "File:A dallah a traditional Arabic coffee pot with cups and coffee beans.jpg",
+  "author": "Canbel",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg"
+ },
+ "src/data/countries/oman/drinks/laban.jpg": {
+  "file": "File:Fresh ayran.jpg",
+  "author": "Mavigogun",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_ayran.jpg"
+ },
+ "src/data/countries/oman/drinks/karak.jpg": {
+  "file": "File:Chai In Sakora.jpg",
+  "author": "Dadhichbittu007",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"
+ },
+ "src/data/countries/oman/dress/dishdasha.jpg": {
+  "file": "File:Dishdasha.jpg",
+  "author": "Mary Paulose from Muscat, Oman",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dishdasha.jpg"
+ },
+ "src/data/countries/oman/dress/khanjar.jpg": {
+  "file": "File:Khanjar.jpg",
+  "author": "No machine-readable author provided. Looi~commonswiki assume",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Khanjar.jpg"
+ },
+ "src/data/countries/oman/heritage/bahla.jpg": {
+  "file": "File:Bahla Fort.jpg",
+  "author": "Francisco Anzola",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bahla_Fort.jpg"
+ },
+ "src/data/countries/oman/heritage/bat.jpg": {
+  "file": "File:World Heritage Grave Al Ayn Oman.JPG",
+  "author": "F igy",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:World_Heritage_Grave_Al_Ayn_Oman.JPG"
+ },
+ "src/data/countries/oman/heritage/frankincense.jpg": {
+  "file": "File:Boswellia sacra in Wadi Dowkah (Dhofar).JPG",
+  "author": "Mauro Raffaelli",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_(Dhofar).JPG"
+ },
+ "src/data/countries/oman/heritage/aflaj.jpg": {
+  "file": "File:FalajDaris.JPG",
+  "author": "Paolotacchi",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FalajDaris.JPG"
+ },
+ "src/data/countries/oman/heritage/qalhat.jpg": {
+  "file": "File:Qalhat flickr01.jpg",
+  "author": "klorrainegraham",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Qalhat_flickr01.jpg"
+ },
+ "src/data/countries/oman/heritage/nizwa.jpg": {
+  "file": "File:Nizwa (5).jpg",
+  "author": "Andries Oudshoorn",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nizwa_(5).jpg"
+ },
+ "src/data/countries/syria/dishes/muhammara.jpg": {
+  "file": "File:Tanoreen muhammara.jpg",
+  "author": "Krista",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tanoreen_muhammara.jpg"
+ },
+ "src/data/countries/syria/dishes/kibbeh.jpg": {
+  "file": "File:Kibbeh3.jpg",
+  "author": "Bazel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg"
+ },
+ "src/data/countries/syria/drinks/arak.jpg": {
+  "file": "File:Arak with water and ice.jpg",
+  "author": "Preacher lad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arak_with_water_and_ice.jpg"
+ },
+ "src/data/countries/syria/drinks/mate.jpg": {
+  "file": "File:Mate en calabaza.jpg",
+  "author": "No machine-readable author provided. Jorgealfonso assumed (b",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Mate_en_calabaza.jpg"
+ },
+ "src/data/countries/syria/drinks/jallab.jpg": {
+  "file": "File:Jallab.jpg",
+  "author": "Adam Jung",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jallab.jpg"
+ },
+ "src/data/countries/syria/heritage/damascus.jpg": {
+  "file": "File:Umayyad Mosque, Damascus.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg"
+ },
+ "src/data/countries/syria/heritage/palmyra.jpg": {
+  "file": "File:Palmyra 03.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palmyra_03.jpg"
+ },
+ "src/data/countries/syria/heritage/aleppo.jpg": {
+  "file": "File:Citadel of Aleppo.jpg",
+  "author": "Memorino",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Citadel_of_Aleppo.jpg"
+ },
+ "src/data/countries/syria/heritage/crac.jpg": {
+  "file": "File:KRAK DES CHEVALIERS - GAR - 6-00.jpg",
+  "author": "Gianfranco Gazzetti",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:KRAK_DES_CHEVALIERS_-_GAR_-_6-00.jpg"
+ },
+ "src/data/countries/syria/heritage/deadcities.jpg": {
+  "file": "File:Serjilla 01.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Serjilla_01.jpg"
+ },
+ "src/data/countries/syria/portraits/sharaa.jpg": {
+  "file": "File:Ahmed al-Sharaa, President of Syria, in March 2026.jpg",
+  "author": "Original photo by Foreign, Commonwealth & Development Office",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg"
+ },
+ "src/data/countries/tajikistan/portraits/rahmon.jpg": {
+  "file": "File:Emomali Rahmon in 2026.jpg",
+  "author": "Masato Kanda",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emomali_Rahmon_in_2026.jpg"
+ },
+ "src/data/countries/tajikistan/portraits/rasulzoda.jpg": {
+  "file": "File:Кохир Расулзада (17-05-2023).jpg",
+  "author": "Михаил Фролов / Пресс-служба Раиса Республики Татарстан",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%85%D0%B8%D1%80_%D0%A0%D0%B0%D1%81%D1%83%D0%BB%D0%B7%D0%B0%D0%B4%D0%B0_(17-05-2023).jpg"
+ },
+ "src/data/countries/tajikistan/dishes/sambusa.jpg": {
+  "file": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
+  "author": "Moheen Reeyad",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+ },
+ "src/data/countries/tajikistan/dishes/qurutob.jpg": {
+  "file": "File:Tajik qurutob with meat.png",
+  "author": "Zosya95",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tajik_qurutob_with_meat.png"
+ },
+ "src/data/countries/tajikistan/dishes/halva.jpg": {
+  "file": "File:Orient sweets (special halva) Samarkand, Siyab.jpg",
+  "author": "Shuhrenataxmedov",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orient_sweets_(special_halva)_Samarkand,_Siyab.jpg"
+ },
+ "src/data/countries/tajikistan/drinks/greentea.jpg": {
+  "file": "File:Tajik dastarkhan meal.jpg",
+  "author": "Ibrahimjon",
+  "licence": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Tajik_dastarkhan_meal.jpg"
+ },
+ "src/data/countries/tajikistan/drinks/kompot.jpg": {
+  "file": "File:Peach kompot.JPG",
+  "author": "Biso",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Peach_kompot.JPG"
+ },
+ "src/data/countries/tajikistan/heritage/sarazm.jpg": {
+  "file": "File:Sarazm,area12-W.jpg",
+  "author": "Bertramz",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarazm,area12-W.jpg"
+ },
+ "src/data/countries/yemen/dishes/saltah.jpg": {
+  "file": "File:Saltah.jpg",
+  "author": "Rania al-Bahara",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saltah.jpg"
+ },
+ "src/data/countries/yemen/dishes/bintalsahn.jpg": {
+  "file": "File:Bint al Sahn.png",
+  "author": "Rukn950",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bint_al_Sahn.png"
+ },
+ "src/data/countries/yemen/heritage/shibam.jpg": {
+  "file": "File:مدينة شبام حضرموت.jpg",
+  "author": "Bkar6190",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%B4%D8%A8%D8%A7%D9%85_%D8%AD%D8%B6%D8%B1%D9%85%D9%88%D8%AA.jpg"
+ },
+ "src/data/countries/yemen/heritage/sanaa.jpg": {
+  "file": "File:San'a03 flickr.jpg",
+  "author": "ai@ce",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:San%27a03_flickr.jpg"
+ },
+ "src/data/countries/yemen/heritage/zabid.jpg": {
+  "file": "File:From the Imam's guesthouse (8682268943).jpg",
+  "author": "Julien Harneis from Sana'a, Yemen",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:From_the_Imam%27s_guesthouse_(8682268943).jpg"
+ },
+ "src/data/countries/yemen/heritage/socotra.jpg": {
+  "file": "File:Socotra - dracaena cinnabari trees with goats.jpg",
+  "author": "Hardscarf",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Socotra_-_dracaena_cinnabari_trees_with_goats.jpg"
+ },
+ "src/data/countries/yemen/heritage/saba.jpg": {
+  "file": "File:Barran Temple.jpg",
+  "author": "Ali Mohamed",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barran_Temple.jpg"
+ },
+ "src/data/countries/yemen/heritage/daralhajar.jpg": {
+  "file": "File:Dar al hajar edit.jpg",
+  "author": "Dar_al_hajar.jpg : Antti Salonen derivative work: MrPanyGoff",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dar_al_hajar_edit.jpg"
+ },
+ "src/data/countries/yemen/portraits/alimi.jpg": {
+  "file": "File:Rashad al-Alimi - 2022.jpg",
+  "author": "Ali mamon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rashad_al-Alimi_-_2022.jpg"
+ },
+ "src/data/countries/armenia/dishes/spas.jpg": {
+  "file": "File:Armenian Spas Soup.jpg",
+  "author": "Hakskdnsnsnnd",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Armenian_Spas_Soup.jpg"
+ },
+ "src/data/countries/kuwait/heritage/towers.jpg": {
+  "file": "File:Kuwait Towers2025.jpg",
+  "author": "Gladiator2030",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuwait_Towers2025.jpg"
+ },
+ "src/data/countries/kuwait/heritage/redfort.jpg": {
+  "file": "File:Al Jahra al-Qasr al-Ahmar Exterior 4.jpg",
+  "author": "Zairon",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Al_Jahra_al-Qasr_al-Ahmar_Exterior_4.jpg"
+ },
+ "src/data/countries/kyrgyzstan/heritage/sulaiman.jpg": {
+  "file": "File:Sulaiman Too mountain Kyrgyzstan (3).jpg",
+  "author": "Radosław Botev",
+  "licence": "CC BY 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulaiman_Too_mountain_Kyrgyzstan_(3).jpg"
+ },
+ "src/data/countries/tajikistan/heritage/pamirs.jpg": {
+  "file": "File:Pamir Mountains, Lake Yashikul viewed from the south (August 2017).jpg",
+  "author": "Kondephy",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pamir_Mountains,_Lake_Yashikul_viewed_from_the_south_(August_2017).jpg"
+ },
+ "src/data/countries/tajikistan/heritage/hisor.jpg": {
+  "file": "File:Gissar (Hisor) fortress - panoramio (2).jpg",
+  "author": "Maris Teteris",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gissar_(Hisor)_fortress_-_panoramio_(2).jpg"
  }
 }

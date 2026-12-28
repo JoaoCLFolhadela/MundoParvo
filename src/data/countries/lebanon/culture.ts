@@ -6,7 +6,6 @@ import tabbouleh from './dishes/tabbouleh.jpg';
 import kibbeh from './dishes/kibbeh.jpg';
 import maamoul from './dishes/maamoul.jpg';
 import arak from './drinks/arak.jpg';
-import wine from './drinks/wine.jpg';
 import jallab from './drinks/jallab.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Lebanon', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/le.json' };
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Fresh herbs, vegetables, pulses, olive oil and grilled meat, shared as many small plates called mezze.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Tabbouleh', detail: 'A salad of chopped parsley, mint, tomato and bulgur with lemon and oil.', image: tabbouleh, imageCredit: '' },
-{ course: 'main', name: 'Kibbeh', detail: 'Ground meat and bulgur, fried, baked or eaten raw.', image: kibbeh, imageCredit: '' },
-{ course: 'dessert', name: 'Maamoul', detail: 'Semolina biscuits filled with dates or nuts, made for Easter and Eid.', image: maamoul, imageCredit: '' },
+{ course: 'starter', name: 'Tabbouleh', detail: 'A salad of chopped parsley, mint, tomato and bulgur with lemon and oil.', image: tabbouleh, imageCredit: 'Miansari66, CC0' },
+{ course: 'main', name: 'Kibbeh', detail: 'Ground meat and bulgur, fried, baked or eaten raw.', image: kibbeh, imageCredit: 'Bazel, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Maamoul', detail: 'Semolina biscuits filled with dates or nuts, made for Easter and Eid.', image: maamoul, imageCredit: 'fugzu, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: '' },
-{ name: 'Lebanese wine', kind: 'Wine', detail: 'Reds and whites, many from the Bekaa Valley.', image: wine, imageCredit: '' },
-{ name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: '' },
+{ name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: 'Preacher lad, CC BY-SA 4.0' },
+{ name: 'Lebanese wine', kind: 'Wine', detail: 'Reds and whites, many from the Bekaa Valley.' },
+{ name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: 'Adam Jung, CC BY 2.0' },
 ],
 },
 music: [

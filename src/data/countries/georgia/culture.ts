@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Walnuts, herbs, cheese bread and grilled meat, shared at long feasts with many toasts.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Pkhali', detail: 'Minced greens or beetroot bound with a walnut and garlic paste.', image: pkhali, imageCredit: '' },
-{ course: 'main', name: 'Khinkali', detail: 'Big twisted dumplings filled with spiced meat and broth.', image: khinkali, imageCredit: '' },
-{ course: 'dessert', name: 'Churchkhela', detail: 'Strings of walnuts coated in thickened grape juice and dried.', image: churchkhela, imageCredit: '' },
+{ course: 'starter', name: 'Pkhali', detail: 'Minced greens or beetroot bound with a walnut and garlic paste.', image: pkhali, imageCredit: 'salvagekat, CC BY-SA 2.0' },
+{ course: 'main', name: 'Khinkali', detail: 'Big twisted dumplings filled with spiced meat and broth.', image: khinkali, imageCredit: 'Sandra C from Canada, CC BY-SA 2.0' },
+{ course: 'dessert', name: 'Churchkhela', detail: 'Strings of walnuts coated in thickened grape juice and dried.', image: churchkhela, imageCredit: 'Levan Gokadze (uploaded by Giorgi Balakhadze ), CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: '' },
-{ name: 'Chacha', kind: 'Spirit', detail: 'A strong clear spirit distilled from grape skins.', image: chacha, imageCredit: '' },
-{ name: 'Borjomi', kind: 'Mineral water', detail: 'Salty sparkling water from the Borjomi springs.', image: borjomi, imageCredit: '' },
+{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: 'Lebowskyclone, CC BY-SA 3.0' },
+{ name: 'Chacha', kind: 'Spirit', detail: 'A strong clear spirit distilled from grape skins.', image: chacha, imageCredit: 'Popo le Chien, CC0' },
+{ name: 'Borjomi', kind: 'Mineral water', detail: 'Salty sparkling water from the Borjomi springs.', image: borjomi, imageCredit: 'Ninuca1212, CC BY-SA 3.0' },
 ],
 },
 music: [

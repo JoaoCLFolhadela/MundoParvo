@@ -74,7 +74,8 @@
   "wiki": "Kuwait Towers",
   "shows": "the Kuwait Towers",
   "credit": "CREDIT_towers",
-  "page": "PAGE_towers"
+  "page": "PAGE_towers",
+  "file": "File:Kuwait Towers2025.jpg"
  },
  {
   "path": "heritage/palace.jpg",
@@ -102,7 +103,8 @@
   "wiki": "Red Fort (Kuwait)",
   "shows": "the Red Fort in Al Jahra",
   "credit": "CREDIT_redfort",
-  "page": "PAGE_redfort"
+  "page": "PAGE_redfort",
+  "file": "File:Al Jahra al-Qasr al-Ahmar Exterior 4.jpg"
  },
  {
   "path": "portraits/mishal.jpg",
