@@ -152,10 +152,8 @@ export const NO_DATA = '#8b8478';
 export const NONE = '#d3cdbf';
 
 export interface Choropleth {
-  /** ISO3 → ramp colour */
+  /** ISO3 → colour, anywhere along the ramp */
   colour: Record<string, string>;
-  /** Upper bound of each ramp step (quantiles), for the legend */
-  breaks: number[];
   min: number;
   max: number;
   /** Paint and list "none" (curiosity layers where absence means zero) */
@@ -165,7 +163,44 @@ export interface Choropleth {
 /** The colour scale of a layer key ("nobel/pc" uses the "nobel" layer's). */
 export const rampOf = (key: string) => MAP_MODES.find((m) => m.id === key.split('/')[0])?.ramp ?? RAMP;
 
-/** Quantile classes over every real country's latest value. Zeros on curiosity layers are "none", outside the scale. */
+/** The colour a share `t` (0 to 1) of the way along a ramp. Hex, as the hover tint reads nothing else. */
+function along(ramp: string[], t: number) {
+  const x = t * (ramp.length - 1);
+  const i = Math.min(Math.floor(x), ramp.length - 2);
+  const [a, b] = [ramp[i], ramp[i + 1]].map((c) => parseInt(c.slice(1), 16));
+  const mix = [16, 8, 0].map((bits) => {
+    const from = (a >> bits) & 255;
+    return Math.round(from + (((b >> bits) & 255) - from) * (x - i)).toString(16).padStart(2, '0');
+  });
+  return `#${mix.join('')}`;
+}
+
+/** How much of a country's place on the scale comes from the figure itself; the rest comes from its order */
+const BY_SIZE = 0.6;
+
+/**
+ * Where each value falls on the scale, 0 to 1. The size of the figure sets most of it, so 30 and 94 million
+ * look different; its order among countries sets the rest, so the many small ones don't all turn pale.
+ */
+function placer(sorted: number[]) {
+  const n = sorted.length;
+  const min = sorted[0];
+  const span = sorted[n - 1] - min;
+  // Few distinct values with many ties (time zones: 176 countries have one): order the values, not the
+  // countries, or the ties swallow most of the ramp and 2 looks the same as 1
+  const distinct = [...new Set(sorted)];
+  const ordered = distinct.length <= 12 ? distinct : sorted;
+  // Where a few giants dwarf the rest (GDP, tourists), the square root keeps the rest apart
+  const root = span && (sorted[Math.floor(n / 2)] - min) / span < 0.35 ? 0.5 : 1;
+  return (v: number) => {
+    // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
+    if (!span) return 1;
+    const order = (ordered.indexOf(v) + ordered.lastIndexOf(v)) / 2 / (ordered.length - 1);
+    return BY_SIZE * ((v - min) / span) ** root + (1 - BY_SIZE) * order;
+  };
+}
+
+/** A smooth colour scale over every real country's latest value. Zeros on curiosity layers are "none", outside the scale. */
 export function choropleth(data: IndicatorData, key: string): Choropleth | null {
   const ind = layerIndicator(data, key);
   if (!ind) return null;
@@ -183,18 +218,9 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   if (!vals.length) return null;
   const sorted = vals.map((v) => v[1]).sort((a, b) => a - b);
   const ramp = rampOf(key);
-  const n = ramp.length;
-  // Few distinct values with many ties (time zones: 176 countries have one): cut between distinct values,
-  // or the ties swallow most of the ramp and 2 looks the same as 1
-  const distinct = [...new Set(sorted)];
-  const cut = distinct.length <= 12 ? distinct : sorted;
-  const breaks = ramp.map((_, i) => cut[Math.max(0, Math.min(cut.length - 1, Math.floor(((i + 1) * cut.length) / n) - 1))]);
-  for (const [iso, v] of vals) {
-    const step = breaks.findIndex((b) => v <= b);
-    // One value shared by all (only the US has Super Bowls): darkest ink, not the palest
-    colour[iso] = ramp[sorted[0] === sorted[sorted.length - 1] || step < 0 ? n - 1 : step];
-  }
-  return { colour, breaks, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
+  const place = placer(sorted);
+  for (const [iso, v] of vals) colour[iso] = along(ramp, place(v));
+  return { colour, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
 }
 
 /** Latest value + world rank (ties share a rank), for the hover glance card. */
