@@ -43,6 +43,26 @@ const HAND = {
     note: 'No survey rates Sudan, where no party governs. The army-led council is placed from its form of rule and economic policy.',
     parties: { Army: [5, 8.5, null, 'https://en.wikipedia.org/wiki/Transitional_Sovereignty_Council'] },
   },
+  OMN: {
+    // Our estimate, as for Saudi Arabia: hereditary rule with cautious reform; a large state role and low taxes
+    note: 'No survey rates Oman, which has no parties. The ruling house is placed from its form of rule and economic policy.',
+    parties: { 'Al Said': [6, 8, null, 'https://en.wikipedia.org/wiki/House_of_Al_Said'] },
+  },
+  KWT: {
+    // Our estimate: hereditary rule with the assembly suspended; an oil-funded welfare state
+    note: 'No survey rates Kuwait, which has no parties. The ruling family is placed from its form of rule and economic policy.',
+    parties: { 'Al-Sabah': [4.5, 8, null, 'https://en.wikipedia.org/wiki/House_of_Sabah'] },
+  },
+  SYR: {
+    // Our estimate: strong presidential rule by former Islamists; a turn to private business and foreign investment
+    note: 'No survey rates Syria, whose assembly was chosen without parties. The transitional leadership is placed from its form of rule and economic policy.',
+    parties: { Sharaa: [7, 8, null, 'https://en.wikipedia.org/wiki/Ahmed_al-Sharaa'] },
+  },
+  KGZ: {
+    // Our estimate: strong presidential rule with a nationalist line; state control of key resources
+    note: 'No survey rates Kyrgyzstan’s deputy groups, which are not parties. The President is placed from his form of rule and economic policy.',
+    parties: { Japarov: [4, 8, null, 'https://en.wikipedia.org/wiki/Sadyr_Japarov'] },
+  },
   QAT: {
     // Our estimate, as for Saudi Arabia: hereditary rule; a state-led gas economy with low taxes
     note: 'No survey rates Qatar, which has no parties. The ruling family is placed from its form of rule and economic policy.',
@@ -143,6 +163,58 @@ const JUDGED = {
   IRQ: {
     // My judgement only: it is the political arm of an Iran-aligned PMF brigade in the Shia conservative camp; no source gives a left-right position.
     Babylon: [6, 7, null, 'https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats'],
+  },
+  YEM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    YSP: [2.5, 4, null, 'https://en.wikipedia.org/wiki/Yemeni_Socialist_Party'],
+    Nass: [3, 6, null, 'https://en.wikipedia.org/wiki/Nasserist_Unionist_People%27s_Organisation'],
+    Baath: [3, 6.5, null, 'https://en.wikipedia.org/wiki/Arab_Socialist_Ba%27ath_Party_%E2%80%93_Yemen_Region'],
+    GPC: [5.5, 7, null, 'https://en.wikipedia.org/wiki/General_People%27s_Congress_(Yemen)'],
+    Islah: [6.5, 8.5, null, 'https://en.wikipedia.org/wiki/Al-Islah_(Yemen)'],
+  },
+  LBN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    Taq: [4, 2.5, null, 'https://en.wikipedia.org/wiki/Taqaddom'],
+    PSP: [3.5, 4.5, null, 'https://en.wikipedia.org/wiki/Progressive_Socialist_Party'],
+    Amal: [4.5, 7, null, 'https://en.wikipedia.org/wiki/Amal_Movement'],
+    Marada: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Marada_Movement'],
+    Tashnag: [4, 6, null, 'https://en.wikipedia.org/wiki/Armenian_Revolutionary_Federation_in_Lebanon'],
+    IM: [6, 5, null, 'https://en.wikipedia.org/wiki/Independence_Movement_(Lebanon)'],
+    FPM: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Free_Patriotic_Movement'],
+    Hezb: [4, 9, null, 'https://en.wikipedia.org/wiki/Hezbollah'],
+    Kataeb: [7, 6, null, 'https://en.wikipedia.org/wiki/Kataeb_Party'],
+    LF: [7.5, 6.5, null, 'https://en.wikipedia.org/wiki/Lebanese_Forces'],
+  },
+  GEO: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    ES: [3.5, 7, null, 'https://en.wikipedia.org/wiki/European_Socialists_(Georgia)'],
+    FG: [4, 4, null, 'https://en.wikipedia.org/wiki/For_Georgia'],
+    GD: [5.5, 7.5, null, 'https://en.wikipedia.org/wiki/Georgian_Dream'],
+    PP: [5, 9, null, 'https://en.wikipedia.org/wiki/People%27s_Power_(Georgia)'],
+  },
+  ARM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CC: [5.5, 4, null, 'https://en.wikipedia.org/wiki/Civil_Contract'],
+    SA: [6, 7, null, 'https://en.wikipedia.org/wiki/Strong_Armenia'],
+    AA: [5, 8, null, 'https://en.wikipedia.org/wiki/Armenia_Alliance'],
+    PAP: [6, 7, null, 'https://en.wikipedia.org/wiki/Prosperous_Armenia'],
+  },
+  AZE: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. Parties whose record gives too little to read are left off.
+    YAP: [5.5, 8, null, 'https://en.wikipedia.org/wiki/New_Azerbaijan_Party'],
+    VHP: [6.5, 7, null, 'https://en.wikipedia.org/wiki/Civic_Solidarity_Party'],
+    REAL: [7, 4, null, 'https://en.wikipedia.org/wiki/Republican_Alternative_Party'],
+    AVP: [6, 7.5, null, 'https://en.wikipedia.org/wiki/Motherland_Party_(Azerbaijan)'],
+    AMİP: [6, 7.5, null, 'https://en.wikipedia.org/wiki/Azerbaijan_National_Independence_Party'],
+  },
+  TJK: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CPT: [1.5, 7, null, 'https://en.wikipedia.org/wiki/Communist_Party_of_Tajikistan'],
+    SPT: [3, 7, null, 'https://en.wikipedia.org/wiki/Socialist_Party_of_Tajikistan'],
+    APT: [4, 7, null, 'https://en.wikipedia.org/wiki/Agrarian_Party_of_Tajikistan'],
+    DPT: [5, 6.5, null, 'https://en.wikipedia.org/wiki/Democratic_Party_of_Tajikistan'],
+    PDPT: [5, 8, null, 'https://en.wikipedia.org/wiki/People%27s_Democratic_Party_of_Tajikistan'],
+    PERT: [7, 6.5, null, 'https://en.wikipedia.org/wiki/Party_of_Economic_Reforms_of_Tajikistan'],
   },
   BGD: {
     // Stated by Wikipedia; The Daily Star also calls it left-leaning.

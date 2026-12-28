@@ -1,0 +1,119 @@
+[
+ {
+  "path": "dishes/jireesh.jpg",
+  "wiki": "Jareesh",
+  "shows": "a bowl of jireesh wheat porridge",
+  "credit": "CREDIT_jireesh",
+  "page": "PAGE_jireesh"
+ },
+ {
+  "path": "dishes/mutabbaq.jpg",
+  "wiki": "Kuwaiti cuisine",
+  "shows": "a plate of fried fish on spiced rice",
+  "credit": "CREDIT_mutabbaq",
+  "page": "PAGE_mutabbaq"
+ },
+ {
+  "path": "dishes/gersogaili.jpg",
+  "wiki": "Kuwaiti cuisine",
+  "shows": "Kuwaiti saffron cardamom sponge cake",
+  "credit": "CREDIT_gersogaili",
+  "page": "PAGE_gersogaili"
+ },
+ {
+  "path": "drinks/gahwa.jpg",
+  "wiki": "Arabic coffee",
+  "shows": "Arabic coffee pot with small cups",
+  "credit": "CREDIT_gahwa",
+  "page": "PAGE_gahwa"
+ },
+ {
+  "path": "drinks/loomi.jpg",
+  "wiki": "Dried lime",
+  "shows": "a glass of dried lime tea",
+  "credit": "CREDIT_loomi",
+  "page": "PAGE_loomi"
+ },
+ {
+  "path": "drinks/laban.jpg",
+  "wiki": "Ayran",
+  "shows": "a glass of laban or salted yoghurt drink",
+  "credit": "CREDIT_laban",
+  "page": "PAGE_laban"
+ },
+ {
+  "path": "dress/dishdasha.jpg",
+  "wiki": "Thawb",
+  "shows": "men in white dishdasha and headcloth, not a single identifiable portrait",
+  "credit": "CREDIT_dishdasha",
+  "page": "PAGE_dishdasha"
+ },
+ {
+  "path": "dress/bisht.jpg",
+  "wiki": "Bisht (clothing)",
+  "shows": "a bisht cloak with gold trim",
+  "credit": "CREDIT_bisht",
+  "page": "PAGE_bisht"
+ },
+ {
+  "path": "dress/thobnashal.jpg",
+  "wiki": "Thobe al Nashal",
+  "shows": "a richly embroidered Gulf women's thobe al-nashal",
+  "credit": "CREDIT_thobnashal",
+  "page": "PAGE_thobnashal"
+ },
+ {
+  "path": "heritage/failaka.jpg",
+  "wiki": "Failaka Island",
+  "shows": "ruins on Failaka Island",
+  "credit": "CREDIT_failaka",
+  "page": "PAGE_failaka"
+ },
+ {
+  "path": "heritage/towers.jpg",
+  "wiki": "Kuwait Towers",
+  "shows": "the Kuwait Towers",
+  "credit": "CREDIT_towers",
+  "page": "PAGE_towers"
+ },
+ {
+  "path": "heritage/palace.jpg",
+  "wiki": "Sheikh Abdullah Al-Jaber Palace",
+  "shows": "Sheikh Abdullah Al-Jaber Palace",
+  "credit": "CREDIT_palace",
+  "page": "PAGE_palace"
+ },
+ {
+  "path": "heritage/bubiyan.jpg",
+  "wiki": "Bubiyan Island",
+  "shows": "Bubiyan Island shore or bridge",
+  "credit": "CREDIT_bubiyan",
+  "page": "PAGE_bubiyan"
+ },
+ {
+  "path": "heritage/souq.jpg",
+  "wiki": "Souq Al-Mubarakiya",
+  "shows": "lanes of Souq Al-Mubarakiya",
+  "credit": "CREDIT_souq",
+  "page": "PAGE_souq"
+ },
+ {
+  "path": "heritage/redfort.jpg",
+  "wiki": "Red Fort (Kuwait)",
+  "shows": "the Red Fort in Al Jahra",
+  "credit": "CREDIT_redfort",
+  "page": "PAGE_redfort"
+ },
+ {
+  "path": "portraits/mishal.jpg",
+  "wiki": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+  "shows": "Emir Mishal Al-Ahmad Al-Jaber Al-Sabah",
+  "credit": "CREDIT_mishal"
+ },
+ {
+  "path": "portraits/ahmad.jpg",
+  "wiki": "Ahmad Al-Abdullah Al-Sabah",
+  "shows": "Prime Minister Ahmad Abdullah Al-Ahmad Al-Sabah",
+  "credit": "CREDIT_ahmad"
+ }
+]

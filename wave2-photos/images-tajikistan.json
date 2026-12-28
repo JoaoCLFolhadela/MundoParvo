@@ -1,0 +1,121 @@
+[
+ {
+  "path": "portraits/rahmon.jpg",
+  "wiki": "Emomali Rahmon",
+  "shows": "President Emomali Rahmon",
+  "credit": "CREDIT_rahmon",
+  "page": "PAGE_rahmon"
+ },
+ {
+  "path": "portraits/rasulzoda.jpg",
+  "wiki": "Qohir Rasulzoda",
+  "shows": "Prime Minister Qohir Rasulzoda",
+  "credit": "CREDIT_rasulzoda",
+  "page": "PAGE_rasulzoda"
+ },
+ {
+  "path": "dishes/sambusa.jpg",
+  "wiki": "Samosa",
+  "shows": "Baked triangular or layered sambusa, Central Asian style",
+  "credit": "CREDIT_sambusa",
+  "page": "PAGE_sambusa"
+ },
+ {
+  "path": "dishes/qurutob.jpg",
+  "wiki": "Qurutob",
+  "shows": "A plate of qurutob",
+  "credit": "CREDIT_qurutob",
+  "page": "PAGE_qurutob"
+ },
+ {
+  "path": "dishes/halva.jpg",
+  "wiki": "Halva",
+  "shows": "Central Asian or Tajik halva",
+  "credit": "CREDIT_halva",
+  "page": "PAGE_halva"
+ },
+ {
+  "path": "drinks/greentea.jpg",
+  "wiki": "Tajik cuisine",
+  "shows": "Green tea in a Central Asian pot and bowls, no people",
+  "credit": "CREDIT_greentea",
+  "page": "PAGE_greentea"
+ },
+ {
+  "path": "drinks/shirchoy.jpg",
+  "wiki": "Shir chai",
+  "shows": "A bowl of Pamiri salted milk tea",
+  "credit": "CREDIT_shirchoy",
+  "page": "PAGE_shirchoy"
+ },
+ {
+  "path": "drinks/kompot.jpg",
+  "wiki": "Kompot",
+  "shows": "A glass or jug of fruit kompot",
+  "credit": "CREDIT_kompot",
+  "page": "PAGE_kompot"
+ },
+ {
+  "path": "dress/chakan.jpg",
+  "wiki": "Chakan (embroidery)",
+  "shows": "Woman in an embroidered Tajik chakan dress",
+  "credit": "CREDIT_chakan",
+  "page": "PAGE_chakan"
+ },
+ {
+  "path": "dress/atlas.jpg",
+  "wiki": "Atlas (fabric)",
+  "shows": "Tajik woman’s dress in atlas ikat silk",
+  "credit": "CREDIT_atlas",
+  "page": "PAGE_atlas"
+ },
+ {
+  "path": "dress/joma.jpg",
+  "wiki": "Chapan",
+  "shows": "Man in a Tajik joma robe and skullcap",
+  "credit": "CREDIT_joma",
+  "page": "PAGE_joma"
+ },
+ {
+  "path": "heritage/sarazm.jpg",
+  "wiki": "Sarazm",
+  "shows": "Proto-urban Site of Sarazm",
+  "credit": "CREDIT_sarazm",
+  "page": "PAGE_sarazm"
+ },
+ {
+  "path": "heritage/pamirs.jpg",
+  "wiki": "Tajik National Park",
+  "shows": "Tajik National Park",
+  "credit": "CREDIT_pamirs",
+  "page": "PAGE_pamirs"
+ },
+ {
+  "path": "heritage/panjakent.jpg",
+  "wiki": "Panjakent",
+  "shows": "Zarafshan-Karakum Corridor",
+  "credit": "CREDIT_panjakent",
+  "page": "PAGE_panjakent"
+ },
+ {
+  "path": "heritage/tigrovaya.jpg",
+  "wiki": "Tigrovaya Balka Nature Reserve",
+  "shows": "Tugay forests of Tigrovaya Balka",
+  "credit": "CREDIT_tigrovaya",
+  "page": "PAGE_tigrovaya"
+ },
+ {
+  "path": "heritage/khuttal.jpg",
+  "wiki": "Ajina Teppe",
+  "shows": "Cultural Heritage Sites of Ancient Khuttal",
+  "credit": "CREDIT_khuttal",
+  "page": "PAGE_khuttal"
+ },
+ {
+  "path": "heritage/hisor.jpg",
+  "wiki": "Hisor Fortress",
+  "shows": "Hisor Fortress",
+  "credit": "CREDIT_hisor",
+  "page": "PAGE_hisor"
+ }
+]
