@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { COUNTED } from './counted';
 
 /**
  * Each nation's sea zone (Exclusive Economic Zone): the sea within 200 nautical miles of its coasts where it
@@ -7,7 +8,7 @@ import { useEffect, useState } from 'react';
  */
 export interface SeaZone {
   km2: number;
-  /** Set on sovereign states, which are ranked against each other */
+  /** Set on states with a sea zone of their own (which of them rank is in counted.ts) */
   sov?: 1;
   /** SVG path in the map's frame */
   d: string;
@@ -38,11 +39,11 @@ export function useSeaZones(enabled = true): SeaZones | null {
   return zones;
 }
 
-/** Rank by area among sovereign states (1 = largest). */
+/** Rank by area among the countries that rank (1 = largest). */
 export function seaZoneRank(zones: SeaZones, iso3: string, uncounted: ReadonlySet<string>): { rank: number; of: number } | null {
   const mine = zones[iso3];
-  if (!mine?.sov || uncounted.has(iso3)) return null;
-  const states = Object.entries(zones).flatMap(([id, z]) => (z.sov && !uncounted.has(id) ? [z] : []));
+  if (!mine?.sov || !COUNTED.has(iso3) || uncounted.has(iso3)) return null;
+  const states = Object.entries(zones).flatMap(([id, z]) => (z.sov && COUNTED.has(id) && !uncounted.has(id) ? [z] : []));
   return { rank: 1 + states.filter((z) => z.km2 > mine.km2).length, of: states.length };
 }
 
@@ -71,10 +72,10 @@ export function realmOf(zones: SeaZones, land: (iso3: string) => number | undefi
   const states = [...Object.keys(zones).filter((id) => zones[id].sov), ...LANDLOCKED].filter((id) => land(id) !== undefined);
   const mine = total(iso3);
   if (mine === undefined || !states.includes(iso3)) return null;
-  const ranked = states.filter((id) => !uncounted.has(id));
+  const ranked = states.filter((id) => COUNTED.has(id) && !uncounted.has(id));
   return {
     overseas: overseas(iso3), sea: zones[iso3]?.km2 ?? 0,
-    rank: uncounted.has(iso3) ? undefined : { rank: 1 + ranked.filter((id) => total(id)! > mine).length, of: ranked.length },
+    rank: !COUNTED.has(iso3) || uncounted.has(iso3) ? undefined : { rank: 1 + ranked.filter((id) => total(id)! > mine).length, of: ranked.length },
   };
 }
 

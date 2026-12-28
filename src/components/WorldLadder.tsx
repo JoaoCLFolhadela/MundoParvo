@@ -1,6 +1,7 @@
 import { formatValue, latestRank, latestValues, LOWER_IS_BETTER, type IndicatorData } from '../data/indicators';
 import type { Money } from '../data/money';
 import { useUncounted } from '../hooks/useUncounted';
+import { COUNTED } from '../data/counted';
 
 const TOP = 5;
 const AROUND = 2;
@@ -10,7 +11,10 @@ export function WorldLadder({ data, indicator, iso3, name, money }: { data: Indi
   const ind = data.indicators[indicator];
   const uncounted = useUncounted();
   const own = latestRank(data, indicator, iso3, uncounted);
-  if (!own) return <p className="intro">{uncounted.has(iso3) ? `${name} is left out of rankings in Settings.` : 'No world ranking for this figure.'}</p>;
+  if (!own) {
+    const why = !COUNTED.has(iso3) ? `${name} takes no place in world rankings.` : uncounted.has(iso3) ? `${name} is left out of rankings in Settings.` : 'No world ranking for this figure.';
+    return <p className="intro">{why}</p>;
+  }
 
   const low = LOWER_IS_BETTER.has(indicator);
   const all = latestValues(data, indicator)
