@@ -5,9 +5,7 @@ import { dress } from './dress';
 import aloko from './dishes/aloko.jpg';
 import cassavaleaf from './dishes/cassavaleaf.jpg';
 import thiakry from './dishes/thiakry.jpg';
-import ginger from './drinks/ginger.jpg';
 import bissap from './drinks/bissap.jpg';
-import attaya from './drinks/attaya.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Guinea', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gv.json' };
 
@@ -25,12 +23,12 @@ ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, sour
 dishes: [
 { course: 'starter', name: 'Aloko', detail: 'Fried ripe plantain, often with a hot pepper sauce, sold at street stalls.', image: aloko, imageCredit: '' },
 { course: 'main', name: 'Rice with cassava leaf sauce', detail: 'Pounded cassava leaves stewed with palm oil or peanut and often smoked fish.', image: cassavaleaf, imageCredit: '' },
-{ course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: '' },
+{ course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Ginger juice', kind: 'Soft drink', detail: 'Fiery pressed ginger, sweetened and served cold.', image: ginger, imageCredit: '' },
-{ name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: '' },
-{ name: 'Attaya', kind: 'Hot drink', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.', image: attaya, imageCredit: '' },
+{ name: 'Ginger juice', kind: 'Soft drink', detail: 'Fiery pressed ginger, sweetened and served cold.' },
+{ name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: 'Attaya', kind: 'Hot drink', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.' },
 ],
 },
 music: [

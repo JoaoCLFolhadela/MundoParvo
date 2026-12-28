@@ -6,7 +6,6 @@ import bindaetteok from './dishes/bindaetteok.jpg';
 import raengmyon from './dishes/raengmyon.jpg';
 import yakgwa from './dishes/yakgwa.jpg';
 import soju from './drinks/soju.jpg';
-import taedonggang from './drinks/taedonggang.jpg';
 import sikhye from './drinks/sikhye.jpg';
 
 export const culture: Culture = {
@@ -21,14 +20,14 @@ gastronomy: {
 about: 'Korean cooking of rice, noodles and kimchi, milder in the north, with maize and potatoes as everyday staples.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Nokdu jijim", detail: "A crisp mung bean pancake, a Pyongyang favourite.", image: bindaetteok, imageCredit: "" },
-{ course: "main", name: "Pyongyang raengmyon", detail: "Cold buckwheat noodles in a clear, chilled broth.", image: raengmyon, imageCredit: "" },
-{ course: "dessert", name: "Yakgwa", detail: "Deep-fried honey cakes of wheat flour and sesame oil, linked with Kaesong.", image: yakgwa, imageCredit: "" },
+{ course: "starter", name: "Nokdu jijim", detail: "A crisp mung bean pancake, a Pyongyang favourite.", image: bindaetteok, imageCredit: 'Korea.net / Korean Culture and Information Service, CC BY-SA 2.0' },
+{ course: "main", name: "Pyongyang raengmyon", detail: "Cold buckwheat noodles in a clear, chilled broth.", image: raengmyon, imageCredit: 'wjlee4284, CC BY 2.5' },
+{ course: "dessert", name: "Yakgwa", detail: "Deep-fried honey cakes of wheat flour and sesame oil, linked with Kaesong.", image: yakgwa, imageCredit: 'Korea.net / Korean Culture and Information Service, CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: "" },
-{ name: "Taedonggang beer", kind: "Beer", detail: "The best-known North Korean beer, brewed in Pyongyang.", image: taedonggang, imageCredit: "" },
-{ name: "Sikhye", kind: "Soft drink", detail: "A sweet, cold rice drink served at holidays.", image: sikhye, imageCredit: "" },
+{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: 'Graham Hills, CC BY 2.0' },
+{ name: "Taedonggang beer", kind: "Beer", detail: "The best-known North Korean beer, brewed in Pyongyang." },
+{ name: "Sikhye", kind: "Soft drink", detail: "A sweet, cold rice drink served at holidays.", image: sikhye, imageCredit: 'Drpepper000, CC BY-SA 3.0' },
 ],
 },
 music: [

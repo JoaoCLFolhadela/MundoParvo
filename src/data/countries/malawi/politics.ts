@@ -1,7 +1,7 @@
 import type { Politics, Leader } from '../../types';
 import mutharika from './portraits/mutharika.jpg';
 
-const PETER: Omit<Leader, 'title'> = { name: 'Peter Mutharika', since: '4 October 2025', portrait: mutharika, portraitCredit: '', bio: 'Born in 1940, he is a law professor who taught for decades in the United States. He was president from 2014 to 2020, lost the rerun election of 2020 and won back the office in September 2025. His brother Bingu was president before him.', wiki: 'https://en.wikipedia.org/wiki/Peter_Mutharika' };
+const PETER: Omit<Leader, 'title'> = { name: 'Peter Mutharika', since: '4 October 2025', portrait: mutharika, portraitCredit: 'DFID - UK Department for International Development, CC BY 2.0', bio: 'Born in 1940, he is a law professor who taught for decades in the United States. He was president from 2014 to 2020, lost the rerun election of 2020 and won back the office in September 2025. His brother Bingu was president before him.', wiki: 'https://en.wikipedia.org/wiki/Peter_Mutharika' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

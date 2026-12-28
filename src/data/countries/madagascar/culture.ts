@@ -5,9 +5,7 @@ import { dress } from './dress';
 import compose from './dishes/compose.jpg';
 import romazava from './dishes/romazava.jpg';
 import koba from './dishes/koba.jpg';
-import ranonapango from './drinks/ranonapango.jpg';
 import thb from './drinks/thb.jpg';
-import rhumarrange from './drinks/rhumarrange.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Madagascar', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ma.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (Madagascar not covered)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -25,13 +23,13 @@ about: 'Rice at nearly every meal, with a side dish of greens, meat or fish, and
 ranking: { rank: 50, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Composé', detail: 'A cold salad of macaroni and blanched vegetables, a highland take on a French one.', image: compose, imageCredit: '' },
-{ course: 'main', name: 'Romazava', detail: 'A broth of beef and leafy greens, with flowers that leave the mouth tingling; often called the national dish.', image: romazava, imageCredit: '' },
+{ course: 'main', name: 'Romazava', detail: 'A broth of beef and leafy greens, with flowers that leave the mouth tingling; often called the national dish.', image: romazava, imageCredit: 'Z thomas, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Koba', detail: 'Ground peanuts, sugar and rice flour wrapped in banana leaves, boiled for many hours and sliced.', image: koba, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Ranon’ampango', kind: 'Hot drink', detail: 'Water boiled with the toasted rice left at the bottom of the pot.', image: ranonapango, imageCredit: '' },
-{ name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: '' },
-{ name: 'Rhum arrangé', kind: 'Spirit', detail: 'Rum steeped with fruit and spices such as vanilla.', image: rhumarrange, imageCredit: '' },
+{ name: 'Ranon’ampango', kind: 'Hot drink', detail: 'Water boiled with the toasted rice left at the bottom of the pot.' },
+{ name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: 'Diorit at German Wikipedia, Public domain' },
+{ name: 'Rhum arrangé', kind: 'Spirit', detail: 'Rum steeped with fruit and spices such as vanilla.' },
 ],
 },
 music: [

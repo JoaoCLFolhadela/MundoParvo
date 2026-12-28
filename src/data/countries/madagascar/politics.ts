@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import randrianirina from './portraits/randrianirina.jpg';
 import rajaonarison from './portraits/rajaonarison.jpg';
 
-const PRESIDENT: Leader = { title: 'President', name: 'Michael Randrianirina', since: '17 October 2025', portrait: randrianirina, portraitCredit: '', bio: 'An army colonel born in 1974 in the southern Androy region, he was governor there from 2016 to 2018. He commanded the CAPSAT unit, which joined the 2025 protests, and took power after President Rajoelina left the country.', wiki: 'https://en.wikipedia.org/wiki/Michael_Randrianirina' };
+const PRESIDENT: Leader = { title: 'President', name: 'Michael Randrianirina', since: '17 October 2025', portrait: randrianirina, portraitCredit: 'Presidential Executive Office of Russia, CC BY 4.0', bio: 'An army colonel born in 1974 in the southern Androy region, he was governor there from 2016 to 2018. He commanded the CAPSAT unit, which joined the 2025 protests, and took power after President Rajoelina left the country.', wiki: 'https://en.wikipedia.org/wiki/Michael_Randrianirina' };
 
 export const politics: Politics = {
 system: 'Military-led transition',
 systemDefinition: 'Since October 2025 an army-led council headed by the President has held power, with a civilian government under a Prime Minister. The National Assembly still sits and the Senate is suspended. The authorities plan a referendum on a new constitution before a presidential election.',
 headOfState: PRESIDENT,
-headOfGovernment: { title: 'Prime Minister', name: 'Mamitiana Rajaonarison', party: 'No party', since: '15 March 2026', portrait: rajaonarison, portraitCredit: '', bio: 'A gendarmerie officer trained in Madagascar and France, he spent years at the anti-corruption bureau and headed the financial intelligence unit from 2021.', wiki: 'https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison' },
+headOfGovernment: { title: 'Prime Minister', name: 'Mamitiana Rajaonarison', party: 'No party', since: '15 March 2026', portrait: rajaonarison, portraitCredit: 'Aizawaiza ; crop by SenseiAC ., CC BY-SA 4.0', bio: 'A gendarmerie officer trained in Madagascar and France, he spent years at the anti-corruption bureau and headed the financial intelligence unit from 2021.', wiki: 'https://en.wikipedia.org/wiki/Mamitiana_Rajaonarison' },
 power: { holders: [
 { name: 'President', role: 'Head of state', detail: 'Leads the transition, names the Prime Minister and dismissed a whole cabinet in March 2026.' },
 { name: 'Presidential council', role: 'Council for the Re-Foundation', detail: 'Army and gendarmerie officers who sit with the President at the head of the state.' },

@@ -6,7 +6,6 @@ import chambo from './dishes/chambo.jpg';
 import mbatata from './dishes/mbatata.jpg';
 import thobwa from './drinks/thobwa.jpg';
 import gin from './drinks/gin.jpg';
-import tea from './drinks/tea.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Malawi', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mi.json' };
 const AFRICA_EAST: Source = { name: 'Geert Hofstede: regional scores for East Africa', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -24,14 +23,14 @@ gastronomy: {
 about: 'Built on nsima, a stiff maize porridge, eaten with greens, beans and fish from the lake.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Usipa', detail: 'Tiny lake fish, dried or fried crisp.', image: usipa, imageCredit: '' },
+{ course: 'starter', name: 'Usipa', detail: 'Tiny lake fish, dried or fried crisp.', image: usipa, imageCredit: 'Gigi sorrentino, CC BY-SA 4.0' },
 { course: 'main', name: 'Nsima with chambo', detail: 'Maize porridge with the prized tilapia of Lake Malawi and greens.', image: chambo, imageCredit: '' },
 { course: 'dessert', name: 'Mbatata biscuits', detail: 'Soft, spiced biscuits made with sweet potato.', image: mbatata, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, lightly fermented drink of white maize and millet or sorghum.', image: thobwa, imageCredit: '' },
-{ name: 'Malawi gin and tonic', kind: 'Spirit', detail: 'Locally made gin with tonic, a bar favourite.', image: gin, imageCredit: '' },
-{ name: 'Malawi tea', kind: 'Hot drink', detail: 'Black tea from the estates of Thyolo and Mulanje.', image: tea, imageCredit: '' },
+{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, lightly fermented drink of white maize and millet or sorghum.', image: thobwa, imageCredit: 'David Atherton, CC BY-SA 4.0' },
+{ name: 'Malawi gin and tonic', kind: 'Spirit', detail: 'Locally made gin with tonic, a bar favourite.', image: gin, imageCredit: 'NotFromUtrecht, CC BY-SA 3.0' },
+{ name: 'Malawi tea', kind: 'Hot drink', detail: 'Black tea from the estates of Thyolo and Mulanje.' },
 ],
 },
 music: [

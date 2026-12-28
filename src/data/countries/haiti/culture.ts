@@ -5,7 +5,6 @@ import { dress } from './dress';
 import accra from './dishes/accra.jpg';
 import griot from './dishes/griot.jpg';
 import painpatate from './dishes/painpatate.jpg';
-import cremas from './drinks/cremas.jpg';
 import clairin from './drinks/clairin.jpg';
 import akasan from './drinks/akasan.jpg';
 
@@ -24,13 +23,13 @@ about: 'French, African and Indigenous roots: rice and beans, root crops, planta
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Accra', detail: 'Crisp fritters of grated malanga root with herbs and pepper.', image: accra, imageCredit: '' },
-{ course: 'main', name: 'Griot', detail: 'Pork marinated in citrus and spice, simmered and then fried, served with spicy pickled slaw.', image: griot, imageCredit: '' },
+{ course: 'main', name: 'Griot', detail: 'Pork marinated in citrus and spice, simmered and then fried, served with spicy pickled slaw.', image: griot, imageCredit: 'Lëa-Kim Châteauneuf, CC BY-SA 2.0' },
 { course: 'dessert', name: 'Pain patate', detail: 'A dense, spiced cake of sweet potato, banana and coconut milk.', image: painpatate, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Cremas', kind: 'Liqueur', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.', image: cremas, imageCredit: '' },
-{ name: 'Clairin', kind: 'Spirit', detail: 'A raw cane spirit from small rural distilleries.', image: clairin, imageCredit: '' },
-{ name: 'Akasan', kind: 'Hot or cold drink', detail: 'A thick maize drink with milk, cinnamon and star anise.', image: akasan, imageCredit: '' },
+{ name: 'Cremas', kind: 'Liqueur', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.' },
+{ name: 'Clairin', kind: 'Spirit', detail: 'A raw cane spirit from small rural distilleries.', image: clairin, imageCredit: '10art1, CC BY-SA 4.0' },
+{ name: 'Akasan', kind: 'Hot or cold drink', detail: 'A thick maize drink with milk, cinnamon and star anise.', image: akasan, imageCredit: 'ottmarliebert.com, CC BY-SA 2.0' },
 ],
 },
 music: [

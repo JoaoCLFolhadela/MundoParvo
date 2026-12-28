@@ -5,7 +5,6 @@ import { dress } from './dress';
 import akara from './dishes/akara.jpg';
 import amiwo from './dishes/amiwo.jpg';
 import yovodoko from './dishes/yovodoko.jpg';
-import sodabi from './drinks/sodabi.jpg';
 import bissap from './drinks/bissap.jpg';
 import tchouk from './drinks/tchouk.jpg';
 
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Maize dough in the south and pounded yam in the north, eaten with tomato, peanut or leaf sauces, fish, chicken or cheese.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Akara', detail: 'Fritters of crushed black-eyed peas fried in palm or peanut oil.', image: akara, imageCredit: '' },
-{ course: 'main', name: 'Amiwo with chicken', detail: 'Red maize dough cooked with tomato, onion and pepper, a dish for guests and feasts.', image: amiwo, imageCredit: '' },
-{ course: 'dessert', name: 'Yovo doko', detail: 'Small round sweet fritters sold by the roadside.', image: yovodoko, imageCredit: '' },
+{ course: 'starter', name: 'Akara', detail: 'Fritters of crushed black-eyed peas fried in palm or peanut oil.', image: akara, imageCredit: 'AkinkuotuFunmi, CC BY-SA 4.0' },
+{ course: 'main', name: 'Amiwo with chicken', detail: 'Red maize dough cooked with tomato, onion and pepper, a dish for guests and feasts.', image: amiwo, imageCredit: 'Adoscam, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Yovo doko', detail: 'Small round sweet fritters sold by the roadside.', image: yovodoko, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Sodabi', kind: 'Spirit', detail: 'Clear, strong liquor distilled from palm wine.', image: sodabi, imageCredit: '' },
-{ name: 'Bissap', kind: 'Cold drink', detail: 'Deep red hibiscus flowers steeped and sweetened.', image: bissap, imageCredit: '' },
-{ name: 'Tchoukoutou', kind: 'Beer', detail: 'Cloudy sorghum beer of the north, served in calabashes.', image: tchouk, imageCredit: '' },
+{ name: 'Sodabi', kind: 'Spirit', detail: 'Clear, strong liquor distilled from palm wine.' },
+{ name: 'Bissap', kind: 'Cold drink', detail: 'Deep red hibiscus flowers steeped and sweetened.', image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
+{ name: 'Tchoukoutou', kind: 'Beer', detail: 'Cloudy sorghum beer of the north, served in calabashes.', image: tchouk, imageCredit: 'Jwbtravel, Public domain' },
 ],
 },
 music: [

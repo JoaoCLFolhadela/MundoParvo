@@ -6,8 +6,6 @@ import quesillo from './dishes/quesillo.jpg';
 import nacatamal from './dishes/nacatamal.jpg';
 import pioquinto from './dishes/pioquinto.jpg';
 import pinolillo from './drinks/pinolillo.jpg';
-import macua from './drinks/macua.jpg';
-import ron from './drinks/ron.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Nicaragua', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/nu.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (neighbouring countries)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -25,13 +23,13 @@ about: 'Maize and beans are the base, with Indigenous and Spanish roots and coco
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank not read; kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Quesillo', detail: 'Soft cheese wrapped in a tortilla with pickled onion and sour cream.', image: quesillo, imageCredit: '' },
-{ course: 'main', name: 'Nacatamal', detail: 'A large maize parcel with pork, rice and potato, steamed in plantain leaves.', image: nacatamal, imageCredit: '' },
+{ course: 'main', name: 'Nacatamal', detail: 'A large maize parcel with pork, rice and potato, steamed in plantain leaves.', image: nacatamal, imageCredit: 'MiguelRamirez77, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Pío Quinto', detail: 'Sponge cake soaked in rum syrup under a custard with cinnamon.', image: pioquinto, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: '' },
-{ name: 'Macuá', kind: 'Cocktail', detail: 'White rum with guava and lemon juice.', image: macua, imageCredit: '' },
-{ name: 'Flor de Caña', kind: 'Rum', detail: 'The best-known rum, made at Chichigalpa.', image: ron, imageCredit: '' },
+{ name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: 'LittleT889, CC BY-SA 4.0' },
+{ name: 'Macuá', kind: 'Cocktail', detail: 'White rum with guava and lemon juice.' },
+{ name: 'Flor de Caña', kind: 'Rum', detail: 'The best-known rum, made at Chichigalpa.' },
 ],
 },
 music: [

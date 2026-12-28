@@ -7,7 +7,6 @@ import amok from './dishes/amok.jpg';
 import numansom from './dishes/numansom.jpg';
 import sugarcane from './drinks/sugarcane.jpg';
 import palm from './drinks/palm.jpg';
-import coffee from './drinks/coffee.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Cambodia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/cb.json' };
 
@@ -24,13 +23,13 @@ about: 'Rice and freshwater fish at the centre, with lemongrass, galangal, palm 
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
 { course: 'starter', name: 'Plea sach ko', detail: 'A sharp salad of beef cured in lime juice with herbs and peanuts.', image: pleasachko, imageCredit: '' },
-{ course: 'main', name: 'Fish amok', detail: 'Fish in a soft coconut curry steamed in banana leaf.', image: amok, imageCredit: '' },
-{ course: 'dessert', name: 'Num ansom', detail: 'Sticky rice rolled around banana, wrapped in leaves and boiled, made for festivals.', image: numansom, imageCredit: '' },
+{ course: 'main', name: 'Fish amok', detail: 'Fish in a soft coconut curry steamed in banana leaf.', image: amok, imageCredit: 'sharonang, CC0' },
+{ course: 'dessert', name: 'Num ansom', detail: 'Sticky rice rolled around banana, wrapped in leaves and boiled, made for festivals.', image: numansom, imageCredit: 'វ៉ង់ វណ្ណលីដា, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: '' },
-{ name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: '' },
-{ name: 'Iced coffee', kind: 'Coffee', detail: 'Strong dark coffee over ice with sweetened condensed milk.', image: coffee, imageCredit: '' },
+{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: 'Mx. Granger, CC0' },
+{ name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Iced coffee', kind: 'Coffee', detail: 'Strong dark coffee over ice with sweetened condensed milk.' },
 ],
 },
 music: [
