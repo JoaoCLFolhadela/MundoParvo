@@ -5,6 +5,7 @@ import { currencyName, symbolOf } from '../data/money';
 import { explorer, useExplorer } from '../hooks/useExplorer';
 import { AppSources } from './AppSources';
 import { LayerIcon } from './LayerIcons';
+import { setSound, soundWanted } from '../sound';
 
 /** The app's settings, plus the sources that are not tied to one country. Everything is kept on this device. */
 export function SettingsWindow({ onClose, onIntro }: { onClose: () => void; onIntro: () => void }) {
@@ -29,6 +30,7 @@ export function SettingsWindow({ onClose, onIntro }: { onClose: () => void; onIn
               <ViewSetting />
               <MoneySetting />
               <RankingSetting />
+              <SoundSetting />
               <button className="settings-row" onClick={onIntro}>
                 <span>Introduction</span>
                 <span aria-hidden>›</span>
@@ -80,6 +82,24 @@ function RankingSetting() {
       <div className="settings-control settings-view" role="radiogroup" aria-label="Microstates in world rankings">
         <button role="radio" aria-checked={!out} className={out ? '' : 'active'} onClick={() => setLeaveOutTiny(false)}>Ranked</button>
         <button role="radio" aria-checked={out} className={out ? 'active' : ''} onClick={() => setLeaveOutTiny(true)}>Left out</button>
+      </div>
+    </div>
+  );
+}
+
+/** The sound in space: the films and the station's fans. */
+function SoundSetting() {
+  const [on, setOn] = useState(soundWanted);
+  const turn = (to: boolean) => { setSound(to); setOn(to); };
+  return (
+    <div className="settings-row">
+      <span>
+        Sound
+        <small>Out in space</small>
+      </span>
+      <div className="settings-control settings-view" role="radiogroup" aria-label="Sound">
+        <button role="radio" aria-checked={on} className={on ? 'active' : ''} onClick={() => turn(true)}>On</button>
+        <button role="radio" aria-checked={!on} className={on ? '' : 'active'} onClick={() => turn(false)}>Off</button>
       </div>
     </div>
   );

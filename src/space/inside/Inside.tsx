@@ -4,7 +4,8 @@ import { convertText } from '../../data/money';
 import { useMoney } from '../../hooks/useCurrency';
 import { explorer, useExplorer } from '../../hooks/useExplorer';
 import AboutModule from './AboutModule';
-import { humWanted, stationHum } from './hum';
+import { soundWanted } from '../../sound';
+import { stationHum } from './hum';
 import { showInside } from './insideViewer';
 import { PLACES, POINTS, doors, type PlaceId } from './places';
 import { ROOMS } from './rooms';
@@ -50,7 +51,7 @@ export default function Inside({ start, onClose }: { start: PlaceId; onClose: ()
   const [waiting, setWaiting] = useState(false);
   const [map, setMap] = useState(() => !narrow());
   const [about, setAbout] = useState(false);
-  const [sound, setSound] = useState(humWanted);
+  const [sound, setSound] = useState(soundWanted);
   const hum = useRef<ReturnType<typeof stationHum>>(null);
   const found = useExplorer().found;
   const money = useMoney();

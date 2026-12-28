@@ -11,7 +11,7 @@ import { HOLE, LENS, makeGalaxy } from './galaxy3d';
 import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
-import { makeLight } from './light';
+import { focalOf, makeLight } from './light';
 import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
@@ -244,6 +244,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     let pitch = 0;
     /** Near a planet we look at its moons more from the side */
     let nearPitch = 20 * DEG;
+    /** Where we look, up or down, from inside the oldest light */
+    let lookUp = 0;
     /** How far there still is to swing round, on the way to our Moon */
     let swing = 0;
     let stop = 0;
@@ -592,10 +594,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         loadEclipse().then((m) => m.preload(), () => { fetched = false; });
       }
       if (light && deep > 5.1) {
-        const open = smooth(ramp(5 + OPENS + 0.02, 5.99, deep));
+        const through = smooth(ramp(5 + OPENS + 0.02, 5.99, deep));
+        const small = unit * sizeAt(6, deep);
         light.draw({
-          x: 0, y: midY - h / 2, radius: unit * sizeAt(6, deep) * (1 - 0.12 * open), spread: Math.min(w * 0.465, ball * 1.7) * (1 - 0.7 * flight.past),
-          open, solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)) * (1 - flight.past), turn: yaw, tilt: (0.4 - pitch * 0.2) * (1 - open),
+          // The ball grows past the corners of the screen, and by then we are looking round from inside it
+          x: 0, y: midY - h / 2, radius: small + (Math.hypot(w, h) * 0.75 - small) * through ** 2,
+          inside: smooth(ramp(0.45, 1, through)), solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)) * (1 - flight.past),
+          turn: yaw, tilt: 0.4 - pitch * 0.2, lookUp, away: flight.past,
         });
       }
 
@@ -700,6 +705,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       if (near && (flight.t > 1.5 || !flight.grounded)) {
         yaw += dx;
         nearPitch = upTo(nearPitch + dy);
+      } else if (flight.t > 6.6) {
+        // Inside the oldest light the sky follows the finger, any way round
+        const by = focalOf(w, h);
+        yaw += (e.clientX - drag.x) / by;
+        lookUp = Math.max(-1.5, Math.min(1.5, lookUp + (e.clientY - drag.y) / by));
       } else if (!near) {
         yaw += (e.clientX - drag.x) / disc;
         pitch = Math.max(stop === 3 && galaxy ? -1.5 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));

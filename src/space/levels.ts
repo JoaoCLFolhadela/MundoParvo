@@ -193,7 +193,7 @@ export const LEVELS: Level[] = [
     ],
   },
   {
-    title: 'The oldest light', line: 'Nobody can see further than this',
+    title: 'The oldest light', line: 'All around you. Drag to look',
     card: {
       id: 'light', name: '', full: 'The oldest light', about: 'The afterglow of the Big Bang, coming from every direction. Our eyes can’t see it, so its colours are chosen: the specks are tiny differences in warmth that grew into all the galaxies.',
       facts: [['Set out', '13.8 billion years ago'], ['The universe was', '380,000 years old'], ['Temperature now', '−270 °C'], ['Best mapped by', 'Planck, 2009 to 2013']],
