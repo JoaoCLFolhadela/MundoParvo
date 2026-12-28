@@ -126,7 +126,7 @@ function Bar({ bar }: { bar: ShareBar }) {
       <div className="share-legend">
         {bar.segments.map((s) => (
           <span key={s.label}>
-            <i style={{ background: s.color }} /> <Term text={s.label.startsWith('Large') ? DEFINITIONS['Large firms'] : undefined}>{s.label}</Term> <b>{s.value.toFixed(dp)}%</b>
+            <i style={{ background: s.color }} /> <Term text={!bar.measure && s.label.startsWith('Large') ? DEFINITIONS['Large firms'] : undefined}>{s.label}</Term> <b>{s.value.toFixed(dp)}%</b>
           </span>
         ))}
       </div>
