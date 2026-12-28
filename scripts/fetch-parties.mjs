@@ -68,6 +68,31 @@ const HAND = {
     note: 'No survey rates Qatar, which has no parties. The ruling family is placed from its form of rule and economic policy.',
     parties: { 'Al Thani': [6, 8, null, 'https://en.wikipedia.org/wiki/House_of_Thani'] },
   },
+  LBY: {
+    // Our estimate: an unelected interim cabinet with armed backers; oil-funded subsidies and a large public payroll
+    note: 'No survey rates Libya, whose House was elected without parties. The Tripoli government, one of two rival cabinets, is placed from its form of rule and economic policy.',
+    parties: { GNU: [5.5, 7, null, 'https://en.wikipedia.org/wiki/Government_of_National_Unity_(Libya)'] },
+  },
+  MLI: {
+    // Our estimate: military rule with parties dissolved; a larger state share in gold mining
+    note: 'No survey rates Mali, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Goita: [4, 8.5, null, 'https://en.wikipedia.org/wiki/Assimi_Go%C3%AFta'] },
+  },
+  BFA: {
+    // Our estimate: military rule with parties dissolved; state-led, self-reliant economics
+    note: 'No survey rates Burkina Faso, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Traore: [3, 9, null, 'https://en.wikipedia.org/wiki/Ibrahim_Traor%C3%A9'] },
+  },
+  NER: {
+    // Our estimate: military rule by decree; state takeover of the uranium mine
+    note: 'No survey rates Niger, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Tiani: [4, 9, null, 'https://en.wikipedia.org/wiki/Abdourahamane_Tchiani'] },
+  },
+  SOM: {
+    // Our estimate: clan-based parliamentary rule with religious law; a small state and a market economy open to foreign lenders
+    note: 'No survey rates Somalia, whose seats are shared by clan and not by party. The President is placed from his form of rule and economic policy.',
+    parties: { Hassan: [6, 6.5, null, 'https://en.wikipedia.org/wiki/Hassan_Sheikh_Mohamud'] },
+  },
 };
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
@@ -223,6 +248,40 @@ const JUDGED = {
     GOP: [5, 5, null, 'https://www.jamhoor.org/read/militant-centrism-in-post-revolution-bangladesh'],
     // Stated by Wikipedia's infobox.
     BJP: [5.75, 5.5, null, 'https://en.wikipedia.org/wiki/Bangladesh_Jatiya_Party'],
+  },
+  TCD: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    MPS: [5, 8, null, 'https://en.wikipedia.org/wiki/Patriotic_Salvation_Movement'],
+    UNDR: [5, 6, null, 'https://en.wikipedia.org/wiki/National_Union_for_Democracy_and_Renewal'],
+    RNDT: [5, 6, null, 'https://en.wikipedia.org/wiki/Rally_of_Chadian_Nationalists'],
+  },
+  ZMB: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The other parties give too little to read.
+    UPND: [6.5, 5, null, 'https://en.wikipedia.org/wiki/United_Party_for_National_Development'],
+  },
+  ZWE: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    'ZANU-PF': [4, 8.5, null, 'https://en.wikipedia.org/wiki/ZANU%E2%80%93PF'],
+    CCC: [5.5, 4, null, 'https://en.wikipedia.org/wiki/Citizens_Coalition_for_Change'],
+  },
+  RWA: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    RPF: [6, 8, null, 'https://en.wikipedia.org/wiki/Rwandan_Patriotic_Front'],
+    PSD: [4, 6, null, 'https://en.wikipedia.org/wiki/Social_Democratic_Party_(Rwanda)'],
+    PL: [6, 5.5, null, 'https://en.wikipedia.org/wiki/Liberal_Party_(Rwanda)'],
+    PDI: [5, 6.5, null, 'https://en.wikipedia.org/wiki/Ideal_Democratic_Party'],
+    DGPR: [3.5, 3, null, 'https://en.wikipedia.org/wiki/Democratic_Green_Party_of_Rwanda'],
+    PSI: [3, 4.5, null, 'https://en.wikipedia.org/wiki/Social_Party_Imberakuri'],
+  },
+  PRY: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    ANR: [7, 7.5, null, 'https://en.wikipedia.org/wiki/Colorado_Party_(Paraguay)'],
+    PLRA: [5.5, 5, null, 'https://en.wikipedia.org/wiki/Authentic_Radical_Liberal_Party'],
+    PCN: [7, 8.5, null, 'https://en.wikipedia.org/wiki/National_Crusade_Party'],
+    PPQ: [6.5, 7, null, 'https://en.wikipedia.org/wiki/Beloved_Fatherland_Party'],
+    PPH: [5, 4, null, 'https://en.wikipedia.org/wiki/Hagamos_Party'],
+    PEN: [5, 4, null, 'https://en.wikipedia.org/wiki/National_Encounter_Party'],
+    PPS: [3, 3, null, 'https://en.wikipedia.org/wiki/Party_for_a_Country_of_Solidarity'],
   },
 };
 
