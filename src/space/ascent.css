@@ -22,8 +22,9 @@
 .ascent-card nav i.here { box-shadow: 0 0 0 3px rgba(85,230,230,0.35); }
 
 @media (max-width: 700px) {
-  /* Below the row the satellites' key sits in */
-  .space-view .ascent-again { left: 12px; top: 116px; }
+  .space-view .ascent-again { left: 12px; }
+  /* The satellites’ key, once open, needs this corner */
+  .space-view:has(.space-key:not([data-min])) .ascent-again { visibility: hidden; }
   .ascent-tag { bottom: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .ascent-tag { animation: none; } }
