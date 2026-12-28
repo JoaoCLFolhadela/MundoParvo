@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BADGE_GROUPS, badges, METALS, type Badge } from '../data/badges';
 import { useExplorer } from '../hooks/useExplorer';
 import { BadgeMedal } from './BadgeMedal';
@@ -43,6 +43,9 @@ function BadgeCard({ badge, onClose }: { badge: Badge; onClose: () => void }) {
   );
 }
 
+/** Badges to a row: a group too long for one is split into even rows. A phone fits five, a wider window six */
+const rows = (n: number) => ({ '--narrow': n > 5 ? Math.ceil(n / 2) : 5, '--wide': n > 6 ? Math.ceil(n / 2) : Math.max(n, 5) }) as CSSProperties;
+
 /** Every badge by group, with what each earned one's discoveries brought in */
 export function BadgeShelf() {
   const all = badges(useExplorer());
@@ -56,25 +59,30 @@ export function BadgeShelf() {
 
   return (
     <>
-      {BADGE_GROUPS.map(([group, label]) => (
-        <section key={group}>
-          <h3 className="rank-earn-title">{label}</h3>
-          <ul className={`badge-grid${all.filter((b) => b.group === group).length > 5 ? ' six' : ''}`}>
-            {all.filter((b) => b.group === group).map((b) => {
-              const got = b.level > 0;
-              const name = b.secret && !got ? 'Secret badge' : b.name;
-              return (
-                <li key={b.id}>
-                  <button onClick={(e) => { pressed.current = e.currentTarget; setOpen(b.id); }} aria-haspopup="dialog" aria-label={got ? `${name}, earned` : name} title={name}>
-                    <BadgeMedal badge={b} />
-                    <small>{got ? number(b.worth) : ''}</small>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      <div className="badge-groups">
+        {BADGE_GROUPS.map(([group, label]) => {
+          const own = all.filter((b) => b.group === group);
+          return (
+            <section key={group}>
+              <h3 className="rank-earn-title">{label}</h3>
+              <ul className="badge-grid" style={rows(own.length)}>
+                {own.map((b) => {
+                  const got = b.level > 0;
+                  const name = b.secret && !got ? 'Secret badge' : b.name;
+                  return (
+                    <li key={b.id}>
+                      <button onClick={(e) => { pressed.current = e.currentTarget; setOpen(b.id); }} aria-haspopup="dialog" aria-label={got ? `${name}, earned` : name} title={name}>
+                        <BadgeMedal badge={b} />
+                        <small>{got ? number(b.worth) : ''}</small>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
       <p className="badge-note">{all.filter((b) => b.level).length} of {all.length} found</p>
       {card && <BadgeCard badge={card} onClose={close} />}
     </>
