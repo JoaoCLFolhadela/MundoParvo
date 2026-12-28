@@ -154,5 +154,137 @@
   "name": "Chibuku",
   "why": "no good free photo on Wikimedia Commons: the carton or bottle",
   "pexels": "https://www.pexels.com/search/Chibuku/"
+ },
+ {
+  "path": "ireland/dishes/soda-bread",
+  "name": "Irish soda bread",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Irish%20soda%20bread/"
+ },
+ {
+  "path": "iceland/dishes/graflax",
+  "name": "Gravlax",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Gravlax/"
+ },
+ {
+  "path": "canada/dishes/pea-soup",
+  "name": "Pea soup",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Pea%20soup/"
+ },
+ {
+  "path": "andorra/dishes/mel-i-mato",
+  "name": "Mel i mato",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Mel%20i%20mato/"
+ },
+ {
+  "path": "bulgaria/dishes/gyuvech",
+  "name": "Gyuvech",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Gyuvech/"
+ },
+ {
+  "path": "estonia/dishes/kama",
+  "name": "Kama",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Kama/"
+ },
+ {
+  "path": "slovenia/dishes/idrijski-zlikrofi",
+  "name": "Idrija zlikrofi",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Idrija%20zlikrofi/"
+ },
+ {
+  "path": "belarus/dishes/polendvitsa",
+  "name": "Cured pork loin",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Cured%20pork%20loin/"
+ },
+ {
+  "path": "san-marino/dishes/roast-rabbit",
+  "name": "Roast rabbit fennel",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Roast%20rabbit%20fennel/"
+ },
+ {
+  "path": "liechtenstein/dishes/gerstensuppe",
+  "name": "Barley soup",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Barley%20soup/"
+ },
+ {
+  "path": "bangladesh/dishes/fuchka",
+  "name": "Fuchka",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Fuchka/"
+ },
+ {
+  "path": "colombia/dishes/obleas",
+  "name": "Obleas",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Obleas/"
+ },
+ {
+  "path": "moldova/heritage/cricova",
+  "name": "Cricova wine cellar",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Cricova%20wine%20cellar/"
+ },
+ {
+  "path": "angola/heritage/mbanza-kongo",
+  "name": "Mbanza Kongo",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Mbanza%20Kongo/"
+ },
+ {
+  "path": "united-arab-emirates/heritage/sheikh-zayed-mosque",
+  "name": "Sheikh Zayed Mosque",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Sheikh%20Zayed%20Mosque/"
+ },
+ {
+  "path": "norway/dress/setesdal",
+  "name": "Setesdal bunad",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Setesdal%20bunad/"
+ },
+ {
+  "path": "luxembourg/dress/echternach",
+  "name": "Echternach procession",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Echternach%20procession/"
+ },
+ {
+  "path": "ethiopia/dress/habesha-kemis",
+  "name": "Habesha kemis",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Habesha%20kemis/"
+ },
+ {
+  "path": "ethiopia/dress/oromo",
+  "name": "Oromo traditional dress",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Oromo%20traditional%20dress/"
+ },
+ {
+  "path": "colombia/dress/sanjuanero",
+  "name": "Sanjuanero dance",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Sanjuanero%20dance/"
+ },
+ {
+  "path": "mozambique/dress/mapiko",
+  "name": "Mapiko mask",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Mapiko%20mask/"
+ },
+ {
+  "path": "colombia/dress/arriero",
+  "name": "Arriero Colombia",
+  "why": "no good free photo found to replace the weak one",
+  "pexels": "https://www.pexels.com/search/Arriero%20Colombia/"
  }
 ]
