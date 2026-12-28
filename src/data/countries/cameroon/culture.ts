@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Puff-puff', detail: 'Round balls of fried dough, sweet and soft, eaten at any hour.', image: puffpuff, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Palm wine', kind: 'Fermented sap', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by evening.', image: palmwine, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Palm wine', kind: 'Fermented sap', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by evening.', image: palmwine, imageCredit: 'LE MOSAR DE L\'ECONOMIE, CC0' },
 { name: 'Foléré', kind: 'Soft drink', detail: 'A deep red, chilled drink of hibiscus flowers, often with ginger or mint.', image: folere, frame: 'drawn', imageCredit: '' },
 { name: 'Bil-bil', kind: 'Millet beer', detail: 'A cloudy home-brewed beer of the north, served in calabashes.', image: bilbil, frame: 'drawn', imageCredit: '' },
 ],

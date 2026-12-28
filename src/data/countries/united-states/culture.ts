@@ -18,7 +18,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { course: 'main', name: 'Hamburger', detail: 'A beef patty in a bun, the best-known American dish.', image: burger, imageCredit: 'Hongreddotbrewhouse, CC BY-SA 3.0' },
 { course: 'dessert', name: 'Apple pie', detail: 'A double-crusted fruit pie, often served with ice cream.', image: pie, imageCredit: 'Shisma, CC BY 4.0' },
 ], drinks: [
-{ name: 'Bourbon', kind: 'Whiskey', detail: 'Made mostly from maize and aged in new charred oak; most comes from Kentucky.', image: bourbon, imageCredit: 'Decatur Wine & Spirits, CC BY 3.0' },
+{ name: 'Bourbon', kind: 'Whiskey', detail: 'Made mostly from maize and aged in new charred oak; most comes from Kentucky.', image: bourbon, imageCredit: 'J Yochem, CC BY-SA 2.0' },
 { name: 'California wine', kind: 'Wine', detail: 'California makes most of the country’s wine, with Napa and Sonoma the best known.', image: wine, imageCredit: 'Stan Shebs, CC BY-SA 3.0' },
 { name: 'Root beer', kind: 'Soft drink', detail: 'A sweet fizzy drink first flavoured with sassafras root.', image: rootbeer, imageCredit: 'Markmark28, CC BY-SA 4.0' },
 ] }, music: [

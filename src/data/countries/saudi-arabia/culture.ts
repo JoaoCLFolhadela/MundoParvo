@@ -18,7 +18,7 @@ export const culture: Culture = { customs: { title: "Customs", stats: [
 { course: "main", name: "Kabsa", detail: "Spiced rice cooked in meat broth and topped with chicken or lamb, often seen as the national dish.", image: kabsa, imageCredit: 'Miansari66, CC0' },
 { course: "dessert", name: "Luqaimat", detail: "Small fried dough balls drizzled with date syrup.", image: luqaimat, imageCredit: 'elif ayse, CC BY 2.0' },
 ], drinks: [
-{ name: "Gahwa", kind: "Hot drink", detail: "Light Arabic coffee with cardamom, poured into small cups and served with dates.", image: qahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: "Gahwa", kind: "Hot drink", detail: "Light Arabic coffee with cardamom, poured into small cups and served with dates.", image: qahwa, imageCredit: 'Ali from Riyadh : ) from Riyadh, Saudi Arabia, CC BY 2.0' },
 { name: "Sobia", kind: "Soft drink", detail: "A sweet, cool drink of barley, oats or bread, popular in the Hejaz in Ramadan.", image: sobia, imageCredit: 'موسى, CC BY-SA 3.0' },
 { name: "Karkadeh", kind: "Soft drink", detail: "A deep red hibiscus drink, served cold or hot.", image: karkade, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
 ] }, music: [
