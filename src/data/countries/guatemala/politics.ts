@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import arevalo from './portraits/arevalo.jpg';
 
-const AREVALO: Omit<Leader, 'title'> = { name: 'Bernardo Arévalo', since: '15 January 2024', portrait: arevalo, portraitCredit: 'CREDIT_arevalo', bio: 'Born in Montevideo in 1958, where his father, a former president of Guatemala, was living abroad. A sociologist and diplomat, he sat in Congress before winning the 2023 election as an outsider on an anti-corruption platform.', wiki: 'https://en.wikipedia.org/wiki/Bernardo_Ar%C3%A9valo' };
+const AREVALO: Omit<Leader, 'title'> = { name: 'Bernardo Arévalo', since: '15 January 2024', portrait: arevalo, portraitCredit: 'Gobierno de Guatemala, Public domain', bio: 'Born in Montevideo in 1958, where his father, a former president of Guatemala, was living abroad. A sociologist and diplomat, he sat in Congress before winning the 2023 election as an outsider on an anti-corruption platform.', wiki: 'https://en.wikipedia.org/wiki/Bernardo_Ar%C3%A9valo' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

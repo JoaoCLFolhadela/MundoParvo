@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on millet, sorghum, rice, beans and milk, with leafy sauces and meat for feasts.',
 ranking: { rank: 100, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Kopto", detail: "A salad of boiled moringa leaves dressed with peanut paste, onion and chilli.", image: kopto, imageCredit: 'CREDIT_kopto' },
-{ course: 'main', name: "Dambou", detail: "Steamed cracked millet or wheat tossed with moringa leaves, oil and spices.", image: dambou, imageCredit: 'CREDIT_dambou' },
-{ course: 'dessert', name: "Dégué", detail: "Balls of cooked millet in sweetened sour milk, served cool.", image: degue, imageCredit: 'CREDIT_degue' },
+{ course: 'starter', name: "Kopto", detail: "A salad of boiled moringa leaves dressed with peanut paste, onion and chilli.", image: kopto, imageCredit: '' },
+{ course: 'main', name: "Dambou", detail: "Steamed cracked millet or wheat tossed with moringa leaves, oil and spices.", image: dambou, imageCredit: '' },
+{ course: 'dessert', name: "Dégué", detail: "Balls of cooked millet in sweetened sour milk, served cool.", image: degue, imageCredit: '' },
 ],
 drinks: [
-{ name: "Fura", kind: "Millet drink", detail: "Spiced millet balls crushed into soured milk.", image: fura, imageCredit: 'CREDIT_fura' },
-{ name: "Tuareg tea", kind: "Hot drink", detail: "Strong green tea with much sugar, poured from a height in small glasses.", image: tea, imageCredit: 'CREDIT_tea' },
-{ name: "Bissap", kind: "Cold drink", detail: "A deep red drink made from hibiscus flowers.", image: bissap, imageCredit: 'CREDIT_bissap' },
+{ name: "Fura", kind: "Millet drink", detail: "Spiced millet balls crushed into soured milk.", image: fura, imageCredit: '' },
+{ name: "Tuareg tea", kind: "Hot drink", detail: "Strong green tea with much sugar, poured from a height in small glasses.", image: tea, imageCredit: '' },
+{ name: "Bissap", kind: "Cold drink", detail: "A deep red drink made from hibiscus flowers.", image: bissap, imageCredit: '' },
 ],
 },
 music: [

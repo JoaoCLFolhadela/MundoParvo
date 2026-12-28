@@ -25,14 +25,14 @@ gastronomy: {
 about: 'Guarani and Spanish roots: maize and cassava at the centre, with cheese, beef and river fish.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Sopa paraguaya', detail: 'Despite the name, a moist cornbread with cheese and onion.', image: sopa, imageCredit: 'CREDIT_sopa' },
-{ course: 'main', name: 'Asado with mandioca', detail: 'Beef slowly grilled over embers, served with boiled cassava.', image: asado, imageCredit: 'CREDIT_asado' },
-{ course: 'dessert', name: 'Dulce de mamón', detail: 'Green papaya in syrup, often eaten with fresh cheese.', image: mamon, imageCredit: 'CREDIT_mamon' },
+{ course: 'starter', name: 'Sopa paraguaya', detail: 'Despite the name, a moist cornbread with cheese and onion.', image: sopa, imageCredit: '' },
+{ course: 'main', name: 'Asado with mandioca', detail: 'Beef slowly grilled over embers, served with boiled cassava.', image: asado, imageCredit: '' },
+{ course: 'dessert', name: 'Dulce de mamón', detail: 'Green papaya in syrup, often eaten with fresh cheese.', image: mamon, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Tereré', kind: 'Cold infusion', detail: 'Yerba mate steeped in iced water with herbs, shared from one cup.', image: terere, imageCredit: 'CREDIT_terere' },
-{ name: 'Mosto', kind: 'Soft drink', detail: 'Fresh sugarcane juice, sold ice cold by the roadside.', image: mosto, imageCredit: 'CREDIT_mosto' },
-{ name: 'Caña', kind: 'Spirit', detail: 'A sugarcane spirit aged in wooden casks.', image: cana, imageCredit: 'CREDIT_cana' },
+{ name: 'Tereré', kind: 'Cold infusion', detail: 'Yerba mate steeped in iced water with herbs, shared from one cup.', image: terere, imageCredit: '' },
+{ name: 'Mosto', kind: 'Soft drink', detail: 'Fresh sugarcane juice, sold ice cold by the roadside.', image: mosto, imageCredit: '' },
+{ name: 'Caña', kind: 'Spirit', detail: 'A sugarcane spirit aged in wooden casks.', image: cana, imageCredit: '' },
 ],
 },
 music: [

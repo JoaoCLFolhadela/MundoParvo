@@ -25,14 +25,14 @@ gastronomy: {
 about: 'Built on flatbreads, sorghum and wheat, meat stews cooked in stone pots, fenugreek, hot relishes and prized honey.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Shafout', detail: 'Thin, sour flatbread soaked in herbed yoghurt, a favourite in Ramadan.', image: shafout, imageCredit: 'CREDIT_shafout' },
-{ course: 'main', name: 'Saltah', detail: 'A meat and vegetable stew topped with whipped fenugreek, served bubbling in a stone pot.', image: saltah, imageCredit: 'CREDIT_saltah' },
-{ course: 'dessert', name: 'Bint al-sahn', detail: 'Thin layers of dough baked in a round pan and drenched in butter and honey.', image: bintalsahn, imageCredit: 'CREDIT_bintalsahn' },
+{ course: 'starter', name: 'Shafout', detail: 'Thin, sour flatbread soaked in herbed yoghurt, a favourite in Ramadan.', image: shafout, imageCredit: '' },
+{ course: 'main', name: 'Saltah', detail: 'A meat and vegetable stew topped with whipped fenugreek, served bubbling in a stone pot.', image: saltah, imageCredit: '' },
+{ course: 'dessert', name: 'Bint al-sahn', detail: 'Thin layers of dough baked in a round pan and drenched in butter and honey.', image: bintalsahn, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Qishr', kind: 'Hot drink', detail: 'Brewed from dried coffee husks with ginger.', image: qishr, imageCredit: 'CREDIT_qishr' },
-{ name: 'Adeni tea', kind: 'Hot drink', detail: 'Strong tea boiled with milk and cardamom, from the port of Aden.', image: adenitea, imageCredit: 'CREDIT_adenitea' },
-{ name: 'Yemeni coffee', kind: 'Hot drink', detail: 'Coffee from mountain terraces, often brewed with spices.', image: coffee, imageCredit: 'CREDIT_coffee' },
+{ name: 'Qishr', kind: 'Hot drink', detail: 'Brewed from dried coffee husks with ginger.', image: qishr, imageCredit: '' },
+{ name: 'Adeni tea', kind: 'Hot drink', detail: 'Strong tea boiled with milk and cardamom, from the port of Aden.', image: adenitea, imageCredit: '' },
+{ name: 'Yemeni coffee', kind: 'Hot drink', detail: 'Coffee from mountain terraces, often brewed with spices.', image: coffee, imageCredit: '' },
 ],
 },
 music: [

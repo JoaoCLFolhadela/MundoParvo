@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import hichilema from './portraits/hichilema.jpg';
 
-const HH: Omit<Leader, 'title'> = { name: 'Hakainde Hichilema', since: '24 August 2021', portrait: hichilema, portraitCredit: 'CREDIT_hichilema', bio: 'Born in 1962, he is a businessman and farmer who has led the United Party for National Development since 2006. He won the presidency in 2021 after several earlier tries and was sworn in for a second term on 1 September 2026.', wiki: 'https://en.wikipedia.org/wiki/Hakainde_Hichilema' };
+const HH: Omit<Leader, 'title'> = { name: 'Hakainde Hichilema', since: '24 August 2021', portrait: hichilema, portraitCredit: '', bio: 'Born in 1962, he is a businessman and farmer who has led the United Party for National Development since 2006. He won the presidency in 2021 after several earlier tries and was sworn in for a second term on 1 September 2026.', wiki: 'https://en.wikipedia.org/wiki/Hakainde_Hichilema' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

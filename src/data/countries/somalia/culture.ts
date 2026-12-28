@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Herders’ milk and meat meet the rice, spices and pasta brought by ocean trade and Italian rule.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Sambuus", detail: "Crisp fried triangles filled with spiced meat or fish, much eaten in Ramadan.", image: sambuus, imageCredit: 'CREDIT_sambuus' },
-{ course: "main", name: "Bariis iskukaris", detail: "Fragrant rice cooked with spices, served with goat or camel meat and often a banana.", image: bariis, imageCredit: 'CREDIT_bariis' },
-{ course: "dessert", name: "Xalwo", detail: "A dense sweet of sugar, starch, oil and cardamom, served at feasts.", image: xalwo, imageCredit: 'CREDIT_xalwo' },
+{ course: "starter", name: "Sambuus", detail: "Crisp fried triangles filled with spiced meat or fish, much eaten in Ramadan.", image: sambuus, imageCredit: '' },
+{ course: "main", name: "Bariis iskukaris", detail: "Fragrant rice cooked with spices, served with goat or camel meat and often a banana.", image: bariis, imageCredit: '' },
+{ course: "dessert", name: "Xalwo", detail: "A dense sweet of sugar, starch, oil and cardamom, served at feasts.", image: xalwo, imageCredit: '' },
 ],
 drinks: [
-{ name: "Shaah", kind: "Hot drink", detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk.", image: shaah, imageCredit: 'CREDIT_shaah' },
-{ name: "Qaxwo", kind: "Hot drink", detail: "Spiced coffee, offered to guests.", image: qaxwo, imageCredit: 'CREDIT_qaxwo' },
-{ name: "Camel milk", kind: "Milk drink", detail: "The herder’s staple, drunk fresh or soured.", image: camelmilk, imageCredit: 'CREDIT_camelmilk' },
+{ name: "Shaah", kind: "Hot drink", detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk.", image: shaah, imageCredit: '' },
+{ name: "Qaxwo", kind: "Hot drink", detail: "Spiced coffee, offered to guests.", image: qaxwo, imageCredit: '' },
+{ name: "Camel milk", kind: "Milk drink", detail: "The herder’s staple, drunk fresh or soured.", image: camelmilk, imageCredit: '' },
 ],
 },
 music: [

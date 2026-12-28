@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Built on what the hill farms grow: beans, bananas, sweet potatoes and cassava, with dairy from a long cattle tradition.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Sambaza', detail: 'Small fish from Lake Kivu, fried until crisp.', image: sambaza, imageCredit: 'CREDIT_sambaza' },
-{ course: 'main', name: 'Isombe', detail: 'Pounded cassava leaves stewed, often with groundnuts, meat or fish.', image: isombe, imageCredit: 'CREDIT_isombe' },
-{ course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: 'CREDIT_mandazi' },
+{ course: 'starter', name: 'Sambaza', detail: 'Small fish from Lake Kivu, fried until crisp.', image: sambaza, imageCredit: '' },
+{ course: 'main', name: 'Isombe', detail: 'Pounded cassava leaves stewed, often with groundnuts, meat or fish.', image: isombe, imageCredit: '' },
+{ course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Urwagwa', kind: 'Beer', detail: 'Banana beer brewed with sorghum, shared at family gatherings.', image: urwagwa, imageCredit: 'CREDIT_urwagwa' },
-{ name: 'Ikivuguto', kind: 'Milk drink', detail: 'Thick fermented milk, a mark of hospitality.', image: ikivuguto, imageCredit: 'CREDIT_ikivuguto' },
-{ name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: 'CREDIT_tea' },
+{ name: 'Urwagwa', kind: 'Beer', detail: 'Banana beer brewed with sorghum, shared at family gatherings.', image: urwagwa, imageCredit: '' },
+{ name: 'Ikivuguto', kind: 'Milk drink', detail: 'Thick fermented milk, a mark of hospitality.', image: ikivuguto, imageCredit: '' },
+{ name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: '' },
 ],
 },
 music: [

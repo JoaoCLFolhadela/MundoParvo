@@ -1,7 +1,7 @@
 import type { Politics, Leader } from '../../types';
 import sharaa from './portraits/sharaa.jpg';
 
-const SHARAA: Omit<Leader, 'title'> = { name: 'Ahmed al-Sharaa', since: '29 January 2025', portrait: sharaa, portraitCredit: 'CREDIT_sharaa', bio: 'Born in Riyadh in 1982, he led the Islamist group Hayat Tahrir al-Sham, earlier tied to al-Qaeda before breaking with it. His forces led the offensive that ended Assad rule in December 2024, and he became transitional president the next month.', wiki: 'https://en.wikipedia.org/wiki/Ahmed_al-Sharaa' };
+const SHARAA: Omit<Leader, 'title'> = { name: 'Ahmed al-Sharaa', since: '29 January 2025', portrait: sharaa, portraitCredit: '', bio: 'Born in Riyadh in 1982, he led the Islamist group Hayat Tahrir al-Sham, earlier tied to al-Qaeda before breaking with it. His forces led the offensive that ended Assad rule in December 2024, and he became transitional president the next month.', wiki: 'https://en.wikipedia.org/wiki/Ahmed_al-Sharaa' };
 
 export const politics: Politics = {
 system: 'Transitional presidential republic',

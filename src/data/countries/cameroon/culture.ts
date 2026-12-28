@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Cassava, plantain, maize and millet with rich leaf and peanut sauces, fish on the coast and grilled meat everywhere.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Soya', detail: 'Skewers of spiced grilled beef sold at roadside stalls in the evening.', image: soya, imageCredit: 'CREDIT_soya' },
-{ course: 'main', name: 'Ndolé', detail: 'Bitterleaf stewed with ground peanuts, with meat, fish or prawns.', image: ndole, imageCredit: 'CREDIT_ndole' },
-{ course: 'dessert', name: 'Puff-puff', detail: 'Round balls of fried dough, sweet and soft, eaten at any hour.', image: puffpuff, imageCredit: 'CREDIT_puffpuff' },
+{ course: 'starter', name: 'Soya', detail: 'Skewers of spiced grilled beef sold at roadside stalls in the evening.', image: soya, imageCredit: 'WhisperToMe, CC0' },
+{ course: 'main', name: 'Ndolé', detail: 'Bitterleaf stewed with ground peanuts, with meat, fish or prawns.', image: ndole, imageCredit: 'Coco lago, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Puff-puff', detail: 'Round balls of fried dough, sweet and soft, eaten at any hour.', image: puffpuff, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Palm wine', kind: 'Fermented sap', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by evening.', image: palmwine, imageCredit: 'CREDIT_palmwine' },
-{ name: 'Foléré', kind: 'Soft drink', detail: 'A deep red, chilled drink of hibiscus flowers, often with ginger or mint.', image: folere, imageCredit: 'CREDIT_folere' },
-{ name: 'Bil-bil', kind: 'Millet beer', detail: 'A cloudy home-brewed beer of the north, served in calabashes.', image: bilbil, imageCredit: 'CREDIT_bilbil' },
+{ name: 'Palm wine', kind: 'Fermented sap', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by evening.', image: palmwine, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Foléré', kind: 'Soft drink', detail: 'A deep red, chilled drink of hibiscus flowers, often with ginger or mint.', image: folere, imageCredit: '' },
+{ name: 'Bil-bil', kind: 'Millet beer', detail: 'A cloudy home-brewed beer of the north, served in calabashes.', image: bilbil, imageCredit: '' },
 ],
 },
 music: [

@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import japarov from './portraits/japarov.jpg';
 import kasymaliev from './portraits/kasymaliev.jpg';
 
-const JAPAROV: Omit<Leader, 'title'> = { name: "Sadyr Japarov", since: "28 January 2021", portrait: japarov, portraitCredit: 'CREDIT_japarov', bio: "Born in 1968 in the Issyk-Kul region, he sat in parliament and was in prison when protesters freed him in October 2020. He became prime minister and acting president, then won the January 2021 election, and is standing again in January 2027.", wiki: "https://en.wikipedia.org/wiki/Sadyr_Japarov" };
-const KASYMALIEV: Omit<Leader, 'title'> = { name: "Adylbek Kasymaliev", since: "18 December 2024", portrait: kasymaliev, portraitCredit: 'CREDIT_kasymaliev', bio: "Born in 1960, he is an economist who was minister of economy and finance from 2015 to 2018. He was first deputy head of the cabinet before taking the top post.", wiki: "https://en.wikipedia.org/wiki/Adylbek_Kasymaliev" };
+const JAPAROV: Omit<Leader, 'title'> = { name: "Sadyr Japarov", since: "28 January 2021", portrait: japarov, portraitCredit: '', bio: "Born in 1968 in the Issyk-Kul region, he sat in parliament and was in prison when protesters freed him in October 2020. He became prime minister and acting president, then won the January 2021 election, and is standing again in January 2027.", wiki: "https://en.wikipedia.org/wiki/Sadyr_Japarov" };
+const KASYMALIEV: Omit<Leader, 'title'> = { name: "Adylbek Kasymaliev", since: "18 December 2024", portrait: kasymaliev, portraitCredit: '', bio: "Born in 1960, he is an economist who was minister of economy and finance from 2015 to 2018. He was first deputy head of the cabinet before taking the top post.", wiki: "https://en.wikipedia.org/wiki/Adylbek_Kasymaliev" };
 
 export const politics: Politics = {
 system: 'Presidential republic',

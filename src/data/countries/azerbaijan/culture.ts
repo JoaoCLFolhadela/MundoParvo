@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Herbs, saffron rice, lamb and fruit, with Persian and Turkish links and dishes that change from region to region.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Dovga", detail: "A warm or cold soup of yoghurt, rice and fresh herbs.", image: dovga, imageCredit: 'CREDIT_dovga' },
-{ course: 'main', name: "Plov", detail: "Saffron rice served with meat, dried fruit and chestnuts, often under a golden crust.", image: plov, imageCredit: 'CREDIT_plov' },
-{ course: 'dessert', name: "Shekerbura", detail: "Half-moon pastries filled with nuts and sugar, patterned by hand for Novruz.", image: shekerbura, imageCredit: 'CREDIT_shekerbura' },
+{ course: 'starter', name: "Dovga", detail: "A warm or cold soup of yoghurt, rice and fresh herbs.", image: dovga, imageCredit: '' },
+{ course: 'main', name: "Plov", detail: "Saffron rice served with meat, dried fruit and chestnuts, often under a golden crust.", image: plov, imageCredit: '' },
+{ course: 'dessert', name: "Shekerbura", detail: "Half-moon pastries filled with nuts and sugar, patterned by hand for Novruz.", image: shekerbura, imageCredit: '' },
 ],
 drinks: [
-{ name: "Black tea", kind: "Hot drink", detail: "Served strong in pear-shaped glasses with jam, lemon or sugar lumps.", image: tea, imageCredit: 'CREDIT_tea' },
-{ name: "Sherbet", kind: "Soft drink", detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts.", image: sherbet, imageCredit: 'CREDIT_sherbet' },
-{ name: "Ayran", kind: "Soft drink", detail: "Yoghurt thinned with water and salted, often with herbs.", image: ayran, imageCredit: 'CREDIT_ayran' },
+{ name: "Black tea", kind: "Hot drink", detail: "Served strong in pear-shaped glasses with jam, lemon or sugar lumps.", image: tea, imageCredit: '' },
+{ name: "Sherbet", kind: "Soft drink", detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts.", image: sherbet, imageCredit: '' },
+{ name: "Ayran", kind: "Soft drink", detail: "Yoghurt thinned with water and salted, often with herbs.", image: ayran, imageCredit: '' },
 ],
 },
 music: [

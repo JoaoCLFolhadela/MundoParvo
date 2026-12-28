@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import kagame from './portraits/kagame.jpg';
 import nsengiyumva from './portraits/nsengiyumva.jpg';
 
-const KAGAME: Omit<Leader, 'title'> = { name: 'Paul Kagame', since: '22 April 2000', portrait: kagame, portraitCredit: 'CREDIT_kagame', bio: 'Born in 1957 and raised as a refugee in Uganda, he led the Rwandan Patriotic Front, whose victory ended the 1994 genocide. He was vice-president before becoming president, and was re-elected in July 2024 with over 99% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Paul_Kagame' };
+const KAGAME: Omit<Leader, 'title'> = { name: 'Paul Kagame', since: '22 April 2000', portrait: kagame, portraitCredit: '', bio: 'Born in 1957 and raised as a refugee in Uganda, he led the Rwandan Patriotic Front, whose victory ended the 1994 genocide. He was vice-president before becoming president, and was re-elected in July 2024 with over 99% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Paul_Kagame' };
 
 export const politics: Politics = {
 system: 'Presidential republic',
 systemDefinition: 'The President is elected by the people, leads the state and appoints the Prime Minister and ministers. Parliament has two houses, the Chamber of Deputies and the Senate.',
 headOfState: { title: 'President', ...KAGAME },
-headOfGovernment: { title: 'Prime Minister', party: 'Not published', name: 'Justin Nsengiyumva', since: '23 July 2025', portrait: nsengiyumva, portraitCredit: 'CREDIT_nsengiyumva', bio: 'An economist, he was deputy governor of the National Bank of Rwanda before the President appointed him to head the government in July 2025.', wiki: 'https://en.wikipedia.org/wiki/Justin_Nsengiyumva' },
+headOfGovernment: { title: 'Prime Minister', party: 'Not published', name: 'Justin Nsengiyumva', since: '23 July 2025', portrait: nsengiyumva, portraitCredit: '', bio: 'An economist, he was deputy governor of the National Bank of Rwanda before the President appointed him to head the government in July 2025.', wiki: 'https://en.wikipedia.org/wiki/Justin_Nsengiyumva' },
 power: { holders: [
 { name: 'President', role: 'Leads the country', detail: 'Sets the direction of government, commands the armed forces and appoints the Prime Minister.' },
 { name: 'Rwandan Patriotic Front', role: 'Dominant party', detail: 'In power since 1994, with wide reach through the state and the economy.' },

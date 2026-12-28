@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Maya maize, beans, squash and chillies joined with Spanish meats and spices, and tortillas come with nearly every meal.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Chuchitos', detail: 'Small firm maize tamales with meat and tomato sauce, wrapped in corn husks.', image: chuchitos, imageCredit: 'CREDIT_chuchitos' },
-{ course: 'main', name: 'Pepián', detail: 'A thick stew of meat in a sauce of roasted seeds and chillies.', image: pepian, imageCredit: 'CREDIT_pepian' },
-{ course: 'dessert', name: 'Rellenitos', detail: 'Fried balls of mashed plantain filled with sweet black beans.', image: rellenitos, imageCredit: 'CREDIT_rellenitos' },
+{ course: 'starter', name: 'Chuchitos', detail: 'Small firm maize tamales with meat and tomato sauce, wrapped in corn husks.', image: chuchitos, imageCredit: '' },
+{ course: 'main', name: 'Pepián', detail: 'A thick stew of meat in a sauce of roasted seeds and chillies.', image: pepian, imageCredit: 'erwin.flores69, CC BY 2.0' },
+{ course: 'dessert', name: 'Rellenitos', detail: 'Fried balls of mashed plantain filled with sweet black beans.', image: rellenitos, imageCredit: 'David Amsler, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Rum', kind: 'Spirit', detail: 'Dark rum made from sugarcane and aged in the cool highlands.', image: rum, imageCredit: 'CREDIT_rum' },
-{ name: 'Gallo', kind: 'Beer', detail: 'The best-known lager, with a rooster on its label.', image: gallo, imageCredit: 'CREDIT_gallo' },
-{ name: 'Atol de elote', kind: 'Hot drink', detail: 'A thick, sweet drink of fresh maize.', image: atol, imageCredit: 'CREDIT_atol' },
+{ name: 'Rum', kind: 'Spirit', detail: 'Dark rum made from sugarcane and aged in the cool highlands.', image: rum, imageCredit: 'George Arriola, CC BY-SA 2.0' },
+{ name: 'Gallo', kind: 'Beer', detail: 'The best-known lager, with a rooster on its label.', image: gallo, imageCredit: 'Manuelacarvajal, CC BY-SA 4.0' },
+{ name: 'Atol de elote', kind: 'Hot drink', detail: 'A thick, sweet drink of fresh maize.', image: atol, imageCredit: 'ottmarliebert.com, CC BY-SA 2.0' },
 ],
 },
 music: [

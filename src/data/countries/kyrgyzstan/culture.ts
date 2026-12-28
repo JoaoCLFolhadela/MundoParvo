@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Herders’ food of meat, milk and dough, enriched by Uzbek, Dungan, Uyghur and Russian cooking.',
 ranking: { rank: 80, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Samsa", detail: "Flaky baked pastry filled with meat and onion, sold hot from clay ovens.", image: samsa, imageCredit: 'CREDIT_samsa' },
-{ course: "main", name: "Beshbarmak", detail: "Boiled meat shredded over flat noodles in broth, the great feast dish.", image: beshbarmak, imageCredit: 'CREDIT_beshbarmak' },
-{ course: "dessert", name: "Chak-chak", detail: "Small pieces of fried dough bound with honey and piled high.", image: chakchak, imageCredit: 'CREDIT_chakchak' },
+{ course: "starter", name: "Samsa", detail: "Flaky baked pastry filled with meat and onion, sold hot from clay ovens.", image: samsa, imageCredit: '' },
+{ course: "main", name: "Beshbarmak", detail: "Boiled meat shredded over flat noodles in broth, the great feast dish.", image: beshbarmak, imageCredit: '' },
+{ course: "dessert", name: "Chak-chak", detail: "Small pieces of fried dough bound with honey and piled high.", image: chakchak, imageCredit: '' },
 ],
 drinks: [
-{ name: "Kymyz", kind: "Fermented milk", detail: "Slightly sour, lightly alcoholic mare’s milk, fresh in summer.", image: kymyz, imageCredit: 'CREDIT_kymyz' },
-{ name: "Maksym", kind: "Soft drink", detail: "A cool, slightly fizzy drink of fermented grain.", image: maksym, imageCredit: 'CREDIT_maksym' },
-{ name: "Bozo", kind: "Grain drink", detail: "A thick, mildly alcoholic winter drink made from grain.", image: bozo, imageCredit: 'CREDIT_bozo' },
+{ name: "Kymyz", kind: "Fermented milk", detail: "Slightly sour, lightly alcoholic mare’s milk, fresh in summer.", image: kymyz, imageCredit: '' },
+{ name: "Maksym", kind: "Soft drink", detail: "A cool, slightly fizzy drink of fermented grain.", image: maksym, imageCredit: '' },
+{ name: "Bozo", kind: "Grain drink", detail: "A thick, mildly alcoholic winter drink made from grain.", image: bozo, imageCredit: '' },
 ],
 },
 music: [

@@ -14,13 +14,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { label: 'National day', value: '6 August', note: 'Independence from Spain, declared in 1825.', confidence: 'official', source: { name: 'CIA World Factbook: Bolivia', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/bl.json' } },
 { label: 'UNESCO World Heritage sites', value: '7', year: '2026', note: 'Six cultural and one natural.', confidence: 'official', source: { name: 'Wikipedia: List of World Heritage Sites in Bolivia', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Bolivia' } },
 ] }, heritage: heritage, dress: dress, gastronomy: { about: 'Built on potatoes, maize and quinoa from the Andes, with Spanish meats and bakery, and cassava and river fish in the lowlands.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
-{ course: 'starter', name: 'Salteña', detail: 'A juicy baked pastry of meat or chicken stew, eaten mid-morning.', image: saltena, imageCredit: 'CREDIT_saltena' },
-{ course: 'main', name: 'Pique macho', detail: 'A heap of beef, sausage, fries, onion and hot peppers, made to share.', image: piquemacho, imageCredit: 'CREDIT_piquemacho' },
-{ course: 'dessert', name: 'Cocadas', detail: 'Chewy sweets of grated coconut and sugar.', image: cocada, imageCredit: 'CREDIT_cocada' },
+{ course: 'starter', name: 'Salteña', detail: 'A juicy baked pastry of meat or chicken stew, eaten mid-morning.', image: saltena, imageCredit: 'EEJCC, CC BY-SA 4.0' },
+{ course: 'main', name: 'Pique macho', detail: 'A heap of beef, sausage, fries, onion and hot peppers, made to share.', image: piquemacho, imageCredit: 'fabulousfabs, CC BY 2.0' },
+{ course: 'dessert', name: 'Cocadas', detail: 'Chewy sweets of grated coconut and sugar.', image: cocada, imageCredit: 'Deparpor, CC BY-SA 3.0' },
 ], drinks: [
-{ name: 'Singani', kind: 'Spirit', detail: 'A clear grape brandy from high southern valleys, the national spirit.', image: singani, imageCredit: 'CREDIT_singani' },
-{ name: 'Chicha', kind: 'Maize beer', detail: 'A fermented maize drink, much loved in Cochabamba.', image: chicha, imageCredit: 'CREDIT_chicha' },
-{ name: 'Api', kind: 'Hot drink', detail: 'A thick, spiced purple maize drink, often taken with fried pastry.', image: api, imageCredit: 'CREDIT_api' },
+{ name: 'Singani', kind: 'Spirit', detail: 'A clear grape brandy from high southern valleys, the national spirit.', image: singani, imageCredit: 'DGFritz, CC BY-SA 3.0' },
+{ name: 'Chicha', kind: 'Maize beer', detail: 'A fermented maize drink, much loved in Cochabamba.', image: chicha, imageCredit: 'simenon simenon, CC BY-SA 2.0' },
+{ name: 'Api', kind: 'Hot drink', detail: 'A thick, spiced purple maize drink, often taken with fried pastry.', image: api, imageCredit: '' },
 ] }, music: [
 { name: 'Andean folk', detail: 'Panpipes, quena flutes and the small charango.' },
 { name: 'Morenada', detail: 'A slow, heavy dance music of the great festivals.' },

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Rice, wheat bread, lamb, yoghurt and dried fruit, with flavours shared with Persia, Central Asia and South Asia, and great care for guests.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Bolani", detail: "Thin flatbread filled with leek or potato and fried crisp, often with yoghurt.", image: bolani, imageCredit: 'CREDIT_bolani' },
-{ course: 'main', name: "Kabuli palaw", detail: "Rice with lamb, topped with sweet carrot strips and raisins; the national dish.", image: palaw, imageCredit: 'CREDIT_palaw' },
-{ course: 'dessert', name: "Firni", detail: "A cool milk pudding scented with cardamom and scattered with pistachios.", image: firni, imageCredit: 'CREDIT_firni' },
+{ course: 'starter', name: "Bolani", detail: "Thin flatbread filled with leek or potato and fried crisp, often with yoghurt.", image: bolani, imageCredit: 'Tunshi, CC BY-SA 4.0' },
+{ course: 'main', name: "Kabuli palaw", detail: "Rice with lamb, topped with sweet carrot strips and raisins; the national dish.", image: palaw, imageCredit: 'Jost Wagner, CC BY-SA 1.0' },
+{ course: 'dessert', name: "Firni", detail: "A cool milk pudding scented with cardamom and scattered with pistachios.", image: firni, imageCredit: 'Sumit Surai, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: "Green tea", kind: "Hot drink", detail: "Poured all day for family and guests, often with cardamom.", image: greentea, imageCredit: 'CREDIT_greentea' },
-{ name: "Doogh", kind: "Yoghurt drink", detail: "Salted yoghurt and water with mint, sometimes with cucumber.", image: doogh, imageCredit: 'CREDIT_doogh' },
-{ name: "Sheer chai", kind: "Hot drink", detail: "Pink milk tea made with green tea leaves, served on festive mornings.", image: sheerchai, imageCredit: 'CREDIT_sheerchai' },
+{ name: "Green tea", kind: "Hot drink", detail: "Poured all day for family and guests, often with cardamom.", image: greentea, imageCredit: 'Alessandro Martini, CC0' },
+{ name: "Doogh", kind: "Yoghurt drink", detail: "Salted yoghurt and water with mint, sometimes with cucumber.", image: doogh, imageCredit: 'Schekinov Alexey Victorovich, CC BY-SA 4.0' },
+{ name: "Sheer chai", kind: "Hot drink", detail: "Pink milk tea made with green tea leaves, served on festive mornings.", image: sheerchai, imageCredit: 'Jamee937, CC BY-SA 4.0' },
 ],
 },
 music: [
