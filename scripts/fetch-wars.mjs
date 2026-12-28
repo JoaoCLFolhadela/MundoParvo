@@ -20,10 +20,11 @@ const ISO = {
   500: 'UGA', 510: 'TZA', 540: 'AGO', 600: 'MAR', 620: 'LBY', 630: 'IRN', 640: 'TUR', 645: 'IRQ', 651: 'EGY',
   652: 'SYR', 660: 'LBN', 663: 'JOR', 666: 'ISR', 670: 'SAU', 690: 'KWT', 700: 'AFG', 710: 'CHN', 712: 'MNG',
   713: 'TWN', 731: 'PRK', 732: 'KOR', 740: 'JPN', 750: 'IND', 770: 'PAK', 800: 'THA', 811: 'KHM', 816: 'VNM',
-  840: 'PHL', 900: 'AUS', 920: 'NZL', 560: 'ZAF',
+  840: 'PHL', 900: 'AUS', 920: 'NZL', 560: 'ZAF', 344: 'HRV', 346: 'BIH', 352: 'CYP', 483: 'TCD', 490: 'COD',
+  520: 'SOM', 694: 'QAT', 696: 'ARE', 698: 'OMN', 812: 'LAO',
 };
 /** Gone, and not folded into a country of today */
-const DEFUNCT = new Set([240, 245, 267, 269, 271, 273, 275, 280, 265, 300, 315, 327, 329, 332, 335, 337, 730, 815, 817]);
+const DEFUNCT = new Set([240, 245, 267, 269, 271, 273, 275, 280, 265, 300, 315, 327, 329, 332, 335, 337, 678, 730, 815, 817]);
 
 /** A CSV line into its fields; war names are quoted when they hold commas. */
 const fields = (line) => [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, ''));
