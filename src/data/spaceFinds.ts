@@ -21,7 +21,8 @@ export const THING_IDS = [
 export const STEP_IDS = ['gravity', 'equation', 'liquid', 'stages', 'shield', 'reuse'];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
-  ...['sun', 'earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
+  ...['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'triton'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
   'iss:modules', 'iss:partners', 'iss:inside', 'perseverance:instruments', 'perseverance:journey',
   ...['hubble', 'webb', 'voyager', 'juno'].map((c) => `${c}:journey`),
 ];

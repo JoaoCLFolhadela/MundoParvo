@@ -48,6 +48,7 @@
 .sl-actions { display: flex; gap: 0.4rem; padding: 0 0.6rem 0.6rem; }
 .space-ledger .sl-actions button { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 40px; padding: 0 0.7rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--sp-line); border-radius: 4px; }
 .space-ledger .sl-actions .sl-trends { flex: 1; color: #04101f; background: var(--sp-cyan); border-color: var(--sp-cyan); }
+.space-ledger .sl-actions button:only-child { flex: 1; }
 .space-ledger .sl-actions button[aria-expanded='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 @media (max-width: 560px) { .sl-long { display: none; } }
 .sl-actions svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

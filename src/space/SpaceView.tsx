@@ -46,7 +46,8 @@ const Swallowed = lazy(() => import('./Swallowed'));
 const loadEclipse = () => import('./Eclipse');
 const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
-const LEDGERS = new Set(['sun', 'earth', 'mars']);
+const LEDGERS = new Set(['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'triton']);
 // A place added out here but not to the list would earn nothing
 if (import.meta.env.DEV) {
   const listed = new Set([...WORLD_IDS, ...THING_IDS, 'earth', 'milky-way']);
@@ -951,7 +952,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   };
   useEffect(() => {
     tapBall.current = () => {
-      if (level <= 1 && !focus.moon && LEDGERS.has(focus.planet)) setLedger(focus.planet);
+      // Up close the ball is the moon we went to; further out it is the planet
+      const id = level ? focus.planet : focus.moon ?? focus.planet;
+      if (level <= 1 && !(level && focus.moon) && LEDGERS.has(id)) setLedger(id);
       else if (level === 1) fly(focus.planet, null);
     };
   });

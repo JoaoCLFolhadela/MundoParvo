@@ -3,7 +3,7 @@ import { explorer } from '../../hooks/useExplorer';
 import { useSheetDrag } from '../../hooks/useSheetDrag';
 import { Blocks, Picture } from './Blocks';
 import { Score } from './Life';
-import { PlanetWindow } from './PlanetWindow';
+import { PlanetWindow, hasViews } from './PlanetWindow';
 import { FIGURES, TILES, rankOf } from './planets';
 import { CONTENDERS } from './habitability';
 import { RankLaurel } from '../../components/RankLaurel';
@@ -22,18 +22,21 @@ const TABS: { id: TabId; label: string; icon: string }[] = [
 ];
 
 /** What you would weigh, and how old you would be, over there */
-function You({ id }: { id: string }) {
+function You({ id, gravity }: { id: string; gravity?: number }) {
   const [kg, setKg] = useState('70');
   const [age, setAge] = useState('30');
-  const f = FIGURES.find((p) => p.id === id)!;
+  // A moon has no year of its own round the Sun to count an age by
+  const f = FIGURES.find((p) => p.id === id);
   const earth = FIGURES.find((p) => p.id === 'earth')!;
   const round = (v: number) => (Number.isFinite(v) && v > 0 ? Number(v.toFixed(v < 10 ? 1 : 0)).toLocaleString('en-GB') : '–');
   return (
     <div className="sl-you">
       <label>Your weight <span><input inputMode="numeric" value={kg} onChange={(e) => setKg(e.target.value)} /> kg</span></label>
-      <p>feels like <b>{round(Number(kg) * f.gravity)} kg</b></p>
-      <label>Your age <span><input inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} /> years</span></label>
-      <p>is <b>{round((Number(age) * earth.year) / f.year)} years</b> there</p>
+      <p>feels like <b>{round(Number(kg) * (f?.gravity ?? gravity!))} kg</b></p>
+      {f && <>
+        <label>Your age <span><input inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} /> years</span></label>
+        <p>is <b>{round((Number(age) * earth.year) / f.year)} years</b> there</p>
+      </>}
     </div>
   );
 }
@@ -100,10 +103,12 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
               <p>{world.line}</p>
             </header>
             <div className="sl-actions">
-              <button className="sl-trends" onClick={() => setTrends(true)}>
-                <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
-                {FIGURES.some((p) => p.id === world.id) ? <>Trends &amp; <span className="sl-long">planet </span>ranks</> : 'Trends'}
-              </button>
+              {hasViews(world) && (
+                <button className="sl-trends" onClick={() => setTrends(true)}>
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M3 20h18M4 16l5-6 4 3 7-8" /></svg>
+                  {FIGURES.some((p) => p.id === world.id) ? <>Trends &amp; <span className="sl-long">planet </span>ranks</> : 'Trends'}
+                </button>
+              )}
               <button aria-expanded={factOpen} onClick={() => setFactOpen(!factOpen)}>
                 <svg viewBox="0 0 24 24" aria-hidden><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4zM6 4a2 2 0 0 0-2 2v2h2M10 9h6M10 13h6" /></svg>
                 Fact of the day
@@ -134,7 +139,7 @@ export default function WorldLedger({ id, onClose }: { id: string; onClose: () =
                     <section className="sl-block">
                       <h3>Living there</h3>
                       {/* Weight and age over there: on the Earth they are only your own */}
-                      {world.id !== 'earth' && <You id={world.id} />}
+                      {world.id !== 'earth' && <You id={world.id} gravity={world.gravity} />}
                       <p className="sl-small">{world.unprotected}</p>
                     </section>
                   )}
