@@ -455,7 +455,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       ) : (
         <>
           <span>{current.ends?.[0] ?? formatValue(scale.min, unit, true, money)}</span>
-          <div className="ramp">{rampOf(layer).map((c, i) => <i key={c} style={{ background: c }} title={`up to ${formatValue(scale.breaks[i], unit, false, money)}`} />)}</div>
+          <div className="ramp smooth" style={{ background: `linear-gradient(90deg, ${rampOf(layer).join(', ')})` }} />
           <span>{current.ends?.[1] ?? formatValue(scale.max, unit, true, money)}</span>
         </>
       )}

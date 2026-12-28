@@ -830,6 +830,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .mode-legend { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--parchment-dark); padding: 0 0.2rem; }
 .mode-legend .ramp { display: flex; gap: 2px; }
 .mode-legend .ramp i { width: 22px; height: 10px; }
+.mode-legend .ramp.smooth { width: 110px; height: 10px; border: 1px solid rgba(58, 42, 20, 0.45); }
 .mode-legend .no-data { margin-left: 0.5rem; display: flex; align-items: center; gap: 0.3rem; font-style: italic; }
 .mode-legend .no-data i { width: 10px; height: 10px; display: inline-block; }
 
