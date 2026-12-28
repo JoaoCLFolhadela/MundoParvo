@@ -115,6 +115,192 @@
       "value": 25020000,
       "name": "Tourism Malaysia, visitor performance, January to December 2024",
       "url": "https://data.tourism.gov.my/frontend/pdf/Infographic_visitor_performance_to_malaysia_jan-dec_2024.pdf"
+    },
+    "ESP": {
+      "year": 2025,
+      "value": 96800000,
+      "name": "INE, Frontur 2025, via La Moncloa",
+      "url": "https://www.lamoncloa.gob.es/lang/en/gobierno/news/paginas/2026/20260203-international-tourists-spending.aspx"
+    },
+    "TUR": {
+      "year": 2025,
+      "value": 62000000,
+      "name": "Türkiye Tourism Promotion and Development Agency, via Anadolu Agency",
+      "url": "https://www.foreks.com/haber/detay/6b24361d5623134edb2de621/AA/tr/turkiye-2025-te-62-milyon-uluslararasi-turist-agirlayarak-dunya-dorduncusu-oldu-17-12-26/"
+    },
+    "GRC": {
+      "year": 2025,
+      "value": 37981100,
+      "name": "Bank of Greece, inbound travel 2025, via euro2day",
+      "url": "https://www.euro2day.gr/en/article/2339135/with-38-million-tourists-in-greece-completed-in-20"
+    },
+    "CAN": {
+      "year": 2025,
+      "value": 19800000,
+      "name": "Statistics Canada, Tourism in Canada 2025",
+      "url": "https://www150.statcan.gc.ca/pub/11-627-m/11-627-m2026027-eng.htm"
+    },
+    "THA": {
+      "year": 2025,
+      "value": 32974321,
+      "name": "Ministry of Tourism and Sports of Thailand, via Nation Thailand",
+      "url": "https://nationthailand.com/news/40060860"
+    },
+    "USA": {
+      "year": 2025,
+      "value": 68288000,
+      "name": "US National Travel and Tourism Office, 2025 arrivals",
+      "url": "https://www.trade.gov/sites/default/files/2026-05/NTTO-Spring-Forecast-2026.pdf"
+    },
+    "MEX": {
+      "year": 2025,
+      "value": 47780000,
+      "name": "INEGI, international tourists 2025, via Mexico Daily Post",
+      "url": "https://mexicodailypost.news/2026/02/14/mexico-strengthens-its-tourism-industry-with-47-7-million-foreign-travelers-in-2025"
+    },
+    "FRA": {
+      "year": 2025,
+      "value": 102000000,
+      "name": "French government, tourism in 2025",
+      "url": "https://www.info.gouv.fr/public/index.php/actualite/tourisme-la-france-reste-la-premiere-destination-mondiale-en-2025"
+    },
+    "AUT": {
+      "year": 2025,
+      "value": 33500000,
+      "name": "Austrian Ministry of Economy, Energy and Tourism, Tourismusbericht 2025",
+      "url": "https://www.bmwet.gv.at/dam/jcr:75375688-a6bb-4b38-899f-00bd24ed2968/Tourismusbericht_2025_bf_Korr_2026%2010.pdf"
+    },
+    "NLD": {
+      "year": 2025,
+      "value": 22300000,
+      "name": "Statistics Netherlands (CBS), international guests 2025",
+      "url": "https://www.cbs.nl/en-gb/news/2026/16/fewer-overnight-stays-by-dutch-guests-more-international-visitors-in-2025"
+    },
+    "BRA": {
+      "year": 2025,
+      "value": 9287196,
+      "name": "Ministry of Tourism of Brazil, via Agência Gov",
+      "url": "https://agenciagov.ebc.com.br/noticias/202601/brasil-bate-recorde-historico-e-fecha-o-ano-com-9-2-milhoes-de-turistas-internacionais"
+    },
+    "PER": {
+      "year": 2025,
+      "value": 3400000,
+      "name": "MINCETUR, via Andina",
+      "url": "https://andina.pe/Ingles/noticia-peru-records-34-million-international-tourists-in-2025-projects-4-million-in-2026-1067778.aspx"
+    },
+    "CHL": {
+      "year": 2025,
+      "value": 6004567,
+      "name": "SERNATUR, via Marca Chile",
+      "url": "https://www.marcachile.cl/en/chile-supera-los-6-millones-de-turistas-extranjeros-en-2025-la-mayor-cifra-desde-2017/"
+    },
+    "ARG": {
+      "year": 2025,
+      "value": 5315900,
+      "name": "INDEC, international tourism 2025",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_12_26AB895A813D.pdf"
+    },
+    "MAR": {
+      "year": 2025,
+      "value": 19800000,
+      "name": "Ministry of Tourism of Morocco, via The Star",
+      "url": "https://www.thestar.com.my/news/world/2026/01/06/morocco-sees-record-198-mln-tourists-in-2025"
+    },
+    "EGY": {
+      "year": 2025,
+      "value": 19000000,
+      "name": "Ministry of Tourism and Antiquities of Egypt, via Zawya",
+      "url": "https://www.zawya.com/en/economy/north-africa/egypt-welcomes-19mln-tourists-in-2025-lw0hq086"
+    },
+    "ZAF": {
+      "year": 2025,
+      "value": 10498506,
+      "name": "Statistics South Africa, Tourism and Migration, December 2025",
+      "url": "https://www.statssa.gov.za/publications/P0350/P0350December2025.pdf"
+    },
+    "LCA": {
+      "year": 2025,
+      "value": 426676,
+      "name": "Central Statistical Office of Saint Lucia, stay-over arrivals",
+      "url": "https://stats.gov.lc/subjects/economy/tourism/total-number-of-visitor-arrivals-by-type-1992-to-2025/"
+    },
+    "BWA": {
+      "year": 2024,
+      "value": 1462552,
+      "name": "Statistics Botswana, Tourism Statistics Annual Report 2024",
+      "url": "https://www.statsbots.org.bw/sites/default/files/Tourism%20Statistics%20Annual%20Report%202024_2.pdf"
+    },
+    "MDV": {
+      "year": 2024,
+      "value": 2014577,
+      "name": "Ministry of Tourism of the Maldives, tourist arrivals",
+      "url": "https://www.tourism.gov.mv/dms/document/58007afaa22efdcddb3b42ab6776ed68.pdf"
+    },
+    "CUW": {
+      "year": 2025,
+      "value": 788427,
+      "name": "Curaçao Tourist Board, stayover arrivals 2025",
+      "url": "https://www.curacaotouristboard.com/?p=8571"
+    },
+    "ABW": {
+      "year": 2025,
+      "value": 1515102,
+      "name": "Aruba Tourism Authority, Annual Report 2025",
+      "url": "https://aruba.bynder.com/asset/2708bf31-48e4-4ec5-8c0c-3f9a1972e0c1/Annual-Report-2025.pdf"
+    },
+    "PYF": {
+      "year": 2025,
+      "value": 281227,
+      "name": "French Polynesia Statistics Institute (ISPF), tourists 2025",
+      "url": "https://www.ispf.pf/content//uploads/1517_PC_Tourisme_2025_12_9e5f74a421.pdf"
+    },
+    "HND": {
+      "year": 2024,
+      "value": 840775,
+      "name": "Honduran Institute of Tourism, arrivals by visitor type",
+      "url": "https://iht.hn/sites/default/files/2025-03/03.%20Reporte%20ingreso%20de%20visitantes%202020%20-%202024%20%28Actualizaci%C3%B3n%2019%20de%20febrero%20de%202025%29.pdf"
+    },
+    "BLZ": {
+      "year": 2024,
+      "value": 547370,
+      "name": "Belize Tourism Board, overnight arrivals",
+      "url": "https://www.belizetourismboard.org/preliminiary-2025-tourism-figures-indicate-strong-forward-momentum/"
+    },
+    "PAN": {
+      "year": 2025,
+      "value": 2330677,
+      "name": "Panama Tourism Authority, statistics report 2025",
+      "url": "https://www.atp.gob.pa/wp-content/uploads/2026/03/Informe-estadistico-enero-a-diciembre-2025.pdf"
+    },
+    "NPL": {
+      "year": 2025,
+      "value": 1158459,
+      "name": "Nepal Tourism Board, via The Himalayan Times",
+      "url": "https://thehimalayantimes.com/nepal/more-than-11-million-foreign-visitors-arrived-in-nepal-in-2025"
+    },
+    "SLB": {
+      "year": 2024,
+      "value": 25130,
+      "name": "Solomon Islands Statistics Office, Annual Visitors Bulletin 2024",
+      "url": "https://statistics.gov.sb/wp-content/uploads/2025/12/Annual-Visitors-Bulletin-2024.pdf"
+    },
+    "TUN": {
+      "year": 2024,
+      "value": 10300000,
+      "name": "UN Tourism figures, via Wikipedia: World Tourism rankings",
+      "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
+    },
+    "COL": {
+      "year": 2024,
+      "value": 6500000,
+      "name": "UN Tourism figures, via Wikipedia: World Tourism rankings",
+      "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
+    },
+    "TZA": {
+      "year": 2024,
+      "value": 2100000,
+      "name": "UN Tourism figures, via Wikipedia: World Tourism rankings",
+      "url": "https://en.wikipedia.org/wiki/World_Tourism_rankings"
     }
   }
 }
