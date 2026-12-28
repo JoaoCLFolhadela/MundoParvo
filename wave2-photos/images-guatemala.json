@@ -1,0 +1,117 @@
+[
+ {
+  "path": "dishes/chuchitos.jpg",
+  "shows": "small Guatemalan tamales in corn husks",
+  "credit": "CREDIT_chuchitos",
+  "page": "PAGE_chuchitos",
+  "wiki": "Chuchito"
+ },
+ {
+  "path": "dishes/pepian.jpg",
+  "shows": "bowl of pepian, meat stew in dark sauce",
+  "credit": "CREDIT_pepian",
+  "page": "PAGE_pepian",
+  "wiki": "Pepián"
+ },
+ {
+  "path": "dishes/rellenitos.jpg",
+  "shows": "fried plantain balls filled with beans",
+  "credit": "CREDIT_rellenitos",
+  "page": "PAGE_rellenitos",
+  "wiki": "Rellenitos de plátano"
+ },
+ {
+  "path": "drinks/rum.jpg",
+  "shows": "bottle or glass of Guatemalan dark rum (Ron Zacapa)",
+  "credit": "CREDIT_rum",
+  "page": "PAGE_rum",
+  "wiki": "Ron Zacapa Centenario"
+ },
+ {
+  "path": "drinks/gallo.jpg",
+  "shows": "Gallo beer bottle",
+  "credit": "CREDIT_gallo",
+  "page": "PAGE_gallo",
+  "wiki": "Gallo (beer)"
+ },
+ {
+  "path": "drinks/atol.jpg",
+  "shows": "cup of atol de elote",
+  "credit": "CREDIT_atol",
+  "page": "PAGE_atol",
+  "wiki": "Atole"
+ },
+ {
+  "path": "dress/huipil.jpg",
+  "shows": "Maya woman's woven huipil and wrap skirt",
+  "credit": "CREDIT_huipil",
+  "page": "PAGE_huipil",
+  "wiki": "Huipil"
+ },
+ {
+  "path": "dress/todossantos.jpg",
+  "shows": "men of Todos Santos Cuchumatan in red striped trousers",
+  "credit": "CREDIT_todossantos",
+  "page": "PAGE_todossantos",
+  "wiki": "Todos Santos Cuchumatán"
+ },
+ {
+  "path": "dress/tocoyal.jpg",
+  "shows": "woman of Santiago Atitlan wearing the halo-like tocoyal",
+  "credit": "CREDIT_tocoyal",
+  "page": "PAGE_tocoyal",
+  "wiki": "Santiago Atitlán"
+ },
+ {
+  "path": "heritage/tikal.jpg",
+  "shows": "a Tikal temple pyramid",
+  "credit": "CREDIT_tikal",
+  "page": "PAGE_tikal",
+  "file": "File:Tikal Temple II, 2022 02.jpg"
+ },
+ {
+  "path": "heritage/antigua.jpg",
+  "shows": "Antigua street, arch or church with volcano",
+  "credit": "CREDIT_antigua",
+  "page": "PAGE_antigua",
+  "file": "File:Guatemala 176.jpg",
+  "wiki": "Antigua Guatemala"
+ },
+ {
+  "path": "heritage/quirigua.jpg",
+  "shows": "a tall carved stela at Quirigua",
+  "credit": "CREDIT_quirigua",
+  "page": "PAGE_quirigua",
+  "file": "File:Quirigua (17) sm (4289309735).jpg"
+ },
+ {
+  "path": "heritage/takalik.jpg",
+  "shows": "sculpture or mound at Tak'alik Ab'aj",
+  "credit": "CREDIT_takalik",
+  "page": "PAGE_takalik",
+  "file": "File:Potbelly 6.jpg",
+  "wiki": "Takalik Abaj"
+ },
+ {
+  "path": "heritage/yaxha.jpg",
+  "shows": "Yaxha pyramid above forest",
+  "credit": "CREDIT_yaxha",
+  "page": "PAGE_yaxha",
+  "wiki": "Yaxha"
+ },
+ {
+  "path": "heritage/atitlan.jpg",
+  "shows": "Lake Atitlan with volcanoes",
+  "credit": "CREDIT_atitlan",
+  "page": "PAGE_atitlan",
+  "wiki": "Lake Atitlán"
+ },
+ {
+  "path": "portraits/arevalo.jpg",
+  "shows": "official portrait of Bernardo Arévalo",
+  "credit": "CREDIT_arevalo",
+  "page": "PAGE_arevalo",
+  "file": "File:Retrato oficial de Presidente Bernardo Arévalo (cropped).jpg",
+  "wiki": "Bernardo Arévalo"
+ }
+]

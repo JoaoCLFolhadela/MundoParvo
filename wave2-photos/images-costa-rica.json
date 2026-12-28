@@ -1,0 +1,115 @@
+[
+ {
+  "path": "dishes/patacones.jpg",
+  "wiki": "Patacón",
+  "shows": "fried green plantain rounds",
+  "credit": "CREDIT_patacones",
+  "page": "PAGE_patacones"
+ },
+ {
+  "path": "dishes/casado.jpg",
+  "wiki": "Casado",
+  "shows": "a Costa Rican casado plate",
+  "credit": "CREDIT_casado",
+  "page": "PAGE_casado"
+ },
+ {
+  "path": "dishes/tresleches.jpg",
+  "wiki": "Tres leches cake",
+  "shows": "a slice of tres leches",
+  "credit": "CREDIT_tresleches",
+  "page": "PAGE_tresleches"
+ },
+ {
+  "path": "drinks/cafe.jpg",
+  "wiki": "Coffee production in Costa Rica",
+  "shows": "coffee brewed through a cloth chorreador, or coffee",
+  "credit": "CREDIT_cafe",
+  "page": "PAGE_cafe"
+ },
+ {
+  "path": "drinks/aguadulce.jpg",
+  "wiki": "Aguapanela",
+  "shows": "hot cane-sugar drink, or a block of tapa de dulce",
+  "credit": "CREDIT_aguadulce",
+  "page": "PAGE_aguadulce"
+ },
+ {
+  "path": "drinks/guaro.jpg",
+  "wiki": "Guaro",
+  "shows": "cane spirit in a glass, no person",
+  "credit": "CREDIT_guaro",
+  "page": "PAGE_guaro"
+ },
+ {
+  "path": "dress/campesina.jpg",
+  "wiki": "Culture of Costa Rica",
+  "shows": "woman's white blouse and bright ruffled skirt",
+  "credit": "CREDIT_campesina",
+  "page": "PAGE_campesina"
+ },
+ {
+  "path": "dress/campesino.jpg",
+  "wiki": "Sabanero",
+  "shows": "a Guanacaste cowboy or man's white shirt, red sash and straw hat",
+  "credit": "CREDIT_campesino",
+  "page": "PAGE_campesino"
+ },
+ {
+  "path": "dress/limon.jpg",
+  "wiki": "Limón",
+  "shows": "Afro-Caribbean carnival costume of Limón",
+  "credit": "CREDIT_limon",
+  "page": "PAGE_limon"
+ },
+ {
+  "path": "heritage/amistad.jpg",
+  "wiki": "La Amistad International Park",
+  "shows": "rainforest mountains",
+  "credit": "CREDIT_amistad",
+  "page": "PAGE_amistad"
+ },
+ {
+  "path": "heritage/cocos.jpg",
+  "wiki": "Cocos Island",
+  "shows": "the island coast",
+  "credit": "CREDIT_cocos",
+  "page": "PAGE_cocos"
+ },
+ {
+  "path": "heritage/guanacaste.jpg",
+  "wiki": "Area de Conservación Guanacaste World Heritage Site",
+  "shows": "dry forest and volcano",
+  "credit": "CREDIT_guanacaste",
+  "page": "PAGE_guanacaste"
+ },
+ {
+  "path": "heritage/spheres.jpg",
+  "wiki": "Stone spheres of Costa Rica",
+  "shows": "a large stone sphere",
+  "credit": "CREDIT_spheres",
+  "page": "PAGE_spheres"
+ },
+ {
+  "path": "heritage/corcovado.jpg",
+  "wiki": "Corcovado National Park",
+  "shows": "beach and rainforest",
+  "credit": "CREDIT_corcovado",
+  "page": "PAGE_corcovado"
+ },
+ {
+  "path": "heritage/teatro.jpg",
+  "wiki": "National Theatre of Costa Rica",
+  "shows": "the theatre front",
+  "credit": "CREDIT_teatro",
+  "page": "PAGE_teatro"
+ },
+ {
+  "path": "portraits/fernandez.jpg",
+  "wiki": "Laura Fernández",
+  "file": "File:Laura Fernández March 2026.jpg",
+  "shows": "Laura Fernández",
+  "credit": "CREDIT_fernandez",
+  "page": "PAGE_fernandez"
+ }
+]
