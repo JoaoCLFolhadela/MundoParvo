@@ -36,7 +36,11 @@
 .space-btn[aria-pressed='true'] { background: #0f2a4d; border-color: var(--sp-cyan); }
 .space-btn[aria-pressed='true'] i { opacity: 1; }
 .space-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.space-home { position: absolute; left: 16px; top: 16px; }
+/* A square with the flat map in it */
+.space-home { position: absolute; left: 16px; top: 16px; justify-content: center; width: 44px; padding: 0; }
+.space-home svg { width: 34px; height: auto; stroke-width: 0.8; }
+.space-home .sea { fill: #0f2a4d; }
+.space-home .land { fill: var(--sp-cyan); stroke: none; }
 .space-toggles { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 0.6rem; }
 
 /* Where we are, with a step further in or out on either side */
