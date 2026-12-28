@@ -200,6 +200,14 @@ for (let i = 0; i < land.length; i++) {
   const top = (268 / 3840) * width;
   const known = new Map();
   ZONES.forEach((colours, z) => colours.forEach((c) => known.set((c[0] << 16) | (c[1] << 8) | c[2], z + 1)));
+  // Commons' renderer can be a shade off the legend (75,80,179 for 75,80,180), so allow that much
+  for (const [z, colours] of ZONES.entries()) for (const [r, g, b] of colours) {
+    for (let dr = -2; dr <= 2; dr++) for (let dg = -2; dg <= 2; dg++) for (let db = -2; db <= 2; db++) {
+      const [x, y, w] = [r + dr, g + dg, b + db];
+      const key = (x << 16) | (y << 8) | w;
+      if (x >= 0 && y >= 0 && w >= 0 && x < 256 && y < 256 && w < 256 && !known.has(key)) known.set(key, z + 1);
+    }
+  }
   const zoneAt = (x, y) => {
     const i = (y * width + x) * 3;
     return known.get((rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2]) ?? 0;
@@ -218,6 +226,10 @@ for (let i = 0; i < land.length; i++) {
   for (const [i, lon, lat] of places) {
     pixels[i] = near(Math.min(width - 13, Math.floor(left + ((lon + 180) / 360) * span)), Math.floor(top + ((90 - lat) / 180) * (span / 2)));
   }
+  // A colour the list misses leaves a hole in the map: stop rather than ship it (small far islands are not in the picture)
+  const bare = places.filter(([i]) => !pixels[i]).length;
+  console.log(`climate: ${bare} of ${places.length} land pixels without a zone`);
+  if (bare > places.length / 500) throw new Error('climate: too much land without a zone, check the colours in ZONES');
   // The most common of four, for the half-size base
   save('climate', pixels, COLOURS, (four) => four.sort((a, b) => four.filter((v) => v === b).length - four.filter((v) => v === a).length)[0]);
 }
