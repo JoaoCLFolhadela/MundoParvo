@@ -24,7 +24,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 
 ## Spacecraft up close
 
-`Station.tsx` is the shared view: a 3D model in the sky (`issViewer.ts`, `flyIn.ts`) with its ledger beside it, on phones behind a button. The ISS (`IssStation.tsx`) and, from `CraftStation.tsx`, Hubble, Webb, Voyager 1, Juno and Cassini (a short ledger each: overview and Journey) use it; their ids are in `stations.ts`, and pressing one opens it. Their models are NASA's, slimmed by `scripts/slim-craft.sh` into `public/space/` and fetched only when visited (`craftModel.ts`). Webb is a probe of the Earth, seen with the Moon, always on the side away from the Sun.
+`Station.tsx` is the shared view: a 3D model in the sky (`issViewer.ts`, `flyIn.ts`) with its ledger beside it, on phones behind a button. The ISS (`IssStation.tsx`) and, from `CraftStation.tsx`, Hubble, Webb, Voyager 1, Juno, Cassini, Apollo 11's lander, the Mars Reconnaissance Orbiter and Parker (a short ledger each: overview and Journey) use it; their ids are in `stations.ts`, and pressing one opens it. Their models are NASA's, slimmed by `scripts/slim-craft.sh` into `public/space/` and fetched only when visited (`craftModel.ts`). Webb is a probe of the Earth, seen with the Moon, always on the side away from the Sun.
 
 ## Perseverance (`src/space/rover/`)
 
