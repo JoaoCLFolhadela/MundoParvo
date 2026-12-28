@@ -5,6 +5,7 @@ import { ZONES_SOURCE } from '../data/timezones';
 import { loadReligion, type ReligionData } from '../data/religion';
 import { isSociety, societySnapshot } from '../data/society';
 import { isTrivia, triviaSnapshot } from '../data/trivia';
+import { CLIMATE_SOURCE, RELIEF_SOURCE } from '../data/climate';
 import { LAYER_CATEGORIES, MAP_MODES, STARS_SOURCES, type LayerCategoryId, type MapMode } from '../data/mapModes';
 import { LANDMARK_LAYERS } from '../data/landmarks';
 import { sourceTitle } from '../data/sourceTitle';
@@ -81,6 +82,8 @@ export function AppSources() {
   const sourceOf = (id: MapMode['id']): Source | undefined => {
     if (id === 'political') return NATURAL_EARTH;
     if (id === 'zones') return ZONES_SOURCE;
+    if (id === 'climate') return CLIMATE_SOURCE;
+    if (id === 'relief') return RELIEF_SOURCE;
     if (id === 'density') return { ...DENSITY_SOURCE, name: `${DENSITY_SOURCE.name}, CC BY 4.0` };
     if (id === 'night') return NIGHT_SOURCE;
     if (id === 'religion') return religion?.source;

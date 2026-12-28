@@ -35,6 +35,9 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
 
 /** Layers of a kind, folded under one row of their category's list. */
 export const LAYER_GROUPS = {
+  transport: { label: 'Transport', icon: 'signpost' },
+  companies: { label: 'Companies', icon: 'tower' },
+  wealth: { label: 'Wealth', icon: 'chest' },
   food: { label: 'Food', icon: 'cloche' },
   drinks: { label: 'Drinks', icon: 'glasses' },
 } satisfies Record<string, { label: string; icon: LayerIconId }>;
@@ -48,7 +51,7 @@ export interface MapMode {
    * 'powerMix' colours each country by its main power source and 'reactors' marks nuclear sites (see energy.ts);
    * 'zones' lays the world's time zone bands over the map (see timezones.ts); 'stars' is a picture of where the night sky is good; society maps paint one group per country (society.ts).
    */
-  id: 'political' | 'density' | 'night' | 'religion' | 'powerMix' | 'reactors' | 'zones' | 'stars' | IndicatorKey | TriviaKey | SocietyKey;
+  id: 'political' | 'density' | 'night' | 'religion' | 'powerMix' | 'reactors' | 'zones' | 'stars' | 'climate' | 'relief' | IndicatorKey | TriviaKey | SocietyKey;
   label: string;
   category: LayerCategoryId;
   /** The fold it sits in, within its category (LAYER_GROUPS) */
@@ -59,12 +62,17 @@ export interface MapMode {
   ramp?: string[];
   /** Words for the legend's two ends, where the bare numbers would read backwards */
   ends?: [string, string];
+  /** Zero sits in the middle of the ramp: negatives run down one half, positives up the other */
+  diverging?: boolean;
 }
 
 export const MAP_MODES: MapMode[] = [
   { id: 'political', label: 'Political', category: 'land', icon: 'banner' },
   { id: 'forest', label: 'Forest cover', category: 'land', icon: 'tree', ramp: ['#efe8c8', '#d9dcae', '#b9c78f', '#93ad70', '#6c9055', '#46703e', '#27502b'] },
   { id: 'rain', label: 'Rainfall', category: 'land', icon: 'rain', ramp: ['#f2e8c9', '#d9dcc8', '#b6c9cb', '#8eaec2', '#6690b0', '#3f6e96', '#21486d'] },
+  { id: 'elevation', label: 'Mean elevation', category: 'land', icon: 'summit', ramp: ['#e9ecd0', '#d8d6a6', '#c9b97c', '#b4945a', '#956f42', '#704f30', '#4a3320'] },
+  { id: 'relief', label: 'Terrain and rivers', category: 'land', icon: 'hills' },
+  { id: 'climate', label: 'Climate zones', category: 'land', icon: 'thermometer' },
   { id: 'zones', label: 'Time zones', category: 'land', icon: 'meridians' },
 
   { id: 'population', label: 'Population', category: 'people', icon: 'crowd' },
@@ -86,7 +94,8 @@ export const MAP_MODES: MapMode[] = [
   { id: 'deathPenalty', label: 'Death penalty', category: 'people', icon: 'gavel' },
 
   { id: 'gdp', label: 'GDP', category: 'economy', icon: 'sack' },
-  { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth' },
+  // Shrinking in red, growing in green, parchment at zero
+  { id: 'gdpGrowth', label: 'Growth', category: 'economy', icon: 'growth', ramp: ['#7a2a1a', '#a8553a', '#cf9a76', '#efe3c4', '#b9c78f', '#6c9055', '#27502b'], diverging: true },
   { id: 'unemployment', label: 'Unemployment', category: 'economy', icon: 'idle' },
   { id: 'inflation', label: 'Inflation', category: 'economy', icon: 'balloon' },
   { id: 'debt', label: 'Public debt', category: 'economy', icon: 'flyingMoney' },
@@ -96,6 +105,14 @@ export const MAP_MODES: MapMode[] = [
   { id: 'housePrices', label: 'House price rise', category: 'economy', icon: 'house' },
   { id: 'hours', label: 'Hours worked', category: 'economy', icon: 'anvil' },
   { id: 'tourists', label: 'Tourists', category: 'economy', icon: 'suitcase' },
+  { id: 'tourismRevenue', label: 'Tourism revenue', category: 'economy', icon: 'till' },
+  { id: 'unicorns', label: 'Unicorns', category: 'economy', group: 'companies', icon: 'unicorn' },
+  { id: 'bigCompanies', label: 'Worth over $10 bn', category: 'economy', group: 'companies', icon: 'tower' },
+  { id: 'motorways', label: 'Motorways', category: 'economy', group: 'transport', icon: 'road' },
+  { id: 'rail', label: 'Railways', category: 'economy', group: 'transport', icon: 'track' },
+
+  { id: 'wealthMedian', label: 'Median wealth', category: 'economy', group: 'wealth', icon: 'chest' },
+  { id: 'wealthMean', label: 'Mean wealth', category: 'economy', group: 'wealth', icon: 'chest' },
 
   { id: 'religion', label: 'Religion', category: 'faith' },
   { id: 'religiousFreedom', label: 'Religious freedom', category: 'faith', icon: 'dove' },
@@ -110,9 +127,13 @@ export const MAP_MODES: MapMode[] = [
 
   { id: 'military', label: 'Military spending', category: 'military', icon: 'cannon' },
 
+  { id: 'wars', label: 'Wars', category: 'military', icon: 'helmet' },
+  { id: 'nuclearTests', label: 'Nuclear tests', category: 'military', icon: 'blast' },
+
   { id: 'stars', label: 'Stargazing', category: 'science', icon: 'stars' },
   { id: 'nobel', icon: 'medallion', label: 'Nobel prizes', category: 'science' },
 
+  { id: 'language', label: 'Main language', category: 'culture', icon: 'speech' },
   { id: 'olympics', icon: 'podium', label: 'Olympic medals', category: 'culture' },
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
 
@@ -122,6 +143,7 @@ export const MAP_MODES: MapMode[] = [
   { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo', group: 'drinks' },
   { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo', group: 'drinks' },
   { id: 'spirits', icon: 'bottle', label: 'Spirits drunk', category: 'parvo', group: 'drinks' },
+  { id: 'alcohol', icon: 'barrel', label: 'Alcohol drunk', category: 'parvo', group: 'drinks' },
   { id: 'coffee', icon: 'cup', label: 'Coffee drunk', category: 'parvo', group: 'drinks' },
   { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo', group: 'drinks' },
   { id: 'milk', icon: 'churn', label: 'Milk and dairy', category: 'parvo', group: 'food' },
@@ -133,7 +155,7 @@ export const MAP_MODES: MapMode[] = [
 ];
 
 /** Modes that draw their own legend instead of the indicator ramp. */
-export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'night', 'religion', 'powerMix', 'reactors', 'zones', 'stars', 'samesex', 'deathPenalty', 'religiousFreedom']);
+export const CUSTOM_MODES = new Set<MapMode['id']>(['political', 'density', 'night', 'religion', 'powerMix', 'reactors', 'zones', 'stars', 'samesex', 'deathPenalty', 'religiousFreedom', 'language', 'climate', 'relief']);
 
 export const modeIcon = (m: MapMode): LayerIconId =>
   m.icon ?? LAYER_CATEGORIES.find((c) => c.id === m.category)!.icon;
@@ -200,6 +222,14 @@ function placer(sorted: number[]) {
   };
 }
 
+/** A scale with zero at its middle, each side placed as `placer` places it, counting from zero. */
+function aroundZero(sorted: number[]) {
+  const side = (values: number[]) => (values.length ? placer([0, ...values].sort((a, b) => a - b)) : () => 0);
+  const up = side(sorted.filter((v) => v > 0));
+  const down = side(sorted.filter((v) => v < 0).map((v) => -v));
+  return (v: number) => 0.5 + (v < 0 ? -down(-v) : up(v)) / 2;
+}
+
 /** A smooth colour scale over every real country's latest value. Zeros on curiosity layers are "none", outside the scale. */
 export function choropleth(data: IndicatorData, key: string): Choropleth | null {
   const ind = layerIndicator(data, key);
@@ -218,9 +248,10 @@ export function choropleth(data: IndicatorData, key: string): Choropleth | null 
   if (!vals.length) return null;
   const sorted = vals.map((v) => v[1]).sort((a, b) => a - b);
   const ramp = rampOf(key);
-  const place = placer(sorted);
+  const diverging = MAP_MODES.find((m) => m.id === mode)?.diverging;
+  const place = diverging ? aroundZero(sorted) : placer(sorted);
   for (const [iso, v] of vals) colour[iso] = along(ramp, place(v));
-  return { colour, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && TRIVIA[mode as TriviaKey].absentIsNone };
+  return { colour, min: sorted[0], max: sorted[sorted.length - 1], none: trivia && (TRIVIA[mode as TriviaKey].absentIsNone || Object.values(colour).includes(NONE)) };
 }
 
 /** Latest value + world rank (ties share a rank), for the hover glance card. */

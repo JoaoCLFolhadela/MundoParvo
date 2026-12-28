@@ -50,6 +50,10 @@ projection. The named belts on top of it (Blue Banana, Taiheiyō Belt...) live i
 `npm run night` draws `public/night/` (the "Night lights" layer in God mode and on the globe in space) from NASA's
 Black Marble 2016 picture. It takes a bigger original as an argument (`npm run night -- BlackMarble_2016_3km.jpg`).
 
+`npm run land` draws `public/climate/` (Köppen–Geiger zones, Beck et al. 2023) and `public/relief/` (heights from
+AWS Terrain Tiles, with finer tiles for close up and Natural Earth rivers and lakes as lines in `water.json`). It
+downloads about 240 MB into `.cache/` the first time.
+
 `npm run stars` draws `public/stars/sky.png`, the Stargazing layer: ten years of night cloud from ERA5
 (contains modified Copernicus Climate Change Service information, about 7 GB read, only the average kept in
 `.cache/`) combined with sky glow worked out from NASA's Black Marble 2016 lights.

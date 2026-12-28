@@ -169,6 +169,13 @@ const ICONS = {
       </g>
     </>
   ),
+  // A crested helmet
+  helmet: (
+    <>
+      <path d="M4.6 21.4v-8.2c0-4.6 3.200-7.6 7.400-7.6s7.400 3 7.4 7.6v8.2h-4.8v-5.8l2-2.400h-3.2v8.200h-2.8v-8.2H7.4l2 2.400v5.8z" />
+      <path d="M6.4 6.4C8 3.4 10.2 2 13 2c3.6 0 6.8 2.400 8.2 6.200-2.6-2.400-5.400-3.600-8.4-3.600-2.400 0-4.6.6-6.4 1.8z" />
+    </>
+  ),
   // A thunderbolt
   energy: <path d="M14 2.2 4.6 13.6h6.2l-1.6 8.2 10.2-12.4h-6.4z" />,
   // An atom: three orbits round a nucleus
@@ -700,6 +707,107 @@ const ICONS = {
       {[undefined, 'matrix(-1 0 0 1 24 0)'].map((m) => (
         <path key={m ?? 'left'} transform={m} d="M6.200 14.4C3 13.4 1 10.2.8 5.4c1.6 1.4 2.8 1.800 4.200 1.8-.8-.7-1.200-1.5-1.3-2.4 3 .8 5 2.800 5.800 4.8H6.200z" />
       ))}
+    </>
+  ),
+  // A mountain with its snow cap, and a height mark beside it
+  summit: (
+    <>
+      <path d="M1.800 20.500 9.400 6.500l7.600 14z" />
+      <path d="m7.300 10.400 2.100 1.700 2.100-1.700" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.300" />
+      <path d="M20.200 6.200v14.300M18 8.600l2.200-2.600 2.200 2.600" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  // Two arms pointing opposite ways on a post
+  signpost: (
+    <>
+      <path d="M11 2.500h2v19h-2z" />
+      <path d="M4 4.500h12.500l3 2.700-3 2.700H4zM20 12h-12.500l-3 2.700 3 2.700H20z" />
+      <path d="M8 21h8v1.400H8z" />
+    </>
+  ),
+  // A motorway running to the horizon, its middle line broken
+  road: (
+    <>
+      <path d="M8.200 3h7.600L22 21H2z" />
+      <path d="M12 4.800v2.400M12 10v3.200M12 16v3.800" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.700" />
+    </>
+  ),
+  // Rails and sleepers running to the horizon
+  track: (
+    <>
+      <path d="M8.600 2.500 4.400 21.500M15.400 2.500l4.200 19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M7.400 5.500h9.200M6.200 10h11.600M5 15h14M3.800 20h16.400" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" />
+    </>
+  ),
+  // A unicorn's head in profile, horn first
+  unicorn: (
+    <>
+      <path d="M7 21.500c.2-4 1.400-6 3.200-7.600-1.400.8-3 1.400-4.600 1.800l-2-2.600 6.200-5 .6-3.400 2.200 2.400c4.400.4 7 3.800 7.4 8.400.2 2.400 0 4.4-.4 6z" />
+      <path d="M11.600 6.200 5.200 1.200l3.800 6.600z" />
+      <circle cx="10.600" cy="9.600" r="1" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A tall house of business with its flag and lit windows
+  tower: (
+    <>
+      <path d="M6 7h12v14.500H6zM3.500 21h17v1.600h-17z" />
+      <path d="M11.300 1.500h1.4V7h-1.4zM12.700 1.800h4.500l-1.3 1.400 1.3 1.400h-4.5z" />
+      <path d="M8.600 9.600h2v2.200h-2zM13.400 9.600h2v2.200h-2zM8.600 14h2v2.200h-2zM13.400 14h2v2.200h-2zM10.800 18h2.400v3.500h-2.4z" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A suitcase with a coin before it: money from visitors
+  till: (
+    <>
+      <path d="M5.600 6V4.400c0-.7.5-1.2 1.2-1.2h3.400c.7 0 1.2.5 1.2 1.2V6" fill="none" stroke="currentColor" strokeWidth="1.600" />
+      <path d="M1.800 6.400h13.400v12H1.800z" />
+      <circle cx="16.200" cy="15.600" r="6" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" />
+      <path d="M18.400 13.600c-2.200-1.400-4.200.2-4.2 2s2 3.4 4.200 2M12.600 14.800h3.600M12.600 16.600h3.2" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" strokeLinecap="round" />
+    </>
+  ),
+  // A barrel on end with its two hoops
+  barrel: (
+    <>
+      <path d="M6.200 2.500h11.6c2 3 2.700 6.2 2.7 9.500s-.7 6.500-2.7 9.500H6.200c-2-3-2.7-6.2-2.7-9.500s.7-6.500 2.7-9.500z" />
+      <path d="M4.400 7.400h15.200M4.400 16.600h15.200" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.500" />
+      <circle cx="12" cy="12" r="1.600" fill="var(--icon-cut, #2b1d12)" />
+    </>
+  ),
+  // A banded chest with its lock: what people own
+  chest: (
+    <>
+      <path d="M3 11V9.5C3 6.5 5.2 4.5 8 4.5h8c2.800 0 5 2 5 5V11zM3 12.500h18v8H3z" />
+      <path d="M7 5v15.500M17 5v15.500" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.200" />
+      <path d="M10.400 10h3.200v4.600h-3.200z" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
+    </>
+  ),
+  // A mushroom cloud
+  blast: (
+    <>
+      <path d="M7 11.500c-2.600 0-4.400-1.500-4.400-3.4 0-1.800 1.500-3 3.300-3 .6-1.800 2.500-3 4.600-2.600 1-.9 3.200-1 4.400.2 2-.4 3.800.6 4.200 2.3 1.600.2 2.600 1.4 2.600 3.1 0 1.9-1.800 3.400-4.400 3.400-1 .8-2.400.8-3.500.2v1.6h-3.600v-1.6c-1.100.6-2.400.5-3.200-.2z" />
+      <path d="M10.2 13.3h3.600c-.2 2.8.4 4.6 1.4 6H8.800c1-1.4 1.6-3.200 1.4-6zM3 20h18v1.800H3z" />
+    </>
+  ),
+  // Two speech bubbles
+  speech: (
+    <>
+      <path d="M2.5 3.5h13v9h-6l-4 4v-4h-3z" />
+      <path d="M17.500 8.5h4v9h-2.500v3.500l-3.500-3.500h-5v-3h7z" />
+    </>
+  ),
+  // Two hills with a river winding out between them
+  hills: (
+    <>
+      <path d="M1.500 14 8 4.500 13 12l2.800-3.500 6.700 5.500z" />
+      <path d="M12 14.500c-4 1.6 3 2.700 0 4.300-1.600.9-4 1.2-5 2.700" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" />
+    </>
+  ),
+  // A thermometer beside a little sun
+  thermometer: (
+    <>
+      <path d="M6 4.500a2.500 2.500 0 0 1 5 0v9.200a4.500 4.500 0 1 1-5 0z" />
+      <path d="M8.500 8v9" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1.400" strokeLinecap="round" />
+      <circle cx="17.500" cy="8" r="3" />
+      <path d="M17.500 2v1.6M17.500 12.400V14M22.500 8h-1.600M21 4.500l-1.1 1.100M21 11.500l-1.1-1.100" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" />
     </>
   ),
 } satisfies Record<string, React.ReactNode>;
