@@ -58,7 +58,7 @@ void main() {
   vec2 at = cap * .5 + .5;
   vec3 polar = north > 0. ? texture2D(northCap, at).rgb : texture2D(southCap, at).rgb;
   m = mix(m, polar, smoothstep(.98, .85, length(cap)) * smoothstep(.2, .5, fold));
-  vec3 warm = mix(vec3(.27, .41, .43), vec3(.86, .81, .7), m.r);
+  vec3 warm = mix(vec3(.31, .4, .44), vec3(.77, .72, .64), m.r);
   warm = mix(warm, vec3(.23, .165, .1), max(m.g * .8, m.b * .5));
   vec3 blue = mix(vec3(.03, .1, .235), vec3(.105, .33, .57), m.r);
   blue = mix(blue, vec3(.25, .62, .8), m.b * .4);

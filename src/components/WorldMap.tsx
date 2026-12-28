@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { geoGraticule, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import 'd3-transition';
@@ -8,6 +8,8 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
 import { ANTARCTICA_ID } from '../data/antarctica';
+import { colourFor, GREENLAND_ID, ICE, UNCHARTED } from '../data/mapColours';
+import { oceanNames, type OceanName } from '../data/oceans';
 import { VATICAN_ID } from '../data/vatican/id';
 
 const ITALY_ID = '380';
@@ -106,12 +108,6 @@ const zoomStep = (k: number) => 2 ** (Math.floor(Math.log2(k) * 4 + 1e-6) / 4);
 const WIDTH = 1000;
 const HEIGHT = 520;
 
-/**
- * The 10° grid, every meridian run right to the top and bottom edges (d3's own takes only every
- * fourth one that far, which leaves ragged stubs there).
- */
-const GRATICULE = geoGraticule().extent([[-180, -90], [180, 90]]).step([10, 10])();
-
 /** A picture layer: a half-size base for the whole world, then full-size tiles (see scripts/fetch-{density,night}.mjs). */
 const TILE_COLS = 8;
 const TILE_ROWS = 4;
@@ -188,18 +184,17 @@ function tilesInView(t: { x: number; y: number; k: number }, rect: { width: numb
 
 type CountryFeature = Feature<Geometry, { name: string }>;
 
-// Muted "old atlas" political colours. Each country gets a stable one from its id.
-const PALETTE = ['#b9a57a', '#a7b07f', '#c4a27f', '#9fae96', '#c9b48a', '#b49a86', '#a3a988', '#bfae95', '#9db0a2', '#c2a98e'];
-const colourFor = (id: string) => PALETTE[(Number(id) * 7 + id.length) % PALETTE.length] ?? PALETTE[0];
 /** The year of NASA's night picture (scripts/fetch-night.mjs) */
 const NIGHT_YEAR = 2016;
 /** The world with the sun down, under the night lights picture */
 const NIGHT_SEA = '#070b16';
 const NIGHT_LAND = '#151e31';
-/** Nations without a ledger yet stay blank, like unpainted land on an old chart. */
-const UNCHARTED = '#efe8da';
 /** A country that only shows its border (and a wash on hover) over a picture layer */
 const SEE_THROUGH = 'transparent';
+/** The foot of the map, where Antarctica fades into the sea (scripts/draw-shadow.mjs ends its shadow there) */
+const ICE_FADE = [476, 509];
+/** The land's shadow is drawn for the whole map: closer in than this it would only be a blur, so it fades away */
+const SHADOW_FADE = [6, 14];
 
 interface Props {
   selectedId: string | null;
@@ -940,7 +935,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, antarctica, path, graticule, outline, projection } = useMemo(() => {
+  const { features, paths, antarctica, path, projection, oceans, outline } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
@@ -954,9 +949,9 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       // Drawn as bare land: no nation, so no figure colours it. It opens its own ledger.
       antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
-      graticule: p(GRATICULE) ?? '',
-      outline: p({ type: 'Sphere' }) ?? '',
       projection,
+      oceans: oceanNames(projection),
+      outline: p({ type: 'Sphere' }) ?? '',
     };
   }, []);
 
@@ -1421,10 +1416,15 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       if (zonesMode) return DENSITY_LAND;
       if (societyMode) return societyOf(mode as SocietyKey, iso3)?.colour ?? NO_DATA;
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
-      return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id in countries ? colourFor(id) : UNCHARTED;
+      return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id === GREENLAND_ID ? ICE : id in countries ? colourFor(id) : UNCHARTED;
     }),
     [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, starsMode, societyMode],
   );
+
+  const iceColour = night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : ICE;
+  /** The picked country's own colour, where the land is painted: it is lifted off the map in it (gold on the political map) */
+  const painted = marked !== ANTARCTICA_ID && !night && !density && !starsMode && !zonesMode ? fills[selectedIndex] : undefined;
+  const recoloured = Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode;
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
@@ -1436,41 +1436,48 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
         <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
-            <radialGradient id="sea" cx="50%" cy="45%" r="70%">
-              <stop offset="0%" stopColor="#4f7378" />
-              <stop offset="100%" stopColor="#2b4448" />
-            </radialGradient>
+            <IceFade id="ice" colour={iceColour} />
+            <IceFade id="ice-line" colour="#f3d27a" />
+            <linearGradient id="picked-gold" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0" stopColor="#f6d987" />
+              <stop offset="1" stopColor="#e2b04a" />
+            </linearGradient>
           </defs>
           <g ref={viewRef} className="map-view">
-            <path d={outline} fill={night ? NIGHT_SEA : 'url(#sea)'} />
-            <path d={graticule} className="graticule" />
+            {/* The hour bands end where the world does, so there the sea does too */}
+            {zonesMode && <path d={outline} className="zones-sea" />}
+            {!night && kStep < SHADOW_FADE[1] && (
+              <image href={`${import.meta.env.BASE_URL}shadow.png`} width={WIDTH} height={HEIGHT} pointerEvents="none" opacity={Math.min(1, (SHADOW_FADE[1] - kStep) / (SHADOW_FADE[1] - SHADOW_FADE[0]))} />
+            )}
+            {!zonesMode && <OceanNames names={oceans} scale={fitScale * kStep} />}
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
-            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill={night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : UNCHARTED} />
+            <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill="url(#ice)" />
             {/* A picture of the whole land goes under the countries, so their own borders are drawn over it
                 once: a second copy of every border as one huge path made zooming lag */}
             {(density || starsMode) && <g className="under-land" fill={DENSITY_LAND} pointerEvents="none">{paths.map((d, i) => <path key={i} d={d} />)}</g>}
             {density && <PictureLayer name="density" tiles={tiles} />}
             {starsMode && <StarsLayer />}
-            <Countries features={features} paths={paths} fills={fills} recoloured={Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
+            <Countries features={features} paths={paths} fills={fills} recoloured={recoloured} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {night && <PictureLayer name="night" tiles={tiles} />}
             {nightSheet && (
               <g className={`night-sheet ${nightSheet}`} pointerEvents="none" onAnimationEnd={() => setNightSheet(null)}>
-                <rect x={-WIDTH} y={-HEIGHT} width={WIDTH * 3} height={HEIGHT * 3} fill="#0b111c" />
-                <path d={outline} fill={NIGHT_SEA} />
-                <path d={graticule} className="graticule" />
-                <path d={antarctica} className="antarctica" fill={NIGHT_LAND} />
+                <rect x={-WIDTH} y={-HEIGHT} width={WIDTH * 3} height={HEIGHT * 3} fill={NIGHT_SEA} />
+                <IceFade id="ice-night" colour={NIGHT_LAND} />
+                <path d={antarctica} className="antarctica" fill="url(#ice-night)" />
                 <path d={landPath} className="country" fill={NIGHT_LAND} />
                 <PictureLayer name="night" tiles={tiles} />
               </g>
             )}
             {zonesMode && zones && <ZonesLayer zones={zones} />}
             {density && region && <BeltBand label={beltLabels.find((l) => l.r === region)} k={kStep} pxPerUnit={fitScale * kStep * (window.devicePixelRatio || 1)} />}
-            {selectedPath && (
+            {/* Drawn under the cities so names stay readable */}
+            {selectedPath && painted && <LiftedCountry d={selectedPath} fill={recoloured ? painted : 'url(#picked-gold)'} />}
+            {selectedPath && !painted && (
               <>
-                {/* Drawn under the cities so names stay readable. Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
-                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-glow" />
-                <path d={selectedPath} fill="none" stroke="#f3d27a" pointerEvents="none" className="selected-outline" />
+                {/* Glow drawn as a wide soft stroke rather than a CSS drop-shadow, which blurred while zooming */}
+                <path d={selectedPath} fill="none" stroke={marked === ANTARCTICA_ID ? 'url(#ice-line)' : '#f3d27a'} pointerEvents="none" className="selected-glow" />
+                <path d={selectedPath} fill="none" stroke={marked === ANTARCTICA_ID ? 'url(#ice-line)' : '#f3d27a'} pointerEvents="none" className="selected-outline" />
               </>
             )}
             {wars.length > 0 && (
@@ -1546,7 +1553,6 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
                 onPick={(s) => { setSpot(null); setRoad(null); setWar(null); setPicked((q) => q && { ...q, card: false }); setCentre({ ...s, pinned: true }); }}
               />
             )}
-            <path d={outline} className="sphere-edge" />
           </g>
         </svg>
         <PaperGrain narrow={narrow} />
@@ -1665,9 +1671,8 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
         const id = String(f.id);
         const charted = id in countries;
         const selected = id === selectedId;
-        const base = fills[i];
-        const clear = base === SEE_THROUGH;
-        const fill = clear ? base : selected && (charted || recoloured) ? tint(base, 1.15, 1.5) : charted && !recoloured ? tint(base, 1, 1.35) : base;
+        const fill = fills[i];
+        const clear = fill === SEE_THROUGH;
         return (
           <path
             key={id + f.properties.name}
@@ -1676,8 +1681,70 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
             data-name={f.properties.name}
             className={`country${charted ? ' charted' : ''}${selected ? ' selected' : ''}`}
             fill={fill}
-            style={{ '--hover': clear ? 'rgba(255, 250, 235, 0.3)' : !charted && !recoloured ? '#fbf7ee' : tint(fill, recoloured ? 1.12 : 1.18, recoloured ? 1 : 1.2) } as CSSProperties}
+            style={{ '--hover': clear ? 'rgba(255, 250, 235, 0.3)' : tint(fill, recoloured || !charted ? 1.12 : 1.15, recoloured || !charted ? 1 : 1.2) } as CSSProperties}
           />
+        );
+      })}
+    </g>
+  );
+});
+
+/**
+ * A country's outline with its small bends left out, for the shadow: wide strokes along every inlet of
+ * Russia or Canada made zooming slow. A step is a small share of the country, so it never shows.
+ */
+function roughOutline(d: string) {
+  const rings = d.split('M').slice(1).map((ring) => ring.replace('Z', '').split('L').map((p) => p.split(',').map(Number)));
+  const all = rings.flat();
+  const span = (i: number) => all.reduce((m, p) => Math.max(m, p[i]), -Infinity) - all.reduce((m, p) => Math.min(m, p[i]), Infinity);
+  const step = Math.max(span(0), span(1)) / 250;
+  return rings.map((ring) => {
+    let last = ring[0];
+    const kept = ring.filter((p, i) => {
+      if (i && Math.hypot(p[0] - last[0], p[1] - last[1]) < step) return false;
+      last = p;
+      return true;
+    });
+    // An islet smaller than a step keeps its own few points
+    return `M${(kept.length > 2 ? kept : ring).map((p) => p.join(',')).join('L')}Z`;
+  }).join('');
+}
+
+/** The picked country, lifted off the map: its shadow in two wide strokes (a CSS blur is slow and smears while zooming), then the country itself */
+const LiftedCountry = memo(function LiftedCountry({ d, fill }: { d: string; fill: string }) {
+  const rough = useMemo(() => roughOutline(d), [d]);
+  return (
+    <g className="lifted" pointerEvents="none">
+      <path d={rough} className="lifted-shadow wide" />
+      <path d={rough} className="lifted-shadow" />
+      <path d={d} className="lifted-land" fill={fill} />
+    </g>
+  );
+});
+
+/** Antarctica's colour, fading out towards the foot of the map, where the sea simply goes on */
+function IceFade({ id, colour }: { id: string; colour: string }) {
+  return (
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1={ICE_FADE[0]} x2="0" y2={ICE_FADE[1]}>
+      <stop offset="0" stopColor={colour} />
+      <stop offset="1" stopColor={colour} stopOpacity="0" />
+    </linearGradient>
+  );
+}
+
+/** The oceans' names, part of the map like its coasts: they grow with the zoom, and are gone where they would be too small or too big to read */
+const OceanNames = memo(function OceanNames({ names, scale }: { names: OceanName[]; scale: number }) {
+  return (
+    <g className="ocean-names" aria-hidden>
+      {names.map(({ name, size, d }, i) => {
+        const px = size * scale;
+        const shown = Math.min(1, Math.max(0, (px - 8) / 2)) * Math.min(1, Math.max(0, (46 - px) / 10));
+        if (!shown) return null;
+        return (
+          <g key={i} opacity={shown}>
+            <path id={`ocean-${i}`} d={d} fill="none" />
+            <text fontSize={Math.min(size, 30 / scale)}><textPath href={`#ocean-${i}`} startOffset="50%">{name}</textPath></text>
+          </g>
         );
       })}
     </g>
@@ -1686,7 +1753,14 @@ const Countries = memo(function Countries({ features, paths, fills, recoloured, 
 
 /** The stargazing picture (scripts/fetch-stars.mjs), laid on the land like the density one. */
 const StarsLayer = memo(function StarsLayer() {
-  return <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" />;
+  return (
+    <>
+      {/* Its Antarctica fades into the sea like the drawn one */}
+      <IceFade id="sky-fade" colour="#fff" />
+      <mask id="sky-foot" maskUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}><rect width={WIDTH} height={HEIGHT} fill="url(#sky-fade)" /></mask>
+      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" mask="url(#sky-foot)" />
+    </>
+  );
 });
 
 /**
@@ -2179,12 +2253,16 @@ function BattleCard({ l, b, x, y, pinned, onClose }: { l: Landmark; b: NonNullab
   );
 }
 
+/** The star in a capital's seal */
+const CAPITAL_STAR = 'M0.00,-2.90L0.75,-1.03L2.76,-0.90L1.21,0.39L1.70,2.35L0.00,1.28L-1.70,2.35L-1.21,0.39L-2.76,-0.90L-0.75,-1.03Z';
+
 const Cities = memo(function Cities({ cities }: { cities: { c: City; x: number; y: number; side: LabelSide }[] }) {
   return (
     <g className="cities" pointerEvents="none">
       {cities.map(({ c, x, y, side }) => (
         <g key={c.n + c.x} style={screenSized(x, y)} className={c.c ? 'city capital' : 'city'}>
-          {c.c ? <rect x={-3} y={-3} width={6} height={6} transform="rotate(45)" /> : <circle r={2.2} />}
+          <circle r={c.c ? 3.7 : 2.2} />
+          {c.c && <path d={CAPITAL_STAR} />}
           <text x={LABEL_TEXT[side].x} y={LABEL_TEXT[side].y} textAnchor={LABEL_TEXT[side].anchor}>{c.n}</text>
         </g>
       ))}

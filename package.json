@@ -26,7 +26,8 @@
     "trends": "node scripts/fetch-trends.mjs",
     "econcentre": "node scripts/fetch-econ-centre.mjs",
     "stars": "node scripts/fetch-stars.mjs",
-    "night": "node scripts/fetch-night.mjs"
+    "night": "node scripts/fetch-night.mjs",
+    "shadow": "node scripts/draw-shadow.mjs"
   },
   "dependencies": {
     "d3-ease": "^3.0.2",
