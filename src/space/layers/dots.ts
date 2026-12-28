@@ -19,7 +19,8 @@ const VERTEX = `
 attribute vec3 p, q, colour;
 attribute vec4 orbit;   // radius, radians a second, start, fleet
 uniform vec2 half_, centre;
-uniform float radius, turn, tilt, seconds, size, only, picked;
+uniform float radius, turn, tilt, seconds, size, any;
+uniform float picked[${FLEETS.length}];   // each fleet's dot size if picked, else 0
 varying vec4 tint;
 void main() {
   float a = orbit.z + seconds * orbit.y;
@@ -27,10 +28,11 @@ void main() {
   vec3 u = vec3(o.x * cos(turn) - o.z * sin(turn), o.y, o.z * cos(turn) + o.x * sin(turn));
   vec3 s = vec3(u.x, u.y * cos(tilt) - u.z * sin(tilt), u.y * sin(tilt) + u.z * cos(tilt));
   float shade = s.z < 0. ? (dot(s.xy, s.xy) < 1. ? 0. : .5) : 1.;
-  if (only >= 0. && abs(only - orbit.w) > .5) shade *= .07;
+  float own = any > 0. ? picked[int(orbit.w + .5)] : 0.;
+  if (any > 0. && own == 0.) shade *= .07;
   tint = vec4(colour, shade);
   gl_Position = vec4((centre + s.xy * radius) / half_, 0., 1.);
-  gl_PointSize = only >= 0. && abs(only - orbit.w) < .5 ? picked : size;
+  gl_PointSize = own > 0. ? own : size;
 }`;
 const FRAGMENT = `
 precision mediump float;
@@ -135,12 +137,12 @@ export function makeDots(canvas: HTMLCanvasElement) {
     return { at, n, from };
   });
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const at = { half: u('half_'), centre: u('centre'), radius: u('radius'), turn: u('turn'), tilt: u('tilt'), seconds: u('seconds'), size: u('size'), only: u('only'), picked: u('picked'), shown: u('shown') };
+  const at = { half: u('half_'), centre: u('centre'), radius: u('radius'), turn: u('turn'), tilt: u('tilt'), seconds: u('seconds'), size: u('size'), any: u('any'), picked: u('picked[0]'), shown: u('shown') };
   let dpr = 1;
   let width = 0;
   let height = 0;
   return {
-    draw(sky: Sky, show: { sats: boolean; junk: boolean }, only: number) {
+    draw(sky: Sky, show: { sats: boolean; junk: boolean }, picks: number[]) {
       if (sky.w !== width || sky.h !== height) {
         [width, height, dpr] = [sky.w, sky.h, Math.min(2, window.devicePixelRatio || 1)];
         canvas.width = Math.round(width * dpr);
@@ -160,11 +162,11 @@ export function makeDots(canvas: HTMLCanvasElement) {
         gl.bindBuffer(gl.ARRAY_BUFFER, set.buffer);
         for (const a of attributes) gl.vertexAttribPointer(a.at, a.n, gl.FLOAT, false, 52, a.from * 4);
         gl.uniform1f(at.size, (kind === 'sats' ? 1.5 : 1.1) * dpr);
-        gl.uniform1f(at.only, kind === 'sats' ? only : -1);
+        const any = kind === 'sats' && picks.length > 0;
+        gl.uniform1f(at.any, any ? 1 : 0);
         // A handful of satellites needs big dots to be found; thousands would merge into a ball
-        const count = FLEETS[only]?.count ?? 0;
-        gl.uniform1f(at.picked, (count < 100 ? 5 : count < 1000 ? 3 : 1.9) * dpr);
-        gl.uniform1f(at.shown, sky.shown * (kind === 'sats' ? (only < 0 ? 0.8 : 0.95) : 0.55));
+        gl.uniform1fv(at.picked, FLEETS.map((f, i) => (picks.includes(i) ? (f.count < 100 ? 5 : f.count < 1000 ? 3 : 1.9) * dpr : 0)));
+        gl.uniform1f(at.shown, sky.shown * (kind === 'sats' ? (any ? 0.95 : 0.8) : 0.55));
         gl.drawArrays(gl.POINTS, 0, set.count);
       }
     },

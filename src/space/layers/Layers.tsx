@@ -60,6 +60,11 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const MONTH_MS = 1100;
 const ABOUT: Partial<Record<Id, Info>> = { sats: SATELLITES, junk: JUNK, belts: BELTS, shield: SHIELD, aurora: AURORA };
 
+/** Fades the foot of a list that goes on below */
+const fade = (l: HTMLElement | null) => {
+  l?.classList.toggle('more', l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+};
+
 interface Pin extends Info {
   layer: Id;
   /** The same as the map's pin of the same place, so it counts once */
@@ -101,7 +106,7 @@ interface Props {
 }
 
 export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
-  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({ sats: true });
+  const [on, setOn] = useState<Partial<Record<Id, boolean>>>({});
   const [chosen, setLook] = useState<Look | null>(night ? 'night' : null);
   /** Whether we have moved out from the Earth alone towards the Moon */
   const [away, setAway] = useState(false);
@@ -111,8 +116,8 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   const dock = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
-  /** The one fleet picked out, by its place in FLEETS */
-  const [only, setOnly] = useState(-1);
+  /** The fleets picked out, by their places in FLEETS; none picked shows them all */
+  const [picks, setPicks] = useState<number[]>([]);
   const [card, setCard] = useState<Info | null>(null);
   /** What the mouse is resting on, told about while it does */
   const [peek, setPeek] = useState<{ info: Info; legend: boolean } | null>(null);
@@ -127,9 +132,9 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   const linesAt = useRef<HTMLCanvasElement>(null);
   const pins = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const live = useRef({ on, only, look: chosen, open: false });
+  const live = useRef({ on, picks, look: chosen, open: false });
   useEffect(() => {
-    live.current = { on, only, look: chosen, open: !!card && !busy };
+    live.current = { on, picks, look: chosen, open: !!card && !busy };
   });
   useEffect(() => () => window.clearTimeout(hold.current.timer), []);
 
@@ -180,7 +185,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       return [s.fit, s.far];
     },
     draw(look) {
-      const { on, only } = live.current;
+      const { on, picks } = live.current;
       const { w, h, shown, close } = look;
       setAway(close < 0.5);
       const s = state.current;
@@ -200,7 +205,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
       const wanted = shown > 0 && !!(on.sats || on.junk);
       if (wanted && s.dots === undefined) s.dots = makeDots(dotsAt.current!);
       dotsAt.current!.style.visibility = wanted ? 'visible' : 'hidden';
-      if (wanted) s.dots?.draw(look, { sats: !!on.sats, junk: !!on.junk }, only);
+      if (wanted) s.dots?.draw(look, { sats: !!on.sats, junk: !!on.junk }, picks);
 
       // Pins on the ground, gone once the Earth is too small to hold them
       const room = shown * close * Math.min(1, Math.max(0, (look.radius - 55) / 30));
@@ -268,7 +273,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
   const toggle = (id: Id) => {
     const next = !on[id];
     setOn({ ...on, [id]: next });
-    if (id === 'sats') setOnly(-1);
+    if (id === 'sats') setPicks([]);
     // Those that are also layers of the map count once for both
     if (next) explorer.recordLayer(id === 'spaceports' ? 'pins:spaceport' : id === 'telescopes' ? 'pins:telescope' : `space:${id}`);
   };
@@ -288,7 +293,7 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
     if (id === 'night') explorer.recordLayer('night');
   };
   const pickFleet = (i: number) => {
-    setOnly(only === i ? -1 : i);
+    setPicks(picks.includes(i) ? picks.filter((p) => p !== i) : [...picks, i]);
     setCard(null);
   };
   /**
@@ -354,11 +359,15 @@ export function Layers({ ref, atEarth, arrived, night, busy, onOpen }: Props) {
         {atEarth && on.sats && (
           <div className="space-key" role="group" aria-label="Whose satellites" {...legend.box}>
             {legend.grip}
-            <h3>Whose satellites{legend.toggle}</h3>
+            <h3>
+              Whose satellites
+              {picks.length > 0 && !legend.min && <button className="space-all" onClick={() => setPicks([])}>Show all</button>}
+              {legend.toggle}
+            </h3>
             {!legend.min && (
-              <div className="space-fleets">
+              <div className="space-fleets" ref={fade} onScroll={(e) => fade(e.currentTarget)}>
                 {FLEETS.map((f, i) => (
-                  <button key={f.id} aria-pressed={only === i} {...read(f, () => pickFleet(i), true)}>
+                  <button key={f.id} aria-pressed={picks.includes(i)} {...read(f, () => pickFleet(i), true)}>
                     <i style={{ background: f.colour }} />{f.name}
                   </button>
                 ))}
