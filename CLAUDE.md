@@ -40,7 +40,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 - Longest river (`data/rivers.ts` + `rivers.json`): the longest one through or along each country, whole length, one length per river. Ledger rows are `longestRiver('ISO3', note)`. Highest point likewise: `data/peaks.ts` + `peaks.json`, `highestPoint('ISO3', note)`.
 - One group per country (e.g. death penalty): `data/society.ts` + `society.json`. Those in `RIGHTS` also appear in the ledger's Society tab under Rights (main language does not).
 
-**Performance rules** (the map was once laggy): keep SVG; build path strings once; the zoom transform is written to the DOM per animation frame, never into React state (only the stepped `kStep` is state); markers and strokes stay screen-sized through the CSS `--k` variable; keep `Countries` memoised; a picture layer goes under `Countries` (`SEE_THROUGH` fills) so borders are drawn once, never as one huge path; no CSS filters on map paths (they blur while zooming).
+**Performance rules** (the map was once laggy): keep SVG; the wheel is eased by `components/smoothWheel.ts`, not d3; in Firefox the transform is taken off before it is set again, or it shows a stretched, blurred picture while zooming (João uses Firefox); build path strings once; the zoom transform is written to the DOM per animation frame, never into React state (only the stepped `kStep` is state); markers and strokes stay screen-sized through the CSS `--k` variable; keep `Countries` memoised; a picture layer goes under `Countries` (`SEE_THROUGH` fills) so borders are drawn once, never as one huge path; no CSS filters on map paths (they blur while zooming).
 
 ## Country ledger (`components/CountryPanel.tsx`)
 

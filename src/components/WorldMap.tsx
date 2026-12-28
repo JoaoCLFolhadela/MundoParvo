@@ -2,6 +2,7 @@ import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
+import { smoothWheel } from './smoothWheel';
 import 'd3-transition';
 import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
@@ -137,6 +138,8 @@ function visibleExtent(svg: SVGSVGElement): [[number, number], [number, number]]
 
 /** Closest zoom: deep enough that Monaco, the smallest nation drawn, fills a good part of the screen. */
 const MAX_ZOOM = 512;
+/** Firefox, or another browser built on its engine */
+const GECKO = typeof CSS !== 'undefined' && CSS.supports('-moz-appearance', 'none');
 /** Height of the phone's layer menu, in screen pixels */
 const PHONE_MENU = 210;
 /** Clear sea left between the phone's legend box and the north edge of the world, in screen pixels */
@@ -991,6 +994,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       frame = 0;
       const g = viewRef.current;
       if (!g) return;
+      // Firefox takes a transform that keeps changing for an animation: it stretches an old picture of the
+      // map (blurred) and redraws it only afterwards. Taking the transform off first makes each one new.
+      if (GECKO) {
+        g.removeAttribute('transform');
+        void getComputedStyle(g).transform;
+      }
       g.setAttribute('transform', latest.toString());
       g.style.setProperty('--k', String(latest.k));
       transformRef.current = latest;
@@ -1017,6 +1026,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       })
       .scaleExtent([minZoomFor(svgRef.current), MAX_ZOOM])
       .translateExtent([[0, 0], [WIDTH, HEIGHT]])
+      // The wheel has its own handler below
+      .filter((e) => e.type !== 'wheel' && !e.ctrlKey && !e.button)
       .on('start', (e) => {
         if (e.sourceEvent) behaviour.translateExtent(panExtent(svgRef.current!, godRef.current));
         // A drag or wheel by the visitor (not a camera flight) puts the belt card away
@@ -1039,7 +1050,23 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       });
     zoomRef.current = behaviour;
     select(svgRef.current).call(behaviour);
-    return () => cancelAnimationFrame(frame);
+    // The wheel is eased rather than left to d3, which jumps a whole notch at a time
+    const unwheel = smoothWheel(svgRef.current, behaviour, () => {
+      behaviour.translateExtent(panExtent(svgRef.current!, godRef.current));
+      setBeltCard(null);
+      setSpot(null);
+      setWar(null);
+      setCentre(null);
+      setPicked((p) => p && { ...p, card: false });
+    }, () => {
+      // Drawn in the same frame as the eased step, not one later
+      cancelAnimationFrame(frame);
+      apply();
+    });
+    return () => {
+      unwheel();
+      cancelAnimationFrame(frame);
+    };
   }, [refreshTiles]);
 
   // The farthest zoom depends on the screen's shape: refit it when the screen turns or resizes, and
