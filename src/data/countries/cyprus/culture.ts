@@ -8,6 +8,7 @@ import loukoumades from './dishes/loukoumades.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkZivania from './drinks/zivania.jpg';
 import drinkCommandaria from './drinks/commandaria.jpg';
+import drinkBrandySour from './drinks/brandy-sour.jpg';
 
 const FACTBOOK: Source = { name: 'CIA World Factbook (final edition, Jan 2026): Cyprus', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/cy.json' };
 
@@ -59,7 +60,7 @@ export const culture: Culture = {
     drinks: [
       { name: 'Commandaria', kind: 'Wine', detail: 'Sweet dessert wine from sun-dried grapes, called the oldest named wine still made', imageCredit: 'Ovipix, CC BY 4.0', image: drinkCommandaria },
       { name: 'Zivania', kind: 'Spirit', detail: 'Strong pomace spirit, also rubbed on aches as a home remedy', image: drinkZivania, imageCredit: 'Christakis Mina, CC BY-SA 4.0' },
-      { name: 'Brandy sour', kind: 'Cocktail', detail: 'Cyprus brandy, lemon and bitters, said to be invented for a young King Farouk' },
+      { name: 'Brandy sour', kind: 'Cocktail', detail: 'Cyprus brandy, lemon and bitters, said to be invented for a young King Farouk', image: drinkBrandySour },
     ],
   },
   music: [

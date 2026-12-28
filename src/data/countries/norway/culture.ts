@@ -7,6 +7,8 @@ import farikal from './dishes/farikal.jpg';
 import multekrem from './dishes/multekrem.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkCoffee from './drinks/coffee.jpg';
+import drinkLinieAquavit from './drinks/linie-aquavit.jpg';
+import drinkSolo from './drinks/solo.jpg';
 
 const FACTBOOK = { name: 'CIA World Factbook (final edition, Jan 2026): Norway', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json' };
 
@@ -50,9 +52,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Multekrem', detail: 'Whipped cream folded with Arctic cloudberries, served at Christmas and on special occasions, often with krumkake', image: multekrem, imageCredit: '"color line" on Flickr, CC BY 2.0' },
     ],
     drinks: [
-      { name: 'Linie aquavit', kind: 'Spirit', detail: 'Aquavit aged on ships that cross the equator and back' },
+      { name: 'Linie aquavit', kind: 'Spirit', detail: 'Aquavit aged on ships that cross the equator and back', image: drinkLinieAquavit },
       { name: 'Coffee', kind: 'Hot drink', detail: 'Norwegians are among the biggest coffee drinkers in the world', image: drinkCoffee, imageCredit: 'Bex Walton, CC BY 2.0' },
-      { name: 'Solo', kind: 'Soft drink', detail: 'Orange soda made since 1934' },
+      { name: 'Solo', kind: 'Soft drink', detail: 'Orange soda made since 1934', image: drinkSolo },
     ],
   },
   music: [

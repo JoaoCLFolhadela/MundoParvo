@@ -5,6 +5,9 @@ import { dress } from './dress';
 import kapustnica from './dishes/kapustnica.jpg';
 import halusky from './dishes/bryndzove-halusky.jpg';
 import rozky from './dishes/bratislavske-rozky.jpg';
+import drinkBorovicka from './drinks/borovicka.jpg';
+import drinkSlovakTokaj from './drinks/slovak-tokaj.jpg';
+import drinkZincica from './drinks/zincica.jpg';
 
 const FACTBOOK: { name: string; url: string } = {
   name: 'CIA World Factbook (final edition, Jan 2026): Slovakia',
@@ -58,9 +61,9 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Bratislavské rožky', detail: 'Bratislava crescent rolls: a yeast pastry coiled around a sweet walnut or poppy-seed filling, a speciality of the capital with Habsburg-era roots', image: rozky, imageCredit: 'Bratislavská župa, CC BY 2.0' },
     ],
     drinks: [
-      { name: 'Borovička', kind: 'Spirit', detail: 'Juniper spirit, Slovakia\'s gin-like national drink' },
-      { name: 'Žinčica', kind: 'Soft drink', detail: 'Sour whey left from sheep cheese making' },
-      { name: 'Slovak Tokaj', kind: 'Wine', detail: 'Sweet wine from Slovakia\'s share of the Tokaj region' },
+      { name: 'Borovička', kind: 'Spirit', detail: 'Juniper spirit, Slovakia\'s gin-like national drink', image: drinkBorovicka },
+      { name: 'Žinčica', kind: 'Soft drink', detail: 'Sour whey left from sheep cheese making', image: drinkZincica },
+      { name: 'Slovak Tokaj', kind: 'Wine', detail: 'Sweet wine from Slovakia\'s share of the Tokaj region', image: drinkSlovakTokaj },
     ],
   },
   music: [

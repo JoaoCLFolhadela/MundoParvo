@@ -164,16 +164,16 @@ export const economy: StatSection[] = [
         confidence: 'computed', sourceName: 'X5 2025 results, via Kommersant and TAdviser',
       },
       {
+        name: 'Sberbank', initials: 'SB', color: '#21a038', sector: 'Banking',
+        figure: '€46.4 bn', figureLabel: 'banking income 2025', detail: 'Largest bank, state-owned',
+        note: 'Net interest income of ₽3.56 trn plus net fee income of ₽0.83 trn. Sberbank is under Western sanctions. ' + FX_NOTE,
+        confidence: 'computed', source: { name: 'Sberbank, IFRS results 2025', url: 'https://www.sberbank.com/common/img/uploaded/files/info/reporting_q4_8a5ewlbo_2025_en.pdf' },
+      },
+      {
         name: 'Lukoil', initials: 'L', color: '#e30613', sector: 'Oil',
         figure: '€40.2 bn', figureLabel: 'revenue 2025', detail: 'Private oil major; net loss of ₽1.06 trn from writing off foreign assets',
         note: 'Revenue ₽3.8 trn, down 15%. US sanctions forced the sale of its overseas business, Lukoil International, valued at ₽1.7 trn. ' + FX_NOTE,
         confidence: 'computed', sourceName: 'Lukoil 2025 results, via The Moscow Times (Mar 2026)',
-      },
-      {
-        name: 'Sberbank', initials: 'SB', color: '#21a038', sector: 'Banking',
-        figure: '€18.0 bn', figureLabel: 'net profit 2025', detail: 'Largest bank, state-owned; record profit of about ₽1.7 trn',
-        note: 'A bank reports profit, not sales, so the figure is not comparable with the other four cards. Net profit rose 7.9% from ₽1.58 trn in 2024. Sberbank is under Western sanctions. ' + FX_NOTE,
-        confidence: 'computed', sourceName: 'Sberbank 2025 results, via The Moscow Times (Feb 2026)',
       },
     ],
     shareTitle: 'Their share of the economy',
@@ -195,10 +195,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '13% of GDP',
+        value: '14% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€103.4 + 87.1 + 49.1 + 40.2 + 18.0 bn) = €297.8 bn ÷ GDP of €2,266 bn. The fifth figure is Sberbank’s profit, not sales, and some earnings are made abroad.',
+        note: '(€103.4 + 87.1 + 49.1 + 46.4 + 40.2 bn) = €326.2 bn in sales and bank income ÷ GDP of €2,266 bn. Some of it is earned abroad.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {

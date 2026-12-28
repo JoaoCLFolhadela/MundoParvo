@@ -20,10 +20,6 @@ const SBM_2026: Source = {
 const CFM_2025: Source = { name: 'CFM Indosuez Wealth, annual report 2025', url: 'https://www.ecobook.eu/CFM/2025-ra-en/164/' };
 const CMB_2025: Source = { name: 'CMB Monaco, annual report 2025', url: 'https://cmb.mc/sites/default/files/2026-07/annual_report_2025.pdf' };
 const WIKI_TELECOM: Source = { name: 'Wikipedia, Monaco Telecom', url: 'https://en.wikipedia.org/wiki/Monaco_Telecom' };
-const WIKI_SMEG: Source = {
-  name: 'Wikipedia, Société Monégasque de l’Electricité et du Gaz',
-  url: 'https://en.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_Mon%C3%A9gasque_de_l%27Electricit%C3%A9_et_du_Gaz',
-};
 
 export const economy: StatSection[] = [
   {
@@ -156,12 +152,6 @@ export const economy: StatSection[] = [
         figure: '€150 m', figureLabel: 'revenue 2015', detail: 'The national operator, which also owns networks abroad',
         note: 'The latest revenue figure found; the group has grown since.',
         confidence: 'estimate', source: WIKI_TELECOM,
-      },
-      {
-        name: 'SMEG', initials: 'SG', color: '#4f6b7a', sector: 'Electricity & gas',
-        figure: 'Since 1890', figureLabel: 'powering Monaco', detail: 'Holds the concession to supply electricity and gas',
-        note: 'No recent revenue figure was found.',
-        confidence: 'official', source: WIKI_SMEG,
       },
     ],
     shareTitle: 'Their share of the economy',

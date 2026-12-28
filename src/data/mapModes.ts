@@ -1,4 +1,5 @@
 import { latest, latestValues, LOWER_IS_BETTER, type IndicatorData, type IndicatorKey } from './indicators';
+import { COUNTED } from './counted';
 import { isTrivia, layerIndicator, TRIVIA, type TriviaKey } from './trivia';
 import type { SocietyKey } from './society';
 
@@ -32,6 +33,14 @@ export const LAYER_CATEGORIES: LayerCategory[] = [
   { id: 'parvo', label: 'Parvo: silly stats', short: 'Parvo', icon: 'laurel' },
 ];
 
+/** Layers of a kind, folded under one row of their category's list. */
+export const LAYER_GROUPS = {
+  food: { label: 'Food', icon: 'cloche' },
+  drinks: { label: 'Drinks', icon: 'glasses' },
+} satisfies Record<string, { label: string; icon: LayerIconId }>;
+
+export type LayerGroupId = keyof typeof LAYER_GROUPS;
+
 /** God mode map modes: recolour the world by one indicator, like a strategy game's map modes. */
 export interface MapMode {
   /**
@@ -42,6 +51,8 @@ export interface MapMode {
   id: 'political' | 'density' | 'night' | 'religion' | 'powerMix' | 'reactors' | 'zones' | 'stars' | IndicatorKey | TriviaKey | SocietyKey;
   label: string;
   category: LayerCategoryId;
+  /** The fold it sits in, within its category (LAYER_GROUPS) */
+  group?: LayerGroupId;
   /** Its own drawing in LayerIcons.tsx; the category's icon if left out */
   icon?: LayerIconId;
   /** Its own colour scale, parchment to dark (oxblood RAMP if left out) */
@@ -106,16 +117,14 @@ export const MAP_MODES: MapMode[] = [
   { id: 'eurovision', icon: 'microphone', label: 'Eurovision wins', category: 'culture' },
 
   { id: 'nfl', icon: 'football', label: 'NFL wins', category: 'parvo' },
-  { id: 'meat', icon: 'drumstick', label: 'Meat eaten', category: 'parvo' },
-  { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'parvo' },
-  { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo' },
-  { id: 'cider', icon: 'apple', label: 'Cider drunk', category: 'parvo' },
-  { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo' },
-  { id: 'spirits', icon: 'bottle', label: 'Spirits drunk', category: 'parvo' },
-  { id: 'coffee', icon: 'cup', label: 'Coffee drunk', category: 'parvo' },
-  { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo' },
-  { id: 'milk', icon: 'churn', label: 'Milk drunk', category: 'parvo' },
-  { id: 'juice', icon: 'tumbler', label: 'Fruit juice drunk', category: 'parvo' },
+  { id: 'meat', icon: 'drumstick', label: 'Meat eaten', category: 'parvo', group: 'food' },
+  { id: 'chocolate', icon: 'chocolate', label: 'Chocolate eaten', category: 'parvo', group: 'food' },
+  { id: 'beer', icon: 'tankard', label: 'Beer drunk', category: 'parvo', group: 'drinks' },
+  { id: 'wine', icon: 'goblet', label: 'Wine drunk', category: 'parvo', group: 'drinks' },
+  { id: 'spirits', icon: 'bottle', label: 'Spirits drunk', category: 'parvo', group: 'drinks' },
+  { id: 'coffee', icon: 'cup', label: 'Coffee drunk', category: 'parvo', group: 'drinks' },
+  { id: 'tea', icon: 'teapot', label: 'Tea drunk', category: 'parvo', group: 'drinks' },
+  { id: 'milk', icon: 'churn', label: 'Milk and dairy', category: 'parvo', group: 'food' },
   { id: 'sheep', icon: 'sheep', label: 'Sheep', category: 'parvo' },
   { id: 'mcdonalds', icon: 'burger', label: "McDonald's", category: 'parvo' },
   { id: 'timezones', icon: 'clocks', label: 'Time zone count', category: 'parvo' },
@@ -198,7 +207,7 @@ export function glance(data: IndicatorData, key: string, iso3: string, uncounted
   let of = 0;
   // Every country's latest figure, as in the ledger's rank
   const all = trivia
-    ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q ? [{ iso, v: q[1] }] : []; })
+    ? Object.entries(ind.series).flatMap(([iso, s]) => { const q = latest(s); return q && COUNTED.has(iso) ? [{ iso, v: q[1] }] : []; })
     // A layer made from two series (CO2 in all, spending per capita) is not among the data's own
     : latestValues({ ...data, indicators: { ...data.indicators, [key]: ind } }, key);
   for (const { iso, v } of all) {
@@ -209,6 +218,6 @@ export function glance(data: IndicatorData, key: string, iso3: string, uncounted
     if (LOWER_IS_BETTER.has(key) ? v < p[1] : v > p[1]) higher++;
   }
   // A series held only for Europe has no world rank
-  const rank = ind.europeOnly || uncounted.has(iso3) || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
+  const rank = ind.europeOnly || !COUNTED.has(iso3) || uncounted.has(iso3) || (p[1] === 0 && trivia) ? undefined : { rank: higher + 1, of };
   return { value: p[1], year: p[0], unit: ind.unit, label: ind.label, rank };
 }

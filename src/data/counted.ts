@@ -1,0 +1,22 @@
+/**
+ * The 200 places that count: they rank, make up every "of N", and are what the country badges ask for. They are
+ * the ones that are to have a ledger. Anywhere else keeps its figures and its colour on the map, but takes no rank.
+ */
+
+/** Besides the 193 members of the UN, Vatican City and Palestine: Taiwan, Kosovo, Hong Kong, Greenland, Puerto Rico */
+const ALSO = ['TWN', 'XKX', 'HKG', 'GRL', 'PRI'];
+
+const MEMBERS_AND_OBSERVERS = `
+AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH
+BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL COM CPV
+CRI CUB CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM
+GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN IDN IND IRL IRN
+IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA
+LIE LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ
+MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG
+POL PRK PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD
+STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA
+UGA UKR URY USA UZB VAT VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE
+`;
+
+export const COUNTED: ReadonlySet<string> = new Set([...MEMBERS_AND_OBSERVERS.trim().split(/\s+/), ...ALSO]);

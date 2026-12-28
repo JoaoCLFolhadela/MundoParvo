@@ -425,14 +425,6 @@ const ICONS = {
       <path d="M16.2 18h4.4l-.4 3h-3.6z" />
     </>
   ),
-  // An apple with its stalk and a leaf
-  apple: (
-    <>
-      <path d="M12 7.6c2-1.8 5.4-1.8 7 .6 2 3 .8 8.4-2 11.4-1.6 1.8-3.2 1.8-5 .8-1.8 1-3.4 1-5-.8-2.800-3-4-8.400-2-11.400 1.600-2.400 5-2.400 7-.6z" />
-      <path d="M12 7.2c0-2 .6-3.6 2-4.800" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M11 5.4C9.600 2.800 7.200 2.400 5.400 3.200c.8 2.200 3 3 5.600 2.200z" />
-    </>
-  ),
   // A steaming cup on its saucer
   cup: (
     <>
@@ -451,13 +443,20 @@ const ICONS = {
       <path d="M6 14.400h12M6 18.600h12" fill="none" stroke="var(--icon-cut, #2b1d12)" strokeWidth="1" />
     </>
   ),
-  // A tall glass with a straw and a slice of orange on the rim
-  tumbler: (
+  // A dish under its cover: the food group
+  cloche: (
     <>
-      <path d="M5.600 7h11l-1.400 14.600H7z" fill="none" stroke="currentColor" strokeWidth="1.500" />
-      <path d="M6.600 11.400h9l-.9 9H7.500z" />
-      <path d="M11 13 15.400 2.4h3" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" />
-      <path d="M2.200 7a3.600 3.600 0 0 1 7.200 0z" />
+      <path d="M3.5 16.5c0-4.8 3.8-8.5 8.5-8.5s8.5 3.7 8.5 8.5z" />
+      <circle cx="12" cy="6" r="1.4" />
+      <path d="M2 18h20v1.8H2z" />
+    </>
+  ),
+  // Two glasses touching: the drinks group
+  glasses: (
+    <>
+      <path d="M2.8 5.2l7-1.4.9 4.9c.4 2.2-.8 4-2.6 4.4s-3.7-.7-4.3-2.8z" />
+      <path d="M21.2 5.2l-7-1.4-.9 4.9c-.4 2.2.8 4 2.6 4.4s3.7-.7 4.3-2.8z" />
+      <path d="M7.1 12.6l1.4-.3 1.1 6.2 2 .5v1.4l-6 1.2-.3-1.4 2.6-1.1zM16.9 12.6l-1.4-.3-1.1 6.2-2 .5v1.4l6 1.2.3-1.4-2.6-1.1z" />
     </>
   ),
   // A round teapot: spout, handle and knob

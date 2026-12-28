@@ -1,7 +1,7 @@
 import { latest, type IndicatorData, type IndicatorKey } from './indicators';
 import { formatKm2, isLandlocked, type SeaZones } from './eez';
 import { ledgerStats } from './ledgerStats';
-import type { CountryProfile, StatSection } from './types';
+import type { Company, CountryProfile, StatSection } from './types';
 
 /**
  * The ledger template: the rows every charted country must fill, in this order.
@@ -152,6 +152,27 @@ function checkClimate(sections: StatSection[], out: string[]) {
   }
 }
 
+/** A company is ranked only by a yearly revenue it has published: never by profit or assets, and never without one. */
+const REVENUE = /revenue|sales|turnover|income|premiums|business volume|output/i;
+const NOT_REVENUE = /profit|ebitda|net income|assets|quarter|half|\bq[1-4]\b/i;
+const UNITS: Record<string, number> = { m: 1e6, bn: 1e9, tn: 1e12 };
+
+function checkCompanies(where: string, companies: Company[], most: number, out: string[]) {
+  if (companies.length > most) out.push(`${where}: ${companies.length} companies, at most ${most}`);
+  let above = Infinity;
+  for (const c of companies) {
+    const figure = /^€([\d,.]+) (m|bn|tn)$/.exec(c.figure);
+    if (!figure) {
+      out.push(`${where} › ${c.name}: "${c.figure}" is not a revenue in euros; a company without one is left out`);
+      continue;
+    }
+    if (!REVENUE.test(c.figureLabel) || NOT_REVENUE.test(c.figureLabel)) out.push(`${where} › ${c.name}: "${c.figureLabel}" is not a yearly revenue`);
+    const size = Number(figure[1].replace(/,/g, '')) * UNITS[figure[2]];
+    if (size > above) out.push(`${where} › ${c.name}: listed below a company with a smaller revenue`);
+    above = size;
+  }
+}
+
 function checkSection(where: string, s: StatSection, t: SectionTemplate, out: string[]) {
   const labels = (s.stats ?? []).map((x) => x.label);
   if (!same(labels, t.stats)) {
@@ -162,7 +183,7 @@ function checkSection(where: string, s: StatSection, t: SectionTemplate, out: st
   const bars = (s.bars ?? []).map((b) => b.title);
   if (!same(bars, t.bars ?? [])) out.push(`${where}: bars are [${bars.join(', ')}], expected [${(t.bars ?? []).join(', ')}]`);
   if ((s.items?.length ?? 0) !== (t.items ?? 0)) out.push(`${where}: ${s.items?.length ?? 0} list items, expected ${t.items ?? 0}`);
-  if ((s.companies?.length ?? 0) !== (t.companies ?? 0)) out.push(`${where}: ${s.companies?.length ?? 0} companies, expected ${t.companies ?? 0}`);
+  checkCompanies(where, s.companies ?? [], t.companies ?? 0, out);
   for (const x of s.stats ?? []) {
     if (!x.value.trim()) out.push(`${where} › ${x.label}: empty value`);
     if (x.confidence === 'estimate' && !x.source) out.push(`${where} › ${x.label}: an estimate needs a source`);

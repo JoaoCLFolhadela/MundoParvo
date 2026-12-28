@@ -151,16 +151,16 @@ export const economy: StatSection[] = [
         confidence: 'computed', sourceName: 'PZU Annual Report 2025, via Wikipedia',
       },
       {
-        name: 'PKO Bank Polski', logo: pkoLogo, initials: 'PKO', color: '#003574', sector: 'Banking',
-        figure: '€2.5 bn', figureLabel: 'net profit 2025', detail: 'Poland’s biggest bank, 26,300 staff; total assets €137.5 bn',
-        note: 'Net profit PLN 10.682 bn and assets PLN 583.1 bn, converted at 4.24 złoty per euro. A bank reports profit, not sales, so the figure is not comparable with the industrial firms.',
-        confidence: 'computed', sourceName: 'PKO Bank Polski consolidated statements 2025, via Wikipedia',
-      },
-      {
         name: 'KGHM Polska Miedź', logo: kghmLogo, initials: 'KGHM', color: '#c8102e', sector: 'Copper & silver mining',
         figure: '€8.6 bn', figureLabel: 'revenue 2025', detail: 'One of the world’s largest copper and silver producers, in Lower Silesia; state-controlled',
         note: 'Revenue PLN 36.4 bn, converted at 4.24 złoty per euro; net profit PLN 3.7 bn. Poland is among the world’s top silver producers thanks to KGHM.',
         confidence: 'computed', sourceName: 'KGHM 2025 results',
+      },
+      {
+        name: 'PKO Bank Polski', logo: pkoLogo, initials: 'PKO', color: '#003574', sector: 'Banking',
+        figure: '€7.2 bn', figureLabel: 'banking income 2025', detail: 'Poland’s biggest bank, 26,300 staff; total assets €137.5 bn',
+        note: 'PLN 30.4 bn of income from banking business, converted at 4.24 złoty per euro. Total assets PLN 583.1 bn.',
+        confidence: 'computed', source: { name: 'PKO Bank Polski, 2025 results', url: 'https://www.pkobp.pl/api/public/7ce60665-0a08-4caa-b7e2-36a297b56ec9.pdf' },
       },
       {
         name: 'Dino Polska', initials: 'D', color: '#e4002b', sector: 'Food retail',
@@ -190,10 +190,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '10.4% of GDP',
+        value: '11% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€63.0 + 17.6 + 8.6 + 6.5 bn) = €95.7 bn in worldwide revenue of Orlen, PZU, KGHM and Dino ÷ GDP of €921 bn. The PZU and Dino figures are from the Forbes 2025 list. PKO Bank Polski reports profit, not sales, so it is left out of the sum.',
+        note: '(€63.0 + 17.6 + 8.6 + 7.2 + 6.5 bn) = €102.9 bn in worldwide revenue and bank income ÷ GDP of €921 bn. The PZU and Dino figures are from the Forbes 2025 list.',
         source: FORBES_2025,
       },
       {

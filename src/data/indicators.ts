@@ -1,9 +1,10 @@
 import { peakIndicator } from './peaks';
+import { COUNTED } from './counted';
 import { riverIndicator } from './rivers';
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'litresFine' | 'litresPerAdult' | 'alcoholPerAdult' | 'kgFine' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'litresPerAdult' | 'alcoholPerAdult' | 'kgFine' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -13,8 +14,6 @@ export interface Indicator {
   source: { name: string; url: string };
   /** Figures exist for European countries only: charted, but not ranked as if against the world */
   europeOnly?: boolean;
-  /** Every series in it is a country, listed in the World Bank's or not (the sea zones include Taiwan) */
-  allCountries?: boolean;
   /** What each country's figure is of (its river, its peak), named beside it in the world ranks */
   names?: Record<string, string>;
   /** Countries the main source lacks, filled from another: what the ledger cites for them */
@@ -82,15 +81,15 @@ export const valueAt = (s: Point[] | undefined, year: number) => s?.find((p) => 
 export const LOWER_IS_BETTER = new Set<string>(['debt', 'unemployment', 'murder', 'gap', 'co2', 'co2Total', 'debtTotal', 'debtPerPerson', 'housePrices', 'poverty', 'inflation', 'obesity', 'tobacco']);
 
 /**
- * Each real country's latest figure. The newest is used for every country, so one ranking can mix years;
- * a figure more than ten years behind the newest is left out.
+ * The latest figure of each country that ranks (counted.ts). The newest is used for every country, so one
+ * ranking can mix years; a figure more than ten years behind the newest is left out.
  */
 export function latestValues(data: IndicatorData, key: string) {
   const ind = data.indicators[key];
   if (!ind) return [];
   const all = Object.entries(ind.series).flatMap(([iso, s]) => {
     const p = latest(s);
-    return p && (iso in data.countries || ind.allCountries) ? [{ iso, year: p[0], v: p[1] }] : [];
+    return p && COUNTED.has(iso) ? [{ iso, year: p[0], v: p[1] }] : [];
   });
   const newest = Math.max(...all.map((x) => x.year));
   return all.filter((x) => x.year >= newest - 10);
@@ -167,7 +166,6 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'kgPerPerson': return short ? `${v.toFixed(1)} kg` : `${v.toFixed(1)} kg per capita`;
     case 'litres': return `${big(v)} L`;
     case 'litresPerPerson': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per capita`;
-    case 'litresFine': return short ? `${v.toFixed(2)} L` : `${v.toFixed(2)} L per capita`;
     case 'litresPerAdult': return short ? `${v.toFixed(0)} L` : `${v.toFixed(1)} L per adult`;
     case 'alcoholPerAdult': return short ? `${v.toFixed(2)} L` : `${v.toFixed(2)} L per adult`;
     case 'kgFine': return short ? `${v.toFixed(2)} kg` : `${v.toFixed(2)} kg per capita`;

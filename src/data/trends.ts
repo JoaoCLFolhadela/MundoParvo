@@ -44,7 +44,6 @@ function seaZoneIndicator(zones: SeaZones): Indicator {
     group: 'Geography',
     source: { name: 'Marine Regions EEZ v11, CC BY 4.0', url: 'https://www.marineregions.org/' },
     series,
-    allCountries: true,
   };
 }
 

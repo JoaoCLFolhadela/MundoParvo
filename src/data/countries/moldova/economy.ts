@@ -174,7 +174,7 @@ export const economy: StatSection[] = [
       'How much of the economy the biggest firms account for. Turnover is not value added, so it can rival GDP. The ranking comes from a private data firm, not from tax filings, and the year of the accounts is not stated; the Transnistrian firm Tiraspol Electrical Appliances Plant (€217 m) sits just outside the five.',
     bars: [
       {
-        title: 'Who makes the business economy',
+        title: 'Who makes the business economy', measure: 'by sales',
         year: '2025',
         confidence: 'computed',
         source: NBS_SME_2025,

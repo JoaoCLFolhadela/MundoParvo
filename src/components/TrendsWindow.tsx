@@ -60,7 +60,7 @@ type View = 'chart' | 'table' | 'ranking';
 /** What a percentage or a ratio is measured against: the list shows the bare figure. */
 const MEASURE: Partial<Record<string, string>> = {
   pctGdp: '% of GDP', pctLand: '% of land', perMillion: 'per million',
-  perPerson: 'per capita', kgPerPerson: 'per capita', litresPerPerson: 'per capita', litresFine: 'per capita', kgFine: 'per capita', litresPerAdult: 'per adult', alcoholPerAdult: 'per adult',
+  perPerson: 'per capita', kgPerPerson: 'per capita', litresPerPerson: 'per capita', kgFine: 'per capita', litresPerAdult: 'per adult', alcoholPerAdult: 'per adult',
 };
 
 function Body({ data, iso3, name, start }: { data: IndicatorData; iso3: string; name: string; start?: string }) {

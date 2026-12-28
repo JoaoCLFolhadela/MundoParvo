@@ -1,13 +1,8 @@
-import type { StatSection, Source, Company } from '../../types';
+import type { StatSection, Source } from '../../types';
 import { shared, sharedCharts } from './shared';
 
 const FX = 'Converted at 110.6 escudos per euro, the 2025 average used across this atlas.';
 const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' };
-const ENAPOR: Source = { name: 'Expresso das Ilhas: Enapor results for 2025', url: 'https://expressodasilhas.cv/pais/2026/05/31/enapor-bate-recordes-operacionais-em-2025/102953' };
-
-const firm = (name: string, initials: string, color: string, sector: string, detail: string, url: string): Company => ({
-  name, initials, color, sector, detail, figure: 'No figure', figureLabel: 'revenue', note: 'No recent revenue figure was found.', confidence: 'official', source: { name: `${name}`, url },
-});
 
 export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
@@ -51,13 +46,7 @@ shared['CO2 per capita'],
 ], bars: [
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
-{ title: 'Great companies', companies: [
-firm('Enacol', 'EN', '#1f7a4d', 'Fuel', 'Sells fuel across the islands; its shares trade in Praia', 'https://www.enacol.cv/'),
-firm('Electra', 'EL', '#c9a400', 'Power and water', 'The public utility for electricity and water', 'https://en.wikipedia.org/wiki/Electra_(company)'),
-firm('Cabo Verde Telecom', 'CV', '#1f4e8c', 'Telecoms', 'The historic phone and internet group', 'https://en.wikipedia.org/wiki/List_of_companies_of_Cape_Verde'),
-firm('Banco Comercial do Atlântico', 'BC', '#8c3b2e', 'Banking', 'One of the largest banks in the country', 'https://en.wikipedia.org/wiki/List_of_companies_of_Cape_Verde'),
-{ name: 'Enapor', initials: 'EP', color: '#00736f', sector: 'Ports', figure: '€3.1 m', figureLabel: 'net profit 2025', detail: 'Runs the ports that tie the islands together', note: `Net profit of about 338 million escudos, not revenue. ${FX}`, confidence: 'computed', source: ENAPOR, sourceName: 'Expresso das Ilhas' },
-], shareTitle: 'Their share of the economy', intro: 'Some of the best-known firms. Full revenue figures were not found.', bars: [
+{ title: 'Great companies', companies: [], bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent revenues of the largest firms could not be gathered.', confidence: 'official' },

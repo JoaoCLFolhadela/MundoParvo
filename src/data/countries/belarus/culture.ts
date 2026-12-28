@@ -8,6 +8,7 @@ import kissel from './dishes/kissel.jpg';
 // Drink photos: Wikimedia Commons, credited in each drink
 import drinkBirchSap from './drinks/birch-sap.jpg';
 import drinkKvass from './drinks/kvass.jpg';
+import drinkKrambambula from './drinks/krambambula.jpg';
 
 export const culture: Culture = {
   customs: {
@@ -49,7 +50,7 @@ export const culture: Culture = {
       { course: 'dessert', name: 'Kisiel (kissel)', detail: 'A thick, sweet fruit jelly made from berries thickened with starch and served warm or cold, a common Slavic dessert at Belarusian family tables', image: kissel, imageCredit: 'Wikimedia Commons, CC BY-SA 3.0' },
     ],
     drinks: [
-      { name: 'Krambambula', kind: 'Liqueur', detail: 'Spiced honey vodka of the old Lithuanian gentry, drunk warm in winter' },
+      { name: 'Krambambula', kind: 'Liqueur', detail: 'Spiced honey vodka of the old Lithuanian gentry, drunk warm in winter', image: drinkKrambambula },
       { name: 'Birch sap', kind: 'Soft drink', detail: 'Tapped from trees each spring and drunk fresh or fermented', image: drinkBirchSap, imageCredit: 'R adept, CC BY-SA 4.0' },
       { name: 'Kvass', kind: 'Soft drink', detail: 'Lightly fermented rye bread drink, sold from street tanks in summer', image: drinkKvass, imageCredit: 'Mr.Icon (Mricon), CC BY-SA 3.0' },
     ],

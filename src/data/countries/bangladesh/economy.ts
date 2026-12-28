@@ -56,9 +56,9 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [
 firm('Power Development Board', 'PD', '#1f4e8c', 'Electricity', '€5.04 bn', 'power sales, year to June 2025', 'State body that buys and sells the country’s electricity', 'Sales of about 694 billion taka, with a heavy loss.', 'Bonik Barta', 'https://en.bonikbarta.com/business/WtGmnyfgQJe2I7sQ'),
 firm('Grameenphone', 'GP', '#1a7fc1', 'Mobile telephony', '€1.15 bn', 'revenue 2025', 'The largest mobile operator, controlled by Norway’s Telenor', 'Revenue of 158 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/GP/revenue/'),
-firm('Robi Axiata', 'RB', '#c0392b', 'Mobile telephony', '€725 million', 'revenue 2025', 'Mobile operator controlled by Malaysia’s Axiata', 'Revenue of 99.9 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/ROBI/revenue/'),
-firm('Square Pharmaceuticals', 'SQ', '#2f7d4f', 'Medicines', '€625 million', 'revenue, year to June 2026', 'Leading drug maker, part of the Square group', 'Revenue of 86.1 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/SQURPHARMA/financials'),
-firm('BAT Bangladesh', 'BT', '#6b4a2a', 'Tobacco', '€606 million', 'revenue 2025', 'Cigarette maker controlled by British American Tobacco', 'Revenue of 83.4 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/BATBC/financials/'),
+firm('Robi Axiata', 'RB', '#c0392b', 'Mobile telephony', '€725 m', 'revenue 2025', 'Mobile operator controlled by Malaysia’s Axiata', 'Revenue of 99.9 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/ROBI/revenue/'),
+firm('Square Pharmaceuticals', 'SQ', '#2f7d4f', 'Medicines', '€625 m', 'revenue, year to June 2026', 'Leading drug maker, part of the Square group', 'Revenue of 86.1 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/SQURPHARMA/financials'),
+firm('BAT Bangladesh', 'BT', '#6b4a2a', 'Tobacco', '€606 m', 'revenue 2025', 'Cigarette maker controlled by British American Tobacco', 'Revenue of 83.4 billion taka.', 'StockAnalysis', 'https://stockanalysis.com/quote/dse/BATBC/financials/'),
 ], shareTitle: 'Their share of the economy', intro: 'Five large firms that publish sales. The state oil company and the big family groups, such as Meghna and PRAN-RFL, publish no comparable revenue.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
