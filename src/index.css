@@ -925,7 +925,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   border: 1px solid var(--bronze-dark); box-shadow: 0 0 0 2px var(--wood), 0 8px 18px rgba(0,0,0,0.4);
   animation: fade 120ms ease-out;
 }
-.ruler > .leader:last-child .leader-pop { left: auto; right: -1px; }
+.ruler > .leader:nth-child(2) .leader-pop { left: auto; right: -1px; }
 .leader.open .leader-pop, .leader:focus-visible .leader-pop { display: flex; }
 @media (hover: hover) { .leader:hover .leader-pop { display: flex; } }
 .leader-pop figure { flex: none; width: 110px; margin: 0; }
