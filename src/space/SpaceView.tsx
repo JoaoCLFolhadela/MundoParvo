@@ -12,6 +12,7 @@ import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
+import { FlatMap } from './FlatMap';
 import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
@@ -867,8 +868,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
             </button>
           ))}
         </div>
-        <button className="space-btn space-home" onClick={() => flight.home()}>
-          <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back to the map
+        <button className="space-btn space-home" onClick={() => flight.home()} aria-label="Back to the map" title="Back to the map">
+          <FlatMap />
         </button>
         {card && (
           <section className="space-card" aria-label={card.full}>
