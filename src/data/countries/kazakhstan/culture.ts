@@ -21,14 +21,14 @@ gastronomy: {
 about: 'The food of herders: horse, mutton and milk, joined by breads, noodles and rice from settled neighbours.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Kazy", detail: "Sausage of horse meat and fat, sliced and served to honoured guests.", image: kazy, imageCredit: 'CREDIT_kazy' },
-{ course: 'main', name: "Beshbarmak", detail: "Boiled meat over wide noodles with onion broth; the name means five fingers.", image: beshbarmak, imageCredit: 'CREDIT_beshbarmak' },
-{ course: 'dessert', name: "Chak-chak", detail: "Small pieces of fried dough bound with honey.", image: chakchak, imageCredit: 'CREDIT_chakchak' },
+{ course: 'starter', name: "Kazy", detail: "Sausage of horse meat and fat, sliced and served to honoured guests.", image: kazy, imageCredit: 'Sara Yeomans, CC BY 2.0' },
+{ course: 'main', name: "Beshbarmak", detail: "Boiled meat over wide noodles with onion broth; the name means five fingers.", image: beshbarmak, imageCredit: 'Arthoum, CC BY-SA 4.0' },
+{ course: 'dessert', name: "Chak-chak", detail: "Small pieces of fried dough bound with honey.", image: chakchak, imageCredit: 'Solijon Solayev, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: "Kumys", kind: "Fermented milk", detail: "Sour, faintly fizzy mare’s milk.", image: kumys, imageCredit: 'CREDIT_kumys' },
-{ name: "Shubat", kind: "Fermented milk", detail: "Thick, tangy camel’s milk.", image: shubat, imageCredit: 'CREDIT_shubat' },
-{ name: "Milk tea", kind: "Hot drink", detail: "Strong tea with milk, poured a little at a time into wide bowls.", image: milktea, imageCredit: 'CREDIT_milktea' },
+{ name: "Kumys", kind: "Fermented milk", detail: "Sour, faintly fizzy mare’s milk.", image: kumys, imageCredit: 'A.Savin, CC BY-SA 3.0' },
+{ name: "Shubat", kind: "Fermented milk", detail: "Thick, tangy camel’s milk.", image: shubat, imageCredit: 'Upyernoz on Flickr, CC BY 2.0' },
+{ name: "Milk tea", kind: "Hot drink", detail: "Strong tea with milk, poured a little at a time into wide bowls.", image: milktea, imageCredit: 'Gannu03, CC BY-SA 4.0' },
 ],
 },
 music: [

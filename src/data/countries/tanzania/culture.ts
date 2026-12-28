@@ -7,7 +7,6 @@ import pilau from './dishes/pilau.jpg';
 import kashata from './dishes/kashata.jpg';
 import konyagi from './drinks/konyagi.jpg';
 import mbege from './drinks/mbege.jpg';
-import kahawa from './drinks/kahawa.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Tanzania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (East Africa group)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -26,14 +25,14 @@ gastronomy: {
 about: 'Maize, cassava, rice, beans and bananas inland; coconut, spices and fish on the Swahili coast, with Arab and Indian touches.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Urojo', detail: 'Zanzibar’s tangy yellow soup with potato, fritters and chutney.', image: urojo, imageCredit: 'CREDIT_urojo' },
-{ course: 'main', name: 'Pilau', detail: 'Rice cooked with meat, cumin, cardamom, cloves and cinnamon.', image: pilau, imageCredit: 'CREDIT_pilau' },
-{ course: 'dessert', name: 'Kashata', detail: 'Chewy squares of coconut or peanuts set in sugar.', image: kashata, imageCredit: 'CREDIT_kashata' },
+{ course: 'starter', name: 'Urojo', detail: 'Zanzibar’s tangy yellow soup with potato, fritters and chutney.', image: urojo, imageCredit: '' },
+{ course: 'main', name: 'Pilau', detail: 'Rice cooked with meat, cumin, cardamom, cloves and cinnamon.', image: pilau, imageCredit: 'Joe.wanjohi, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Kashata', detail: 'Chewy squares of coconut or peanuts set in sugar.', image: kashata, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Konyagi', kind: 'Spirit', detail: 'A clear spirit made from sugarcane.', image: konyagi, imageCredit: 'CREDIT_konyagi' },
-{ name: 'Mbege', kind: 'Beer', detail: 'A Chagga brew of bananas and millet from the slopes of Kilimanjaro.', image: mbege, imageCredit: 'CREDIT_mbege' },
-{ name: 'Kahawa', kind: 'Hot drink', detail: 'Strong coffee poured into small cups on coastal streets.', image: kahawa, imageCredit: 'CREDIT_kahawa' },
+{ name: 'Konyagi', kind: 'Spirit', detail: 'A clear spirit made from sugarcane.', image: konyagi, imageCredit: 'Kipala, CC BY-SA 4.0' },
+{ name: 'Mbege', kind: 'Beer', detail: 'A Chagga brew of bananas and millet from the slopes of Kilimanjaro.', image: mbege, imageCredit: 'Ashery Mbilinyi, CC BY-SA 4.0' },
+{ name: 'Kahawa', kind: 'Hot drink', detail: 'Strong coffee poured into small cups on coastal streets.' },
 ],
 },
 music: [

@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import noboa from './portraits/noboa.jpg';
 
-const NOBOA: Omit<Leader, 'title'> = { name: 'Daniel Noboa', since: '23 November 2023', portrait: noboa, portraitCredit: 'CREDIT_noboa', bio: 'Born in 1987 into a family of banana exporters, he worked in the family business and sat in the National Assembly. He won a snap election in 2023 and a full term in 2025.', wiki: 'https://en.wikipedia.org/wiki/Daniel_Noboa' };
+const NOBOA: Omit<Leader, 'title'> = { name: 'Daniel Noboa', since: '23 November 2023', portrait: noboa, portraitCredit: 'Juan Montenegro/Presidencia de la República, CC0', bio: 'Born in 1987 into a family of banana exporters, he worked in the family business and sat in the National Assembly. He won a snap election in 2023 and a full term in 2025.', wiki: 'https://en.wikipedia.org/wiki/Daniel_Noboa' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

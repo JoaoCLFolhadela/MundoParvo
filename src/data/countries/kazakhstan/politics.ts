@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import tokayev from './portraits/tokayev.jpg';
 import bektenov from './portraits/bektenov.jpg';
 
-const TOKAYEV: Omit<Leader, 'title'> = { name: 'Kassym-Jomart Tokayev', since: '20 March 2019', portrait: tokayev, portraitCredit: 'CREDIT_tokayev', bio: "Born in Almaty in 1953, he trained in Moscow as a diplomat and served in Singapore and China. He was foreign minister, prime minister, Senate chairman and head of the UN office in Geneva before becoming president in 2019.", wiki: 'https://en.wikipedia.org/wiki/Kassym-Jomart_Tokayev' };
-const BEKTENOV: Omit<Leader, 'title'> = { name: 'Olzhas Bektenov', since: '6 February 2024', portrait: bektenov, portraitCredit: 'CREDIT_bektenov', bio: "Born in Almaty in 1980, a lawyer who worked in the justice ministry and the anti-corruption agency and led the presidential administration. He became prime minister in 2024 and was reappointed after the 2026 election.", wiki: 'https://en.wikipedia.org/wiki/Oljas_Bektenov' };
+const TOKAYEV: Omit<Leader, 'title'> = { name: 'Kassym-Jomart Tokayev', since: '20 March 2019', portrait: tokayev, portraitCredit: 'Masato Kanda, CC BY 4.0', bio: "Born in Almaty in 1953, he trained in Moscow as a diplomat and served in Singapore and China. He was foreign minister, prime minister, Senate chairman and head of the UN office in Geneva before becoming president in 2019.", wiki: 'https://en.wikipedia.org/wiki/Kassym-Jomart_Tokayev' };
+const BEKTENOV: Omit<Leader, 'title'> = { name: 'Olzhas Bektenov', since: '6 February 2024', portrait: bektenov, portraitCredit: 'Шахай Шүкірәлі Өмірұлы, CC BY-SA 4.0', bio: "Born in Almaty in 1980, a lawyer who worked in the justice ministry and the anti-corruption agency and led the presidential administration. He became prime minister in 2024 and was reappointed after the 2026 election.", wiki: 'https://en.wikipedia.org/wiki/Oljas_Bektenov' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import amidi from './portraits/amidi.jpg';
 import zaidi from './portraits/zaidi.jpg';
 
-const AMIDI: Omit<Leader, 'title'> = { name: 'Nizar Amidi', since: '12 April 2026', portrait: amidi, portraitCredit: 'CREDIT_amidi', bio: 'A Kurdish politician of the Patriotic Union of Kurdistan, born in 1968 and trained as an engineer. He was chief of staff to several presidents and environment minister before parliament elected him.', wiki: 'https://en.wikipedia.org/wiki/Nizar_Amidi' };
-const ZAIDI: Omit<Leader, 'title'> = { name: 'Ali al-Zaidi', since: '14 May 2026', portrait: zaidi, portraitCredit: 'CREDIT_zaidi', bio: 'A banker and businessman born in Baghdad, with degrees in law and in finance. He had held no political office before the Shia Coordination Framework put him forward as a compromise choice.', wiki: 'https://en.wikipedia.org/wiki/Ali_al-Zaidi' };
+const AMIDI: Omit<Leader, 'title'> = { name: 'Nizar Amidi', since: '12 April 2026', portrait: amidi, portraitCredit: 'المكتب الإعلامي لرئيس الوزراء (يوتيوب), CC BY 4.0', bio: 'A Kurdish politician of the Patriotic Union of Kurdistan, born in 1968 and trained as an engineer. He was chief of staff to several presidents and environment minister before parliament elected him.', wiki: 'https://en.wikipedia.org/wiki/Nizar_Amidi' };
+const ZAIDI: Omit<Leader, 'title'> = { name: 'Ali al-Zaidi', since: '14 May 2026', portrait: zaidi, portraitCredit: 'White House https://x.com/WhiteHouse%7CThe White House, Public domain', bio: 'A banker and businessman born in Baghdad, with degrees in law and in finance. He had held no political office before the Shia Coordination Framework put him forward as a compromise choice.', wiki: 'https://en.wikipedia.org/wiki/Ali_al-Zaidi' };
 
 export const politics: Politics = {
 system: 'Federal parliamentary republic',

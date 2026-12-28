@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Maize arepas at almost any hour, with Indigenous, Spanish and African roots and Caribbean, Andean and plains variations.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: "TasteAtlas (rank and score not read; placeholder kept hidden)", url: "https://www.tasteatlas.com/best/cuisines" } },
 dishes: [
-{ course: "starter", name: "Tequeños", detail: "Sticks of white cheese wrapped in dough and fried, a fixture of parties.", image: tequenos, imageCredit: "CREDIT_tequenos" },
-{ course: "main", name: "Pabellón criollo", detail: "Shredded beef, black beans, rice and fried plantain on one plate.", image: pabellon, imageCredit: "CREDIT_pabellon" },
-{ course: "dessert", name: "Quesillo", detail: "A caramel custard, richer than a plain flan.", image: quesillo, imageCredit: "CREDIT_quesillo" },
+{ course: "starter", name: "Tequeños", detail: "Sticks of white cheese wrapped in dough and fried, a fixture of parties.", image: tequenos, imageCredit: "Benoît Prieur, CC0" },
+{ course: "main", name: "Pabellón criollo", detail: "Shredded beef, black beans, rice and fried plantain on one plate.", image: pabellon, imageCredit: "Wilfredo Rodríguez (Wilfredor), CC BY-SA 4.0" },
+{ course: "dessert", name: "Quesillo", detail: "A caramel custard, richer than a plain flan.", image: quesillo, imageCredit: "Alfredo, CC BY-SA 3.0" },
 ],
 drinks: [
-{ name: "Papelón con limón", kind: "Soft drink", detail: "Raw cane sugar dissolved in water with lime, served cold.", image: papelon, imageCredit: "CREDIT_papelon" },
-{ name: "Chicha", kind: "Soft drink", detail: "A thick, sweet, milky rice drink, often dusted with cinnamon.", image: chicha, imageCredit: "CREDIT_chicha" },
-{ name: "Ron de Venezuela", kind: "Spirit", detail: "Aged cane rum with a protected designation of origin.", image: ron, imageCredit: "CREDIT_ron" },
+{ name: "Papelón con limón", kind: "Soft drink", detail: "Raw cane sugar dissolved in water with lime, served cold.", image: papelon, imageCredit: "Muago, CC0" },
+{ name: "Chicha", kind: "Soft drink", detail: "A thick, sweet, milky rice drink, often dusted with cinnamon.", image: chicha, imageCredit: "Crescendo, CC BY-SA 4.0" },
+{ name: "Ron de Venezuela", kind: "Spirit", detail: "Aged cane rum with a protected designation of origin.", image: ron, imageCredit: "Der Kreole, CC BY-SA 4.0" },
 ],
 },
 music: [

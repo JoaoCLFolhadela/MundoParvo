@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import mahama from './portraits/mahama.jpg';
 
-const MAHAMA: Omit<Leader, 'title'> = { name: 'John Dramani Mahama', since: '7 January 2025', portrait: mahama, portraitCredit: 'CREDIT_mahama', bio: 'Born in 1958, he was a member of parliament, minister and vice president. He became president in 2012 on the death of John Atta Mills, lost in 2016, and won the office back in December 2024.', wiki: 'https://en.wikipedia.org/wiki/John_Mahama' };
+const MAHAMA: Omit<Leader, 'title'> = { name: 'John Dramani Mahama', since: '7 January 2025', portrait: mahama, portraitCredit: 'Republic of Korea, CC BY-SA 4.0', bio: 'Born in 1958, he was a member of parliament, minister and vice president. He became president in 2012 on the death of John Atta Mills, lost in 2016, and won the office back in December 2024.', wiki: 'https://en.wikipedia.org/wiki/John_Mahama' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

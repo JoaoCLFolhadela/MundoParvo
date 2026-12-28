@@ -7,7 +7,6 @@ import bandera from './dishes/bandera.jpg';
 import habichuelas from './dishes/habichuelas.jpg';
 import presidente from './drinks/presidente.jpg';
 import mamajuana from './drinks/mamajuana.jpg';
-import morirsonando from './drinks/morirsonando.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Dominican Republic', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/dr.json' };
 
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Spanish, Taíno and African cooking built on rice, beans, plantain and cassava, with a midday plate that most homes share.',
 ranking: { rank: 60, of: 100, score: 3.8, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Yaniqueque', detail: 'A thin, crisp round of fried dough, sold at stalls and on beaches.', image: yaniqueque, imageCredit: 'CREDIT_yaniqueque' },
-{ course: 'main', name: 'La bandera', detail: 'Rice, red beans and stewed meat, the everyday lunch, named "the flag".', image: bandera, imageCredit: 'CREDIT_bandera' },
-{ course: 'dessert', name: 'Habichuelas con dulce', detail: 'A sweet cream of red beans, milk and spices, made in Lent and shared with neighbours.', image: habichuelas, imageCredit: 'CREDIT_habichuelas' },
+{ course: 'starter', name: 'Yaniqueque', detail: 'A thin, crisp round of fried dough, sold at stalls and on beaches.', image: yaniqueque, imageCredit: 'Ll1324, CC0' },
+{ course: 'main', name: 'La bandera', detail: 'Rice, red beans and stewed meat, the everyday lunch, named "the flag".', image: bandera, imageCredit: '' },
+{ course: 'dessert', name: 'Habichuelas con dulce', detail: 'A sweet cream of red beans, milk and spices, made in Lent and shared with neighbours.', image: habichuelas, imageCredit: 'Arlene Campusano, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Presidente', kind: 'Beer', detail: 'The national lager, served so cold the bottle frosts.', image: presidente, imageCredit: 'CREDIT_presidente' },
-{ name: 'Mamajuana', kind: 'Spirit', detail: 'Rum, red wine and honey steeped with bark and herbs.', image: mamajuana, imageCredit: 'CREDIT_mamajuana' },
-{ name: 'Morir soñando', kind: 'Soft drink', detail: 'Orange juice and milk over ice; the name means "to die dreaming".', image: morirsonando, imageCredit: 'CREDIT_morirsonando' },
+{ name: 'Presidente', kind: 'Beer', detail: 'The national lager, served so cold the bottle frosts.', image: presidente, imageCredit: 'Enmanuelgac, CC BY-SA 4.0' },
+{ name: 'Mamajuana', kind: 'Spirit', detail: 'Rum, red wine and honey steeped with bark and herbs.', image: mamajuana, imageCredit: 'Anna Cervova, Public Domain' },
+{ name: 'Morir soñando', kind: 'Soft drink', detail: 'Orange juice and milk over ice; the name means "to die dreaming".' },
 ],
 },
 music: [

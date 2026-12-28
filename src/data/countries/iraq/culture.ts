@@ -23,14 +23,14 @@ gastronomy: {
 about: 'River fish, rice, lamb, flatbread and dates, with Kurdish, Turkish, Persian and Levantine neighbours all leaving a mark.',
 ranking: { rank: 60, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Kubba', detail: 'Shells of bulgur or rice stuffed with spiced meat, fried or simmered in soup.', image: kubba, imageCredit: 'CREDIT_kubba' },
-{ course: 'main', name: 'Masgouf', detail: 'Carp split open and roasted slowly beside a wood fire.', image: masgouf, imageCredit: 'CREDIT_masgouf' },
-{ course: 'dessert', name: 'Kleicha', detail: 'Filled biscuits, often with dates, baked for the Eid holidays and other feasts.', image: kleicha, imageCredit: 'CREDIT_kleicha' },
+{ course: 'starter', name: 'Kubba', detail: 'Shells of bulgur or rice stuffed with spiced meat, fried or simmered in soup.', image: kubba, imageCredit: 'Bazel, CC BY-SA 3.0' },
+{ course: 'main', name: 'Masgouf', detail: 'Carp split open and roasted slowly beside a wood fire.', image: masgouf, imageCredit: 'Hill93, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Kleicha', detail: 'Filled biscuits, often with dates, baked for the Eid holidays and other feasts.', image: kleicha, imageCredit: 'Faisal1904, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Chai', kind: 'Hot drink', detail: 'Strong black tea, sometimes with cardamom, in small waisted glasses.', image: chai, imageCredit: 'CREDIT_chai' },
-{ name: 'Shinina', kind: 'Soft drink', detail: 'Cold salted yoghurt thinned with water.', image: shinina, imageCredit: 'CREDIT_shinina' },
-{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns cloudy with water; sale is restricted.', image: arak, imageCredit: 'CREDIT_arak' },
+{ name: 'Chai', kind: 'Hot drink', detail: 'Strong black tea, sometimes with cardamom, in small waisted glasses.', image: chai, imageCredit: 'Mustafa Waad Saeed, CC BY-SA 4.0' },
+{ name: 'Shinina', kind: 'Soft drink', detail: 'Cold salted yoghurt thinned with water.', image: shinina, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
+{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns cloudy with water; sale is restricted.', image: arak, imageCredit: 'Preacher lad, CC BY-SA 4.0' },
 ],
 },
 music: [

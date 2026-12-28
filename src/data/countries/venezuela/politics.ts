@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import delcy from './portraits/delcy.jpg';
 
-const DELCY: Omit<Leader, 'title'> = { name: 'Delcy Rodríguez', since: '5 January 2026', portrait: delcy, portraitCredit: 'CREDIT_delcy', bio: "Born in Caracas in 1969, a lawyer, she served as minister of communication, foreign minister, president of the 2017 Constituent Assembly and vice president from 2018. She became acting president in January 2026, after United States forces seized Nicolás Maduro; the courts still treat him as the president.", wiki: "https://en.wikipedia.org/wiki/Delcy_Rodr%C3%ADguez" };
+const DELCY: Omit<Leader, 'title'> = { name: 'Delcy Rodríguez', since: '5 January 2026', portrait: delcy, portraitCredit: 'Presidency of Venezuela, Public domain', bio: "Born in Caracas in 1969, a lawyer, she served as minister of communication, foreign minister, president of the 2017 Constituent Assembly and vice president from 2018. She became acting president in January 2026, after United States forces seized Nicolás Maduro; the courts still treat him as the president.", wiki: "https://en.wikipedia.org/wiki/Delcy_Rodr%C3%ADguez" };
 
 export const politics: Politics = {
 system: 'Federal presidential republic',

@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import abinader from './portraits/abinader.jpg';
 
-const ABINADER: Omit<Leader, 'title'> = { name: 'Luis Abinader', since: '16 August 2020', portrait: abinader, portraitCredit: 'CREDIT_abinader', bio: 'Born in 1967, he is an economist who managed his family’s business group before politics. He ran for president in 2016, won in 2020 and was re-elected in 2024, and has chaired his party since September 2026.', wiki: 'https://en.wikipedia.org/wiki/Luis_Abinader' };
+const ABINADER: Omit<Leader, 'title'> = { name: 'Luis Abinader', since: '16 August 2020', portrait: abinader, portraitCredit: 'Dra. Etty Chaer, CC BY-SA 4.0', bio: 'Born in 1967, he is an economist who managed his family’s business group before politics. He ran for president in 2016, won in 2020 and was re-elected in 2024, and has chaired his party since September 2026.', wiki: 'https://en.wikipedia.org/wiki/Luis_Abinader' };
 const CH = { name: 'Wikipedia: Chamber of Deputies of the Dominican Republic', url: 'https://en.wikipedia.org/wiki/Chamber_of_Deputies_of_the_Dominican_Republic' };
 
 export const politics: Politics = {

@@ -6,7 +6,6 @@ import locro from './dishes/locro.jpg';
 import encebollado from './dishes/encebollado.jpg';
 import espumilla from './dishes/espumilla.jpg';
 import canelazo from './drinks/canelazo.jpg';
-import pilsener from './drinks/pilsener.jpg';
 import coladamorada from './drinks/coladamorada.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Ecuador', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json' };
@@ -25,14 +24,14 @@ gastronomy: {
 about: 'Potatoes, maize and pork in the mountains, plantain, fish and seafood on the coast, and cassava and river fish in the Amazon.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Locro de papa', detail: 'A thick potato and cheese soup served with avocado.', image: locro, imageCredit: 'CREDIT_locro' },
-{ course: 'main', name: 'Encebollado', detail: 'Tuna and cassava soup heaped with pickled red onion, loved on the coast.', image: encebollado, imageCredit: 'CREDIT_encebollado' },
-{ course: 'dessert', name: 'Espumilla', detail: 'A light whipped cream of guava and egg white, sold in cones.', image: espumilla, imageCredit: 'CREDIT_espumilla' },
+{ course: 'starter', name: 'Locro de papa', detail: 'A thick potato and cheese soup served with avocado.', image: locro, imageCredit: 'Matías Repetto/GCBA, CC BY 2.5 ar' },
+{ course: 'main', name: 'Encebollado', detail: 'Tuna and cassava soup heaped with pickled red onion, loved on the coast.', image: encebollado, imageCredit: 'Ministerio de Turismo Ecuador from Ecuador, CC BY-SA 2.0' },
+{ course: 'dessert', name: 'Espumilla', detail: 'A light whipped cream of guava and egg white, sold in cones.', image: espumilla, imageCredit: 'LittleT889, CC BY 4.0' },
 ],
 drinks: [
-{ name: 'Canelazo', kind: 'Hot drink', detail: 'Cane spirit warmed with cinnamon, sugar and fruit on cold Andean nights.', image: canelazo, imageCredit: 'CREDIT_canelazo' },
-{ name: 'Pilsener', kind: 'Beer', detail: 'The best-known national lager, brewed since 1913.', image: pilsener, imageCredit: 'CREDIT_pilsener' },
-{ name: 'Colada morada', kind: 'Hot drink', detail: 'A thick purple maize and fruit drink for the Day of the Dead.', image: coladamorada, imageCredit: 'CREDIT_coladamorada' },
+{ name: 'Canelazo', kind: 'Hot drink', detail: 'Cane spirit warmed with cinnamon, sugar and fruit on cold Andean nights.', image: canelazo, imageCredit: 'momentcaptured1 from NYC, USA, CC BY 2.0' },
+{ name: 'Pilsener', kind: 'Beer', detail: 'The best-known national lager, brewed since 1913.' },
+{ name: 'Colada morada', kind: 'Hot drink', detail: 'A thick purple maize and fruit drink for the Day of the Dead.', image: coladamorada, imageCredit: 'Juan Jorge Arellano Lima, Perú, CC BY-SA 2.0' },
 ],
 },
 music: [

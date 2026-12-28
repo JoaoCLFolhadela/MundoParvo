@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Chinese, Malay, Indian and Peranakan cooking side by side, eaten above all at open-air hawker centres.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Satay", detail: "Small skewers of marinated meat grilled over charcoal, with peanut sauce.", image: satay, imageCredit: 'CREDIT_satay' },
-{ course: 'main', name: "Hainanese chicken rice", detail: "Poached chicken over rice cooked in its stock, with chilli and ginger sauces.", image: chickenrice, imageCredit: 'CREDIT_chickenrice' },
-{ course: 'dessert', name: "Ice kachang", detail: "A mound of shaved ice with bright syrups over red beans and jellies.", image: icekacang, imageCredit: 'CREDIT_icekacang' },
+{ course: 'starter', name: "Satay", detail: "Small skewers of marinated meat grilled over charcoal, with peanut sauce.", image: satay, imageCredit: 'Jkr2255, CC BY-SA 4.0' },
+{ course: 'main', name: "Hainanese chicken rice", detail: "Poached chicken over rice cooked in its stock, with chilli and ginger sauces.", image: chickenrice, imageCredit: 'No machine-readable author provided. Terence assumed (based , CC BY 2.5' },
+{ course: 'dessert', name: "Ice kachang", detail: "A mound of shaved ice with bright syrups over red beans and jellies.", image: icekacang, imageCredit: 'Andrew Bogott, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Kopi", kind: 'Hot drink', detail: "Strong coffee from beans roasted with butter, usually with condensed milk.", image: kopi, imageCredit: 'CREDIT_kopi' },
-{ name: "Singapore Sling", kind: 'Cocktail', detail: "A pink gin cocktail created at the Raffles Hotel in the early 1900s.", image: sling, imageCredit: 'CREDIT_sling' },
-{ name: "Bandung", kind: 'Soft drink', detail: "Milk flavoured and coloured with rose syrup, served cold.", image: bandung, imageCredit: 'CREDIT_bandung' },
+{ name: "Kopi", kind: 'Hot drink', detail: "Strong coffee from beans roasted with butter, usually with condensed milk.", image: kopi, imageCredit: 'ReySussy, CC BY-SA 4.0' },
+{ name: "Singapore Sling", kind: 'Cocktail', detail: "A pink gin cocktail created at the Raffles Hotel in the early 1900s.", image: sling, imageCredit: 'Paul2520, CC BY 4.0' },
+{ name: "Bandung", kind: 'Soft drink', detail: "Milk flavoured and coloured with rose syrup, served cold.", image: bandung, imageCredit: 'Kyle Lam, CC BY-SA 2.0' },
 ],
 },
 music: [

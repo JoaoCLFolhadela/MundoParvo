@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on cassava, yam, plantain, maize and rice, with peppery soups and stews and fish from the coast.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Kelewele', detail: 'Ripe plantain cubes fried with ginger and pepper, a favourite evening street snack.', image: kelewele, imageCredit: 'CREDIT_kelewele' },
-{ course: 'main', name: 'Jollof rice', detail: 'Rice cooked in a spiced tomato sauce, the subject of a friendly rivalry with Nigeria.', image: jollof, imageCredit: 'CREDIT_jollof' },
-{ course: 'dessert', name: 'Bofrot', detail: 'Soft balls of fried sweet dough.', image: bofrot, imageCredit: 'CREDIT_bofrot' },
+{ course: 'starter', name: 'Kelewele', detail: 'Ripe plantain cubes fried with ginger and pepper, a favourite evening street snack.', image: kelewele, imageCredit: 'Waakye,_Kelewele_&_Fried_Yaw.jpg : Mac-Jordan Degadjor deriv, CC BY 2.0' },
+{ course: 'main', name: 'Jollof rice', detail: 'Rice cooked in a spiced tomato sauce, the subject of a friendly rivalry with Nigeria.', image: jollof, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Bofrot', detail: 'Soft balls of fried sweet dough.', image: bofrot, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Sobolo', kind: 'Soft drink', detail: 'A chilled hibiscus drink, often spiced with ginger.', image: sobolo, imageCredit: 'CREDIT_sobolo' },
-{ name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by the hour.', image: palmwine, imageCredit: 'CREDIT_palmwine' },
-{ name: 'Asaana', kind: 'Soft drink', detail: 'A brown, lightly fermented maize drink with caramel.', image: asaana, imageCredit: 'CREDIT_asaana' },
+{ name: 'Sobolo', kind: 'Soft drink', detail: 'A chilled hibiscus drink, often spiced with ginger.', image: sobolo, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
+{ name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, sweet when fresh and stronger by the hour.', image: palmwine, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Asaana', kind: 'Soft drink', detail: 'A brown, lightly fermented maize drink with caramel.', image: asaana, imageCredit: 'Xibitgh, CC BY-SA 4.0' },
 ],
 },
 music: [

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Malay, Chinese, Indian and Bornean kitchens side by side, rich in coconut milk, chilli, spices and rice.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Satay', detail: 'Skewers of marinated meat grilled over charcoal, with peanut sauce.', image: satay, imageCredit: 'CREDIT_satay' },
-{ course: 'main', name: 'Nasi lemak', detail: 'Rice cooked in coconut milk with sambal, fried anchovies, peanuts, egg and cucumber.', image: nasilemak, imageCredit: 'CREDIT_nasilemak' },
-{ course: 'dessert', name: 'Cendol', detail: 'Shaved ice with green rice-flour jelly, coconut milk and palm sugar.', image: cendol, imageCredit: 'CREDIT_cendol' },
+{ course: 'starter', name: 'Satay', detail: 'Skewers of marinated meat grilled over charcoal, with peanut sauce.', image: satay, imageCredit: 'Sharon Hahn Darlin, CC BY 2.0' },
+{ course: 'main', name: 'Nasi lemak', detail: 'Rice cooked in coconut milk with sambal, fried anchovies, peanuts, egg and cucumber.', image: nasilemak, imageCredit: 'Meandkancil2020, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Cendol', detail: 'Shaved ice with green rice-flour jelly, coconut milk and palm sugar.', image: cendol, imageCredit: 'Wiki Farazi, CC0' },
 ],
 drinks: [
-{ name: 'Teh tarik', kind: 'Hot drink', detail: 'Milk tea poured from a height between two mugs until frothy.', image: tehtarik, imageCredit: 'CREDIT_tehtarik' },
-{ name: 'Air bandung', kind: 'Soft drink', detail: 'Pink milk flavoured with rose syrup.', image: bandung, imageCredit: 'CREDIT_bandung' },
-{ name: 'Tuak', kind: 'Rice wine', detail: 'A home brew of Sarawak’s Iban, poured at the harvest festival.', image: tuak, imageCredit: 'CREDIT_tuak' },
+{ name: 'Teh tarik', kind: 'Hot drink', detail: 'Milk tea poured from a height between two mugs until frothy.', image: tehtarik, imageCredit: 'Yu Chu Chin, CC BY-SA 4.0' },
+{ name: 'Air bandung', kind: 'Soft drink', detail: 'Pink milk flavoured with rose syrup.', image: bandung, imageCredit: 'Kyle Lam, CC BY-SA 2.0' },
+{ name: 'Tuak', kind: 'Rice wine', detail: 'A home brew of Sarawak’s Iban, poured at the harvest festival.', image: tuak, imageCredit: 'Jpatokal, CC BY-SA 4.0' },
 ],
 },
 music: [
