@@ -6,7 +6,6 @@ import sambusa from './dishes/sambusa.jpg';
 import qurutob from './dishes/qurutob.jpg';
 import halva from './dishes/halva.jpg';
 import greentea from './drinks/greentea.jpg';
-import shirchoy from './drinks/shirchoy.jpg';
 import kompot from './drinks/kompot.jpg';
 
 export const culture: Culture = {
@@ -21,14 +20,14 @@ gastronomy: {
 about: 'Bread, rice, noodles and dairy, shared from one large plate, with fruit in summer and tea at every meal.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Sambusa", detail: "Flaky pastries filled with meat and onion or pumpkin, baked in a clay oven.", image: sambusa, imageCredit: '' },
-{ course: "main", name: "Qurutob", detail: "Strips of flaky flatbread soaked in a salty yoghurt sauce, topped with fried onions and fresh vegetables.", image: qurutob, imageCredit: '' },
-{ course: "dessert", name: "Halva", detail: "A dense sweet of flour or sesame, sugar and fat, often with nuts, served with tea.", image: halva, imageCredit: '' },
+{ course: "starter", name: "Sambusa", detail: "Flaky pastries filled with meat and onion or pumpkin, baked in a clay oven.", image: sambusa, imageCredit: 'Moheen Reeyad, CC BY-SA 4.0' },
+{ course: "main", name: "Qurutob", detail: "Strips of flaky flatbread soaked in a salty yoghurt sauce, topped with fried onions and fresh vegetables.", image: qurutob, imageCredit: 'Zosya95, CC0' },
+{ course: "dessert", name: "Halva", detail: "A dense sweet of flour or sesame, sugar and fat, often with nuts, served with tea.", image: halva, imageCredit: 'Shuhrenataxmedov, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Choi kabud", kind: "Hot drink", detail: "Green tea poured into small bowls, the welcome for every guest.", image: greentea, imageCredit: '' },
-{ name: "Shirchoy", kind: "Hot drink", detail: "Salted milk tea with butter, a warming breakfast in the Pamirs.", image: shirchoy, imageCredit: '' },
-{ name: "Kompot", kind: "Soft drink", detail: "A sweet drink of stewed fruit, served cold or warm.", image: kompot, imageCredit: '' },
+{ name: "Choi kabud", kind: "Hot drink", detail: "Green tea poured into small bowls, the welcome for every guest.", image: greentea, imageCredit: 'Ibrahimjon, CC BY 2.5' },
+{ name: "Shirchoy", kind: "Hot drink", detail: "Salted milk tea with butter, a warming breakfast in the Pamirs." },
+{ name: "Kompot", kind: "Soft drink", detail: "A sweet drink of stewed fruit, served cold or warm.", image: kompot, imageCredit: 'Biso, CC BY 3.0' },
 ],
 },
 music: [

@@ -22,14 +22,14 @@ gastronomy: {
 about: 'A Levantine kitchen of bulgur, chickpeas, olive oil and yoghurt, with Aleppo famous for spice and variety.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Muhammara', detail: 'A red dip from Aleppo of roasted peppers, walnuts and pomegranate molasses.', image: muhammara, imageCredit: '' },
-{ course: 'main', name: 'Kibbeh', detail: 'Bulgur and minced meat, stuffed and fried, baked or cooked in yoghurt.', image: kibbeh, imageCredit: '' },
+{ course: 'starter', name: 'Muhammara', detail: 'A red dip from Aleppo of roasted peppers, walnuts and pomegranate molasses.', image: muhammara, imageCredit: 'Krista, CC BY 2.0' },
+{ course: 'main', name: 'Kibbeh', detail: 'Bulgur and minced meat, stuffed and fried, baked or cooked in yoghurt.', image: kibbeh, imageCredit: 'Bazel, CC BY-SA 3.0' },
 { course: 'dessert', name: 'Halawet el-jibn', detail: 'Soft cheese and semolina rolls filled with cream, from Hama and Homs.', image: halawetjibn, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns milky with water.', image: arak, imageCredit: '' },
-{ name: 'Mate', kind: 'Hot drink', detail: 'South American herb tea, brought home by emigrants and shared at length.', image: mate, imageCredit: '' },
-{ name: 'Jallab', kind: 'Soft drink', detail: 'Iced date or grape syrup with rose water and pine nuts.', image: jallab, imageCredit: '' },
+{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns milky with water.', image: arak, imageCredit: 'Preacher lad, CC BY-SA 4.0' },
+{ name: 'Mate', kind: 'Hot drink', detail: 'South American herb tea, brought home by emigrants and shared at length.', image: mate, imageCredit: 'No machine-readable author provided. Jorgealfonso assumed (b, CC BY-SA 2.5' },
+{ name: 'Jallab', kind: 'Soft drink', detail: 'Iced date or grape syrup with rose water and pine nuts.', image: jallab, imageCredit: 'Adam Jung, CC BY 2.0' },
 ],
 },
 music: [

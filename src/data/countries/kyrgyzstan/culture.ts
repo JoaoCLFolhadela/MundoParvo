@@ -6,7 +6,6 @@ import samsa from './dishes/samsa.jpg';
 import beshbarmak from './dishes/beshbarmak.jpg';
 import chakchak from './dishes/chakchak.jpg';
 import kymyz from './drinks/kymyz.jpg';
-import maksym from './drinks/maksym.jpg';
 import bozo from './drinks/bozo.jpg';
 
 export const culture: Culture = {
@@ -21,14 +20,14 @@ gastronomy: {
 about: 'Herders’ food of meat, milk and dough, enriched by Uzbek, Dungan, Uyghur and Russian cooking.',
 ranking: { rank: 80, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Samsa", detail: "Flaky baked pastry filled with meat and onion, sold hot from clay ovens.", image: samsa, imageCredit: '' },
-{ course: "main", name: "Beshbarmak", detail: "Boiled meat shredded over flat noodles in broth, the great feast dish.", image: beshbarmak, imageCredit: '' },
-{ course: "dessert", name: "Chak-chak", detail: "Small pieces of fried dough bound with honey and piled high.", image: chakchak, imageCredit: '' },
+{ course: "starter", name: "Samsa", detail: "Flaky baked pastry filled with meat and onion, sold hot from clay ovens.", image: samsa, imageCredit: 'Ji-Elle, CC BY-SA 4.0' },
+{ course: "main", name: "Beshbarmak", detail: "Boiled meat shredded over flat noodles in broth, the great feast dish.", image: beshbarmak, imageCredit: 'Arthoum, CC BY-SA 4.0' },
+{ course: "dessert", name: "Chak-chak", detail: "Small pieces of fried dough bound with honey and piled high.", image: chakchak, imageCredit: 'Solijon Solayev, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: "Kymyz", kind: "Fermented milk", detail: "Slightly sour, lightly alcoholic mare’s milk, fresh in summer.", image: kymyz, imageCredit: '' },
-{ name: "Maksym", kind: "Soft drink", detail: "A cool, slightly fizzy drink of fermented grain.", image: maksym, imageCredit: '' },
-{ name: "Bozo", kind: "Grain drink", detail: "A thick, mildly alcoholic winter drink made from grain.", image: bozo, imageCredit: '' },
+{ name: "Kymyz", kind: "Fermented milk", detail: "Slightly sour, lightly alcoholic mare’s milk, fresh in summer.", image: kymyz, imageCredit: 'A.Savin, CC BY-SA 3.0' },
+{ name: "Maksym", kind: "Soft drink", detail: "A cool, slightly fizzy drink of fermented grain." },
+{ name: "Bozo", kind: "Grain drink", detail: "A thick, mildly alcoholic winter drink made from grain.", image: bozo, imageCredit: 'FoPen, CC BY-SA 3.0' },
 ],
 },
 music: [

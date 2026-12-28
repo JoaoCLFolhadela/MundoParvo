@@ -26,9 +26,9 @@ dishes: [
 { course: 'dessert', name: "Omani halwa", detail: "A sticky sweet of starch, sugar, ghee, saffron and rose water.", image: halwa, imageCredit: '' },
 ],
 drinks: [
-{ name: "Kahwa", kind: 'Hot drink', detail: "Coffee with cardamom, poured for guests and taken with dates.", image: kahwa, imageCredit: '' },
-{ name: "Laban", kind: 'Soft drink', detail: "Salty, tangy buttermilk that cools the body.", image: laban, imageCredit: '' },
-{ name: "Karak tea", kind: 'Hot drink', detail: "Strong milk tea with cardamom, bought at roadside stalls.", image: karak, imageCredit: '' },
+{ name: "Kahwa", kind: 'Hot drink', detail: "Coffee with cardamom, poured for guests and taken with dates.", image: kahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: "Laban", kind: 'Soft drink', detail: "Salty, tangy buttermilk that cools the body.", image: laban, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
+{ name: "Karak tea", kind: 'Hot drink', detail: "Strong milk tea with cardamom, bought at roadside stalls.", image: karak, imageCredit: 'Dadhichbittu007, CC BY-SA 4.0' },
 ],
 },
 music: [{"name": "Al-Razha", "detail": "A men’s sword dance with drums and chanted poetry."}, {"name": "Al-Azi", "detail": "Proud poetry recited by a soloist, answered by a group."}, {"name": "Al-Barah", "detail": "Dancers with daggers move to drums and pipes."}, {"name": "Liwa", "detail": "A dance with East African roots, led by a reed pipe."}, {"name": "Sea songs", "detail": "Sailors’ chants that kept time on the dhows."}, {"name": "Royal Oman Symphony Orchestra", "detail": "A Western-style orchestra founded under Sultan Qaboos."}],

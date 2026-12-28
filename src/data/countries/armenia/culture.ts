@@ -5,7 +5,6 @@ import { dress } from './dress';
 import spas from './dishes/spas.jpg';
 import harissa from './dishes/harissa.jpg';
 import gata from './dishes/gata.jpg';
-import brandy from './drinks/brandy.jpg';
 import wine from './drinks/wine.jpg';
 import tan from './drinks/tan.jpg';
 
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Built on wheat, lamb, yoghurt, herbs and fruit, with lavash bread at nearly every table.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Spas', detail: 'A warm, tangy soup of yoghurt, wheat grains and herbs.', image: spas, imageCredit: '' },
-{ course: 'main', name: 'Harissa', detail: 'Wheat and chicken or lamb cooked for hours into a thick porridge.', image: harissa, imageCredit: '' },
-{ course: 'dessert', name: 'Gata', detail: 'A sweet, buttery pastry with a crumbly filling, often stamped with patterns.', image: gata, imageCredit: '' },
+{ course: 'starter', name: 'Spas', detail: 'A warm, tangy soup of yoghurt, wheat grains and herbs.', image: spas, imageCredit: 'Hakskdnsnsnnd, CC0' },
+{ course: 'main', name: 'Harissa', detail: 'Wheat and chicken or lamb cooked for hours into a thick porridge.', image: harissa, imageCredit: 'Ketone16, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Gata', detail: 'A sweet, buttery pastry with a crumbly filling, often stamped with patterns.', image: gata, imageCredit: 'Rita Willaert from 9890 Gavere, Belgium, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Armenian brandy', kind: 'Spirit', detail: 'Grape brandy aged in oak, the country’s most famous drink.', image: brandy, imageCredit: '' },
-{ name: 'Areni wine', kind: 'Wine', detail: 'Red wine from the Areni grape of the Vayots Dzor hills.', image: wine, imageCredit: '' },
-{ name: 'Tan', kind: 'Soft drink', detail: 'Cool salted yoghurt thinned with water.', image: tan, imageCredit: '' },
+{ name: 'Armenian brandy', kind: 'Spirit', detail: 'Grape brandy aged in oak, the country’s most famous drink.' },
+{ name: 'Areni wine', kind: 'Wine', detail: 'Red wine from the Areni grape of the Vayots Dzor hills.', image: wine, imageCredit: 'Unknown author, Public domain' },
+{ name: 'Tan', kind: 'Soft drink', detail: 'Cool salted yoghurt thinned with water.', image: tan, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },
 music: [

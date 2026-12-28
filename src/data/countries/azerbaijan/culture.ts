@@ -6,7 +6,6 @@ import dovga from './dishes/dovga.jpg';
 import plov from './dishes/plov.jpg';
 import shekerbura from './dishes/shekerbura.jpg';
 import tea from './drinks/tea.jpg';
-import sherbet from './drinks/sherbet.jpg';
 import ayran from './drinks/ayran.jpg';
 
 const FB: Source = {"name": "CIA World Factbook: Azerbaijan", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/aj.json"};
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Herbs, saffron rice, lamb and fruit, with Persian and Turkish links and dishes that change from region to region.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Dovga", detail: "A warm or cold soup of yoghurt, rice and fresh herbs.", image: dovga, imageCredit: '' },
-{ course: 'main', name: "Plov", detail: "Saffron rice served with meat, dried fruit and chestnuts, often under a golden crust.", image: plov, imageCredit: '' },
-{ course: 'dessert', name: "Shekerbura", detail: "Half-moon pastries filled with nuts and sugar, patterned by hand for Novruz.", image: shekerbura, imageCredit: '' },
+{ course: 'starter', name: "Dovga", detail: "A warm or cold soup of yoghurt, rice and fresh herbs.", image: dovga, imageCredit: 'Moonsun1981, CC BY-SA 3.0' },
+{ course: 'main', name: "Plov", detail: "Saffron rice served with meat, dried fruit and chestnuts, often under a golden crust.", image: plov, imageCredit: 'Miansari66, CC0' },
+{ course: 'dessert', name: "Shekerbura", detail: "Half-moon pastries filled with nuts and sugar, patterned by hand for Novruz.", image: shekerbura, imageCredit: 'Liya Pyatakova, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: "Black tea", kind: "Hot drink", detail: "Served strong in pear-shaped glasses with jam, lemon or sugar lumps.", image: tea, imageCredit: '' },
-{ name: "Sherbet", kind: "Soft drink", detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts.", image: sherbet, imageCredit: '' },
-{ name: "Ayran", kind: "Soft drink", detail: "Yoghurt thinned with water and salted, often with herbs.", image: ayran, imageCredit: '' },
+{ name: "Black tea", kind: "Hot drink", detail: "Served strong in pear-shaped glasses with jam, lemon or sugar lumps.", image: tea, imageCredit: 'azerbaijani photographer, CC BY-SA 4.0' },
+{ name: "Sherbet", kind: "Soft drink", detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts." },
+{ name: "Ayran", kind: "Soft drink", detail: "Yoghurt thinned with water and salted, often with herbs.", image: ayran, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },
 music: [
