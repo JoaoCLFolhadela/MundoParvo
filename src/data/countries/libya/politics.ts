@@ -12,7 +12,7 @@ power: { holders: [
 {"name": "Presidential Council", "role": "Collective head of state", "detail": "Three members, one from each historic region."},
 {"name": "Government of National Unity", "role": "Governs from Tripoli", "detail": "Led by Abdul Hamid Dbeibeh and recognised by the UN."},
 {"name": "Eastern government", "role": "Rival cabinet", "detail": "Led by Osama Hammad and backed by the House and the eastern army."},
-{"name": "Libyan National Army", "role": "Rules much of the east and south", "detail": "Commanded by Saddam Haftar, who took over from his father Khalifa in December 2026."},
+{"name": "Libyan National Army", "role": "Rules much of the east and south", "detail": "Commanded by Saddam Haftar, named in December 2026 to succeed his father Khalifa."},
 {"name": "House of Representatives", "role": "Parliament", "detail": "Elected in 2014 and sitting mainly in the east."},
 {"name": "High Council of State", "role": "Advisory chamber", "detail": "Sits in Tripoli, chaired by Mohammed Takala."},
 ], source: {"name": "Wikipedia: Government of National Stability", "url": "https://en.wikipedia.org/wiki/Government_of_National_Stability"} },
