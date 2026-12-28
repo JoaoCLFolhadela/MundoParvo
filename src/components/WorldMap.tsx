@@ -9,7 +9,7 @@ import { world } from '../data/worldShapes';
 import { countries, loadCountry } from '../data';
 import { ANTARCTICA_ID } from '../data/antarctica';
 import { colourFor, GREENLAND_ID, ICE, UNCHARTED } from '../data/mapColours';
-import { oceanNames, type OceanName } from '../data/oceans';
+import { seaNames, type SeaName } from '../data/oceans';
 import { VATICAN_ID } from '../data/vatican/id';
 
 const ITALY_ID = '380';
@@ -962,7 +962,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   }, []);
 
   // All geometry is projected to SVG path strings once, never again on zoom, pan or hover.
-  const { features, paths, antarctica, path, projection, oceans, outline } = useMemo(() => {
+  const { features, paths, antarctica, path, projection, seas, outline } = useMemo(() => {
     const topo = world;
     const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
     // Centred on 11°E, so the map's two edges meet in the Bering Strait and Russia is not cut in two.
@@ -977,7 +977,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       antarctica: p(fc.features.find((f) => f.properties.name === 'Antarctica')!) ?? '',
       path: p,
       projection,
-      oceans: oceanNames(projection),
+      seas: seaNames(projection),
       outline: p({ type: 'Sphere' }) ?? '',
     };
   }, []);
@@ -1290,14 +1290,19 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     return out;
   }, [god, layersOn, projectedLandmarks, kStep, warMarks]);
 
-  const visibleCities = useMemo(() => {
+  /** Where belt names and pins are, for the names of cities and seas to give way to */
+  const fixed = useMemo<Box[]>(() => {
     const k = kStep;
-    // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
-    const fixed: Box[] = [
+    return [
       ...belts.flatMap((l) => beltBoxes(l, k)),
       ...(god && centreOn ? CENTRE.map((p) => { const [x, y] = projection(p.at)!; return { x0: x - 10 / k, y0: y - 10 / k, x1: x + 10 / k, y1: y + 10 / k }; }) : []),
       ...landmarkPins.map(({ l, x, y }) => ({ x0: x - 10 / k, y0: y - 10 / k, x1: x + (k >= PIN_NAMES_AT ? 14 + l.name.length * 6.4 : 10) / k, y1: y + 10 / k })),
     ];
+  }, [kStep, belts, landmarkPins, god, centreOn, projection]);
+
+  const visibleCities = useMemo(() => {
+    const k = kStep;
+    // Belt names and landmark pins go down first, so city labels give way to them instead of printing on top
     const roomy = [...fixed];
     const snug = [...fixed];
     const shown = projected.filter((p) => k >= p.min);
@@ -1339,7 +1344,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       if (side) place(p, side);
     }
     return out;
-  }, [projected, kStep, belts, landmarkPins, god, centreOn, projection]);
+  }, [projected, kStep, fixed]);
+  const taken = useMemo(() => [...fixed, ...visibleCities.map((c) => labelBox(c, c.side, kStep, true))], [fixed, visibleCities, kStep]);
 
   // Nuclear sites, biggest drawn first so small ones sit on top and stay hoverable
   const sites = useMemo(
@@ -1476,7 +1482,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             {!night && kStep < SHADOW_FADE[1] && (
               <image href={`${import.meta.env.BASE_URL}shadow.png`} width={WIDTH} height={HEIGHT} pointerEvents="none" opacity={Math.min(1, (SHADOW_FADE[1] - kStep) / (SHADOW_FADE[1] - SHADOW_FADE[0]))} />
             )}
-            {!zonesMode && <OceanNames names={oceans} scale={fitScale * kStep} />}
+            {!zonesMode && <SeaNames names={seas} k={kStep} scale={fitScale * kStep} taken={taken} />}
             {/* The opened nation's sea zone, under the land so only the water part shows */}
             {selectedZone && <path d={selectedZone.d} className="eez-zone" />}
             <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill="url(#ice)" />
@@ -1765,18 +1771,32 @@ function IceFade({ id, colour }: { id: string; colour: string }) {
   );
 }
 
-/** The oceans' names, part of the map like its coasts: they grow with the zoom, and are gone where they would be too small or too big to read */
-const OceanNames = memo(function OceanNames({ names, scale }: { names: OceanName[]; scale: number }) {
+/** How far in the seas' names begin; farther out only the oceans are named */
+const SEAS_FROM = 2;
+/** The biggest a name is written, in screen pixels */
+const OCEAN_PX = 30;
+const SEA_PX = 17;
+
+/**
+ * The names of the oceans and seas, part of the map like its coasts: they grow with the zoom, up to a point.
+ * A name is left out where it would be too small to read, and a sea's while it would touch a city or a pin.
+ */
+const SeaNames = memo(function SeaNames({ names, k, scale, taken }: { names: SeaName[]; k: number; scale: number; taken: Box[] }) {
   return (
-    <g className="ocean-names" aria-hidden>
-      {names.map(({ name, size, d }, i) => {
-        const px = size * scale;
-        const shown = Math.min(1, Math.max(0, (px - 8) / 2)) * Math.min(1, Math.max(0, (46 - px) / 10));
+    <g className="sea-names" aria-hidden>
+      {names.map(({ name, ocean, size: natural, full, d, along }, i) => {
+        if (!ocean && k < SEAS_FROM) return null;
+        const px = natural * scale;
+        // An ocean's name is gone once one is so close that only a letter or two would show
+        const shown = Math.min(1, Math.max(0, ocean ? (px - 8) / 2 : px - 10.5)) * (ocean ? Math.min(1, Math.max(0, (46 - px) / 10)) : 1);
         if (!shown) return null;
+        const size = Math.min(natural, (ocean ? OCEAN_PX : SEA_PX) / scale);
+        const letters = along.filter(({ t }) => Math.abs(t - 0.5) <= (0.5 * size) / full);
+        if (!ocean && letters.some(({ x, y }) => overlaps({ x0: x - size * 0.4, y0: y - size * 0.75, x1: x + size * 0.4, y1: y + size * 0.25 }, taken))) return null;
         return (
-          <g key={i} opacity={shown}>
-            <path id={`ocean-${i}`} d={d} fill="none" />
-            <text fontSize={Math.min(size, 30 / scale)}><textPath href={`#ocean-${i}`} startOffset="50%">{name}</textPath></text>
+          <g key={i} opacity={shown} className={ocean ? undefined : 'sea'}>
+            <path id={`sea-${i}`} d={d} fill="none" />
+            <text fontSize={size}><textPath href={`#sea-${i}`} startOffset="50%">{name}</textPath></text>
           </g>
         );
       })}
