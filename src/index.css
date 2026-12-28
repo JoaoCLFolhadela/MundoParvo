@@ -1853,7 +1853,7 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-ask { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.8rem; padding: 0.6rem 0 0.9rem; }
 .quiz-ask h3 { flex: none; margin: 0; font-size: 1.3rem; line-height: 1.22; text-wrap: balance; }
 .quiz-ask.plain h3 { font-size: 1.6rem; }
-.quiz-ask > .layer-icon { width: 58px; height: 58px; color: var(--bronze-dark); opacity: 0.75; --icon-cut: var(--parchment); }
+.quiz-ask > .quiz-icon { width: 76px; height: 76px; object-fit: contain; }
 .quiz-picture { position: relative; flex: 1; min-height: 0; width: 100%; margin: 0; overflow: hidden; border: 1px solid var(--bronze-dark); background: var(--parchment-dark); }
 .quiz-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .quiz-picture figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.7rem 0.4rem; color: #fbf3dd; font-size: 1.05rem; line-height: 1.2; background: linear-gradient(transparent, rgba(20,12,6,0.85)); }
@@ -1896,7 +1896,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
 .quiz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.4rem; }
 .quiz-buttons.one { grid-template-columns: minmax(0, 14rem); justify-content: center; }
 .quiz-topics { flex: none; align-self: center; display: flex; gap: 0.4rem; margin-top: 0.6rem; }
-.quiz-topics button { min-height: 40px; padding: 0 0.9rem; font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; }
+.quiz-topics button { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 96px; padding: 0 0.9rem 0.3rem; font-family: var(--display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; }
+.quiz-topics img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.4); }
 .quiz-topics button[aria-pressed='true'] { color: #6b2a1d; border-bottom-color: var(--bronze); }
 
 @media (max-width: 420px) {
@@ -2156,4 +2157,17 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
   .stage:has(> .panel) .layer-dock-area, .stage:has(> .panel) .mode-key { display: none; }
+}
+
+/* The quiz on a phone on its side: the window keeps to the screen, and what is in it draws closer */
+@media (orientation: landscape) and (max-height: 500px) {
+  .rank-window { max-height: calc(100dvh - 16px); }
+  .rank-window.playing { height: calc(100dvh - 16px); }
+  .rank-window .quiz { padding-block: 0.6rem; }
+  .quiz-ask { gap: 0.4rem; padding: 0.2rem 0 0.4rem; }
+  .quiz-ask.plain { min-height: auto; }
+  .quiz-ask.plain h3 { font-size: 1.2rem; }
+  .quiz-ask > .quiz-icon { width: 44px; height: 44px; }
+  .quiz-options button { min-height: 40px; padding-block: 0.25rem; }
+  .quiz-foot { margin-top: 0.4rem; height: 42px; flex: none; }
 }
