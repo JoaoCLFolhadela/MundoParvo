@@ -12,11 +12,14 @@ const res = await fetch(URL_NE);
 if (!res.ok) throw new Error(`${res.status} ${URL_NE}`);
 const geo = await res.json();
 
+// names the source has not caught up with
+const RENAMED = { 'Nur-Sultan': 'Astana' };
+
 const cities = geo.features
   .map((f) => {
     const p = f.properties;
     return {
-      n: p.name,
+      n: RENAMED[p.name] ?? p.name,
       x: Number(f.geometry.coordinates[0].toFixed(3)),
       y: Number(f.geometry.coordinates[1].toFixed(3)),
       p: p.pop_max,
