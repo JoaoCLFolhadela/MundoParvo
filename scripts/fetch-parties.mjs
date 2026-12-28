@@ -33,6 +33,21 @@ const HAND = {
     note: 'No survey rates the United Arab Emirates, which has no parties. The ruling families are placed from their form of rule and economic policy.',
     parties: { Rulers: [7, 8, null, 'https://en.wikipedia.org/wiki/United_Arab_Emirates'] },
   },
+  AFG: {
+    // Our estimate, as for Saudi Arabia: clerical emirate under strict Islamic law; a restricted, aid-short economy
+    note: 'No survey rates Afghanistan, which has no legal parties. The Taliban are placed from their form of rule and economic policy.',
+    parties: { Taliban: [6, 10, null, 'https://en.wikipedia.org/wiki/Taliban'] },
+  },
+  SDN: {
+    // Our estimate: military rule at war, with a mixed economy under heavy army ownership
+    note: 'No survey rates Sudan, where no party governs. The army-led council is placed from its form of rule and economic policy.',
+    parties: { Army: [5, 8.5, null, 'https://en.wikipedia.org/wiki/Transitional_Sovereignty_Council'] },
+  },
+  QAT: {
+    // Our estimate, as for Saudi Arabia: hereditary rule; a state-led gas economy with low taxes
+    note: 'No survey rates Qatar, which has no parties. The ruling family is placed from its form of rule and economic policy.',
+    parties: { 'Al Thani': [6, 8, null, 'https://en.wikipedia.org/wiki/House_of_Thani'] },
+  },
 };
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
