@@ -1,4 +1,4 @@
-/** Hubble, Webb, Voyager 1 and Juno up close (see Station.tsx): a model and a short ledger each */
+/** Hubble, Webb, Voyager 1, Juno and Cassini up close (see Station.tsx): a model and a short ledger each */
 import { craftModel } from './craftModel';
 import Station, { type Craft, type StationProps } from './Station';
 
@@ -114,6 +114,30 @@ const STORIES: Story[] = [
       ['NASA, Juno', 'https://science.nasa.gov/mission/juno/'],
       ['JPL, Juno press kit', 'https://www.jpl.nasa.gov/news/press_kits/juno/facts'],
       ['3D model: NASA VTAD', 'https://science.nasa.gov/resource/juno-3d-model'],
+    ],
+  },
+  {
+    id: 'cassini', name: 'Cassini', full: 'Saturn orbiter',
+    about: 'It spent thirteen years among the rings and moons of Saturn, and dropped a small probe onto the largest moon, Titan.',
+    tiles: [['Arrived', '2004'], ['Height', '6.8 m'], ['Weight', '5.7 tonnes'], ['Orbits', '294']],
+    rows: [['Launched', '15 October 1997'], ['Built by', 'United States and Europe'], ['Powered by', 'Heat from plutonium'], ['Passenger', 'Huygens, a probe for Titan'], ['Ended', '15 September 2017']],
+    journey: [
+      ['1997', 'Launched. It swings past Venus twice and the Earth once to gain speed.'],
+      ['2000', 'Flies past Jupiter on the way.'],
+      ['2004', 'Becomes the first spacecraft to orbit Saturn.'],
+      ['2005', 'Huygens lands on Titan, and Cassini passes its pictures home.'],
+      ['2006', 'Its radar finds what look like lakes of liquid methane and ethane on Titan.'],
+      ['2017', 'Dives between Saturn and its rings, then burns up in the planet’s clouds.'],
+    ],
+    facts: [
+      'Huygens is still the only craft to have landed in the outer Solar System.',
+      'Cassini flew through jets of water spraying from the moon Enceladus.',
+      'Its radio signals took more than an hour to reach the Earth.',
+    ],
+    sources: [
+      ['Wikipedia, Cassini–Huygens', 'https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens'],
+      ['Wikipedia, Huygens', 'https://en.wikipedia.org/wiki/Huygens_(spacecraft)'],
+      ['3D model: NASA 3D Resources', 'https://github.com/nasa/NASA-3D-Resources'],
     ],
   },
 ];
