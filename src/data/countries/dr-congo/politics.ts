@@ -2,8 +2,8 @@ import type { Politics, Leader } from '../../types';
 import tshisekedi from './portraits/tshisekedi.jpg';
 import suminwa from './portraits/suminwa.jpg';
 
-const TSHI: Omit<Leader, 'title'> = { name: "Félix Tshisekedi", since: "24 January 2019", portrait: tshisekedi, portraitCredit: 'CREDIT_tshisekedi', bio: "Born in Kinshasa in 1963, he is the son of the veteran opposition leader Étienne Tshisekedi and took over his party, the UDPS. He won the disputed election of 2018, the first peaceful handover of power since independence, and was re-elected in December 2023.", wiki: 'https://en.wikipedia.org/wiki/F%C3%A9lix_Tshisekedi' };
-const SUMI: Omit<Leader, 'title'> = { name: "Judith Suminwa Tuluka", since: "12 June 2024", portrait: suminwa, portraitCredit: 'CREDIT_suminwa', bio: "Born in 1967 in Kongo Central, she is an economist who was Minister of Planning before her appointment. She is the first woman to head the government.", wiki: 'https://en.wikipedia.org/wiki/Judith_Suminwa' };
+const TSHI: Omit<Leader, 'title'> = { name: "Félix Tshisekedi", since: "24 January 2019", portrait: tshisekedi, portraitCredit: 'U.S. Department of State, Public domain', bio: "Born in Kinshasa in 1963, he is the son of the veteran opposition leader Étienne Tshisekedi and took over his party, the UDPS. He won the disputed election of 2018, the first peaceful handover of power since independence, and was re-elected in December 2023.", wiki: 'https://en.wikipedia.org/wiki/F%C3%A9lix_Tshisekedi' };
+const SUMI: Omit<Leader, 'title'> = { name: "Judith Suminwa Tuluka", since: "12 June 2024", portrait: suminwa, portraitCredit: '首相官邸ホームページ, CC BY 4.0', bio: "Born in 1967 in Kongo Central, she is an economist who was Minister of Planning before her appointment. She is the first woman to head the government.", wiki: 'https://en.wikipedia.org/wiki/Judith_Suminwa' };
 
 export const politics: Politics = {
 system: 'Semi-presidential republic',

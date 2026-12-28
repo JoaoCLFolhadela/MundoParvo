@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Cantonese cooking with fresh seafood, roast meats and dim sum, joined by British and other foreign habits in busy tea restaurants.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Har gow', detail: 'Steamed shrimp dumplings in a thin, clear wrapper, a test of a dim sum kitchen.', image: hargow, imageCredit: 'CREDIT_hargow' },
-{ course: 'main', name: 'Char siu', detail: 'Pork glazed sweet and roasted until the edges char, served over rice.', image: charsiu, imageCredit: 'CREDIT_charsiu' },
-{ course: 'dessert', name: 'Egg tart', detail: 'Warm egg custard in a flaky or biscuit-like pastry case.', image: eggtart, imageCredit: 'CREDIT_eggtart' },
+{ course: 'starter', name: 'Har gow', detail: 'Steamed shrimp dumplings in a thin, clear wrapper, a test of a dim sum kitchen.', image: hargow, imageCredit: 'Maksym Kozlenko, CC BY-SA 4.0' },
+{ course: 'main', name: 'Char siu', detail: 'Pork glazed sweet and roasted until the edges char, served over rice.', image: charsiu, imageCredit: 'Simon Shek, CC BY-SA 3.0' },
+{ course: 'dessert', name: 'Egg tart', detail: 'Warm egg custard in a flaky or biscuit-like pastry case.', image: eggtart, imageCredit: 'LNAM Haoi, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Milk tea', kind: 'Hot drink', detail: 'Strong black tea strained through cloth and smoothed with evaporated milk.', image: milktea, imageCredit: 'CREDIT_milktea' },
-{ name: 'Yuenyeung', kind: 'Hot drink', detail: 'Coffee and milk tea mixed in one cup, also served iced.', image: yuenyeung, imageCredit: 'CREDIT_yuenyeung' },
-{ name: 'Herbal tea', kind: 'Hot drink', detail: 'Bitter “cooling” brews sold in shops to counter the heat.', image: herbaltea, imageCredit: 'CREDIT_herbaltea' },
+{ name: 'Milk tea', kind: 'Hot drink', detail: 'Strong black tea strained through cloth and smoothed with evaporated milk.', image: milktea, imageCredit: 'Nikoletic126, CC0' },
+{ name: 'Yuenyeung', kind: 'Hot drink', detail: 'Coffee and milk tea mixed in one cup, also served iced.', image: yuenyeung, imageCredit: 'OhanaUnited Talk page, CC BY-SA 3.0' },
+{ name: 'Herbal tea', kind: 'Hot drink', detail: 'Bitter “cooling” brews sold in shops to counter the heat.', image: herbaltea, imageCredit: 'Peachyeung316, CC BY-SA 4.0' },
 ],
 },
 music: [

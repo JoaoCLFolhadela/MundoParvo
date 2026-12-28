@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import xi from './portraits/xi.jpg';
 import lee from './portraits/lee.jpg';
 
-const XI: Omit<Leader, 'title'> = { name: 'Xi Jinping', since: '14 March 2013', portrait: xi, portraitCredit: 'CREDIT_xi', bio: 'Born in Beijing in 1953, he studied chemical engineering at Tsinghua and led Fujian, Zhejiang and Shanghai. He has headed China’s Communist Party since 2012 and been president since 2013.', wiki: 'https://en.wikipedia.org/wiki/Xi_Jinping' };
-const LEE: Omit<Leader, 'title'> = { name: 'John Lee Ka-chiu', since: '1 July 2022', portrait: lee, portraitCredit: 'CREDIT_lee', bio: 'Born in 1957, he joined the police in 1977 and rose to deputy commissioner. He was Secretary for Security and then Chief Secretary before becoming Chief Executive in 2022.', wiki: 'https://en.wikipedia.org/wiki/John_Lee_Ka-chiu' };
+const XI: Omit<Leader, 'title'> = { name: 'Xi Jinping', since: '14 March 2013', portrait: xi, portraitCredit: 'Simon Dawson / No 10 Downing Street, CC BY 4.0', bio: 'Born in Beijing in 1953, he studied chemical engineering at Tsinghua and led Fujian, Zhejiang and Shanghai. He has headed China’s Communist Party since 2012 and been president since 2013.', wiki: 'https://en.wikipedia.org/wiki/Xi_Jinping' };
+const LEE: Omit<Leader, 'title'> = { name: 'John Lee Ka-chiu', since: '1 July 2022', portrait: lee, portraitCredit: 'inmediahk, CC BY-SA 2.0', bio: 'Born in 1957, he joined the police in 1977 and rose to deputy commissioner. He was Secretary for Security and then Chief Secretary before becoming Chief Executive in 2022.', wiki: 'https://en.wikipedia.org/wiki/John_Lee_Ka-chiu' };
 
 export const politics: Politics = {
 system: 'Special region of China',

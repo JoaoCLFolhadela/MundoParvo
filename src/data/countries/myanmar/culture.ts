@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Rice with curries, soups and salads, seasoned with fish paste and influenced by Indian, Chinese and Thai neighbours.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Lahpet thoke", detail: "Pickled tea leaves tossed with crunchy beans, nuts, garlic and tomato.", image: lahpetthoke, imageCredit: 'CREDIT_lahpetthoke' },
-{ course: "main", name: "Mohinga", detail: "Rice noodles in a fish broth with lemongrass, often eaten for breakfast.", image: mohinga, imageCredit: 'CREDIT_mohinga' },
-{ course: "dessert", name: "Shwe yin aye", detail: "A cold bowl of coconut milk with jellies, sago, sticky rice and bread.", image: shweyinaye, imageCredit: 'CREDIT_shweyinaye' },
+{ course: "starter", name: "Lahpet thoke", detail: "Pickled tea leaves tossed with crunchy beans, nuts, garlic and tomato.", image: lahpetthoke, imageCredit: 'Wagaung, CC BY-SA 3.0' },
+{ course: "main", name: "Mohinga", detail: "Rice noodles in a fish broth with lemongrass, often eaten for breakfast.", image: mohinga, imageCredit: 'Foxy1219, CC BY-SA 4.0' },
+{ course: "dessert", name: "Shwe yin aye", detail: "A cold bowl of coconut milk with jellies, sago, sticky rice and bread.", image: shweyinaye, imageCredit: 'Wagaung at English Wikipedia, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Laphet yay", kind: "Hot drink", detail: "Strong black tea with condensed milk, the heart of the teashop.", image: milktea, imageCredit: 'CREDIT_milktea' },
-{ name: "Htan yay", kind: "Palm wine", detail: "Sweet or lightly fermented sap of the toddy palm.", image: toddy, imageCredit: 'CREDIT_toddy' },
-{ name: "Myanmar Beer", kind: "Beer", detail: "The best-known local lager.", image: beer, imageCredit: 'CREDIT_beer' },
+{ name: "Laphet yay", kind: "Hot drink", detail: "Strong black tea with condensed milk, the heart of the teashop.", image: milktea, imageCredit: 'Mydaydream89, CC BY-SA 3.0' },
+{ name: "Htan yay", kind: "Palm wine", detail: "Sweet or lightly fermented sap of the toddy palm.", image: toddy, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: "Myanmar Beer", kind: "Beer", detail: "The best-known local lager.", image: beer, imageCredit: 'Dan arndt, CC BY-SA 4.0' },
 ],
 },
 music: [

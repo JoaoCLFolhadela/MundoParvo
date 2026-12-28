@@ -6,7 +6,6 @@ import hummus from './dishes/hummus.jpg';
 import mansaf from './dishes/mansaf.jpg';
 import knafeh from './dishes/knafeh.jpg';
 import qahwa from './drinks/qahwa.jpg';
-import sagetea from './drinks/sagetea.jpg';
 import limonana from './drinks/limonana.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Jordan', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json' };
@@ -23,14 +22,14 @@ gastronomy: {
 about: 'Levantine and Bedouin cooking: flatbread, olive oil, lamb, rice and dried yoghurt, shared generously.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Hummus', detail: 'A smooth paste of chickpeas and sesame, scooped up with flatbread.', image: hummus, imageCredit: 'CREDIT_hummus' },
-{ course: 'main', name: 'Mansaf', detail: 'Lamb cooked in a sauce of dried fermented yoghurt, served on rice and thin bread.', image: mansaf, imageCredit: 'CREDIT_mansaf' },
-{ course: 'dessert', name: 'Knafeh', detail: 'Hot pastry over soft cheese, soaked in syrup.', image: knafeh, imageCredit: 'CREDIT_knafeh' },
+{ course: 'starter', name: 'Hummus', detail: 'A smooth paste of chickpeas and sesame, scooped up with flatbread.', image: hummus, imageCredit: 'Beyrouthhh at English Wikipedia, CC BY 3.0' },
+{ course: 'main', name: 'Mansaf', detail: 'Lamb cooked in a sauce of dried fermented yoghurt, served on rice and thin bread.', image: mansaf, imageCredit: 'Jktab, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Knafeh', detail: 'Hot pastry over soft cheese, soaked in syrup.', image: knafeh, imageCredit: 'elif ayse, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Arabic coffee', kind: 'Hot drink', detail: 'Bitter coffee with cardamom, poured in small cups to welcome guests.', image: qahwa, imageCredit: 'CREDIT_qahwa' },
-{ name: 'Sage tea', kind: 'Hot drink', detail: 'Sweet black tea scented with sage or mint.', image: sagetea, imageCredit: 'CREDIT_sagetea' },
-{ name: 'Limonana', kind: 'Soft drink', detail: 'Iced lemonade blended with fresh mint.', image: limonana, imageCredit: 'CREDIT_limonana' },
+{ name: 'Arabic coffee', kind: 'Hot drink', detail: 'Bitter coffee with cardamom, poured in small cups to welcome guests.', image: qahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: 'Sage tea', kind: 'Hot drink', detail: 'Sweet black tea scented with sage or mint.' },
+{ name: 'Limonana', kind: 'Soft drink', detail: 'Iced lemonade blended with fresh mint.', image: limonana, imageCredit: 'Mervat, CC BY-SA 4.0' },
 ],
 },
 music: [

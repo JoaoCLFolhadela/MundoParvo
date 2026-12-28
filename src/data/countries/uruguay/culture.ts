@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on beef from the open range, with strong Spanish and Italian habits from the immigrants.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Empanadas', detail: 'Folded pastries filled with beef, ham and cheese or sweetcorn.', image: empanadas, imageCredit: 'CREDIT_empanadas' },
-{ course: 'main', name: 'Chivito', detail: 'A piled-high steak sandwich with ham, cheese, egg and salad.', image: chivito, imageCredit: 'CREDIT_chivito' },
-{ course: 'dessert', name: 'Chajá', detail: 'Sponge, cream, meringue and peaches, created in Paysandú.', image: chaja, imageCredit: 'CREDIT_chaja' },
+{ course: 'starter', name: 'Empanadas', detail: 'Folded pastries filled with beef, ham and cheese or sweetcorn.', image: empanadas, imageCredit: 'Oscaroyarzo, CC BY-SA 4.0' },
+{ course: 'main', name: 'Chivito', detail: 'A piled-high steak sandwich with ham, cheese, egg and salad.', image: chivito, imageCredit: 'https://www.flickr.com/photos/mattrubens/, CC BY-SA 2.0' },
+{ course: 'dessert', name: 'Chajá', detail: 'Sponge, cream, meringue and peaches, created in Paysandú.', image: chaja, imageCredit: 'Muago, CC0' },
 ],
 drinks: [
-{ name: 'Mate', kind: 'Hot drink', detail: 'Bitter yerba tea sipped through a metal straw, carried everywhere with a flask.', image: mate, imageCredit: 'CREDIT_mate' },
-{ name: 'Tannat', kind: 'Red wine', detail: 'A dark, firm wine from a French grape that became the national one.', image: tannat, imageCredit: 'CREDIT_tannat' },
-{ name: 'Medio y medio', kind: 'Wine', detail: 'Half sparkling and half still white wine, linked with Montevideo’s Port Market.', image: medioymedio, imageCredit: 'CREDIT_medioymedio' },
+{ name: 'Mate', kind: 'Hot drink', detail: 'Bitter yerba tea sipped through a metal straw, carried everywhere with a flask.', image: mate, imageCredit: 'adrian, https://www.flickr.com/photos/acanti/, CC BY 2.0' },
+{ name: 'Tannat', kind: 'Red wine', detail: 'A dark, firm wine from a French grape that became the national one.', image: tannat, imageCredit: 'Viala et Verlorel, Public domain' },
+{ name: 'Medio y medio', kind: 'Wine', detail: 'Half sparkling and half still white wine, linked with Montevideo’s Port Market.', image: medioymedio, imageCredit: 'Eduardo Ruggieri, CC BY-SA 3.0' },
 ],
 },
 music: [

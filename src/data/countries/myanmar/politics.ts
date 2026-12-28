@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import portrait from './portraits/minaunghlaing.jpg';
 
-const PRESIDENT: Omit<Leader, 'title'> = { portrait, ...{"name": "Min Aung Hlaing", "since": "10 April 2026", "portraitCredit": "CREDIT_minaunghlaing", "bio": "Born in 1956, he commanded the armed forces from 2011 to 2026 and led the 2021 coup that removed the elected government. The new parliament elected him President in April 2026.", "wiki": "https://en.wikipedia.org/wiki/Min_Aung_Hlaing"} };
+const PRESIDENT: Omit<Leader, 'title'> = { portrait, ...{"name": "Min Aung Hlaing", "since": "10 April 2026", "portraitCredit": "Zawzawaungthwin, CC BY-SA 4.0", "bio": "Born in 1956, he commanded the armed forces from 2011 to 2026 and led the 2021 coup that removed the elected government. The new parliament elected him President in April 2026.", "wiki": "https://en.wikipedia.org/wiki/Min_Aung_Hlaing"} };
 
 export const politics: Politics = {
 system: 'Military-dominated presidential republic',

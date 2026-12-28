@@ -14,13 +14,13 @@ customs: {"title": "Customs", "stats": [{"label": "Languages", "value": "Nepali"
 heritage,
 dress,
 gastronomy: {"about": "Rice, lentils and pickles at the centre, with Newar, hill, Tharu and Tibetan traditions around them.", "ranking": {"rank": 50, "of": 100, "score": 4.0, "edition": "2026/27", "hidden": true, "source": {"name": "TasteAtlas (rank and score not read; placeholder kept hidden)", "url": "https://www.tasteatlas.com/best/cuisines"}}, dishes: [
-{"course": "starter", "name": "Momo", "detail": "Steamed dumplings filled with meat or vegetables, with a spicy tomato dip.", "imageCredit": "CREDIT_momo", image: momo },
-{"course": "main", "name": "Dal bhat", "detail": "Rice with lentil soup, vegetable curry and pickle, eaten twice a day by many.", "imageCredit": "CREDIT_dalbhat", image: dalbhat },
-{"course": "dessert", "name": "Yomari", "detail": "A Newar rice-flour dumpling with a sweet filling of molasses and sesame.", "imageCredit": "CREDIT_yomari", image: yomari },
+{"course": "starter", "name": "Momo", "detail": "Steamed dumplings filled with meat or vegetables, with a spicy tomato dip.", "imageCredit": 'Ritesh Man Tamrakar, CC BY-SA 2.0', image: momo },
+{"course": "main", "name": "Dal bhat", "detail": "Rice with lentil soup, vegetable curry and pickle, eaten twice a day by many.", "imageCredit": 'Subhashish Panigrahi, CC BY-SA 4.0', image: dalbhat },
+{"course": "dessert", "name": "Yomari", "detail": "A Newar rice-flour dumpling with a sweet filling of molasses and sesame.", "imageCredit": 'Ritesh Man Tamrakar, CC BY 2.0', image: yomari },
 ], drinks: [
-{"name": "Raksi", "kind": "Spirit", "detail": "A clear home-distilled liquor made from rice or millet.", "imageCredit": "CREDIT_raksi", image: raksi },
-{"name": "Tongba", "kind": "Millet beer", "detail": "Fermented millet topped with hot water and sipped through a straw.", "imageCredit": "CREDIT_tongba", image: tongba },
-{"name": "Chiya", "kind": "Hot drink", "detail": "Milk tea boiled with sugar and spices.", "imageCredit": "CREDIT_chiya", image: chiya },
+{"name": "Raksi", "kind": "Spirit", "detail": "A clear home-distilled liquor made from rice or millet.", "imageCredit": 'Gaurav Dhwaj Khadka, CC BY-SA 4.0', image: raksi },
+{"name": "Tongba", "kind": "Millet beer", "detail": "Fermented millet topped with hot water and sipped through a straw.", "imageCredit": 'Jweatherley, Public domain', image: tongba },
+{"name": "Chiya", "kind": "Hot drink", "detail": "Milk tea boiled with sugar and spices.", "imageCredit": 'Dadhichbittu007, CC BY-SA 4.0', image: chiya },
 ] },
 music: [
 {"name": "Lok geet", "detail": "Folk songs of village life, love and longing."},

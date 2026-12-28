@@ -31,13 +31,13 @@ export const culture: Culture = { customs: { title: "Customs", stats: [
 { label: "National day", value: "4 February", note: "Independence from Britain in 1948.", confidence: "official", source: { name: "CIA World Factbook: Sri Lanka", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/ce.json" } },
 { label: "UNESCO World Heritage sites", value: "8", year: "2026", note: "Six cultural and two natural.", confidence: "official", source: { name: "Wikipedia: List of World Heritage Sites in Sri Lanka", url: "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Sri_Lanka" } },
 ] }, heritage: heritage, dress: dress, gastronomy: { about: "Rice, coconut, chilli and spices, with Sinhalese, Tamil, Muslim and Dutch Burgher threads.", ranking: { rank: 50, of: 100, score: 4.0, edition: "2026/27", hidden: true, source: { name: "TasteAtlas (rank and score not read; placeholder kept hidden)", url: "https://www.tasteatlas.com/best/cuisines" } }, dishes: [
-{ course: "starter", name: "Isso wade", detail: "Crisp lentil fritters topped with whole prawns, sold by the sea.", image: issowade, imageCredit: "CREDIT_issowade" },
-{ course: "main", name: "Rice and curry", detail: "Rice ringed by small curries, sambol and crisp papadam.", image: riceandcurry, imageCredit: "CREDIT_riceandcurry" },
-{ course: "dessert", name: "Watalappam", detail: "A spiced coconut custard sweetened with palm jaggery.", image: watalappam, imageCredit: "CREDIT_watalappam" },
+{ course: "starter", name: "Isso wade", detail: "Crisp lentil fritters topped with whole prawns, sold by the sea.", image: issowade, imageCredit: '' },
+{ course: "main", name: "Rice and curry", detail: "Rice ringed by small curries, sambol and crisp papadam.", image: riceandcurry, imageCredit: 'Lankan Foodie, CC BY-SA 4.0' },
+{ course: "dessert", name: "Watalappam", detail: "A spiced coconut custard sweetened with palm jaggery.", image: watalappam, imageCredit: 'Ji-Elle, CC BY-SA 3.0' },
 ], drinks: [
-{ name: "Ceylon tea", kind: "Hot drink", detail: "Black tea from the hill estates, often taken with milk and sugar.", image: ceylontea, imageCredit: "CREDIT_ceylontea" },
-{ name: "Thambili", kind: "Fresh juice", detail: "Water drunk straight from the orange king coconut.", image: thambili, imageCredit: "CREDIT_thambili" },
-{ name: "Arrack", kind: "Spirit", detail: "Distilled from the sap of coconut flowers.", image: arrack, imageCredit: "CREDIT_arrack" },
+{ name: "Ceylon tea", kind: "Hot drink", detail: "Black tea from the hill estates, often taken with milk and sugar.", image: ceylontea, imageCredit: 'Miya, CC BY-SA 4.0' },
+{ name: "Thambili", kind: "Fresh juice", detail: "Water drunk straight from the orange king coconut.", image: thambili, imageCredit: 'Singhalawap, CC BY-SA 3.0' },
+{ name: "Arrack", kind: "Spirit", detail: "Distilled from the sap of coconut flowers.", image: arrack, imageCredit: 'SilentBobxy2, CC BY-SA 3.0' },
 ] }, music: [
 { name: "Baila", detail: "Lively dance songs with Portuguese roots." },
 { name: "Kandyan drumming", detail: "The geta bera drum drives temple dances and processions." },
