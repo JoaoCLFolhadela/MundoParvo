@@ -3,12 +3,15 @@
  * and its own ledger (components/AntarcticaPanel.tsx). Figures from English Wikipedia (read Dec 2026).
  * Visitors, station head-counts and ice figures are estimates in the sources.
  */
+import flag from './flag.svg';
 import type { Confidence, Source } from '../types';
 import emperor from './emperor.jpg';
 import station from './station.jpg';
 import ice from './ice.jpg';
 import history from './history.jpg';
 
+/** True South (Evan Townsend, 2018; CC0, Wikimedia Commons): no flag is official, this is the newest in wide use */
+export const ANTARCTICA_FLAG = flag;
 export const ANTARCTICA_ID = '010';
 
 const wiki = (page: string): Source => ({ name: `Wikipedia: ${page}`, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(page.replace(/ /g, '_'))}` });
