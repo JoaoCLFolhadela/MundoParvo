@@ -1,0 +1,113 @@
+[
+ {
+  "path": "dishes/pastels.jpg",
+  "wiki": "Pastel (food)",
+  "shows": "fried fish-filled pastries, Senegalese style",
+  "credit": "CREDIT_pastels"
+ },
+ {
+  "path": "dishes/thieboudienne.jpg",
+  "wiki": "Thieboudienne",
+  "shows": "platter of red rice with fish and vegetables",
+  "credit": "CREDIT_thieboudienne"
+ },
+ {
+  "path": "dishes/thiakry.jpg",
+  "wiki": "Thiakry",
+  "shows": "bowl of millet and yoghurt dessert",
+  "credit": "CREDIT_thiakry"
+ },
+ {
+  "path": "drinks/bissap.jpg",
+  "wiki": "Bissap",
+  "shows": "glass of red hibiscus drink",
+  "credit": "CREDIT_bissap"
+ },
+ {
+  "path": "drinks/bouye.jpg",
+  "wiki": "Baobab",
+  "shows": "baobab fruit juice in a glass",
+  "credit": "CREDIT_bouye"
+ },
+ {
+  "path": "drinks/ataya.jpg",
+  "wiki": "Ataya",
+  "shows": "tea being poured into small glasses",
+  "credit": "CREDIT_ataya"
+ },
+ {
+  "path": "dress/boubou.jpg",
+  "wiki": "Boubou (clothing)",
+  "shows": "person in a wide flowing embroidered robe, West African",
+  "credit": "CREDIT_boubou",
+  "page": "PAGE_boubou"
+ },
+ {
+  "path": "dress/ndockette.jpg",
+  "wiki": "Senegalese kaftan",
+  "shows": "woman in a full ruffled Senegalese dress with head wrap",
+  "credit": "CREDIT_ndockette",
+  "page": "PAGE_ndockette"
+ },
+ {
+  "path": "dress/bayefall.jpg",
+  "wiki": "Baye Fall",
+  "shows": "Baye Fall follower in patchwork clothes",
+  "credit": "CREDIT_bayefall",
+  "page": "PAGE_bayefall"
+ },
+ {
+  "path": "heritage/goree.jpg",
+  "wiki": "Gorée",
+  "shows": "Island of Gorée",
+  "credit": "CREDIT_goree",
+  "page": "PAGE_goree"
+ },
+ {
+  "path": "heritage/djoudj.jpg",
+  "wiki": "Djoudj National Bird Sanctuary",
+  "shows": "Djoudj National Bird Sanctuary",
+  "credit": "CREDIT_djoudj",
+  "page": "PAGE_djoudj"
+ },
+ {
+  "path": "heritage/niokolo.jpg",
+  "wiki": "Niokolo-Koba National Park",
+  "shows": "Niokolo-Koba National Park",
+  "credit": "CREDIT_niokolo",
+  "page": "PAGE_niokolo"
+ },
+ {
+  "path": "heritage/saintlouis.jpg",
+  "wiki": "Saint-Louis, Senegal",
+  "shows": "Island of Saint-Louis",
+  "credit": "CREDIT_saintlouis",
+  "page": "PAGE_saintlouis"
+ },
+ {
+  "path": "heritage/stonecircles.jpg",
+  "wiki": "Senegambian stone circles",
+  "shows": "Stone Circles of Senegambia",
+  "credit": "CREDIT_stonecircles",
+  "page": "PAGE_stonecircles"
+ },
+ {
+  "path": "heritage/saloum.jpg",
+  "wiki": "Saloum Delta National Park",
+  "shows": "Saloum Delta",
+  "credit": "CREDIT_saloum",
+  "page": "PAGE_saloum"
+ },
+ {
+  "path": "portraits/faye.jpg",
+  "wiki": "Bassirou Diomaye Faye",
+  "shows": "portrait of President Faye",
+  "credit": "CREDIT_faye"
+ },
+ {
+  "path": "portraits/lo.jpg",
+  "wiki": "Ahmadou Al Aminou Lo",
+  "shows": "portrait of Prime Minister Lo",
+  "credit": "CREDIT_lo"
+ }
+]

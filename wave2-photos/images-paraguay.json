@@ -1,0 +1,114 @@
+[
+ {
+  "path": "dishes/sopa-paraguaya.jpg",
+  "wiki": "Sopa paraguaya",
+  "shows": "a slice of the cheese cornbread",
+  "credit": "CREDIT_sopa",
+  "page": "PAGE_sopa"
+ },
+ {
+  "path": "dishes/asado.jpg",
+  "wiki": "Asado",
+  "shows": "grilled beef, ideally with cassava",
+  "credit": "CREDIT_asado",
+  "page": "PAGE_asado"
+ },
+ {
+  "path": "dishes/dulce-mamon.jpg",
+  "wiki": "Dulce de lechosa",
+  "shows": "green papaya in syrup",
+  "credit": "CREDIT_mamon",
+  "page": "PAGE_mamon"
+ },
+ {
+  "path": "drinks/terere.jpg",
+  "wiki": "Tereré",
+  "shows": "cold mate with guampa and straw",
+  "credit": "CREDIT_terere",
+  "page": "PAGE_terere"
+ },
+ {
+  "path": "drinks/mosto.jpg",
+  "wiki": "Sugarcane juice",
+  "shows": "a glass of sugarcane juice",
+  "credit": "CREDIT_mosto",
+  "page": "PAGE_mosto"
+ },
+ {
+  "path": "drinks/cana.jpg",
+  "wiki": "Cachaça",
+  "shows": "a bottle or glass of Paraguayan caña; do not use a Brazilian product if avoidable",
+  "credit": "CREDIT_cana",
+  "page": "PAGE_cana"
+ },
+ {
+  "path": "portraits/alliana.jpg",
+  "wiki": "Pedro Alliana",
+  "shows": "portrait of Pedro Alliana (Commons may hold File:Pedro Alliana 2026.jpg, unverified)",
+  "credit": "CREDIT_alliana",
+  "page": "PAGE_alliana"
+ },
+ {
+  "path": "dress/ao-poi.jpg",
+  "wiki": "Ao po%27i",
+  "shows": "embroidered ao po’i shirt or blouse",
+  "credit": "CREDIT_aopoi",
+  "page": "PAGE_aopoi"
+ },
+ {
+  "path": "dress/nanduti.jpg",
+  "wiki": "Ñandutí",
+  "shows": "dress or woman wearing ñandutí lace",
+  "credit": "CREDIT_nanduti",
+  "page": "PAGE_nanduti"
+ },
+ {
+  "path": "dress/jeroky.jpg",
+  "wiki": "Paraguayan dance",
+  "shows": "folk dancers in Paraguayan costume",
+  "credit": "CREDIT_jeroky",
+  "page": "PAGE_jeroky"
+ },
+ {
+  "path": "heritage/trinidad.jpg",
+  "wiki": "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangüe",
+  "shows": "the red stone ruins",
+  "credit": "CREDIT_trinidad",
+  "page": "PAGE_trinidad"
+ },
+ {
+  "path": "heritage/panteon.jpg",
+  "wiki": "National Pantheon of the Heroes",
+  "shows": "the building exterior",
+  "credit": "CREDIT_panteon",
+  "page": "PAGE_panteon"
+ },
+ {
+  "path": "heritage/palacio.jpg",
+  "wiki": "Palacio de los López",
+  "shows": "the palace exterior",
+  "credit": "CREDIT_palacio",
+  "page": "PAGE_palacio"
+ },
+ {
+  "path": "heritage/caacupe.jpg",
+  "wiki": "Caacupé",
+  "shows": "the basilica",
+  "credit": "CREDIT_caacupe",
+  "page": "PAGE_caacupe"
+ },
+ {
+  "path": "heritage/itaipu.jpg",
+  "wiki": "Itaipu Dam",
+  "shows": "the dam",
+  "credit": "CREDIT_itaipu",
+  "page": "PAGE_itaipu"
+ },
+ {
+  "path": "heritage/monday.jpg",
+  "wiki": "Monday Falls",
+  "shows": "the falls",
+  "credit": "CREDIT_monday",
+  "page": "PAGE_monday"
+ }
+]

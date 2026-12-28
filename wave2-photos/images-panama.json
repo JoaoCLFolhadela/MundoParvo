@@ -1,0 +1,119 @@
+[
+ {
+  "path": "dishes/carimanolas.jpg",
+  "wiki": "Carimañola",
+  "shows": "fried cassava carimañolas on a plate",
+  "credit": "CREDIT_carimanolas",
+  "page": "PAGE_carimanolas"
+ },
+ {
+  "path": "dishes/sancocho.jpg",
+  "wiki": "Sancocho",
+  "shows": "a bowl of Panamanian chicken sancocho",
+  "credit": "CREDIT_sancocho",
+  "page": "PAGE_sancocho"
+ },
+ {
+  "path": "dishes/cocadas.jpg",
+  "wiki": "Cocada",
+  "shows": "coconut cocadas",
+  "credit": "CREDIT_cocadas",
+  "page": "PAGE_cocadas"
+ },
+ {
+  "path": "drinks/seco.jpg",
+  "wiki": "Seco Herrerano",
+  "shows": "a bottle or glass of seco",
+  "credit": "CREDIT_seco",
+  "page": "PAGE_seco"
+ },
+ {
+  "path": "drinks/chicheme.jpg",
+  "wiki": "Chicheme",
+  "shows": "a glass of chicheme",
+  "credit": "CREDIT_chicheme",
+  "page": "PAGE_chicheme"
+ },
+ {
+  "path": "drinks/geisha.jpg",
+  "wiki": "Geisha (coffee)",
+  "shows": "a cup of coffee or Geisha coffee plant and beans",
+  "credit": "CREDIT_geisha",
+  "page": "PAGE_geisha"
+ },
+ {
+  "path": "dress/pollera.jpg",
+  "wiki": "Pollera",
+  "shows": "women in the Panamanian pollera",
+  "credit": "CREDIT_pollera",
+  "page": "PAGE_pollera"
+ },
+ {
+  "path": "dress/montuno.jpg",
+  "wiki": "Montuno (Panama)",
+  "shows": "a man in the Panamanian montuno with hat",
+  "credit": "CREDIT_montuno",
+  "page": "PAGE_montuno"
+ },
+ {
+  "path": "dress/mola.jpg",
+  "wiki": "Mola (art form)",
+  "shows": "Guna women wearing mola blouses",
+  "credit": "CREDIT_mola",
+  "page": "PAGE_mola"
+ },
+ {
+  "path": "heritage/portobelo.jpg",
+  "wiki": "Portobelo, Colón",
+  "shows": "a view of Fortifications of Portobelo and San Lorenzo",
+  "credit": "CREDIT_portobelo",
+  "page": "PAGE_portobelo"
+ },
+ {
+  "path": "heritage/darien.jpg",
+  "wiki": "Darién National Park",
+  "shows": "a view of Darién National Park",
+  "credit": "CREDIT_darien",
+  "page": "PAGE_darien"
+ },
+ {
+  "path": "heritage/amistad.jpg",
+  "wiki": "La Amistad International Park",
+  "shows": "a view of La Amistad and Talamanca Range",
+  "credit": "CREDIT_amistad",
+  "page": "PAGE_amistad"
+ },
+ {
+  "path": "heritage/viejo.jpg",
+  "wiki": "Panamá Viejo",
+  "shows": "a view of Panamá Viejo and the Historic District",
+  "credit": "CREDIT_viejo",
+  "page": "PAGE_viejo"
+ },
+ {
+  "path": "heritage/coiba.jpg",
+  "wiki": "Coiba",
+  "shows": "a view of Coiba National Park",
+  "credit": "CREDIT_coiba",
+  "page": "PAGE_coiba"
+ },
+ {
+  "path": "heritage/cruces.jpg",
+  "wiki": "Camino de Cruces",
+  "shows": "a view of Colonial Transisthmian Route",
+  "credit": "CREDIT_cruces",
+  "page": "PAGE_cruces"
+ },
+ {
+  "path": "portraits/mulino.jpg",
+  "wiki": "José Raúl Mulino",
+  "shows": "portrait of the President",
+  "credit": "CREDIT_mulino",
+  "page": "PAGE_mulino"
+ },
+ {
+  "path": "flag.svg",
+  "file": "File:Flag of Panama.svg",
+  "shows": "the official flag (the one in place was drawn by hand; replace with the Commons file)"
+ }
+]

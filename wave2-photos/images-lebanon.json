@@ -1,0 +1,121 @@
+[
+ {
+  "path": "dishes/tabbouleh.jpg",
+  "wiki": "Tabbouleh",
+  "shows": "Bowl or plate of parsley-green tabbouleh",
+  "credit": "CREDIT_tabbouleh",
+  "page": "PAGE_tabbouleh"
+ },
+ {
+  "path": "dishes/kibbeh.jpg",
+  "wiki": "Kibbeh",
+  "shows": "Fried kibbeh on a plate",
+  "credit": "CREDIT_kibbeh",
+  "page": "PAGE_kibbeh"
+ },
+ {
+  "path": "dishes/maamoul.jpg",
+  "wiki": "Ma'amoul",
+  "shows": "Maamoul biscuits, one broken open if possible",
+  "credit": "CREDIT_maamoul",
+  "page": "PAGE_maamoul"
+ },
+ {
+  "path": "drinks/arak.jpg",
+  "wiki": "Arak (drink)",
+  "shows": "Cloudy white glass of arak, bottle or jug",
+  "credit": "CREDIT_arak",
+  "page": "PAGE_arak"
+ },
+ {
+  "path": "drinks/wine.jpg",
+  "wiki": "Lebanese wine",
+  "shows": "Lebanese wine bottle and glass, or Bekaa vineyard",
+  "credit": "CREDIT_wine",
+  "page": "PAGE_wine"
+ },
+ {
+  "path": "drinks/jallab.jpg",
+  "wiki": "Jallab",
+  "shows": "Glass of jallab with pine nuts",
+  "credit": "CREDIT_jallab",
+  "page": "PAGE_jallab"
+ },
+ {
+  "path": "dress/tantour.jpg",
+  "wiki": "Tantour",
+  "shows": "Woman's tall tantour headdress (painting or museum photo)",
+  "credit": "CREDIT_tantour",
+  "page": "PAGE_tantour"
+ },
+ {
+  "path": "dress/sherwal.jpg",
+  "wiki": "Sirwal",
+  "shows": "Lebanese man or dancers in sherwal and vest",
+  "credit": "CREDIT_sherwal",
+  "page": "PAGE_sherwal"
+ },
+ {
+  "path": "dress/labbade.jpg",
+  "wiki": "Lebanese traditional clothing",
+  "shows": "Felt labbade cap; no good free photo may exist",
+  "credit": "CREDIT_labbade",
+  "page": "PAGE_labbade"
+ },
+ {
+  "path": "heritage/anjar.jpg",
+  "wiki": "Anjar, Lebanon",
+  "shows": "Umayyad arches at Anjar",
+  "credit": "CREDIT_anjar",
+  "page": "PAGE_anjar"
+ },
+ {
+  "path": "heritage/baalbek.jpg",
+  "wiki": "Baalbek",
+  "shows": "Roman temple columns",
+  "credit": "CREDIT_baalbek",
+  "page": "PAGE_baalbek"
+ },
+ {
+  "path": "heritage/byblos.jpg",
+  "wiki": "Byblos",
+  "shows": "Old harbour or citadel",
+  "credit": "CREDIT_byblos",
+  "page": "PAGE_byblos"
+ },
+ {
+  "path": "heritage/tyre.jpg",
+  "wiki": "Tyre, Lebanon",
+  "shows": "Roman columns or hippodrome by the sea",
+  "credit": "CREDIT_tyre",
+  "page": "PAGE_tyre"
+ },
+ {
+  "path": "heritage/qadisha.jpg",
+  "wiki": "Kadisha Valley",
+  "shows": "Gorge with monastery, or cedar grove",
+  "credit": "CREDIT_qadisha",
+  "page": "PAGE_qadisha"
+ },
+ {
+  "path": "heritage/beaufort.jpg",
+  "wiki": "Beaufort Castle, Lebanon",
+  "shows": "The castle on its hilltop",
+  "credit": "CREDIT_beaufort",
+  "page": "PAGE_beaufort"
+ },
+ {
+  "path": "portraits/aoun.jpg",
+  "wiki": "Joseph Aoun",
+  "shows": "Portrait of President Joseph Aoun",
+  "credit": "CREDIT_aoun",
+  "page": "PAGE_aoun"
+ },
+ {
+  "path": "portraits/salam.jpg",
+  "wiki": "Nawaf Salam",
+  "shows": "Portrait of Nawaf Salam",
+  "credit": "CREDIT_salam",
+  "page": "PAGE_salam"
+ }
+]

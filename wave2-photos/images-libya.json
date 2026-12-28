@@ -1,0 +1,129 @@
+[
+ {
+  "path": "dishes/sharba.jpg",
+  "shows": "a bowl of red lamb and orzo soup",
+  "credit": "CREDIT_sharba",
+  "page": "PAGE_sharba",
+  "wiki": "Shorba"
+ },
+ {
+  "path": "dishes/bazin.jpg",
+  "shows": "the barley dough dome with sauce and meat",
+  "credit": "CREDIT_bazin",
+  "page": "PAGE_bazin",
+  "wiki": "Bazeen"
+ },
+ {
+  "path": "dishes/asida.jpg",
+  "shows": "asida with date syrup",
+  "credit": "CREDIT_asida",
+  "page": "PAGE_asida",
+  "file": "File:Eating Asida.JPG",
+  "wiki": "Asida"
+ },
+ {
+  "path": "drinks/shahi.jpg",
+  "shows": "glasses of sweet North African tea",
+  "credit": "CREDIT_shahi",
+  "page": "PAGE_shahi",
+  "wiki": "Maghrebi mint tea"
+ },
+ {
+  "path": "drinks/karkadeh.jpg",
+  "shows": "a glass of red hibiscus drink",
+  "credit": "CREDIT_karkadeh",
+  "page": "PAGE_karkadeh",
+  "wiki": "Hibiscus tea"
+ },
+ {
+  "path": "drinks/qamaraldin.jpg",
+  "shows": "a glass of apricot drink",
+  "credit": "CREDIT_qamaraldin",
+  "page": "PAGE_qamaraldin",
+  "wiki": "Qamar al-Din"
+ },
+ {
+  "path": "heritage/leptis.jpg",
+  "shows": "the Roman theatre",
+  "credit": "CREDIT_leptis",
+  "page": "PAGE_leptis",
+  "file": "File:Leptis Magna Theatre.jpg",
+  "wiki": "Leptis Magna"
+ },
+ {
+  "path": "heritage/sabratha.jpg",
+  "shows": "the Roman theatre",
+  "credit": "CREDIT_sabratha",
+  "page": "PAGE_sabratha",
+  "file": "File:Archaeological Site of Sabratha-108976.jpg",
+  "wiki": "Sabratha"
+ },
+ {
+  "path": "heritage/cyrene.jpg",
+  "shows": "the Temple of Zeus",
+  "credit": "CREDIT_cyrene",
+  "page": "PAGE_cyrene",
+  "file": "File:Temple of Zeus - Cyrene.jpg",
+  "wiki": "Cyrene, Libya"
+ },
+ {
+  "path": "heritage/acacus.jpg",
+  "shows": "rock paintings",
+  "credit": "CREDIT_acacus",
+  "page": "PAGE_acacus",
+  "file": "File:Tadrart Acacus 1.jpg",
+  "wiki": "Tadrart Acacus"
+ },
+ {
+  "path": "heritage/ghadames.jpg",
+  "shows": "old white town",
+  "credit": "CREDIT_ghadames",
+  "page": "PAGE_ghadames",
+  "file": "File:Old Ghadames (5282815851).jpg",
+  "wiki": "Ghadames"
+ },
+ {
+  "path": "heritage/redcastle.jpg",
+  "shows": "the fortress on the harbour",
+  "credit": "CREDIT_redcastle",
+  "page": "PAGE_redcastle",
+  "wiki": "Red Castle of Tripoli"
+ },
+ {
+  "path": "dress/jard.jpg",
+  "shows": "a man wearing the wrapped jard",
+  "credit": "CREDIT_jard",
+  "page": "PAGE_jard",
+  "wiki": "Barracan"
+ },
+ {
+  "path": "dress/ghadamsi.jpg",
+  "shows": "women in Ghadames festive dress",
+  "credit": "CREDIT_ghadamsi",
+  "page": "PAGE_ghadamsi",
+  "wiki": "Ghadames"
+ },
+ {
+  "path": "dress/tagelmust.jpg",
+  "shows": "a Tuareg man in veil and robe",
+  "credit": "CREDIT_tagelmust",
+  "page": "PAGE_tagelmust",
+  "wiki": "Tagelmust"
+ },
+ {
+  "path": "portraits/menfi.jpg",
+  "shows": "portrait of Mohamed al-Menfi",
+  "credit": "CREDIT_menfi",
+  "page": "PAGE_menfi",
+  "file": "File:Mohamed al-Menfi (2023-07-23) (cropped).jpg",
+  "wiki": "Mohamed al-Menfi"
+ },
+ {
+  "path": "portraits/dbeibeh.jpg",
+  "shows": "portrait of Abdul Hamid Dbeibeh",
+  "credit": "CREDIT_dbeibeh",
+  "page": "PAGE_dbeibeh",
+  "file": "File:Visit of Abdul Hamid Dbeibah, Prime Minister of the Government of National Unity of Libya, to the European Commission 04 (cropped).jpg",
+  "wiki": "Abdul Hamid Dbeibeh"
+ }
+]

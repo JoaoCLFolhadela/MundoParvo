@@ -1,0 +1,11 @@
+import type { Dress } from '../../types';
+// Photos: Wikimedia Commons, credited on each card
+import siziba from './dress/siziba.jpg';
+import musisi from './dress/musisi.jpg';
+import chitenge from './dress/chitenge.jpg';
+
+export const dress: Dress[] = [
+{ name: 'Siziba', region: 'Western Province', image: siziba, imageCredit: 'CREDIT_siziba', imagePage: 'PAGE_siziba', detail: 'The Lozi man’s outfit of shirt and knee-length pleated skirt, often with a sleeveless jacket and a red beret.' },
+{ name: 'Musisi', region: 'Western Province', image: musisi, imageCredit: 'CREDIT_musisi', imagePage: 'PAGE_musisi', detail: 'The Lozi woman’s full, many-layered satin dress, perhaps shaped by the gowns of missionaries’ wives.' },
+{ name: 'Chitenge', region: 'All over the country', image: chitenge, imageCredit: 'CREDIT_chitenge', imagePage: 'PAGE_chitenge', detail: 'A bright printed cloth wrapped as a skirt, tied as a baby sling or sewn into dresses and shirts.' },
+];
