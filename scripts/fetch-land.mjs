@@ -1,19 +1,20 @@
 // Builds two picture layers of the land in the flat map's own projection:
 //   public/climate/  Köppen–Geiger climate zones 1991–2020 (Beck et al. 2023, CC BY 4.0, via Wikimedia Commons),
 //                    folded into the ledger's climate words
-//   public/relief/   hills and heights (NASA topography, shipped in the three-globe package) with the great
-//                    rivers and lakes (Natural Earth, public domain)
+//   public/relief/   hills and heights (Terrain Tiles on AWS: SRTM, GMTED and others), with finer tiles
+//                    f<col>-<row>.png for close up, and the rivers and lakes as lines in water.json
+//                    (Natural Earth, public domain)
 // Each is a half-size base.png and full-size tiles t<col>-<row>.png, as the density layer is.
 //   npm run land        (downloads once into .cache/; in the sandbox prefix NODE_USE_ENV_PROXY=1)
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { deflateSync, gunzipSync, inflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 
 const CACHE = new URL('../.cache/', import.meta.url).pathname;
 const PUBLIC = new URL('../public/', import.meta.url).pathname;
 const KOPPEN = 'https://commons.wikimedia.org/wiki/Special:FilePath/Koppen-Geiger_Map_v2_World_1991%E2%80%932020.svg?width=3840';
-const PACKAGE = 'https://registry.npmjs.org/three-globe/-/three-globe-2.45.7.tgz';
+const TERRAIN = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
 const NATURAL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
 
 async function cached(name, url) {
@@ -24,18 +25,6 @@ async function cached(name, url) {
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   }
   return readFileSync(file);
-}
-
-/** One file out of a .tgz (512-byte headers: name, then size in octal at 124) */
-function untar(tgz, inside) {
-  const tar = gunzipSync(tgz);
-  for (let at = 0; at < tar.length; ) {
-    const name = tar.toString('utf8', at, at + 100).replace(/\0.*$/s, '');
-    const size = parseInt(tar.toString('ascii', at + 124, at + 136), 8) || 0;
-    if (name === inside) return tar.subarray(at + 512, at + 512 + size);
-    at += 512 + Math.ceil(size / 512) * 512;
-  }
-  throw new Error(`${inside} not found`);
 }
 
 /** Just enough PNG reading: 8-bit grey, RGB, palette or RGBA, not interlaced. Gives RGB. */
@@ -114,13 +103,13 @@ function writePng(src, sw, palette, x0, y0, w, h) {
 // The same frame and turn as WorldMap.tsx
 const COLS = 8;
 const ROWS = 4;
-const SCALE = 6;
-const W = 1000 * SCALE;
-const H = 520 * SCALE;
-const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8 * SCALE, 8 * SCALE], [W - 8 * SCALE, H - 8 * SCALE]], { type: 'Sphere' });
+/** Close-up relief: mirrors FINE_* in WorldMap.tsx */
+const FINE_SCALE = 16;
+const FINE_COLS = 32;
+const FINE_ROWS = 16;
 
 /** The polygons or lines of a shape, projected: a list of point lists */
-function projected(shape) {
+function projected(projection, shape) {
   const rings = [];
   let ring;
   geoPath(projection, {
@@ -133,8 +122,8 @@ function projected(shape) {
   return rings;
 }
 
-/** Paint the inside of rings (even-odd), a row at a time */
-function fillRings(rings, paint) {
+/** Paint the inside of rings (even-odd), a row at a time, on a picture W×H */
+function fillRings(rings, W, H, paint) {
   const rows = Array.from({ length: H }, () => []);
   for (const ring of rings) {
     for (let i = 1; i < ring.length; i++) {
@@ -149,7 +138,18 @@ function fillRings(rings, paint) {
   });
 }
 
-function save(name, pixels, palette, shrink) {
+/** Cuts a picture into tiles <prefix><col>-<row>.png */
+function tiles(name, prefix, { W, H }, pixels, palette, cols, rows) {
+  let bytes = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const png = writePng(pixels, W, palette, c * (W / cols), r * (H / rows), W / cols, H / rows);
+    writeFileSync(`${PUBLIC}${name}/${prefix}${c}-${r}.png`, png);
+    bytes += png.length;
+  }
+  console.log(`Wrote ${cols * rows} ${name}/${prefix} tiles (${Math.round(bytes / 1024)} KB)`);
+}
+
+function save(name, { W, H }, pixels, palette, shrink) {
   const out = `${PUBLIC}${name}/`;
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -158,22 +158,35 @@ function save(name, pixels, palette, shrink) {
   const base = new Uint8Array((W / 2) * (H / 2));
   for (let y = 0; y < H / 2; y++) for (let x = 0; x < W / 2; x++) base[y * (W / 2) + x] = shrink([pixels[2 * y * W + 2 * x], pixels[2 * y * W + 2 * x + 1], pixels[(2 * y + 1) * W + 2 * x], pixels[(2 * y + 1) * W + 2 * x + 1]]);
   write('base.png', writePng(base, W / 2, palette, 0, 0, W / 2, H / 2));
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) write(`t${c}-${r}.png`, writePng(pixels, W, palette, c * (W / COLS), r * (H / ROWS), W / COLS, H / ROWS));
-  console.log(`Wrote ${out} (${Math.round(bytes / 1024)} KB)`);
+  console.log(`Wrote ${out}base.png (${Math.round(bytes / 1024)} KB)`);
+  tiles(name, 't', { W, H }, pixels, palette, COLS, ROWS);
 }
 
 mkdirSync(CACHE, { recursive: true });
 const require = (p) => JSON.parse(readFileSync(new URL(`../node_modules/${p}`, import.meta.url), 'utf8'));
 const atlas = require('world-atlas/land-50m.json');
-const land = new Uint8Array(W * H);
-fillRings(projected(feature(atlas, atlas.objects.land)), (i) => (land[i] = 1));
-/** Where each land pixel is on the globe */
-const places = [];
-for (let i = 0; i < land.length; i++) {
-  if (!land[i]) continue;
-  const p = projection.invert([(i % W) + 0.5, Math.floor(i / W) + 0.5]);
-  if (p) places.push([i, p[0], p[1]]);
+/** The picture at `scale` pixels per map unit: its projection, its land, and where each land pixel is on the globe */
+function frame(scale, withLand = true) {
+  const W = 1000 * scale;
+  const H = 520 * scale;
+  const projection = geoNaturalEarth1().rotate([-11, 0]).fitExtent([[8 * scale, 8 * scale], [W - 8 * scale, H - 8 * scale]], { type: 'Sphere' });
+  if (!withLand) return { W, H, projection };
+  const land = new Uint8Array(W * H);
+  fillRings(projected(projection, coast), W, H, (i) => (land[i] = 1));
+  const places = [];
+  // Along a row the latitude holds and the longitude runs evenly, so two ends are enough
+  const [turn] = projection.rotate();
+  const [cx] = projection([-turn, 0]);
+  for (let y = 0; y < H; y++) {
+    const mid = projection.invert([cx, y + 0.5]);
+    const side = projection.invert([cx + scale * 100, y + 0.5]);
+    if (!mid || !side) continue;
+    const step = ((((side[0] - mid[0]) % 360) + 540) % 360 - 180) / (scale * 100);
+    for (let x = 0; x < W; x++) if (land[y * W + x]) places.push([y * W + x, ((((mid[0] + (x + 0.5 - cx) * step + 180) % 360) + 360) % 360) - 180, mid[1]]);
+  }
+  return { W, H, projection, land, places };
 }
+const coast = feature(atlas, atlas.objects.land);
 
 // ---------- Climate zones ----------
 {
@@ -222,6 +235,8 @@ for (let i = 0; i < land.length; i++) {
     }
     return 0;
   };
+  const six = frame(6);
+  const { W, H, places } = six;
   const pixels = new Uint8Array(W * H);
   for (const [i, lon, lat] of places) {
     pixels[i] = near(Math.min(width - 13, Math.floor(left + ((lon + 180) / 360) * span)), Math.floor(top + ((90 - lat) / 180) * (span / 2)));
@@ -231,64 +246,119 @@ for (let i = 0; i < land.length; i++) {
   console.log(`climate: ${bare} of ${places.length} land pixels without a zone`);
   if (bare > places.length / 500) throw new Error('climate: too much land without a zone, check the colours in ZONES');
   // The most common of four, for the half-size base
-  save('climate', pixels, COLOURS, (four) => four.sort((a, b) => four.filter((v) => v === b).length - four.filter((v) => v === a).length)[0]);
+  save('climate', six, pixels, COLOURS, (four) => four.sort((a, b) => four.filter((v) => v === b).length - four.filter((v) => v === a).length)[0]);
 }
 
-// ---------- Terrain and rivers ----------
+// ---------- Terrain ----------
+// Heights from the Terrain Tiles on AWS (SRTM, GMTED and others), "terrarium" PNGs in Web Mercator
 {
-  const { width, height, rgb } = readPng(untar(await cached('three-globe.tgz', PACKAGE), 'package/example/img/earth-topology.png'));
-  const heightAt = (x, y) => rgb[(Math.max(0, Math.min(height - 1, y)) * width + ((x + width) % width)) * 3];
-  const blend = (lon, lat, f) => {
-    const x = ((lon + 180) / 360) * width - 0.5;
-    const y = ((90 - lat) / 180) * height - 0.5;
-    const [x0, y0] = [Math.floor(x), Math.floor(y)];
-    const [fx, fy] = [x - x0, y - y0];
-    return (f(x0, y0) * (1 - fx) + f(x0 + 1, y0) * fx) * (1 - fy) + (f(x0, y0 + 1) * (1 - fx) + f(x0 + 1, y0 + 1) * fx) * fy;
+  const Z = 6;
+  const N = 2 ** Z;
+  const SIDE = 256 * N;
+  const elev = new Int16Array(SIDE * SIDE);
+  mkdirSync(`${CACHE}terrain`, { recursive: true });
+  const wanted = [];
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) wanted.push([x, y]);
+  let next = 0;
+  await Promise.all(Array.from({ length: 24 }, async () => {
+    while (next < wanted.length) {
+      const [tx, ty] = wanted[next++];
+      const name = `terrain/${Z}-${tx}-${ty}.png`;
+      let png;
+      for (let attempt = 1; !png; attempt++) {
+        try { png = await cached(name, `${TERRAIN}${Z}/${tx}/${ty}.png`); }
+        catch (e) { if (attempt === 4) throw e; }
+      }
+      const { rgb } = readPng(png);
+      for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+        const k = (j * 256 + i) * 3;
+        // Below the sea is painted as the shore: the map only shows land
+        elev[(ty * 256 + j) * SIDE + tx * 256 + i] = Math.max(0, rgb[k] * 256 + rgb[k + 1] + rgb[k + 2] / 256 - 32768);
+      }
+    }
+  }));
+
+  /** Metres at a place, blended from the four nearest. Web Mercator stops at 85°, so the rest repeats its edge. */
+  const metres = (lon, lat) => {
+    const l = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+    const x = ((((lon + 180) / 360) % 1) + 1) % 1 * SIDE - 0.5;
+    const y = ((1 - Math.asinh(Math.tan(l)) / Math.PI) / 2) * SIDE - 0.5;
+    const x0 = Math.floor(x);
+    const y0 = Math.max(0, Math.min(SIDE - 2, Math.floor(y)));
+    const [fx, fy] = [x - x0, Math.max(0, Math.min(1, y - y0))];
+    const [a, b] = [(x0 + SIDE) % SIDE, (x0 + 1) % SIDE];
+    return (elev[y0 * SIDE + a] * (1 - fx) + elev[y0 * SIDE + b] * fx) * (1 - fy) + (elev[(y0 + 1) * SIDE + a] * (1 - fx) + elev[(y0 + 1) * SIDE + b] * fx) * fy;
   };
-  /** Light from the north-west: slopes facing it are bright */
-  const slope = (x, y) => heightAt(x + 1, y + 1) + heightAt(x, y + 1) / 2 + heightAt(x + 1, y) / 2 - heightAt(x - 1, y - 1) - heightAt(x, y - 1) / 2 - heightAt(x - 1, y) / 2;
+
   // Low plains green, through ochre and brown, to pale summits
-  const STOPS = [[0, [142, 166, 112]], [14, [176, 184, 122]], [38, [212, 190, 128]], [80, [178, 136, 90]], [140, [140, 102, 74]], [255, [238, 232, 220]]];
+  const STOPS = [[0, [142, 166, 112]], [350, [176, 184, 122]], [950, [212, 190, 128]], [2000, [178, 136, 90]], [3500, [140, 102, 74]], [6400, [238, 232, 220]]];
   const tint = (h) => {
-    const k = STOPS.findIndex(([at]) => at >= h) || 1;
+    const k = Math.max(1, STOPS.findIndex(([at]) => at >= h));
     const [[a, ca], [b, cb]] = [STOPS[k - 1], STOPS[k]];
     return ca.map((v, i) => v + ((cb[i] - v) * (h - a)) / (b - a));
   };
-  // 24 heights × 7 lights, then two blues for water
-  const HEIGHTS = 24;
-  const LIGHTS = 7;
-  const heightOf = (i) => 255 * (i / (HEIGHTS - 1)) ** 1.6;
+  // 28 heights × 9 lights fill one palette
+  const HEIGHTS = 19;
+  const LIGHTS = 13;
+  const MID = (LIGHTS - 1) / 2;
+  const heightOf = (i) => 6400 * (i / (HEIGHTS - 1)) ** 1.6;
   const palette = [null];
-  for (let h = 0; h < HEIGHTS; h++) for (let l = 0; l < LIGHTS; l++) palette.push(tint(heightOf(h)).map((v) => Math.round(Math.max(0, Math.min(255, v * (1 + (l - 3) * 0.11))))));
-  const WATER = palette.length;
-  palette.push([74, 118, 140]);
-  const pixels = new Uint8Array(W * H);
-  for (const [i, lon, lat] of places) {
-    const h = blend(lon, lat, heightAt);
-    const hi = Math.min(HEIGHTS - 1, Math.round((h / 255) ** (1 / 1.6) * (HEIGHTS - 1)));
-    const li = Math.max(0, Math.min(LIGHTS - 1, 3 + Math.round(blend(lon, lat, slope) / 7)));
-    pixels[i] = 1 + hi * LIGHTS + li;
-  }
-  const lakes = JSON.parse(await cached('lakes.geojson', `${NATURAL}ne_50m_lakes.geojson`));
-  // Each lake by itself: filled together, two that touch would cancel out
-  for (const f of lakes.features) fillRings(projected(f), (i) => (pixels[i] = WATER));
-  const rivers = JSON.parse(await cached('rivers.geojson', `${NATURAL}ne_50m_rivers_lake_centerlines.geojson`));
-  for (const f of rivers.features) {
-    const rank = f.properties.scalerank;
-    const half = rank <= 2 ? 2.6 : rank <= 4 ? 1.8 : 1.2;
-    for (const line of projected(f)) {
-      for (let k = 1; k < line.length; k++) {
-        const [[x0, y0], [x1, y1]] = [line[k - 1], line[k]];
-        const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0)) || 1;
-        for (let s = 0; s <= steps; s++) {
-          const [cx, cy] = [x0 + ((x1 - x0) * s) / steps, y0 + ((y1 - y0) * s) / steps];
-          for (let y = Math.floor(cy - half); y <= cy + half; y++) for (let x = Math.floor(cx - half); x <= cx + half; x++) {
-            if (y >= 0 && y < H && x >= 0 && x < W && Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= half && land[y * W + x]) pixels[y * W + x] = WATER;
-          }
-        }
-      }
+  for (let h = 0; h < HEIGHTS; h++) for (let l = 0; l < LIGHTS; l++) palette.push(tint(heightOf(h)).map((v) => Math.round(Math.max(0, Math.min(255, v * (1 + (l - MID) * 0.057))))));
+
+  /** The relief at `scale` pixels per map unit */
+  const paint = (scale) => {
+    const f = frame(scale);
+    const heights = new Float32Array(f.W * f.H);
+    for (const [i, lon, lat] of f.places) heights[i] = metres(lon, lat);
+    const pixels = new Uint8Array(f.W * f.H);
+    /** Kilometres across one pixel. Finer pictures see steeper slopes, so the shading eases off with it */
+    const km = 40000 / (1000 * scale);
+    const strength = 0.033 / km ** 0.75;
+    for (const [i] of f.places) {
+      const h = heights[i];
+      // Light from the north-west. Off the land there is no height to compare with: take this one
+      const at = (j) => (f.land[j] ? heights[j] : h);
+      const slope = at(i + f.W + 1) - at(i - f.W - 1) + (at(i + f.W) - at(i - f.W) + at(i + 1) - at(i - 1)) / 2;
+      const hi = Math.max(0, Math.min(HEIGHTS - 1, Math.round((h / 6400) ** (1 / 1.6) * (HEIGHTS - 1))));
+      const li = Math.max(0, Math.min(LIGHTS - 1, MID + Math.round(slope * strength)));
+      pixels[i] = 1 + hi * LIGHTS + li;
     }
-  }
-  // Water wins the half-size base, so that rivers don't break up; else the first of the four
-  save('relief', pixels, palette, (four) => (four.includes(WATER) ? WATER : four[0]));
+    return { f, pixels };
+  };
+
+  const near = paint(6);
+  save('relief', near.f, near.pixels, palette, (four) => four[0]);
+  // The close-up tiles, f<col>-<row>.png, fetched only when zoomed far in
+  const fine = paint(FINE_SCALE);
+  tiles('relief', 'f', fine.f, fine.pixels, palette, FINE_COLS, FINE_ROWS);
+}
+
+// ---------- Rivers and lakes ----------
+// Drawn by the map as lines, so that they stay sharp at any zoom
+{
+  const { projection } = frame(1, false);
+  const n = (v) => Math.round(v * 100) / 100;
+  /** Drops points that barely leave the line between their neighbours (Douglas–Peucker) */
+  const thin = (pts, give) => {
+    if (pts.length < 3) return pts;
+    const [a, b] = [pts[0], pts.at(-1)];
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const len = Math.hypot(dx, dy);
+    let [far, at] = [0, 0];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const d = len ? Math.abs(dy * (pts[i][0] - a[0]) - dx * (pts[i][1] - a[1])) / len : Math.hypot(pts[i][0] - a[0], pts[i][1] - a[1]);
+      if (d > far) [far, at] = [d, i];
+    }
+    return far > give ? [...thin(pts.slice(0, at + 1), give).slice(0, -1), ...thin(pts.slice(at), give)] : [a, b];
+  };
+  const d = (rings, close) => rings.map((r) => `M${thin(r, 0.025).map(([x, y]) => `${n(x)},${n(y)}`).join('L')}${close ? 'Z' : ''}`).join('');
+  const load = async (name) => JSON.parse(await cached(`${name}.geojson`, `${NATURAL}${name}.geojson`)).features.filter((f) => f.geometry);
+  const lakes = (await load('ne_10m_lakes')).filter((f) => f.properties.scalerank <= 6).map((f) => d(projected(projection, f), true));
+  const rivers = (await load('ne_10m_rivers_lake_centerlines'))
+    .filter((f) => f.properties.scalerank <= 8)
+    // Great rivers first: the map shows the small ones only up close
+    .map((f) => [f.properties.scalerank <= 4 ? 1 : f.properties.scalerank <= 6 ? 2 : 3, d(projected(projection, f), false)]);
+  const out = JSON.stringify({ lakes: lakes.filter(Boolean), rivers: rivers.filter((r) => r[1]) });
+  writeFileSync(`${PUBLIC}relief/water.json`, out);
+  console.log(`Wrote water.json (${Math.round(out.length / 1024)} KB)`);
 }

@@ -25,6 +25,7 @@ import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, LAYER_GROUPS, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type LayerGroupId, type MapMode } from '../data/mapModes';
 import { CLIMATE_ZONES } from '../data/climate';
+import { WaterLayer } from './WaterLayer';
 import { useUncounted } from '../hooks/useUncounted';
 import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
@@ -114,6 +115,11 @@ const HEIGHT = 520;
 const TILE_COLS = 8;
 const TILE_ROWS = 4;
 const BASE_PX_PER_UNIT = 3;
+/** The terrain's close-up tiles, f<col>-<row>.png: mirrors FINE_* in scripts/fetch-land.mjs */
+const FINE_COLS = 32;
+const FINE_ROWS = 16;
+/** Screen pixels per map unit past which the full-size tiles (6 to a unit) begin to show their pixels */
+const FINE_FROM = 8;
 
 /** Screen scale of the map's viewBox, and its offset inside the svg (the box is fitted or cropped on phones). */
 function viewBoxFit(rect: { width: number; height: number }, narrow: boolean) {
@@ -168,20 +174,23 @@ function minZoomFor(svg: SVGSVGElement) {
 }
 
 /**
- * Full-size density tiles needed for what is on screen, as "col-row" keys. None while the base picture
- * is already sharp enough for the screen, so the world view decodes one small picture only.
+ * Picture tiles needed for what is on screen, as file names ("t3-1"; "f12-5" for the terrain's close-up
+ * ones). None while the base picture is already sharp enough for the screen, so the world view decodes
+ * one small picture only.
  */
-function tilesInView(t: { x: number; y: number; k: number }, rect: { width: number; height: number }, narrow: boolean) {
+function tilesInView(t: { x: number; y: number; k: number }, rect: { width: number; height: number }, narrow: boolean, closeUp: boolean) {
   const { s, offX, offY } = viewBoxFit(rect, narrow);
-  if (s * t.k * (window.devicePixelRatio || 1) <= BASE_PX_PER_UNIT * 1.1) return '';
+  const sharpness = s * t.k * (window.devicePixelRatio || 1);
+  if (sharpness <= BASE_PX_PER_UNIT * 1.1) return '';
+  const [prefix, cols, rows] = closeUp && sharpness > FINE_FROM ? ['f', FINE_COLS, FINE_ROWS] : ['t', TILE_COLS, TILE_ROWS];
   const toMap = (px: number, py: number) => [((px - offX) / s - t.x) / t.k, ((py - offY) / s - t.y) / t.k];
   const [x0, y0] = toMap(0, 0);
   const [x1, y1] = toMap(rect.width, rect.height);
-  const tw = WIDTH / TILE_COLS;
-  const th = HEIGHT / TILE_ROWS;
+  const tw = WIDTH / cols;
+  const th = HEIGHT / rows;
   const keys: string[] = [];
-  for (let r = Math.max(0, Math.floor(y0 / th)); r <= Math.min(TILE_ROWS - 1, Math.floor(y1 / th)); r++) {
-    for (let c = Math.max(0, Math.floor(x0 / tw)); c <= Math.min(TILE_COLS - 1, Math.floor(x1 / tw)); c++) keys.push(`${c}-${r}`);
+  for (let r = Math.max(0, Math.floor(y0 / th)); r <= Math.min(rows - 1, Math.floor(y1 / th)); r++) {
+    for (let c = Math.max(0, Math.floor(x0 / tw)); c <= Math.min(cols - 1, Math.floor(x1 / tw)); c++) keys.push(`${prefix}${c}-${r}`);
   }
   return keys.join(',');
 }
@@ -461,8 +470,11 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       {unit === 'perMillion' && <span className="legend-unit">per million people</span>}
       {/* A box titled with the view has said it already */}
       {unit === 'perPerson' && !(titled && shown === 'perCapita') && <span className="legend-unit">per capita</span>}
-      {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
-      <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+      {/* The two keys wrap together, so neither is left alone on a line */}
+      <span className="legend-keys">
+        {scale.none && <span className="no-data"><i style={{ background: NONE }} /> none</span>}
+        <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
+      </span>
     </div>
   );
   const special = (
@@ -737,7 +749,7 @@ function SocietyGlance({ k, iso3 }: { k: SocietyKey; iso3?: string }) {
 function SocietyLegend({ k }: { k: SocietyKey }) {
   const snap = societySnapshot(k);
   return (
-    <div className="mode-legend society-legend">
+    <div className={`mode-legend society-legend legend-grid${SOCIETY[k].classes.length > 8 ? ' three' : ''}`}>
       {SOCIETY[k].classes.map((c) => <span key={c.id} className="no-data"><i style={{ background: c.colour }} /> {c.label}</span>)}
       <span className="no-data"><i style={{ background: NO_DATA }} /> no data</span>
       <span className="layer-source inline">{snap.asOf.slice(0, 4)}</span>
@@ -757,7 +769,8 @@ function ZonesLegend() {
 
 function ClimateLegend() {
   return (
-    <div className="mode-legend">
+    // Read down the columns: hottest first, coldest last
+    <div className="mode-legend legend-grid by-column">
       {CLIMATE_ZONES.map(([label, colour]) => <span key={label} className="no-data"><i style={{ background: colour }} /> {label}</span>)}
     </div>
   );
@@ -849,6 +862,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const [tiles, setTiles] = useState('');
   const pictureRef = useRef(density || night || landPicture !== null || nightSheet !== null);
   const narrowRef = useRef(narrow);
+  const reliefRef = useRef(mode === 'relief');
   const godRef = useRef(god);
   useEffect(() => {
     godRef.current = god;
@@ -857,11 +871,12 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const refreshTiles = useCallback(() => {
     const svg = svgRef.current;
     if (!svg || !pictureRef.current) return;
-    setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current));
+    setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current, reliefRef.current));
   }, []);
   useEffect(() => {
     pictureRef.current = density || night || landPicture !== null || nightSheet !== null;
     narrowRef.current = narrow;
+    reliefRef.current = landPicture === 'relief';
     refreshTiles();
   }, [density, night, landPicture, nightSheet, narrow, refreshTiles]);
   const faithsMode = mode === 'religion';
@@ -1508,6 +1523,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
                 {starsMode ? <StarsLayer /> : <PictureLayer name={landPicture!} tiles={tiles} />}
               </g>
             ))}
+            {landPicture === 'relief' && <WaterLayer near={kStep >= 4} />}
             <Countries features={features} paths={paths} fills={fills} recoloured={recoloured} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {night && <PictureLayer name="night" tiles={tiles} />}
             {nightSheet && (
@@ -1827,16 +1843,19 @@ const StarsLayer = memo(function StarsLayer() {
  */
 const PictureLayer = memo(function PictureLayer({ name, tiles }: { name: 'density' | 'night' | 'climate' | 'relief'; tiles: string }) {
   const dir = `${import.meta.env.BASE_URL}${name}/`;
-  const tw = WIDTH / TILE_COLS;
-  const th = HEIGHT / TILE_ROWS;
   return (
     <g pointerEvents="none">
       {/* The lamps are see-through, so their soft base must go once the sharp tiles cover the view */}
       {(name !== 'night' || !tiles) && <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />}
       {/* Sharp tiles over the base, only where you look; each overlaps its neighbours a hair to hide seams */}
       {tiles && tiles.split(',').map((key) => {
-        const [c, r] = key.split('-').map(Number);
-        return <image key={key} href={`${dir}t${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
+        const fine = key[0] === 'f';
+        // Only the terrain has close-up tiles: a list left over from it means nothing to the next layer
+        if (fine && name !== 'relief') return null;
+        const [c, r] = key.slice(1).split('-').map(Number);
+        const tw = WIDTH / (fine ? FINE_COLS : TILE_COLS);
+        const th = HEIGHT / (fine ? FINE_ROWS : TILE_ROWS);
+        return <image key={key} href={`${dir}${key}.png`} x={c * tw - 0.02} y={r * th - 0.02} width={tw + 0.04} height={th + 0.04} className="density-image" />;
       })}
     </g>
   );
