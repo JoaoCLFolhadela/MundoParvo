@@ -14,6 +14,9 @@ import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
 import { makeLight } from './light';
+import { createPortal } from 'react-dom';
+import { SearchBox } from '../components/SearchBox';
+import { FINDS, needs, reached, searchSpace, type Find } from './search';
 import { onPhone } from './onPhone';
 import type { Landing } from './Swallowed';
 import { drawStars, makeOrbits } from './orbits';
@@ -157,6 +160,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   /** Flies to a place in our galaxy */
   const glideTo = useRef<(id: 'sgr' | 'here') => void>(() => {});
 
+  /** Searched for, and not yet arrived at */
+  const [errand, setErrand] = useState<Find | null>(null);
+  /** A landing place the world is turning to show */
+  const seek = useRef<string | null>(null);
   const layers = useRef<LayersHandle>(null);
   /** The discovery the climb to the Earth has just passed, and the one being read */
   const [passing, setPassing] = useState(-1);
@@ -375,6 +382,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       camera.zoomed(was, now, p.x, p.y);
     };
     flight.onTake = () => camera.hold();
+    flight.onSteer = () => {
+      seek.current = null;
+      setErrand(null);
+    };
     flight.onSlide = (x, y, dx, dy) => {
       const edge = box.getBoundingClientRect();
       camera.slide(x - edge.left, y - edge.top, dx, dy, flight.closeness.goal);
@@ -581,9 +592,18 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       if (beyond) {
         const drawn = cosmos.draw({
           w, h, x: w / 2, y: midY, unit: unit * lens, earth: radius * lens, lens, deep, yaw, pitch: nearPitch + (pitch - nearPitch) * smooth(ramp(1, 2, deep)), focus: at, seconds: turning,
-          solid: !!galaxy, pan: camera.at, moonSize: Math.sqrt(fit),
+          solid: !!galaxy, pan: camera.at, moonSize: Math.sqrt(fit), seek: seek.current,
         });
         ({ spots, earth } = drawn);
+        // Round to face the place searched for
+        if (drawn.face) {
+          const [to, up] = drawn.face;
+          const by = Math.atan2(Math.sin(to - yaw), Math.cos(to - yaw));
+          const rise = Math.max(-1.4, Math.min(1.4, up)) - nearPitch;
+          swing = by;
+          nearPitch += rise * (flight.still ? 1 : 1 - Math.exp(-dt / 450));
+          if (Math.abs(by) < 0.02 && Math.abs(rise) < 0.02) seek.current = null;
+        }
         if (deep < 2.62) balls?.draw(drawn.shapes, seconds);
         const g = drawn.galaxy;
         galaxyAt.style.visibility = g && g.shown > 0 ? 'visible' : 'hidden';
@@ -604,7 +624,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         }
       } else galaxyAt.style.visibility = 'hidden';
       globeAt.style.opacity = String(earth.shown);
-      ballsAt.style.zIndex = earth.under ? '1' : '';
+      // The Moon passes in front of the Earth: moved over it in the page, since a z-index would cover the names too
+      if (earth.under !== (ballsAt.previousSibling === globeAt)) globeAt[earth.under ? 'after' : 'before'](ballsAt);
       if (light === undefined && ((stop >= 3 && rests) || deep > 4.3)) {
         light = makeLight(lightAt, w > 700);
         light?.resize(w, h);
@@ -727,6 +748,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         pitch = Math.max(stop === 3 && galaxy ? -1.5 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
       }
       drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+      // Turning it by hand takes over
+      if (drag.moved >= 6) seek.current = null;
       drag.x = e.clientX;
       drag.y = e.clientY;
     };
@@ -808,6 +831,57 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     } else if (pressed && id !== 'earth') setPicked(id);
   }, [level, resting, arrived, focus]);
 
+  // To what was searched for, one leg at a time. Another planet or moon is changed to from far enough out that the
+  // change doesn't show: the Solar System for a planet, the planet with its moons for a moon
+  useEffect(() => {
+    if (!errand || !arrived) return;
+    const { id, stop, planet, moon, what } = errand;
+    const elsewhere = stop < 2 && (focus.planet !== planet || (!stop && focus.moon !== moon));
+    if (elsewhere) {
+      const from = focus.planet !== planet ? 2 : 1;
+      if (level !== from || !resting) return flight.travel(from);
+      wish.current = { planet, moon };
+    }
+    flight.travel(stop);
+    if (elsewhere || level !== stop || !resting) return;
+    setErrand(null);
+    if (what === 'view') return;
+    if (STATIONS.has(id)) return setStation(id);
+    if (what === 'world' && LEDGERS.has(id)) return setLedger(id);
+    // A card instead of the ledger that opens by itself here
+    setLedger(null);
+    // The Earth's and a world's own card go by the stop's name for it
+    setPicked(id);
+    if (level === 3) glideTo.current(id as 'sgr' | 'here');
+    else if (!stop && what === 'thing') seek.current = id;
+  }, [errand, arrived, level, resting, focus, flight]);
+
+  /** Sets off for something searched for */
+  const seekOut = (id: string) => {
+    setStep(null);
+    const to = FINDS.find((f) => f.id === id)!;
+    wish.current = asked.current = seek.current = null;
+    setPicked(null);
+    setLedger(null);
+    setStation(null);
+    setErrand(to);
+  };
+  const results = (query: string) => {
+    const seen = explorer.foundSoFar();
+    return searchSpace(query, seen).map((f) => {
+      const shut = !reached(f, seen);
+      const world = f.what === 'world' ? (f.moon ? moonOf(f) : WORLDS[f.planet]) : null;
+      return {
+        id: f.id, name: f.name, shut,
+        note: shut ? `Zoom out ${needs(f) === 2 ? 'to the Solar System' : 'further'} to find it` : f.kind,
+        icon: <i className={`search-orb${world ? '' : ' ring'}`} style={world ? { background: f.planet === 'earth' && !f.moon ? '#55a8e6' : world.colour } : undefined} aria-hidden />,
+      };
+    });
+  };
+  // Looked for once the page is drawn: the top bar turns to space in the same go as we arrive
+  const [searchSlot, setSearchSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSearchSlot(arrived ? document.getElementById('space-search') : null), [arrived]);
+
   // Each stop reached is a view discovered, and each planet or moon arrived at up close a world
   useEffect(() => {
     if (!arrived) return;
@@ -855,6 +929,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
    * From the Solar System a planet is first seen among its moons */
   const pick = (id: string) => {
     setStep(null);
+    setErrand(null);
     if (STATIONS.has(id)) { setPicked(null); setStation(id); }
     else if (level === 2 && (id === 'sun' || PLANETS.some((p) => p.id === id))) fly(id, null, 1);
     else if (level === 1 && WORLDS[focus.planet].moons.some((m) => m.id === id)) fly(focus.planet, id);
@@ -876,6 +951,10 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         <p>You are about to leave Earth for outer space</p>
         <span><i /></span>
       </div>
+      {searchSlot && createPortal(
+        <SearchBox label="Search space" placeholder="Find in space" none="Nothing by that name out here" search={results} onPick={seekOut} />,
+        searchSlot,
+      )}
       <Layers ref={layers} atEarth={ours} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
       <Ascent passing={passing} atEarth={arrived && resting && home && !picked && !station && !(ledger && onPhone())} open={step} onOpen={openStep} />
       <div className="space-ui" inert={!arrived}>

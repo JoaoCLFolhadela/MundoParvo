@@ -141,7 +141,10 @@ export default function App() {
           </p>
         </div>
         <div className="controls">
-          {!inSpace && (
+          {inSpace ? (
+            // Space puts its own search here (space/SpaceView)
+            <div id="space-search" />
+          ) : (
             <CountrySearch
               onPick={({ id, name }) => {
                 setSettingsOpen(false);
