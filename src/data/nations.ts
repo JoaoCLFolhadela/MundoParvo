@@ -1,3 +1,4 @@
+import { ANTARCTICA_FLAG, ANTARCTICA_ID } from './antarctica';
 import { countries } from './index';
 import { world } from './worldShapes';
 
@@ -51,7 +52,7 @@ for (const g of world.objects.countries.geometries) {
   const meta = countries[id];
   const name = meta?.name ?? FULL_NAMES[(g.properties as { name: string }).name] ?? (g.properties as { name: string }).name;
   const also = [...(ALIASES[id] ?? []), ...(meta && meta.nativeName !== name ? [meta.nativeName] : [])];
-  const nation = { id, name, slug: slugify(name), flag: meta?.flag, also };
+  const nation = { id, name, slug: slugify(name), flag: meta?.flag ?? (id === ANTARCTICA_ID ? ANTARCTICA_FLAG : undefined), also };
   nations.push(nation);
   nationById.set(id, nation);
 }
