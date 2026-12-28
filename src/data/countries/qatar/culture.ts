@@ -26,8 +26,8 @@ dishes: [
 { course: 'dessert', name: "Luqaimat", detail: "Small crisp fried dumplings in date syrup.", image: luqaimat, imageCredit: 'elif ayse, CC BY 2.0' },
 ],
 drinks: [
-{ name: "Gahwa", kind: 'Hot drink', detail: "Light coffee with cardamom, poured for guests and taken with dates.", image: gahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
 { name: "Karak tea", kind: 'Hot drink', detail: "Strong spiced milk tea brought by South Asian workers and now loved by all.", image: karak, imageCredit: 'Dadhichbittu007, CC BY-SA 4.0' },
+{ name: "Gahwa", kind: 'Hot drink', detail: "Light coffee with cardamom, poured for guests and taken with dates.", image: gahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
 { name: "Laban", kind: 'Soft drink', detail: "A cool, tangy buttermilk, welcome in the heat.", image: laban, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },

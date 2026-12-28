@@ -29,7 +29,7 @@
 .app.in-space :is(.plain-btn:not(:disabled), .settings-view button:not(.active), .ascension-choices .stay, button.settings-row, .sources-group h3 button:not(:disabled)):hover { background: var(--sp-tint); }
 
 /* Your rank, every rank, the badges */
-.app.in-space .rank-tabs button[aria-selected='true'] { color: var(--sp-cyan); border-bottom-color: var(--sp-cyan); }
+.app.in-space :is(.rank-tabs button[aria-selected='true'], .quiz-topics button[aria-pressed='true']) { color: var(--sp-cyan); border-bottom-color: var(--sp-cyan); }
 .app.in-space .rank-goal { background: var(--sp-tint); border-color: var(--sp-line); }
 .app.in-space .rank-body .meter { background: rgba(169,189,219,0.2); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
 /* The last round's gain, a brighter red to stand out from the dark */

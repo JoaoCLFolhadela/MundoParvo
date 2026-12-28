@@ -26,8 +26,8 @@ dishes: [
 { course: "dessert", name: "Yakgwa", detail: "Deep-fried honey cakes of wheat flour and sesame oil, linked with Kaesong.", image: yakgwa, imageCredit: 'Korea.net / Korean Culture and Information Service, CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: 'Graham Hills, CC BY 2.0' },
 { name: "Taedonggang beer", kind: "Beer", image: taedonggangBeer, frame: 'drawn', imageCredit: '', detail: "The best-known North Korean beer, brewed in Pyongyang." },
+{ name: "Soju", kind: "Spirit", detail: "A clear spirit made from grain or starch, drunk with meals.", image: soju, imageCredit: 'Graham Hills, CC BY 2.0' },
 { name: "Sikhye", kind: "Soft drink", detail: "A sweet, cold rice drink served at holidays.", image: sikhye, imageCredit: 'Drpepper000, CC BY-SA 3.0' },
 ],
 },

@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: "Dégué", detail: "Balls of cooked millet in sweetened sour milk, served cool.", image: degue, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Fura", kind: "Millet drink", detail: "Spiced millet balls crushed into soured milk.", image: fura, imageCredit: 'Umaruyusuf, CC BY-SA 4.0' },
 { name: "Tuareg tea", kind: "Hot drink", detail: "Strong green tea with much sugar, poured from a height in small glasses.", image: tea, imageCredit: 'sky#walker, CC BY-SA 2.0' },
+{ name: "Fura", kind: "Millet drink", detail: "Spiced millet balls crushed into soured milk.", image: fura, imageCredit: 'Umaruyusuf, CC BY-SA 4.0' },
 { name: "Bissap", kind: "Cold drink", detail: "A deep red drink made from hibiscus flowers.", image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
 ],
 },

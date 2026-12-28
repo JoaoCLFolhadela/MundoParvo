@@ -26,8 +26,8 @@ dishes: [
 { course: 'dessert', name: "Dèguè", detail: "Little grains of millet in sweetened soured milk, served cold.", image: degue, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Zoom-koom", kind: "Soft drink", image: zoomKoom, frame: 'drawn', imageCredit: '', detail: "Millet flour and water with ginger and tamarind, offered to guests." },
 { name: "Dolo", kind: "Beer", image: dolo, frame: 'drawn', imageCredit: '', detail: "A cloudy sorghum beer, brewed mostly by women and drunk from calabashes." },
+{ name: "Zoom-koom", kind: "Soft drink", image: zoomKoom, frame: 'drawn', imageCredit: '', detail: "Millet flour and water with ginger and tamarind, offered to guests." },
 { name: "Bissap", kind: "Soft drink", image: bissap, frame: 'drawn', imageCredit: '', detail: "A deep red drink of hibiscus flowers, served cold and sweet." },
 ],
 },

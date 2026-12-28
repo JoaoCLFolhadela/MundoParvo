@@ -141,7 +141,10 @@ export default function App() {
           </p>
         </div>
         <div className="controls">
-          {!inSpace && (
+          {inSpace ? (
+            // Space puts its own search here (space/SpaceView)
+            <div id="space-search" />
+          ) : (
             <CountrySearch
               onPick={({ id, name }) => {
                 setSettingsOpen(false);
@@ -194,7 +197,7 @@ export default function App() {
           <FirstPoints points={points} hidden={intro.open || rankOpen !== null} onOpen={() => setRankOpen('ranks')} />
           <BadgeToast hidden={rankOpen !== null} onOpen={() => setRankOpen('badges')} />
         </div>
-        {rankOpen && <RankWindow start={rankOpen} onClose={() => setRankOpen(null)} />}
+        {rankOpen && <RankWindow start={rankOpen} inSpace={inSpace} onClose={() => setRankOpen(null)} />}
         {settingsOpen && (
           <SettingsWindow
             onClose={() => setSettingsOpen(false)}

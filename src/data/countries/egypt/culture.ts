@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: 'Umm Ali', detail: 'A warm pudding of pastry, milk, nuts and raisins, browned in the oven.', image: ummali, imageCredit: 'Miansari66, CC0' },
 ],
 drinks: [
-{ name: 'Stella', kind: 'Beer', detail: 'The best-known local lager, brewed since the 1890s.', image: stella, imageCredit: 'Wusel007, CC BY-SA 3.0' },
 { name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, served cold or hot.', image: karkade, imageCredit: 'Meutia Chaerani / Indradi Soemardjan http://www.indrani.net, CC BY 2.5' },
+{ name: 'Stella', kind: 'Beer', detail: 'The best-known local lager, brewed since the 1890s.', image: stella, imageCredit: 'Wusel007, CC BY-SA 3.0' },
 { name: 'Sahlab', kind: 'Hot drink', detail: 'A thick, sweet milk drink topped with nuts and cinnamon for winter.', image: sahlab, imageCredit: 'DesignbyNur, CC BY-SA 3.0' },
 ],
 },

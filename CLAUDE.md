@@ -12,7 +12,7 @@ Read this before opening source files, then open only what your task needs. Vite
 
 **World ranks**: only the 200 in `data/counted.ts` (195 states + Taiwan, Kosovo, Hong Kong, Greenland, Puerto Rico) get ledgers, ranks, a place in an "of N" and count for badges. Settings can leave microstates out (`data/tiny.ts`, `hooks/useUncounted.ts`). Anything that works out a rank takes that set.
 
-**Search and links**: `components/CountrySearch.tsx` (top bar) matches names from `data/nations.ts` (every land on the map, charted or not). A pick reaches `WorldMap` as `find` and acts like a press on that country. The camera (`flyTo`) frames the mainland when the rest is small. `hooks/useCountryLink.ts` keeps the address in step with the open ledger and tab (`#/portugal/economy`); `ShareButton.tsx` sends it.
+**Search and links**: `components/CountrySearch.tsx` (top bar) matches names from `data/nations.ts` (every land on the map, charted or not). A pick reaches `WorldMap` as `find` and acts like a press on that country (the box itself is `SearchBox.tsx`, shared with space's own search). The camera (`flyTo`) frames the mainland when the rest is small. `hooks/useCountryLink.ts` keeps the address in step with the open ledger and tab (`#/portugal/economy`); `ShareButton.tsx` sends it.
 
 ## Space (`src/space/`)
 
@@ -23,6 +23,7 @@ Zooming out past the whole map leads to space. Only `SpaceGate.tsx` ships with t
 In file order: label placement and zoom helpers, `GlanceCard` (hover card), legends, `MapModes` (God mode's layer menu: `LayerDock` seals along the foot, each raising its `LayerList`, plus the legend box, which floats and can be dragged on desktop and tablet, `hooks/useFloating.tsx`, and on phones is docked over the seals; both are cream parchment, the dock dark wood; a category's seal is the painting `assets/layers/<icon>.webp` (and `<icon>-open.webp`, red, when open; 192 px, João's art) for the `icon` named in `LAYER_CATEGORIES`, whose line drawing in `LayerIcons.tsx` still marks layers with none of their own; a category with switches drawn over the map modes (`pinSwitches`) has them behind a Pins tab beside its Layers one; layers of a kind can fold under one row (`group` on the mode, `LAYER_GROUPS`); seals open on mouse hover, `hooks/useHoverOpen.ts`, shared with space), `WorldMap` itself, then one component per map layer and popup card.
 
 - **Quiz questions**: `data/quiz.ts`, made from the ledgers plus handwritten curiosities (`data/quizFacts.json`). Each has a level worth 5, 10 or 20 (`WORTH` in `data/ranks.ts`); how well known a country is is the `KNOWN` list, so a new well-known country goes there. A missed question is brought back (`missed`); winning it then counts, once, for the Lesson Learned badge (`learned`), and that question is worth double.
+- **Space quiz**: `data/spaceQuiz.ts` + `spaceFacts.json` (fetched only when played), picked on the Ready screen once the visitor has been to space. Something new out there that is worth a question gets one there.
 - **Quiz map**: `data/quizMaps.ts` holds the fixed regional frames of "Tap … on the map" (never centred on the answer). A country is asked for only if one frame holds its mainland.
 - **Geometry**: `data/worldShapes.ts` loads world-atlas 50m. Country ids are ISO 3166-1 numeric strings (Portugal `620`); `data/isoNumeric.ts` maps them to ISO3, which all statistics use. Kosovo has no code in the map file, so `worldShapes.ts` gives it `983`.
 - **Projection**: `geoNaturalEarth1().rotate([-11, 0])` on a 1000×520 viewBox. `scripts/fetch-{density,night,land,eez,timezones,stars}.mjs` and `draw-shadow.mjs` (the land's soft shadow, `public/shadow.png`) draw layers ahead of time and must use the same turn.
@@ -74,6 +75,7 @@ In file order: label placement and zoom helpers, `GlanceCard` (hover card), lege
 ## Rules that are easy to break
 
 - A new or renamed ledger row goes in `ledger.ts` first and is filled for **every** country.
+- A meal is 3 dishes and one signature drink, shown after the dessert: the first in `drinks` (`signatureDrink` in `types.ts`). Older countries keep their other drinks after it, unshown; a new country needs only one.
 - Every country keeps exactly 3 traditional dresses and at most 8 chronicle steps (`ledger.ts` checks).
 - The same number everywhere, the newest measured figure first: a charted row is `shared['Label']` (`npm run scaffold`), with no second figure for it in the note, or the build fails. Which source: "One source per stat" in [README.md](README.md).
 - Estimates are marked in the data (`confidence`), never labelled "estimate" in the UI. No "≈" anywhere.
