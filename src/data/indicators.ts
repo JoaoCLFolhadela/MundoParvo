@@ -4,7 +4,7 @@ import { riverIndicator } from './rivers';
 import { EURO, formatMoney, type Money } from './money';
 import { loadEnergy } from './energy';
 /** Time series for every country (World Bank + IMF snapshot made by `npm run data`). */
-export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'litresPerAdult' | 'alcoholPerAdult' | 'kgFine' | 'perPerson' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
+export type Unit = 'eur' | 'pct' | 'pctGdp' | 'pctLand' | 'count' | 'years' | 'number' | 'km2' | 'index' | 'score' | 'twh' | 'kwh' | 'tonnes' | 'perMillion' | 'kgPerPerson' | 'litres' | 'litresPerPerson' | 'litresPerAdult' | 'alcoholPerAdult' | 'kgFine' | 'perPerson' | 'kmPerMillion' | 'mm' | 'celsius' | 'kcal' | 'per100k' | 'times' | 'co2' | 'score100' | 'rise' | 'km' | 'm' | 'cm' | 'hours';
 export type Point = [year: number, value: number];
 
 export interface Indicator {
@@ -45,7 +45,7 @@ export type IndicatorKey =
   | 'power' | 'powerPerPerson' | 'renewableShare' | 'energyPerPerson'
   | 'budgetBalance' | 'powerImports' | 'naturalChange' | 'netMigration' | 'bornAbroad' | 'medianAge' | 'minimumWage' | 'poverty' | 'temperature' | 'farmland' | 'protected'
   | 'military' | 'education' | 'health' | 'co2' | 'murder' | 'gap' | 'housePrices' | 'cleanGovernment' | 'river' | 'peak'
-  | 'obesity' | 'tobacco' | 'height' | 'hours' | 'tourists' | 'democracy' | 'womenParliament' | 'meat';
+  | 'obesity' | 'tobacco' | 'height' | 'hours' | 'tourists' | 'democracy' | 'womenParliament' | 'meat' | 'tourismRevenue';
 
 /** World Bank names that read badly in a list. */
 const SHORT: Record<string, string> = {
@@ -180,7 +180,8 @@ function written(v: number, unit: Unit, short: boolean, money: Money): string {
     case 'hours': return short ? `${Math.round(v).toLocaleString('en-GB')} h` : `${Math.round(v).toLocaleString('en-GB')} hours`;
     case 'rise': { const t = `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(0)}%`; return short ? t : `${t} since 2015`; }
     case 'm': return `${v.toLocaleString('en-US', { maximumFractionDigits: 1 })} m`;
-    case 'km': return v < 1 ? `${Math.round(v * 1000)} m` : `${Math.round(v).toLocaleString('en-US')} km`;
+    case 'kmPerMillion': { const n = v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(v < 10 ? 1 : 0); return short ? `${n} km` : `${n} km per million`; }
+    case 'km': return v > 0 && v < 1 ? `${Math.round(v * 1000)} m` : `${Math.round(v).toLocaleString('en-US')} km`;
     case 'mm': return short ? `${big(v)} mm` : `${big(v)} mm a year`;
     default: return v.toFixed(2);
   }
