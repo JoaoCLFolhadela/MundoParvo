@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Knafeh', detail: 'Hot pastry over soft cheese, soaked in syrup.', image: knafeh, imageCredit: 'elif ayse, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Arabic coffee', kind: 'Hot drink', detail: 'Bitter coffee with cardamom, poured in small cups to welcome guests.', image: qahwa, imageCredit: 'Canbel, CC BY-SA 4.0' },
+{ name: 'Arabic coffee', kind: 'Hot drink', detail: 'Bitter coffee with cardamom, poured in small cups to welcome guests.', image: qahwa, imageCredit: 'Abdulla Al Muhairi, CC BY 2.0' },
 { name: 'Sage tea', kind: 'Hot drink', image: sageTea, frame: 'drawn', imageCredit: '', detail: 'Sweet black tea scented with sage or mint.' },
 { name: 'Limonana', kind: 'Soft drink', detail: 'Iced lemonade blended with fresh mint.', image: limonana, imageCredit: 'Mervat, CC BY-SA 4.0' },
 ],

@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Tres leches cake', detail: 'Sponge soaked in three kinds of milk.', image: tresleches, imageCredit: '@joefoodie, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Coffee', kind: 'Hot drink', detail: 'Grown in the highlands and drunk sweet, often with pastries.', image: coffee, imageCredit: 'Jeremy Slezak, Public domain' },
+{ name: 'Coffee', kind: 'Hot drink', detail: 'Grown in the highlands and drunk sweet, often with pastries.', image: coffee, imageCredit: 'Julius Schorzman, CC BY-SA 2.0' },
 { name: 'Horchata', kind: 'Soft drink', detail: 'A cool drink of rice or seeds with cinnamon.', image: horchata, imageCredit: 'Photocapy, CC BY-SA 2.0' },
 { name: 'Gifiti', kind: 'Liqueur', detail: 'A Garífuna rum steeped with herbs and roots.', image: guifiti, imageCredit: 'Chelsea kristin, CC BY-SA 4.0' },
 ],

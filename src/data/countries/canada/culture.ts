@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Nanaimo bar', detail: 'A no-bake square of crumb base, custard filling and chocolate, named for a city in British Columbia.', image: nanaimo, imageCredit: 'Stephanie Spencer, CC BY 2.5' },
 ],
 drinks: [
-{ name: 'Icewine', kind: 'Wine', detail: 'A sweet wine pressed from grapes frozen on the vine; Ontario is a leading maker.', image: icewine, imageCredit: 'Mya, CC BY 2.0' },
+{ name: 'Icewine', kind: 'Wine', detail: 'A sweet wine pressed from grapes frozen on the vine; Ontario is a leading maker.', image: icewine, imageCredit: 'James Cridland, CC BY 2.0' },
 { name: 'Canadian whisky', kind: 'Whisky', detail: 'Usually light and smooth, often called rye though mostly made from maize.', image: whisky, imageCredit: 'Original uploader was Hammersbach at en.wikipedia, CC BY-SA 3.0' },
 { name: 'Caesar', kind: 'Cocktail', detail: 'Vodka with tomato and clam juice and spice, invented in Calgary in 1969.', image: caesar, imageCredit: 'A Minty Penguin, CC BY-SA 4.0' },
 ],
