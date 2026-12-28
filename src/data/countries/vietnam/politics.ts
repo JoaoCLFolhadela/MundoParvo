@@ -15,6 +15,7 @@ power: { holders: [
 { name: 'National Assembly', role: 'Makes the laws', detail: 'It approves budgets and appointments, following the Party’s line.' },
 { name: 'Public Security Ministry', role: 'Police and security', detail: 'Its influence has grown as former officers have risen to top posts.' },
 ], source: { name: 'Constitution of Vietnam (2013)', url: 'https://www.constituteproject.org/constitution/Socialist_Republic_of_Vietnam_2013' } },
+compassRuler: { short: 'CPV', name: 'Communist Party of Vietnam', ideology: 'Marxism-Leninism with a market economy under state guidance', color: '#c4413a' },
 parliament: { name: 'National Assembly', seats: 500, lastElection: 'March 2026', nextElection: 'Due 2031',
 source: { name: 'VietNamNet: non-party members of the new National Assembly', url: 'https://vietnamnet.vn/en/18-non-party-candidates-elected-to-new-national-assembly-2499561.html' },
 parties: [

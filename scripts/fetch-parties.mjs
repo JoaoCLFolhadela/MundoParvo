@@ -20,6 +20,19 @@ const HAND = {
     note: 'No survey rates Saudi Arabia, which has no parties. The royal family is placed from its form of rule and economic policy.',
     parties: { 'Al Saud': [6, 8.5, null, 'https://en.wikipedia.org/wiki/House_of_Saud'] },
   },
+  VNM: {
+    note: 'No survey rates Vietnam’s only party. It is placed from its form of rule and economic policy.',
+    parties: { CPV: [4, 7.5, null, 'https://en.wikipedia.org/wiki/Communist_Party_of_Vietnam'] },
+  },
+  CUB: {
+    note: 'No survey rates Cuba’s only party. It is placed from its form of rule and economic policy.',
+    parties: { PCC: [1.5, 7.5, null, 'https://en.wikipedia.org/wiki/Communist_Party_of_Cuba'] },
+  },
+  ARE: {
+    // Our estimate, as for Saudi Arabia: hereditary rule with an open, low-tax economy
+    note: 'No survey rates the United Arab Emirates, which has no parties. The ruling families are placed from their form of rule and economic policy.',
+    parties: { Rulers: [7, 8, null, 'https://en.wikipedia.org/wiki/United_Arab_Emirates'] },
+  },
 };
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
@@ -93,10 +106,25 @@ const AUTHORITY = [
   [/social liberalism/, 2.5],
   [/progressivism|green politics|eco-socialism|feminism/, 2],
 ];
+// Read only where the two tables above find nothing, so that they cannot move a dot placed by them
+const LEFT_RIGHT_ELSE = { 'big tent': 5, syncretic: 5 };
+const AUTHORITY_ELSE = [
+  [/islamic fundamentalism|(?<!post-)islamism|khomeinism|salafism|theocracy|wilayat|ziaism|anti-lgbt|anti-abortion|christian zionism|reactionism/, 8.5],
+  [/authoritarianism|militarism|fujimorism|pinochetism/, 8.5],
+  [/pro-tokayev|^monarchism|royalism/, 7.5],
+  [/islamic democracy/, 6.5],
+  [/^centrism/, 5],
+  [/liberal democracy|moderate liberalism/, 3],
+  [/green liberalism/, 2.5],
+  [/libertarian socialism/, 2],
+];
 const average = (list) => (list.length ? Math.round((list.reduce((a, n) => a + n, 0) / list.length) * 100) / 100 : null);
 function estimate({ position, ideology }) {
-  const economy = average(position.toLowerCase().replace(/center/g, 'centre').split(/;| to /).map((w) => LEFT_RIGHT[w.trim()]).filter((n) => n !== undefined));
-  const society = average(ideology.map((i) => AUTHORITY.find(([re]) => re.test(i.toLowerCase()))?.[1]).filter((n) => n !== undefined));
+  const words = position.toLowerCase().replace(/center/g, 'centre').split(/;| to /).map((w) => w.trim());
+  const scores = (table) => average(words.map((w) => table[w]).filter((n) => n !== undefined));
+  const read = (table) => average(ideology.map((i) => table.find(([re]) => re.test(i.toLowerCase()))?.[1]).filter((n) => n !== undefined));
+  const economy = scores(LEFT_RIGHT) ?? scores(LEFT_RIGHT_ELSE);
+  const society = read(AUTHORITY) ?? read(AUTHORITY_ELSE);
   return economy === null || society === null ? null : [economy, society];
 }
 
@@ -118,6 +146,8 @@ for (const [key, e] of Object.entries(EDITIONS)) {
 const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false } });
 const out = {};
 try {
+  // First, or a ledger that ranks a height while loading meets money.ts half loaded
+  await server.ssrLoadModule('/src/data/indicators.ts');
   const { loadAllCountries } = await server.ssrLoadModule('/src/data/index.ts');
   const countries = new Map((await loadAllCountries()).map((c) => [c.iso3, c]));
   for (const iso3 of new Set([...Object.keys(PARTIES), ...Object.keys(ESTIMATES)])) {
