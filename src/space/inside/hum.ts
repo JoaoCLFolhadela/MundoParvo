@@ -1,17 +1,13 @@
 // The sound of the station: fans, day and night. Made here out of filtered noise, no recording
+import { setSound, soundWanted } from '../../sound'
 import type { RoomId } from './rooms'
 
-const KEY = 'mundoparvo.iss.hum'
 const RUSSIAN: RoomId[] = ['zarya', 'zvezda', 'poisk', 'rassvet', 'nauka', 'prichal']
-
-export const humWanted = () => {
-  try { return localStorage.getItem(KEY) !== 'off' } catch { return true }
-}
 
 export function stationHum() {
   let audio: AudioContext | null = null
   let volume: GainNode, dull: BiquadFilterNode
-  let on = humWanted()
+  let on = soundWanted()
   let room: RoomId | undefined
 
   const start = () => {
@@ -56,7 +52,7 @@ export function stationHum() {
   return {
     turn(to: boolean) {
       on = to
-      try { localStorage.setItem(KEY, to ? 'on' : 'off') } catch { /* remembered for this visit only */ }
+      setSound(to)
       settle()
     },
     enter(to: RoomId) {

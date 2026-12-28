@@ -17,6 +17,8 @@ export const THING_IDS = [
   'perseverance', 'curiosity', 'zhurong', 'opportunity', 'viking1',
   'voyager', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley',
 ];
+/** What took us off the ground, met on the way up to the Earth (space/ascent.ts), in order */
+export const STEP_IDS = ['gravity', 'equation', 'liquid', 'stages', 'shield', 'reuse'];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
   ...['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',

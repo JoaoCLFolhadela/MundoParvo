@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Chajá', detail: 'Sponge, cream, meringue and peaches, created in Paysandú.', image: chaja, imageCredit: 'Muago, CC0' },
 ],
 drinks: [
-{ name: 'Mate', kind: 'Hot drink', detail: 'Bitter yerba tea sipped through a metal straw, carried everywhere with a flask.', image: mate, imageCredit: 'adrian, https://www.flickr.com/photos/acanti/, CC BY 2.0' },
+{ name: 'Mate', kind: 'Hot drink', detail: 'Bitter yerba tea sipped through a metal straw, carried everywhere with a flask.', image: mate, imageCredit: 'seretide, CC BY 2.0' },
 { name: 'Tannat', kind: 'Red wine', detail: 'A dark, firm wine from a French grape that became the national one.', image: tannat, imageCredit: 'Viala et Verlorel, Public domain' },
 { name: 'Medio y medio', kind: 'Wine', detail: 'Half sparkling and half still white wine, linked with Montevideo’s Port Market.', image: medioymedio, imageCredit: 'Eduardo Ruggieri, CC BY-SA 3.0' },
 ],

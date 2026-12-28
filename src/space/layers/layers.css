@@ -33,7 +33,9 @@
 .space-key { display: flex; flex-direction: column; max-height: calc(100% - 100px); position: absolute; right: 16px; top: 16px; width: 270px; padding: 6px 8px 8px; font-family: var(--body); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 8px; pointer-events: auto; -webkit-touch-callout: none; }
 .space-key[data-floats] { cursor: grab; touch-action: none; }
 .space-key[data-floats][data-dragging] { cursor: grabbing; }
-.space-key[data-min] { width: auto; min-width: 180px; }
+/* Folded, it is as tall as the way back to the map, across from it */
+.space-key[data-min] { justify-content: center; width: auto; min-width: 180px; height: 44px; box-sizing: border-box; padding-block: 0; }
+.space-key[data-min] h3 { margin-top: 0; }
 .space-key .key-grip i { border-color: #2f5ea8; }
 .space-key .key-grip button { color: var(--sp-soft); }
 .space-key h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 2px 0 0; padding-left: 0.4rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.06em; }
@@ -80,8 +82,8 @@
   .space-months { bottom: 172px; }
   .space-layers-ui.with-menu .space-months, .space-layers-ui:has(.space-card) .space-months, .space-layers-ui.busy .space-months { visibility: hidden; }
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
-  /* A finger drags nothing here: the legend keeps the corner under the top */
-  .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); }
+  /* A finger drags nothing here: the legend keeps the top corner, level with the way back */
+  .space-key { right: 12px; top: 12px; width: 230px; max-height: calc(100% - 210px); }
   /* Small enough to leave the Earth in sight */
   .space-fleets { max-height: 170px; }
   .space-layers-ui.with-menu .space-key, .space-layers-ui:has(.space-card) .space-key, .space-layers-ui.busy .space-key { visibility: hidden; }
@@ -90,7 +92,6 @@
 @media (max-height: 510px) {
   .space-list { max-height: calc(100vh - 190px); }
   .space-months { left: auto; right: 12px; bottom: 76px; width: 270px; transform: none; }
-  .space-key { top: 12px; }
   .space-layers-ui:has(.space-card) .space-key { visibility: hidden; }
   .space-ui.with-menu .space-card { display: none; }
 }
