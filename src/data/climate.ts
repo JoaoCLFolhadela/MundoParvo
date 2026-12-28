@@ -18,4 +18,4 @@ export const CLIMATE_ZONES: [label: string, colour: string][] = [
 ];
 /** Beck et al.'s maps are CC BY 4.0, so they are credited */
 export const CLIMATE_SOURCE = { name: 'Beck et al. 2023, Köppen–Geiger maps 1991–2020, CC BY 4.0', url: 'https://doi.org/10.1038/s41597-023-02549-6' };
-export const RELIEF_SOURCE = { name: 'NASA topography and Natural Earth', url: 'https://www.naturalearthdata.com/' };
+export const RELIEF_SOURCE = { name: 'Terrain Tiles (SRTM and GMTED2010 from USGS, ETOPO1 from NOAA) and Natural Earth', url: 'https://registry.opendata.aws/terrain-tiles/' };
