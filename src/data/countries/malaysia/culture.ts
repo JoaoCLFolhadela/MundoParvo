@@ -51,10 +51,16 @@ history: [
 { year: '1969', event: 'Deadly riots in Kuala Lumpur lead to policies favouring Malays and natives.' },
 { year: '2018', event: 'Voters change the governing coalition for the first time since independence.' },
 ],
+// Temperament scores, checked 28 Dec 2026. All six confirmed (Cyborlink).
 behaviour: {
-source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' },
+source: { name: 'Cyborlink, Hofstede scores', url: 'https://cyborlink.com/besite/malaysia.htm' },
 dimensions: [
+{ id: 'powerDistance', name: 'Power distance', score: 100, low: 'Flat, equal', high: 'Hierarchical', example: 'Royal and honorary titles are used with care.' },
 { id: 'individualism', name: 'Individualism', score: 26, low: 'Group & family first', high: 'Self first', example: 'Family and community ties come first.' },
+{ id: 'achievement', name: 'Achievement drive', score: 50, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Ambition and harmony carry about equal weight.' },
+{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 36, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Plans and timings can stay flexible.' },
+{ id: 'longTerm', name: 'Long-term orientation', score: 41, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: 'Custom and religion weigh heavily.' },
+{ id: 'indulgence', name: 'Indulgence', score: 57, low: 'Restrained', high: 'Enjoys life freely', example: 'Eating out at all hours and festival open houses are much loved.' },
 { id: 'trust', name: 'Trust in strangers', score: 20, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2022', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'About one in five say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [

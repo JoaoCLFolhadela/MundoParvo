@@ -92,7 +92,7 @@ function groupsFor(c: CountryProfile): Group[] {
   ];
   const culture: Entry[] = [
     ...sectionEntries(cu.customs),
-    ...(cu.behaviour.dimensions.some((d) => !d.source) ? [{ label: 'Temperament', source: cu.behaviour.source }] : []),
+    { label: 'Temperament', source: cu.behaviour.source },
     ...cu.behaviour.dimensions.filter((d) => d.source || d.note).map((d) => ({ label: d.name, year: d.year, note: d.note, source: d.source })),
     ...(cu.gastronomy.ranking && !cu.gastronomy.ranking.hidden ? [{ label: 'Gastronomy ranking', year: cu.gastronomy.ranking.edition, source: cu.gastronomy.ranking.source }] : []),
     { label: 'Calories by food', note: 'Calories supplied per person each day (FAO food balance sheets), so they include food that is wasted.', source: DIET_SOURCE },

@@ -48,9 +48,16 @@ history: [
 {"year": "2019", "event": "Nazarbayev resigns and Tokayev becomes president."},
 {"year": "2022", "event": "Fuel price protests turn into deadly unrest."},
 ],
+// Temperament scores, checked 28 Dec 2026. Estimates: no published page with these scores could be read.
 behaviour: {
 source: { name: 'Hofstede country comparison (The Culture Factor)', url: 'https://www.theculturefactor.com/country-comparison-tool' },
 dimensions: [
+{"id": "powerDistance", "name": "Power distance", "score": 88, "low": "Flat, equal", "high": "Hierarchical", "example": "Age and rank are shown clear respect."},
+{"id": "individualism", "name": "Individualism", "score": 20, "low": "Group & family first", "high": "Self first", "example": "Relatives are expected to help one another."},
+{"id": "achievement", "name": "Achievement drive", "score": 50, "low": "Consensus, quality of life", "high": "Competition, success", "example": "Success matters, and so does keeping good relations."},
+{"id": "uncertainty", "name": "Uncertainty avoidance", "score": 88, "low": "Relaxed with risk", "high": "Needs rules & security", "example": "Stability and clear rules are valued."},
+{"id": "longTerm", "name": "Long-term orientation", "score": 85, "low": "Tradition, quick results", "high": "Pragmatic, saves", "example": "Families plan and save for children’s schooling and weddings."},
+{"id": "indulgence", "name": "Indulgence", "score": 22, "low": "Restrained", "high": "Enjoys life freely", "example": "Duty often comes before leisure."},
 {"id": "trust", "name": "Trust in strangers", "score": 23, "low": "Careful with strangers", "high": "Most people can be trusted", "year": "2022", "note": "Share saying \"most people can be trusted\" (Integrated Values Surveys).", "example": "About one in four say most people can be trusted.", "source": {"name": "Our World in Data: self-reported trust attitudes", "url": "https://ourworldindata.org/grapher/self-reported-trust-attitudes"}},
 ],
 traits: [

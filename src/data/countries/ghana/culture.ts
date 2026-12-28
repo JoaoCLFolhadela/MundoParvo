@@ -51,9 +51,16 @@ history: [
 { year: '1992', event: 'A new constitution restores multiparty democracy.' },
 { year: '2007', event: 'Oil is found offshore.' },
 ],
+// Temperament scores, checked 28 Dec 2026. Estimates: no published page with these scores could be read.
 behaviour: {
 source: { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' },
 dimensions: [
+{ id: 'powerDistance', name: 'Power distance', score: 80, low: 'Flat, equal', high: 'Hierarchical', example: 'Elders, chiefs and bosses are addressed with marked respect.' },
+{ id: 'individualism', name: 'Individualism', score: 15, low: 'Group & family first', high: 'Self first', example: 'The extended family shares costs such as school fees and funerals.' },
+{ id: 'achievement', name: 'Achievement drive', score: 40, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Getting along and keeping the peace count for much.' },
+{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 65, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Custom and proper form are taken seriously.' },
+{ id: 'longTerm', name: 'Long-term orientation', score: 4, low: 'Tradition, quick results', high: 'Pragmatic, saves', example: 'Tradition and ancestors carry great weight.' },
+{ id: 'indulgence', name: 'Indulgence', score: 72, low: 'Restrained', high: 'Enjoys life freely', example: 'Music and dancing fill celebrations, funerals included.' },
 { id: 'trust', name: 'Trust in strangers', score: 5, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2014', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'Very few say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [

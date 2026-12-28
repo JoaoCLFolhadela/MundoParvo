@@ -169,9 +169,7 @@ function checkSection(where: string, s: StatSection, t: SectionTemplate, out: st
   }
 }
 
-/** Ledgers where some temperament scores are still unconfirmed, so left out */
-const PARTLY_SCORED = new Set(['MYS', 'SGP', 'IRQ', 'KAZ', 'VEN', 'ECU', 'CUB', 'DOM', 'GHA', 'TZA']);
-
+/** Every way `c` departs from the ledger template; empty when it matches. */
 /** A credit rating is one bare grade ("AA−"): the agency and its rivals' grades belong in the note. */
 const RATING = /^(AAA|(AA|A|BBB|BB|B|CCC)[+−]?|CC|C|D|Not rated|No Western rating|No comparable figure)$/;
 
@@ -180,7 +178,6 @@ function checkRating(sections: StatSection[], out: string[]) {
   if (value && !RATING.test(value)) out.push(`Economy › Credit rating: "${value}" must be one bare grade, with a true minus sign (−)`);
 }
 
-/** Every way `c` departs from the ledger template; empty when it matches. */
 export function checkLedger(c: CountryProfile): string[] {
   const out: string[] = [];
   const atLeast = (what: string, n: number, min: number) => n < min && out.push(`${what}: ${n}, need at least ${min}`);
@@ -205,9 +202,7 @@ export function checkLedger(c: CountryProfile): string[] {
 
   const cu = c.culture;
   const dims = cu.behaviour.dimensions.map((d) => d.id);
-  // a score nobody could confirm is left out rather than shown
-  const wanted = PARTLY_SCORED.has(c.iso3) ? L.temperament.filter((t) => dims.includes(t as (typeof dims)[number])) : L.temperament;
-  if (!same(dims, wanted)) out.push(`Culture › temperament is [${dims.join(', ')}], expected [${wanted.join(', ')}]`);
+  if (!same(dims, L.temperament)) out.push(`Culture › temperament is [${dims.join(', ')}], expected [${L.temperament.join(', ')}]`);
   for (const d of cu.behaviour.dimensions) if (!d.example) out.push(`Culture › temperament › ${d.name}: no example`);
   if (!cu.heritage) out.push('Culture: no heritage sites');
   else atLeast('Culture › heritage sites', cu.heritage.sites.length, L.min.heritageSites);

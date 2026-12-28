@@ -9,7 +9,8 @@ import canelazo from './drinks/canelazo.jpg';
 import coladamorada from './drinks/coladamorada.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Ecuador', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json' };
-const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (6 dimensions)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
+const HOF: Source = { name: 'CORE, Hofstede scores', url: 'https://core.ac.uk/download/353952264.pdf' };
+const NEAR = 'Average of the scores for Colombia and Peru.';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -51,9 +52,16 @@ history: [
 { year: '2000', event: 'The US dollar replaces the sucre after a banking crisis.' },
 { year: '2008', event: 'A new constitution grants rights to nature.' },
 ],
+// Temperament scores, checked 28 Dec 2026. Long-term and indulgence are estimates; the other four are confirmed.
 behaviour: {
 source: HOF,
 dimensions: [
+{ id: 'powerDistance', name: 'Power distance', score: 78, low: 'Flat, equal', high: 'Hierarchical', example: 'Titles such as doctor or engineer are used with care.' },
+{ id: 'individualism', name: 'Individualism', score: 8, low: 'Group & family first', high: 'Self first', example: 'Family comes first, with relatives helping one another find work.' },
+{ id: 'achievement', name: 'Achievement drive', score: 63, low: 'Consensus, quality of life', high: 'Competition, success', example: 'Success and standing are openly valued.' },
+{ id: 'uncertainty', name: 'Uncertainty avoidance', score: 67, low: 'Relaxed with risk', high: 'Needs rules & security', example: 'Paperwork and formal rules matter, though ways round them are sought.' },
+{ id: 'longTerm', name: 'Long-term orientation', score: 19, low: 'Tradition, quick results', high: 'Pragmatic, saves', note: NEAR, example: 'Feast days and old customs are held dear.' },
+{ id: 'indulgence', name: 'Indulgence', score: 65, low: 'Restrained', high: 'Enjoys life freely', note: NEAR, example: 'Town festivals bring music, food and dancing.' },
 { id: 'trust', name: 'Trust in strangers', score: 6, low: 'Careful with strangers', high: 'Most people can be trusted', year: '2022', note: 'Share saying "most people can be trusted" (Integrated Values Surveys).', example: 'Very few say most people can be trusted.', source: { name: 'Our World in Data: self-reported trust attitudes', url: 'https://ourworldindata.org/grapher/self-reported-trust-attitudes' } },
 ],
 traits: [
