@@ -49,16 +49,12 @@ shared['CO2 per capita'],
 { ...sharedCharts["Where power comes from"], note: "Share of electricity generated, by source." },
 ] },
 { title: "Great companies", companies: [
-{ name: "GAESA", initials: "GA", color: "#4a5a3a", sector: "Military holding group", figure: "Not published", figureLabel: "revenue", detail: "Armed forces group with hotels, shops, ports and finance", note: "No revenue figure is published.", confidence: "official", source: { name: "Wikipedia: GAESA", url: "https://en.wikipedia.org/wiki/GAESA" }, sourceName: "Wikipedia: GAESA" },
-{ name: "CIMEX", initials: "CX", color: "#1f4e8c", sector: "Trade and retail", figure: "Not published", figureLabel: "revenue", detail: "State trading group with shops and petrol stations, part of GAESA", note: "No revenue figure is published.", confidence: "official", source: { name: "Wikipedia: GAESA", url: "https://en.wikipedia.org/wiki/GAESA" }, sourceName: "Wikipedia: GAESA" },
-{ name: "Habanos", initials: "HB", color: "#7a4a1f", sector: "Cigars", figure: "€766 M", figureLabel: "sales 2024", detail: "Sells Cuba's famous cigars abroad, half owned by the state", note: "Sales of 827 million US dollars, a record. Converted at 1.08 US dollars per euro.", confidence: "computed", source: { name: "Habanos S.A. announcement, via PR Newswire", url: "https://www.prnewswire.com/in/news-releases/habanos-group-achieves-a-record-revenue-of-827-million-dollars-in-2024-302383551.html" }, sourceName: "Habanos S.A. announcement, via PR Newswire" },
-{ name: "ETECSA", initials: "ET", color: "#1f6a8c", sector: "Telephone and internet", figure: "Not published", figureLabel: "revenue", detail: "The state's only telephone company", note: "No revenue figure is published.", confidence: "official", source: { name: "Wikipedia: ETECSA", url: "https://en.wikipedia.org/wiki/ETECSA" }, sourceName: "Wikipedia: ETECSA" },
-{ name: "BioCubaFarma", initials: "BF", color: "#2f7a5a", sector: "Medicines and biotechnology", figure: "Not published", figureLabel: "revenue", detail: "State group that makes medicines and vaccines", note: "No revenue figure is published.", confidence: "official", source: { name: "Wikipedia: BioCubaFarma", url: "https://en.wikipedia.org/wiki/BioCubaFarma" }, sourceName: "Wikipedia: BioCubaFarma" },
-], shareTitle: "Their share of the economy", intro: "The largest businesses belong to the state, and most publish no accounts.", bars: [
+{ name: "Habanos", initials: "HB", color: "#7a4a1f", sector: "Cigars", figure: "€766 m", figureLabel: "sales 2024", detail: "Sells Cuba's famous cigars abroad, half owned by the state", note: "Sales of 827 million US dollars, a record. Converted at 1.08 US dollars per euro.", confidence: "computed", source: { name: "Habanos S.A. announcement, via PR Newswire", url: "https://www.prnewswire.com/in/news-releases/habanos-group-achieves-a-record-revenue-of-827-million-dollars-in-2024-302383551.html" }, sourceName: "Habanos S.A. announcement, via PR Newswire" },
+], shareTitle: "Their share of the economy", intro: 'The largest businesses belong to the state, and only one publishes its sales.', bars: [
 { title: "Who makes the business economy", confidence: "official", note: "No comparable official split by firm size was found.", segments: [
 ] },
 ], stats: [
-{ label: "Top 5 firms", value: "No comparable figure", note: "Most of the biggest firms publish no revenue, so no total can be worked out.", confidence: "official" },
+{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm publishes its sales, so no total can be worked out.', confidence: "official" },
 { label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "official" },
 ] },
 ];

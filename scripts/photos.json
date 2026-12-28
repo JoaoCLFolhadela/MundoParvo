@@ -2357,12 +2357,6 @@
   "licence": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cuba_20160320_4849_Cienfuegos_sRGB.jpg"
  },
- "src/data/countries/cuba/dress/guayabera.jpg": {
-  "file": "File:Guayaberas.jpg",
-  "author": "No machine-readable author provided. Maurice Marcellin~commo",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guayaberas.jpg"
- },
  "src/data/countries/cuba/dishes/tostones.jpg": {
   "file": "File:Tostones.JPG",
   "author": "AMartiniouk",
@@ -2428,12 +2422,6 @@
   "author": "Anna Cervova",
   "licence": "Public Domain",
   "page": "https://commons.wikimedia.org/wiki/File:Mamajuana.jpg"
- },
- "src/data/countries/dominican-republic/dress/chacabana.jpg": {
-  "file": "File:Guayaberas.jpg",
-  "author": "No machine-readable author provided. Maurice Marcellin~commo",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guayaberas.jpg"
  },
  "src/data/countries/dominican-republic/dress/merengue.jpg": {
   "file": "File:Dominicanos en Plaza de Mayo de Buenos Aires, Argentina.jpg",
@@ -2980,12 +2968,6 @@
   "author": "Sophiestolle",
   "licence": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Two_women_wearing_Kangas.jpg"
- },
- "src/data/countries/tanzania/dress/shuka.jpg": {
-  "file": "File:Maasai tribe.jpg",
-  "author": "Unknown author",
-  "licence": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Maasai_tribe.jpg"
  },
  "src/data/countries/tanzania/heritage/ngorongoro.jpg": {
   "file": "File:Ngorongoro-1001-2.jpg",

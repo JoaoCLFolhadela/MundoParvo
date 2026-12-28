@@ -51,15 +51,10 @@ shared['CO2 per capita'],
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
 { title: 'Great companies', companies: [
-{ name: 'Banreservas', initials: 'BR', color: '#1f5c99', sector: 'Banking', figure: '€18.3 bn', figureLabel: 'assets 2025', detail: 'State-owned bank, the largest in the country', note: `Assets of about 1.28 trillion pesos. Assets are not sales. ${FX}`, confidence: 'computed', source: { name: 'Presidency: Banreservas assets', url: 'https://presidencia.gob.do/noticias/activos-de-banreservas-superan-el-billon-doscientos-ochenta-y-dos-mil-millones-de-pesos' }, sourceName: 'Presidency' },
-{ name: 'Banco Popular Dominicano', initials: 'BP', color: '#0a3d7a', sector: 'Banking', figure: '€13.3 bn', figureLabel: 'assets 2025', detail: 'Largest private bank', note: `Assets of 929.7 billion pesos and a net profit of 29.7 billion, preliminary figures. Assets are not sales. ${FX}`, confidence: 'computed', source: { name: 'elDinero: Banco Popular closes 2025', url: 'https://eldinero.com.do/353463/banco-popular-cerro-2025-con-activos-que-superan-los-rd929000-millones/' }, sourceName: 'elDinero' },
-{ name: 'Refidomsa', initials: 'RF', color: '#b5552b', sector: 'Fuel refining and import', figure: '€46 M', figureLabel: 'net profit 2025', detail: 'State-controlled oil refinery and fuel supplier', note: `Net profit of 3.2 billion pesos. Its sales, far larger, were not found. ${FX}`, confidence: 'computed', source: { name: 'elDinero: Refidomsa results 2025', url: 'https://eldinero.com.do/355230/refidomsa-celebra-su-53-aniversario-y-reporta-utilidades-por-rd3208-millones-en-2025/' }, sourceName: 'elDinero' },
-{ name: 'Pueblo Viejo', initials: 'PV', color: '#a98420', sector: 'Gold mining', figure: 'Not found', figureLabel: 'revenue', detail: 'One of the largest gold mines in the Americas', note: 'Run by Barrick, which owns 60%; Newmont owns the rest.', confidence: 'official', source: { name: 'Wikipedia: Pueblo Viejo mine', url: 'https://en.wikipedia.org/wiki/Pueblo_Viejo_mine' }, sourceName: 'Wikipedia' },
-{ name: 'Cervecería Nacional Dominicana', initials: 'CN', color: '#2e6b3a', sector: 'Beer and drinks', figure: 'Not published', figureLabel: 'revenue', detail: 'Brewer of Presidente beer', note: 'Controlled by Ambev, which does not report it on its own.', confidence: 'official', source: { name: 'Wikipedia: Cervecería Nacional Dominicana', url: 'https://en.wikipedia.org/wiki/Cervecer%C3%ADa_Nacional_Dominicana' }, sourceName: 'Wikipedia' },
-], shareTitle: 'Their share of the economy', intro: 'Some of the best-known large firms. Many big family groups publish no accounts, so this is not a ranking.', bars: [
+], shareTitle: 'Their share of the economy', intro: 'No large firm’s yearly revenue could be found, so none is listed.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenue is not published or could not be checked for enough large firms to add up five.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'No large firm’s yearly revenue could be found, so no total can be worked out.', confidence: 'official' },
 { label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
 ] },
 ];

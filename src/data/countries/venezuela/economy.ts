@@ -42,14 +42,10 @@ shared['CO2 per capita'],
 ] },
 { title: 'Great companies', companies: [
 { name: "PDVSA", initials: "PV", color: "#b23a2e", sector: "Oil and gas", figure: "€16.2 bn", figureLabel: "oil sales abroad 2024", detail: "State oil company and the main earner of foreign money", note: "Sales abroad of 17.5 billion US dollars, as reported from company data; not total revenue. Converted at 1.08 US dollars per euro, the 2024 average. Since January 2026 the United States has had a large say over oil sales.", confidence: 'estimate', source: { name: "Bloomberg Law: PDVSA oil sales abroad in 2024 (Reuters)", url: "https://news.bloomberglaw.com/bankruptcy-law/pdvsa-oil-sales-abroad-reached-17-5b-in-2024-reuters" }, sourceName: "Reuters, via Bloomberg Law" },
-{ name: "Empresas Polar", initials: "EP", color: "#c9a400", sector: "Food and drink", figure: "1941", figureLabel: "founded", detail: "Family-owned maker of maize flour, beer and many foods", note: "It is privately held and does not publish its revenue.", confidence: 'official', source: { name: "Wikipedia: Empresas Polar", url: "https://en.wikipedia.org/wiki/Empresas_Polar" }, sourceName: "Wikipedia: Empresas Polar" },
-{ name: "Banco de Venezuela", initials: "BV", color: "#8b1e2d", sector: "Banking", figure: "1890", figureLabel: "founded", detail: "Large state-owned bank", note: "No comparable revenue figure is published.", confidence: 'official', source: { name: "Wikipedia: Banco de Venezuela", url: "https://en.wikipedia.org/wiki/Banco_de_Venezuela" }, sourceName: "Wikipedia: Banco de Venezuela" },
-{ name: "CANTV", initials: "CA", color: "#1f4e8c", sector: "Telephone and internet", figure: "1930", figureLabel: "founded", detail: "State-owned telephone company", note: "No comparable revenue figure is published.", confidence: 'official', source: { name: "Wikipedia: CANTV", url: "https://en.wikipedia.org/wiki/CANTV" }, sourceName: "Wikipedia: CANTV" },
-{ name: "Sidor", initials: "SI", color: "#4a5560", sector: "Steel", figure: "1962", figureLabel: "plant opened", detail: "State steelworks on the Orinoco", note: "No comparable revenue figure is published.", confidence: 'official', source: { name: "Wikipedia: Sidor", url: "https://en.wikipedia.org/wiki/Sidor" }, sourceName: "Wikipedia: Sidor" },
-], shareTitle: 'Their share of the economy', intro: 'Few large firms publish accounts, so these are well-known companies rather than a ranking by revenue.', bars: [
+], shareTitle: 'Their share of the economy', intro: 'Few large firms publish accounts; only the state oil company has a recent sales figure.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: "Top 5 firms", value: "No comparable figure", note: "Most large firms, public and private, do not publish their revenue.", confidence: 'official', },
+{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm has a published sales figure, so no total can be worked out.', confidence: 'official', },
 { label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: 'official', },
 ] },
 ];
