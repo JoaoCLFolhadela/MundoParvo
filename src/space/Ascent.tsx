@@ -1,11 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { explorer, useExplorer } from '../hooks/useExplorer';
 import { STEPS } from './ascent';
+import { Craft } from './Craft';
 import './ascent.css';
 
+export interface AscentHandle {
+  /** Puts each craft where the climb has got to (the flight's t, or -1 when not climbing), on a view this large */
+  fly: (t: number, w: number, h: number) => void;
+}
+
 interface Props {
-  /** The step the climb has just passed, or -1 */
-  passing: number;
+  ref: Ref<AscentHandle>;
   /** Resting at the Earth with nothing else open: the whole climb can be gone back over */
   atEarth: boolean;
   /** The step whose card is open, or null */
@@ -13,8 +18,25 @@ interface Props {
   onOpen: (step: number | null) => void;
 }
 
-/** The discoveries that led to space: a name tag on the way up, and its card for whoever stops to read it */
-export function Ascent({ passing, atEarth, open, onOpen }: Props) {
+/** The way to space: five craft that drift down past on the climb, and the card of whichever is pressed */
+export function Ascent({ ref, atEarth, open, onOpen }: Props) {
+  const flyers = useRef<(HTMLButtonElement | null)[]>([]);
+  // Written straight to the page each frame: they move with every step of the zoom
+  useImperativeHandle(ref, () => ({
+    fly: (t, w, h) => STEPS.forEach((s, i) => {
+      const el = flyers.current[i];
+      if (!el) return;
+      const u = (t - s.from) / (s.to - s.from);
+      const on = u > 0 && u < 1;
+      el.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) return;
+      // Down past us as we climb, slowest in the middle of the screen. Left and right by turns, clear of the Earth
+      const v = 2 * u - 1;
+      const x = w * (i % 2 ? 0.74 : 0.26) + Math.sin(t * 40) * 4;
+      const y = h * (0.47 + 0.72 * (0.3 * v + 0.7 * v ** 3));
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -40%)`;
+    }),
+  }), []);
   const found = useExplorer().found;
   const read = (i: number) => found.includes(`step:${STEPS[i].id}`);
   const count = STEPS.filter((_, i) => read(i)).length;
@@ -31,11 +53,13 @@ export function Ascent({ passing, atEarth, open, onOpen }: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onOpen]);
 
+  let card = null;
   if (step) {
     const to = (i: number) => onOpen((i + STEPS.length) % STEPS.length);
-    return (
+    card = (
       <section className="space-card ascent-card" aria-label={step.name}>
         <button className="space-close" onClick={() => onOpen(null)} aria-label="Close">×</button>
+        <Craft id={step.id} />
         <p className="ascent-year">{step.year} · {step.who}</p>
         <h2>{step.name}</h2>
         <p>{step.about}</p>
@@ -47,20 +71,23 @@ export function Ascent({ passing, atEarth, open, onOpen }: Props) {
         </nav>
       </section>
     );
-  }
-  if (atEarth) {
+  } else if (atEarth) {
     const next = STEPS.findIndex((_, i) => !read(i));
-    return (
+    card = (
       <button className="space-btn ascent-again" onClick={() => onOpen(Math.max(0, next))}>
         How we got here<small>{count} of {STEPS.length}</small>
       </button>
     );
   }
-  const near = passing < 0 ? null : STEPS[passing];
-  return near && (
-    <button key={near.id} className={`ascent-tag${read(passing) ? ' read' : ''}`} onClick={() => onOpen(passing)}>
-      <b>{near.year}</b>
-      <span>{near.name}<small>{read(passing) ? 'Read' : 'Tap to stop and read'}</small></span>
-    </button>
+  return (
+    <>
+      {STEPS.map((s, i) => (
+        <button key={s.id} ref={(el) => { flyers.current[i] = el; }} className={`ascent-craft${read(i) ? ' read' : ''}`} onClick={() => onOpen(i)}>
+          <Craft id={s.id} />
+          <span><b>{s.year}</b> {s.name}</span>
+        </button>
+      ))}
+      {card}
+    </>
   );
 }
