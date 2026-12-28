@@ -28,6 +28,8 @@ export interface ChoiceQuestion extends Base {
   answer: string;
   /** The numbers behind a comparison, shown once it is answered */
   figures?: { unit: Unit; of: Record<string, number> };
+  /** The same for one whose figures come already written (space) */
+  notes?: Record<string, string>;
   /** `whole` shows all of it (a flag, a face) instead of filling the frame */
   picture?: { src: string; name?: string; credit?: string; whole?: boolean };
 }
@@ -85,7 +87,7 @@ const PLAIN: Record<string, string> = {
   VNM: 'Vietnam', TUR: 'Turkey', CZE: 'Czechia', PSE: 'Palestine', PRI: 'Puerto Rico',
 };
 
-function shuffle<T>(list: readonly T[]): T[] {
+export function shuffle<T>(list: readonly T[]): T[] {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -123,13 +125,13 @@ function ranker({ correct, asked, missed }: History) {
     return i === undefined ? 1 : 0;
   };
 }
-type Rank = ReturnType<typeof ranker>;
+export type Rank = ReturnType<typeof ranker>;
 
 /**
  * The best one left for each level wanted, taken out as it goes. New ones come before ones already
  * answered, and lately asked ones last; within that, the level wanted or the nearest to it.
  */
-function pick<T>(list: T[], wanted: Level[], id: (x: T) => string, level: (x: T) => Level, rank: Rank): T[] {
+export function pick<T>(list: T[], wanted: Level[], id: (x: T) => string, level: (x: T) => Level, rank: Rank): T[] {
   const left = shuffle(list);
   const out: T[] = [];
   for (const want of wanted) {
@@ -145,7 +147,7 @@ function pick<T>(list: T[], wanted: Level[], id: (x: T) => string, level: (x: T)
   return out;
 }
 
-const choice = (id: string, level: Level, text: string, answer: string, others: string[]): ChoiceQuestion => ({
+export const choice = (id: string, level: Level, text: string, answer: string, others: string[]): ChoiceQuestion => ({
   kind: 'choice', id, level, text, answer, options: shuffle([answer, ...shuffle([...new Set(others)]).filter((o) => o !== answer).slice(0, 3)]),
 });
 
@@ -215,7 +217,7 @@ const TELLS = /alban|austri|wiener|belaru|belgi|bosni|bulgari|croat|cypr|czech|d
 type Pictured = { name: string; image: string; credit?: string };
 type PictureKind = 'dish' | 'site' | 'drink';
 /** Drinks too widespread to belong to one country */
-const ANYWHERE = /^(tea|green tea|coffee|lager|vodka|kefir|soy milk|shiraz|malbec|kvass|ayran|birch sap|jenever|šljivovica|horchata|california wine)$/i;
+const ANYWHERE = /^(tea|green tea|coffee|lager|vodka|kefir|soy milk|shiraz|malbec|kvass|ayran|birch sap|jenever|šljivovica|horchata|california wine|mate|gahwa|arak|soju|chai|palm wine|milk tea|mint tea|karak tea|karkade|bissap)$/i;
 const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => Pictured[] }> = {
   dish: {
     text: 'Which country is this dish from?',
@@ -227,7 +229,7 @@ const PICTURES: Record<PictureKind, { text: string; of: (c: CountryProfile) => P
   },
   drink: {
     text: 'Which country is this drink from?',
-    of: (c) => (c.culture.gastronomy.drinks ?? [])
+    of: (c) => (c.culture.gastronomy.drinks ?? []).slice(0, 1)
       .filter((d) => d.image && !ANYWHERE.test(d.name))
       .map((d) => ({ name: d.name, image: d.image!, credit: d.imageCredit })),
   },
@@ -343,6 +345,15 @@ const MIX: [rank: number, easy: number, medium: number, hard: number][] = [
   [6, 2, 4, 4], [4, 3, 4, 3], [2, 4, 4, 2], [0, 6, 3, 1],
 ];
 
+/** The levels of a round at a rank, shuffled */
+export function mix(rankIndex: number): Level[] {
+  const [, easy, medium, hard] = MIX.find(([at]) => rankIndex >= at)!;
+  return shuffle<Level>([...Array<Level>(easy).fill(1), ...Array<Level>(medium).fill(2), ...Array<Level>(hard).fill(3)]);
+}
+
+/** What a round asks about: the lands of the map, or what is out in space */
+export type Topic = 'world' | 'space';
+
 /** How long a round waits for a download before it starts without it */
 const PATIENCE = 4000;
 
@@ -360,11 +371,11 @@ const inTime = <T>(wanted: Promise<T>, otherwise: T) =>
  * One round, mixed, from easy to hard, and harder overall the higher the visitor's rank.
  * Capitals fill in for anything that could not be made (say, offline).
  */
-export async function makeRound(history: History, rankIndex: number): Promise<Question[]> {
+export async function makeRound(history: History, rankIndex: number, topic: Topic = 'world'): Promise<Question[]> {
   const rank = ranker(history);
+  if (topic === 'space') return (await import('./spaceQuiz')).makeSpaceRound(rank, rankIndex);
   const [data, from] = await Promise.all([inTime(loadIndicators(), null), inTime(ledgers(rank, history.asked), [])]);
-  const [, easy, medium, hard] = MIX.find(([at]) => rankIndex >= at)!;
-  const levels = shuffle<Level>([...Array<Level>(easy).fill(1), ...Array<Level>(medium).fill(2), ...Array<Level>(hard).fill(3)]);
+  const levels = mix(rankIndex);
   const take = (n: number) => levels.splice(0, n);
   const used = new Set<string>();
   const photos = shuffle<PictureKind>(['dish', 'site', 'drink']).slice(0, 2)

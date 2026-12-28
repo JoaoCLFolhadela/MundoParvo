@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: 'Num ansom', detail: 'Sticky rice rolled around banana, wrapped in leaves and boiled, made for festivals.', image: numansom, imageCredit: 'វ៉ង់ វណ្ណលីដា, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: 'Mx. Granger, CC0' },
 { name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
+{ name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: 'Mx. Granger, CC0' },
 { name: 'Iced coffee', kind: 'Coffee', image: icedCoffee, frame: 'drawn', imageCredit: '', detail: 'Strong dark coffee over ice with sweetened condensed milk.' },
 ],
 },

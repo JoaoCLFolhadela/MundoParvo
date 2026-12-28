@@ -2,6 +2,7 @@ import { latest, type IndicatorData, type IndicatorKey } from './indicators';
 import { formatKm2, isLandlocked, type SeaZones } from './eez';
 import { ledgerStats } from './ledgerStats';
 import type { Company, CountryProfile, StatSection } from './types';
+import { signatureDrink } from './types';
 
 /**
  * The ledger template: the rows every charted country must fill, in this order.
@@ -229,7 +230,7 @@ export function checkLedger(c: CountryProfile): string[] {
   else atLeast('Culture › heritage sites', cu.heritage.sites.length, L.min.heritageSites);
   if (!cu.gastronomy.ranking) out.push('Culture › gastronomy: no ranking');
   if (!cu.gastronomy.about) out.push('Culture › gastronomy: no about line');
-  if ((cu.gastronomy.drinks?.length ?? 0) !== 3) out.push('Culture › gastronomy: not exactly 3 drinks');
+  if (!signatureDrink(cu)) out.push('Culture › gastronomy: no signature drink');
   const courses = cu.gastronomy.dishes.map((d) => d.course);
   if (!same(courses, L.courses)) out.push(`Culture › dishes are [${courses.join(', ')}], expected [${L.courses.join(', ')}]`);
   for (const d of cu.gastronomy.dishes) if (!d.image) out.push(`Culture › dishes › ${d.name}: no photo`);
