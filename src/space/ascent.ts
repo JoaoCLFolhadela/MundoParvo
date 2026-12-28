@@ -1,6 +1,6 @@
 import { STEP_IDS } from '../data/spaceFinds';
 
-/** What took us off the ground, in order, met on the way up from the map to the Earth */
+/** What took people higher, in the order of history (not of height), passed on the way up from the map to the Earth */
 export interface Step {
   id: string;
   year: string;
@@ -8,36 +8,42 @@ export interface Step {
   who: string;
   about: string;
   fact: [string, string];
-  /** How far up the climb it is met (the flight's t, between the map at 0 and the Earth at 1) */
-  at: number;
+  /** The stretch of the climb it drifts past in (the flight's t, between the map at 0 and the Earth at 1) */
+  from: number;
+  to: number;
 }
 
-const WORDS: Record<string, Omit<Step, 'id' | 'at'>> = {
-  gravity: {
-    year: '1687', name: 'How orbits work', who: 'Isaac Newton, England', fact: ['Speed to orbit', '7.9 km a second'],
-    about: 'Throw something fast enough and the ground curves away as it falls. That is an orbit, and it shows what speed a spacecraft needs.',
+/** Where each sits in the box it can be pressed by: [width, height] as shares of its size, and its size beside the others */
+export const SHAPES: Record<string, { box: [number, number]; size: number }> = {
+  balloon: { box: [0.62, 1], size: 1 },
+  sounding: { box: [0.6, 1], size: 0.95 },
+  wright: { box: [1, 0.5], size: 1.1 },
+  v2: { box: [0.34, 1], size: 1.1 },
+  saturn: { box: [0.3, 1], size: 1.35 },
+};
+
+const WORDS: Record<string, Omit<Step, 'id' | 'from' | 'to'>> = {
+  balloon: {
+    year: '1783', name: 'First crewed balloon', who: 'The Montgolfiers, France', fact: ['Time aloft', '25 minutes'],
+    about: 'Hot air lifted two men over Paris, the first time people flew free of any tether to the ground.',
   },
-  equation: {
-    year: '1903', name: 'The rocket equation', who: 'Konstantin Tsiolkovsky, Russia', fact: ['Saturn V at lift-off', '85% fuel'],
-    about: 'It links a rocket’s final speed to its exhaust and the fuel it burns, showing what a machine needs to reach space.',
+  sounding: {
+    year: '1890s', name: 'Weather balloons', who: 'French scientists', fact: ['Height reached', 'Over 10 km'],
+    about: 'With nobody aboard, they carried recording instruments aloft. Readings like these later revealed the stratosphere.',
   },
-  liquid: {
-    year: '1926', name: 'Liquid-fuel rockets', who: 'Robert Goddard, United States', fact: ['First flight', '2.5 seconds, 12.5 m'],
-    about: 'Liquid fuels give more push for their weight than gunpowder, and the flow can be controlled. The great rockets grew from this.',
+  wright: {
+    year: '1903', name: 'The Wright Flyer', who: 'Wright brothers, United States', fact: ['First hop lasted', '12 seconds'],
+    about: 'An engine and propellers drove a craft heavier than air, with a pilot steering it, over the sands of Kitty Hawk.',
   },
-  stages: {
-    year: '1957', name: 'Rocket stages', who: 'Sergei Korolev’s team, Soviet Union', fact: ['Sputnik’s lap', '96 minutes'],
-    about: 'Empty parts drop away, leaving less weight to push. This let a rocket put the first satellite, Sputnik 1, into orbit.',
+  v2: {
+    year: '1944', name: 'V-2 rocket', who: 'Germany', fact: ['Height reached', '176 km'],
+    about: 'A weapon of war, built with forced labour. A test shot straight up made it the first human-made object to reach space.',
   },
-  shield: {
-    year: '1961', name: 'Heat shields', who: 'Vostok 1, Soviet Union', fact: ['Gagarin’s flight', '108 minutes'],
-    about: 'A coating that chars and wears away carries off the fierce heat of the fall through the air, so a crew can come home from orbit.',
-  },
-  reuse: {
-    year: '2015', name: 'Reusable boosters', who: 'SpaceX, United States', fact: ['First landing', '21 December'],
-    about: 'Flying the biggest part of a rocket again, instead of losing it, made trips to orbit cheaper and far more frequent.',
+  saturn: {
+    year: '1967', name: 'Saturn V', who: 'NASA, United States', fact: ['Height', '111 metres'],
+    about: 'A giant rocket in three stages. It later sent the first people to walk on the Moon on their way.',
   },
 };
 
-/** Spread over the climb, from where the clouds clear to just short of the Earth */
-export const STEPS: Step[] = STEP_IDS.map((id, i) => ({ id, ...WORDS[id], at: 0.6 + i * 0.065 }));
+/** One after another, from inside the clouds to just short of the Earth, the next coming as one leaves */
+export const STEPS: Step[] = STEP_IDS.map((id, i) => ({ id, ...WORDS[id], from: 0.4 + i * 0.09, to: 0.55 + i * 0.09 }));

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { Ascent } from './Ascent';
+import { Ascent, type AscentHandle } from './Ascent';
 import { STEPS } from './ascent';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
@@ -8,7 +8,7 @@ import { makeClouds, ramp, seeded } from './clouds';
 import { FAMOUS } from './craft';
 import { Layers, type LayersHandle } from './layers/Layers';
 import { OPENS, makeCosmos, sizeAt } from './cosmos';
-import { FAR, FULL, SWAP, type Flight } from './flight';
+import { FAR, FULL, LINGER_FOR, SWAP, type Flight } from './flight';
 import { HOLE, LENS, makeGalaxy } from './galaxy3d';
 import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
@@ -167,8 +167,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   /** A landing place the world is turning to show */
   const seek = useRef<string | null>(null);
   const layers = useRef<LayersHandle>(null);
-  /** The discovery the climb to the Earth has just passed, and the one being read */
-  const [passing, setPassing] = useState(-1);
+  /** The craft that drift past on the climb to the Earth, and the one being read about */
+  const ascent = useRef<AscentHandle>(null);
   const [step, setStep] = useState<number | null>(null);
   const openStep = useCallback((i: number | null) => {
     if (i !== null) setPicked(null);
@@ -239,8 +239,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     let away = false;
     let there = false;
     let raf = 0;
-    let met = -1;
-    /** Where the zoom was when a discovery's card opened: zooming on puts it away */
+    /** Where the zoom was when a craft's card opened: zooming on puts it away */
     let readingAt: number | null = null;
     /** How long we have been falling into the Sun, 0–1 */
     let plunge = 0;
@@ -458,14 +457,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       choose();
       const reading = live.current.step !== null;
       flight.reading = reading;
-      flight.linger = STEPS.filter((s) => !explorer.foundSoFar().includes(`step:${s.id}`)).map((s) => s.at);
+      flight.linger = STEPS.filter((s) => !explorer.foundSoFar().includes(`step:${s.id}`)).map((s) => (s.from + s.to - LINGER_FOR) / 2);
       flight.tick(dt);
       if (!reading) readingAt = null;
       else if (Math.abs(flight.goal - (readingAt ??= flight.goal)) > 0.07) setStep(null);
       // On the way out only: coming home nobody is stopped
       const climbing = flight.grounded && flight.heading !== 'home' && flight.t < THERE;
-      const passed = climbing ? STEPS.filter((s) => flight.t >= s.at).length - 1 : -1;
-      if (passed !== met) setPassing((met = passed));
+      ascent.current?.fly(climbing ? flight.t : -1, w, h);
       if (flight.eclipsed !== ending) {
         setEclipse((ending = flight.eclipsed));
         if (ending) setBonus(explorer.recordFound('ending') ? POINTS.ending : 0);
@@ -970,7 +968,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         searchSlot,
       )}
       <Layers ref={layers} atEarth={ours} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
-      <Ascent passing={passing} atEarth={arrived && resting && home && !picked && !station && !(ledger && onPhone())} open={step} onOpen={openStep} />
+      <Ascent ref={ascent} atEarth={arrived && resting && home && !picked && !station && !(ledger && onPhone())} open={step} onOpen={openStep} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (

@@ -1,10 +1,10 @@
-/* The climb to space: a name tag at each discovery, its card, and at the Earth the way back to them */
-.ascent-tag { position: absolute; left: 50%; bottom: 18%; display: flex; align-items: center; gap: 0.8rem; width: max-content; max-width: calc(100% - 24px); padding: 0.55rem 1rem; transform: translateX(-50%); text-align: left; font-family: var(--body); color: var(--sp-ink); background: var(--sp-panel); border: 1px solid var(--sp-cyan); border-radius: 6px; box-shadow: 0 0 18px rgba(85,230,230,0.25); cursor: pointer; animation: ascent-in 260ms ease-out; }
-.ascent-tag.read { border-color: var(--sp-line); box-shadow: none; }
-.ascent-tag b { font-family: var(--display); font-size: 1.15rem; color: var(--sp-cyan); }
-.ascent-tag span { display: grid; font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
-.ascent-tag small { font-size: 0.85rem; font-weight: 400; color: var(--sp-soft); }
-@keyframes ascent-in { from { opacity: 0; transform: translate(-50%, -10px); } }
+/* The climb to space: the craft drifting past, their cards, and at the Earth the way back to them */
+.ascent-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ascent-craft { position: absolute; left: 0; top: 0; visibility: hidden; padding: 0; font-family: var(--body); color: var(--sp-ink); background: none; border: 0; cursor: pointer; }
+.ascent-craft span { position: absolute; top: calc(100% - 6px); left: 50%; transform: translateX(-50%); padding: 0.35rem 0.8rem; font-size: 1rem; white-space: nowrap; background: var(--sp-panel); border: 1px solid var(--sp-cyan); border-radius: 99px; }
+.ascent-craft.read span { border-color: var(--sp-line); }
+.ascent-craft b { font-family: var(--display); color: var(--sp-cyan); }
+.ascent-card .craft-view { display: block; width: 100%; height: 200px; margin: 0 0 0.4rem; touch-action: none; cursor: grab; }
 
 /* Under "Back to the map" */
 .space-view .ascent-again { position: absolute; left: 16px; top: 68px; color: var(--sp-ink); }
@@ -25,6 +25,6 @@
   .space-view .ascent-again { left: 12px; }
   /* The satellites’ key, once open, needs this corner */
   .space-view:has(.space-key:not([data-min])) .ascent-again { visibility: hidden; }
-  .ascent-tag { bottom: 96px; }
+  .ascent-card .craft-view { height: 150px; }
+  .ascent-craft span { font-size: 0.9rem; }
 }
-@media (prefers-reduced-motion: reduce) { .ascent-tag { animation: none; } }

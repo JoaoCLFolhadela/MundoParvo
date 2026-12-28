@@ -33,8 +33,8 @@ const EARTH_HOLD_MS = 900;
 const SETTLE = 0.0034;
 /** Let go past this much of the way and it goes on to the next stop, otherwise back */
 const CARRY_ON = 0.12;
-/** The climb eases for this far past each thing met on the way up, to this share of its speed */
-const LINGER_FOR = 0.035;
+/** The climb eases for this far from each thing met on the way up, to this share of its speed */
+export const LINGER_FOR = 0.04;
 const LINGER_PACE = 0.3;
 /** The fastest a trip to something searched for goes, in stops per millisecond, so the places in between can be seen */
 const CRUISE = 0.0018;
