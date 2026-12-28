@@ -1,5 +1,6 @@
 import { DIET_SOURCE } from '../data/diet';
 import type { CountryProfile, Confidence, Source, StatSection } from '../data/types';
+import { signatureDrink } from '../data/types';
 import { useIndicators } from '../hooks/useIndicators';
 import { LIVING_TIERS } from '../data/livingTiers';
 import { sourceTitle } from '../data/sourceTitle';
@@ -104,7 +105,7 @@ function groupsFor(c: CountryProfile): Group[] {
     ),
     ...photoEntries([
       ...[...(cu.heritage?.sites ?? []), ...(cu.dress ?? [])].map((x) => ({ name: x.name, credit: x.imageCredit, page: x.imagePage })),
-      ...[...cu.gastronomy.dishes, ...(cu.gastronomy.drinks ?? [])].map((x) => ({ name: x.name, credit: x.imageCredit })),
+      ...[...cu.gastronomy.dishes, ...(signatureDrink(cu) ? [signatureDrink(cu)!] : [])].map((x) => ({ name: x.name, credit: x.imageCredit })),
     ]),
   ];
   return [

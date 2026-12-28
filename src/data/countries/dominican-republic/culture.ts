@@ -28,8 +28,8 @@ dishes: [
 { course: 'dessert', name: 'Habichuelas con dulce', detail: 'A sweet cream of red beans, milk and spices, made in Lent and shared with neighbours.', image: habichuelas, imageCredit: 'Arlene Campusano, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Presidente', kind: 'Beer', detail: 'The national lager, served so cold the bottle frosts.', image: presidente, imageCredit: 'Enmanuelgac, CC BY-SA 4.0' },
 { name: 'Mamajuana', kind: 'Spirit', detail: 'Rum, red wine and honey steeped with bark and herbs.', image: mamajuana, imageCredit: 'Anna Cervova, Public Domain' },
+{ name: 'Presidente', kind: 'Beer', detail: 'The national lager, served so cold the bottle frosts.', image: presidente, imageCredit: 'Enmanuelgac, CC BY-SA 4.0' },
 { name: 'Morir soñando', kind: 'Soft drink', image: morirSonando, frame: 'drawn', imageCredit: '', detail: 'Orange juice and milk over ice; the name means "to die dreaming".' },
 ],
 },
