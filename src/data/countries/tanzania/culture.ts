@@ -7,6 +7,7 @@ import pilau from './dishes/pilau.jpg';
 import kashata from './dishes/kashata.jpg';
 import konyagi from './drinks/konyagi.jpg';
 import mbege from './drinks/mbege.jpg';
+import kahawa from './drinks/kahawa.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Tanzania', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json' };
 const HOF: Source = { name: 'Geert Hofstede, dimension data matrix (East Africa group)', url: 'https://geerthofstede.com/research-and-vsm/dimension-data-matrix/' };
@@ -32,7 +33,7 @@ dishes: [
 drinks: [
 { name: 'Konyagi', kind: 'Spirit', detail: 'A clear spirit made from sugarcane.', image: konyagi, imageCredit: 'Kipala, CC BY-SA 4.0' },
 { name: 'Mbege', kind: 'Beer', detail: 'A Chagga brew of bananas and millet from the slopes of Kilimanjaro.', image: mbege, imageCredit: 'Ashery Mbilinyi, CC BY-SA 4.0' },
-{ name: 'Kahawa', kind: 'Hot drink', detail: 'Strong coffee poured into small cups on coastal streets.' },
+{ name: 'Kahawa', kind: 'Hot drink', image: kahawa, frame: 'drawn', imageCredit: '', detail: 'Strong coffee poured into small cups on coastal streets.' },
 ],
 },
 music: [

@@ -7,6 +7,7 @@ import beshbarmak from './dishes/beshbarmak.jpg';
 import chakchak from './dishes/chakchak.jpg';
 import kumys from './drinks/kumys.jpg';
 import shubat from './drinks/shubat.jpg';
+import milkTea from './drinks/milk-tea.jpg';
 
 export const culture: Culture = {
 customs: { title: 'Customs', stats: [
@@ -27,7 +28,7 @@ dishes: [
 drinks: [
 { name: "Kumys", kind: "Fermented milk", detail: "Sour, faintly fizzy mare’s milk.", image: kumys, imageCredit: 'A.Savin, CC BY-SA 3.0' },
 { name: "Shubat", kind: "Fermented milk", detail: "Thick, tangy camel’s milk.", image: shubat, imageCredit: 'Upyernoz on Flickr, CC BY 2.0' },
-{ name: "Milk tea", kind: "Hot drink", detail: "Strong tea with milk, poured a little at a time into wide bowls." },
+{ name: "Milk tea", kind: "Hot drink", image: milkTea, frame: 'drawn', imageCredit: '', detail: "Strong tea with milk, poured a little at a time into wide bowls." },
 ],
 },
 music: [

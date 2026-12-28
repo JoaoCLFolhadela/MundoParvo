@@ -7,6 +7,7 @@ import jollof from './dishes/jollof.jpg';
 import puffpuff from './dishes/puffpuff.jpg';
 import palmwine from './drinks/palmwine.jpg';
 import zobo from './drinks/zobo.jpg';
+import kunu from './drinks/kunu.jpg';
 
 const FB: Source = { name: 'CIA World Factbook: Nigeria', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ni.json' };
 
@@ -29,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, which starts to ferment within hours.', image: palmwine, imageCredit: 'Umasoyee, CC BY 4.0' },
 { name: 'Zobo', kind: 'Soft drink', detail: 'A deep red drink of hibiscus, often with ginger.', image: zobo, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
-{ name: 'Kunu', kind: 'Soft drink', detail: 'A milky millet or sorghum drink from the north.' },
+{ name: 'Kunu', kind: 'Soft drink', image: kunu, frame: 'drawn', imageCredit: '', detail: 'A milky millet or sorghum drink from the north.' },
 ],
 },
 music: [

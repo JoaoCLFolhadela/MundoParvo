@@ -156,6 +156,8 @@ export interface Dress {
   /** Shown when the card is opened */
   detail: string;
   wiki?: string;
+  /** 'top' where the usual crop would cut off a hat */
+  frame?: 'top';
 }
 
 /** Yearly visitors to a heritage site */
@@ -181,6 +183,8 @@ export interface HeritageSite {
   imageCredit?: string;
   /** Commons file page, for the licence */
   imagePage?: string;
+  /** 'top' where the wide crop would cut off a tower or summit */
+  frame?: 'top';
   /** Shown when the card is opened */
   detail: string;
   wiki?: string;
@@ -197,6 +201,8 @@ export interface Drink {
   image?: string;
   /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
   imageCredit?: string;
+  /** A drawing on parchment rather than a photo: its tile is filled with the parchment */
+  frame?: 'drawn';
 }
 
 export interface Culture {
@@ -220,7 +226,7 @@ export interface Culture {
       /** Author and licence, e.g. "Mon Œil, CC BY 2.0" */
       imageCredit?: string;
       /** Set when a centred 4:3 crop cuts the dish: keep the top, or show the photo whole */
-      frame?: 'top' | 'whole';
+      frame?: 'top' | 'whole' | 'drawn';
     }[];
     /** Exactly three known drinks: a mix of spirits, wine or beer and something soft or hot */
     drinks?: Drink[];

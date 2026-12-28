@@ -33,6 +33,81 @@ const HAND = {
     note: 'No survey rates the United Arab Emirates, which has no parties. The ruling families are placed from their form of rule and economic policy.',
     parties: { Rulers: [7, 8, null, 'https://en.wikipedia.org/wiki/United_Arab_Emirates'] },
   },
+  AFG: {
+    // Our estimate, as for Saudi Arabia: clerical emirate under strict Islamic law; a restricted, aid-short economy
+    note: 'No survey rates Afghanistan, which has no legal parties. The Taliban are placed from their form of rule and economic policy.',
+    parties: { Taliban: [6, 10, null, 'https://en.wikipedia.org/wiki/Taliban'] },
+  },
+  SDN: {
+    // Our estimate: military rule at war, with a mixed economy under heavy army ownership
+    note: 'No survey rates Sudan, where no party governs. The army-led council is placed from its form of rule and economic policy.',
+    parties: { Army: [5, 8.5, null, 'https://en.wikipedia.org/wiki/Transitional_Sovereignty_Council'] },
+  },
+  OMN: {
+    // Our estimate, as for Saudi Arabia: hereditary rule with cautious reform; a large state role and low taxes
+    note: 'No survey rates Oman, which has no parties. The ruling house is placed from its form of rule and economic policy.',
+    parties: { 'Al Said': [6, 8, null, 'https://en.wikipedia.org/wiki/House_of_Al_Said'] },
+  },
+  KWT: {
+    // Our estimate: hereditary rule with the assembly suspended; an oil-funded welfare state
+    note: 'No survey rates Kuwait, which has no parties. The ruling family is placed from its form of rule and economic policy.',
+    parties: { 'Al-Sabah': [4.5, 8, null, 'https://en.wikipedia.org/wiki/House_of_Sabah'] },
+  },
+  SYR: {
+    // Our estimate: strong presidential rule by former Islamists; a turn to private business and foreign investment
+    note: 'No survey rates Syria, whose assembly was chosen without parties. The transitional leadership is placed from its form of rule and economic policy.',
+    parties: { Sharaa: [7, 8, null, 'https://en.wikipedia.org/wiki/Ahmed_al-Sharaa'] },
+  },
+  KGZ: {
+    // Our estimate: strong presidential rule with a nationalist line; state control of key resources
+    note: 'No survey rates Kyrgyzstan’s deputy groups, which are not parties. The President is placed from his form of rule and economic policy.',
+    parties: { Japarov: [4, 8, null, 'https://en.wikipedia.org/wiki/Sadyr_Japarov'] },
+  },
+  QAT: {
+    // Our estimate, as for Saudi Arabia: hereditary rule; a state-led gas economy with low taxes
+    note: 'No survey rates Qatar, which has no parties. The ruling family is placed from its form of rule and economic policy.',
+    parties: { 'Al Thani': [6, 8, null, 'https://en.wikipedia.org/wiki/House_of_Thani'] },
+  },
+  LBY: {
+    // Our estimate: an unelected interim cabinet with armed backers; oil-funded subsidies and a large public payroll
+    note: 'No survey rates Libya, whose House was elected without parties. The Tripoli government, one of two rival cabinets, is placed from its form of rule and economic policy.',
+    parties: { GNU: [5.5, 7, null, 'https://en.wikipedia.org/wiki/Government_of_National_Unity_(Libya)'] },
+  },
+  MLI: {
+    // Our estimate: military rule with parties dissolved; a larger state share in gold mining
+    note: 'No survey rates Mali, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Goita: [4, 8.5, null, 'https://en.wikipedia.org/wiki/Assimi_Go%C3%AFta'] },
+  },
+  BFA: {
+    // Our estimate: military rule with parties dissolved; state-led, self-reliant economics
+    note: 'No survey rates Burkina Faso, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Traore: [3, 9, null, 'https://en.wikipedia.org/wiki/Ibrahim_Traor%C3%A9'] },
+  },
+  NER: {
+    // Our estimate: military rule by decree; state takeover of the uranium mine
+    note: 'No survey rates Niger, whose parties are dissolved. The military President is placed from his form of rule and economic policy.',
+    parties: { Tiani: [4, 9, null, 'https://en.wikipedia.org/wiki/Abdourahamane_Tchiani'] },
+  },
+  SOM: {
+    // Our estimate: clan-based parliamentary rule with religious law; a small state and a market economy open to foreign lenders
+    note: 'No survey rates Somalia, whose seats are shared by clan and not by party. The President is placed from his form of rule and economic policy.',
+    parties: { Hassan: [6, 6.5, null, 'https://en.wikipedia.org/wiki/Hassan_Sheikh_Mohamud'] },
+  },
+  PRK: {
+    // Our estimate: one-party dynastic rule; a state-owned, planned economy
+    note: 'No survey rates North Korea, where no opposition is allowed. The ruling party is placed from its form of rule and economic policy.',
+    parties: { WPK: [0.5, 10, null, 'https://en.wikipedia.org/wiki/Workers%27_Party_of_Korea'] },
+  },
+  HTI: {
+    // Our estimate: an unelected interim cabinet run by a business leader; security first, reliant on foreign support
+    note: 'No survey rates Haiti, which has had no parliament since 2020. The interim Prime Minister is placed from his form of rule and economic policy.',
+    parties: { 'Fils-Aimé': [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Alix_Didier_Fils-Aim%C3%A9'] },
+  },
+  MDG: {
+    // Our estimate: a president brought to power by the army; a mixed economy still tied to foreign lenders
+    note: 'No survey rates Madagascar’s loose alliances. The President is placed from his form of rule and economic policy.',
+    parties: { Randrianirina: [4.5, 7, null, 'https://en.wikipedia.org/wiki/Michael_Randrianirina'] },
+  },
 };
 
 const RELEASES = 'https://github.com/chesdata/chesdata.github.io/releases/download';
@@ -120,9 +195,66 @@ const JUDGED = {
     // Stated by its chairman: a balanced centrist liberal current.
     Waai: [5, 5, null, 'https://www.youm7.com/story/2025/2/10/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%86%D8%A7-%D9%86%D8%AA%D8%A7%D8%AC-%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%88%D9%86%D8%B3%D8%B9%D9%89-%D9%84%D9%86%D9%83%D9%88%D9%86/6879245'],
   },
+  UZB: {
+    // Economy: the infobox's centre to centre-right. Society: its ideology list says nothing on authority; my judgement
+    // from the article calling it historically an authoritarian party of power.
+    UzLiDeP: [5.75, 7.5, null, 'https://en.wikipedia.org/wiki/New_Uzbekistan_Party'],
+  },
   IRQ: {
     // My judgement only: it is the political arm of an Iran-aligned PMF brigade in the Shia conservative camp; no source gives a left-right position.
     Babylon: [6, 7, null, 'https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats'],
+  },
+  YEM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    YSP: [2.5, 4, null, 'https://en.wikipedia.org/wiki/Yemeni_Socialist_Party'],
+    Nass: [3, 6, null, 'https://en.wikipedia.org/wiki/Nasserist_Unionist_People%27s_Organisation'],
+    Baath: [3, 6.5, null, 'https://en.wikipedia.org/wiki/Arab_Socialist_Ba%27ath_Party_%E2%80%93_Yemen_Region'],
+    GPC: [5.5, 7, null, 'https://en.wikipedia.org/wiki/General_People%27s_Congress_(Yemen)'],
+    Islah: [6.5, 8.5, null, 'https://en.wikipedia.org/wiki/Al-Islah_(Yemen)'],
+  },
+  LBN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    Taq: [4, 2.5, null, 'https://en.wikipedia.org/wiki/Taqaddom'],
+    PSP: [3.5, 4.5, null, 'https://en.wikipedia.org/wiki/Progressive_Socialist_Party'],
+    Amal: [4.5, 7, null, 'https://en.wikipedia.org/wiki/Amal_Movement'],
+    Marada: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Marada_Movement'],
+    Tashnag: [4, 6, null, 'https://en.wikipedia.org/wiki/Armenian_Revolutionary_Federation_in_Lebanon'],
+    IM: [6, 5, null, 'https://en.wikipedia.org/wiki/Independence_Movement_(Lebanon)'],
+    FPM: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Free_Patriotic_Movement'],
+    Hezb: [4, 9, null, 'https://en.wikipedia.org/wiki/Hezbollah'],
+    Kataeb: [7, 6, null, 'https://en.wikipedia.org/wiki/Kataeb_Party'],
+    LF: [7.5, 6.5, null, 'https://en.wikipedia.org/wiki/Lebanese_Forces'],
+  },
+  GEO: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    ES: [3.5, 7, null, 'https://en.wikipedia.org/wiki/European_Socialists_(Georgia)'],
+    FG: [4, 4, null, 'https://en.wikipedia.org/wiki/For_Georgia'],
+    GD: [5.5, 7.5, null, 'https://en.wikipedia.org/wiki/Georgian_Dream'],
+    PP: [5, 9, null, 'https://en.wikipedia.org/wiki/People%27s_Power_(Georgia)'],
+  },
+  ARM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CC: [5.5, 4, null, 'https://en.wikipedia.org/wiki/Civil_Contract'],
+    SA: [6, 7, null, 'https://en.wikipedia.org/wiki/Strong_Armenia'],
+    AA: [5, 8, null, 'https://en.wikipedia.org/wiki/Armenia_Alliance'],
+    PAP: [6, 7, null, 'https://en.wikipedia.org/wiki/Prosperous_Armenia'],
+  },
+  AZE: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. Parties whose record gives too little to read are left off.
+    YAP: [5.5, 8, null, 'https://en.wikipedia.org/wiki/New_Azerbaijan_Party'],
+    VHP: [6.5, 7, null, 'https://en.wikipedia.org/wiki/Civic_Solidarity_Party'],
+    REAL: [7, 4, null, 'https://en.wikipedia.org/wiki/Republican_Alternative_Party'],
+    AVP: [6, 7.5, null, 'https://en.wikipedia.org/wiki/Motherland_Party_(Azerbaijan)'],
+    AMİP: [6, 7.5, null, 'https://en.wikipedia.org/wiki/Azerbaijan_National_Independence_Party'],
+  },
+  TJK: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CPT: [1.5, 7, null, 'https://en.wikipedia.org/wiki/Communist_Party_of_Tajikistan'],
+    SPT: [3, 7, null, 'https://en.wikipedia.org/wiki/Socialist_Party_of_Tajikistan'],
+    APT: [4, 7, null, 'https://en.wikipedia.org/wiki/Agrarian_Party_of_Tajikistan'],
+    DPT: [5, 6.5, null, 'https://en.wikipedia.org/wiki/Democratic_Party_of_Tajikistan'],
+    PDPT: [5, 8, null, 'https://en.wikipedia.org/wiki/People%27s_Democratic_Party_of_Tajikistan'],
+    PERT: [7, 6.5, null, 'https://en.wikipedia.org/wiki/Party_of_Economic_Reforms_of_Tajikistan'],
   },
   BGD: {
     // Stated by Wikipedia; The Daily Star also calls it left-leaning.
@@ -131,6 +263,92 @@ const JUDGED = {
     GOP: [5, 5, null, 'https://www.jamhoor.org/read/militant-centrism-in-post-revolution-bangladesh'],
     // Stated by Wikipedia's infobox.
     BJP: [5.75, 5.5, null, 'https://en.wikipedia.org/wiki/Bangladesh_Jatiya_Party'],
+  },
+  TCD: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    MPS: [5, 8, null, 'https://en.wikipedia.org/wiki/Patriotic_Salvation_Movement'],
+    UNDR: [5, 6, null, 'https://en.wikipedia.org/wiki/National_Union_for_Democracy_and_Renewal'],
+    RNDT: [5, 6, null, 'https://en.wikipedia.org/wiki/Rally_of_Chadian_Nationalists'],
+  },
+  ZMB: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The other parties give too little to read.
+    UPND: [6.5, 5, null, 'https://en.wikipedia.org/wiki/United_Party_for_National_Development'],
+  },
+  ZWE: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    'ZANU-PF': [4, 8.5, null, 'https://en.wikipedia.org/wiki/ZANU%E2%80%93PF'],
+    CCC: [5.5, 4, null, 'https://en.wikipedia.org/wiki/Citizens_Coalition_for_Change'],
+  },
+  RWA: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    RPF: [6, 8, null, 'https://en.wikipedia.org/wiki/Rwandan_Patriotic_Front'],
+    PSD: [4, 6, null, 'https://en.wikipedia.org/wiki/Social_Democratic_Party_(Rwanda)'],
+    PL: [6, 5.5, null, 'https://en.wikipedia.org/wiki/Liberal_Party_(Rwanda)'],
+    PDI: [5, 6.5, null, 'https://en.wikipedia.org/wiki/Ideal_Democratic_Party'],
+    DGPR: [3.5, 3, null, 'https://en.wikipedia.org/wiki/Democratic_Green_Party_of_Rwanda'],
+    PSI: [3, 4.5, null, 'https://en.wikipedia.org/wiki/Social_Party_Imberakuri'],
+  },
+  PRY: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    ANR: [7, 7.5, null, 'https://en.wikipedia.org/wiki/Colorado_Party_(Paraguay)'],
+    PLRA: [5.5, 5, null, 'https://en.wikipedia.org/wiki/Authentic_Radical_Liberal_Party'],
+    PCN: [7, 8.5, null, 'https://en.wikipedia.org/wiki/National_Crusade_Party'],
+    PPQ: [6.5, 7, null, 'https://en.wikipedia.org/wiki/Beloved_Fatherland_Party'],
+    PPH: [5, 4, null, 'https://en.wikipedia.org/wiki/Hagamos_Party'],
+    PEN: [5, 4, null, 'https://en.wikipedia.org/wiki/National_Encounter_Party'],
+    PPS: [3, 3, null, 'https://en.wikipedia.org/wiki/Party_for_a_Country_of_Solidarity'],
+  },
+  KHM: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    CPP: [6, 8, null, 'https://en.wikipedia.org/wiki/Cambodian_People%27s_Party'],
+    FUNCINPEC: [6, 7, null, 'https://en.wikipedia.org/wiki/FUNCINPEC'],
+    CP: [5, 4, null, 'https://en.wikipedia.org/wiki/Candlelight_Party'],
+    NPP: [5, 4.5, null, 'https://en.wikipedia.org/wiki/Nation_Power_Party'],
+  },
+  MNG: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    MPP: [4.5, 6, null, 'https://en.wikipedia.org/wiki/Mongolian_People%27s_Party'],
+    HUN: [5.5, 4, null, 'https://en.wikipedia.org/wiki/HUN_Party'],
+    NC: [5, 4, null, 'https://en.wikipedia.org/wiki/National_Coalition_(Mongolia)'],
+    CWGP: [4, 3, null, 'https://en.wikipedia.org/wiki/Civil_Will%E2%80%93Green_Party'],
+    DP: [6.5, 5, null, 'https://en.wikipedia.org/wiki/Democratic_Party_(Mongolia)'],
+  },
+  HND: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    LIBRE: [2.5, 4.5, null, 'https://en.wikipedia.org/wiki/Liberty_and_Refoundation'],
+    PINU: [4, 4.5, null, 'https://en.wikipedia.org/wiki/Innovation_and_Unity_Party'],
+    PL: [5.5, 5.5, null, 'https://en.wikipedia.org/wiki/Liberal_Party_of_Honduras'],
+    DC: [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Christian_Democratic_Party_of_Honduras'],
+    PN: [7, 7.5, null, 'https://en.wikipedia.org/wiki/National_Party_of_Honduras'],
+  },
+  NIC: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    FSLN: [3, 9, null, 'https://en.wikipedia.org/wiki/Sandinista_National_Liberation_Front'],
+    PLI: [6, 5, null, 'https://en.wikipedia.org/wiki/Independent_Liberal_Party_(Nicaragua)'],
+    APRE: [5, 6, null, 'https://en.wikipedia.org/wiki/Alliance_for_the_Republic_(Nicaragua)'],
+    PLC: [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Constitutionalist_Liberal_Party'],
+    ALN: [6.5, 6, null, 'https://en.wikipedia.org/wiki/Nicaraguan_Liberal_Alliance'],
+  },
+  MWI: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    MCP: [5, 6, null, 'https://en.wikipedia.org/wiki/Malawi_Congress_Party'],
+    DPP: [4.5, 6, null, 'https://en.wikipedia.org/wiki/Democratic_Progressive_Party_(Malawi)'],
+    UDF: [6, 5.5, null, 'https://en.wikipedia.org/wiki/United_Democratic_Front_(Malawi)'],
+    UTM: [5.5, 4.5, null, 'https://en.wikipedia.org/wiki/United_Transformation_Movement'],
+    PP: [4.5, 5, null, 'https://en.wikipedia.org/wiki/People%27s_Party_(Malawi)'],
+    AFORD: [5, 5, null, 'https://en.wikipedia.org/wiki/Alliance_for_Democracy_(Malawi)'],
+  },
+  GIN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label. The smaller parties give too little to read.
+    GMD: [5, 8, null, 'https://en.wikipedia.org/wiki/Generation_for_Modernity_and_Development'],
+  },
+  BEN: {
+    // My judgement from each party’s history and stated line, not a survey or a quoted label.
+    'UP-R': [5.5, 6.5, null, 'https://en.wikipedia.org/wiki/Progressive_Union_for_Renewal'],
+    BR: [6.5, 6.5, null, 'https://en.wikipedia.org/wiki/Republican_Bloc_(Benin)'],
+    MOELE: [6, 6, null, 'https://en.wikipedia.org/wiki/Movement_of_Committed_Elites'],
+    LD: [4.5, 5, null, 'https://en.wikipedia.org/wiki/The_Democrats_(Benin)'],
+    FCBE: [5.5, 5.5, null, 'https://en.wikipedia.org/wiki/Cowry_Forces_for_an_Emerging_Benin'],
   },
 };
 

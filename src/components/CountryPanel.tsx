@@ -246,6 +246,7 @@ interface PictureCardProps {
   imagePage?: string;
   wiki?: string;
   className: string;
+  frame?: 'top';
   /** Extra line under `sub` */
   extra?: ReactNode;
   /** Shown after `detail` once the card is open */
@@ -258,7 +259,7 @@ interface PictureCardProps {
 type CardState = Pick<PictureCardProps, 'open' | 'onToggle'>;
 
 /** Picture card (World Heritage, traditional dress); a click shows the story in place. */
-function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen, open, onToggle }: PictureCardProps) {
+function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, className, extra, extraOpen, open, onToggle, frame }: PictureCardProps) {
   const ref = useRef<HTMLElement>(null);
   // The card that folds may sit above this one and pull it out of sight
   useLayoutEffect(() => {
@@ -266,7 +267,7 @@ function PictureCard({ name, sub, detail, image, imageCredit, imagePage, wiki, c
   }, [open]);
   return (
     <figure ref={ref} className={`${className}${open ? ' open' : ''}`} onClick={onToggle} role="button" aria-expanded={open}>
-      {image && <img src={image} alt={name} loading="lazy" />}
+      {image && <img src={image} alt={name} loading="lazy" className={frame} />}
       <figcaption>
         <strong>{name}</strong>
         <span>{sub}</span>
@@ -546,13 +547,14 @@ function Dimension({ d }: { d: Dim }) {
 
 const COURSE = { starter: 'Starter', main: 'Main', dessert: 'Dessert' } as const;
 
-interface Plate { name: string; label: string; detail: string; image?: string; imageCredit?: string; frame?: 'top' | 'whole' }
+interface Plate { name: string; label: string; detail: string; image?: string; imageCredit?: string; frame?: 'top' | 'whole' | 'drawn' }
 
 /** One picture in a strip; a tap opens it full size. Drinks without a photo show a drawn glass. */
 const PlateTile = ({ p, onOpen }: { p: Plate; onOpen: () => void }) => (
   <button className="plate" onClick={onOpen} aria-label={`${p.name}: show larger`}>
     <small className="course">{p.label}</small>
     {!p.image ? <span className="plate-blank" aria-hidden><GlassIcon kind={p.label} /></span>
+      : p.frame === 'drawn' ? <span className="plate-pic drawn"><img src={p.image} alt="" loading="lazy" /></span>
       : p.frame === 'whole' ? (
         /* A glass, bottle or tall cake is shown whole, over a blurred copy of itself, so nothing (foam, cork) is cut off */
         <span className="plate-pic"><img src={p.image} alt="" loading="lazy" aria-hidden /><img src={p.image} alt="" loading="lazy" /></span>
@@ -619,7 +621,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: Plate[]; index: n
       <figure onClick={(e) => e.stopPropagation()}>
         {/* The arrows are centred on this box, so they never reach the text under the picture */}
         <div className="lightbox-photo">
-          {p.image ? <img src={p.image} alt={p.name} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
+          {p.image ? <img src={p.image} alt={p.name} className={p.frame} /> : <span className="plate-blank big" aria-hidden><GlassIcon kind={p.label} /></span>}
           <button className="lightbox-step prev" onClick={() => step(-1)} aria-label="Previous">‹</button>
           <button className="lightbox-step next" onClick={() => step(1)} aria-label="Next">›</button>
         </div>
@@ -692,7 +694,7 @@ function CultureView({ country }: { country: CountryProfile }) {
         <Plates
           about={c.gastronomy.about}
           dishes={c.gastronomy.dishes.map((d) => ({ name: d.name, label: COURSE[d.course], frame: d.frame, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
-          drinks={(c.gastronomy.drinks ?? []).map((d) => ({ name: d.name, label: d.kind, frame: 'whole' as const, detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
+          drinks={(c.gastronomy.drinks ?? []).map((d) => ({ name: d.name, label: d.kind, frame: d.frame ?? ('whole' as const), detail: d.detail, image: d.image, imageCredit: d.imageCredit }))}
         />
         <DietPie iso3={country.iso3} />
       </Fold>
