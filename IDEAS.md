@@ -66,14 +66,12 @@ Open questions: where to get historical borders (e.g. open historical-boundaries
 and how far back to go.
 
 ## More picture layers
-Finer than one colour per country (as "Where people live" is): terrain and rivers, languages, climate zones,
-historical empires, a rainfall map. Also a diverging colour scale for growth.
+Finer than one colour per country (as "Where people live", climate zones and terrain are): where languages are
+spoken inside countries, and historical empires (waits on "History as eras").
 
-## Wealth per adult (Economy tab + map mode)
-GDP per capita is what a country makes in a year. Wealth is what people own (homes, savings,
-shares, minus debts). Add "Wealth per adult" (mean and median) as its own stat and map mode.
-Source candidates: UBS Global Wealth Report (yearly, about 56 markets with full detail) or the
-World Inequality Database (wid.world, net personal wealth per adult, most countries).
+## Wealth per adult in the ledger
+The map has median and mean wealth (UBS 2023, data for 2022). Still to do: a row for each in the Economy tab,
+filled for every country.
 
 ## Famous people layer (God mode)
 A God mode layer showing the most famous people from each country (not started yet).
@@ -85,7 +83,7 @@ and whether the map shows one name per country or pins at birthplaces with a sho
 Play the line as an animation (could share the slider with "History as eras") and add a population centre line.
 
 ## Nuclear detonations, further (God mode)
-The per-country test count as a map colour, and every single test with year and yield rather than the main sites.
+Every single test with year and yield rather than the main sites (the count per country is a map layer).
 
 ## Compare two countries
 Two ledgers side by side, with the trends chart showing both lines.

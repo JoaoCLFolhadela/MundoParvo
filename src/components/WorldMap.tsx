@@ -23,6 +23,7 @@ import { convertText } from '../data/money';
 import type { CountryProfile } from '../data/types';
 import { formatValue, ordinal } from '../data/indicators';
 import { choropleth, CUSTOM_MODES, glance, LAYER_CATEGORIES, LAYER_GROUPS, MAP_MODES, modeIcon, NO_DATA, NONE, rampOf, STARS_RAMP, type LayerCategoryId, type LayerGroupId, type MapMode } from '../data/mapModes';
+import { CLIMATE_ZONES } from '../data/climate';
 import { useUncounted } from '../hooks/useUncounted';
 import { LayerIcon } from './LayerIcons';
 import { buildPair, canCompare, type Pair, type PairPoint } from '../data/compare';
@@ -469,6 +470,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
       {mode === 'stars' && <StarsLegend />}
+      {mode === 'climate' && <ClimateLegend />}
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
   );
@@ -750,6 +752,14 @@ function ZonesLegend() {
   );
 }
 
+function ClimateLegend() {
+  return (
+    <div className="mode-legend">
+      {CLIMATE_ZONES.map(([label, colour]) => <span key={label} className="no-data"><i style={{ background: colour }} /> {label}</span>)}
+    </div>
+  );
+}
+
 function StarsLegend() {
   return (
     <div className="mode-legend">
@@ -823,6 +833,8 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const density = mode === 'density';
   /** The night lights picture: a dark world with the lamps on it */
   const night = mode === 'night';
+  /** The climate and terrain pictures, which fill the land like the density one */
+  const landPicture = mode === 'climate' || mode === 'relief' ? mode : null;
   /** Back from space the map is always the political one, under a sheet of night lights: up while we are away, then
    * lifting off once we are home, later if we fell out of the black hole */
   const [nightSheet, setNightSheet] = useState<'up' | 'lifting' | 'lifting late' | null>(null);
@@ -832,7 +844,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
   const [region, setRegion] = useState<Megaregion | null>(null);
   /** Full-size density tiles on screen ("col-row" keys), kept up to date while the density layer is on */
   const [tiles, setTiles] = useState('');
-  const pictureRef = useRef(density || night || nightSheet !== null);
+  const pictureRef = useRef(density || night || landPicture !== null || nightSheet !== null);
   const narrowRef = useRef(narrow);
   const godRef = useRef(god);
   useEffect(() => {
@@ -845,10 +857,10 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
     setTiles(tilesInView(transformRef.current, svg.getBoundingClientRect(), narrowRef.current));
   }, []);
   useEffect(() => {
-    pictureRef.current = density || night || nightSheet !== null;
+    pictureRef.current = density || night || landPicture !== null || nightSheet !== null;
     narrowRef.current = narrow;
     refreshTiles();
-  }, [density, night, nightSheet, narrow, refreshTiles]);
+  }, [density, night, landPicture, nightSheet, narrow, refreshTiles]);
   const faithsMode = mode === 'religion';
   const [religion, setReligion] = useState<ReligionData | null>(null);
   useEffect(() => {
@@ -1409,7 +1421,7 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       const id = String(f.id);
       const iso3 = NUMERIC_TO_ISO3[id];
       // The picture layers lie under the countries, which only draw their borders over it
-      if (density || starsMode) return SEE_THROUGH;
+      if (density || starsMode || landPicture) return SEE_THROUGH;
       if (night) return NIGHT_LAND;
       if (energyFill) return energyColour(mode, energy, iso3);
       if (faithsMode) return (iso3 && faithFill?.[iso3]) || NO_DATA;
@@ -1418,13 +1430,13 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       if (pair) return (iso3 && pair.byIso[iso3]?.colour) || NO_DATA;
       return scale ? (iso3 && scale.colour[iso3]) || NO_DATA : id === GREENLAND_ID ? ICE : id in countries ? colourFor(id) : UNCHARTED;
     }),
-    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, starsMode, societyMode],
+    [features, pair, scale, density, night, energyFill, mode, energy, faithsMode, faithFill, zonesMode, starsMode, societyMode, landPicture],
   );
 
-  const iceColour = night ? NIGHT_LAND : density || zonesMode || starsMode ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : ICE;
+  const iceColour = night ? NIGHT_LAND : density || zonesMode || starsMode || landPicture ? DENSITY_LAND : scale || energyFill || faithsMode || societyMode ? NO_DATA : ICE;
   /** The picked country's own colour, where the land is painted: it is lifted off the map in it (gold on the political map) */
-  const painted = marked !== ANTARCTICA_ID && !night && !density && !starsMode && !zonesMode ? fills[selectedIndex] : undefined;
-  const recoloured = Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode;
+  const painted = marked !== ANTARCTICA_ID && !night && !density && !starsMode && !zonesMode && !landPicture ? fills[selectedIndex] : undefined;
+  const recoloured = Boolean(scale) || density || night || energyFill || faithsMode || zonesMode || starsMode || societyMode || landPicture !== null;
 
   return (
     <div className={`map-frame${inSpace ? ' away' : ''}`}>
@@ -1434,10 +1446,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
       {thrownOver && !inSpace && <p className="keep-going" role="status">You landed over {thrownOver}</p>}
       {/* A tap anywhere else on the map puts the nuclear site and landmark cards away (pin taps stop here) */}
       <div className="map-box" onClick={(e) => { setSite(null); setSpot(null); setRoad(null); setWar(null); setCentre(null); if (!(e.target as SVGElement).dataset.id) setPicked(null); }}>
-        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
+        <svg ref={svgRef} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio={narrow ? 'xMidYMid slice' : 'xMidYMid meet'} className={`world-map${scale || density || energyFill || faithsMode || zonesMode || starsMode || societyMode || landPicture ? ' recoloured' : night ? ' recoloured night' : ''}${narrow ? ' narrow' : ''}`} role="img" aria-label="World map">
           <defs>
             <IceFade id="ice" colour={iceColour} />
             <IceFade id="ice-line" colour="#f3d27a" />
+            {/* Antarctica in the pictures that paint it fades out like the drawn one */}
+            <IceFade id="ice-shown" colour="#fff" />
+            <mask id="ice-foot" maskUnits="userSpaceOnUse" x={0} y={ICE_FADE[0]} width={WIDTH} height={HEIGHT - ICE_FADE[0]}><rect y={ICE_FADE[0]} width={WIDTH} height={HEIGHT - ICE_FADE[0]} fill="url(#ice-shown)" /></mask>
+            <clipPath id="above-ice"><rect width={WIDTH} height={ICE_FADE[0]} /></clipPath>
             <linearGradient id="picked-gold" x1="0" y1="0" x2="0.6" y2="1">
               <stop offset="0" stopColor="#f6d987" />
               <stop offset="1" stopColor="#e2b04a" />
@@ -1455,9 +1471,14 @@ export function WorldMap({ selectedId, onSelect, onClose, god, find, inSpace, on
             <path d={antarctica} className="antarctica" data-id={ANTARCTICA_ID} data-name="Antarctica" onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} fill="url(#ice)" />
             {/* A picture of the whole land goes under the countries, so their own borders are drawn over it
                 once: a second copy of every border as one huge path made zooming lag */}
-            {(density || starsMode) && <g className="under-land" fill={DENSITY_LAND} pointerEvents="none">{paths.map((d, i) => <path key={i} d={d} />)}</g>}
+            {(density || starsMode || landPicture) && <g className="under-land" fill={DENSITY_LAND} pointerEvents="none">{paths.map((d, i) => <path key={i} d={d} />)}</g>}
             {density && <PictureLayer name="density" tiles={tiles} />}
-            {starsMode && <StarsLayer />}
+            {/* Twice: only the strip at the foot fades, as a mask over the whole picture made zooming slow */}
+            {(starsMode || landPicture) && ['clip', 'mask'].map((part) => (
+              <g key={part} clipPath={part === 'clip' ? 'url(#above-ice)' : undefined} mask={part === 'mask' ? 'url(#ice-foot)' : undefined}>
+                {starsMode ? <StarsLayer /> : <PictureLayer name={landPicture!} tiles={tiles} />}
+              </g>
+            ))}
             <Countries features={features} paths={paths} fills={fills} recoloured={recoloured} selectedId={selectedId} onMove={onMove} onLeave={onLeave} onClick={onClick} />
             {night && <PictureLayer name="night" tiles={tiles} />}
             {nightSheet && (
@@ -1753,14 +1774,7 @@ const OceanNames = memo(function OceanNames({ names, scale }: { names: OceanName
 
 /** The stargazing picture (scripts/fetch-stars.mjs), laid on the land like the density one. */
 const StarsLayer = memo(function StarsLayer() {
-  return (
-    <>
-      {/* Its Antarctica fades into the sea like the drawn one */}
-      <IceFade id="sky-fade" colour="#fff" />
-      <mask id="sky-foot" maskUnits="userSpaceOnUse" x={0} y={0} width={WIDTH} height={HEIGHT}><rect width={WIDTH} height={HEIGHT} fill="url(#sky-fade)" /></mask>
-      <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" mask="url(#sky-foot)" />
-    </>
-  );
+  return <image href={`${import.meta.env.BASE_URL}stars/sky.png`} x={0} y={0} width={WIDTH} height={HEIGHT} pointerEvents="none" />;
 });
 
 /**
@@ -1768,14 +1782,14 @@ const StarsLayer = memo(function StarsLayer() {
  * ahead of time in this map's projection and frame, so it lies exactly on the countries. It ignores
  * the pointer, so hovering and clicking nations still work.
  */
-const PictureLayer = memo(function PictureLayer({ name, tiles }: { name: 'density' | 'night'; tiles: string }) {
+const PictureLayer = memo(function PictureLayer({ name, tiles }: { name: 'density' | 'night' | 'climate' | 'relief'; tiles: string }) {
   const dir = `${import.meta.env.BASE_URL}${name}/`;
   const tw = WIDTH / TILE_COLS;
   const th = HEIGHT / TILE_ROWS;
   return (
     <g pointerEvents="none">
       {/* The lamps are see-through, so their soft base must go once the sharp tiles cover the view */}
-      {(name === 'density' || !tiles) && <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />}
+      {(name !== 'night' || !tiles) && <image href={`${dir}base.png`} x={0} y={0} width={WIDTH} height={HEIGHT} className="density-image" />}
       {/* Sharp tiles over the base, only where you look; each overlaps its neighbours a hair to hide seams */}
       {tiles && tiles.split(',').map((key) => {
         const [c, r] = key.split('-').map(Number);

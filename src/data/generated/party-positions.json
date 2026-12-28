@@ -2364,6 +2364,1296 @@
    ]
   }
  },
+ "CPV": {
+  "parties": {
+   "PAICV": [
+    3,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/African_Party_for_the_Independence_of_Cape_Verde"
+   ],
+   "UCID": [
+    7,
+    7.33,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_and_Independent_Cape_Verdean_Union"
+   ],
+   "MpD": [
+    5.75,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Movement_for_Democracy_(Cape_Verde)"
+   ],
+   "PTS": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/People_Work_and_Solidarity"
+   ]
+  }
+ },
+ "COL": {
+  "parties": {
+   "PH": [
+    2.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Historic_Pact_for_Colombia"
+   ],
+   "Verde": [
+    3.5,
+    2.17,
+    null,
+    "https://en.wikipedia.org/wiki/Green_Alliance_(Colombia)"
+   ],
+   "NL": [
+    5,
+    2.75,
+    null,
+    "https://en.wikipedia.org/wiki/New_Liberalism_(Colombia)"
+   ],
+   "MIRA": [
+    6.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Independent_Movement_of_Absolute_Renovation"
+   ],
+   "PL": [
+    4.25,
+    3.17,
+    null,
+    "https://en.wikipedia.org/wiki/Colombian_Liberal_Party"
+   ],
+   "ASI": [
+    3.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Independent_Social_Alliance"
+   ],
+   "U": [
+    6.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Union_Party_for_the_People"
+   ],
+   "CR": [
+    5.75,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Radical_Change"
+   ],
+   "PC": [
+    7,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/Colombian_Conservative_Party"
+   ],
+   "CD": [
+    8,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Centre_(Colombia)"
+   ],
+   "MSN": [
+    8.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/National_Salvation_Movement"
+   ],
+   "CoR": [
+    5,
+    5,
+    null,
+    "https://www.eltiempo.com/politica/partidos-politicos/la-historia-del-partido-afro-que-hoy-no-sabe-quienes-son-sus-directivos-441924"
+   ],
+   "PDC": [
+    6.5,
+    6.5,
+    null,
+    "https://www.infobae.com/colombia/2026/06/04/partido-que-avalo-a-miguel-uribe-londono-anuncio-que-respaldara-a-abelardo-de-la-espriella-para-la-segunda-vuelta-presidencial/"
+   ],
+   "Creem": [
+    7,
+    7,
+    null,
+    "https://www.elcolombiano.com/medellin/pulso-de-la-derecha-paisa-para-las-elecciones-al-congreso-y-presidencia-2026-AI33084949"
+   ]
+  }
+ },
+ "IRN": {
+  "parties": {
+   "Ref": [
+    4.25,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Iranian_reformists"
+   ],
+   "Prin": [
+    8,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Iranian_principlists"
+   ]
+  }
+ },
+ "MAR": {
+  "parties": {
+   "AG": [
+    2.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Left_Alliance_(Morocco)"
+   ],
+   "PPS": [
+    2.5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Progress_and_Socialism"
+   ],
+   "USFP": [
+    3.5,
+    3.25,
+    null,
+    "https://en.wikipedia.org/wiki/Socialist_Union_of_Popular_Forces"
+   ],
+   "PAM": [
+    4.25,
+    2.25,
+    null,
+    "https://en.wikipedia.org/wiki/Authenticity_and_Modernity_Party"
+   ],
+   "RNI": [
+    5.75,
+    3.83,
+    null,
+    "https://en.wikipedia.org/wiki/National_Rally_of_Independents"
+   ],
+   "UC": [
+    6.5,
+    4.5,
+    null,
+    "https://en.wikipedia.org/wiki/Constitutional_Union_(Morocco)"
+   ],
+   "MP": [
+    6.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Popular_Movement_(Morocco)"
+   ],
+   "MDS": [
+    6.5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_and_Social_Movement_(Morocco)"
+   ],
+   "PI": [
+    6.5,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Istiqlal_Party"
+   ],
+   "PJD": [
+    7.5,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Justice_and_Development_Party_(Morocco)"
+   ]
+  }
+ },
+ "NZL": {
+  "parties": {
+   "Green": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Green_Party_of_Aotearoa_New_Zealand"
+   ],
+   "TPM": [
+    2.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Te_P%C4%81ti_M%C4%81ori"
+   ],
+   "Lab": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/New_Zealand_Labour_Party"
+   ],
+   "Nat": [
+    6.5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/New_Zealand_National_Party"
+   ],
+   "ACT": [
+    7.5,
+    4.33,
+    null,
+    "https://en.wikipedia.org/wiki/ACT_New_Zealand"
+   ],
+   "NZF": [
+    6,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/New_Zealand_First"
+   ]
+  }
+ },
+ "PAK": {
+  "parties": {
+   "PkMAP": [
+    3,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Pashtunkhwa_Milli_Awami_Party"
+   ],
+   "NP": [
+    3.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/National_Party_(Pakistan)"
+   ],
+   "PPP": [
+    4.25,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Pakistan_People's_Party"
+   ],
+   "MQM-P": [
+    4.25,
+    6.17,
+    null,
+    "https://en.wikipedia.org/wiki/Muttahida_Qaumi_Movement_%E2%80%93_Pakistan"
+   ],
+   "BAP": [
+    5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Balochistan_Awami_Party"
+   ],
+   "PML-N": [
+    5.75,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Nawaz"
+   ],
+   "PML-Q": [
+    6.5,
+    7.33,
+    null,
+    "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Quaid"
+   ],
+   "PML-Z": [
+    8,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Pakistan_Muslim_League_%E2%80%93_Zia"
+   ],
+   "MWM": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Majlis_Wahdat-e-Muslimeen"
+   ],
+   "SIC": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Sunni_Ittihad_Council"
+   ],
+   "JUI-F": [
+    8.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Jamiat_Ulema-e-Islam_%E2%80%93_F"
+   ],
+   "IPP": [
+    5,
+    6,
+    null,
+    "https://www.dawn.com/news/1786302/ipp-unveils-ambitious-agenda-for-economic-social-reforms"
+   ]
+  }
+ },
+ "PHL": {
+  "parties": {
+   "Liberal": [
+    4.25,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_(Philippines)"
+   ],
+   "PFP": [
+    5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Partido_Federal_ng_Pilipinas"
+   ],
+   "Lakas": [
+    6.5,
+    7.17,
+    null,
+    "https://en.wikipedia.org/wiki/Lakas%E2%80%93CMD"
+   ],
+   "NUP": [
+    6.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Unity_Party_(Philippines)"
+   ],
+   "NPC": [
+    6.5,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Nationalist_People's_Coalition"
+   ],
+   "NP": [
+    7,
+    7.88,
+    null,
+    "https://en.wikipedia.org/wiki/Nacionalista_Party"
+   ]
+  }
+ },
+ "DZA": {
+  "parties": {
+   "FFS": [
+    3.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Socialist_Forces_Front"
+   ],
+   "FLN": [
+    3.5,
+    5.75,
+    null,
+    "https://en.wikipedia.org/wiki/National_Liberation_Front_(Algeria)"
+   ],
+   "RND": [
+    6.5,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_National_Rally"
+   ],
+   "Mostakbal": [
+    5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Future_Front"
+   ],
+   "MSP": [
+    7.5,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Movement_of_Society_for_Peace"
+   ],
+   "Bina": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Construction_Movement"
+   ]
+  }
+ },
+ "BGD": {
+  "parties": {
+   "BNP": [
+    5.75,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Bangladesh_Nationalist_Party"
+   ],
+   "Jamaat": [
+    8.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Bangladesh_Jamaat-e-Islami"
+   ],
+   "BKM": [
+    8.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Bangladesh_Khelafat_Majlis"
+   ],
+   "JGP": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Jatiya_Ganotantrik_Party"
+   ],
+   "IAB": [
+    8.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Islami_Andolan_Bangladesh"
+   ],
+   "KM": [
+    8.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Khelafat_Majlis"
+   ],
+   "GSA": [
+    2.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Ganosamhati_Andolan"
+   ],
+   "GOP": [
+    5,
+    5,
+    null,
+    "https://www.jamhoor.org/read/militant-centrism-in-post-revolution-bangladesh"
+   ],
+   "BJP": [
+    5.75,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Bangladesh_Jatiya_Party"
+   ]
+  }
+ },
+ "CHL": {
+  "parties": {
+   "PC": [
+    1.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Chile"
+   ],
+   "FA": [
+    2.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Frente_Amplio_(Chilean_political_party)"
+   ],
+   "AH": [
+    2.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Humanist_Action"
+   ],
+   "PS": [
+    3,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Socialist_Party_of_Chile"
+   ],
+   "PPD": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Party_for_Democracy_(Chile)"
+   ],
+   "PR": [
+    3.5,
+    2.75,
+    null,
+    "https://en.wikipedia.org/wiki/Radical_Party_of_Chile"
+   ],
+   "FRVS": [
+    3,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Social_Green_Regionalist_Federation"
+   ],
+   "PL": [
+    4.25,
+    2.25,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Party_(Chile,_2013)"
+   ],
+   "DC": [
+    4.25,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/Christian_Democratic_Party_(Chile)"
+   ],
+   "Dem": [
+    5.75,
+    5.33,
+    null,
+    "https://en.wikipedia.org/wiki/Democrats_(Chile)"
+   ],
+   "Evópoli": [
+    6.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Ev%C3%B3poli"
+   ],
+   "RN": [
+    7,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/National_Renewal_(Chile)"
+   ],
+   "UDI": [
+    7.5,
+    7.3,
+    null,
+    "https://en.wikipedia.org/wiki/Independent_Democratic_Union"
+   ],
+   "PSC": [
+    8.5,
+    6.63,
+    null,
+    "https://en.wikipedia.org/wiki/Christian_Social_Party_(Chile)"
+   ],
+   "Rep": [
+    8.5,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Republican_Party_of_Chile"
+   ],
+   "PNL": [
+    8.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/National_Libertarian_Party"
+   ]
+  }
+ },
+ "ETH": {
+  "parties": {
+   "Medrek": [
+    3,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Medrek"
+   ],
+   "CUD": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Coalition_for_Unity_and_Democracy"
+   ],
+   "FEP": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Freedom_and_Equality_Party_(Ethiopia)"
+   ],
+   "PP": [
+    5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Prosperity_Party"
+   ],
+   "NaMA": [
+    7.5,
+    6.33,
+    null,
+    "https://en.wikipedia.org/wiki/National_Movement_of_Amhara"
+   ]
+  }
+ },
+ "KEN": {
+  "parties": {
+   "ODM": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Orange_Democratic_Movement"
+   ],
+   "Wiper": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Wiper_Patriotic_Front"
+   ],
+   "Jubilee": [
+    7,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Jubilee_Party"
+   ],
+   "KANU": [
+    7,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Kenya_African_National_Union"
+   ],
+   "UDA": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/United_Democratic_Alliance_(Kenya)"
+   ],
+   "ANC": [
+    5,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Amani_National_Congress"
+   ],
+   "Ford-K": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Forum_for_the_Restoration_of_Democracy_%E2%80%93_Kenya"
+   ]
+  }
+ },
+ "MOZ": {
+  "parties": {
+   "Frelimo": [
+    2.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/FRELIMO"
+   ],
+   "MDM": [
+    6.5,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Movement_of_Mozambique"
+   ],
+   "Renamo": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/RENAMO"
+   ]
+  }
+ },
+ "NGA": {
+  "parties": {
+   "PDP": [
+    6.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Peoples_Democratic_Party_(Nigeria)"
+   ],
+   "APGA": [
+    5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/All_Progressives_Grand_Alliance"
+   ],
+   "APC": [
+    4.25,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/All_Progressives_Congress"
+   ]
+  }
+ },
+ "PER": {
+  "parties": {
+   "JP": [
+    3,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Together_for_Peru"
+   ],
+   "AN": [
+    3,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Ahora_Naci%C3%B3n"
+   ],
+   "PBG": [
+    4.25,
+    2.25,
+    null,
+    "https://en.wikipedia.org/wiki/Party_of_Good_Government"
+   ],
+   "Obras": [
+    4.25,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Civic_Party_OBRAS"
+   ],
+   "FP": [
+    8,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Popular_Force"
+   ],
+   "RP": [
+    8.5,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Popular_Renewal"
+   ]
+  }
+ },
+ "THA": {
+  "parties": {
+   "PP": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/People's_Party_(Thailand)"
+   ],
+   "PT": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Pheu_Thai_Party"
+   ],
+   "PCC": [
+    3.5,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/Prachachat_Party"
+   ],
+   "BJT": [
+    7,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Bhumjaithai_Party"
+   ],
+   "DP": [
+    6.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Democrat_Party_(Thailand)"
+   ],
+   "PPRP": [
+    7.5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Palang_Pracharath_Party"
+   ],
+   "ECON": [
+    8,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Economic_Party_(Thailand)"
+   ],
+   "UTN": [
+    7,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/United_Thai_Nation_Party"
+   ],
+   "TST": [
+    6.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Thai_Sang_Thai_Party"
+   ],
+   "TRP": [
+    5,
+    4,
+    null,
+    "https://www.thaipbs.or.th/news/content/339208"
+   ],
+   "PCT": [
+    6.5,
+    7.5,
+    null,
+    "https://www.naewna.com/politic/694676"
+   ]
+  }
+ },
+ "EGY": {
+  "parties": {
+   "ESDP": [
+    3.5,
+    2.83,
+    null,
+    "https://en.wikipedia.org/wiki/Egyptian_Social_Democratic_Party"
+   ],
+   "RDP": [
+    5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Reform_and_Development_Party_(Egypt)"
+   ],
+   "Conservative": [
+    7.5,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Conservative_Party_(Egypt)"
+   ],
+   "Wafd": [
+    6.5,
+    5.25,
+    null,
+    "https://en.wikipedia.org/wiki/Egyptian_Wafd_Party"
+   ],
+   "NFP": [
+    7,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Nation's_Future_Party"
+   ],
+   "RPP": [
+    5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Republican_People's_Party_(Egypt)"
+   ],
+   "Freedom": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Egyptian_Freedom_Party"
+   ],
+   "Geel": [
+    5,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Will_of_a_Generation_Party"
+   ],
+   "Nour": [
+    8,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Al-Nour_Party"
+   ],
+   "HDP": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Homeland_Defenders_Party"
+   ],
+   "NF": [
+    5,
+    7,
+    null,
+    "https://www.newarab.com/news/egypt-tycoon-security-ties-launches-national-front-party"
+   ],
+   "Congress": [
+    4,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Egyptian_Congress_Party"
+   ],
+   "Waai": [
+    5,
+    5,
+    null,
+    "https://www.youm7.com/story/2025/2/10/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%AA%D9%86%D8%A7-%D9%86%D8%AA%D8%A7%D8%AC-%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%88%D9%86%D8%B3%D8%B9%D9%89-%D9%84%D9%86%D9%83%D9%88%D9%86/6879245"
+   ]
+  }
+ },
+ "AGO": {
+  "parties": {
+   "MPLA": [
+    3,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/MPLA"
+   ],
+   "UNITA": [
+    7,
+    7.25,
+    null,
+    "https://en.wikipedia.org/wiki/UNITA"
+   ],
+   "PRS": [
+    3.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Social_Renewal_Party_(Angola)"
+   ],
+   "FNLA": [
+    6.5,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/National_Liberation_Front_of_Angola"
+   ],
+   "PHA": [
+    3.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Humanist_Party_of_Angola"
+   ]
+  }
+ },
+ "DOM": {
+  "parties": {
+   "PRM": [
+    4.25,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Modern_Revolutionary_Party"
+   ],
+   "DxC": [
+    7.5,
+    7.17,
+    null,
+    "https://en.wikipedia.org/wiki/Dominicans_for_Change"
+   ],
+   "ALPAIS": [
+    3,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Country_Alliance_(Dominican_Republic)"
+   ],
+   "PCR": [
+    3,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Civic_Renovation_Party"
+   ],
+   "PLR": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Liberal_Reformist_Party_(Dominican_Republic)"
+   ],
+   "PRSC": [
+    6.5,
+    6.75,
+    null,
+    "https://en.wikipedia.org/wiki/Social_Christian_Reformist_Party"
+   ],
+   "FP": [
+    2.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/People's_Force"
+   ],
+   "PLD": [
+    4.25,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Dominican_Liberation_Party"
+   ],
+   "PQDC": [
+    6.5,
+    7.67,
+    null,
+    "https://en.wikipedia.org/wiki/Quisqueyano_Christian_Democratic_Party"
+   ]
+  }
+ },
+ "ECU": {
+  "parties": {
+   "UP": [
+    1,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Popular_Unity_(Ecuador)"
+   ],
+   "RC": [
+    2.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Citizen_Revolution_Movement"
+   ],
+   "RETO": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/RETO_Movement"
+   ],
+   "ADN": [
+    7.5,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/National_Democratic_Action_(Ecuador)"
+   ],
+   "PSC": [
+    6.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Christian_Social_Party_(Ecuador)"
+   ]
+  }
+ },
+ "GHA": {
+  "parties": {
+   "NDC": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/National_Democratic_Congress_(Ghana)"
+   ],
+   "CPP": [
+    1.75,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Convention_People's_Party"
+   ],
+   "NPP": [
+    6.5,
+    6.25,
+    null,
+    "https://en.wikipedia.org/wiki/New_Patriotic_Party"
+   ]
+  }
+ },
+ "IRQ": {
+  "parties": {
+   "RDC": [
+    5,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Reconstruction_and_Development_Coalition"
+   ],
+   "SoL": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/State_of_Law_Coalition"
+   ],
+   "Sadiqoun": [
+    8,
+    7,
+    null,
+    "https://en.wikipedia.org/wiki/Al-Sadiqoun_Bloc"
+   ],
+   "Taqaddum": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Progress_Party_(Iraq)"
+   ],
+   "KDP": [
+    5,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Kurdistan_Democratic_Party"
+   ],
+   "Badr": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Badr_Organization"
+   ],
+   "PUK": [
+    3,
+    6,
+    null,
+    "https://en.wikipedia.org/wiki/Patriotic_Union_of_Kurdistan"
+   ],
+   "Azm": [
+    5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Azem_Alliance"
+   ],
+   "Ishraqat": [
+    5,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/Ishraqat_Kanoon"
+   ],
+   "Babylon": [
+    6,
+    7,
+    null,
+    "https://www.washingtoninstitute.org/policy-analysis/babiliyoun-movement-hijacks-all-four-christian-minority-seats"
+   ]
+  }
+ },
+ "KAZ": {
+  "parties": {
+   "OSDP": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Nationwide_Social_Democratic_Party"
+   ],
+   "Auyl": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Auyl"
+   ],
+   "Adilet": [
+    5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/%C3%84dilet_(political_party)"
+   ],
+   "Respublica": [
+    5.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Respublica_(Kazakh_political_party)"
+   ],
+   "Ak Zhol": [
+    6.5,
+    5.5,
+    null,
+    "https://en.wikipedia.org/wiki/Aq_Jol"
+   ]
+  }
+ },
+ "MYS": {
+  "parties": {
+   "DAP": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Action_Party"
+   ],
+   "Amanah": [
+    5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/National_Trust_Party_(Malaysia)"
+   ],
+   "PKR": [
+    5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/People's_Justice_Party_(Malaysia)"
+   ],
+   "Warisan": [
+    5,
+    5,
+    null,
+    "https://en.wikipedia.org/wiki/Heritage_Party_(Malaysia)"
+   ],
+   "GRS": [
+    5.75,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/Gabungan_Rakyat_Sabah"
+   ],
+   "GPS": [
+    7,
+    8.25,
+    null,
+    "https://en.wikipedia.org/wiki/Gabungan_Parti_Sarawak"
+   ],
+   "Muda": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Malaysian_United_Democratic_Alliance"
+   ],
+   "UMNO": [
+    7.5,
+    8.33,
+    null,
+    "https://en.wikipedia.org/wiki/UMNO"
+   ],
+   "MCA": [
+    6.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Malaysian_Chinese_Association"
+   ],
+   "MIC": [
+    6.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Malaysian_Indian_Congress"
+   ],
+   "Bersatu": [
+    7.5,
+    8.5,
+    null,
+    "https://en.wikipedia.org/wiki/Malaysian_United_Indigenous_Party"
+   ],
+   "Wawasan": [
+    7.5,
+    8.33,
+    null,
+    "https://en.wikipedia.org/wiki/National_Vision_Party_(Malaysia)"
+   ],
+   "PAS": [
+    8,
+    7.83,
+    null,
+    "https://en.wikipedia.org/wiki/Malaysian_Islamic_Party"
+   ]
+  }
+ },
+ "SGP": {
+  "parties": {
+   "PAP": [
+    6.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/People's_Action_Party"
+   ],
+   "WP": [
+    3.5,
+    4,
+    null,
+    "https://en.wikipedia.org/wiki/Workers'_Party_(Singapore)"
+   ],
+   "PSP": [
+    4.25,
+    2.5,
+    null,
+    "https://en.wikipedia.org/wiki/Progress_Singapore_Party"
+   ],
+   "SDP": [
+    3.5,
+    3.17,
+    null,
+    "https://en.wikipedia.org/wiki/Singapore_Democratic_Party"
+   ]
+  }
+ },
+ "TZA": {
+  "parties": {
+   "ACT": [
+    2.5,
+    3.5,
+    null,
+    "https://en.wikipedia.org/wiki/Alliance_for_Change_and_Transparency"
+   ],
+   "CCM": [
+    3.5,
+    7.75,
+    null,
+    "https://en.wikipedia.org/wiki/Chama_Cha_Mapinduzi"
+   ]
+  }
+ },
+ "VEN": {
+  "parties": {
+   "GPP": [
+    1.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Great_Patriotic_Pole"
+   ],
+   "UNT": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Un_Nuevo_Tiempo"
+   ],
+   "AD": [
+    3.5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Democratic_Action_(Venezuela)"
+   ],
+   "FV": [
+    5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Neighborhood_Force"
+   ],
+   "PV": [
+    5,
+    3,
+    null,
+    "https://en.wikipedia.org/wiki/Venezuela_First"
+   ],
+   "CMC": [
+    3.5,
+    2,
+    null,
+    "https://en.wikipedia.org/wiki/Cambiemos_Movimiento_Ciudadano"
+   ],
+   "Cambio": [
+    5,
+    6.5,
+    null,
+    "https://en.wikipedia.org/wiki/Esperanza_por_El_Cambio"
+   ],
+   "COPEI": [
+    5.75,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Copei"
+   ]
+  }
+ },
  "CHN": {
   "source": {
    "name": "V-Party (V-Dem Institute)",
@@ -2388,6 +3678,39 @@
     8.5,
     null,
     "https://en.wikipedia.org/wiki/House_of_Saud"
+   ]
+  }
+ },
+ "VNM": {
+  "note": "No survey rates Vietnam’s only party. It is placed from its form of rule and economic policy.",
+  "parties": {
+   "CPV": [
+    4,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Vietnam"
+   ]
+  }
+ },
+ "CUB": {
+  "note": "No survey rates Cuba’s only party. It is placed from its form of rule and economic policy.",
+  "parties": {
+   "PCC": [
+    1.5,
+    7.5,
+    null,
+    "https://en.wikipedia.org/wiki/Communist_Party_of_Cuba"
+   ]
+  }
+ },
+ "ARE": {
+  "note": "No survey rates the United Arab Emirates, which has no parties. The ruling families are placed from their form of rule and economic policy.",
+  "parties": {
+   "Rulers": [
+    7,
+    8,
+    null,
+    "https://en.wikipedia.org/wiki/United_Arab_Emirates"
    ]
   }
  }

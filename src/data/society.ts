@@ -7,7 +7,9 @@ import type { CountryProfile, Stat, StatSection } from './types';
  * Snapshot in society.json, gathered from the Wikipedia pages it names.
  * Adding one: a snapshot in society.json and an entry in SOCIETY, then a MAP_MODES line.
  */
-export type SocietyKey = 'samesex' | 'deathPenalty' | 'religiousFreedom';
+export type SocietyKey = 'samesex' | 'deathPenalty' | 'religiousFreedom' | 'language';
+/** The maps that are also rows of the ledger's Rights section */
+const RIGHTS: SocietyKey[] = ['samesex', 'deathPenalty', 'religiousFreedom'];
 
 export interface SocietyClass {
   id: string;
@@ -41,6 +43,24 @@ export const SOCIETY: Record<SocietyKey, SocietyDef> = {
       { id: 'wartime', label: 'Only in wartime', colour: '#a3b57e' },
       { id: 'unused', label: 'Unused 10+ years', colour: '#e3c99a' },
       { id: 'used', label: 'In use', colour: '#6e2216' },
+    ],
+  },
+  // One hue family each for the widely shared languages; grey-sand for a language of the country's own
+  language: {
+    label: 'Main language',
+    classes: [
+      { id: 'english', label: 'English', colour: '#3f6e96' },
+      { id: 'spanish', label: 'Spanish', colour: '#c8803c' },
+      { id: 'french', label: 'French', colour: '#7a5a96' },
+      { id: 'arabic', label: 'Arabic', colour: '#4f7d46' },
+      { id: 'portuguese', label: 'Portuguese', colour: '#9c3b2b' },
+      { id: 'russian', label: 'Russian', colour: '#5b8d88' },
+      { id: 'german', label: 'German', colour: '#6b5a44' },
+      { id: 'chinese', label: 'Chinese', colour: '#d3a92f' },
+      { id: 'malay', label: 'Malay', colour: '#c46b7c' },
+      { id: 'swahili', label: 'Swahili', colour: '#8fa63f' },
+      { id: 'persian', label: 'Persian', colour: '#3d4f7c' },
+      { id: 'other', label: 'Its own', colour: '#e6dcbd' },
     ],
   },
   // Pew's Government Restrictions Index, in Pew's own four bands
@@ -85,7 +105,7 @@ export function societyOf(k: SocietyKey, iso3: string | undefined) {
  * so every country gets it without touching its own folder.
  */
 export function rightsSection(iso3: string): StatSection | null {
-  const stats: Stat[] = (Object.keys(SOCIETY) as SocietyKey[]).flatMap((k) => {
+  const stats: Stat[] = RIGHTS.flatMap((k) => {
     const c = societyOf(k, iso3);
     const snap = SNAPSHOTS[k];
     return c ? [{ label: SOCIETY[k].label, value: c.label, year: snap.asOf.slice(0, 4), note: c.note, confidence: snap.confidence, source: snap.source }] : [];

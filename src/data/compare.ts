@@ -47,6 +47,16 @@ const WORDS: Record<string, [string, string]> = {
   height: ['shorter men', 'taller men'],
   hours: ['short hours', 'long hours'],
   tourists: ['few tourists', 'many tourists'],
+  tourismRevenue: ['little tourism money', 'much tourism money'],
+  unicorns: ['few unicorns', 'many unicorns'],
+  bigCompanies: ['few big companies', 'many big companies'],
+  motorways: ['few motorways', 'many motorways'],
+  rail: ['little railway', 'much railway'],
+  elevation: ['low-lying', 'high up'],
+  alcohol: ['little alcohol', 'lots of alcohol'],
+  wealthMedian: ['little wealth', 'much wealth'],
+  wealthMean: ['little wealth', 'much wealth'],
+  nuclearTests: ['no tests', 'nuclear tests'],
   democracy: ['less democratic', 'democratic'],
   womenParliament: ['few women elected', 'many women elected'],
   meat: ['little meat', 'lots of meat'],
@@ -73,7 +83,7 @@ const WORDS: Record<string, [string, string]> = {
 /** Scores that count the opposite of their name (Corruption's 100 is the cleanest): "high" is the low number. */
 const BACKWARDS = new Set(['cleanGovernment']);
 const signOf = (key: string) => (BACKWARDS.has(key) ? -1 : 1);
-const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0].replace(/(Total|PerPerson)$/, '')] ?? ['low', 'high'];
+const wordsFor = (key: string): [string, string] => WORDS[key.split('/')[0].replace(/(Total|PerPerson|OfGdp)$/, '')] ?? ['low', 'high'];
 
 export const capital = (s: string) => `${s[0].toUpperCase()}${s.slice(1)}`;
 
