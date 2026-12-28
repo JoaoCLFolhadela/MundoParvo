@@ -476,7 +476,7 @@ function MapModes({ mode, onMode, pick, view, pins, compare }: {
       {mode === 'religion' && <FaithLegend />}
       {mode === 'zones' && <ZonesLegend />}
       {mode === 'stars' && <StarsLegend />}
-      {mode === 'wars' && <p className="legend-note">Wars between states only, 1816–2007, with 1,000 or more killed in battle.</p>}
+      {mode === 'wars' && <p className="legend-note">Wars between states since 1816 with about 1,000 or more killed in battle. Civil and colonial wars are not counted.</p>}
       {isSociety(mode) && <SocietyLegend k={mode} />}
     </>
   );

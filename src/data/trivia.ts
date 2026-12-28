@@ -1,11 +1,11 @@
 import { latest, valueAt, type Indicator, type IndicatorData, type Point, type Unit } from './indicators';
 import raw from './trivia.json';
-import wars from './wars.json';
+import warList from './warList.json';
 
 /**
  * Curiosity layers for God mode: Nobel laureates, Eurovision and Olympic medals, plus the Parvo
  * category's silly stats (Super Bowls, chocolate, drinks, sheep, McDonald's, time zones, islands,
- * public holidays), the Faith tab's patron saints, and the Military tab's wars (wars.json, from scripts/fetch-wars.mjs).
+ * public holidays), the Faith tab's patron saints, and the Military tab's wars (counted here from warList.json).
  * Snapshot in trivia.json (gathered by hand from the sources it names). Most have a "per capita"
  * twin, made here from the latest World Bank population.
  */
@@ -70,7 +70,26 @@ export const TRIVIA: Record<TriviaKey, TriviaDef> = {
   warsLost: { label: 'Wars lost', unit: 'count', absentIsNone: true },
 };
 
-const SNAPSHOTS = { ...raw, ...wars } as unknown as Record<TriviaKey, Snapshot>;
+/**
+ * Our own list of wars between states since 1816 with about 1,000 or more killed in battle, compiled war by war
+ * from Wikipedia. `states` sent forces; `started` struck first; a draw or an unfinished war is in neither
+ * `won` nor `lost`. Prussia counts as Germany, the Ottoman Empire as Turkey, the USSR as Russia and Yugoslavia
+ * as Serbia; states that are gone (Austria-Hungary, South Vietnam…) count for nobody.
+ */
+function warCount(list: 'states' | 'started' | 'won' | 'lost'): Snapshot {
+  const values: Record<string, number> = {};
+  for (const war of warList) for (const iso of war[list]) values[iso] = (values[iso] ?? 0) + 1;
+  const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Lists_of_wars' };
+  return { source, year: 2026, confidence: 'computed', note: 'Wars between states since 1816', values };
+}
+
+const SNAPSHOTS = {
+  ...raw,
+  wars: warCount('states'),
+  warsStarted: warCount('started'),
+  warsWon: warCount('won'),
+  warsLost: warCount('lost'),
+} as unknown as Record<TriviaKey, Snapshot>;
 export const isTrivia = (k: string): k is TriviaKey => k in TRIVIA;
 export const triviaSnapshot = (k: TriviaKey) => SNAPSHOTS[k];
 /** The names behind a country's count on a layer that keeps them (patron saints), if any. */
