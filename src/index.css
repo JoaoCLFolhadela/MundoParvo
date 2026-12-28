@@ -51,8 +51,11 @@ button { font: inherit; cursor: pointer; }
 .title h1 { display: flex; line-height: 0; }
 /* The logo's drawing is taller than the lettering, to leave the sunlight room: the negative margin keeps the bar its own height */
 .title .wordmark { display: grid; }
-.wordmark > span { grid-area: 1 / 1; position: relative; transition: opacity 600ms; }
-.wordmark img { display: block; height: 3.5rem; width: auto; margin: -0.575rem 0; }
+.wordmark > span { grid-area: 1 / 1; position: relative; margin: -0.575rem 0; transition: opacity 600ms; }
+/* The margin is on the span, not the drawing, so the span is exactly the drawing's box and the moving Earth is
+   placed on it alike in every browser (Safari on a phone drew it high, showing two globes) */
+.wordmark picture { display: block; }
+.wordmark img { display: block; height: 3.5rem; width: auto; }
 .wordmark-space, .app.in-space .wordmark > span { opacity: 0; }
 .app.in-space .wordmark > .wordmark-space { opacity: 1; }
 /* The moving Earth lies exactly over the still one in the logo's drawing */
@@ -1329,7 +1332,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .topbar { gap: 0.5rem; padding: 0.4rem 0.6rem; border-bottom-width: 2px; }
   .title { align-items: center; gap: 0.4rem; min-width: 0; }
   .title h1 { font-size: clamp(0.9rem, 4.4vw, 1.1rem); letter-spacing: 0.08em; white-space: nowrap; }
-  .wordmark img { height: 2.5rem; margin: -0.475rem 0; }
+  .wordmark img { height: 2.5rem; }
+  .wordmark > span { margin: -0.475rem 0; }
   .wordmark .swaying-earth { left: 46.57%; width: 12.5%; }
 
   /* The sheet fills the map edge to edge (one frame, not two nested ones) and opens all the way up */
@@ -1740,8 +1744,8 @@ li > .more-btn, ol > .more-btn, ul > .more-btn { list-style: none; }
   .rank-btn-text { display: none; }
   .rank-btn-quiz { padding: 0 0.6rem; font-size: 0.78rem; }
 }
-@media (max-width: 379px) { .wordmark img { height: 2.2rem; margin: -0.425rem 0; } }
-@media (max-width: 349px) { .wordmark img { height: 1.75rem; margin: -0.2rem 0; } }
+@media (max-width: 379px) { .wordmark img { height: 2.2rem; } .wordmark > span { margin: -0.425rem 0; } }
+@media (max-width: 349px) { .wordmark img { height: 1.75rem; } .wordmark > span { margin: -0.2rem 0; } }
 /* Narrow tablets: the search gives way so the bar still fits */
 @media (min-width: 701px) and (max-width: 789px) { .search-field { width: 160px; } }
 
@@ -2105,3 +2109,51 @@ button.settings-row:hover { background: rgba(122,90,34,0.1); }
 
 /* Coming back to a view after a refresh: dark until it is drawn, never the map */
 .space-resume { position: absolute; inset: 0; z-index: 4; background: rgb(4,6,13); }
+
+/* ---------- A phone on its side: little height, width to spare. A slim top bar, and the dock stands at the
+   left in two columns, beside the map instead of over it (last in the file, so it wins over the phone rules) ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .topbar { --control: 36px; gap: 0.5rem; padding-block: 0.35rem; }
+  .wordmark img { height: 2.5rem; }
+  .wordmark > span { margin: -0.475rem 0; }
+  .controls { gap: 0.35rem; }
+  .rank-open { padding: 0 0.3rem; }
+  .rank-btn .medal { font-size: 36px; }
+  .rank-btn-text { display: none; }
+
+  .map-frame { padding: 6px; }
+  .app:not(.in-space) .stage:has(.layer-dock) .map-frame { padding-left: 100px; }
+  .layer-dock-area { left: 6px; right: auto; top: 6px; bottom: 6px; align-items: center; }
+  .layer-dock { display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; width: auto; max-height: 100%; overflow-y: auto; padding: 7px; border-radius: 26px; }
+  .layer-dock button { width: 36px; height: 36px; justify-content: center; gap: 0; }
+  .layer-dock .dock-seal { width: 34px; }
+  .layer-dock .cat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .layer-dock button.holds::after { right: 0; }
+  /* The list opens beside the dock; its place is set here, over the one worked out for a dock along the foot */
+  .layer-pop { position: absolute; left: calc(100% + 8px) !important; top: 0; bottom: auto; width: 244px; max-height: 100%; overflow-y: auto; }
+  .layer-pop::after { display: none; }
+  .layer-pop .mode-buttons { max-height: max(120px, calc(100dvh - 150px)); }
+  .mode-key { left: auto; right: 6px; top: auto; bottom: 6px; width: 212px; max-height: calc(100% - 12px); }
+  /* Two layers, each with its switch, need the wider box */
+  .mode-key:has(.compare-bar) { width: 300px; }
+  /* The ledger has little height here: a slimmer head, and the whole of it scrolls, not just what is under the tabs */
+  .panel > .panel-inner { overflow-y: auto; }
+  .panel > .panel-inner > * { flex-shrink: 0; }
+  .panel > .panel-inner > .ledger { flex: 1 0 auto; overflow: visible; }
+  .panel-head { padding-block: 0.3rem; }
+  .flag-frame { max-height: 30px; }
+  .flag-cut { max-height: 34px; }
+  .panel-head h2 { font-size: 1.15rem; }
+  .head-actions { margin-top: 0.35rem; }
+  .tabs { padding-top: 0.35rem; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 701px) {
+  .panel { top: 4px; right: 4px; bottom: 4px; }
+  /* Wide enough for the dock to stay beside an open ledger */
+  .stage:has(> .panel) .layer-dock-area { display: flex; right: auto; }
+  .stage:has(> .panel) .layer-dock { gap: 4px; padding: 7px; }
+  .stage:has(> .panel) .layer-dock button { flex: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  .stage:has(> .panel) .layer-dock-area, .stage:has(> .panel) .mode-key { display: none; }
+}
