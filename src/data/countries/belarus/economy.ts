@@ -102,15 +102,9 @@ export const economy: StatSection[] = [
     companies: [
       {
         name: 'Belaruskali', initials: 'BK', color: '#2f6b5a', sector: 'Potash fertiliser',
-        figure: '20%', figureLabel: 'of world potash supply, 2019', detail: 'State-owned; about 16,000 staff; Soligorsk mines',
-        note: 'Revenue was 4.8 billion Belarusian rubles in 2019, the latest published year. Sanctioned by the US (2021), UK, EU, Canada and Switzerland; the US lifted its potash sanctions in December 2025 in return for prisoner releases.',
+        figure: '€2.1 bn', figureLabel: 'revenue 2019', detail: 'State-owned; about 16,000 staff; Soligorsk mines',
+        note: 'Revenue of 4.8 billion Belarusian rubles, the latest published year, converted at 2.34 rubles per euro. Sanctioned by the US (2021), UK, EU, Canada and Switzerland; the US lifted its potash sanctions in December 2025 in return for prisoner releases.',
         confidence: 'estimate', sourceName: 'Wikipedia', source: { name: 'Wikipedia: Belaruskali', url: 'https://en.wikipedia.org/wiki/Belaruskali' },
-      },
-      {
-        name: 'Belneftekhim', initials: 'BNH', color: '#8c3b2e', sector: 'Oil refining & chemicals',
-        figure: '30%', figureLabel: 'of industrial output', detail: 'State concern: Naftan, Mozyr refinery, Grodno Azot, Belshina',
-        note: 'Wikipedia reports it makes about 30% of industrial output and half of exports. Its Russian crude is refined and re-exported. Sanctioned by the US. No revenue figure was found.',
-        confidence: 'estimate', sourceName: 'Wikipedia', source: WIKI_ECON,
       },
       {
         name: 'BelAZ', initials: 'BZ', color: '#c98b3a', sector: 'Mining dump trucks',
@@ -118,22 +112,10 @@ export const economy: StatSection[] = [
         note: 'Revenue as listed on Wikipedia, which gives no filing; headcount was 9,927 in 2016.',
         confidence: 'estimate', sourceName: 'Wikipedia', source: { name: 'Wikipedia: BelAZ', url: 'https://en.wikipedia.org/wiki/BelAZ' },
       },
-      {
-        name: 'MAZ', initials: 'MAZ', color: '#0f4c81', sector: 'Trucks & buses',
-        figure: 'n/a', figureLabel: 'revenue not published', detail: 'Minsk Automobile Plant, state-owned',
-        note: 'Trucks, buses and trolleybuses; Russia is its main market. No reliable financial figure was found.',
-        confidence: 'estimate', sourceName: 'Wikipedia', source: WIKI_ECON,
-      },
-      {
-        name: 'Grodno Azot', initials: 'GA', color: '#6f7a5a', sector: 'Nitrogen fertiliser',
-        figure: 'n/a', figureLabel: 'revenue not published', detail: 'Hrodna; fertilisers and chemical fibres',
-        note: 'Part of Belneftekhim. Sanctioned by the US (2021). No reliable financial figure was found.',
-        confidence: 'estimate', sourceName: 'Wikipedia', source: WIKI_ECON,
-      },
     ],
     shareTitle: 'Their share of the economy',
     intro:
-      'Belarus keeps a large state sector: the biggest industrial firms are state-owned, and financial results are rarely published, so no revenue ranking exists. The five named here are the best known.',
+      'Belarus keeps a large state sector: the biggest industrial firms are state-owned, and financial results are rarely published, so only those with a revenue figure are listed.',
     bars: [
       {
         title: 'Who makes the business economy', measure: 'by jobs',

@@ -140,8 +140,8 @@ export const economy: StatSection[] = [
     companies: [
       {
         name: 'MOL Group', initials: 'MOL', color: '#e30613', sector: 'Oil, gas & fuel retail',
-        figure: '$28.3 bn', figureLabel: 'revenue, trailing 12 months', detail: 'Budapest-based refiner and fuel retailer across Central Europe; Százhalombatta refinery',
-        note: 'Aggregator figure (currency inferred as US dollars, not confirmed); MOL’s own 2025 profit before tax was $1.3 bn, down 11%. Hungary’s largest company by revenue.',
+        figure: '€25.0 bn', figureLabel: 'revenue, trailing 12 months', detail: 'Budapest-based refiner and fuel retailer across Central Europe; Százhalombatta refinery',
+        note: 'Aggregator revenue of $28.3 bn (currency inferred), converted at $1.13 per euro; MOL’s own 2025 profit before tax was $1.3 bn, down 11%. Hungary’s largest company by revenue.',
         confidence: 'estimate', source: STOCKANALYSIS, sourceName: 'StockAnalysis.com (trailing revenue); MOL Group FY 2025 results for profit',
       },
       {

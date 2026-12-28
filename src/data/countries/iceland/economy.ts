@@ -135,10 +135,10 @@ export const economy: StatSection[] = [
         confidence: 'computed', sourceName: 'Icelandair Group, 2025 results (via Travel Extra)',
       },
       {
-        name: 'Alvotech', initials: 'AV', color: '#009a9a', sector: 'Biosimilar medicines',
-        figure: '€525 m', figureLabel: 'revenue 2025', detail: 'Reykjavík-based maker of biosimilar drugs; listed in Reykjavík and on Nasdaq',
-        note: 'Total revenue $593.2 m (up 20.6%), converted at $1.13 per euro. Adjusted EBITDA $137.1 m; a net profit of $27.9 m after a $231.9 m loss in 2024.',
-        confidence: 'computed', sourceName: 'Alvotech, Q4 and full-year 2025 results (via RTTNews)',
+        name: 'Embla Medical (Össur)', initials: 'EM', color: '#e4002b', sector: 'Prosthetics & bracing',
+        figure: '€822 m', figureLabel: 'sales 2025', detail: 'Maker of bionic prosthetics; listed in Copenhagen and Reykjavík; sells worldwide',
+        note: 'Net sales of $928.7 m, converted at $1.13 per euro.',
+        confidence: 'computed', source: { name: 'Embla Medical, financial statements 2025', url: 'https://media.ossur.com/image/upload/embla-investor-relations/financial-reports/2025/annual-report-2025/financial-statements-2025.pdf' },
       },
       {
         name: 'Landsbankinn', initials: 'LB', color: '#00855a', sector: 'Banking',
@@ -148,15 +148,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'Landsvirkjun', initials: 'LV', color: '#1f4e79', sector: 'Hydro & wind power',
-        figure: '€254 m', figureLabel: 'core profit 2025', detail: 'State-owned national power company; supplies most of the aluminium smelters',
-        note: 'Profit from core operations of about USD 287 million, converted at $1.13 per euro. Revenue was not stated in the sources found; proposed dividend USD 165 m. A profit, not sales, so it is not comparable with the revenue of the others.',
-        confidence: 'computed', sourceName: 'Landsvirkjun, financial statements 2025 (19 Feb 2026)',
+        figure: '€538 m', figureLabel: 'operating revenue 2025', detail: 'State-owned national power company; supplies most of the aluminium smelters',
+        note: 'Operating revenues of $607.5 m, converted at $1.13 per euro.',
+        confidence: 'computed', source: { name: 'Landsvirkjun, financial statements 2025', url: 'https://ml-eu.globenewswire.com/Resource/Download/69764de1-aac7-4657-aa7e-a9742f5a7c76' },
       },
       {
-        name: 'Embla Medical (Össur)', initials: 'EM', color: '#e4002b', sector: 'Prosthetics & bracing',
-        figure: '€227 m', figureLabel: 'sales Q4 2025', detail: 'Maker of bionic prosthetics; listed in Copenhagen and Reykjavík; sells worldwide',
-        note: 'Only quarterly sales were found: $257 m in Q4 2025 at $1.13 per euro. The full-year EBITDA margin was 20% and net profit rose 21%. One quarter, not a full year.',
-        confidence: 'computed', sourceName: 'Embla Medical, interim report Q4 and full year 2025 (via Inderes)',
+        name: 'Alvotech', initials: 'AV', color: '#009a9a', sector: 'Biosimilar medicines',
+        figure: '€525 m', figureLabel: 'revenue 2025', detail: 'Reykjavík-based maker of biosimilar drugs; listed in Reykjavík and on Nasdaq',
+        note: 'Total revenue $593.2 m (up 20.6%), converted at $1.13 per euro. Adjusted EBITDA $137.1 m; a net profit of $27.9 m after a $231.9 m loss in 2024.',
+        confidence: 'computed', sourceName: 'Alvotech, Q4 and full-year 2025 results (via RTTNews)',
       },
     ],
     shareTitle: 'Their share of the economy',
@@ -180,10 +180,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '7.6% of GDP (3 firms)',
+        value: '12% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€1.50 + 0.53 + 0.58 bn) = €2.6 bn in sales or income of Icelandair, Alvotech and Landsbankinn ÷ GDP of €34.1 bn. Landsvirkjun (profit only) and Embla Medical (one quarter) are left out, so the true sum for five firms is higher.',
+        note: '(€1.50 + 0.82 + 0.58 + 0.54 + 0.53 bn) = €3.97 bn in sales or income ÷ GDP of €34.1 bn.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {

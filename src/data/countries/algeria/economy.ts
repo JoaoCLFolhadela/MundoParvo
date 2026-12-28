@@ -52,14 +52,11 @@ shared['CO2 per capita'],
 ] },
 { title: 'Great companies', companies: [
 { name: 'Sonatrach', initials: 'SO', color: '#e07b1f', sector: 'Oil and gas', figure: '€38.7 bn', figureLabel: 'revenue 2025', detail: 'State oil and gas company, the largest firm in the country', note: `Parent company revenue of 5,748 billion dinars. ${FX}`, confidence: 'computed', source: { name: 'Maghreb Emergent: Sonatrach results for 2025', url: 'https://maghrebemergent.news/fr/sonatrach-chiffre-affaires-2025-baisse-12-pourcent/' }, sourceName: 'Maghreb Emergent' },
-{ name: 'Sonelgaz', initials: 'SG', color: '#1f5fa8', sector: 'Electricity and gas', figure: NONE, figureLabel: 'revenue', detail: 'State utility that powers homes and industry', note: 'No recent revenue figure was found.', confidence: 'official', source: { name: 'Wikipedia: Sonelgaz', url: 'https://en.wikipedia.org/wiki/Sonelgaz' }, sourceName: 'Wikipedia: Sonelgaz' },
-{ name: 'Naftal', initials: 'NF', color: '#c9a400', sector: 'Fuel distribution', figure: NONE, figureLabel: 'revenue', detail: 'Sonatrach’s arm that sells fuel across the country', note: 'No recent revenue figure was found.', confidence: 'official', source: { name: 'Wikipedia: Naftal', url: 'https://en.wikipedia.org/wiki/Naftal' }, sourceName: 'Wikipedia: Naftal' },
-{ name: 'Cevital', initials: 'CV', color: '#2f7a4d', sector: 'Food and industry', figure: NONE, figureLabel: 'revenue', detail: 'The best-known private group, from sugar and oil to glass', note: 'No recent audited revenue figure was found.', confidence: 'official', source: { name: 'Wikipedia: Cevital', url: 'https://en.wikipedia.org/wiki/Cevital' }, sourceName: 'Wikipedia: Cevital' },
-{ name: 'Djezzy', initials: 'DJ', color: '#b23a2e', sector: 'Mobile telephony', figure: NONE, figureLabel: 'revenue', detail: 'One of the three mobile networks', note: 'No recent revenue figure was found.', confidence: 'official', source: { name: 'Wikipedia: Djezzy', url: 'https://en.wikipedia.org/wiki/Djezzy' }, sourceName: 'Wikipedia: Djezzy' },
+{ name: 'Djezzy', initials: 'DJ', color: '#b23a2e', sector: 'Mobile telephony', figure: '€772 m', figureLabel: 'revenue 2024', detail: 'One of the three mobile networks', note: 'Revenue of 112.17 billion dinars. Converted at 145.3 dinars per euro, the 2024 average.', confidence: 'computed', source: { name: 'Algérie Eco: Djezzy results 2024', url: 'https://algerie-eco.com/2025/02/16/djezzy-publie-ses-resultats-pour-2024/' } },
 ], shareTitle: 'Their share of the economy', intro: 'Big state companies lead the economy, above all in energy. Few publish accounts that can be compared.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: NONE, note: 'Only Sonatrach has a recent published revenue.', confidence: 'official' },
+{ label: 'Top 5 firms', value: NONE, note: 'Revenue figures were found for only two large firms.', confidence: 'official' },
 { label: 'Large firms', value: NONE, note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
 ] },
 ];

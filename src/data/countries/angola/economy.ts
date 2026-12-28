@@ -4,7 +4,6 @@ import { shared, sharedCharts } from './shared';
 const FX = 'Converted at 1,030.5 kwanzas per euro, the 2025 average used across this atlas.';
 const WB_GVA: Source = { name: 'World Bank: value added by sector', url: 'https://data.worldbank.org/indicator/NV.IND.TOTL.ZS?locations=AO' };
 const RATING: Source = { name: 'Ver Angola: S&P keeps Angola at B−', url: 'https://www.verangola.net/va/en/082026/Economy/49861/SP-maintains-Angola\'s-rating-at-B--with-a-stable-outlook.htm' };
-const BANKS: Source = { name: 'Expansão: BAI and BFA profits in 2025', url: 'https://www.expansao.co.ao/economia/detalhe/lucros-de-bai-e-bfa-em-2025-disparam-49-para-5324-mil-milhoes-kz-69650.html' };
 
 const firm = (c: Omit<Company, 'sourceName'> & { sourceName: string }) => c;
 
@@ -55,14 +54,13 @@ shared['CO2 per capita'],
 ] },
 { title: 'Great companies', companies: [
 firm({ name: 'Sonangol', initials: 'SN', color: '#b23a2e', sector: 'Oil and gas', figure: '€8.1 bn', figureLabel: 'revenue 2025', detail: 'The state oil group', note: 'Preliminary revenue of 9.1 billion US dollars, down 13% as crude prices fell. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'Forbes África Lusófona', url: 'https://forbesafricalusofona.com/pressao-sobre-o-preco-do-crude-trava-lucros-da-sonangol-em-ano-de-50-o-aniversario/' }, sourceName: 'Forbes África Lusófona' }),
-firm({ name: 'TAAG', initials: 'TA', color: '#c98b3a', sector: 'Airline', figure: '€387 M', figureLabel: 'revenue 2025', detail: 'The national airline', note: 'Billing of 437 million US dollars, from its annual report. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'Expansão: TAAG results', url: 'https://expansao.co.ao/empresas/detalhe/taag-factura-437-milhoes-usd-mas-tem-738-milhoes-em-contas-por-pagar-74077.html' }, sourceName: 'Expansão' }),
-firm({ name: 'Banco Angolano de Investimentos', initials: 'BAI', color: '#1f4e8c', sector: 'Banking', figure: '€293 M', figureLabel: 'net profit 2025', detail: 'The largest private bank', note: `Profit of 302.4 billion kwanzas, worked out by Expansão from the bank's December accounts. ${FX}`, confidence: 'estimate', source: BANKS, sourceName: 'Expansão' }),
-firm({ name: 'Banco de Fomento Angola', initials: 'BFA', color: '#2f6b5a', sector: 'Banking', figure: '€223 M', figureLabel: 'net profit 2025', detail: 'A big retail bank, listed in Luanda', note: `Profit of 230.1 billion kwanzas, worked out by Expansão from the bank's December accounts. ${FX}`, confidence: 'estimate', source: BANKS, sourceName: 'Expansão' }),
-firm({ name: 'Unitel', initials: 'UN', color: '#e86e25', sector: 'Telecoms', figure: '€154 M', figureLabel: 'net profit 2025', detail: 'The largest mobile network', note: `Profit of 158.4 billion kwanzas. Shares were first sold on the Luanda exchange in 2026. ${FX}`, confidence: 'computed', source: { name: 'Forbes África Lusófona: Unitel results', url: 'https://forbesafricalusofona.com/unitel-regista-lucro-de-149-milhoes-de-euros-em-2025/' }, sourceName: 'Forbes África Lusófona' }),
-], shareTitle: 'Their share of the economy', intro: 'Well-known large firms. Only some publish sales figures, so the others are shown by profit.', bars: [
+firm({ name: 'Banco Angolano de Investimentos', initials: 'BAI', color: '#1f4e8c', sector: 'Banking', figure: '€545 m', figureLabel: 'banking income 2025', detail: 'The largest private bank', note: `Banking income of 561.3 billion kwanzas. ${FX}`, confidence: 'computed', source: { name: 'Eaglestone: Angolan banks’ results 2025', url: 'https://www.eaglestone.eu/xms/files/Angolan_Banks_Results_2025_PT.pdf' }, sourceName: 'Eaglestone' }),
+firm({ name: 'Banco de Fomento Angola', initials: 'BFA', color: '#2f6b5a', sector: 'Banking', figure: '€424 m', figureLabel: 'banking income 2025', detail: 'A big retail bank, listed in Luanda', note: `Banking income of 437.4 billion kwanzas. ${FX}`, confidence: 'computed', source: { name: 'Eaglestone: Angolan banks’ results 2025', url: 'https://www.eaglestone.eu/xms/files/Angolan_Banks_Results_2025_PT.pdf' }, sourceName: 'Eaglestone' }),
+firm({ name: 'TAAG', initials: 'TA', color: '#c98b3a', sector: 'Airline', figure: '€387 m', figureLabel: 'revenue 2025', detail: 'The national airline', note: 'Billing of 437 million US dollars, from its annual report. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'Expansão: TAAG results', url: 'https://expansao.co.ao/empresas/detalhe/taag-factura-437-milhoes-usd-mas-tem-738-milhoes-em-contas-por-pagar-74077.html' }, sourceName: 'Expansão' }),
+], shareTitle: 'Their share of the economy', intro: 'Large firms that publish their revenue.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Sales figures for five firms were not found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenue figures were found for only four large firms.', confidence: 'official' },
 { label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
 ] },
 ];

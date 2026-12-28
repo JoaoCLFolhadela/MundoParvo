@@ -1,13 +1,8 @@
-import type { StatSection, Source, Company } from '../../types';
+import type { StatSection, Source } from '../../types';
 import { shared, sharedCharts } from './shared';
 
 const FX = 'Converted at about 3.4 million rials per euro, from the open-market rate of late November 2026. Official rates value the rial far higher.';
 const OWID: Source = { name: 'Our World in Data energy dataset (Ember, Energy Institute)', url: 'https://github.com/owid/energy-data' };
-
-const firm = (name: string, initials: string, color: string, sector: string, detail: string, page: string): Company => ({
-  name, initials, color, sector, detail, figure: 'No figure', figureLabel: 'revenue', note: 'No revenue figure that can be fairly converted was found.', confidence: 'official',
-  source: { name: `Wikipedia: ${name}`, url: `https://en.wikipedia.org/wiki/${page}` }, sourceName: `Wikipedia: ${name}`,
-});
 
 export const economy: StatSection[] = [
 { title: 'Treasury', stats: [
@@ -54,13 +49,7 @@ shared['CO2 per capita'],
 ], bars: [
 { ...sharedCharts['Where power comes from'], note: 'Share of electricity generated, by source.' },
 ] },
-{ title: 'Great companies', companies: [
-firm('National Iranian Oil Company', 'NI', '#3b3b3b', 'Oil and gas', 'State company that owns and pumps the country’s oil', 'National_Iranian_Oil_Company'),
-firm('Persian Gulf Petrochemical Industries', 'PG', '#1f4e8c', 'Petrochemicals', 'Large holding company of chemical plants', 'Persian_Gulf_Petrochemical_Industries'),
-firm('Mobarakeh Steel Company', 'MS', '#8c3b2e', 'Steel', 'Large steelworks near Isfahan', 'Mobarakeh_Steel_Company'),
-firm('Iran Khodro', 'IK', '#1f7a4d', 'Cars', 'The largest carmaker, based near Tehran', 'Iran_Khodro'),
-firm('SAIPA', 'SP', '#c9741f', 'Cars', 'The second big carmaker', 'SAIPA'),
-], shareTitle: 'Their share of the economy', intro: 'Well-known big firms, in no ranked order. Foundations and firms tied to the Revolutionary Guards also hold much of the economy and publish little.', bars: [
+{ title: 'Great companies', companies: [], bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: 'No comparable figure', note: 'Comparable revenue figures were not found, and the many exchange rates would distort them.', confidence: 'official' },

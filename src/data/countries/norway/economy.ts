@@ -144,15 +144,15 @@ export const economy: StatSection[] = [
       },
       {
         name: 'DNB', initials: 'DNB', color: '#00343e', sector: 'Banking',
-        figure: '€4.5 bn', figureLabel: 'pre-tax operating profit 2025', detail: 'Norway’s largest bank; NOK 53.4 bn operating profit before tax',
-        note: `A bank reports income, not sales, so only profit is shown and it is not comparable with the industrial firms. NOK 53.4 bn ${NOK}. The state owns about a third.`,
-        confidence: 'computed', sourceName: 'DNB Q4 2025 report (Feb 2026)',
+        figure: '€7.7 bn', figureLabel: 'total income 2025', detail: 'Norway’s largest bank',
+        note: `A bank’s revenue is its total income: NOK 90.6 bn ${NOK}. The state owns about a third.`,
+        confidence: 'computed', source: { name: 'DNB Group annual report 2025', url: 'https://content.dnb.no/docs/9728317/annual-report-2025-dnb-group.pdf' },
       },
       {
         name: 'Telenor', initials: 'T', color: '#009ad8', sector: 'Telecoms',
-        figure: '€2.9 bn', figureLabel: 'adjusted EBITDA 2025', detail: 'Mobile networks in Norway, Sweden, Denmark, Finland and Bangladesh (Grameenphone)',
-        note: `Adjusted EBITDA NOK 34.5 bn ${NOK}; free cash flow before M&A NOK 12.9 bn. Group revenue for the full year was not retrieved, so profit is shown instead; the state owns over half.`,
-        confidence: 'computed', sourceName: 'Telenor Q4 and full-year 2025 report (Feb 2026)',
+        figure: '€6.5 bn', figureLabel: 'revenue 2025', detail: 'Mobile networks in Norway, Sweden, Denmark, Finland and Bangladesh (Grameenphone)',
+        note: `Group revenue NOK 76.5 bn ${NOK}; the state owns over half.`,
+        confidence: 'computed', source: { name: 'Telenor Q4 and full-year 2025 report', url: 'https://www.telenor.com/binaries/investors/reports-and-information/quarterly/2025/Report-Q4-and-Full-Year-2025.pdf' },
       },
     ],
     shareTitle: 'Their share of the economy',
@@ -176,10 +176,10 @@ export const economy: StatSection[] = [
     stats: [
       {
         label: 'Top 5 firms',
-        value: '27% of GDP',
+        value: '30% of GDP',
         year: '2025',
         confidence: 'computed',
-        note: '(€94.2 + 17.7 + 13.9 bn) = €125.8 bn of 2025 sales of the three sales-reporting firms (Equinor, Hydro, Yara) ÷ GDP of €470 bn. DNB and Telenor report profit, not sales, so they are left out of the sum. Much is earned abroad.',
+        note: '(€94.2 + 17.7 + 13.9 + 7.7 + 6.5 bn) = €140 bn of 2025 revenue and bank income ÷ GDP of €470 bn. Much is earned abroad.',
         source: { name: 'Company results for 2025 (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' },
       },
       {

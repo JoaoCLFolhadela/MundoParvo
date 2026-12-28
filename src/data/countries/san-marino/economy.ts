@@ -106,11 +106,6 @@ export const economy: StatSection[] = [
         note: 'Group accounts. Net profit was €6.7 m and total assets €1.18 bn.',
         confidence: 'official', source: { name: 'BAC consolidated accounts 2025', url: 'https://www.bac.sm/wp-content/uploads/2026/08/ENG_BilancioConsolidato_2025_BAC.pdf' },
       },
-      {
-        name: 'Banca di San Marino', initials: 'BSM', color: '#4f4a7a', sector: 'Banking',
-        figure: '€1.8 m', figureLabel: 'net profit 2024', detail: 'Controlled by the Cassa di Faetano foundation',
-        confidence: 'estimate', source: { name: 'Milano Finanza, Banca di San Marino (7 Jan 2026)', url: 'https://www.milanofinanza.it/news/banca-di-san-marino-e-ancora-in-vendita-202601072127209550' },
-      },
     ],
     shareTitle: 'Their share of the economy',
     intro: 'These are well-known firms, not an official top five: San Marino publishes no ranking by size.',
