@@ -118,7 +118,7 @@ export const economy: StatSection[] = [
       'Belarus keeps a large state sector: the biggest industrial firms are state-owned, and financial results are rarely published, so only those with a revenue figure are listed.',
     bars: [
       {
-        title: 'Who makes the business economy',
+        title: 'Who makes the business economy', measure: 'by jobs',
         year: '2024',
         confidence: 'estimate',
         source: WIKI_ECON,
