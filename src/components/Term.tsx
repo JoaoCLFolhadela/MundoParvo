@@ -6,7 +6,7 @@ import { useAnchoredPop } from '../hooks/useAnchoredPop';
  * A stat's name that says what it means on hover (desktop) or tap (phone). Without a definition it is
  * the plain name. `hoverOnly` is for a name inside a button: a press is left to the button.
  */
-export function Term({ text, hoverOnly, className = '', children }: { text?: string; hoverOnly?: boolean; className?: string; children: ReactNode }) {
+export function Term({ text, hoverOnly, className = '', children }: { text?: ReactNode; hoverOnly?: boolean; className?: string; children: ReactNode }) {
   const { open, anchor, card, show, hover, leave, toggle } = useAnchoredPop(250);
   const touch = useRef(false);
   if (!text) return <span className={className || undefined}>{children}</span>;

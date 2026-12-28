@@ -6,6 +6,7 @@ import { Quiz } from './Quiz';
 import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
 import { Sapientia } from './Sapientia';
+import { Term } from './Term';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
@@ -49,17 +50,16 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badg
     pressed.current?.focus();
   }, []);
   const of = (c: { have: number; of: number }) => `${c.have} of ${c.of}`;
-  const each = (n: number | string) => `+${n} each`;
   const { space } = done;
   // Only what has a full count. Pins, trivia and the one-off finds have their badges
-  const earn: [label: string, have: string, gain: string][] = [
-    ['Countries explored', of({ have: done.explored, of: done.countries.of }), each(POINTS.country + TABS_PER_COUNTRY * POINTS.tab)],
-    ['Maps and layers', of(done.layers), each(POINTS.layer)],
-    ['Views of space', of(space.views), each(POINTS.view)],
-    ['Planets and moons', of(space.worlds), each(POINTS.world)],
-    ['Space discoveries', of(space.things), each(POINTS.thing)],
-    ['Space ledger tabs', of(space.tabs), each(POINTS.tab)],
-    ['ISS modules', of(space.modules), each(POINTS.module)],
+  const earn: [label: string, have: string, gain: number][] = [
+    ['Countries explored', of({ have: done.explored, of: done.countries.of }), POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
+    ['Maps and layers', of(done.layers), POINTS.layer],
+    ['Views of space', of(space.views), POINTS.view],
+    ['Planets and moons', of(space.worlds), POINTS.world],
+    ['Space discoveries', of(space.things), POINTS.thing],
+    ['Space ledger tabs', of(space.tabs), POINTS.tab],
+    ['ISS modules', of(space.modules), POINTS.module],
   ];
 
   return (
@@ -100,9 +100,8 @@ export function RankWindow({ start, onClose }: { start: 'ranks' | 'quiz' | 'badg
                 <dl className="rank-earn">
                   {earn.map(([label, have, gain]) => (
                     <div key={label}>
-                      <dt>{label}</dt>
+                      <dt><Term text={<span>+{gain} <Sapientia /> each</span>}>{label}</Term></dt>
                       <dd>{have}</dd>
-                      <dd>{gain}</dd>
                     </div>
                   ))}
                 </dl>
