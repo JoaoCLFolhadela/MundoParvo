@@ -32,7 +32,7 @@ dishes: [
 drinks: [
 { name: 'Tereré', kind: 'Cold infusion', detail: 'Yerba mate steeped in iced water with herbs, shared from one cup.', image: terere, imageCredit: 'Genialnico, CC BY-SA 4.0' },
 { name: 'Mosto', kind: 'Soft drink', detail: 'Fresh sugarcane juice, sold ice cold by the roadside.', image: mosto, imageCredit: 'Food Trails, CC BY-SA 2.0' },
-{ name: 'Caña', kind: 'Spirit', image: cana, imageCredit: '', detail: 'A sugarcane spirit aged in wooden casks.' },
+{ name: 'Caña', kind: 'Spirit', image: cana, frame: 'drawn', imageCredit: '', detail: 'A sugarcane spirit aged in wooden casks.' },
 ],
 },
 music: [

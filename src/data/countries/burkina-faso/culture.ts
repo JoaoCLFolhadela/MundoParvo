@@ -26,9 +26,9 @@ dishes: [
 { course: 'dessert', name: "Dèguè", detail: "Little grains of millet in sweetened soured milk, served cold.", image: degue, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Zoom-koom", kind: "Soft drink", image: zoomKoom, imageCredit: '', detail: "Millet flour and water with ginger and tamarind, offered to guests." },
-{ name: "Dolo", kind: "Beer", image: dolo, imageCredit: '', detail: "A cloudy sorghum beer, brewed mostly by women and drunk from calabashes." },
-{ name: "Bissap", kind: "Soft drink", image: bissap, imageCredit: '', detail: "A deep red drink of hibiscus flowers, served cold and sweet." },
+{ name: "Zoom-koom", kind: "Soft drink", image: zoomKoom, frame: 'drawn', imageCredit: '', detail: "Millet flour and water with ginger and tamarind, offered to guests." },
+{ name: "Dolo", kind: "Beer", image: dolo, frame: 'drawn', imageCredit: '', detail: "A cloudy sorghum beer, brewed mostly by women and drunk from calabashes." },
+{ name: "Bissap", kind: "Soft drink", image: bissap, frame: 'drawn', imageCredit: '', detail: "A deep red drink of hibiscus flowers, served cold and sweet." },
 ],
 },
 music: [{"name": "Balafon music", "detail": "Wooden xylophones over gourds, central to the south-west."}, {"name": "Mossi court drums", "detail": "Drummers recite royal history with calabash and talking drums."}, {"name": "Warba", "detail": "A fast Mossi dance with rolling hips and sharp rhythm."}, {"name": "Djembe ensembles", "detail": "Hand drums and percussion, carried abroad by groups such as Farafina."}, {"name": "Liwaga", "detail": "A Mossi dance style taken up in modern pop."}, {"name": "Burkinabè rap", "detail": "Outspoken hip hop that has often voiced political protest."}],

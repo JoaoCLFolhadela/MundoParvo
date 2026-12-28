@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Sholeh zard', detail: 'Saffron rice pudding with rose water, patterned with cinnamon.', image: sholezard, imageCredit: 'Rye-96, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Chai', kind: 'Hot drink', image: chai, imageCredit: '', detail: 'Black tea in small glasses, often sipped with a sugar cube held in the mouth.' },
+{ name: 'Chai', kind: 'Hot drink', image: chai, frame: 'drawn', imageCredit: '', detail: 'Black tea in small glasses, often sipped with a sugar cube held in the mouth.' },
 { name: 'Doogh', kind: 'Soft drink', detail: 'A salty yoghurt drink with dried mint.', image: doogh, imageCredit: 'E4024, CC BY-SA 4.0' },
 { name: 'Sekanjabin', kind: 'Soft drink', detail: 'A mint and vinegar syrup served cold, often with grated cucumber.', image: sekanjabin, imageCredit: 'Rye-96, CC BY-SA 4.0' },
 ],

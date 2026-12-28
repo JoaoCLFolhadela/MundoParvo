@@ -30,7 +30,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Grogue', kind: 'Spirit', detail: 'A strong rum pressed and distilled from sugarcane, above all on Santo Antão.', image: grogue },
-{ name: 'Ponche', kind: 'Liqueur', image: ponche, imageCredit: '', detail: 'Grogue sweetened with molasses or condensed milk.' },
+{ name: 'Ponche', kind: 'Liqueur', image: ponche, frame: 'drawn', imageCredit: '', detail: 'Grogue sweetened with molasses or condensed milk.' },
 { name: 'Strela', kind: 'Beer', detail: 'The best-known beer brewed on the islands.', image: strela, imageCredit: 'Adriao, Public domain' },
 ],
 },

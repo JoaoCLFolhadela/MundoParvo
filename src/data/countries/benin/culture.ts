@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Yovo doko', detail: 'Small round sweet fritters sold by the roadside.', image: yovodoko, imageCredit: 'Afrolems ; cropped by Off-shell, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Sodabi', kind: 'Spirit', image: sodabi, imageCredit: '', detail: 'Clear, strong liquor distilled from palm wine.' },
+{ name: 'Sodabi', kind: 'Spirit', image: sodabi, frame: 'drawn', imageCredit: '', detail: 'Clear, strong liquor distilled from palm wine.' },
 { name: 'Bissap', kind: 'Cold drink', detail: 'Deep red hibiscus flowers steeped and sweetened.', image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
 { name: 'Tchoukoutou', kind: 'Beer', detail: 'Cloudy sorghum beer of the north, served in calabashes.', image: tchouk, imageCredit: 'Jwbtravel, Public domain' },
 ],

@@ -29,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Mint tea', kind: 'Hot drink', detail: 'Green tea with fresh mint and plenty of sugar, poured from a height.', image: minttea, imageCredit: 'Munfarid1, CC BY-SA 4.0' },
-{ name: 'Nous-nous', kind: 'Coffee', image: nousNous, imageCredit: '', detail: 'A glass of half coffee, half milk, a café staple.' },
+{ name: 'Nous-nous', kind: 'Coffee', image: nousNous, frame: 'drawn', imageCredit: '', detail: 'A glass of half coffee, half milk, a café staple.' },
 { name: 'Orange juice', kind: 'Soft drink', detail: 'Squeezed to order at stalls such as those on Jemaa el-Fnaa.', image: orangejuice, imageCredit: 'rawpixel.com, CC0' },
 ],
 },

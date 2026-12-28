@@ -20,7 +20,7 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 ], drinks: [
 { name: 'Singani', kind: 'Spirit', detail: 'A clear grape brandy from high southern valleys, the national spirit.', image: singani, imageCredit: 'DGFritz, CC BY-SA 3.0' },
 { name: 'Chicha', kind: 'Maize beer', detail: 'A fermented maize drink, much loved in Cochabamba.', image: chicha, imageCredit: 'simenon simenon, CC BY-SA 2.0' },
-{ name: 'Api', kind: 'Hot drink', detail: 'A thick, spiced purple maize drink, often taken with fried pastry.', image: api, imageCredit: '' },
+{ name: 'Api', kind: 'Hot drink', detail: 'A thick, spiced purple maize drink, often taken with fried pastry.', image: api, frame: 'drawn', imageCredit: '' },
 ] }, music: [
 { name: 'Andean folk', detail: 'Panpipes, quena flutes and the small charango.' },
 { name: 'Morenada', detail: 'A slow, heavy dance music of the great festivals.' },

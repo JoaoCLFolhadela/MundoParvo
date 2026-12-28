@@ -30,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Palm wine', kind: 'Wine', detail: 'Sap tapped from palm trees, which starts to ferment within hours.', image: palmwine, imageCredit: 'Umasoyee, CC BY 4.0' },
 { name: 'Zobo', kind: 'Soft drink', detail: 'A deep red drink of hibiscus, often with ginger.', image: zobo, imageCredit: 'Noahalorwu, CC BY-SA 4.0' },
-{ name: 'Kunu', kind: 'Soft drink', image: kunu, imageCredit: '', detail: 'A milky millet or sorghum drink from the north.' },
+{ name: 'Kunu', kind: 'Soft drink', image: kunu, frame: 'drawn', imageCredit: '', detail: 'A milky millet or sorghum drink from the north.' },
 ],
 },
 music: [

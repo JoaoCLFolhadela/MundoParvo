@@ -29,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Tusker', kind: 'Beer', detail: 'The best-known Kenyan lager, with an elephant on the label.', image: tusker, imageCredit: 'Thisisjustmynewusername, CC BY-SA 4.0' },
-{ name: 'Dawa', kind: 'Cocktail', image: dawa, imageCredit: '', detail: 'Vodka, lime and honey; the name means medicine in Swahili.' },
+{ name: 'Dawa', kind: 'Cocktail', image: dawa, frame: 'drawn', imageCredit: '', detail: 'Vodka, lime and honey; the name means medicine in Swahili.' },
 { name: 'Chai', kind: 'Hot drink', detail: 'Strong tea boiled with milk and sugar, drunk all day.', image: chai, imageCredit: 'Kaethe17, CC BY 4.0' },
 ],
 },

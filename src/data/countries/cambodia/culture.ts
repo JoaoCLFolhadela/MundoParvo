@@ -30,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Sugarcane juice', kind: 'Juice', detail: 'Pressed at street carts, often with a little citrus.', image: sugarcane, imageCredit: 'Mx. Granger, CC0' },
 { name: 'Palm juice', kind: 'Palm drink', detail: 'Sweet sap of the sugar palm, drunk fresh or left to ferment.', image: palm, imageCredit: 'Dhruvarahjs at ml.wikipedia, CC BY 3.0' },
-{ name: 'Iced coffee', kind: 'Coffee', image: icedCoffee, imageCredit: '', detail: 'Strong dark coffee over ice with sweetened condensed milk.' },
+{ name: 'Iced coffee', kind: 'Coffee', image: icedCoffee, frame: 'drawn', imageCredit: '', detail: 'Strong dark coffee over ice with sweetened condensed milk.' },
 ],
 },
 music: [

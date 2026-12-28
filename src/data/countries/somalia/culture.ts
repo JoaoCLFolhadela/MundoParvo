@@ -26,7 +26,7 @@ dishes: [
 { course: "dessert", name: "Xalwo", detail: "A dense sweet of sugar, starch, oil and cardamom, served at feasts.", image: xalwo, imageCredit: '' },
 ],
 drinks: [
-{ name: "Shaah", kind: "Hot drink", image: shaah, imageCredit: '', detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk." },
+{ name: "Shaah", kind: "Hot drink", image: shaah, frame: 'drawn', imageCredit: '', detail: "Sweet tea with cardamom, cinnamon and cloves, often with milk." },
 { name: "Qaxwo", kind: "Hot drink", detail: "Spiced coffee, offered to guests.", image: qaxwo, imageCredit: 'Canbel, CC BY-SA 4.0' },
 { name: "Camel milk", kind: "Milk drink", detail: "The herder’s staple, drunk fresh or soured.", image: camelmilk, imageCredit: 'krebsmaus07 from Flickr, CC BY 2.0' },
 ],

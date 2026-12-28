@@ -18,9 +18,9 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { course: 'main', name: 'Matapa', detail: 'Pounded cassava leaves stewed with ground peanuts and coconut milk, often with prawns or crab.', image: matapa, imageCredit: 'PrestigiousSwazi, CC BY-SA 4.0' },
 { course: 'dessert', name: 'Bolo polana', detail: 'A rich cake of cashew nuts and mashed potato, named after a district of Maputo.', image: bolopolana, imageCredit: '' },
 ], drinks: [
-{ name: '2M', kind: 'Beer', image: img2m, imageCredit: '', detail: 'A popular lager brewed in Maputo.' },
-{ name: 'Tipo Tinto', kind: 'Spirit', image: tipoTinto, imageCredit: '', detail: 'A local dark rum.' },
-{ name: 'Maheu', kind: 'Soft drink', image: maheu, imageCredit: '', detail: 'A thick, mildly sour drink made from maize meal.' },
+{ name: '2M', kind: 'Beer', image: img2m, frame: 'drawn', imageCredit: '', detail: 'A popular lager brewed in Maputo.' },
+{ name: 'Tipo Tinto', kind: 'Spirit', image: tipoTinto, frame: 'drawn', imageCredit: '', detail: 'A local dark rum.' },
+{ name: 'Maheu', kind: 'Soft drink', image: maheu, frame: 'drawn', imageCredit: '', detail: 'A thick, mildly sour drink made from maize meal.' },
 ] }, music: [
 { name: 'Marrabenta', detail: 'The lively guitar dance music of Maputo and the south.' },
 { name: 'Timbila', detail: 'Chopi orchestras of wooden xylophones, on UNESCO’s list of intangible heritage.' },

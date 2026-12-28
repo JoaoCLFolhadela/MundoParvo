@@ -29,9 +29,9 @@ dishes: [
 { course: 'dessert', name: "Thiakry", detail: "Millet grains stirred into sweetened curdled milk.", image: thiakry, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Bissap", kind: "Juice", detail: "A deep red drink of hibiscus flowers, served cold.", image: bissap, imageCredit: '' },
-{ name: "Bouye", kind: "Juice", detail: "A creamy drink made from the fruit of the baobab.", image: bouye, imageCredit: '' },
-{ name: "Ataya", kind: "Tea", detail: "Strong sweet green tea, poured high and shared in three rounds.", image: ataya, imageCredit: '' },
+{ name: "Bissap", kind: "Juice", detail: "A deep red drink of hibiscus flowers, served cold.", image: bissap, frame: 'drawn', imageCredit: '' },
+{ name: "Bouye", kind: "Juice", detail: "A creamy drink made from the fruit of the baobab.", image: bouye, frame: 'drawn', imageCredit: '' },
+{ name: "Ataya", kind: "Tea", detail: "Strong sweet green tea, poured high and shared in three rounds.", image: ataya, frame: 'drawn', imageCredit: '' },
 ],
 },
 music: [

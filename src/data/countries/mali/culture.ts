@@ -27,8 +27,8 @@ dishes: [
 ],
 drinks: [
 { name: "Dabileni", kind: "Soft drink", detail: "A cold red drink of hibiscus flowers, sweetened and often minted.", image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
-{ name: "Ginger juice", kind: "Soft drink", image: gingerJuice, imageCredit: '', detail: "Fresh ginger with sugar and lemon, sharp and fiery." },
-{ name: "Attaya", kind: "Hot drink", image: attaya, imageCredit: '', detail: "Strong sweet green tea, brewed in three slow rounds among friends." },
+{ name: "Ginger juice", kind: "Soft drink", image: gingerJuice, frame: 'drawn', imageCredit: '', detail: "Fresh ginger with sugar and lemon, sharp and fiery." },
+{ name: "Attaya", kind: "Hot drink", image: attaya, frame: 'drawn', imageCredit: '', detail: "Strong sweet green tea, brewed in three slow rounds among friends." },
 ],
 },
 music: [{"name": "Griot song", "detail": "Hereditary singers and praise-keepers who carry history in music."}, {"name": "Kora", "detail": "A 21-string harp-lute; Toumani Diabaté made it widely known."}, {"name": "Desert blues", "detail": "Guitar music of the north, linked to Ali Farka Touré and to Tinariwen."}, {"name": "Wassoulou", "detail": "Women-led songs of the south, with Oumou Sangaré as its star."}, {"name": "Ngoni", "detail": "A small plucked lute, an ancestor of the banjo."}, {"name": "Balafon", "detail": "A wooden xylophone with gourd resonators."}, {"name": "Afro-pop", "detail": "Salif Keita took Mandé singing to world stages."}],

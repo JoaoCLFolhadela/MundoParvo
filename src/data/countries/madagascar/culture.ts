@@ -29,9 +29,9 @@ dishes: [
 { course: 'dessert', name: 'Koba', detail: 'Ground peanuts, sugar and rice flour wrapped in banana leaves, boiled for many hours and sliced.', image: koba, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Ranon’ampango', kind: 'Hot drink', image: ranonampango, imageCredit: '', detail: 'Water boiled with the toasted rice left at the bottom of the pot.' },
+{ name: 'Ranon’ampango', kind: 'Hot drink', image: ranonampango, frame: 'drawn', imageCredit: '', detail: 'Water boiled with the toasted rice left at the bottom of the pot.' },
 { name: 'Three Horses Beer', kind: 'Beer', detail: 'The local pale lager, found everywhere.', image: thb, imageCredit: 'Diorit at German Wikipedia, Public domain' },
-{ name: 'Rhum arrangé', kind: 'Spirit', image: rhumArrange, imageCredit: '', detail: 'Rum steeped with fruit and spices such as vanilla.' },
+{ name: 'Rhum arrangé', kind: 'Spirit', image: rhumArrange, frame: 'drawn', imageCredit: '', detail: 'Rum steeped with fruit and spices such as vanilla.' },
 ],
 },
 music: [

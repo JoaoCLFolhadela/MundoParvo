@@ -28,9 +28,9 @@ dishes: [
 { course: 'dessert', name: 'Thiakry', detail: 'Steamed millet grains folded into sweetened sour milk or yoghurt.', image: thiakry, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Ginger juice', kind: 'Soft drink', image: gingerJuice, imageCredit: '', detail: 'Fiery pressed ginger, sweetened and served cold.' },
+{ name: 'Ginger juice', kind: 'Soft drink', image: gingerJuice, frame: 'drawn', imageCredit: '', detail: 'Fiery pressed ginger, sweetened and served cold.' },
 { name: 'Bissap', kind: 'Soft drink', detail: 'A deep red drink of hibiscus flowers.', image: bissap, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
-{ name: 'Attaya', kind: 'Hot drink', image: attaya, imageCredit: '', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.' },
+{ name: 'Attaya', kind: 'Hot drink', image: attaya, frame: 'drawn', imageCredit: '', detail: 'Strong sweet green tea, brewed slowly in rounds among friends.' },
 ],
 },
 music: [

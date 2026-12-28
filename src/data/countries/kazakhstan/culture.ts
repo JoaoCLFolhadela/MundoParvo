@@ -28,7 +28,7 @@ dishes: [
 drinks: [
 { name: "Kumys", kind: "Fermented milk", detail: "Sour, faintly fizzy mare’s milk.", image: kumys, imageCredit: 'A.Savin, CC BY-SA 3.0' },
 { name: "Shubat", kind: "Fermented milk", detail: "Thick, tangy camel’s milk.", image: shubat, imageCredit: 'Upyernoz on Flickr, CC BY 2.0' },
-{ name: "Milk tea", kind: "Hot drink", image: milkTea, imageCredit: '', detail: "Strong tea with milk, poured a little at a time into wide bowls." },
+{ name: "Milk tea", kind: "Hot drink", image: milkTea, frame: 'drawn', imageCredit: '', detail: "Strong tea with milk, poured a little at a time into wide bowls." },
 ],
 },
 music: [

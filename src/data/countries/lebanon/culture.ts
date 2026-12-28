@@ -29,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: 'Preacher lad, CC BY-SA 4.0' },
-{ name: 'Lebanese wine', kind: 'Wine', image: lebaneseWine, imageCredit: '', detail: 'Reds and whites, many from the Bekaa Valley.' },
+{ name: 'Lebanese wine', kind: 'Wine', image: lebaneseWine, frame: 'drawn', imageCredit: '', detail: 'Reds and whites, many from the Bekaa Valley.' },
 { name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: 'Adam Jung, CC BY 2.0' },
 ],
 },

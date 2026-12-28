@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Gata', detail: 'A sweet, buttery pastry with a crumbly filling, often stamped with patterns.', image: gata, imageCredit: 'Rita Willaert from 9890 Gavere, Belgium, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Armenian brandy', kind: 'Spirit', image: armenianBrandy, imageCredit: '', detail: 'Grape brandy aged in oak, the country’s most famous drink.' },
+{ name: 'Armenian brandy', kind: 'Spirit', image: armenianBrandy, frame: 'drawn', imageCredit: '', detail: 'Grape brandy aged in oak, the country’s most famous drink.' },
 { name: 'Areni wine', kind: 'Wine', detail: 'Red wine from the Areni grape of the Vayots Dzor hills.', image: wine, imageCredit: 'Unknown author, Public domain' },
 { name: 'Tan', kind: 'Soft drink', detail: 'Cool salted yoghurt thinned with water.', image: tan, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],

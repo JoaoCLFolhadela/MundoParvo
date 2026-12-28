@@ -29,8 +29,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Maheu', kind: 'Soft drink', detail: 'A thick, tangy drink of fermented maize meal.', image: maheu, imageCredit: 'Garble at English Wikipedia, Public domain' },
-{ name: 'Chibuku', kind: 'Beer', image: chibuku, imageCredit: '', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
-{ name: 'Zambezi Lager', kind: 'Beer', image: zambeziLager, imageCredit: '', detail: 'The best-known bottled lager.' },
+{ name: 'Chibuku', kind: 'Beer', image: chibuku, frame: 'drawn', imageCredit: '', detail: 'Cloudy sorghum and maize beer, shaken before pouring.' },
+{ name: 'Zambezi Lager', kind: 'Beer', image: zambeziLager, frame: 'drawn', imageCredit: '', detail: 'The best-known bottled lager.' },
 ],
 },
 music: [

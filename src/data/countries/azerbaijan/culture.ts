@@ -29,7 +29,7 @@ dishes: [
 ],
 drinks: [
 { name: "Black tea", kind: "Hot drink", detail: "Served strong in pear-shaped glasses with jam, lemon or sugar lumps.", image: tea, imageCredit: 'azerbaijani photographer, CC BY-SA 4.0' },
-{ name: "Sherbet", kind: "Soft drink", image: sherbet, imageCredit: '', detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts." },
+{ name: "Sherbet", kind: "Soft drink", image: sherbet, frame: 'drawn', imageCredit: '', detail: "A cool sweet drink of fruit, herbs or saffron, poured at weddings and feasts." },
 { name: "Ayran", kind: "Soft drink", detail: "Yoghurt thinned with water and salted, often with herbs.", image: ayran, imageCredit: 'Mavigogun, CC BY-SA 3.0' },
 ],
 },

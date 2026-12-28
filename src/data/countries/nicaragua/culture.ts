@@ -30,8 +30,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Pinolillo', kind: 'Cold drink', detail: 'Toasted ground maize and cacao stirred into water or milk.', image: pinolillo, imageCredit: 'LittleT889, CC BY-SA 4.0' },
-{ name: 'Macuá', kind: 'Cocktail', image: macua, imageCredit: '', detail: 'White rum with guava and lemon juice.' },
-{ name: 'Flor de Caña', kind: 'Rum', image: florDeCana, imageCredit: '', detail: 'The best-known rum, made at Chichigalpa.' },
+{ name: 'Macuá', kind: 'Cocktail', image: macua, frame: 'drawn', imageCredit: '', detail: 'White rum with guava and lemon juice.' },
+{ name: 'Flor de Caña', kind: 'Rum', image: florDeCana, frame: 'drawn', imageCredit: '', detail: 'The best-known rum, made at Chichigalpa.' },
 ],
 },
 music: [

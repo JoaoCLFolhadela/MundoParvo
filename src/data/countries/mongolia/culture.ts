@@ -30,7 +30,7 @@ dishes: [
 drinks: [
 { name: 'Airag', kind: 'Fermented milk', detail: 'Lightly alcoholic, sour mare’s milk, the drink of summer.', image: airag, imageCredit: 'A.Savin, CC BY-SA 3.0' },
 { name: 'Süütei tsai', kind: 'Hot drink', detail: 'Salted milk tea, offered to every guest.', image: suuteitsai, imageCredit: 'user:takoradee, CC BY-SA 3.0' },
-{ name: 'Mongolian vodka', kind: 'Spirit', image: mongolianVodka, imageCredit: '', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.' },
+{ name: 'Mongolian vodka', kind: 'Spirit', image: mongolianVodka, frame: 'drawn', imageCredit: '', detail: 'Clear grain spirit; herders also distil a mild one from fermented milk.' },
 ],
 },
 music: [

@@ -32,8 +32,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Waragi', kind: 'Spirit', detail: 'A local gin, made both in distilleries and in village stills.', image: waragi, imageCredit: 'Iwoelbern, Public domain' },
-{ name: 'Nile Special', kind: 'Beer', detail: 'A lager brewed at Jinja, near where the Nile leaves Lake Victoria.', image: nilespecial, imageCredit: '' },
-{ name: 'Bushera', kind: 'Soft drink', detail: 'A drink of sorghum or millet flour from the southwest, mild when fresh.', image: bushera, imageCredit: '' },
+{ name: 'Nile Special', kind: 'Beer', detail: 'A lager brewed at Jinja, near where the Nile leaves Lake Victoria.', image: nilespecial, frame: 'drawn', imageCredit: '' },
+{ name: 'Bushera', kind: 'Soft drink', detail: 'A drink of sorghum or millet flour from the southwest, mild when fresh.', image: bushera, frame: 'drawn', imageCredit: '' },
 ],
 },
 music: [

@@ -33,7 +33,7 @@ dishes: [
 drinks: [
 { name: 'Konyagi', kind: 'Spirit', detail: 'A clear spirit made from sugarcane.', image: konyagi, imageCredit: 'Kipala, CC BY-SA 4.0' },
 { name: 'Mbege', kind: 'Beer', detail: 'A Chagga brew of bananas and millet from the slopes of Kilimanjaro.', image: mbege, imageCredit: 'Ashery Mbilinyi, CC BY-SA 4.0' },
-{ name: 'Kahawa', kind: 'Hot drink', image: kahawa, imageCredit: '', detail: 'Strong coffee poured into small cups on coastal streets.' },
+{ name: 'Kahawa', kind: 'Hot drink', image: kahawa, frame: 'drawn', imageCredit: '', detail: 'Strong coffee poured into small cups on coastal streets.' },
 ],
 },
 music: [

@@ -31,7 +31,7 @@ dishes: [
 drinks: [
 { name: 'Coffee', kind: 'Hot drink', detail: 'Often brewed through a cloth filter on a wooden stand.', image: cafe, imageCredit: 'Dirk van der Made, CC BY-SA 3.0' },
 { name: 'Agua dulce', kind: 'Hot drink', detail: 'Unrefined cane sugar melted in hot water or milk.', image: aguadulce, imageCredit: 'Mappa Stellae, CC BY-SA 4.0' },
-{ name: 'Guaro', kind: 'Spirit', detail: 'A clear sugarcane spirit, the national liquor.', image: guaro, imageCredit: '' },
+{ name: 'Guaro', kind: 'Spirit', detail: 'A clear sugarcane spirit, the national liquor.', image: guaro, frame: 'drawn', imageCredit: '' },
 ],
 },
 music: [

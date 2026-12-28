@@ -29,8 +29,8 @@ dishes: [
 { course: 'dessert', name: 'Mandazi', detail: 'Lightly sweet fried dough, eaten with tea.', image: mandazi, imageCredit: 'The original uploader was ChildofMidnight at English Wikiped, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Urwagwa', kind: 'Beer', image: urwagwa, imageCredit: '', detail: 'Banana beer brewed with sorghum, shared at family gatherings.' },
-{ name: 'Ikivuguto', kind: 'Milk drink', image: ikivuguto, imageCredit: '', detail: 'Thick fermented milk, a mark of hospitality.' },
+{ name: 'Urwagwa', kind: 'Beer', image: urwagwa, frame: 'drawn', imageCredit: '', detail: 'Banana beer brewed with sorghum, shared at family gatherings.' },
+{ name: 'Ikivuguto', kind: 'Milk drink', image: ikivuguto, frame: 'drawn', imageCredit: '', detail: 'Thick fermented milk, a mark of hospitality.' },
 { name: 'Rwandan tea', kind: 'Hot drink', detail: 'Black tea from the highlands, often brewed with milk and ginger.', image: tea, imageCredit: 'RebeccaRwanda, CC BY-SA 4.0' },
 ],
 },

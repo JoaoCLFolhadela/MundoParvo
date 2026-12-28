@@ -29,8 +29,8 @@ dishes: [
 ],
 drinks: [
 { name: 'Karkanji', kind: 'Soft drink', detail: 'A red hibiscus drink with ginger and cloves.', image: karkanji, imageCredit: 'Emna Mizouni, CC BY-SA 4.0' },
-{ name: 'Gala', kind: 'Beer', image: gala, imageCredit: '', detail: 'A lager brewed in Chad.' },
-{ name: 'Bili-bili', kind: 'Millet beer', image: biliBili, imageCredit: '', detail: 'A cloudy home brew of the south, often served in a calabash.' },
+{ name: 'Gala', kind: 'Beer', image: gala, frame: 'drawn', imageCredit: '', detail: 'A lager brewed in Chad.' },
+{ name: 'Bili-bili', kind: 'Millet beer', image: biliBili, frame: 'drawn', imageCredit: '', detail: 'A cloudy home brew of the south, often served in a calabash.' },
 ],
 },
 music: [

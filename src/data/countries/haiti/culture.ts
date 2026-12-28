@@ -28,7 +28,7 @@ dishes: [
 { course: 'dessert', name: 'Pain patate', detail: 'A dense, spiced cake of sweet potato, banana and coconut milk.', image: painpatate, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Cremas', kind: 'Liqueur', image: cremas, imageCredit: '', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.' },
+{ name: 'Cremas', kind: 'Liqueur', image: cremas, frame: 'drawn', imageCredit: '', detail: 'A sweet, creamy drink of coconut milk, condensed milk, spices and rum.' },
 { name: 'Clairin', kind: 'Spirit', detail: 'A raw cane spirit from small rural distilleries.', image: clairin, imageCredit: '10art1, CC BY-SA 4.0' },
 { name: 'Akasan', kind: 'Hot or cold drink', detail: 'A thick maize drink with milk, cinnamon and star anise.', image: akasan, imageCredit: 'ottmarliebert.com, CC BY-SA 2.0' },
 ],

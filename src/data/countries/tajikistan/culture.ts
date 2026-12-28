@@ -27,7 +27,7 @@ dishes: [
 ],
 drinks: [
 { name: "Choi kabud", kind: "Hot drink", detail: "Green tea poured into small bowls, the welcome for every guest.", image: greentea, imageCredit: 'Ibrahimjon, CC BY 2.5' },
-{ name: "Shirchoy", kind: "Hot drink", image: shirchoy, imageCredit: '', detail: "Salted milk tea with butter, a warming breakfast in the Pamirs." },
+{ name: "Shirchoy", kind: "Hot drink", image: shirchoy, frame: 'drawn', imageCredit: '', detail: "Salted milk tea with butter, a warming breakfast in the Pamirs." },
 { name: "Kompot", kind: "Soft drink", detail: "A sweet drink of stewed fruit, served cold or warm.", image: kompot, imageCredit: 'Biso, CC BY 3.0' },
 ],
 },

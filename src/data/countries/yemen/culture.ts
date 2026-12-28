@@ -30,9 +30,9 @@ dishes: [
 { course: 'dessert', name: 'Bint al-sahn', detail: 'Thin layers of dough baked in a round pan and drenched in butter and honey.', image: bintalsahn, imageCredit: 'Rukn950, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: 'Qishr', kind: 'Hot drink', image: qishr, imageCredit: '', detail: 'Brewed from dried coffee husks with ginger.' },
-{ name: 'Adeni tea', kind: 'Hot drink', image: adeniTea, imageCredit: '', detail: 'Strong tea boiled with milk and cardamom, from the port of Aden.' },
-{ name: 'Yemeni coffee', kind: 'Hot drink', image: yemeniCoffee, imageCredit: '', detail: 'Coffee from mountain terraces, often brewed with spices.' },
+{ name: 'Qishr', kind: 'Hot drink', image: qishr, frame: 'drawn', imageCredit: '', detail: 'Brewed from dried coffee husks with ginger.' },
+{ name: 'Adeni tea', kind: 'Hot drink', image: adeniTea, frame: 'drawn', imageCredit: '', detail: 'Strong tea boiled with milk and cardamom, from the port of Aden.' },
+{ name: 'Yemeni coffee', kind: 'Hot drink', image: yemeniCoffee, frame: 'drawn', imageCredit: '', detail: 'Coffee from mountain terraces, often brewed with spices.' },
 ],
 },
 music: [
