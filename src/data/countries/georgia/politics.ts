@@ -3,8 +3,8 @@ import type { Politics, Leader } from '../../types';
 import kavelashvili from './portraits/kavelashvili.jpg';
 import kobakhidze from './portraits/kobakhidze.jpg';
 
-const PRESIDENT: Leader = { title: 'President', name: 'Mikheil Kavelashvili', since: '29 December 2024', portrait: kavelashvili, portraitCredit: 'CREDIT_kavelashvili', bio: 'Born in 1971, he was a footballer who played for Dinamo Tbilisi, Manchester City and Swiss clubs, then a Georgian Dream MP. An electoral college chose him; the opposition disputes the vote.', wiki: 'https://en.wikipedia.org/wiki/Mikheil_Kavelashvili' };
-const PRIME: Leader & { party: string } = { title: 'Prime Minister', party: 'Georgian Dream', name: 'Irakli Kobakhidze', since: '8 February 2024', portrait: kobakhidze, portraitCredit: 'CREDIT_kobakhidze', bio: 'Born in Tbilisi in 1978, he taught law and worked for aid groups and the UN. He chaired Parliament from 2016 to 2019 and led Georgian Dream before becoming head of government.', wiki: 'https://en.wikipedia.org/wiki/Irakli_Kobakhidze' };
+const PRESIDENT: Leader = { title: 'President', name: 'Mikheil Kavelashvili', since: '29 December 2024', portrait: kavelashvili, portraitCredit: '', bio: 'Born in 1971, he was a footballer who played for Dinamo Tbilisi, Manchester City and Swiss clubs, then a Georgian Dream MP. An electoral college chose him; the opposition disputes the vote.', wiki: 'https://en.wikipedia.org/wiki/Mikheil_Kavelashvili' };
+const PRIME: Leader & { party: string } = { title: 'Prime Minister', party: 'Georgian Dream', name: 'Irakli Kobakhidze', since: '8 February 2024', portrait: kobakhidze, portraitCredit: '', bio: 'Born in Tbilisi in 1978, he taught law and worked for aid groups and the UN. He chaired Parliament from 2016 to 2019 and led Georgian Dream before becoming head of government.', wiki: 'https://en.wikipedia.org/wiki/Irakli_Kobakhidze' };
 
 export const politics: Politics = {
 system: 'Parliamentary republic',

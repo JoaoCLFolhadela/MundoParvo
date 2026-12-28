@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Home cooking built on rice, beans, plantain, maize and fresh fruit, mild rather than spicy.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Patacones', detail: 'Green plantain rounds, fried, flattened and fried again, often with bean dip.', image: patacones, imageCredit: 'CREDIT_patacones' },
-{ course: 'main', name: 'Casado', detail: 'A full plate of rice, beans, plantain, salad and meat or fish.', image: casado, imageCredit: 'CREDIT_casado' },
-{ course: 'dessert', name: 'Tres leches', detail: 'Sponge cake soaked in three kinds of milk.', image: tresleches, imageCredit: 'CREDIT_tresleches' },
+{ course: 'starter', name: 'Patacones', detail: 'Green plantain rounds, fried, flattened and fried again, often with bean dip.', image: patacones, imageCredit: 'Taken by the uploader, w:es:Usuario:Barcex, CC BY-SA 3.0' },
+{ course: 'main', name: 'Casado', detail: 'A full plate of rice, beans, plantain, salad and meat or fish.', image: casado, imageCredit: 'Richie Diesterheft from Chicago, IL, USA, CC BY 2.0' },
+{ course: 'dessert', name: 'Tres leches', detail: 'Sponge cake soaked in three kinds of milk.', image: tresleches, imageCredit: '@joefoodie, CC BY 2.0' },
 ],
 drinks: [
-{ name: 'Coffee', kind: 'Hot drink', detail: 'Often brewed through a cloth filter on a wooden stand.', image: cafe, imageCredit: 'CREDIT_cafe' },
-{ name: 'Agua dulce', kind: 'Hot drink', detail: 'Unrefined cane sugar melted in hot water or milk.', image: aguadulce, imageCredit: 'CREDIT_aguadulce' },
-{ name: 'Guaro', kind: 'Spirit', detail: 'A clear sugarcane spirit, the national liquor.', image: guaro, imageCredit: 'CREDIT_guaro' },
+{ name: 'Coffee', kind: 'Hot drink', detail: 'Often brewed through a cloth filter on a wooden stand.', image: cafe, imageCredit: 'Dirk van der Made, CC BY-SA 3.0' },
+{ name: 'Agua dulce', kind: 'Hot drink', detail: 'Unrefined cane sugar melted in hot water or milk.', image: aguadulce, imageCredit: 'Mappa Stellae, CC BY-SA 4.0' },
+{ name: 'Guaro', kind: 'Spirit', detail: 'A clear sugarcane spirit, the national liquor.', image: guaro, imageCredit: '' },
 ],
 },
 music: [

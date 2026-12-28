@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import biya from './portraits/biya.jpg';
 import ngute from './portraits/ngute.jpg';
 
-const BIYA: Omit<Leader, 'title'> = { name: 'Paul Biya', since: '6 November 1982', portrait: biya, portraitCredit: 'CREDIT_biya', bio: 'Born in 1933, he was prime minister from 1975 and became president in 1982. He won an eighth term in a disputed vote in October 2025, after which dozens died in protests.', wiki: 'https://en.wikipedia.org/wiki/Paul_Biya' };
+const BIYA: Omit<Leader, 'title'> = { name: 'Paul Biya', since: '6 November 1982', portrait: biya, portraitCredit: 'United States Department of State Africa U.S.-Africa Leaders, Public domain', bio: 'Born in 1933, he was prime minister from 1975 and became president in 1982. He won an eighth term in a disputed vote in October 2025, after which dozens died in protests.', wiki: 'https://en.wikipedia.org/wiki/Paul_Biya' };
 
 export const politics: Politics = {
 system: 'Presidential republic',
 systemDefinition: 'The President is elected by the people, leads the state and appoints the Prime Minister and ministers. Parliament has two houses, the National Assembly and the Senate.',
 headOfState: { title: 'President', ...BIYA },
-headOfGovernment: { title: 'Prime Minister', party: 'CPDM', name: 'Joseph Dion Ngute', since: '4 January 2019', portrait: ngute, portraitCredit: 'CREDIT_ngute', bio: 'Born in 1954 in the English-speaking southwest, he is a law professor who served as a junior foreign minister for two decades before heading the government.', wiki: 'https://en.wikipedia.org/wiki/Joseph_Ngute' },
+headOfGovernment: { title: 'Prime Minister', party: 'CPDM', name: 'Joseph Dion Ngute', since: '4 January 2019', portrait: ngute, portraitCredit: 'Foreign Commonwealth and Development Office, CC BY 2.0', bio: 'Born in 1954 in the English-speaking southwest, he is a law professor who served as a junior foreign minister for two decades before heading the government.', wiki: 'https://en.wikipedia.org/wiki/Joseph_Ngute' },
 power: { holders: [
 { name: 'President', role: 'Holds most power', detail: 'Names the government, judges and governors, and commands the army.' },
 { name: 'Vice President', role: 'Post brought back in 2026', detail: 'Appointed by the President and next in line. No one had been named by late 2026.' },

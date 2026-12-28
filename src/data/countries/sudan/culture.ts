@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Built on sorghum and millet flatbreads and porridges eaten with stews, with peanuts, okra and dried meat, and Nile and Arab influences.',
 ranking: { rank: 80, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Salata aswad', detail: 'Mashed aubergine with peanut butter, garlic and chilli.', image: salata, imageCredit: 'CREDIT_salataaswad' },
-{ course: 'main', name: 'Kisra with mullah', detail: 'Thin fermented sorghum bread with a stew of meat or dried okra.', image: kisra, imageCredit: 'CREDIT_kisra' },
-{ course: 'dessert', name: 'Basbousa', detail: 'Semolina cake soaked in syrup.', image: basbousa, imageCredit: 'CREDIT_basbousa' },
+{ course: 'starter', name: 'Salata aswad', detail: 'Mashed aubergine with peanut butter, garlic and chilli.', image: salata, imageCredit: 'Dominik HES, CC BY-SA 3.0 cz' },
+{ course: 'main', name: 'Kisra with mullah', detail: 'Thin fermented sorghum bread with a stew of meat or dried okra.', image: kisra, imageCredit: 'Mohamed Elfatih Hamadien, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Basbousa', detail: 'Semolina cake soaked in syrup.', image: basbousa, imageCredit: 'stu_spivack, CC BY-SA 2.0' },
 ],
 drinks: [
-{ name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, often served cold.', image: karkade, imageCredit: 'CREDIT_karkade' },
-{ name: 'Jabana coffee', kind: 'Hot drink', detail: 'Strong spiced coffee poured from a small clay pot.', image: jabana, imageCredit: 'CREDIT_jabana' },
-{ name: 'Hilu-mur', kind: 'Soft drink', detail: 'A sweet-sour Ramadan drink made from sprouted, spiced sorghum.', image: hilumur, imageCredit: 'CREDIT_hilumur' },
+{ name: 'Karkade', kind: 'Soft drink', detail: 'Deep red hibiscus tea, often served cold.', image: karkade, imageCredit: 'Nsfcom, CC BY-SA 4.0' },
+{ name: 'Jabana coffee', kind: 'Hot drink', detail: 'Strong spiced coffee poured from a small clay pot.', image: jabana, imageCredit: 'Alzain Mohammed, CC BY-SA 4.0' },
+{ name: 'Hilu-mur', kind: 'Soft drink', detail: 'A sweet-sour Ramadan drink made from sprouted, spiced sorghum.', image: hilumur, imageCredit: 'Dominik HES, CC BY-SA 3.0 cz' },
 ],
 },
 music: [

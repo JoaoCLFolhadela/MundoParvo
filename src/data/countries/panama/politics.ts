@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import mulino from './portraits/mulino.jpg';
 
-const MULINO: Omit<Leader, 'title'> = { name: 'José Raúl Mulino', since: '1 July 2024', portrait: mulino, portraitCredit: 'CREDIT_mulino', bio: 'Born in David in 1959, a lawyer who served as foreign minister and as minister of public security. He took over as candidate when former president Ricardo Martinelli was barred, and won in May 2024 with 34% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Mulino' };
+const MULINO: Omit<Leader, 'title'> = { name: 'José Raúl Mulino', since: '1 July 2024', portrait: mulino, portraitCredit: '', bio: 'Born in David in 1959, a lawyer who served as foreign minister and as minister of public security. He took over as candidate when former president Ricardo Martinelli was barred, and won in May 2024 with 34% of the vote.', wiki: 'https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Mulino' };
 
 export const politics: Politics = { system: 'Presidential republic', systemDefinition: 'The President is elected by the people for five years and is both head of state and head of government. A one-house National Assembly makes the laws. A President may not serve two terms in a row.', headOfState: { title: 'President', ...MULINO }, headOfGovernment: { title: 'President', party: 'Realizing Goals', ...MULINO }, power: { holders: [
 { name: 'President', role: 'Heads state and government', detail: 'Appoints the cabinet and can veto bills. One round of voting elects the winner.' },

@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Walnuts, herbs, cheese bread and grilled meat, shared at long feasts with many toasts.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Pkhali', detail: 'Minced greens or beetroot bound with a walnut and garlic paste.', image: pkhali, imageCredit: 'CREDIT_pkhali' },
-{ course: 'main', name: 'Khinkali', detail: 'Big twisted dumplings filled with spiced meat and broth.', image: khinkali, imageCredit: 'CREDIT_khinkali' },
-{ course: 'dessert', name: 'Churchkhela', detail: 'Strings of walnuts coated in thickened grape juice and dried.', image: churchkhela, imageCredit: 'CREDIT_churchkhela' },
+{ course: 'starter', name: 'Pkhali', detail: 'Minced greens or beetroot bound with a walnut and garlic paste.', image: pkhali, imageCredit: '' },
+{ course: 'main', name: 'Khinkali', detail: 'Big twisted dumplings filled with spiced meat and broth.', image: khinkali, imageCredit: '' },
+{ course: 'dessert', name: 'Churchkhela', detail: 'Strings of walnuts coated in thickened grape juice and dried.', image: churchkhela, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: 'CREDIT_saperavi' },
-{ name: 'Chacha', kind: 'Spirit', detail: 'A strong clear spirit distilled from grape skins.', image: chacha, imageCredit: 'CREDIT_chacha' },
-{ name: 'Borjomi', kind: 'Mineral water', detail: 'Salty sparkling water from the Borjomi springs.', image: borjomi, imageCredit: 'CREDIT_borjomi' },
+{ name: 'Saperavi', kind: 'Red wine', detail: 'A dark, full red from a native grape.', image: wine, imageCredit: '' },
+{ name: 'Chacha', kind: 'Spirit', detail: 'A strong clear spirit distilled from grape skins.', image: chacha, imageCredit: '' },
+{ name: 'Borjomi', kind: 'Mineral water', detail: 'Salty sparkling water from the Borjomi springs.', image: borjomi, imageCredit: '' },
 ],
 },
 music: [

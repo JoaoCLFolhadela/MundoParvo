@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import fernandez from './portraits/fernandez.jpg';
 
-const FERNANDEZ: Omit<Leader, 'title'> = { name: 'Laura Fernández', since: '8 May 2026', portrait: fernandez, portraitCredit: 'CREDIT_fernandez', bio: 'Born in 1986 in Puntarenas province, she is a political scientist who served as planning minister and minister of the presidency under Rodrigo Chaves. She won the February 2026 election for the Sovereign People’s Party.', wiki: 'https://en.wikipedia.org/wiki/Laura_Fern%C3%A1ndez' };
+const FERNANDEZ: Omit<Leader, 'title'> = { name: 'Laura Fernández', since: '8 May 2026', portrait: fernandez, portraitCredit: 'DHSgov, Public domain', bio: 'Born in 1986 in Puntarenas province, she is a political scientist who served as planning minister and minister of the presidency under Rodrigo Chaves. She won the February 2026 election for the Sovereign People’s Party.', wiki: 'https://en.wikipedia.org/wiki/Laura_Fern%C3%A1ndez' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

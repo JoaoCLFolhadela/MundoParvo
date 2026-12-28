@@ -2,7 +2,7 @@ import type { Politics, Leader } from '../../types';
 // Portrait from Wikimedia Commons
 import paz from './portraits/paz.jpg';
 
-const PAZ: Omit<Leader, 'title'> = { name: 'Rodrigo Paz', since: '8 November 2025', portrait: paz, portraitCredit: 'CREDIT_paz', bio: 'Born in Spain in 1967, the son of former president Jaime Paz Zamora, he was a deputy, mayor of Tarija and senator. In October 2025 he won the presidential runoff.', wiki: 'https://en.wikipedia.org/wiki/Rodrigo_Paz' };
+const PAZ: Omit<Leader, 'title'> = { name: 'Rodrigo Paz', since: '8 November 2025', portrait: paz, portraitCredit: 'Lula Oficial, CC BY-SA 4.0', bio: 'Born in Spain in 1967, the son of former president Jaime Paz Zamora, he was a deputy, mayor of Tarija and senator. In October 2025 he won the presidential runoff.', wiki: 'https://en.wikipedia.org/wiki/Rodrigo_Paz' };
 
 export const politics: Politics = { system: 'Unitary presidential republic', systemDefinition: 'The President is elected by the people and heads both state and government. The Plurinational Legislative Assembly has two houses, the Chamber of Deputies and the Senate. Nine departments elect their own governors.', headOfState: { title: 'President', ...PAZ }, headOfGovernment: { title: 'President', party: 'Christian Democratic Party', ...PAZ }, power: { holders: [
 { name: 'President', role: 'Heads state and government', detail: 'Appoints ministers and can rule on much by decree. Rodrigo Paz took office in November 2025.' },

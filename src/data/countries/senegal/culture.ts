@@ -24,14 +24,14 @@ gastronomy: {
 about: 'Rice, fish, peanuts and millet, with onion and lemon sauces and French and Portuguese touches. Meals are often shared from one large bowl.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: "Pastels", detail: "Small fried pastries filled with spiced fish, served with a tomato sauce.", image: pastels, imageCredit: 'CREDIT_pastels' },
-{ course: 'main', name: "Thieboudienne", detail: "Rice cooked in a tomato sauce with fish and vegetables, the national dish.", image: thieboudienne, imageCredit: 'CREDIT_thieboudienne' },
-{ course: 'dessert', name: "Thiakry", detail: "Millet grains stirred into sweetened curdled milk.", image: thiakry, imageCredit: 'CREDIT_thiakry' },
+{ course: 'starter', name: "Pastels", detail: "Small fried pastries filled with spiced fish, served with a tomato sauce.", image: pastels, imageCredit: '' },
+{ course: 'main', name: "Thieboudienne", detail: "Rice cooked in a tomato sauce with fish and vegetables, the national dish.", image: thieboudienne, imageCredit: 'KVDP, Public domain' },
+{ course: 'dessert', name: "Thiakry", detail: "Millet grains stirred into sweetened curdled milk.", image: thiakry, imageCredit: 'Atamari, CC BY-SA 3.0' },
 ],
 drinks: [
-{ name: "Bissap", kind: "Juice", detail: "A deep red drink of hibiscus flowers, served cold.", image: bissap, imageCredit: 'CREDIT_bissap' },
-{ name: "Bouye", kind: "Juice", detail: "A creamy drink made from the fruit of the baobab.", image: bouye, imageCredit: 'CREDIT_bouye' },
-{ name: "Ataya", kind: "Tea", detail: "Strong sweet green tea, poured high and shared in three rounds.", image: ataya, imageCredit: 'CREDIT_ataya' },
+{ name: "Bissap", kind: "Juice", detail: "A deep red drink of hibiscus flowers, served cold.", image: bissap, imageCredit: '' },
+{ name: "Bouye", kind: "Juice", detail: "A creamy drink made from the fruit of the baobab.", image: bouye, imageCredit: '' },
+{ name: "Ataya", kind: "Tea", detail: "Strong sweet green tea, poured high and shared in three rounds.", image: ataya, imageCredit: '' },
 ],
 },
 music: [

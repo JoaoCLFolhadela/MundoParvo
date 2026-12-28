@@ -16,13 +16,13 @@ export const culture: Culture = { customs: { title: 'Customs', stats: [
 { label: 'National day', value: '3 November', note: 'Separation from Colombia in 1903.', confidence: 'official', source: FB },
 { label: 'UNESCO World Heritage sites', value: '6', year: '2026', note: 'Three cultural and three natural. The newest, the old route across the isthmus, was listed in 2025.', confidence: 'official', source: { name: 'Wikipedia: List of World Heritage Sites in Panama', url: 'https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Panama' } },
 ] }, heritage: heritage, dress: dress, gastronomy: { about: 'Rice, maize, plantains, cassava and seafood, shaped by Indigenous, Spanish, African, Caribbean and Chinese cooking.', ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } }, dishes: [
-{ course: 'starter', name: 'Carimañolas', detail: 'Torpedo-shaped cassava fritters filled with seasoned meat or cheese, a breakfast favourite.', image: carimanolas, imageCredit: 'CREDIT_carimanolas' },
-{ course: 'main', name: 'Sancocho', detail: 'Chicken soup with yam and culantro, the national dish.', image: sancocho, imageCredit: 'CREDIT_sancocho' },
-{ course: 'dessert', name: 'Cocadas', detail: 'Chewy coconut sweets cooked with brown cane sugar.', image: cocadas, imageCredit: 'CREDIT_cocadas' },
+{ course: 'starter', name: 'Carimañolas', detail: 'Torpedo-shaped cassava fritters filled with seasoned meat or cheese, a breakfast favourite.', image: carimanolas, imageCredit: 'Jdvillalobos, CC BY 3.0' },
+{ course: 'main', name: 'Sancocho', detail: 'Chicken soup with yam and culantro, the national dish.', image: sancocho, imageCredit: 'Daguerreroa, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Cocadas', detail: 'Chewy coconut sweets cooked with brown cane sugar.', image: cocadas, imageCredit: 'Deparpor, CC BY-SA 3.0' },
 ], drinks: [
-{ name: 'Seco', kind: 'Spirit', detail: 'A clear sugarcane spirit, often mixed with milk or juice.', image: seco, imageCredit: 'CREDIT_seco' },
-{ name: 'Chicheme', kind: 'Maize drink', detail: 'A thick, sweet drink of cracked maize, milk and cinnamon.', image: chicheme, imageCredit: 'CREDIT_chicheme' },
-{ name: 'Geisha coffee', kind: 'Hot drink', detail: 'A prized, flowery coffee grown in the Boquete highlands.', image: geisha, imageCredit: 'CREDIT_geisha' },
+{ name: 'Seco', kind: 'Spirit', detail: 'A clear sugarcane spirit, often mixed with milk or juice.', image: seco, imageCredit: '' },
+{ name: 'Chicheme', kind: 'Maize drink', detail: 'A thick, sweet drink of cracked maize, milk and cinnamon.', image: chicheme, imageCredit: 'Editor161994, CC BY-SA 4.0' },
+{ name: 'Geisha coffee', kind: 'Hot drink', detail: 'A prized, flowery coffee grown in the Boquete highlands.', image: geisha, imageCredit: 'Frank_am_Main, CC BY-SA 2.0' },
 ] }, music: [
 { name: 'Tamborito', detail: 'Drums, hand clapping and call-and-response singing; the national dance.' },
 { name: 'Cumbia', detail: 'A circle dance with its own Panamanian style.' },

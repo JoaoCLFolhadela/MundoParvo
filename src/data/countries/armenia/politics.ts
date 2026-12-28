@@ -3,13 +3,13 @@ import type { Politics, Leader } from '../../types';
 import khachaturyan from './portraits/khachaturyan.jpg';
 import pashinyan from './portraits/pashinyan.jpg';
 
-const PRESIDENT: Leader = { title: 'President', name: 'Vahagn Khachaturyan', since: '13 March 2022', portrait: khachaturyan, portraitCredit: 'CREDIT_khachaturyan', bio: 'Born in Sisian in 1959, he is an economist who was mayor of Yerevan from 1992 to 1996 and later an MP. He was minister of high-tech industry before parliament elected him president.', wiki: 'https://en.wikipedia.org/wiki/Vahagn_Khachaturyan' };
+const PRESIDENT: Leader = { title: 'President', name: 'Vahagn Khachaturyan', since: '13 March 2022', portrait: khachaturyan, portraitCredit: '', bio: 'Born in Sisian in 1959, he is an economist who was mayor of Yerevan from 1992 to 1996 and later an MP. He was minister of high-tech industry before parliament elected him president.', wiki: 'https://en.wikipedia.org/wiki/Vahagn_Khachaturyan' };
 
 export const politics: Politics = {
 system: 'Parliamentary republic',
 systemDefinition: 'Voters elect the National Assembly, whose majority chooses the prime minister, who runs the government. The assembly also elects the president, whose role is largely ceremonial.',
 headOfState: PRESIDENT,
-headOfGovernment: { title: 'Prime Minister', party: 'Civil Contract', name: 'Nikol Pashinyan', since: '8 May 2018', portrait: pashinyan, portraitCredit: 'CREDIT_pashinyan', bio: 'Born in Ijevan in 1975, he was a journalist and newspaper editor and was jailed after the 2008 protests. He led the 2018 protest movement that brought him to power, and was returned in 2026.', wiki: 'https://en.wikipedia.org/wiki/Nikol_Pashinyan' },
+headOfGovernment: { title: 'Prime Minister', party: 'Civil Contract', name: 'Nikol Pashinyan', since: '8 May 2018', portrait: pashinyan, portraitCredit: '', bio: 'Born in Ijevan in 1975, he was a journalist and newspaper editor and was jailed after the 2008 protests. He led the 2018 protest movement that brought him to power, and was returned in 2026.', wiki: 'https://en.wikipedia.org/wiki/Nikol_Pashinyan' },
 power: { holders: [
 { name: 'Prime Minister', role: 'Runs the government', detail: 'Sets policy and commands the armed forces in war.' },
 { name: 'National Assembly', role: 'Makes the laws', detail: 'One chamber, which chooses the prime minister and the president.' },

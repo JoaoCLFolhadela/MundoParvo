@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on nshima, a stiff maize porridge eaten by hand with greens, groundnuts, beans, fish or meat.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Chikanda', detail: 'A sliced loaf of pounded orchid tubers, groundnuts and chilli.', image: chikanda, imageCredit: 'CREDIT_chikanda' },
-{ course: 'main', name: 'Nshima with ifisashi', detail: 'Maize porridge with greens stewed in ground peanuts.', image: ifisashi, imageCredit: 'CREDIT_ifisashi' },
-{ course: 'dessert', name: 'Vitumbuwa', detail: 'Small fried balls of sweet dough sold by street vendors.', image: vitumbuwa, imageCredit: 'CREDIT_vitumbuwa' },
+{ course: 'starter', name: 'Chikanda', detail: 'A sliced loaf of pounded orchid tubers, groundnuts and chilli.', image: chikanda, imageCredit: '' },
+{ course: 'main', name: 'Nshima with ifisashi', detail: 'Maize porridge with greens stewed in ground peanuts.', image: ifisashi, imageCredit: '' },
+{ course: 'dessert', name: 'Vitumbuwa', detail: 'Small fried balls of sweet dough sold by street vendors.', image: vitumbuwa, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Mosi', kind: 'Beer', detail: 'A pale lager named after Victoria Falls.', image: mosi, imageCredit: 'CREDIT_mosi' },
-{ name: 'Munkoyo', kind: 'Fermented drink', detail: 'A sweet-sour drink of maize porridge and a wild root.', image: munkoyo, imageCredit: 'CREDIT_munkoyo' },
-{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, filling drink of millet or sorghum, popular in the east.', image: thobwa, imageCredit: 'CREDIT_thobwa' },
+{ name: 'Mosi', kind: 'Beer', detail: 'A pale lager named after Victoria Falls.', image: mosi, imageCredit: '' },
+{ name: 'Munkoyo', kind: 'Fermented drink', detail: 'A sweet-sour drink of maize porridge and a wild root.', image: munkoyo, imageCredit: '' },
+{ name: 'Thobwa', kind: 'Soft drink', detail: 'A thick, filling drink of millet or sorghum, popular in the east.', image: thobwa, imageCredit: '' },
 ],
 },
 music: [

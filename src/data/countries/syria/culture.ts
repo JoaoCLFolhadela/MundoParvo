@@ -22,14 +22,14 @@ gastronomy: {
 about: 'A Levantine kitchen of bulgur, chickpeas, olive oil and yoghurt, with Aleppo famous for spice and variety.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Muhammara', detail: 'A red dip from Aleppo of roasted peppers, walnuts and pomegranate molasses.', image: muhammara, imageCredit: 'CREDIT_muhammara' },
-{ course: 'main', name: 'Kibbeh', detail: 'Bulgur and minced meat, stuffed and fried, baked or cooked in yoghurt.', image: kibbeh, imageCredit: 'CREDIT_kibbeh' },
-{ course: 'dessert', name: 'Halawet el-jibn', detail: 'Soft cheese and semolina rolls filled with cream, from Hama and Homs.', image: halawetjibn, imageCredit: 'CREDIT_halawetjibn' },
+{ course: 'starter', name: 'Muhammara', detail: 'A red dip from Aleppo of roasted peppers, walnuts and pomegranate molasses.', image: muhammara, imageCredit: '' },
+{ course: 'main', name: 'Kibbeh', detail: 'Bulgur and minced meat, stuffed and fried, baked or cooked in yoghurt.', image: kibbeh, imageCredit: '' },
+{ course: 'dessert', name: 'Halawet el-jibn', detail: 'Soft cheese and semolina rolls filled with cream, from Hama and Homs.', image: halawetjibn, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns milky with water.', image: arak, imageCredit: 'CREDIT_arak' },
-{ name: 'Mate', kind: 'Hot drink', detail: 'South American herb tea, brought home by emigrants and shared at length.', image: mate, imageCredit: 'CREDIT_mate' },
-{ name: 'Jallab', kind: 'Soft drink', detail: 'Iced date or grape syrup with rose water and pine nuts.', image: jallab, imageCredit: 'CREDIT_jallab' },
+{ name: 'Arak', kind: 'Spirit', detail: 'Aniseed spirit that turns milky with water.', image: arak, imageCredit: '' },
+{ name: 'Mate', kind: 'Hot drink', detail: 'South American herb tea, brought home by emigrants and shared at length.', image: mate, imageCredit: '' },
+{ name: 'Jallab', kind: 'Soft drink', detail: 'Iced date or grape syrup with rose water and pine nuts.', image: jallab, imageCredit: '' },
 ],
 },
 music: [

@@ -3,8 +3,8 @@ import type { Politics } from '../../types';
 import aliyev from './portraits/aliyev.jpg';
 import asadov from './portraits/asadov.jpg';
 
-const ILHAM = { name: 'Ilham Aliyev', since: '31 October 2003', portrait: aliyev, portraitCredit: 'CREDIT_aliyev', bio: 'Born in Baku in 1961, he studied international relations in Moscow and was a senior manager of the state oil company. He succeeded his father, Heydar Aliyev, in 2003, and won a fifth term in February 2024. International observers have criticised the fairness of elections.', wiki: 'https://en.wikipedia.org/wiki/Ilham_Aliyev' };
-const ASADOV = { name: 'Ali Asadov', since: '8 October 2019', portrait: asadov, portraitCredit: 'CREDIT_asadov', bio: 'Born in Baku in 1956, he is an economist who sat in parliament in the 1990s. He was an economic aide to the president and deputy head of the presidential office before becoming prime minister.', wiki: 'https://en.wikipedia.org/wiki/Ali_Asadov' };
+const ILHAM = { name: 'Ilham Aliyev', since: '31 October 2003', portrait: aliyev, portraitCredit: '', bio: 'Born in Baku in 1961, he studied international relations in Moscow and was a senior manager of the state oil company. He succeeded his father, Heydar Aliyev, in 2003, and won a fifth term in February 2024. International observers have criticised the fairness of elections.', wiki: 'https://en.wikipedia.org/wiki/Ilham_Aliyev' };
+const ASADOV = { name: 'Ali Asadov', since: '8 October 2019', portrait: asadov, portraitCredit: '', bio: 'Born in Baku in 1956, he is an economist who sat in parliament in the 1990s. He was an economic aide to the president and deputy head of the presidential office before becoming prime minister.', wiki: 'https://en.wikipedia.org/wiki/Ali_Asadov' };
 
 export const politics: Politics = {
 system: 'Presidential republic',

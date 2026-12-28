@@ -21,14 +21,14 @@ gastronomy: {
 about: 'Bread, rice, noodles and dairy, shared from one large plate, with fruit in summer and tea at every meal.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: "starter", name: "Sambusa", detail: "Flaky pastries filled with meat and onion or pumpkin, baked in a clay oven.", image: sambusa, imageCredit: 'CREDIT_sambusa' },
-{ course: "main", name: "Qurutob", detail: "Strips of flaky flatbread soaked in a salty yoghurt sauce, topped with fried onions and fresh vegetables.", image: qurutob, imageCredit: 'CREDIT_qurutob' },
-{ course: "dessert", name: "Halva", detail: "A dense sweet of flour or sesame, sugar and fat, often with nuts, served with tea.", image: halva, imageCredit: 'CREDIT_halva' },
+{ course: "starter", name: "Sambusa", detail: "Flaky pastries filled with meat and onion or pumpkin, baked in a clay oven.", image: sambusa, imageCredit: '' },
+{ course: "main", name: "Qurutob", detail: "Strips of flaky flatbread soaked in a salty yoghurt sauce, topped with fried onions and fresh vegetables.", image: qurutob, imageCredit: '' },
+{ course: "dessert", name: "Halva", detail: "A dense sweet of flour or sesame, sugar and fat, often with nuts, served with tea.", image: halva, imageCredit: '' },
 ],
 drinks: [
-{ name: "Choi kabud", kind: "Hot drink", detail: "Green tea poured into small bowls, the welcome for every guest.", image: greentea, imageCredit: 'CREDIT_greentea' },
-{ name: "Shirchoy", kind: "Hot drink", detail: "Salted milk tea with butter, a warming breakfast in the Pamirs.", image: shirchoy, imageCredit: 'CREDIT_shirchoy' },
-{ name: "Kompot", kind: "Soft drink", detail: "A sweet drink of stewed fruit, served cold or warm.", image: kompot, imageCredit: 'CREDIT_kompot' },
+{ name: "Choi kabud", kind: "Hot drink", detail: "Green tea poured into small bowls, the welcome for every guest.", image: greentea, imageCredit: '' },
+{ name: "Shirchoy", kind: "Hot drink", detail: "Salted milk tea with butter, a warming breakfast in the Pamirs.", image: shirchoy, imageCredit: '' },
+{ name: "Kompot", kind: "Soft drink", detail: "A sweet drink of stewed fruit, served cold or warm.", image: kompot, imageCredit: '' },
 ],
 },
 music: [

@@ -26,14 +26,14 @@ gastronomy: {
 about: 'Built on steamed green bananas (matoke), millet, cassava, groundnut sauce and freshwater fish, with chapati and tea from long trade with Asia and the coast.',
 ranking: { rank: 90, of: 100, score: 3.5, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Rolex', detail: 'A chapati rolled around an omelette with tomato and cabbage, the favourite street snack.', image: rolex, imageCredit: 'CREDIT_rolex' },
-{ course: 'main', name: 'Luwombo', detail: 'Chicken, beef or groundnut stew steamed in banana leaves, a royal dish of Buganda served with matoke.', image: luwombo, imageCredit: 'CREDIT_luwombo' },
-{ course: 'dessert', name: 'Kabalagala', detail: 'Small fried pancakes of sweet banana and cassava flour.', image: kabalagala, imageCredit: 'CREDIT_kabalagala' },
+{ course: 'starter', name: 'Rolex', detail: 'A chapati rolled around an omelette with tomato and cabbage, the favourite street snack.', image: rolex, imageCredit: 'Roxanne.heston, CC0' },
+{ course: 'main', name: 'Luwombo', detail: 'Chicken, beef or groundnut stew steamed in banana leaves, a royal dish of Buganda served with matoke.', image: luwombo, imageCredit: 'Namuganyi, CC BY-SA 4.0' },
+{ course: 'dessert', name: 'Kabalagala', detail: 'Small fried pancakes of sweet banana and cassava flour.', image: kabalagala, imageCredit: 'Alvinategyeka, CC BY-SA 4.0' },
 ],
 drinks: [
-{ name: 'Waragi', kind: 'Spirit', detail: 'A local gin, made both in distilleries and in village stills.', image: waragi, imageCredit: 'CREDIT_waragi' },
-{ name: 'Nile Special', kind: 'Beer', detail: 'A lager brewed at Jinja, near where the Nile leaves Lake Victoria.', image: nilespecial, imageCredit: 'CREDIT_nilespecial' },
-{ name: 'Bushera', kind: 'Soft drink', detail: 'A drink of sorghum or millet flour from the southwest, mild when fresh.', image: bushera, imageCredit: 'CREDIT_bushera' },
+{ name: 'Waragi', kind: 'Spirit', detail: 'A local gin, made both in distilleries and in village stills.', image: waragi, imageCredit: 'Iwoelbern, Public domain' },
+{ name: 'Nile Special', kind: 'Beer', detail: 'A lager brewed at Jinja, near where the Nile leaves Lake Victoria.', image: nilespecial, imageCredit: '' },
+{ name: 'Bushera', kind: 'Soft drink', detail: 'A drink of sorghum or millet flour from the southwest, mild when fresh.', image: bushera, imageCredit: '' },
 ],
 },
 music: [

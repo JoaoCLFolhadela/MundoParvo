@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Fresh herbs, vegetables, pulses, olive oil and grilled meat, shared as many small plates called mezze.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Tabbouleh', detail: 'A salad of chopped parsley, mint, tomato and bulgur with lemon and oil.', image: tabbouleh, imageCredit: 'CREDIT_tabbouleh' },
-{ course: 'main', name: 'Kibbeh', detail: 'Ground meat and bulgur, fried, baked or eaten raw.', image: kibbeh, imageCredit: 'CREDIT_kibbeh' },
-{ course: 'dessert', name: 'Maamoul', detail: 'Semolina biscuits filled with dates or nuts, made for Easter and Eid.', image: maamoul, imageCredit: 'CREDIT_maamoul' },
+{ course: 'starter', name: 'Tabbouleh', detail: 'A salad of chopped parsley, mint, tomato and bulgur with lemon and oil.', image: tabbouleh, imageCredit: '' },
+{ course: 'main', name: 'Kibbeh', detail: 'Ground meat and bulgur, fried, baked or eaten raw.', image: kibbeh, imageCredit: '' },
+{ course: 'dessert', name: 'Maamoul', detail: 'Semolina biscuits filled with dates or nuts, made for Easter and Eid.', image: maamoul, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: 'CREDIT_arak' },
-{ name: 'Lebanese wine', kind: 'Wine', detail: 'Reds and whites, many from the Bekaa Valley.', image: wine, imageCredit: 'CREDIT_wine' },
-{ name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: 'CREDIT_jallab' },
+{ name: 'Arak', kind: 'Spirit', detail: 'Grape spirit with aniseed, diluted with water and ice.', image: arak, imageCredit: '' },
+{ name: 'Lebanese wine', kind: 'Wine', detail: 'Reds and whites, many from the Bekaa Valley.', image: wine, imageCredit: '' },
+{ name: 'Jallab', kind: 'Soft drink', detail: 'A cold syrup drink of dates, grape molasses and rose water, topped with pine nuts.', image: jallab, imageCredit: '' },
 ],
 },
 music: [

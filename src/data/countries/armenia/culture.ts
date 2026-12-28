@@ -23,14 +23,14 @@ gastronomy: {
 about: 'Built on wheat, lamb, yoghurt, herbs and fruit, with lavash bread at nearly every table.',
 ranking: { rank: 50, of: 100, score: 4.0, edition: '2026/27', hidden: true, source: { name: 'TasteAtlas (rank and score not read; placeholder kept hidden)', url: 'https://www.tasteatlas.com/best/cuisines' } },
 dishes: [
-{ course: 'starter', name: 'Spas', detail: 'A warm, tangy soup of yoghurt, wheat grains and herbs.', image: spas, imageCredit: 'CREDIT_spas' },
-{ course: 'main', name: 'Harissa', detail: 'Wheat and chicken or lamb cooked for hours into a thick porridge.', image: harissa, imageCredit: 'CREDIT_harissa' },
-{ course: 'dessert', name: 'Gata', detail: 'A sweet, buttery pastry with a crumbly filling, often stamped with patterns.', image: gata, imageCredit: 'CREDIT_gata' },
+{ course: 'starter', name: 'Spas', detail: 'A warm, tangy soup of yoghurt, wheat grains and herbs.', image: spas, imageCredit: '' },
+{ course: 'main', name: 'Harissa', detail: 'Wheat and chicken or lamb cooked for hours into a thick porridge.', image: harissa, imageCredit: '' },
+{ course: 'dessert', name: 'Gata', detail: 'A sweet, buttery pastry with a crumbly filling, often stamped with patterns.', image: gata, imageCredit: '' },
 ],
 drinks: [
-{ name: 'Armenian brandy', kind: 'Spirit', detail: 'Grape brandy aged in oak, the country’s most famous drink.', image: brandy, imageCredit: 'CREDIT_brandy' },
-{ name: 'Areni wine', kind: 'Wine', detail: 'Red wine from the Areni grape of the Vayots Dzor hills.', image: wine, imageCredit: 'CREDIT_wine' },
-{ name: 'Tan', kind: 'Soft drink', detail: 'Cool salted yoghurt thinned with water.', image: tan, imageCredit: 'CREDIT_tan' },
+{ name: 'Armenian brandy', kind: 'Spirit', detail: 'Grape brandy aged in oak, the country’s most famous drink.', image: brandy, imageCredit: '' },
+{ name: 'Areni wine', kind: 'Wine', detail: 'Red wine from the Areni grape of the Vayots Dzor hills.', image: wine, imageCredit: '' },
+{ name: 'Tan', kind: 'Soft drink', detail: 'Cool salted yoghurt thinned with water.', image: tan, imageCredit: '' },
 ],
 },
 music: [
