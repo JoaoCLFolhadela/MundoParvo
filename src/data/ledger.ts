@@ -218,7 +218,16 @@ export function checkLedger(c: CountryProfile): string[] {
   for (const [k, l] of [['Head of state', p.headOfState], ['Head of government', p.headOfGovernment]] as const) {
     if (!l.portrait || !l.bio || !l.wiki) out.push(`Politics › ${k}: needs portrait, bio and wiki link`);
   }
-  atLeast('Politics › parties', p.parliament.parties.length, L.min.parties);
+  const { composition, parties, seats } = p.parliament;
+  if (composition) {
+    // Appointed councils and single-party assemblies list every seat without inventing parties.
+    atLeast('Politics › parliamentary groups', parties.length, 1);
+    if (parties.reduce((sum, party) => sum + party.seats, 0) !== seats) {
+      out.push('Politics › parliamentary groups must account for every seat');
+    }
+  } else {
+    atLeast('Politics › parties', parties.length, L.min.parties);
+  }
   atLeast('Politics › who holds power', p.power?.holders.length ?? 0, L.min.powerHolders);
   atLeast('Politics › ideas', p.ideas.length, L.min.ideas);
 
