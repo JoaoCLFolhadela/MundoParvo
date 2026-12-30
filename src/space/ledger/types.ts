@@ -49,6 +49,8 @@ export interface WorldLedger {
   facts: string[];
   /** The overview's tiles, for what is no planet. A planet's come from `planets.ts` */
   tiles?: [label: string, value: string][];
+  /** Earth = 1, for the weight over there of what is no planet. A planet's comes from `planets.ts` */
+  gravity?: number
   /** Rows under the tiles of the overview */
   about: [label: string, value: string][];
   /** How long a person would last outside without a suit, and why: one or two sentences (Life tab) */

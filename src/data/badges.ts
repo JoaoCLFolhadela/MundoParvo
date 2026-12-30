@@ -130,6 +130,7 @@ export function badges(p: BadgeState): Badge[] {
     set('heavens', 'space', 'Stargazer', 'Planets, moons, stars and galaxies seen.', sky.length, WORLD_IDS.length + SKY.size, [1, 5, ...shares(WORLD_IDS.length + SKY.size, 0.4, 0.65, 0.9)], (n) => sum(sky.slice(0, n))),
     set('craft', 'space', 'Satellite Spotter', 'Satellites, probes and landers found.', CRAFT.filter((id) => found.has(`thing:${id}`)).length, CRAFT.length, [1, 5, ...shares(CRAFT.length, 0.4, 0.65, 0.9)], each(POINTS.thing)),
     set('oldest-light', 'space', 'Far Enough', 'Views on the way out into space.', done.space.views.have, VIEWS, [1, 2, 3, 5, VIEWS - 1], each(POINTS.view)),
+    feat('ascent', 'space', 'The Way Up', 'Meet every craft on the way up to space.', done.space.steps.have === done.space.steps.of, done.space.steps.of * POINTS.thing),
     feat('black-hole', 'space', 'Point of No Return', 'Fall into the black hole.', done.space.fall, POINTS.fall, true),
     feat('icarus', 'space', 'Icarus', 'Fly too close to the Sun.', done.space.icarus, POINTS.icarus, true),
     feat('the-end', 'space', 'The End of It All', 'Go on past the oldest light.', done.space.ending, POINTS.ending, true),

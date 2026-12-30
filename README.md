@@ -15,7 +15,7 @@ Mundo Parvo shows a little at a time, and every deeper step is one click away:
 4. **Deep dive**: the trends window, with charts and world ranks.
 
 **God mode** adds the layer menu: map modes that recolour the world by any indicator, pins and comparisons.
-It is offered after 10 countries opened or 3 trend windows (`src/hooks/useExplorer.ts`), or early by typing `olympus` anywhere.
+It is offered after 3 countries opened, one of them read in all five tabs and 2 minutes on the page (`src/hooks/useExplorer.ts`), or early by typing `olympus` anywhere.
 Once earned, Settings switches between Observer and God; the choice is remembered in the browser.
 
 Zooming out past the whole map leads into space.

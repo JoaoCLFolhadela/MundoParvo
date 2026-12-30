@@ -1,5 +1,6 @@
 import type { Card } from './levels';
 import callisto from './maps/callisto.webp';
+import enceladus from './maps/enceladus.webp';
 import europa from './maps/europa.webp';
 import ganymede from './maps/ganymede.webp';
 import io from './maps/io.webp';
@@ -12,6 +13,7 @@ import mercurySmall from './maps/far/mercury.webp';
 import moon from './maps/moon.webp';
 import neptune from './maps/neptune.webp';
 import neptuneSmall from './maps/far/neptune.webp';
+import phobos from './maps/phobos.webp';
 import saturn from './maps/saturn.webp';
 import saturnSmall from './maps/far/saturn.webp';
 import sun from './maps/sun.webp';
@@ -127,7 +129,7 @@ export const WORLDS: Record<string, World> = {
   mars: {
     map: mars, small: marsSmall, colour: '#c1744f', air: [0.95, 0.72, 0.55], r: 0.24, lean: 25.2, hours: 24.6, face: 95, line: 'Home to our rovers',
     moons: [
-      { ...card('phobos', 'Phobos', 'A lumpy little moon that goes round three times a day.', [['Across', '22 km'], ['One lap', '7.7 hours'], ['Found', '1877']]), colour: '#8f7f72', size: 0.1, far: 1.75, start: 5.75, days: 0.32 },
+      { ...card('phobos', 'Phobos', 'A lumpy little moon that goes round three times a day.', [['Across', '22 km'], ['One lap', '7.7 hours'], ['Found', '1877']]), map: phobos, colour: '#8f7f72', size: 0.1, far: 1.75, start: 5.75, days: 0.32 },
       { ...card('deimos', 'Deimos', 'So small that you could jump off it.', [['Across', '12 km'], ['One lap', '30 hours'], ['Found', '1877']]), colour: '#a39384', size: 0.08, far: 3, start: 3.5, days: 1.26 },
     ],
     probes: [
@@ -159,7 +161,7 @@ export const WORLDS: Record<string, World> = {
   saturn: {
     map: saturn, small: saturnSmall, colour: '#dcc79c', cloudy: true, rings: 'saturn', r: 0.2, lean: 26.7, hours: 10.7, face: 0, line: 'Rings of ice, with two moons to watch', sites: [],
     moons: [
-      { ...card('enceladus', 'Enceladus', 'Jets of water shoot into space through cracks in its ice.', [['Across', '504 km'], ['One lap', '1.4 days'], ['Found', '1789']]), colour: '#d5dde2', size: 0.09, far: 2.9, start: 3.65, days: 1.37 },
+      { ...card('enceladus', 'Enceladus', 'Jets of water shoot into space through cracks in its ice.', [['Across', '504 km'], ['One lap', '1.4 days'], ['Found', '1789']]), map: enceladus, colour: '#d5dde2', size: 0.09, far: 2.9, start: 3.65, days: 1.37 },
       { ...card('titan', 'Titan', 'Thick orange haze hides lakes of liquid gas.', [['Across', '5,150 km'], ['One lap', '15.9 days'], ['Found', '1655'], ['Visited by', 'Huygens, 2005']]), map: titan, colour: '#dba045', air: [0.95, 0.7, 0.35], cloudy: true, size: 0.23, far: 4, start: 0.75, days: 15.95 },
     ],
     probes: [{ ...card('cassini', 'Cassini', 'Thirteen years among the rings and moons, then it dived into Saturn on purpose.', [['From', 'United States and Europe'], ['In orbit', '2004 to 2017']]), far: 3.5, start: 5.3 }],

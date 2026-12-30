@@ -1,4 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { Ascent, type AscentHandle } from './Ascent';
+import { STEPS } from './ascent';
 import { makeBalls } from './ball';
 import { EARTH, WORLDS, isEarth, moonOf, type Focus } from './bodies';
 import { writeSpaceLink, type SpacePlace } from './link';
@@ -6,12 +8,13 @@ import { makeClouds, ramp, seeded } from './clouds';
 import { FAMOUS } from './craft';
 import { Layers, type LayersHandle } from './layers/Layers';
 import { OPENS, makeCosmos, sizeAt } from './cosmos';
-import { FAR, FULL, SWAP, type Flight } from './flight';
+import { FAR, FULL, LINGER_FOR, SWAP, type Flight } from './flight';
 import { HOLE, LENS, makeGalaxy } from './galaxy3d';
 import { GalaxyCamera } from './galaxyCamera';
 import { makeGlobe } from './globe';
 import { LEVELS, PLANETS, moonAngle, type Card, type Level } from './levels';
-import { makeLight } from './light';
+import { focalOf, makeLight } from './light';
+import { FlatMap } from './FlatMap';
 import { createPortal } from 'react-dom';
 import { SearchBox } from '../components/SearchBox';
 import { FINDS, needs, reached, searchSpace, type Find } from './search';
@@ -43,7 +46,8 @@ const Swallowed = lazy(() => import('./Swallowed'));
 const loadEclipse = () => import('./Eclipse');
 const Eclipse = lazy(loadEclipse);
 /** The worlds that have a ledger so far */
-const LEDGERS = new Set(['sun', 'earth', 'mars']);
+const LEDGERS = new Set(['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'triton']);
 // A place added out here but not to the list would earn nothing
 if (import.meta.env.DEV) {
   const listed = new Set([...WORLD_IDS, ...THING_IDS, 'earth', 'milky-way']);
@@ -163,11 +167,18 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   /** A landing place the world is turning to show */
   const seek = useRef<string | null>(null);
   const layers = useRef<LayersHandle>(null);
+  /** The craft that drift past on the climb to the Earth, and the one being read about */
+  const ascent = useRef<AscentHandle>(null);
+  const [step, setStep] = useState<number | null>(null);
+  const openStep = useCallback((i: number | null) => {
+    if (i !== null) setPicked(null);
+    setStep(i);
+  }, []);
 
   // The drawing loop reads these without restarting
-  const live = useRef({ picked, ledger, station, onAway, onArrived, onHome });
+  const live = useRef({ picked, ledger, station, step, onAway, onArrived, onHome });
   useEffect(() => {
-    live.current = { picked, ledger, station, onAway, onArrived, onHome };
+    live.current = { picked, ledger, station, step, onAway, onArrived, onHome };
   });
 
   useEffect(() => {
@@ -228,6 +239,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     let away = false;
     let there = false;
     let raf = 0;
+    /** Where the zoom was when a craft's card opened: zooming on puts it away */
+    let readingAt: number | null = null;
     /** How long we have been falling into the Sun, 0–1 */
     let plunge = 0;
     let last = 0;
@@ -251,6 +264,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     let pitch = 0;
     /** Near a planet we look at its moons more from the side */
     let nearPitch = 20 * DEG;
+    /** Where we look, up or down, from inside the oldest light */
+    let lookUp = 0;
     /** How far there still is to swing round, on the way to our Moon */
     let swing = 0;
     let stop = 0;
@@ -440,7 +455,15 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       const dt = Math.min(50, last ? now - last : 16);
       last = now;
       choose();
+      const reading = live.current.step !== null;
+      flight.reading = reading;
+      flight.linger = STEPS.filter((s) => !explorer.foundSoFar().includes(`step:${s.id}`)).map((s) => (s.from + s.to - LINGER_FOR) / 2);
       flight.tick(dt);
+      if (!reading) readingAt = null;
+      else if (Math.abs(flight.goal - (readingAt ??= flight.goal)) > 0.07) setStep(null);
+      // On the way out only: coming home nobody is stopped
+      const climbing = flight.grounded && flight.heading !== 'home' && flight.t < THERE;
+      ascent.current?.fly(climbing ? flight.t : -1, w, h);
       if (flight.eclipsed !== ending) {
         setEclipse((ending = flight.eclipsed));
         if (ending) setBonus(explorer.recordFound('ending') ? POINTS.ending : 0);
@@ -487,7 +510,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
           lamplit = true;
           live.current.onArrived();
         }
-        if (!there) { setPicked(null); setLedger(null); setStation(null); }
+        if (!there) { setPicked(null); if (flight.heading === 'home') setStep(null); setLedger(null); setStation(null); }
       }
       const deep = Math.max(0, t - 1);
       if (t >= 1) cosmos.prepare();
@@ -495,6 +518,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         stop = Math.round(deep);
         setLevel(stop);
         setPicked(null);
+        setStep(null);
         setLedger(null);
         setStation(null);
       }
@@ -613,10 +637,13 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         loadEclipse().then((m) => m.preload(), () => { fetched = false; });
       }
       if (light && deep > 5.1) {
-        const open = smooth(ramp(5 + OPENS + 0.02, 5.99, deep));
+        const through = smooth(ramp(5 + OPENS + 0.02, 5.99, deep));
+        const small = unit * sizeAt(6, deep);
         light.draw({
-          x: 0, y: midY - h / 2, radius: unit * sizeAt(6, deep) * (1 - 0.12 * open), spread: Math.min(w * 0.465, ball * 1.7) * (1 - 0.7 * flight.past),
-          open, solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)) * (1 - flight.past), turn: yaw, tilt: (0.4 - pitch * 0.2) * (1 - open),
+          // The ball grows past the corners of the screen, and by then we are looking round from inside it
+          x: 0, y: midY - h / 2, radius: small + (Math.hypot(w, h) * 0.75 - small) * through ** 2,
+          inside: smooth(ramp(0.45, 1, through)), solid: smooth(ramp(5.3, 5.68, deep)), shown: smooth(ramp(5.1, 5.4, deep)) * (1 - flight.past),
+          turn: yaw, tilt: 0.4 - pitch * 0.2, lookUp, away: flight.past,
         });
       }
 
@@ -721,6 +748,11 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       if (near && (flight.t > 1.5 || !flight.grounded)) {
         yaw += dx;
         nearPitch = upTo(nearPitch + dy);
+      } else if (flight.t > 6.6) {
+        // Inside the oldest light the sky follows the finger, any way round
+        const by = focalOf(w, h);
+        yaw += (e.clientX - drag.x) / by;
+        lookUp = Math.max(-1.5, Math.min(1.5, lookUp + (e.clientY - drag.y) / by));
       } else if (!near) {
         yaw += (e.clientX - drag.x) / disc;
         pitch = Math.max(stop === 3 && galaxy ? -1.5 : 0.15, Math.min(1.5, pitch + (e.clientY - drag.y) / disc));
@@ -735,6 +767,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
       if (drag?.id !== e.pointerId) return;
       // A tap on empty sky or on the Earth puts the card away
       if (drag.moved < 6 && e.type === 'pointerup') {
+        setStep(null);
         if (!live.current.picked && stop === 1 && onPlanet({ x: e.clientX, y: e.clientY })) tapBall.current();
         else if (!live.current.picked && !stop) {
           const edge = box.getBoundingClientRect();
@@ -803,7 +836,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
     if (pressed) asked.current = null;
     if (LEDGERS.has(id)) {
       // The Earth's only where there is room beside it for its legend and menu
-      if (pressed || (!onPhone() && !(id === 'earth' && (greeted.current || window.innerWidth < 1100)))) setLedger(id);
+      if (pressed || (!onPhone() && !(id === 'earth' && live.current.step !== null) && !(id === 'earth' && (greeted.current || window.innerWidth < 1100)))) setLedger(id);
       if (id === 'earth') greeted.current = true;
     } else if (pressed && id !== 'earth') setPicked(id);
   }, [level, resting, arrived, focus]);
@@ -835,6 +868,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
 
   /** Sets off for something searched for */
   const seekOut = (id: string) => {
+    setStep(null);
     const to = FINDS.find((f) => f.id === id)!;
     wish.current = asked.current = seek.current = null;
     setPicked(null);
@@ -904,6 +938,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   /** Pressing a planet or a moon goes there, and a world with a ledger opens it; everything else shows its card.
    * From the Solar System a planet is first seen among its moons */
   const pick = (id: string) => {
+    setStep(null);
     setErrand(null);
     if (STATIONS.has(id)) { setPicked(null); setStation(id); }
     else if (level === 2 && (id === 'sun' || PLANETS.some((p) => p.id === id))) fly(id, null, 1);
@@ -915,7 +950,9 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
   };
   useEffect(() => {
     tapBall.current = () => {
-      if (level <= 1 && !focus.moon && LEDGERS.has(focus.planet)) setLedger(focus.planet);
+      // Up close the ball is the moon we went to; further out it is the planet
+      const id = level ? focus.planet : focus.moon ?? focus.planet;
+      if (level <= 1 && !(level && focus.moon) && LEDGERS.has(id)) setLedger(id);
       else if (level === 1) fly(focus.planet, null);
     };
   });
@@ -931,6 +968,7 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
         searchSlot,
       )}
       <Layers ref={layers} atEarth={ours} arrived={arrived} night={mapNight} busy={picked !== null} onOpen={() => setPicked(null)} />
+      <Ascent ref={ascent} atEarth={arrived && resting && home && !picked && !station && !(ledger && onPhone())} open={step} onOpen={openStep} />
       <div className="space-ui" inert={!arrived}>
         <div className="space-places" inert={!resting}>
           {places.map((c) => (
@@ -945,8 +983,8 @@ export default function SpaceView({ flight, mapRef, mapCentre, night, start, onA
             </button>
           ))}
         </div>
-        <button className="space-btn space-home" onClick={() => flight.home()}>
-          <svg viewBox="0 0 16 16" aria-hidden><path d="M10 3 5 8l5 5" /></svg>Back to the map
+        <button className="space-btn space-home" onClick={() => flight.home()} aria-label="Back to the map" title="Back to the map">
+          <FlatMap />
         </button>
         {card && (
           <section className="space-card" aria-label={card.full}>

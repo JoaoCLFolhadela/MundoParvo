@@ -5,10 +5,14 @@
 .space-seals, .space-pop { background: linear-gradient(180deg, #0c1830, #04060d); border: 1.5px solid var(--sp-line); box-shadow: inset 0 0 0 3px #04060d, inset 0 0 0 4px rgba(75,134,255,0.35), 0 10px 26px rgba(0,0,0,0.6); }
 .space-seals { display: flex; gap: 6px; padding: 8px 12px 6px; border-radius: 40px; }
 .space-seals button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: var(--seal); padding: 0; font-size: 0.78rem; line-height: 1.1; white-space: nowrap; color: var(--sp-soft); background: none; border: 0; cursor: pointer; }
-.space-seals .dock-seal { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sp-ink); background: radial-gradient(circle at 40% 28%, #1d3a6b, #050b18 75%); border: 2px solid #4b86ff; box-shadow: 0 3px 5px rgba(0,0,0,0.65); }
-.space-seals .space-icon { width: 24px; height: 24px; }
+/* The seals are paintings, each with its rim drawn: the open one swaps to its lit twin */
+.space-seals .dock-seal { position: relative; display: block; width: 44px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 3px 5px rgba(0,0,0,0.65); }
+.space-seals .dock-seal img { display: block; width: 100%; height: 100%; }
+.space-seals .dock-seal img.lit, .space-seals button[aria-expanded='true'] .dock-seal img { display: none; }
+.space-seals button[aria-expanded='true'] .dock-seal img.lit { display: block; }
+.space-seals button:hover .dock-seal img { filter: brightness(1.15); }
 .space-seals button[aria-expanded='true'] { color: var(--sp-cyan); }
-.space-seals button[aria-expanded='true'] .dock-seal { color: #04121f; background: radial-gradient(circle at 40% 28%, #e8ffff, #55e6e6 50%, #2a7fbf); border-color: #cffcff; box-shadow: 0 0 0 3px rgba(85,230,230,0.5), 0 0 18px rgba(85,230,230,0.7); }
+.space-seals button[aria-expanded='true'] .dock-seal { box-shadow: 0 0 0 1px #cffcff, 0 0 16px rgba(85,230,230,0.75); }
 /* How many of the group are switched on: several can be at once out here */
 .space-seals b { position: absolute; right: -5px; top: -5px; min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 3px; font-size: 0.75rem; line-height: 15px; color: #04121f; background: var(--sp-cyan); border: 1px solid #04060d; border-radius: 9px; }
 
@@ -33,7 +37,9 @@
 .space-key { display: flex; flex-direction: column; max-height: calc(100% - 100px); position: absolute; right: 16px; top: 16px; width: 270px; padding: 6px 8px 8px; font-family: var(--body); background: var(--sp-panel); border: 1px solid var(--sp-line); border-radius: 8px; pointer-events: auto; -webkit-touch-callout: none; }
 .space-key[data-floats] { cursor: grab; touch-action: none; }
 .space-key[data-floats][data-dragging] { cursor: grabbing; }
-.space-key[data-min] { width: auto; min-width: 180px; }
+/* Folded, it is as tall as the way back to the map, across from it */
+.space-key[data-min] { justify-content: center; width: auto; min-width: 180px; height: 44px; box-sizing: border-box; padding-block: 0; }
+.space-key[data-min] h3 { margin-top: 0; }
 .space-key .key-grip i { border-color: #2f5ea8; }
 .space-key .key-grip button { color: var(--sp-soft); }
 .space-key h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 2px 0 0; padding-left: 0.4rem; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.06em; }
@@ -80,8 +86,8 @@
   .space-months { bottom: 172px; }
   .space-layers-ui.with-menu .space-months, .space-layers-ui:has(.space-card) .space-months, .space-layers-ui.busy .space-months { visibility: hidden; }
   .space-layers-ui:has(.space-card) .space-toggles, .space-layers-ui.busy .space-toggles { visibility: hidden; }
-  /* A finger drags nothing here: the legend keeps the corner under the top */
-  .space-key { right: 12px; top: 64px; width: 230px; max-height: calc(100% - 210px); }
+  /* A finger drags nothing here: the legend keeps the top corner, level with the way back */
+  .space-key { right: 12px; top: 12px; width: 230px; max-height: calc(100% - 210px); }
   /* Small enough to leave the Earth in sight */
   .space-fleets { max-height: 170px; }
   .space-layers-ui.with-menu .space-key, .space-layers-ui:has(.space-card) .space-key, .space-layers-ui.busy .space-key { visibility: hidden; }
@@ -90,7 +96,6 @@
 @media (max-height: 510px) {
   .space-list { max-height: calc(100vh - 190px); }
   .space-months { left: auto; right: 12px; bottom: 76px; width: 270px; transform: none; }
-  .space-key { top: 12px; }
   .space-layers-ui:has(.space-card) .space-key { visibility: hidden; }
   .space-ui.with-menu .space-card { display: none; }
 }

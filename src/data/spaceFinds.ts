@@ -17,11 +17,14 @@ export const THING_IDS = [
   'perseverance', 'curiosity', 'zhurong', 'opportunity', 'viking1',
   'voyager', 'here', 'sgr', 'magellanic', 'andromeda', 'triangulum', 'virgo', 'perseus', 'coma', 'shapley',
 ];
+/** The craft that took people higher, met on the way up to the Earth (space/ascent.ts), in order */
+export const STEP_IDS = ['balloon', 'sounding', 'wright', 'v2', 'saturn'];
 /** Tabs of the ledgers out there */
 export const SPACE_TABS = [
-  ...['sun', 'earth', 'mars'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
+  ...['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
+  'io', 'europa', 'ganymede', 'callisto', 'enceladus', 'titan', 'triton'].flatMap((w) => ['geography', 'life', 'satellites', 'exploration', 'stories'].map((t) => `${w}:${t}`)),
   'iss:modules', 'iss:partners', 'iss:inside', 'perseverance:instruments', 'perseverance:journey',
-  ...['hubble', 'webb', 'voyager', 'juno'].map((c) => `${c}:journey`),
+  ...['hubble', 'webb', 'voyager', 'juno', 'cassini', 'apollo11', 'mro', 'parker'].map((c) => `${c}:journey`),
 ];
 /** The station's pressurised modules, by the names in space/iss.ts. Trusses, wings and ships earn nothing */
 export const MODULE_IDS = [

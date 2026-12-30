@@ -3,9 +3,12 @@ import { makeRound, MAP_SECONDS, ROUND, SECONDS, type Question, type Topic } fro
 import { formatValue } from '../data/indicators';
 import { EURO } from '../data/money';
 import { POINTS, standing, WORTH } from '../data/ranks';
+import worldSeal from '../assets/layers/land.webp';
+import worldSealOpen from '../assets/layers/land-open.webp';
+import spaceSeal from '../space/layers/seals/orbit.webp';
+import spaceSealOpen from '../space/layers/seals/orbit-open.webp';
 import { useCurrency } from '../hooks/useCurrency';
 import { explorer, useExplorer } from '../hooks/useExplorer';
-import { LayerIcon, type LayerIconId } from './LayerIcons';
 import { QuizMap } from './QuizMap';
 import { RankMedal } from './RankMedal';
 import { NextRank } from './RankWindow';
@@ -13,11 +16,18 @@ import { Sapientia } from './Sapientia';
 
 const rightAnswer = (q: Question) => (q.kind === 'map' ? q.target : q.answer);
 
-/** The drawing over a question that has no picture, by what its id says it tests */
-const ICONS: [start: string, icon: LayerIconId][] = [
-  ['capital', 'banner'], ['most:population', 'crowd'], ['most:area', 'land'], ['most:gdp', 'sack'], ['most:life', 'hourglass'], ['year', 'hourglass'],
+/** João's paintings over a question that has no picture: the menu's icons without their rims */
+const ART = import.meta.glob<string>('../assets/quiz/*.webp', { eager: true, import: 'default' });
+/** Which one, by what the question's id says it tests; a curiosity gets the jester */
+const ICONS: [start: string, icon: string][] = [
+  ['capital', 'land'], ['most:population', 'people'], ['most:area', 'land'], ['most:gdp', 'economy'], ['most:life', 'people'], ['year', 'culture'],
 ];
-const iconFor = (id: string) => ICONS.find(([start]) => id.startsWith(start))?.[1] ?? 'parvo';
+/** Out in space there is one for them all: the seal of what is in orbit */
+const iconFor = (id: string) =>
+  id.startsWith('space:') ? spaceSealOpen : ART[`../assets/quiz/${ICONS.find(([start]) => id.startsWith(start))?.[1] ?? 'laurel'}.webp`];
+
+/** What a round can be about, each with its seal, resting and chosen */
+const TOPICS: [Topic, string, string, string][] = [['world', 'The world', worldSeal, worldSealOpen], ['space', 'Space', spaceSeal, spaceSealOpen]];
 
 const LEVELS = ['Easy', 'Medium', 'Hard'];
 
@@ -157,8 +167,11 @@ export function Quiz({ inSpace, onDone }: { inSpace: boolean; onDone: () => void
         <h2>Ready?</h2>
         {flown && (
           <div className="quiz-topics" role="group" aria-label="What to be asked about">
-            {(['world', 'space'] as const).map((t) => (
-              <button key={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t === 'world' ? 'The world' : 'Space'}</button>
+            {TOPICS.map(([t, name, resting, chosen]) => (
+              <button key={t} aria-pressed={topic === t} onClick={() => setTopic(t)}>
+                <img src={topic === t ? chosen : resting} alt="" draggable={false} />
+                {name}
+              </button>
             ))}
           </div>
         )}
@@ -203,7 +216,7 @@ export function Quiz({ inSpace, onDone }: { inSpace: boolean; onDone: () => void
         <Pips results={results} of={round.length} />
       </div>
       <div className={`quiz-ask${q.kind === 'choice' && !picture ? ' plain' : ''}`}>
-        {q.kind === 'choice' && !picture && <LayerIcon id={iconFor(q.id)} />}
+        {q.kind === 'choice' && !picture && <img className="quiz-icon" src={iconFor(q.id)} alt="" draggable={false} />}
         <h3>{q.text}</h3>
         {q.kind === 'map' && <QuizMap key={q.id} target={q.target} given={given} onPick={answer} />}
         {picture && (

@@ -1,11 +1,12 @@
 import { useCallback, useRef, useState } from 'react';
 import { useExplorer } from '../hooks/useExplorer';
-import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY, WORTH } from '../data/ranks';
+import { POINTS, RANKS, SPACE_GATE, standing, TABS_PER_COUNTRY } from '../data/ranks';
 import { BadgeShelf } from './BadgeShelf';
 import { Quiz } from './Quiz';
 import { RankCard } from './RankCard';
 import { RankMedal } from './RankMedal';
 import { Sapientia } from './Sapientia';
+import { Term } from './Term';
 
 const number = (n: number) => n.toLocaleString('en-GB');
 
@@ -49,24 +50,17 @@ export function RankWindow({ start, inSpace, onClose }: { start: 'ranks' | 'quiz
     pressed.current?.focus();
   }, []);
   const of = (c: { have: number; of: number }) => `${c.have} of ${c.of}`;
-  const each = (n: number | string) => `+${n} each`;
   const { space } = done;
-  const earn: [label: string, have: string, gain: string][] = [
-    ['Countries explored', of({ have: done.explored, of: done.countries.of }), each(POINTS.country + TABS_PER_COUNTRY * POINTS.tab)],
-    ['Maps and layers', of(done.layers), each(POINTS.layer)],
-    ['Pins read', number(done.pins), each(POINTS.pin)],
-    ['Views of space', of(space.views), each(POINTS.view)],
-    ['Planets and moons', of(space.worlds), each(POINTS.world)],
-    ['Space discoveries', of(space.things), each(POINTS.thing)],
-    ['Space ledger tabs', of(space.tabs), each(POINTS.tab)],
-    ['ISS modules', of(space.modules), each(POINTS.module)],
-    ['Trivia', number(done.quiz), each(`${WORTH[0]} to ${WORTH[2]}`)],
-    ['Wrong answers', number(done.misses), each(POINTS.miss)],
+  // Only what has a full count. Pins, trivia and the one-off finds have their badges
+  const earn: [label: string, have: string, gain: number][] = [
+    ['Countries explored', of({ have: done.explored, of: done.countries.of }), POINTS.country + TABS_PER_COUNTRY * POINTS.tab],
+    ['Maps and layers', of(done.layers), POINTS.layer],
+    ['Views of space', of(space.views), POINTS.view],
+    ['Planets and moons', of(space.worlds), POINTS.world],
+    ['Space discoveries', of(space.things), POINTS.thing],
+    ['Space ledger tabs', of(space.tabs), POINTS.tab],
+    ['ISS modules', of(space.modules), POINTS.module],
   ];
-  // The secrets are named only once found
-  if (space.fall) earn.push(['Into the black hole', 'Once', `+${POINTS.fall}`]);
-  if (space.icarus) earn.push(['Too close to the Sun', 'Once', `+${POINTS.icarus}`]);
-  if (space.ending) earn.push(['The end of it all', 'Once', `+${number(POINTS.ending)}`]);
 
   return (
     <div className="modal-backdrop rank-backdrop" onClick={(e) => { if (e.target === e.currentTarget && !playing) onClose(); }}>
@@ -89,6 +83,8 @@ export function RankWindow({ start, inSpace, onClose }: { start: 'ranks' | 'quiz
                 <p className="rank-points"><b>{number(points)}</b> <small><Sapientia /></small></p>
                 <NextRank />
                 <button className="gold-btn wide" onClick={() => setPlaying(true)} autoFocus>Take the quiz</button>
+                {/* Accounts and the leaderboard are still to be built */}
+                <button className="plain-btn rank-board" disabled>Leaderboard <small>Coming soon</small></button>
               </div>
               <div className="rank-page" role="tabpanel" hidden={tab !== 'all'}>
                 <ol className="rank-grid" aria-label="All ranks">
@@ -104,16 +100,13 @@ export function RankWindow({ start, inSpace, onClose }: { start: 'ranks' | 'quiz
                 <dl className="rank-earn">
                   {earn.map(([label, have, gain]) => (
                     <div key={label}>
-                      <dt>{label}</dt>
+                      <dt><Term text={<span>+{gain} <Sapientia /> each</span>}>{label}</Term></dt>
                       <dd>{have}</dd>
-                      <dd>{gain}</dd>
                     </div>
                   ))}
                 </dl>
-                {/* Accounts and the leaderboard are still to be built */}
-                <button className="plain-btn rank-board" disabled>Leaderboard <small>Coming soon</small></button>
               </div>
-              <div className="rank-page" role="tabpanel" hidden={tab !== 'badges'}>
+              <div className="rank-page badge-page" role="tabpanel" hidden={tab !== 'badges'}>
                 <BadgeShelf />
               </div>
             </div>

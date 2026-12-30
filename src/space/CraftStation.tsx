@@ -1,4 +1,4 @@
-/** Hubble, Webb, Voyager 1 and Juno up close (see Station.tsx): a model and a short ledger each */
+/** Hubble, Webb, Voyager 1, Juno, Cassini, the Eagle lander, the Reconnaissance Orbiter and Parker up close (see Station.tsx): a model and a short ledger each */
 import { craftModel } from './craftModel';
 import Station, { type Craft, type StationProps } from './Station';
 
@@ -114,6 +114,101 @@ const STORIES: Story[] = [
       ['NASA, Juno', 'https://science.nasa.gov/mission/juno/'],
       ['JPL, Juno press kit', 'https://www.jpl.nasa.gov/news/press_kits/juno/facts'],
       ['3D model: NASA VTAD', 'https://science.nasa.gov/resource/juno-3d-model'],
+    ],
+  },
+  {
+    id: 'cassini', name: 'Cassini', full: 'Saturn orbiter',
+    about: 'It spent thirteen years among the rings and moons of Saturn, and dropped a small probe onto the largest moon, Titan.',
+    tiles: [['Arrived', '2004'], ['Height', '6.8 m'], ['Weight', '5.7 tonnes'], ['Orbits', '294']],
+    rows: [['Launched', '15 October 1997'], ['Built by', 'United States and Europe'], ['Powered by', 'Heat from plutonium'], ['Passenger', 'Huygens, a probe for Titan'], ['Ended', '15 September 2017']],
+    journey: [
+      ['1997', 'Launched. It swings past Venus twice and the Earth once to gain speed.'],
+      ['2000', 'Flies past Jupiter on the way.'],
+      ['2004', 'Becomes the first spacecraft to orbit Saturn.'],
+      ['2005', 'Huygens lands on Titan, and Cassini passes its pictures home.'],
+      ['2006', 'Its radar finds what look like lakes of liquid methane and ethane on Titan.'],
+      ['2017', 'Dives between Saturn and its rings, then burns up in the planet’s clouds.'],
+    ],
+    facts: [
+      'Huygens is still the only craft to have landed in the outer Solar System.',
+      'Cassini flew through jets of water spraying from the moon Enceladus.',
+      'Its radio signals took more than an hour to reach the Earth.',
+    ],
+    sources: [
+      ['Wikipedia, Cassini–Huygens', 'https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens'],
+      ['Wikipedia, Huygens', 'https://en.wikipedia.org/wiki/Huygens_(spacecraft)'],
+      ['3D model: NASA 3D Resources', 'https://github.com/nasa/NASA-3D-Resources'],
+    ],
+  },
+  {
+    id: 'apollo11', name: 'Apollo 11', full: 'Lunar module Eagle',
+    about: 'The craft that carried the first people down to the Moon. Its lower half is still standing where it landed.',
+    tiles: [['Landed', '20 July 1969'], ['Height', '7 m'], ['Legs span', '9.4 m'], ['Weight', '15 tonnes']],
+    rows: [['Launched', '16 July 1969'], ['Built by', 'Grumman, United States'], ['Crew', 'Neil Armstrong and Buzz Aldrin'], ['Where', 'Sea of Tranquility'], ['Stayed', 'More than 21 hours']],
+    journey: [
+      ['16 July', 'Leaves Earth on a Saturn V rocket, along with the mother ship Columbia.'],
+      ['20 July', 'Parts from Columbia, where Michael Collins stays, and heads down.'],
+      ['Descent', 'The computer sounds alarms, and Armstrong steers past a field of boulders.'],
+      ['Landing', 'Touches down with little fuel to spare. “The Eagle has landed.”'],
+      ['21 July', 'The upper half lifts off, using the lower half as its launch pad.'],
+      ['After', 'The crew move back to Columbia, and the upper half is left circling the Moon.'],
+    ],
+    facts: [
+      'A switch needed for lift-off was broken by accident, and Aldrin pushed it in with a felt-tip pen.',
+      'A plaque on its ladder says “We came in peace for all mankind”.',
+      'Nobody knows where the upper half ended up.',
+    ],
+    sources: [
+      ['Wikipedia, Lunar Module Eagle', 'https://en.wikipedia.org/wiki/Lunar_Module_Eagle'],
+      ['Wikipedia, Apollo 11', 'https://en.wikipedia.org/wiki/Apollo_11'],
+      ['Wikipedia, Apollo Lunar Module', 'https://en.wikipedia.org/wiki/Apollo_Lunar_Module'],
+      ['3D model: NASA 3D Resources', 'https://github.com/nasa/NASA-3D-Resources'],
+    ],
+  },
+  {
+    id: 'mro', name: 'Reconnaissance Orbiter', full: 'Mars orbiter',
+    about: 'A sharp eye over Mars. It photographs the ground in fine detail and passes messages home from the rovers.',
+    tiles: [['Arrived', '2006'], ['One lap', '112 min'], ['Dish', '3 m'], ['Weight', '2.2 tonnes']],
+    rows: [['Launched', '12 August 2005'], ['From', 'United States'], ['Height over Mars', '250 to 316 km'], ['Main camera', 'A telescope half a metre wide'], ['Powered by', 'Sunlight, on two panels']],
+    journey: [
+      ['2005', 'Launched on an Atlas V rocket.'],
+      ['2006', 'Goes into orbit, then spends months skimming the thin air to lower its path.'],
+      ['2008', 'Photographs the Phoenix lander coming down on its parachute.'],
+      ['2012', 'Catches Curiosity on its parachute too.'],
+      ['2021', 'Perseverance lands at a site it helped to choose.'],
+      ['Since', 'Still at work, long past its planned life.'],
+    ],
+    facts: [
+      'From 300 km up, its best camera can make out things about 30 cm across.',
+      'It has seen fresh craters that dug up clean water ice.',
+      'By 2017 one of its cameras had pictured more than 99% of Mars.',
+    ],
+    sources: [
+      ['Wikipedia, Mars Reconnaissance Orbiter', 'https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter'],
+      ['3D model: NASA 3D Resources', 'https://github.com/nasa/NASA-3D-Resources'],
+    ],
+  },
+  {
+    id: 'parker', name: 'Parker Solar Probe', full: 'Sun probe',
+    about: 'It flies closer to the Sun than anything before it, through its outer air, hiding behind a heat shield.',
+    tiles: [['From the Sun', '6.2 million km'], ['Top speed', '191 km/s'], ['Heat shield', '2.3 m'], ['Weight', '685 kg']],
+    rows: [['Launched', '12 August 2018'], ['From', 'United States'], ['Named after', 'Eugene Parker, a solar scientist'], ['One lap', '88 days'], ['Shield', 'Carbon, 11 cm thick']],
+    journey: [
+      ['2018', 'Launched on a Delta IV Heavy rocket, and soon comes closer to the Sun than any craft before.'],
+      ['2021', 'Becomes the first to fly through the Sun’s outer air.'],
+      ['2024', 'The seventh and last swing past Venus tightens its path.'],
+      ['2024', 'On 24 December it makes its closest pass, and survives.'],
+      ['2025', 'Its main mission ends.'],
+      ['2029', 'Its extra mission is approved to run until then.'],
+    ],
+    facts: [
+      'At its fastest it could go from Lisbon to New York in about half a minute.',
+      'It was the first NASA craft named after a person still living.',
+      'It carries a memory card with the names of over a million people.',
+    ],
+    sources: [
+      ['Wikipedia, Parker Solar Probe', 'https://en.wikipedia.org/wiki/Parker_Solar_Probe'],
+      ['3D model: NASA 3D Resources', 'https://github.com/nasa/NASA-3D-Resources'],
     ],
   },
 ];
