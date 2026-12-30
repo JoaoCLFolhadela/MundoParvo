@@ -214,12 +214,12 @@ export const shared: Record<string, Stat> = {
   "Median age": {
     "label": "Median age",
     "indicator": "medianAge",
-    "value": "33.7 years",
-    "year": "2024",
+    "value": "35.8 years",
+    "year": "2023",
     "confidence": "official",
     "source": {
-      "name": "Eurostat (demo_pjanind)",
-      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table"
+      "name": "UN, via Our World in Data",
+      "url": "https://ourworldindata.org/grapher/median-age"
     }
   },
   "Power produced": {
