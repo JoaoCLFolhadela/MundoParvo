@@ -115,7 +115,7 @@ async function addEurostatNewer(indicators, list, keys) {
   Object.assign(iso2to3, { EL: 'GRC', UK: 'GBR', XK: 'XKX' });
   for (const key of keys.filter((k) => NEWER[k] && indicators[k])) {
     const [dataset, query] = NEWER[key];
-    const js = await getJson(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${dataset}?format=JSON&${query}&sinceTimePeriod=${TO}`);
+    const js = await getJson(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${dataset}?format=JSON&${query}&sinceTimePeriod=${TO - 1}`);
     const geo = js.dimension.geo.category.index;
     const time = js.dimension.time.category.index;
     let n = 0;
