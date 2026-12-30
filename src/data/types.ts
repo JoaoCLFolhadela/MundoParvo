@@ -91,7 +91,7 @@ export interface Party {
   inGovernment?: boolean;
 }
 
-export type LawStatus = 'legal' | 'restricted' | 'banned';
+export type LawStatus = 'legal' | 'restricted' | 'banned' | 'unverified';
 
 export interface Law {
   topic: string;
@@ -218,7 +218,7 @@ export interface Culture {
     /** One or two plain sentences on what the cuisine is built on */
     about?: string;
     /** World cuisine ranking (TasteAtlas): place, field size, score out of 5 and edition, e.g. "2026/27" */
-    ranking?: { rank: number; of: number; score: number; edition: string; source: Source; /** Set while the rank or score is a guess or unchecked: it stays in the data but is not shown */ hidden?: boolean };
+    ranking?: { hidden: true; reason: string } | { rank: number; of: number; score: number; edition: string; source: Source; /** Set while the rank or score is a guess or unchecked: it stays in the data but is not shown */ hidden?: boolean };
     /** Exactly three, in menu order: a starter, a main dish and a dessert */
     dishes: {
       course: 'starter' | 'main' | 'dessert';
@@ -243,7 +243,7 @@ export interface Culture {
     dimensions: {
       id: TemperamentId;
       name: string;
-      score: number;
+      score: number | null;
       low: string;
       high: string;
       /** Set when a dimension comes from a different source than `behaviour.source` */

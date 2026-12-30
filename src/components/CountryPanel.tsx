@@ -529,6 +529,7 @@ type Dim = CountryProfile['culture']['behaviour']['dimensions'][number];
 
 /** One Temperament axis; hovering (or tapping) the name explains it in a line or two. */
 function Dimension({ d }: { d: Dim }) {
+  if (d.score === null) return null;
   const tip = [TEMPERAMENT_INFO[d.id], d.example].filter(Boolean).join(' ');
   return (
     <div className="dimension">
@@ -649,6 +650,7 @@ function CultureView({ country }: { country: CountryProfile }) {
   const c = country.culture;
   const r = c.gastronomy.ranking?.hidden ? undefined : c.gastronomy.ranking;
   const drink = signatureDrink(c);
+  const measured = c.behaviour.dimensions.filter((d) => d.score !== null);
   const [openCard, setOpenCard] = useState<string | null>(null);
   const card = (name: string): CardState => ({ open: openCard === name, onToggle: () => setOpenCard((o) => (o === name ? null : name)) });
   return (
@@ -656,7 +658,12 @@ function CultureView({ country }: { country: CountryProfile }) {
 
       <SectionFold section={c.customs} />
 
-      <Fold title="Temperament" count={c.behaviour.dimensions.length}>
+      <Fold title="Temperament" count={measured.length || c.behaviour.traits.length}>
+        {measured.length < c.behaviour.dimensions.length && (
+          <p className="heritage-intro">
+            {measured.length ? 'Only measures with published scores are shown.' : 'No comparable survey scores available.'}
+          </p>
+        )}
         {c.behaviour.dimensions.map((d) => <Dimension key={d.id} d={d} />)}
         <div style={{ marginTop: '0.8rem' }}>
             {c.behaviour.traits.map((t) => (
