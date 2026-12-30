@@ -7834,5 +7834,851 @@
   "author": "Cabinet Public Relations Office of the Cabinet Secretariat, Japan",
   "licence": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sara_Zaafarani_(cropped).jpg"
+ },
+ "src/data/countries/laos/portraits/thongloun-sisoulith.jpg": {
+  "file": "File:Thongloun Sisoulith meets Putin 2026.jpg",
+  "author": "Office of the President of Russia",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thongloun_Sisoulith_meets_Putin_2026.jpg"
+ },
+ "src/data/countries/laos/portraits/saleumxay-kommasith.jpg": {
+  "file": "File:Saleumxay Kommasith (2023) (cropped).jpg",
+  "author": "首相官邸ホームページ",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saleumxay_Kommasith_(2023)_(cropped).jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/portraits/christine-kangaloo.jpg": {
+  "file": "File:The Hon Christine Kangaloo.jpg",
+  "author": "Aleem Khan",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Hon_Christine_Kangaloo.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/portraits/kamla-persad-bissessar.jpg": {
+  "file": "File:Kamla Persad-Bissessar, 2023.jpg",
+  "author": "US Embassy Trinidad and Tobago",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kamla_Persad-Bissessar,_2023.jpg"
+ },
+ "src/data/countries/lesotho/portraits/letsie-iii.jpg": {
+  "file": "File:King Letsie III at the Enthronement of Naruhito (1).jpg",
+  "author": "首相官邸ホームページ",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:King_Letsie_III_at_the_Enthronement_of_Naruhito_(1).jpg"
+ },
+ "src/data/countries/lesotho/portraits/sam-matekane.jpg": {
+  "file": "File:Sam Matekane.jpg",
+  "author": "United States Department of State Africa U.S.-Africa Leaders Summit: Photos and Videos",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sam_Matekane.jpg"
+ },
+ "src/data/countries/guyana/portraits/irfaan-ali.jpg": {
+  "file": "File:Irfaan Ali (2026-10-29) (cropped).jpg",
+  "author": "Foreign, Commonwealth & Development Office",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Irfaan_Ali_(2026-10-29)_(cropped).jpg"
+ },
+ "src/data/countries/barbados/portraits/jeffrey-bostic.jpg": {
+  "file": "File:Jeffrey Bostic 2021.png",
+  "author": "Barbados Today",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeffrey_Bostic_2021.png"
+ },
+ "src/data/countries/barbados/portraits/mia-mottley.jpg": {
+  "file": "File:Foreign Secretary Yvette Cooper meets with Barbados Prime Minister - 5535661749 (cropped).jpg",
+  "author": "Foreign, Commonwealth & Development Office",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Foreign_Secretary_Yvette_Cooper_meets_with_Barbados_Prime_Minister_-_5535661749_(cropped).jpg"
+ },
+ "src/data/countries/bahamas/portraits/philip-davis.jpg": {
+  "file": "File:Philip \"Brave\" Davis (profile).jpg",
+  "author": "Palácio do Planalto from Brasilia, Brasil",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Philip_%22Brave%22_Davis_(profile).jpg"
+ },
+ "src/data/countries/brunei/portraits/hassanal-bolkiah.jpg": {
+  "file": "File:Sultan Hassanal Bolkiah - 53857993945.jpg",
+  "author": "Chin Yu Chu / Pangalau",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sultan_Hassanal_Bolkiah_-_53857993945.jpg"
+ },
+ "src/data/countries/maldives/portraits/mohamed-muizzu.jpg": {
+  "file": "File:Dr Muizzu in December 2023.jpg",
+  "author": "The President's Office, Maldives",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dr_Muizzu_in_December_2023.jpg"
+ },
+ "src/data/countries/seychelles/portraits/patrick-herminie.jpg": {
+  "file": "File:Patrick Herminie - President of Seychelles (cropped2).jpg",
+  "author": "State House",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patrick_Herminie_-_President_of_Seychelles_(cropped2).jpg"
+ },
+ "src/data/countries/suriname/portraits/jennifer-geerlings-simons.jpg": {
+  "file": "File:Jennifer Geerlings-Simons, November 2025.jpg",
+  "author": "Lula Oficial",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jennifer_Geerlings-Simons,_November_2025.jpg"
+ },
+ "src/data/countries/laos/heritage/luang-prabang.jpg": {
+  "file": "File:Phou si Luang Prabang Laos プーシーの丘 ラオス・ルアンプラバーン DSCF6777.jpg",
+  "author": "松岡明芳",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg"
+ },
+ "src/data/countries/laos/heritage/vat-phou.jpg": {
+  "file": "File:Champasak, Laos, Wat Poo 03.jpg",
+  "author": "Mattana",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Champasak,_Laos,_Wat_Poo_03.jpg"
+ },
+ "src/data/countries/laos/heritage/plain-of-jars.jpg": {
+  "file": "File:Plainofjars 2.jpg",
+  "author": "Oliver Spalt",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Plainofjars_2.jpg"
+ },
+ "src/data/countries/laos/heritage/pha-that-luang.jpg": {
+  "file": "File:Pha That Luang, July 2023.jpg",
+  "author": "Coalfruit1012",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pha_That_Luang,_July_2023.jpg"
+ },
+ "src/data/countries/laos/heritage/wat-xieng-thong.jpg": {
+  "file": "File:Temple Wat Xieng Thong - Luang Prabang - Laos.jpg",
+  "author": "Basile Morin",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg"
+ },
+ "src/data/countries/laos/heritage/buddha-park.jpg": {
+  "file": "File:Buddha Park.jpg",
+  "author": "Dezwitser",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buddha_Park.jpg"
+ },
+ "src/data/countries/laos/dress/sinh.jpg": {
+  "file": "File:Phuan Girls.JPG",
+  "author": "PTD Phonsavan",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phuan_Girls.JPG"
+ },
+ "src/data/countries/laos/dress/hmong-festival-dress.jpg": {
+  "file": "File:Hmong traditional clothes in UNESCO World Heritage parade Luang Prabang Laos 25Nov2005.jpg",
+  "author": "Everhard van Eimeren",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hmong_traditional_clothes_in_UNESCO_World_Heritage_parade_Luang_Prabang_Laos_25Nov2005.jpg"
+ },
+ "src/data/countries/laos/dress/nang-sangkhane-dress.jpg": {
+  "file": "File:Nangsangkhane.jpg",
+  "author": "Lanphraya",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nangsangkhane.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/pigeon-point.jpg": {
+  "file": "File:Pigeon Point beach.jpg",
+  "author": "Kp93",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pigeon_Point_beach.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/asa-wright-nature-centre.jpg": {
+  "file": "File:Asa Wright Center.jpg",
+  "author": "Jimfbleak at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Asa_Wright_Center.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/queens-park-savannah.jpg": {
+  "file": "File:TnT Port of Spain 3.jpg",
+  "author": "Grueslayer",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TnT_Port_of_Spain_3.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/temple-in-the-sea.jpg": {
+  "file": "File:Waterloo Temple, Trinidad.jpg",
+  "author": "neiljs",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waterloo_Temple,_Trinidad.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/caroni-swamp.jpg": {
+  "file": "File:Caronipanchrisfitzpatrick.JPG",
+  "author": "Chris Fitzpatrick",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caronipanchrisfitzpatrick.JPG"
+ },
+ "src/data/countries/trinidad-and-tobago/heritage/fort-king-george.jpg": {
+  "file": "File:Fort King George and Lighthouse C IMG 2842.JPG",
+  "author": "Anneli Salo",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_King_George_and_Lighthouse_C_IMG_2842.JPG"
+ },
+ "src/data/countries/trinidad-and-tobago/dress/carnival-mas.jpg": {
+  "file": "File:Orange Carnival Masqueraders in Trinidad.jpg",
+  "author": "Jean-Marc /Jo BeLo/Jhon-John from Caracas, Venezuela",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_Carnival_Masqueraders_in_Trinidad.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/dress/indo-trinidadian-wraps.jpg": {
+  "file": "File:East Indian Coolies in Trinidad - Project Gutenberg eText 16035.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:East_Indian_Coolies_in_Trinidad_-_Project_Gutenberg_eText_16035.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/dress/moko-jumbie-costume.jpg": {
+  "file": "File:2020-03-12 dexter-stewart 103726-1 shaun-rambaran 2500.jpg",
+  "author": "Archedmandible",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-03-12_dexter-stewart_103726-1_shaun-rambaran_2500.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/dishes/doubles.jpg": {
+  "file": "File:FOOD Doubles 2.jpg",
+  "author": "Grueslayer",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FOOD_Doubles_2.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/dishes/callaloo.jpg": {
+  "file": "File:Callaloo.jpg",
+  "author": "https://www.flickr.com/photos/67276179@N08/",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Callaloo.jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/dishes/barfi.jpg": {
+  "file": "File:Almond Khoa based burfi Mumbai India (cropped).jpg",
+  "author": "Jay del Corro",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Almond_Khoa_based_burfi_Mumbai_India_(cropped).jpg"
+ },
+ "src/data/countries/trinidad-and-tobago/drinks/angostura-bitters.jpg": {
+  "file": "File:Angostura aromatic bitters dD.jpg",
+  "author": "Didier Descouens",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angostura_aromatic_bitters_dD.jpg"
+ },
+ "src/data/countries/lesotho/heritage/thaba-bosiu.jpg": {
+  "file": "File:685 Thaba Bosiu.jpg",
+  "author": "Marduk",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:685_Thaba_Bosiu.jpg"
+ },
+ "src/data/countries/lesotho/heritage/maletsunyane-falls.jpg": {
+  "file": "File:Maletsunyanefalls.JPG",
+  "author": "BagelBelt",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Maletsunyanefalls.JPG"
+ },
+ "src/data/countries/lesotho/heritage/katse-dam.jpg": {
+  "file": "File:Katse Dam.jpg",
+  "author": "SkyPixels",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katse_Dam.jpg"
+ },
+ "src/data/countries/lesotho/heritage/sehlabathebe-national-park.jpg": {
+  "file": "File:Early Morning view from Sehlabathebe House - panoramio.jpg",
+  "author": "Graham Maclachlan",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Early_Morning_view_from_Sehlabathebe_House_-_panoramio.jpg"
+ },
+ "src/data/countries/lesotho/heritage/sani-pass.jpg": {
+  "file": "File:Sani Pass heading into Lesotho.jpg",
+  "author": "Vaiz Ha",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sani_Pass_heading_into_Lesotho.jpg"
+ },
+ "src/data/countries/lesotho/heritage/kome-caves.jpg": {
+  "file": "File:Kome Cave Dwellings (Ha Kome) in Lesotho - 2382.jpg",
+  "author": "Amada44",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kome_Cave_Dwellings_(Ha_Kome)_in_Lesotho_-_2382.jpg"
+ },
+ "src/data/countries/lesotho/dress/mokorotlo.jpg": {
+  "file": "File:Mokorotlo.jpg",
+  "author": "Vanellus Foto",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mokorotlo.jpg"
+ },
+ "src/data/countries/lesotho/dress/basotho-blanket.jpg": {
+  "file": "File:Parade of Basotho women.jpg",
+  "author": "VirtualSteve",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parade_of_Basotho_women.jpg"
+ },
+ "src/data/countries/lesotho/dress/initiation-dress.jpg": {
+  "file": "File:Thee Graduation Day.jpg",
+  "author": "Tefo Maphale",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thee_Graduation_Day.jpg"
+ },
+ "src/data/countries/lesotho/dishes/chakalaka.jpg": {
+  "file": "File:Chakalaka.jpg",
+  "author": "philipp from cape town, south africa",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chakalaka.jpg"
+ },
+ "src/data/countries/lesotho/dishes/papa-le-moroho.jpg": {
+  "file": "File:Ugali & Sukuma Wiki.jpg",
+  "author": "Paresh Jai from Nairobi, Kenya",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+ },
+ "src/data/countries/lesotho/drinks/joala.jpg": {
+  "file": "File:Umqombothi.jpg",
+  "author": "Ntentema",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Umqombothi.jpg"
+ },
+ "src/data/countries/guyana/heritage/kaieteur-falls.jpg": {
+  "file": "File:GuyanaKaieteurFalls2004.jpg",
+  "author": "Sorenriise at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GuyanaKaieteurFalls2004.jpg"
+ },
+ "src/data/countries/guyana/heritage/st-georges-cathedral.jpg": {
+  "file": "File:20191121 Guyana 0048 Georgetown sRGB (49295795336).jpg",
+  "author": "Dan Lundberg",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20191121_Guyana_0048_Georgetown_sRGB_(49295795336).jpg"
+ },
+ "src/data/countries/guyana/heritage/stabroek-market.jpg": {
+  "file": "File:Stabroek.JPG",
+  "author": "(WT-shared) Roundtheworld 15:21, 16 November 2010 (EST)",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stabroek.JPG"
+ },
+ "src/data/countries/guyana/heritage/iwokrama-forest.jpg": {
+  "file": "File:Iwokrama Rainforest, Guyana (12179378186).jpg",
+  "author": "M M from Switzerland",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Iwokrama_Rainforest,_Guyana_(12179378186).jpg"
+ },
+ "src/data/countries/guyana/heritage/mount-roraima.jpg": {
+  "file": "File:Roraima3 (79).JPG",
+  "author": "Paolo Costa Baldi",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roraima3_(79).JPG"
+ },
+ "src/data/countries/guyana/heritage/demerara-harbour-bridge.jpg": {
+  "file": "File:20191122 Guyana 0171 Georgetown sRGB (49295935467).jpg",
+  "author": "Dan Lundberg",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20191122_Guyana_0171_Georgetown_sRGB_(49295935467).jpg"
+ },
+ "src/data/countries/guyana/dress/mashramani-costume.jpg": {
+  "file": "File:Mashramani-in-Guyana-2007-by-GuyaneseTavern.jpg",
+  "author": "King sheik at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mashramani-in-Guyana-2007-by-GuyaneseTavern.jpg"
+ },
+ "src/data/countries/guyana/dress/wai-wai-featherwork.jpg": {
+  "file": "File:Waiwai.jpg",
+  "author": "Marcelo Camargo/Agência Brasil",
+  "licence": "CC BY 3.0 br",
+  "page": "https://commons.wikimedia.org/wiki/File:Waiwai.jpg"
+ },
+ "src/data/countries/guyana/dishes/cassava-bread.jpg": {
+  "file": "File:Tortasdecasabe.JPG",
+  "author": "Rosa García",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tortasdecasabe.JPG"
+ },
+ "src/data/countries/guyana/dishes/pepperpot.jpg": {
+  "file": "File:Pepperpot (16135006279).jpg",
+  "author": "Simon Abrams from Brooklyn, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pepperpot_(16135006279).jpg"
+ },
+ "src/data/countries/guyana/dishes/rum-cake.jpg": {
+  "file": "File:Rum cake.jpg",
+  "author": "Kent Wang",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rum_cake.jpg"
+ },
+ "src/data/countries/guyana/drinks/mauby.jpg": {
+  "file": "File:Botellas de Maví (izq. - llena, der. - vacía), en Ponce, Puerto Rico (DSC02261).jpg",
+  "author": "Carmelo Ruro",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Botellas_de_Mav%C3%AD_(izq._-_llena,_der._-_vac%C3%ADa),_en_Ponce,_Puerto_Rico_(DSC02261).jpg"
+ },
+ "src/data/countries/barbados/heritage/historic-bridgetown-and-its-garrison.jpg": {
+  "file": "File:Bridgetown aerial.JPG",
+  "author": "P.Lechien",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bridgetown_aerial.JPG"
+ },
+ "src/data/countries/barbados/heritage/harrisons-cave.jpg": {
+  "file": "File:Harrisoncave1.JPG",
+  "author": "NeilEvans at English Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Harrisoncave1.JPG"
+ },
+ "src/data/countries/barbados/heritage/bathsheba.jpg": {
+  "file": "File:Bathsheba, Barbados 08.jpg",
+  "author": "Postdlf",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bathsheba,_Barbados_08.jpg"
+ },
+ "src/data/countries/barbados/heritage/st-nicholas-abbey.jpg": {
+  "file": "File:StNicholasAbbey.jpg",
+  "author": "Pontificalibus",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:StNicholasAbbey.jpg"
+ },
+ "src/data/countries/barbados/heritage/carlisle-bay.jpg": {
+  "file": "File:Carlisle Bay, Barbados.jpg",
+  "author": "Pontificalibus",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carlisle_Bay,_Barbados.jpg"
+ },
+ "src/data/countries/barbados/heritage/kensington-oval.jpg": {
+  "file": "File:Aerial View of Kensington Oval in Bridgetown Barbados.jpg",
+  "author": "Barry haynes",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Kensington_Oval_in_Bridgetown_Barbados.jpg"
+ },
+ "src/data/countries/barbados/dress/tuk-band-uniform.jpg": {
+  "file": "File:Tuk band.jpg",
+  "author": "Ronaldwalcott",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tuk_band.jpg"
+ },
+ "src/data/countries/barbados/dress/landship-uniform.jpg": {
+  "file": "File:Landship leader.jpg",
+  "author": "Ronaldwalcott",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Landship_leader.jpg"
+ },
+ "src/data/countries/barbados/dress/market-dress.jpg": {
+  "file": "File:Barbados - Sugar Cake Sellers.jpg",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Barbados_-_Sugar_Cake_Sellers.jpg"
+ },
+ "src/data/countries/barbados/dishes/fish-cakes.jpg": {
+  "file": "File:Fish cakes food dinner.jpg",
+  "author": "Jon Sullivan",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_cakes_food_dinner.jpg"
+ },
+ "src/data/countries/barbados/dishes/cou-cou.jpg": {
+  "file": "File:COO COOO.jpg",
+  "author": "KINGBROBLOXZZZ",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COO_COOO.jpg"
+ },
+ "src/data/countries/barbados/dishes/gizzada.jpg": {
+  "file": "File:Gizzarda from Barbados.jpg",
+  "author": "The original uploader was ChildofMidnight at English Wikipedia .",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gizzarda_from_Barbados.jpg"
+ },
+ "src/data/countries/bahamas/heritage/queens-staircase.jpg": {
+  "file": "File:Queen's staircase, Nassau, Bahamas.jpg",
+  "author": "JERRYE AND ROY KLOTZ MD",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_staircase,_Nassau,_Bahamas.jpg"
+ },
+ "src/data/countries/bahamas/heritage/exuma-cays-land-and-sea-park.jpg": {
+  "file": "File:Exuma Cays Land and Sea Park 2.jpeg",
+  "author": "Craig Stanfill",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Exuma_Cays_Land_and_Sea_Park_2.jpeg"
+ },
+ "src/data/countries/bahamas/heritage/deans-blue-hole.jpg": {
+  "file": "File:Dean’s Blue Hole.jpg",
+  "author": "Oceanwave77",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dean%E2%80%99s_Blue_Hole.jpg"
+ },
+ "src/data/countries/bahamas/heritage/fort-charlotte.jpg": {
+  "file": "File:Fort Charlotte, Nassau, The Bahamas.jpg",
+  "author": "Ahodges7",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Charlotte,_Nassau,_The_Bahamas.jpg"
+ },
+ "src/data/countries/bahamas/heritage/paradise-island.jpg": {
+  "file": "File:Paradise Island 2026-09-09.jpg",
+  "author": "JK Liu",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paradise_Island_2026-09-09.jpg"
+ },
+ "src/data/countries/bahamas/heritage/straw-market.jpg": {
+  "file": "File:Straw Market Nassau.agr.jpg",
+  "author": "ArnoldReinhold",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Straw_Market_Nassau.agr.jpg"
+ },
+ "src/data/countries/bahamas/dress/junkanoo-suit.jpg": {
+  "file": "File:Bahamas 1988 (121) New Providence Junkanoo (22938141304).jpg",
+  "author": "Rüdiger Stehn from Kiel, Deutschland",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bahamas_1988_(121)_New_Providence_Junkanoo_(22938141304).jpg"
+ },
+ "src/data/countries/bahamas/dress/junkanoo-headpiece.jpg": {
+  "file": "File:Cool mask (14350938194).jpg",
+  "author": "Frank Kovalchek from Anchorage, Alaska, USA",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cool_mask_(14350938194).jpg"
+ },
+ "src/data/countries/bahamas/dress/straw-hats.jpg": {
+  "file": "File:Straw Market Nassau.agr.jpg",
+  "author": "ArnoldReinhold",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Straw_Market_Nassau.agr.jpg"
+ },
+ "src/data/countries/bahamas/dishes/conch-salad.jpg": {
+  "file": "File:Conch salad 2022 1.jpg",
+  "author": "Hannah On The Go",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Conch_salad_2022_1.jpg"
+ },
+ "src/data/countries/bahamas/dishes/cracked-conch.jpg": {
+  "file": "File:GrandBahama ConchPeasRice.JPG",
+  "author": " (WT-shared) Jpatokal at wts wikivoyage",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GrandBahama_ConchPeasRice.JPG"
+ },
+ "src/data/countries/bahamas/dishes/guava-duff.jpg": {
+  "file": "File:Guava duff.jpg",
+  "author": "LittleT889",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guava_duff.jpg"
+ },
+ "src/data/countries/bahamas/drinks/goombay-smash.jpg": {
+  "file": "File:Goombay Smash upon arrival (5435890609).jpg",
+  "author": "Sarah Kelemen Garber from New York",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goombay_Smash_upon_arrival_(5435890609).jpg"
+ },
+ "src/data/countries/brunei/heritage/omar-ali-saifuddien-mosque.jpg": {
+  "file": "File:Sultan Omar Ali Saifuddin Mosque with the ceremonial ship.jpg",
+  "author": "Abdullah Geelah",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sultan_Omar_Ali_Saifuddin_Mosque_with_the_ceremonial_ship.jpg"
+ },
+ "src/data/countries/brunei/heritage/kampong-ayer.jpg": {
+  "file": "File:Kampong Ayer Brunei Darussalam.jpg",
+  "author": "the Tourism Development Department of Brunei",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_Brunei_Darussalam.jpg"
+ },
+ "src/data/countries/brunei/heritage/ulu-temburong.jpg": {
+  "file": "File:Long way to go....jpg",
+  "author": "SomeBaL_",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Long_way_to_go....jpg"
+ },
+ "src/data/countries/brunei/heritage/jame-asr-hassanil-bolkiah-mosque.jpg": {
+  "file": "File:Jame'Asr Hassanil Bolkiah Mosque (18404307540).jpg",
+  "author": "Jorge Láscar from Melbourne, Australia",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jame%27Asr_Hassanil_Bolkiah_Mosque_(18404307540).jpg"
+ },
+ "src/data/countries/brunei/heritage/istana-nurul-iman.jpg": {
+  "file": "File:Aerial view of Brunei 23 September 2024 11.jpg",
+  "author": "Pangalau",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Brunei_23_September_2024_11.jpg"
+ },
+ "src/data/countries/brunei/heritage/royal-regalia-museum.jpg": {
+  "file": "File:Royal Regalie (1).JPG",
+  "author": "Hajotthu",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Royal_Regalie_(1).JPG"
+ },
+ "src/data/countries/brunei/dress/baju-melayu.jpg": {
+  "file": "File:Baju Melayu.jpg",
+  "author": "CuLeX-",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baju_Melayu.jpg"
+ },
+ "src/data/countries/brunei/dress/sinjang.jpg": {
+  "file": "File:Sinjang.jpg",
+  "author": "Taufik",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sinjang.jpg"
+ },
+ "src/data/countries/brunei/dress/baju-kurung.jpg": {
+  "file": "File:Wanita Kedah.jpg",
+  "author": "Upload by Luqman134 on Wikimedia Commons",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wanita_Kedah.jpg"
+ },
+ "src/data/countries/brunei/dishes/ambuyat.jpg": {
+  "file": "File:Ambuyat in Bandar Seri Begawan Brunei.jpg",
+  "author": "e_chaya",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambuyat_in_Bandar_Seri_Begawan_Brunei.jpg"
+ },
+ "src/data/countries/brunei/dishes/nasi-katok.jpg": {
+  "file": "File:Nasi Katok.jpg",
+  "author": "The Bangsawan",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasi_Katok.jpg"
+ },
+ "src/data/countries/maldives/heritage/old-friday-mosque.jpg": {
+  "file": "File:Male' Hukuru Miskiy 1.jpg",
+  "author": "Zairon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Male%27_Hukuru_Miskiy_1.jpg"
+ },
+ "src/data/countries/maldives/heritage/islamic-centre.jpg": {
+  "file": "File:Masjid-al Sultan Muhammad Thakurufaanu Al Auzam.jpg",
+  "author": "Rhalu7",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Masjid-al_Sultan_Muhammad_Thakurufaanu_Al_Auzam.jpg"
+ },
+ "src/data/countries/maldives/heritage/male.jpg": {
+  "file": "File:Malé.jpg",
+  "author": "Shahee Ilyas",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9.jpg"
+ },
+ "src/data/countries/maldives/heritage/addu-atoll.jpg": {
+  "file": "File:Addu Atoll (Landsat).JPG",
+  "author": "NASA",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Addu_Atoll_(Landsat).JPG"
+ },
+ "src/data/countries/seychelles/heritage/vallee-de-mai.jpg": {
+  "file": "File:Valleé de mai2.jpg",
+  "author": "WL~commonswiki",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Valle%C3%A9_de_mai2.jpg"
+ },
+ "src/data/countries/seychelles/heritage/aldabra-atoll.jpg": {
+  "file": "File:An Outpost for Evolution at Aldabra Atoll.jpg",
+  "author": "NASA Earth Observatory image by Wanmei Liang, using Landsat data from the U.S. Geological Survey",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:An_Outpost_for_Evolution_at_Aldabra_Atoll.jpg"
+ },
+ "src/data/countries/seychelles/heritage/la-digue.jpg": {
+  "file": "File:Luftbild Insel La Digue Seychellen.DNG (39617026111).jpg",
+  "author": "dronepicr",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luftbild_Insel_La_Digue_Seychellen.DNG_(39617026111).jpg"
+ },
+ "src/data/countries/seychelles/heritage/morne-seychellois-national-park.jpg": {
+  "file": "File:Morne Seychellois NP footpath.jpg",
+  "author": "Photography by Dino Sassi - Marcel Fayon, Photo Eden LTD",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Morne_Seychellois_NP_footpath.jpg"
+ },
+ "src/data/countries/seychelles/heritage/victoria.jpg": {
+  "file": "File:Victoria clock tower.jpg",
+  "author": "Gerard Larose, Seychelles Tourism Board",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Victoria_clock_tower.jpg"
+ },
+ "src/data/countries/seychelles/heritage/anse-lazio.jpg": {
+  "file": "File:Anse Lazio-rama 2015.JPG",
+  "author": "Bjørn Christian Tørrissen",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anse_Lazio-rama_2015.JPG"
+ },
+ "src/data/countries/seychelles/dress/moutya-dress.jpg": {
+  "file": "File:Moutya dance Seychelles.jpg",
+  "author": "Gerard Larose, Seychelles Tourism Board",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moutya_dance_Seychelles.jpg"
+ },
+ "src/data/countries/seychelles/dress/creole-skirts.jpg": {
+  "file": "File:Colourful Skirts at Seychelles Market.jpg",
+  "author": "Tribalninja",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colourful_Skirts_at_Seychelles_Market.jpg"
+ },
+ "src/data/countries/seychelles/dress/drummers-shirt.jpg": {
+  "file": "File:Drum player Seychelles.jpg",
+  "author": "Gerard Larose, Seychelles Tourism Board",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_player_Seychelles.jpg"
+ },
+ "src/data/countries/seychelles/dishes/satini-reken.jpg": {
+  "file": "File:SeychellesSharkChutney.JPG",
+  "author": "Ian Taylor",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SeychellesSharkChutney.JPG"
+ },
+ "src/data/countries/seychelles/dishes/pwason-griye.jpg": {
+  "file": "File:Poissons grillés au Bazar Labrin chaque mercredi soir à Beau Vallon sur l'île de Mahé.jpg",
+  "author": "David Stanley",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Poissons_grill%C3%A9s_au_Bazar_Labrin_chaque_mercredi_soir_%C3%A0_Beau_Vallon_sur_l%27%C3%AEle_de_Mah%C3%A9.jpg"
+ },
+ "src/data/countries/seychelles/dishes/coconut-parfait.jpg": {
+  "file": "File:Coconut parfait Seychelles.jpg",
+  "author": "Seychelles Nation",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coconut_parfait_Seychelles.jpg"
+ },
+ "src/data/countries/suriname/heritage/historic-inner-city-of-paramaribo.jpg": {
+  "file": "File:Waterkant (15357070483).jpg",
+  "author": "Maarten van der Bent",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waterkant_(15357070483).jpg"
+ },
+ "src/data/countries/suriname/heritage/fort-zeelandia.jpg": {
+  "file": "File:Fort Zeelandia top view (photo 5) located at Abraham Crijnssenweg 1 paramaribo, suriname.jpg",
+  "author": "Junie609",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fort_Zeelandia_top_view_(photo_5)_located_at_Abraham_Crijnssenweg_1_paramaribo,_suriname.jpg"
+ },
+ "src/data/countries/suriname/heritage/brokopondo-reservoir.jpg": {
+  "file": "File:Brokopondo Lake Suriname.jpg",
+  "author": "Rutger Hermsen",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brokopondo_Lake_Suriname.jpg"
+ },
+ "src/data/countries/suriname/heritage/central-suriname-nature-reserve.jpg": {
+  "file": "File:Amazon jungle from above.jpg",
+  "author": "David Evers",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazon_jungle_from_above.jpg"
+ },
+ "src/data/countries/suriname/heritage/saint-peter-and-paul-cathedral.jpg": {
+  "file": "File:Sint-Petrus-en-Pauluskathedraal.jpg",
+  "author": "Forrestjunky",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sint-Petrus-en-Pauluskathedraal.jpg"
+ },
+ "src/data/countries/suriname/heritage/jodensavanne.jpg": {
+  "file": "File:Jodensavanne.jpg",
+  "author": "Brokopondo at Dutch Wikipedia",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jodensavanne.jpg"
+ },
+ "src/data/countries/suriname/dress/koto.jpg": {
+  "file": "File:Tropenmuseum Royal Tropical Institute Objectnumber 60005741 Creoolse vrouw in kotomisi.jpg",
+  "author": "Augusta Curiel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tropenmuseum_Royal_Tropical_Institute_Objectnumber_60005741_Creoolse_vrouw_in_kotomisi.jpg"
+ },
+ "src/data/countries/suriname/dress/angisa.jpg": {
+  "file": "File:Tropenmuseum Royal Tropical Institute Objectnumber 3325-177 Model van een Surinaams-Creoolse hoof.jpg",
+  "author": "Tropenmuseum, object 3325-177 (maker unknown)",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tropenmuseum_Royal_Tropical_Institute_Objectnumber_3325-177_Model_van_een_Surinaams-Creoolse_hoof.jpg"
+ },
+ "src/data/countries/suriname/dress/javanese-wrap.jpg": {
+  "file": "File:Tropenmuseum Royal Tropical Institute Objectnumber 60006336 Portret van een Javaanse vrouw met ee.jpg",
+  "author": "Augusta Curiel",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tropenmuseum_Royal_Tropical_Institute_Objectnumber_60006336_Portret_van_een_Javaanse_vrouw_met_ee.jpg"
+ },
+ "src/data/countries/laos/dishes/jeow-bong.jpg": {
+  "file": "File:Jeow Bong - Laotian chili dip.jpg",
+  "author": "Isan1985",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeow_Bong_-_Laotian_chili_dip.jpg"
+ },
+ "src/data/countries/laos/dishes/laap.jpg": {
+  "file": "File:LaoFood LarbNeua.JPG",
+  "author": "Jpatokal",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG"
+ },
+ "src/data/countries/laos/dishes/mango-sticky-rice.jpg": {
+  "file": "File:Mango sticy rice (3859549574).jpg",
+  "author": "Dennis Wong from Hong Kong, Hong Kong",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"
+ },
+ "src/data/countries/laos/drinks/beerlao.jpg": {
+  "file": "File:BeerLao LightAndDark.JPG",
+  "author": "Jpatokal ( talk )",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BeerLao_LightAndDark.JPG"
+ },
+ "src/data/countries/barbados/drinks/rum-punch.jpg": {
+  "file": "File:Mount Gay Eclipse Cocktails.JPG",
+  "author": "Aneil Lutchman",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mount_Gay_Eclipse_Cocktails.JPG"
+ },
+ "src/data/countries/brunei/dishes/kuih-cincin.jpg": {
+  "file": "File:Kuih cincin.JPG",
+  "author": "Ranking Update",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuih_cincin.JPG"
+ },
+ "src/data/countries/brunei/drinks/teh-tarik.jpg": {
+  "file": "File:Teh Tarik at the Iskandar Curry House at One Riverside (DSCF0286).jpg",
+  "author": "Yu Chu Chin",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teh_Tarik_at_the_Iskandar_Curry_House_at_One_Riverside_(DSCF0286).jpg"
+ },
+ "src/data/countries/maldives/heritage/muliaage.jpg": {
+  "file": "File:Muliaage palace.jpg",
+  "author": "Hassan R.",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muliaage_palace.jpg"
+ },
+ "src/data/countries/maldives/heritage/hulhumale.jpg": {
+  "file": "File:Malediven Rückflug Hulhumale 6.jpg",
+  "author": "Zairon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malediven_R%C3%BCckflug_Hulhumale_6.jpg"
+ },
+ "src/data/countries/maldives/dress/feyli.jpg": {
+  "file": "File:Maldivian style - Flickr - nattu.jpg",
+  "author": "Nattu from Male', Maldives",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maldivian_style_-_Flickr_-_nattu.jpg"
+ },
+ "src/data/countries/maldives/dress/bridal-veil.jpg": {
+  "file": "File:Maldivian bride.jpg",
+  "author": "Aimee adil from Male', Maldives",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maldivian_bride.jpg"
+ },
+ "src/data/countries/maldives/dress/boduberu-attire.jpg": {
+  "file": "File:Boduberu performer.jpg",
+  "author": "Abdulla Ameer",
+  "licence": "CC BY-SA 1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boduberu_performer.jpg"
+ },
+ "src/data/countries/maldives/dishes/gulha.jpg": {
+  "file": "File:Maldivian gulha33.JPG",
+  "author": "Xavier Romero-Frias",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maldivian_gulha33.JPG"
+ },
+ "src/data/countries/maldives/dishes/garudhiya.jpg": {
+  "file": "File:Garudiya.jpg",
+  "author": "LittleT889",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garudiya.jpg"
+ },
+ "src/data/countries/maldives/dishes/banana-fritters.jpg": {
+  "file": "File:Banana Fritters and tea.jpg",
+  "author": "Iloveporotta",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_Fritters_and_tea.jpg"
+ },
+ "src/data/countries/maldives/drinks/kurumba.jpg": {
+  "file": "File:Young Coconut Drink.jpg",
+  "author": "Shameelnurani313",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Young_Coconut_Drink.jpg"
+ },
+ "src/data/countries/suriname/dishes/cassava-bread.jpg": {
+  "file": "File:Cassave brood.JPG",
+  "author": "Pvt pauline",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cassave_brood.JPG"
+ },
+ "src/data/countries/suriname/dishes/pom.jpg": {
+  "file": "File:Pom gerecht.JPG",
+  "author": "No machine-readable author provided. Alfredo1980 assumed (based on copyright claims).",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pom_gerecht.JPG"
+ },
+ "src/data/countries/suriname/dishes/klepon.jpg": {
+  "file": "File:Klepon Khas Tulungagung.jpg",
+  "author": "Robijuniarta",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Klepon_Khas_Tulungagung.jpg"
+ },
+ "src/data/countries/suriname/drinks/parbo.jpg": {
+  "file": "File:Parbo.jpg",
+  "author": "Solaris010 at Dutch Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parbo.jpg"
  }
 }
