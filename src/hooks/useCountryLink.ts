@@ -17,7 +17,11 @@ export interface Place {
 
 export function readLink(hash = window.location.hash): Place {
   const [, slug, tabSlug] = hash.split('/');
-  const nation = slug ? nations.find((n) => n.slug === slug.toLowerCase()) : undefined;
+  // Keep links created under the map's shorter names working after the ledgers were added.
+  const key = slug?.toLowerCase();
+  const nation = key === 'gambia' ? nationById.get('270')
+    : key === 'congo' ? nationById.get('178')
+    : key ? nations.find((n) => n.slug === key) : undefined;
   if (!nation) return { selected: null, tab: null };
   const tab = (Object.keys(TAB_SLUGS) as LedgerTab[]).find((t) => TAB_SLUGS[t] === tabSlug) ?? null;
   return { selected: { id: nation.id, name: nation.name }, tab };

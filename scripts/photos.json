@@ -8680,5 +8680,791 @@
   "author": "Solaris010 at Dutch Wikipedia",
   "licence": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Parbo.jpg"
+ },
+ "src/data/countries/gabon/portraits/brice-clotaire-oligui-nguema.jpg": {
+  "file": "File:Brice Oligui Nguema 2025.png",
+  "author": "The White House",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Brice_Oligui_Nguema_2025.png"
+ },
+ "src/data/countries/gambia/portraits/adama-barrow.jpg": {
+  "file": "File:Adama Barrow at the 15th OIC Summit 2.jpg",
+  "author": "Марсель Бадышкин",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adama_Barrow_at_the_15th_OIC_Summit_2.jpg"
+ },
+ "src/data/countries/liberia/portraits/joseph-boakai.jpg": {
+  "file": "File:Joseph Boakai in Yokohama (cropped).jpg",
+  "author": "Cabinet Public Relations Office of the Cabinet Secretariat",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Boakai_in_Yokohama_(cropped).jpg"
+ },
+ "src/data/countries/sierra-leone/portraits/julius-maada-bio.jpg": {
+  "file": "File:Julius Maada Bio - 2023 (cropped).jpg",
+  "author": "European Commission",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Julius_Maada_Bio_-_2023_(cropped).jpg"
+ },
+ "src/data/countries/togo/portraits/jean-lucien-savi-de-tove.jpg": {
+  "file": "File:Amtseinführung Konsul von Togo (cropped).jpg",
+  "author": "Magnussen, Friedrich (1914-1987)",
+  "licence": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Amtseinf%C3%BChrung_Konsul_von_Togo_(cropped).jpg"
+ },
+ "src/data/countries/togo/portraits/faure-gnassingbe.jpg": {
+  "file": "File:Fumio Kishida and Faure Gnassingbé before the funeral of Shinzo Abe (1) (cropped).jpg",
+  "author": "内閣官房内閣広報室",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Faure_Gnassingb%C3%A9_before_the_funeral_of_Shinzo_Abe_(1)_(cropped).jpg"
+ },
+ "src/data/countries/burundi/portraits/evariste-ndayishimiye.jpg": {
+  "file": "File:Évariste Ndayishimiye (3x4 cropped).jpg",
+  "author": "Lukasz Kobus / European Commission",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89variste_Ndayishimiye_(3x4_cropped).jpg"
+ },
+ "src/data/countries/burundi/portraits/nestor-ntahontuye.jpg": {
+  "file": "File:COP31 - Nestor Ntahontuye 02 (cropped).jpg",
+  "author": "Xuthoria",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COP31_-_Nestor_Ntahontuye_02_(cropped).jpg"
+ },
+ "src/data/countries/republic-of-the-congo/portraits/denis-sassou-nguesso.jpg": {
+  "file": "File:Denis Sassou Nguesso on April 29, 2026 (cropped).jpg",
+  "author": "Presidential Executive Office",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Denis_Sassou_Nguesso_on_April_29,_2026_(cropped).jpg"
+ },
+ "src/data/countries/republic-of-the-congo/portraits/anatole-collinet-makosso.jpg": {
+  "file": "File:Anatole Collinet Makosso - 2023 (cropped).jpg",
+  "author": "Michele Spatari / European Union, 2023 / EC - Audiovisual Service",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anatole_Collinet_Makosso_-_2023_(cropped).jpg"
+ },
+ "src/data/countries/mauritania/portraits/mohamed-ould-cheikh-el-ghazouani.jpg": {
+  "file": "File:Mohamed Ould Ghazouani 2025 (alt crop).jpg",
+  "author": "The White House",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Ould_Ghazouani_2025_(alt_crop).jpg"
+ },
+ "src/data/countries/mauritania/portraits/moktar-ould-djay.jpg": {
+  "file": "File:المختار ولد أجاي 2025 (2) (cropped).jpg",
+  "author": "Madar - مدار",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1_%D9%88%D9%84%D8%AF_%D8%A3%D8%AC%D8%A7%D9%8A_2025_(2)_(cropped).jpg"
+ },
+ "src/data/countries/eswatini/portraits/mswati-iii.jpg": {
+  "file": "File:Mswati III 20261010.jpg",
+  "author": "總統府",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mswati_III_20261010.jpg"
+ },
+ "src/data/countries/eswatini/portraits/russell-mmiso-dlamini.jpg": {
+  "file": "File:COP31 - Russell Dlamini 01.jpg",
+  "author": "Xuthoria",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COP31_-_Russell_Dlamini_01.jpg"
+ },
+ "src/data/countries/djibouti/portraits/ismail-omar-guelleh.jpg": {
+  "file": "File:Ismail Omar Guelleh 2010.jpg",
+  "author": "Robert D. Ward",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ismail_Omar_Guelleh_2010.jpg"
+ },
+ "src/data/countries/djibouti/portraits/abdoulkader-kamil-mohamed.jpg": {
+  "file": "File:Abdoulkader Kamil Mohamed at Erdoğan's inauguration 2023.png",
+  "author": "The President's Office, Maldives",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abdoulkader_Kamil_Mohamed_at_Erdo%C4%9Fan%27s_inauguration_2023.png"
+ },
+ "src/data/countries/gabon/heritage/lope-okanda.jpg": {
+  "file": "File:Lopé National Park river crop.jpg",
+  "author": "FX",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lop%C3%A9_National_Park_river_crop.jpg"
+ },
+ "src/data/countries/gabon/heritage/ivindo-national-park.jpg": {
+  "file": "File:Waterfall ivindo gabon.jpg",
+  "author": "Jefe Le Gran",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waterfall_ivindo_gabon.jpg"
+ },
+ "src/data/countries/gabon/heritage/loango-national-park.jpg": {
+  "file": "File:Gabon Loango National Park Elephant with offspring.jpeg",
+  "author": "Kurt Dundy at English Wikipedia",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gabon_Loango_National_Park_Elephant_with_offspring.jpeg"
+ },
+ "src/data/countries/gabon/heritage/franceville.jpg": {
+  "file": "File:Franceville.jpg",
+  "author": "Sidney MBA",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Franceville.jpg"
+ },
+ "src/data/countries/gabon/heritage/lambarene.jpg": {
+  "file": "File:Lambarene1.JPG",
+  "author": "Oshilumbu5",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lambarene1.JPG"
+ },
+ "src/data/countries/gabon/heritage/libreville-waterfront.jpg": {
+  "file": "File:Libreville frond de mer.jpg",
+  "author": "Shirmy25",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Libreville_frond_de_mer.jpg"
+ },
+ "src/data/countries/gabon/dress/tsogo-mask.jpg": {
+  "file": "File:TsogoMask.jpg",
+  "author": "cliff1066",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TsogoMask.jpg"
+ },
+ "src/data/countries/gabon/dress/punu-mask.jpg": {
+  "file": "File:Face mask, Punu peoples, Gabon, late 19th century, wood, pigment - Cincinnati Art Museum - DSC04293.JPG",
+  "author": "Daderot",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Face_mask,_Punu_peoples,_Gabon,_late_19th_century,_wood,_pigment_-_Cincinnati_Art_Museum_-_DSC04293.JPG"
+ },
+ "src/data/countries/gabon/dress/ngontang-helmet-mask.jpg": {
+  "file": "File:Ngontang helmet mask with four faces - Fang people, Gazbon - Royal Museum for Central Africa - DSC06615.JPG",
+  "author": "Daderot",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ngontang_helmet_mask_with_four_faces_-_Fang_people,_Gazbon_-_Royal_Museum_for_Central_Africa_-_DSC06615.JPG"
+ },
+ "src/data/countries/gabon/dishes/atanga.jpg": {
+  "file": "File:Attangas en paquet.jpg",
+  "author": "DiHM",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Attangas_en_paquet.jpg"
+ },
+ "src/data/countries/gabon/dishes/nyembwe.jpg": {
+  "file": "File:Plat de Nyembwe.jpg",
+  "author": "Mabiala serge",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plat_de_Nyembwe.jpg"
+ },
+ "src/data/countries/gabon/dishes/banana-bread.jpg": {
+  "file": "File:Banana bread slices.jpg",
+  "author": "Shisma",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg"
+ },
+ "src/data/countries/gambia/heritage/kunta-kinteh-island-and-related-sites.jpg": {
+  "file": "File:River gambia galleryfull.jpg",
+  "author": "Jose Canedo",
+  "licence": "CC BY-SA 1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:River_gambia_galleryfull.jpg"
+ },
+ "src/data/countries/gambia/heritage/stone-circles-of-senegambia.jpg": {
+  "file": "File:Wassu Stone Circle.jpg",
+  "author": "Niels Broekzitter https://www.flickr.com/people/nbroekzitter86/",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wassu_Stone_Circle.jpg"
+ },
+ "src/data/countries/gambia/heritage/abuko-nature-reserve.jpg": {
+  "file": "File:Gambia abuko 001.jpg",
+  "author": "Atamari",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_abuko_001.jpg"
+ },
+ "src/data/countries/gambia/heritage/arch-22.jpg": {
+  "file": "File:Gambia banjul arch22.JPG",
+  "author": "Atamari",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_banjul_arch22.JPG"
+ },
+ "src/data/countries/gambia/heritage/gambia-national-museum.jpg": {
+  "file": "File:BanjulNationalHistory.jpg",
+  "author": "Niels Elgaard Larsen - User: (WT-shared) Elgaard at wts wikivoyage",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BanjulNationalHistory.jpg"
+ },
+ "src/data/countries/gambia/heritage/tanji-fishing-village.jpg": {
+  "file": "File:TanjiSmoking.jpg",
+  "author": "Niels Elgaard Larsen",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TanjiSmoking.jpg"
+ },
+ "src/data/countries/gambia/dress/wedding-attire.jpg": {
+  "file": "File:Beautiful women in Gambia, dressed for a wedding (12432856194).jpg",
+  "author": "gisela gerson lohman-braun",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_women_in_Gambia,_dressed_for_a_wedding_(12432856194).jpg"
+ },
+ "src/data/countries/gambia/dress/musicians-dress.jpg": {
+  "file": "File:Gambia - drummer.jpg",
+  "author": "US National Institute of Allergy and Infectious Diseases",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_-_drummer.jpg"
+ },
+ "src/data/countries/gambia/dishes/akara.jpg": {
+  "file": "File:Beans Ball-Akara.jpg",
+  "author": "AkinkuotuFunmi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beans_Ball-Akara.jpg"
+ },
+ "src/data/countries/gambia/dishes/chakery.jpg": {
+  "file": "File:Gambia Chakery 0001.jpg",
+  "author": "Atamari",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gambia_Chakery_0001.jpg"
+ },
+ "src/data/countries/liberia/heritage/providence-island.jpg": {
+  "file": "File:Providence Island view of downtown Monrovia.jpg",
+  "author": "Jforest59",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Providence_Island_view_of_downtown_Monrovia.jpg"
+ },
+ "src/data/countries/liberia/heritage/executive-mansion.jpg": {
+  "file": "File:Executive Mansion Apr 09.JPG",
+  "author": "my-self",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Executive_Mansion_Apr_09.JPG"
+ },
+ "src/data/countries/liberia/heritage/lake-piso.jpg": {
+  "file": "File:Lake Piso.jpg",
+  "author": "Bethel. Anthony Chisom",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Piso.jpg"
+ },
+ "src/data/countries/liberia/heritage/ducor-hotel.jpg": {
+  "file": "File:Ducor Intercontinental Hotel.png",
+  "author": "Bwoart",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ducor_Intercontinental_Hotel.png"
+ },
+ "src/data/countries/liberia/heritage/robertsport.jpg": {
+  "file": "File:Robertsport hillside.jpg",
+  "author": "mjmkeating",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Robertsport_hillside.jpg"
+ },
+ "src/data/countries/liberia/heritage/harper.jpg": {
+  "file": "File:HarperLiberia.jpg",
+  "author": "Global Photographer",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HarperLiberia.jpg"
+ },
+ "src/data/countries/liberia/dress/performance-dress.jpg": {
+  "file": "File:LiberianPerformer2009.jpg",
+  "author": "america.gov",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LiberianPerformer2009.jpg"
+ },
+ "src/data/countries/liberia/dress/vai-wrappers.jpg": {
+  "file": "File:JOHNSTON(1907) Vai Woman.jpg",
+  "author": "Johnston, Harry Hamilton, Sir, 1858-1927; Royal Geographical Society (Great Britain)",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:JOHNSTON(1907)_Vai_Woman.jpg"
+ },
+ "src/data/countries/liberia/dress/lappa.jpg": {
+  "file": "File:ASC Leiden - F. van der Kraaij Collection - 06 - 074 - A woman in a party lappa (traditional Liberian cloth) with a small boy - Half Graway, Maryland County, Liberia, 1978.tiff",
+  "author": "Fred van der Kraaij",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_F._van_der_Kraaij_Collection_-_06_-_074_-_A_woman_in_a_party_lappa_(traditional_Liberian_cloth)_with_a_small_boy_-_Half_Graway,_Maryland_County,_Liberia,_1978.tiff"
+ },
+ "src/data/countries/liberia/dishes/akara.jpg": {
+  "file": "File:Beans Ball-Akara.jpg",
+  "author": "AkinkuotuFunmi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beans_Ball-Akara.jpg"
+ },
+ "src/data/countries/liberia/dishes/palm-butter.jpg": {
+  "file": "File:\"Palm Butter\" Liberia, Africa - panoramio.jpg",
+  "author": "blk24ga",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Palm_Butter%22_Liberia,_Africa_-_panoramio.jpg"
+ },
+ "src/data/countries/liberia/dishes/fried-plantains.jpg": {
+  "file": "File:Cassave leaf and Fried Plantains - panoramio.jpg",
+  "author": "blk24ga",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cassave_leaf_and_Fried_Plantains_-_panoramio.jpg"
+ },
+ "src/data/countries/liberia/drinks/ginger-beer.jpg": {
+  "file": "File:Ginger beer bottle assortment.jpg",
+  "author": "Aatu Dorochenko",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ginger_beer_bottle_assortment.jpg"
+ },
+ "src/data/countries/sierra-leone/heritage/gola-tiwai-complex.jpg": {
+  "file": "File:Tiwai Island River.jpg",
+  "author": "Stephanie Zito",
+  "licence": "CC BY-SA 1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiwai_Island_River.jpg"
+ },
+ "src/data/countries/sierra-leone/heritage/national-railway-museum.jpg": {
+  "file": "File:Freetown Railway Museum.jpg",
+  "author": " (WT-shared) Davidbstanley at wts wikivoyage",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Freetown_Railway_Museum.jpg"
+ },
+ "src/data/countries/sierra-leone/heritage/bunce-island.jpg": {
+  "file": "File:Bunce Island north-west.JPG",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunce_Island_north-west.JPG"
+ },
+ "src/data/countries/sierra-leone/heritage/freetown-peninsula.jpg": {
+  "file": "File:Freetown-aerialview.jpg",
+  "author": "David Hond",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Freetown-aerialview.jpg"
+ },
+ "src/data/countries/sierra-leone/heritage/cotton-tree-site.jpg": {
+  "file": "File:Cotton Tree with stump and Sierra Leonean flag.jpg",
+  "author": "Smoking Tyre",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cotton_Tree_with_stump_and_Sierra_Leonean_flag.jpg"
+ },
+ "src/data/countries/sierra-leone/heritage/koidu.jpg": {
+  "file": "File:KoiduStreet.jpg",
+  "author": "Brian Harrington Spier",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:KoiduStreet.jpg"
+ },
+ "src/data/countries/sierra-leone/dress/country-cloth.jpg": {
+  "file": "File:BEATTY(1915) Fig10 Weaving country cloth.jpg",
+  "author": "Beatty, Kenneth James, (Sir); Sierra Leone.",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:BEATTY(1915)_Fig10_Weaving_country_cloth.jpg"
+ },
+ "src/data/countries/sierra-leone/dress/head-tie.jpg": {
+  "file": "File:Sierra Leone village woman.jpg",
+  "author": "LindsayStark",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sierra_Leone_village_woman.jpg"
+ },
+ "src/data/countries/sierra-leone/dress/krio-print-dress.jpg": {
+  "file": "File:Typical Print dress.jpg",
+  "author": "ODC-SIERRA-LEONE",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Typical_Print_dress.jpg"
+ },
+ "src/data/countries/sierra-leone/dishes/rice-akara.jpg": {
+  "file": "File:Rice Akara, Plantains and Beans.jpg",
+  "author": "Salone titi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice_Akara,_Plantains_and_Beans.jpg"
+ },
+ "src/data/countries/sierra-leone/dishes/potato-leaf-stew.jpg": {
+  "file": "File:Rice and Potato Leaves.jpg",
+  "author": "Salone titi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice_and_Potato_Leaves.jpg"
+ },
+ "src/data/countries/sierra-leone/dishes/plantain-chips.jpg": {
+  "file": "File:Ripe Plantain Chips.jpg",
+  "author": "Salone titi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ripe_Plantain_Chips.jpg"
+ },
+ "src/data/countries/togo/heritage/koutammakou.jpg": {
+  "file": "File:Togo Taberma house 02.jpg",
+  "author": "Erik Kristensen",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Togo_Taberma_house_02.jpg"
+ },
+ "src/data/countries/togo/heritage/fazao-malfakassa-national-park.jpg": {
+  "file": "File:Vue de la montagne à Fazao.jpg",
+  "author": "Zayneb Dhahbi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vue_de_la_montagne_%C3%A0_Fazao.jpg"
+ },
+ "src/data/countries/togo/heritage/togoville.jpg": {
+  "file": "File:Togoville, Togo view.jpg",
+  "author": "Александра Пугачевская (Alexandra Pugachevsky)",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Togoville,_Togo_view.jpg"
+ },
+ "src/data/countries/togo/heritage/sacred-heart-cathedral.jpg": {
+  "file": "File:Lomé Grand Marché with the Cathédrale du Sacré Coeur (33592985581).jpg",
+  "author": "Dan Sloan",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lom%C3%A9_Grand_March%C3%A9_with_the_Cath%C3%A9drale_du_Sacr%C3%A9_Coeur_(33592985581).jpg"
+ },
+ "src/data/countries/togo/heritage/kpalime.jpg": {
+  "file": "File:Kpalime.jpg",
+  "author": "HpBob",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kpalime.jpg"
+ },
+ "src/data/countries/togo/heritage/lake-togo.jpg": {
+  "file": "File:Lagune in Aného.jpg",
+  "author": "MaHeHoe",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagune_in_An%C3%A9ho.jpg"
+ },
+ "src/data/countries/togo/dress/kente-cloth.jpg": {
+  "file": "File:Kent wove.jpg",
+  "author": "Bottracker",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kent_wove.jpg"
+ },
+ "src/data/countries/togo/dress/pagne.jpg": {
+  "file": "File:Femme togolaise en pagne.jpeg",
+  "author": "Belac24",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Femme_togolaise_en_pagne.jpeg"
+ },
+ "src/data/countries/togo/dress/wax-print.jpg": {
+  "file": "File:African Waxprints, West Africa.jpg",
+  "author": "Alexander Sarlay",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:African_Waxprints,_West_Africa.jpg"
+ },
+ "src/data/countries/togo/dishes/abl.jpg": {
+  "file": "File:Ablo.jpg",
+  "author": "Rayman3640",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ablo.jpg"
+ },
+ "src/data/countries/togo/dishes/fufu.jpg": {
+  "file": "File:Fufu-palmnutsoup.jpg",
+  "author": "Eggi at German Wikipedia",
+  "licence": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Fufu-palmnutsoup.jpg"
+ },
+ "src/data/countries/togo/dishes/kuli-kuli.jpg": {
+  "file": "File:Kulikuli.jpg",
+  "author": "Kwameghana",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kulikuli.jpg"
+ },
+ "src/data/countries/togo/drinks/bissap.jpg": {
+  "file": "File:Hibiscus tea.jpg",
+  "author": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_tea.jpg"
+ },
+ "src/data/countries/burundi/heritage/national-museum-of-gitega.jpg": {
+  "file": "File:BU Gitega (1).jpg",
+  "author": "Diego Tirira from Quito, Ecuador",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BU_Gitega_(1).jpg"
+ },
+ "src/data/countries/burundi/heritage/kibira-national-park.jpg": {
+  "file": "File:L'environnement de Kibira à teza.jpg",
+  "author": "NZISABIRA Léopold",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:L%27environnement_de_Kibira_%C3%A0_teza.jpg"
+ },
+ "src/data/countries/burundi/heritage/lake-tanganyika.jpg": {
+  "file": "File:Burundi - Lake Tanganyika fisheries.jpg",
+  "author": "FRANCESCA ANSALONI",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burundi_-_Lake_Tanganyika_fisheries.jpg"
+ },
+ "src/data/countries/burundi/heritage/rusizi-national-park.jpg": {
+  "file": "File:Rusizi NP hippopotamus.jpg",
+  "author": "d_proffer",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rusizi_NP_hippopotamus.jpg"
+ },
+ "src/data/countries/burundi/heritage/bujumbura.jpg": {
+  "file": "File:BujumburaFromCathedral.jpg",
+  "author": "SteveRwanda",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BujumburaFromCathedral.jpg"
+ },
+ "src/data/countries/burundi/heritage/karera-waterfalls.jpg": {
+  "file": "File:La chute de karera nyakayi 1 à Rutana.jpg",
+  "author": "Zamennest",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_chute_de_karera_nyakayi_1_%C3%A0_Rutana.jpg"
+ },
+ "src/data/countries/burundi/dress/imvutano.jpg": {
+  "file": "File:Imvutano au Burundi.jpg",
+  "author": "Ntare David",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Imvutano_au_Burundi.jpg"
+ },
+ "src/data/countries/burundi/dress/imbega.jpg": {
+  "file": "File:Les habits qu'on pendant la dot Au Burundi.jpg",
+  "author": "Ntare David",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_habits_qu%27on_pendant_la_dot_Au_Burundi.jpg"
+ },
+ "src/data/countries/burundi/dress/drummers-ceremonial-dress.jpg": {
+  "file": "File:Les tambours du burundi.jpg",
+  "author": "Jordan jetski",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_tambours_du_burundi.jpg"
+ },
+ "src/data/countries/burundi/dishes/ugali.jpg": {
+  "file": "File:Ugali & Sukuma Wiki.jpg",
+  "author": "Paresh Jai from Nairobi, Kenya",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+ },
+ "src/data/countries/burundi/dishes/mandazi.jpg": {
+  "file": "File:Bowl of mandazi.jpg",
+  "author": "The original uploader was ChildofMidnight at English Wikipedia .",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_mandazi.jpg"
+ },
+ "src/data/countries/burundi/drinks/coffee.jpg": {
+  "file": "File:Le Café du Burundi.jpg",
+  "author": "Claudeni5",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_Caf%C3%A9_du_Burundi.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/sangha-trinational.jpg": {
+  "file": "File:Loxodonta cyclotis 29048923.jpg",
+  "author": "Matt Muir",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Loxodonta_cyclotis_29048923.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/forest-massif-of-odzala-kokoua.jpg": {
+  "file": "File:Loxodonta cyclotis, Odzala-Kokoua National Park, Republic of the Congo 53146541.jpg",
+  "author": "(c) John P Friel, some rights reserved (CC BY)",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Loxodonta_cyclotis,_Odzala-Kokoua_National_Park,_Republic_of_the_Congo_53146541.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/basilique-sainte-anne-du-congo.jpg": {
+  "file": "File:Basilique Sainte-anne.jpg",
+  "author": "Kani Beat",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Basilique_Sainte-anne.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/lefini-reserve.jpg": {
+  "file": "File:Lefini River (25583791878).jpg",
+  "author": "Forest Service, USDA",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lefini_River_(25583791878).jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/pointe-noire.jpg": {
+  "file": "File:Wikimédia République du Congo - Pointe Noire. 07.jpg",
+  "author": "ArnoBOUJIKA",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikim%C3%A9dia_R%C3%A9publique_du_Congo_-_Pointe_Noire._07.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/heritage/brazzaville.jpg": {
+  "file": "File:Les lieux de Brazzaville 03.jpg",
+  "author": "Africany",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_lieux_de_Brazzaville_03.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/dress/sapeur-dress.jpg": {
+  "file": "File:Flickr - enric bach - Entrevista a Mangrokoto Bayaya.jpg",
+  "author": "Enric Bach",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_enric_bach_-_Entrevista_a_Mangrokoto_Bayaya.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/dress/kongo-court-attire.jpg": {
+  "file": "File:Congo Chief with servants.jpg",
+  "author": "After a photo by R. P. Kraft",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Congo_Chief_with_servants.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/dishes/dried-fish.jpg": {
+  "file": "File:Dried fish - Oyo - Congo.JPG",
+  "author": "Bsm15",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dried_fish_-_Oyo_-_Congo.JPG"
+ },
+ "src/data/countries/republic-of-the-congo/dishes/saka-saka.jpg": {
+  "file": "File:Saka-saka - pounded and cooked cassava leaves.jpg",
+  "author": "T.K. Naliaka",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saka-saka_-_pounded_and_cooked_cassava_leaves.jpg"
+ },
+ "src/data/countries/republic-of-the-congo/dishes/pineapple.jpg": {
+  "file": "File:Ananas comosus slices.jpg",
+  "author": "US Department of Health and Human Services",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ananas_comosus_slices.jpg"
+ },
+ "src/data/countries/mauritania/heritage/ancient-ksour-of-ouadane-chinguetti-tichitt-and-oualata.jpg": {
+  "file": "File:OuadaneOldTown1.jpg",
+  "author": "Clemens Schmillen",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:OuadaneOldTown1.jpg"
+ },
+ "src/data/countries/mauritania/heritage/banc-darguin-national-park.jpg": {
+  "file": "File:Vue aérienne du Parc National du Banc d'Arguin (PNBA).jpg",
+  "author": "PNBA",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_Parc_National_du_Banc_d%27Arguin_(PNBA).jpg"
+ },
+ "src/data/countries/mauritania/heritage/richat-structure.jpg": {
+  "file": "File:Richat Structure ISS030-E-12516.jpg",
+  "author": "NASA",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Richat_Structure_ISS030-E-12516.jpg"
+ },
+ "src/data/countries/mauritania/heritage/nouakchott.jpg": {
+  "file": "File:Nouakchott.jpg",
+  "author": "Laminesall96",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nouakchott.jpg"
+ },
+ "src/data/countries/mauritania/heritage/terjit.jpg": {
+  "file": "File:Oasis de Tergit (02).jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oasis_de_Tergit_(02).jpg"
+ },
+ "src/data/countries/mauritania/dress/daraa.jpg": {
+  "file": "File:Chinguetti-Guide.JPG",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinguetti-Guide.JPG"
+ },
+ "src/data/countries/mauritania/dress/melhfa.jpg": {
+  "file": "File:Des femmes sahraouies vêtues de melhfa colorées.jpg",
+  "author": "Camelia Khadraoui",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Des_femmes_sahraouies_v%C3%AAtues_de_melhfa_color%C3%A9es.jpg"
+ },
+ "src/data/countries/mauritania/dress/head-wrap.jpg": {
+  "file": "File:Adrar-Mother&daughter.JPG",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adrar-Mother%26daughter.JPG"
+ },
+ "src/data/countries/mauritania/dishes/dates.jpg": {
+  "file": "File:Dates005.jpg",
+  "author": "Nepenthes",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dates005.jpg"
+ },
+ "src/data/countries/mauritania/dishes/thieboudienne.jpg": {
+  "file": "File:Thieboudienne Mauritanienne.jpg",
+  "author": "Dormeroom1",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thieboudienne_Mauritanienne.jpg"
+ },
+ "src/data/countries/mauritania/drinks/mint-tea.jpg": {
+  "file": "File:الشاي الموريتاني.jpg",
+  "author": "Dahahmed",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D8%A7%D9%8A_%D8%A7%D9%84%D9%85%D9%88%D8%B1%D9%8A%D8%AA%D8%A7%D9%86%D9%8A.jpg"
+ },
+ "src/data/countries/eswatini/heritage/mlilwane-wildlife-sanctuary.jpg": {
+  "file": "File:Zabras in Mlilwane Wildlife Sanctuary.jpg",
+  "author": "Vaiz Ha",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zabras_in_Mlilwane_Wildlife_Sanctuary.jpg"
+ },
+ "src/data/countries/eswatini/heritage/hlane-royal-national-park.jpg": {
+  "file": "File:Hlane-Basic-Hide-At-Hippo-Pool.JPG",
+  "author": "Bjørn Christian Tørrissen",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hlane-Basic-Hide-At-Hippo-Pool.JPG"
+ },
+ "src/data/countries/eswatini/heritage/sibebe-rock.jpg": {
+  "file": "File:Granite monolith.jpg",
+  "author": "theswazigirl",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Granite_monolith.jpg"
+ },
+ "src/data/countries/eswatini/heritage/lobamba.jpg": {
+  "file": "File:Parliament building of Eswatini, Lobamba.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parliament_building_of_Eswatini,_Lobamba.jpg"
+ },
+ "src/data/countries/eswatini/heritage/ngwenya-mine.jpg": {
+  "file": "File:Ngwenya Mine.jpg",
+  "author": "Heather Dowd",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ngwenya_Mine.jpg"
+ },
+ "src/data/countries/eswatini/heritage/malolotja-nature-reserve.jpg": {
+  "file": "File:Malolotja.jpg",
+  "author": "René C. Nielsen",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malolotja.jpg"
+ },
+ "src/data/countries/eswatini/dress/wedding-dress.jpg": {
+  "file": "File:Traditional Swazi Wedding Procession.jpg",
+  "author": "Anthonybutz",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Swazi_Wedding_Procession.jpg"
+ },
+ "src/data/countries/eswatini/dress/regimental-attire.jpg": {
+  "file": "File:Swazi regiments.jpg",
+  "author": "Delimavs",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swazi_regiments.jpg"
+ },
+ "src/data/countries/eswatini/dress/incwala-regalia.jpg": {
+  "file": "File:Swazi Warriors.jpg",
+  "author": "Swaziland Tourism",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swazi_Warriors.jpg"
+ },
+ "src/data/countries/djibouti/heritage/lake-assal.jpg": {
+  "file": "File:Lake Assal NASA.jpg",
+  "author": "NASA",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Assal_NASA.jpg"
+ },
+ "src/data/countries/djibouti/heritage/lake-abbe.jpg": {
+  "file": "File:Lac Abbe-02.JPG",
+  "author": "Rolf Cosar",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-02.JPG"
+ },
+ "src/data/countries/djibouti/heritage/day-forest-national-park.jpg": {
+  "file": "File:Goda Mountains - National Park of Forêt du Day.jpg",
+  "author": "Singlab",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day.jpg"
+ },
+ "src/data/countries/djibouti/heritage/gulf-of-tadjoura.jpg": {
+  "file": "File:Photo of Gulf Of Tadjoura.png",
+  "author": "Skilla1st",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Photo_of_Gulf_Of_Tadjoura.png"
+ },
+ "src/data/countries/djibouti/heritage/djibouti-city.jpg": {
+  "file": "File:Djibcapital.jpg",
+  "author": "Middayexpress (derivative work)",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Djibcapital.jpg"
+ },
+ "src/data/countries/djibouti/heritage/tadjoura.jpg": {
+  "file": "File:Tagore.jpg",
+  "author": "Driss 19:28, 3. Jul. 2007 (CEST)",
+  "licence": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Tagore.jpg"
+ },
+ "src/data/countries/djibouti/dress/dirac.jpg": {
+  "file": "File:Somali Wedding.jpg",
+  "author": "Farah Omar",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Somali_Wedding.jpg"
+ },
+ "src/data/countries/djibouti/dress/macawiis.jpg": {
+  "file": "File:Nin Soomaali macawiis.jpg",
+  "author": "Ismail4all",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nin_Soomaali_macawiis.jpg"
+ },
+ "src/data/countries/djibouti/dress/afar-wrapped-dress.jpg": {
+  "file": "File:An Afar nomad.jpg",
+  "author": "Middayexpress",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:An_Afar_nomad.jpg"
+ },
+ "src/data/countries/djibouti/dishes/bariis-iyo-kalluun.jpg": {
+  "file": "File:Djiboutian rice (bariis) and fish (kalluun), Liver (beerka) with vegetable also (Sabaayad) pancakes.jpg",
+  "author": "Skilla1st",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Djiboutian_rice_(bariis)_and_fish_(kalluun),_Liver_(beerka)_with_vegetable_also_(Sabaayad)_pancakes.jpg"
+ },
+ "src/data/countries/djibouti/dishes/dates.jpg": {
+  "file": "File:Date fruits.JPG",
+  "author": "Bhaskaranaidu",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Date_fruits.JPG"
+ },
+ "src/data/countries/mauritania/heritage/chinguetti.jpg": {
+  "file": "File:Chinguetti-Vue Goblale Vieille ville.jpg",
+  "author": "François COLIN",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinguetti-Vue_Goblale_Vieille_ville.jpg"
  }
 }
