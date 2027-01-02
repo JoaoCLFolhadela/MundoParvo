@@ -39,6 +39,9 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 /** Lands with a ledger of their own shape: they stay out of ranks and explorer progress */
 const OWN_LEDGER = new Set([ANTARCTICA_ID, VATICAN_ID]);
 
+// The headline also counts Vatican City, whose separate ledger is outside the rankings.
+const NATION_COUNT = new Set([...Object.keys(countries), VATICAN_ID]).size;
+
 export default function App() {
   // A country's own link opens straight on its ledger
   const [linked] = useState(() => readLink());
@@ -136,7 +139,7 @@ export default function App() {
             </span>
           </h1>
           <p className="tagline">
-            <span>{inSpace ? 'Seen from space' : god ? 'Seen from Olympus' : `Atlas of ${Object.keys(countries).length} nations`}</span>
+            <span>{inSpace ? 'Seen from space' : god ? 'Seen from Olympus' : `Atlas of ${NATION_COUNT} nations`}</span>
             <small>{today}</small>
           </p>
         </div>

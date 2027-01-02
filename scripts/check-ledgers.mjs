@@ -31,7 +31,17 @@ try {
     failed = true;
     console.error(`\n✗ countries/${f}: has index.ts but no meta.ts, so it is not charted. Run: node scripts/split-meta.mjs`);
   }
+  // The atlas now covers the entire counted set. Vatican City has its own ledger.
+  const { COUNTED } = await server.ssrLoadModule('/src/data/counted.ts');
+  const { NUMERIC_TO_ISO3 } = await server.ssrLoadModule('/src/data/isoNumeric.ts');
+  const { VATICAN_ID } = await server.ssrLoadModule('/src/data/vatican/id.ts');
+  const remaining = new Set(COUNTED);
+  remaining.delete(NUMERIC_TO_ISO3[VATICAN_ID]);
   for (const c of await loadAllCountries()) {
+    if (NUMERIC_TO_ISO3[c.id] !== c.iso3 || !remaining.delete(c.iso3)) {
+      failed = true;
+      console.error(`✗ ${c.name}: invalid or duplicate map entry ${c.id} / ${c.iso3}`);
+    }
     const problems = checkLedger(c);
     if (problems.length) {
       failed = true;
@@ -45,6 +55,10 @@ try {
       for (const p of ranks) console.error(`  - ${p}`);
     }
     if (!problems.length && !ranks.length) console.log(`✓ ${c.name} matches the ledger template and its charts`);
+  }
+  if (remaining.size) {
+    failed = true;
+    console.error(`✗ Missing country ledgers: ${[...remaining].join(', ')}`);
   }
 } finally {
   await server.close();

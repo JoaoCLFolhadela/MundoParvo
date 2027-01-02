@@ -1,5 +1,6 @@
 {
 "rivers": {
+"la-plata-pr": {"name": "Río de la Plata", "km": 97, "url": "https://en.wikipedia.org/wiki/R%C3%ADo_de_la_Plata_(Puerto_Rico)"},
 "nile": {"name": "Nile", "km": 6650, "url": "https://en.wikipedia.org/wiki/Nile"},
 "amazon": {"name": "Amazon", "km": 6400, "url": "https://en.wikipedia.org/wiki/Amazon_River"},
 "yangtze": {"name": "Yangtze", "km": 6300, "url": "https://en.wikipedia.org/wiki/Yangtze"},
@@ -304,6 +305,7 @@
 "ZAF": "orange",
 "ZMB": "congo",
 "ZWE": "zambezi",
-"TWN": "zhuoshui"
+"TWN": "zhuoshui",
+"PRI": "la-plata-pr"
 }
 }
