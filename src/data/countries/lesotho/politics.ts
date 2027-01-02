@@ -177,14 +177,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'ILGA lists no legal gender recognition procedure or self-identification route.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/lesotho-lgbti' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'Section 43 of the Penal Code criminalises counselling or assisting another person to commit suicide.',
+      source: { name: 'Penal or criminal code', url: 'https://derechos.org/intlaw/doc/lso1.html' },
       confidence: 'estimate',
     },
     {
@@ -207,8 +209,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A spouse of a citizen or holder of a residence permit may apply for a permit to join the spouse.',
+      source: { name: 'Lesotho Ministry of Home Affairs', url: 'https://homeaffairslesotho.com/Spouse-joining-spouse-permit.html' },
       confidence: 'estimate',
     },
     {

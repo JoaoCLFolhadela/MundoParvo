@@ -20,8 +20,8 @@ longestRiver('NER', 'Full length, from Guinea to the sea in Nigeria; it crosses 
 { label: 'Type', value: 'Desert, Semi-arid', note: 'Hot desert (BWh) over most of the country, semi-arid (BSh) in the south.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the far south gets much more.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. Hot-season afternoons often pass 45 °C.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Desert winter nights can be near freezing.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. Hot-season afternoons often pass 45 °C.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Desert winter nights can be near freezing.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Drought', note: 'Failed rains bring hunger; floods and dust storms also strike.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Mostly desert plains and dunes, with rugged mountains in the north.', stats: [
@@ -36,7 +36,7 @@ longestRiver('NER', 'Full length, from Guinea to the sea in Nigeria; it crosses 
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Very little; farmers also protect trees in their fields.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly grazing land.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

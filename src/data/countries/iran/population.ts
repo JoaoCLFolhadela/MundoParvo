@@ -16,7 +16,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€49 / month', year: '2026', note: 'Set at 166 million rials a month from March 2026, without family and food allowances. Converted at about 3.4 million rials per euro, the late November open-market rate. In March it was worth about twice as much.', confidence: 'estimate', source: { name: 'Euronews: Iran raises the minimum wage', url: 'https://www.euronews.com/business/2026/03/17/iran-raises-minimum-wage-to-60-as-war-and-sanctions-decimate-household-budgets' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official average full-time wage was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official average full-time wage was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '19.6%', year: '2023', note: 'Share of people under 60% of the middle consumption, per person, so a little different from EU figures. From before the 2026 war.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'Other religions', value: 0.1, color: '#9a7f6a', icon: 'other' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'Numbers have changed sharply with deportations and returns since the last census.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'Numbers have changed sharply with deportations and returns since the last census.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '3.8 M (4.2%)', year: '2024', note: 'International migrant figure, a modelled count.', confidence: 'estimate', source: { name: 'World Bank / UN international migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=IR' } },
 { label: 'Largest foreign group', value: 'Afghanistan, 1.6 M', year: '2016', note: 'Afghan citizens counted in the 2016 census. Many others lived without papers.', confidence: 'official', source: CENSUS },
 ], items: [

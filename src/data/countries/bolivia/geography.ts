@@ -34,7 +34,7 @@ longestRiver('BOL', 'Full length of the river; only a short stretch borders Boli
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Mostly lowland forest, under pressure from fires and clearing.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

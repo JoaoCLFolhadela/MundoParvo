@@ -144,14 +144,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report states that the law provides no legal gender recognition process.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_GUYANA-2023-HUMAN-RIGHTS-REPORT.pdf#page=19' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The Criminal Law (Offences) Act makes counselling, procuring, aiding or abetting another person’s suicide an offence.',
+      source: { name: 'Penal or criminal code', url: 'https://moha.gov.gy/wp-content/uploads/2021/04/Criminal-Law-Offence.pdf' },
       confidence: 'estimate',
     },
     {
@@ -163,19 +165,22 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      summary: 'A 2025 criminal-law amendment increases penalties for using a face covering to conceal identity during offences. The government says religious, cultural and health uses may be lawful.',
+      source: { name: 'Guyana Department of Public Information', url: 'https://dpi.gov.gy/criminal-law-miscellaneous-bill-passed-to-deter-criminal-behaviour-enhance-public-safety/' },
       confidence: 'estimate',
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'A current general residence threshold for naturalisation has not been verified.',
+      status: 'legal',
+      summary: 'The Constitution grants citizenship by birth in Guyana with limited exceptions and provides citizenship by descent and registration.',
+      source: { name: 'Constitution of Guyana', url: 'https://www.refworld.org/sites/default/files/2025-04/constitution_of_guyana.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'For qualifying CARICOM skilled nationals, the law protects spouses and dependent family members\' freedom of movement during the principal\'s permission.',
+      source: { name: 'Guyana Parliament, Caribbean Community Free Entry Amendment Act', url: 'https://parliament.gov.gy/documents/acts/5813-act_no._9_of_2014.pdf' },
       confidence: 'estimate',
     },
     {

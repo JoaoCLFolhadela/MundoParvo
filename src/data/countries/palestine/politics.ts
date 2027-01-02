@@ -133,14 +133,16 @@ export const politics: Politics = {
     },
     {
       topic: "Women's rights",
-      status: 'unverified',
-      summary: "The current rules on women's rights have not been verified.",
+      status: 'restricted',
+      summary: 'The Basic Law guarantees equality, while religious personal status laws govern family matters and can treat women differently in marriage and divorce.',
+      source: { name: 'UN Women', url: 'https://data.unwomen.org/node/690' },
       confidence: 'estimate',
     },
     {
       topic: 'Gender self-identification',
       status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      summary: 'The personal status law applied in the West Bank lacks provisions for changing a person’s legal gender.',
+      source: { name: 'Regional legal research', url: 'https://cairo52.com/countries/palestine/' },
       confidence: 'estimate',
     },
     {
@@ -165,13 +167,15 @@ export const politics: Politics = {
     {
       topic: 'Citizenship',
       status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      summary: 'Article 7 of the Basic Law leaves citizenship to legislation. A 2025 legal review found no comprehensive nationality law. Identity documents alone do not settle citizenship.',
+      source: { name: 'European Network on Statelessness', url: 'https://www.statelessness.eu/sites/default/files/2025-09/ENS_Legal_Briefing_Palestinians_2025.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'In the West Bank, foreign spouses of Palestinian residents may seek a spousal permit or formalization of status under Israeli procedures, subject to Israeli approval. Rules and access vary by territory.',
+      source: { name: 'COGAT procedure for entry and residence of foreigners', url: 'https://www.gov.il/BlobFolder/policy/judeaentry2022/en/%D7%A0%D7%95%D7%94%D7%9C%20%D7%9B%D7%A0%D7%99%D7%A1%D7%AA%20%D7%96%D7%A8%D7%99%D7%9D%20%D7%91%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%AA-%20%D7%AA%D7%A8%D7%92%D7%95%D7%9D%20%D7%9E%D7%A2%D7%95%D7%93%D7%9B%D7%9F%20%D7%93%D7%A6%D7%9E%D7%91%D7%A8%202022%20%282%29.pdf' },
       confidence: 'estimate',
     },
     {

@@ -315,7 +315,7 @@ export const shared: Record<string, Stat> = {
   "Murder rate": {
     "label": "Murder rate",
     "value": "No comparable figure",
-    "confidence": "official"
+    "confidence": "unavailable"
   },
   "Rich–poor gap": {
     "label": "Rich–poor gap",
@@ -332,7 +332,7 @@ export const shared: Record<string, Stat> = {
   "House price rise": {
     "label": "House price rise",
     "value": "No comparable figure",
-    "confidence": "official"
+    "confidence": "unavailable"
   },
   "Corruption": {
     "label": "Corruption",

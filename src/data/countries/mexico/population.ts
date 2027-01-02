@@ -15,7 +15,7 @@ export const population: StatSection[] = [
 { label: 'Other religions', value: 0.2, color: '#9a7f6a', icon: 'other' }
 ] }
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census does not ask citizenship. About 1.2 million residents were born abroad (2020), many of them Mexican citizens born in the United States.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census does not ask citizenship. About 1.2 million residents were born abroad (2020), many of them Mexican citizens born in the United States.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.7 M (1.3%)', year: '2024', note: 'International figure. The 2020 census counted 1,212,252.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=MX' } },
 { label: 'Largest foreign group', value: 'USA, 797,000', year: '2020', note: 'Residents born in the United States, many of them children of Mexican parents.', confidence: 'official', source: { name: 'INEGI 2020 census, via Wikipedia: Immigration to Mexico', url: 'https://en.wikipedia.org/wiki/Immigration_to_Mexico' } }
 ], items: [

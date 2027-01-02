@@ -16,8 +16,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€216 / month', year: '2026', note: '75 dinars in private firms, at 0.347 dinars per euro. Citizens are paid far more, largely in state jobs.', confidence: 'estimate', source: { name: 'US Department of State: human rights report, Kuwait', url: 'https://www.state.gov/reports/2023-country-reports-on-human-rights-practices/kuwait/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No comparable average of full-time pay was found. Pay differs greatly between citizens and foreigners.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No household income survey is published on a comparable basis.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No comparable average of full-time pay was found. Pay differs greatly between citizens and foreigners.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No household income survey is published on a comparable basis.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -39,7 +39,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '70%', year: '2026', note: 'Residents without Kuwaiti citizenship, about 3.74 million people.', confidence: 'official', source: PACI },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'No current count by place of birth was found.', confidence: 'official' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'No current count by place of birth was found.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'India, 1.06 million', year: '2026', note: 'Indians are about a fifth of all residents.', confidence: 'official', source: PACI },
 ], items: [
 { name: 'India', detail: '1.06 million (2026)' },

@@ -21,8 +21,8 @@ longestRiver('SYR', 'Full length, from Turkey through Syria and Iraq to the Gulf
 { label: 'Type', value: 'Semi-arid, Desert, Mediterranean', note: 'Steppe (BSh, BSk) across the north, desert (BWh, BWk) in the east and south, Mediterranean (Csa) on the coast and western hills.', confidence: 'estimate', source: WC },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No well documented national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No well documented national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No well documented national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No well documented national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Drought', note: 'A severe drought in 2025 cut the wheat harvest. Dust storms and earthquakes, as in 2023, also strike.', confidence: 'estimate', source: WC },
 ] },
 { title: 'Terrain', intro: 'A narrow coast, mountains behind it, then wide plateau and desert.', stats: [

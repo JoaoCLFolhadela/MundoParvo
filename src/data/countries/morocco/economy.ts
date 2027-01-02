@@ -60,6 +60,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '15% of GDP', year: '2025', note: 'Revenue of OCP, ONEE, Maroc Telecom, Attijariwafa Bank and Banque Populaire, about €24 billion, against 2025 GDP. ONEE is for 2024. Only firms with published figures are counted.', confidence: 'estimate', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=MA' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

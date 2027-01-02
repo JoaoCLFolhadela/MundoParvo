@@ -13,9 +13,9 @@ shared["Births minus deaths"],
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared["Life expectancy"], note: "Average of men and women." },
-{ label: "Minimum wage", value: "No comparable figure", year: "2026", note: "The legal base has been 130 bolívares a month since 2022, worth well under one euro. Bonuses, raised in April 2026, bring the guaranteed income to about €212.", confidence: 'official', source: { name: "El Tiempo: how Venezuela’s minimum income works", url: "https://www.eltiempo.com/mundo/venezuela/las-5-claves-para-entender-como-funciona-el-nuevo-ingreso-minimo-en-venezuela-salario-minimo-se-mantiene-en-27-centavos-de-dolar-3552991" }, },
-{ label: "Monthly pay", value: "No comparable figure", note: "No current official average of full-time pay is published.", confidence: 'official', },
-{ label: "At risk of poverty", value: "No comparable figure", note: "The latest comparable survey dates from 2006, too old to describe the country today.", confidence: 'official', },
+{ label: "Minimum wage", value: "No comparable figure", year: "2026", note: "The legal base has been 130 bolívares a month since 2022, worth well under one euro. Bonuses, raised in April 2026, bring the guaranteed income to about €212.", confidence: 'unavailable', source: { name: "El Tiempo: how Venezuela’s minimum income works", url: "https://www.eltiempo.com/mundo/venezuela/las-5-claves-para-entender-como-funciona-el-nuevo-ingreso-minimo-en-venezuela-salario-minimo-se-mantiene-en-27-centavos-de-dolar-3552991" }, },
+{ label: "Monthly pay", value: "No comparable figure", note: "No current official average of full-time pay is published.", confidence: 'unavailable', },
+{ label: "At risk of poverty", value: "No comparable figure", note: "The latest comparable survey dates from 2006, too old to describe the country today.", confidence: 'unavailable', },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -31,7 +31,7 @@ shared['Corruption'],
 { label: 'No religion', value: 9.7, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: "Foreign residents", value: "No comparable figure", note: "No recent official count by citizenship was found.", confidence: 'official', },
+{ label: "Foreign residents", value: "No comparable figure", note: "No recent official count by citizenship was found.", confidence: 'unavailable', },
 { label: "Born abroad", value: "1.3 M (4.4%)", year: "2024", note: "A modelled international figure. Many foreign-born residents have since left.", confidence: 'estimate', source: { name: "World Bank / UN migrant stock", url: "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=VE" }, },
 { label: "Largest foreign group", value: "Colombians", year: "2011", note: "By country of birth, about 720,000 people at the last census. Many have since returned to Colombia.", confidence: 'estimate', source: { name: "Venezuela 2011 census, via Wikipedia: Immigration to Venezuela", url: "https://en.wikipedia.org/wiki/Immigration_to_Venezuela" }, },
 ], items: [

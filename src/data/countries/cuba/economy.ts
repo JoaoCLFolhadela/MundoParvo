@@ -9,8 +9,8 @@ export const economy: StatSection[] = [
 { ...shared["Unemployment"], note: "Official measure. Many people work for very low state pay or outside the books." },
 { ...shared["Inflation"], note: "Consumer prices, annual average, after a currency reform in 2021." },
 { ...shared["Exports"], note: "Goods and services. Medical services abroad and tourism have been large earners." },
-{ label: "Public debt", value: "No comparable figure", note: "No recent official figure on a comparable basis. Cuba publishes little about its debts.", confidence: "official" },
-{ label: "Budget balance", value: "No comparable figure", note: "No recent comparable figure is published.", confidence: "official" },
+{ label: "Public debt", value: "No comparable figure", note: "No recent official figure on a comparable basis. Cuba publishes little about its debts.", confidence: "unavailable" },
+{ label: "Budget balance", value: "No comparable figure", note: "No recent comparable figure is published.", confidence: "unavailable" },
 { label: "Credit rating", value: "CC", year: "2021", note: "Moody's rates Cuba Ca, the second lowest step on its scale, equal to CC elsewhere. It was lowered in 2021.", confidence: "official", source: { name: "Moody's rating action, November 2021", url: "https://www.moodys.com/credit-ratings/Cuba-Government-of-credit-rating-216150" } },
 { label: "Currency", value: "Cuban peso", note: "Since 2021 there is one peso. The central bank now lets one of its rates float, close to the street rate. Converted at 999 pesos per euro, the central bank's floating rate on 27 December 2026.", confidence: "official", source: { name: "Banco Central de Cuba rate, via CiberCuba", url: "https://www.cibercuba.com/noticias/2026-12-27-u1-e135253-s27061-nid349268-amanecen-divisas-cuba-pocos-dias-terminar-ano" } },
 ] },
@@ -54,7 +54,7 @@ shared['CO2 per capita'],
 { title: "Who makes the business economy", confidence: "official", note: "No comparable official split by firm size was found.", segments: [
 ] },
 ], stats: [
-{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm publishes its sales, so no total can be worked out.', confidence: "official" },
-{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "official" },
+{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm publishes its sales, so no total can be worked out.', confidence: "unavailable" },
+{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "unavailable" },
 ] },
 ];

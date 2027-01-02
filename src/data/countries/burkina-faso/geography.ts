@@ -18,8 +18,8 @@ longestRiver('BFA', 'Full length, through Ghana to the sea; it does not all lie 
 {"label": "Type", "value": "Tropical savanna, Semi-arid", "note": "Savanna (Aw) in the south and centre; semi-arid Sahel (BSh) in the north.", "confidence": "estimate", "source": {"name": "CIA World Factbook: Burkina Faso", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/uv.json"}},
 { ...shared['Mean temperature'], note: "Average over the whole territory." },
 { ...shared['Rainfall'], note: "Average annual rainfall over the whole country." },
-{"label": "Record high", "value": "No comparable figure", "note": "No checked national record was found. The hot months before the rains often pass 40 °C.", "confidence": "official"},
-{"label": "Record low", "value": "No comparable figure", "note": "No checked national record was found.", "confidence": "official"},
+{"label": "Record high", "value": "No comparable figure", "note": "No checked national record was found. The hot months before the rains often pass 40 °C.", "confidence": "unavailable"},
+{"label": "Record low", "value": "No comparable figure", "note": "No checked national record was found.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Drought", "note": "Droughts recur, and heavy rains can bring sudden floods.", "confidence": "official", "source": {"name": "CIA World Factbook: Burkina Faso", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/uv.json"}},
 ] },
 { title: 'Terrain', intro: 'Mostly flat or gently rolling plateau, with hills in the west and south-east.', stats: [

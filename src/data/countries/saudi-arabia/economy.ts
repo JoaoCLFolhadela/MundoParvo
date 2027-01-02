@@ -59,6 +59,6 @@ shared['CO2 per capita'],
 ] },
 ], stats: [
 { label: "Top 5 firms", value: "41% of GDP", year: "2025", note: "Revenue of Aramco, Saudi Energy, stc, Saudi National Bank and Al Rajhi, about €464 billion, divided by 2025 GDP. Aramco is by far the largest part. SABIC is left out because Aramco owns most of it and already counts it. Sales are not value added.", confidence: "estimate", source: { name: "Company results (see each card); GDP from World Bank", url: "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD" } },
-{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "official" },
+{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "unavailable" },
 ] },
 ];

@@ -154,8 +154,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report states that the law provides no legal gender recognition process.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/03/528267-SIERRA-LEONE-2023-HUMAN-RIGHTS-REPORT.pdf#page=25' },
       confidence: 'estimate',
     },
     {
@@ -186,7 +187,8 @@ export const politics: Politics = {
     {
       topic: 'Family reunification',
       status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      summary: 'Sierra Leone requires foreign nationals residing beyond short-term visa validity to obtain a residence permit. Immigration authorities include dependants and family members among registrants.',
+      source: { name: 'Awoko reporting on Sierra Leone Immigration Department', url: 'https://awokonewspapersl.com/immigration-departments-unisa-sesay-explains-mandatory-foreign-national-registration-under-new-digital-permit-system/' },
       confidence: 'estimate',
     },
     {

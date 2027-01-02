@@ -18,7 +18,7 @@ shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€2,136 / month', year: '2026', note: `The law sets 23.95 New Zealand dollars an hour from April 2026; this is 40 hours a week. ${FX}`, confidence: 'computed', source: { name: 'Ministry of Business, Innovation and Employment: minimum wage for 2026', url: 'https://www.mbie.govt.nz/about/news/minimum-wage-set-for-2026' } },
 { label: 'Monthly pay', value: '€3,831', year: '2026', note: `Average hourly pay of 44.86 New Zealand dollars in the September 2026 quarter, times 38.3 paid hours a week for a full-time job. Before tax; farming is left out. ${FX}`, confidence: 'computed', source: { name: 'MBIE: labour market statistics, September 2026', url: 'https://www.mbie.govt.nz/dmsdocument/32742-labour-market-statistics-snapshot-september-2026-pdf' } },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'National figures use other measures than the one in this atlas.', confidence: 'official' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'National figures use other measures than the one in this atlas.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -37,7 +37,7 @@ shared['Corruption'],
 { label: 'No religion', value: 51.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census does not ask about citizenship.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census does not ask about citizenship.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.4 M (28.8%)', year: '2023', note: 'Residents born in another country, many of them now citizens.', confidence: 'official', source: CENSUS },
 { label: 'Largest foreign group', value: 'England, 208,400', year: '2023', note: 'By country of birth.', confidence: 'official', source: { name: 'Stats NZ 2023 Census, via Figure.NZ', url: 'https://figure.nz/chart/PLlDDA1MEex4PYPw' } },
 ], items: [

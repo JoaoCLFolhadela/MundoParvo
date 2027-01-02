@@ -16,8 +16,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€453 / month', year: '2026', note: 'National minimum of 3,044,000 guaraníes a month since July 2026. A thirteenth salary is paid each year (not included here). Converted at 6,723 guaraníes per euro.', confidence: 'computed', source: { name: 'Bloomberg Línea: the 2026 minimum wage', url: 'https://www.bloomberglinea.com/latinoamerica/como-queda-el-salario-minimo-en-paraguay-tras-el-reajuste-del-5-anunciado-por-pena/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No confirmed average full-time gross wage was found.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Paraguay publishes a national poverty line, which is measured differently: 24.7% were below it in 2022.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No confirmed average full-time gross wage was found.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Paraguay publishes a national poverty line, which is measured differently: 24.7% were below it in 2022.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'No religion', value: 4.2, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census counted people born abroad, not foreign citizens.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census counted people born abroad, not foreign citizens.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '157,000 (2.6%)', year: '2022', note: 'People born in another country.', confidence: 'official', source: CENSUS },
 { label: 'Largest foreign group', value: 'Argentina, 65,000', year: '2022', note: 'By country of birth. Many are children of Paraguayans who had moved there.', confidence: 'official', source: CENSUS },
 ], items: [

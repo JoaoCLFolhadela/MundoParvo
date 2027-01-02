@@ -35,7 +35,7 @@ shared["CO2 per capita"],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'No list of the largest firms by published revenue could be put together.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "Too few large firms publish yearly revenue to add up five.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "Too few large firms publish yearly revenue to add up five.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "unavailable"},
 ] },
 ];

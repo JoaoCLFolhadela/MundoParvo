@@ -52,7 +52,7 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'No complete yearly revenue for Benin’s largest firms could be confirmed, so none are ranked.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Published yearly revenues were not found for enough large firms.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Published yearly revenues were not found for enough large firms.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

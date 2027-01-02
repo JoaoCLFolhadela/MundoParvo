@@ -13,8 +13,8 @@ shared['Population'],
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
-{ label: 'Minimum wage', value: 'No comparable figure', year: '2026', note: 'There is a legal minimum, but it is set by the hour for each activity, region and firm size, so there is no single monthly figure.', confidence: 'official', source: { name: 'La Prensa: minimum wages for 2026', url: 'https://www.prensa.com/economia/salario-minimo-2026-en-panama-estas-son-las-nuevas-tarifas-por-actividad-y-region/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No current average gross pay per full-time employee could be checked.', confidence: 'official' },
+{ label: 'Minimum wage', value: 'No comparable figure', year: '2026', note: 'There is a legal minimum, but it is set by the hour for each activity, region and firm size, so there is no single monthly figure.', confidence: 'unavailable', source: { name: 'La Prensa: minimum wages for 2026', url: 'https://www.prensa.com/economia/salario-minimo-2026-en-panama-estas-son-las-nuevas-tarifas-por-actividad-y-region/' } },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No current average gross pay per full-time employee could be checked.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '29.0%', year: '2024', note: 'Share of people under 60% of the middle income, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -32,7 +32,7 @@ shared['Corruption'],
 { label: 'No religion', value: 6.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current count of residents without Panamanian citizenship could be checked.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current count of residents without Panamanian citizenship could be checked.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '478,000 (10.6%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN population figures', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=PA' } },
 { label: 'Largest foreign group', value: 'Colombia', note: 'Colombians are generally counted as the largest group, ahead of or close to Venezuelans.', confidence: 'estimate', source: { name: 'Wikipedia: Immigration to Panama', url: 'https://en.wikipedia.org/wiki/Demographics_of_Panama' } },
 ], items: [

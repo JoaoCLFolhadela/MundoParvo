@@ -14,8 +14,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Among the lowest in South America.' },
 { label: 'Minimum wage', value: '€265 / month', year: '2026', note: 'National minimum of 3,300 bolivianos a month, converted at 12.43 per euro (December 2026).', confidence: 'computed', source: { name: 'Bloomberg Línea: Bolivia raises the minimum wage 20%', url: 'https://www.bloomberglinea.com/latinoamerica/bolivia/rodrigo-paz-aumenta-un-20-el-salario-minimo-en-bolivia/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official mean wage for full-time employees was found.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No figure on the same basis was found. By the national poverty line, 37.7% were poor in 2022.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official mean wage for full-time employees was found.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No figure on the same basis was found. By the national poverty line, 37.7% were poor in 2022.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -32,7 +32,7 @@ shared['Corruption'],
 { label: 'No religion', value: 9.6, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figure found counts birthplace, not citizenship.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figure found counts birthplace, not citizenship.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '0.18 M (1.5%)', year: '2024', note: '175,017 people, up from about 119,000 in 2012.', confidence: 'computed', source: { name: 'INE census 2024, via Urbe Bolivia', url: 'https://urbe.bo/bolivia-pais-de-llegada-la-inmigracion-crecio-50-en-12-anos-y-cambia-el-mapa-demografico/' } },
 { label: 'Largest foreign group', value: 'Argentina, 58,886', year: '2024', note: 'People born in Argentina, including children of Bolivians who came home.', confidence: 'official', source: { name: 'INE census 2024, via Urbe Bolivia', url: 'https://urbe.bo/bolivia-pais-de-llegada-la-inmigracion-crecio-50-en-12-anos-y-cambia-el-mapa-demografico/' } },
 ], items: [

@@ -16,9 +16,9 @@ shared['Population'],
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. It has risen greatly since the 1990s.' },
-{ label: 'Minimum wage', value: 'No comparable figure', note: 'The legal figure is still 100 francs a day, set decades ago and far below what is actually paid.', confidence: 'official', source: { name: 'WageIndicator: minimum wage in Rwanda', url: 'https://wageindicator.org/en-rw/work-in-rwanda/minimum-wage' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No average gross pay for full-time employees was found.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Rwanda measures poverty against its own national line: 27.4% of people were under it in the 2023/24 household survey.', confidence: 'official', source: { name: 'National Institute of Statistics of Rwanda', url: 'https://www.statistics.gov.rw/' } },
+{ label: 'Minimum wage', value: 'No comparable figure', note: 'The legal figure is still 100 francs a day, set decades ago and far below what is actually paid.', confidence: 'unavailable', source: { name: 'WageIndicator: minimum wage in Rwanda', url: 'https://wageindicator.org/en-rw/work-in-rwanda/minimum-wage' } },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No average gross pay for full-time employees was found.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Rwanda measures poverty against its own national line: 27.4% of people were under it in the 2023/24 household survey.', confidence: 'unavailable', source: { name: 'National Institute of Statistics of Rwanda', url: 'https://www.statistics.gov.rw/' } },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -35,8 +35,8 @@ shared['Corruption'],
 { label: 'No religion', value: 1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent share of residents without Rwandan citizenship was found.', confidence: 'official' },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'No recent comparable count was found. Many Rwandans born in exile have returned since 1994.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent share of residents without Rwandan citizenship was found.', confidence: 'unavailable' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'No recent comparable count was found. Many Rwandans born in exile have returned since 1994.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'DR Congo', note: 'Mostly refugees, many of whom have lived in camps for years.', confidence: 'estimate', source: UNHCR },
 ], items: [
 { name: 'DR Congo', detail: 'The largest refugee community.' },

@@ -61,7 +61,7 @@ export const economy: StatSection[] = [
         note: 'A surplus of €179.7 m in the final state accounts, set against GDP of €10.6 bn.',
         source: { name: 'Monaco Life, budget vote of 17 December 2026', url: 'https://monacolife.net/monaco-budget-2027-carlo-cashback-civil-union/' },
       },
-      { label: 'Credit rating', value: 'No comparable figure', confidence: 'official', note: 'With no debt to sell, the state has no published sovereign rating that could be found.' },
+      { label: 'Credit rating', value: 'No comparable figure', confidence: 'unavailable', note: 'With no debt to sell, the state has no published sovereign rating that could be found.' },
       { label: 'Currency', value: 'Euro (€)', note: 'Used by agreement with the EU, although Monaco is not a member. It mints its own euro coins.', confidence: 'official' },
     ],
   },
@@ -115,8 +115,8 @@ export const economy: StatSection[] = [
     stats: [
       { label: 'Power produced', value: '9 GWh', year: '2025', confidence: 'official', note: 'From the waste incinerator alone; small solar roofs are not counted here.', source: IMSEE_FIGURES },
       { label: 'Power per capita', value: '244 kWh', year: '2025', confidence: 'computed', note: 'Incinerator output divided by 38,857 residents.', source: IMSEE_FIGURES },
-      { label: 'Renewable electricity', value: 'No comparable figure', confidence: 'official', note: 'No share is published for the power generated in Monaco itself.' },
-      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'official', note: 'Monaco’s energy is counted with France’s in the world series.' },
+      { label: 'Renewable electricity', value: 'No comparable figure', confidence: 'unavailable', note: 'No share is published for the power generated in Monaco itself.' },
+      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'unavailable', note: 'Monaco’s energy is counted with France’s in the world series.' },
       { ...shared['CO2 per capita'], note: 'The world series counts Monaco together with France.' },
       { label: 'Top power source', value: 'Waste burning', year: '2025', confidence: 'official', note: 'The incinerator is the main generator inside the borders.', source: IMSEE_FIGURES },
       { label: 'Nuclear reactors', value: 'None', year: '2026', confidence: 'official', note: 'The principality is far too small to host one.', source: IMSEE_FIGURES },
@@ -160,8 +160,8 @@ export const economy: StatSection[] = [
       { title: 'Who makes the business economy', segments: [], confidence: 'official', note: 'No breakdown of value added by firm size is published.' },
     ],
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official', note: 'Bank income and company sales for different years cannot be added up fairly.' },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official', note: 'Value added by firm size is not published.' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'unavailable', note: 'Bank income and company sales for different years cannot be added up fairly.' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable', note: 'Value added by firm size is not published.' },
     ],
   },
 ];

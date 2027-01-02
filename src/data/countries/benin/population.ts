@@ -7,7 +7,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'Families are large: about five children per woman at recent rates.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Movement across land borders is poorly recorded.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Movement across land borders is poorly recorded.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger than this.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,7 +16,7 @@ shared['Population'],
 { ...shared['Human Development Index'] },
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€79 / month', year: '2023', note: 'National minimum of 52,000 CFA francs a month, set from January 2023. Converted at 655.957 per euro. Much informal work falls outside it.', confidence: 'computed', source: { name: 'WageIndicator: minimum wage revised in Benin', url: 'https://wageindicator.org/ai/work/minimum-wage/updates/2023/minimum-wage-revised-in-benin-from-01-january-2023-june-23-2023/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average for full-time employees was found. Most work is informal.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average for full-time employees was found. Most work is informal.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '17.4%', year: '2021', note: 'Share of people under 60% of the middle level of consumption, per person, so not like EU figures. By the national poverty line it was 36.2%.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/country-profiles/BEN' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -38,8 +38,8 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '1.9%', year: '2013', note: 'Share of residents without Beninese citizenship, from the census.', confidence: 'official', source: FB },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'No figure on the same basis as other countries is charted here.', confidence: 'official' },
-{ label: 'Largest foreign group', value: 'No comparable figure', note: 'No recent official count by nationality was found. Most foreigners come from nearby West African countries.', confidence: 'official' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'No figure on the same basis as other countries is charted here.', confidence: 'unavailable' },
+{ label: 'Largest foreign group', value: 'No comparable figure', note: 'No recent official count by nationality was found. Most foreigners come from nearby West African countries.', confidence: 'unavailable' },
 ], items: [
 { name: 'Niger', detail: 'Northern neighbour' },
 { name: 'Togo', detail: 'Western neighbour' },

@@ -61,6 +61,6 @@ shared['CO2 per capita'],
 ] }
 ], stats: [
 { label: 'Top 5 firms', value: '10% of GDP', year: '2025', note: 'Revenue of the five firms shown, about €145 billion, divided by 2025 GDP of €1.42 trillion. The five were picked from large listed groups, not from a full ranking, so some other firms may be larger.', confidence: 'estimate', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' }
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' }
 ] }
 ];

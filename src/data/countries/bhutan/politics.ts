@@ -180,8 +180,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A dependent visa is available for qualifying spouses and children, with documentary proof of the relationship.',
+      source: { name: 'Bhutan Department of Immigration', url: 'https://www.doi.gov.bt/?lang=en&page_id=844' },
       confidence: 'estimate',
     },
     {

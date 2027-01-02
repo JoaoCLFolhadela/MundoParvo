@@ -9,14 +9,14 @@ export const economy: StatSection[] = [
 { ...shared['Unemployment'], note: "International measure. Much work is informal or in herding." },
 { ...shared['Inflation'], note: "Consumer prices, annual average." },
 { ...shared['Exports'], note: "Goods and services. Imports are far larger." },
-{"label": "Public debt", "value": "No comparable figure", "note": "Most of the old debt was cancelled by late 2023 under an international relief programme. No current figure on a comparable basis was found.", "confidence": "official"},
+{"label": "Public debt", "value": "No comparable figure", "note": "Most of the old debt was cancelled by late 2023 under an international relief programme. No current figure on a comparable basis was found.", "confidence": "unavailable"},
 { ...shared['Budget balance'], note: "The federal budget leans heavily on foreign grants." },
 {"label": "Credit rating", "value": "Not rated", "note": "No grade from Fitch, Moody’s or S&P was found.", "confidence": "estimate", "source": {"name": "Wikipedia: List of countries by credit rating", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_credit_rating"}},
 {"label": "Currency", "value": "Somali shilling", "note": "US dollars and mobile money are used for most larger payments. About 610 shillings to the euro (December 2026).", "confidence": "official", "source": {"name": "ExchangeRate.guru: euro to Somali shilling", "url": "https://exchangerate.guru/eur/sos/"}},
 ] },
 { title: 'Spending', stats: [
 { ...shared['Military spending'], note: "Foreign partners also pay for much of the security effort." },
-{"label": "Education spending", "value": "No comparable figure", "note": "No recent figure on a comparable basis.", "confidence": "official"},
+{"label": "Education spending", "value": "No comparable figure", "note": "No recent figure on a comparable basis.", "confidence": "unavailable"},
 { ...shared['Health spending'], note: "Public and private together, much of it from donors." },
 ] },
 { title: 'Industry & trade', stats: [], bars: [
@@ -38,7 +38,7 @@ shared['Power imports'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'Telecom, money transfer and mobile money firms such as Hormuud are among the largest businesses, but none publishes a yearly revenue.', bars: [
 {"title": "Who makes the business economy", "confidence": "official", "note": "No official split by firm size was found.", "segments": []},
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "The large firms do not publish revenues.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "The large firms do not publish revenues.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "unavailable"},
 ] },
 ];

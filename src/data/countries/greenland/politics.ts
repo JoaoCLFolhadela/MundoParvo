@@ -158,8 +158,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'legal',
+      summary: 'A 2016 decree extended Denmark’s self-declaration procedure to Greenland for adults aged 18 or over.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/legal-gender-recognition' },
       confidence: 'estimate',
     },
     {
@@ -170,8 +171,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'Greenland regulates controlled drugs under its own 2022 law. Unauthorized possession is prohibited and penalties for illegal drugs are strict.',
+      source: { name: 'Greenland legislation', url: 'https://nalunaarutit.gl/groenlandsk-lovgivning/2022/l-24-2022?sc_lang=da' },
       confidence: 'estimate',
     },
     {
@@ -182,14 +184,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      status: 'restricted',
+      summary: 'Greenland shares Danish citizenship. Some applicants can acquire it by declaration, while others must apply for naturalisation through the police.',
+      source: { name: 'Danish High Commissioner in Greenland', url: 'https://rigsombudsmanden.gl/sagsomraader/indfoedsret/' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Family reunification residence permits are available to qualifying spouses or partners and children under Greenland\'s immigration rules.',
+      source: { name: 'Danish Immigration Service', url: 'https://nyidanmark.dk/en-GB/You-want-to-apply/The-Faroe-Islands-and-Greenland/Family-reunification-in-Greenland' },
       confidence: 'estimate',
     },
     {

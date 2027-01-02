@@ -18,8 +18,8 @@ longestRiver('NPL', 'Full length, down to the Ganges system; it does not all lie
 {"label": "Type", "value": "Subtropical, Mountain, Tundra", "note": "Subtropical (Cwa) in the plains and middle hills, colder with height, polar (ET) on the high ranges.", "confidence": "estimate", "source": {"name": "Wikipedia: Climate of Nepal", "url": "https://en.wikipedia.org/wiki/Climate_of_Nepal"}},
 { ...shared['Mean temperature'], note: "Average over the whole territory." },
 { ...shared['Rainfall'], note: "Average over the whole country. Most falls from June to September." },
-{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "official"},
-{"label": "Record low", "value": "No comparable figure", "note": "The highest ground is far colder than any official station, so records do not compare.", "confidence": "official"},
+{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "unavailable"},
+{"label": "Record low", "value": "No comparable figure", "note": "The highest ground is far colder than any official station, so records do not compare.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Earthquakes", "note": "The 2015 quake killed nearly 9,000 people. Monsoon floods and landslides strike every year.", "confidence": "official", "source": {"name": "Wikipedia: April 2015 Nepal earthquake", "url": "https://en.wikipedia.org/wiki/April_2015_Nepal_earthquake"}},
 ] },
 { title: "Terrain", intro: "From plains to the highest mountains within about 200 km.", stats: [

@@ -36,7 +36,7 @@ export const population: StatSection[] = [
     stats: [
       { ...shared['Population'], note: 'Within internationally recognised borders, so Crimea is not included.' },
       shared['Births minus deaths'],
-      { label: 'Net migration', value: 'No official figure', year: '2025', confidence: 'estimate', note: 'Rosstat no longer publishes monthly population flows. Arrivals from Central Asia are partly offset by emigration since 2022 (estimates run to several hundred thousand people) and by tighter migration rules. No reliable net number is available.', source: MT_ROSSTAT },
+      { label: 'Net migration', value: 'No official figure', year: '2025', confidence: 'unavailable', note: 'Rosstat no longer publishes monthly population flows. Arrivals from Central Asia are partly offset by emigration since 2022 (estimates run to several hundred thousand people) and by tighter migration rules. No reliable net number is available.', source: MT_ROSSTAT },
       { ...shared['Median age'], note: 'Half the people are older. Russia has a pronounced shortage of men aged 30–50, a legacy of high male mortality and war losses.' },
     ],
     bars: [

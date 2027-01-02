@@ -19,7 +19,7 @@ longestRiver('SDN', 'Full length; the White and Blue Nile meet at Khartoum.'),
 { ...shared['Mean temperature'], note: "Average over the whole territory." },
 { ...shared['Rainfall'], note: "Average over the whole country; the far north gets almost none." },
 {"label": "Record high", "value": "49.7 °C", "year": "2010", "note": "Dongola, 22 June 2010.", "confidence": "estimate", "source": {"name": "Wikipedia: Dongola", "url": "https://en.wikipedia.org/wiki/Dongola"}},
-{"label": "Record low", "value": "No comparable figure", "note": "No reliable national record was found.", "confidence": "official"},
+{"label": "Record low", "value": "No comparable figure", "note": "No reliable national record was found.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Drought", "note": "Dry years hit farmers and herders. Dust storms and Nile floods also strike.", "confidence": "estimate", "source": {"name": "CIA World Factbook: Sudan", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/su.json"}}
 ] },
 { title: 'Terrain', intro: 'Mostly a broad, flat plain, with mountains in the west and along the Red Sea.', stats: [
@@ -34,7 +34,7 @@ longestRiver('SDN', 'Full length; the White and Blue Nile meet at Khartoum.'),
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: "Mostly dry woodland in the south." },
-{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count by species was found.", "confidence": "official"},
+{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count by species was found.", "confidence": "unavailable"},
 { ...shared['Agricultural land'], note: "Share of land area, mostly pasture." },
 { ...shared['Protected land'], note: "Share of land under protection, as reported to international databases." }
 ], items: [

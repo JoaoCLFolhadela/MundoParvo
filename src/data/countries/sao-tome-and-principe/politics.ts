@@ -162,8 +162,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'The Penal Code criminalizes unauthorized possession and personal use of controlled drugs, with reduced penalties for personal consumption.',
+      source: { name: 'São Tomé and Príncipe Penal Code', url: 'https://cipstp.st/wp-content/uploads/2025/03/Lei-no62012-CODIGO-PENAL-stp.pdf' },
       confidence: 'estimate',
     },
     {
@@ -180,8 +181,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'The foreigners law provides for family reunification with qualifying relatives and recognizes de facto partners, subject to statutory requirements.',
+      source: { name: 'São Tomé and Príncipe foreigners law', url: 'https://www.smf.st/resource/upload/fileLegislacao/regimejuridico.pdf' },
       confidence: 'estimate',
     },
     {

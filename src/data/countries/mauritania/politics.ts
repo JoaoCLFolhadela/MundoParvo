@@ -168,8 +168,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2022 human rights report states that people could not change gender markers on legal documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2023/02/415610_MAURITANIA-2022-HUMAN-RIGHTS-REPORT.pdf#page=24' },
       confidence: 'estimate',
     },
     {
@@ -199,8 +200,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'The minister has discretion to authorize family reunification under the Aliens Control Act; IOM reports no clear procedure.',
+      source: { name: 'IOM Migration Governance Indicators', url: 'https://publications.iom.int/system/files/pdf/mgi_mauritania_2019.pdf' },
       confidence: 'estimate',
     },
     {

@@ -170,14 +170,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2022 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2022-country-reports-on-human-rights-practices/the-gambia/' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The 2025 Criminal Offences Act includes an offence of aiding suicide.',
+      source: { name: 'Criminal Offences Act 2025', url: 'https://faolex.fao.org/docs/pdf/gam246694.pdf' },
       confidence: 'estimate',
     },
     {
@@ -200,8 +202,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'The Immigration Act provides for dependants\' names to be endorsed on an immigrant\'s residential permit, giving them permit status.',
+      source: { name: 'Gambia Immigration Act', url: 'https://security-legislation.gm/wp-content/uploads/2022/05/IMMIGRATION-ACT-2.pdf' },
       confidence: 'estimate',
     },
     {

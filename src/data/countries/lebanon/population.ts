@@ -8,7 +8,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'There has been no full census since 1932, so this is a modelled figure.' },
 { ...shared['Births minus deaths'], note: 'Births still outnumber deaths.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Large flows of refugees and emigrants are poorly counted and swing from year to year.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Large flows of refugees and emigrants are poorly counted and swing from year to year.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -17,8 +17,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€277 / month', year: '2025', note: '28 million pounds a month in the private sector from July 2025. Converted at about 101,000 pounds per euro.', confidence: 'computed', source: { name: 'LBCI: minimum wage raised to 28 million pounds', url: 'https://www.lbcgroup.tv/news/economy/864189/lebanon-raises-minimum-wage-to-lbp-28-million/en' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average wage is published.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Surveys use a fixed poverty line, not a share of the middle income.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average wage is published.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Surveys use a fixed poverty line, not a share of the middle income.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -38,7 +38,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '20%', year: '2019', note: 'Residents without Lebanese citizenship, in households surveyed. Camps were not covered.', confidence: 'official', source: LFS },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'Refugee numbers are too uncertain for a reliable count.', confidence: 'official' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'Refugee numbers are too uncertain for a reliable count.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'Syria, 1.12 million', year: '2026', note: 'Displaced Syrians as planned for by the aid response; about 508,000 were registered with the UN.', confidence: 'estimate', source: UNHCR },
 ], items: [
 { name: 'Syria', detail: '1.12 million (2026)' },

@@ -143,8 +143,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'The 2023 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_ANTIGUA-AND-BARBUDA-2023-HUMAN-RIGHTS-REPORT.pdf#page=12' },
       confidence: 'estimate',
     },
     {
@@ -174,8 +175,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A citizen\'s spouse may apply for a residence permit after one year of marriage; residence remains subject to immigration law.',
+      source: { name: 'Antigua and Barbuda Immigration and Passport Act', url: 'https://laws.gov.ag/wp-content/uploads/2019/03/Immigration-and-Passport-Act-no.-6-2014.pdf' },
       confidence: 'estimate',
     },
     {

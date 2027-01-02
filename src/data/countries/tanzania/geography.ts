@@ -21,7 +21,7 @@ longestRiver('TZA', 'Full length. The Kagera, a headstream feeding Lake Victoria
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: 'Record high', value: '39.4 °C', year: '2007', note: 'Zanzibar airport.', confidence: 'estimate', source: { name: 'Wikipedia: List of weather records', url: 'https://en.wikipedia.org/wiki/List_of_weather_records' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found. The summit of Kilimanjaro is far below freezing at night.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found. The summit of Kilimanjaro is far below freezing at night.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods and drought', note: 'Floods strike in the rainy season; long droughts hurt farms and herds.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'A coastal plain rising to a wide inland plateau, cut by rift valleys and crowned by volcanoes.', stats: [

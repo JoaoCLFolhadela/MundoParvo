@@ -35,7 +35,7 @@ longestRiver('THA', 'Full length; along Thailand it mostly forms the border with
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Includes some planted forest.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found. Rubber trees cover very large plantations.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found. Rubber trees cover very large plantations.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, much of it rice.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

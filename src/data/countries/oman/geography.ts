@@ -18,8 +18,8 @@ longestRiver('OMN', 'No permanent rivers; dry valleys called wadis flood after r
 {"label": "Type", "value": "Desert", "note": "Hot desert (BWh). The far south gets a misty summer monsoon.", "confidence": "official", "source": {"name": "Wikipedia: Geography of Oman", "url": "https://en.wikipedia.org/wiki/Geography_of_Oman"}},
 { ...shared['Mean temperature'], note: "Average over the whole territory." },
 { ...shared['Rainfall'], note: "Very little, though the mountains and Dhofar get more." },
-{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "official"},
-{"label": "Record low", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "official"},
+{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "unavailable"},
+{"label": "Record low", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Cyclones", "note": "Tropical storms can bring floods; droughts and dust storms also occur.", "confidence": "estimate", "source": {"name": "CIA World Factbook: Oman", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json"}},
 ] },
 { title: 'Terrain', intro: 'Desert plains between two mountain regions.', items: [{"name": "Hajar Mountains", "detail": "A rocky arc behind the northern coast."}, {"name": "Batinah plain", "detail": "A narrow, well-farmed coast north-west of Muscat."}, {"name": "Central desert", "detail": "Wide, stony plains covering most of the land."}, {"name": "Sharqiya Sands", "detail": "A sea of long dunes in the east."}, {"name": "Dhofar hills", "detail": "Southern slopes that turn green in the monsoon."}, {"name": "Musandam", "detail": "A rugged peninsula with deep inlets on the Strait of Hormuz."}], stats: [

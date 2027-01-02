@@ -34,7 +34,7 @@ longestRiver('CUB', 'It drains the eastern uplands to the Gulf of Guacanayabo.')
 ] },
 { title: "Land & resources", stats: [
 { ...shared["Forest cover"], note: "Replanting has raised it over the past decades." },
-{ label: "Commonest tree", value: "No comparable figure", note: "No count of trees by species was found. The royal palm is the national tree.", confidence: "official" },
+{ label: "Commonest tree", value: "No comparable figure", note: "No count of trees by species was found. The royal palm is the national tree.", confidence: "unavailable" },
 { ...shared["Agricultural land"], note: "Share of land area: cropland and pasture." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

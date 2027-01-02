@@ -9,7 +9,7 @@ const FACTBOOK: Source = {
 const WIKI: Source = { name: 'Wikipedia, San Marino', url: 'https://en.wikipedia.org/wiki/San_Marino' };
 const WEATHER: Source = { name: 'Arpae Emilia-Romagna, 2006–2023, via Wikipedia', url: 'https://en.wikipedia.org/wiki/San_Marino#Climate' };
 
-const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'official', note });
+const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'unavailable', note });
 
 export const geography: Geography = {
   sections: [

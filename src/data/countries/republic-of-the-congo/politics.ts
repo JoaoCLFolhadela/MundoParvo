@@ -191,8 +191,8 @@ export const politics: Politics = {
     {
       topic: 'Abortion',
       status: 'unverified',
-      summary:
-        'Parliament considered reproductive health reforms in 2026. The date of enactment and current scope of exceptions remain unverified.',
+      summary: 'Parliament approved exceptions to the abortion ban in 2026. Whether those changes have taken effect remains unverified.',
+      source: { name: 'Congo Times', url: 'https://congotimes.com/2026/09/08/congo-parliament-opens-door-to-medical-abortion/' },
       confidence: 'estimate',
     },
     {
@@ -222,8 +222,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Face coverings',
-      status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      status: 'banned',
+      summary: 'A 2015 security measure prohibits full-face veils in public places. They may be worn at home and in places of worship.',
+      source: { name: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2015/5/3/congo-brazzaville-bans-women-from-wearing-full-veil' },
       confidence: 'estimate',
     },
     {

@@ -20,8 +20,8 @@ longestRiver('CMR', 'Full length; it rises in Cameroon and joins the Niger in Ni
 { label: 'Type', value: 'Tropical savanna, Tropical monsoon, Semi-arid', note: 'Savanna over much of the centre and north, very wet tropics on the coast, rainforest in the south and dry steppe in the far north.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Heavy floods strike the far north and Douala. Mount Cameroon erupts from time to time.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A coastal plain, forested plateaus, volcanic highlands in the west and flat plains in the north.', stats: [
@@ -36,7 +36,7 @@ longestRiver('CMR', 'Full length; it rises in Cameroon and joins the Niger in Ni
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Part of the Congo Basin rainforest.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

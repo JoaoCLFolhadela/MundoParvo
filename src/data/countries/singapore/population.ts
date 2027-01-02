@@ -19,7 +19,7 @@ shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Among the longest lives in the world.' },
 { label: 'Minimum wage', value: 'No national minimum', year: '2026', note: 'Instead, set pay ladders apply to some jobs, such as cleaning and security.', confidence: 'official', source: { name: 'Ministry of Manpower', url: 'https://mom.gov.sg/newsroom/press-releases/2026/0528-report-on-wage-practices-2025' } },
 { label: 'Monthly pay', value: '€4,077', year: '2026', note: `Median, not average: 6,021 Singapore dollars for full-time employed citizens and permanent residents, before tax and including the employer’s pension payment. Foreign workers are not counted. ${FX}`, confidence: 'computed', source: { name: 'Ministry of Manpower, via The Independent Singapore', url: 'https://theindependent.sg/mom-singapore-median-monthly-income-rises-to-s-6-021-in-2026-from-s-5-775-last-year-but-real-income-growth-slows-as-non-pmet-unemployment-rises' } },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Singapore has no official poverty line and does not publish this measure.', confidence: 'official' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Singapore has no official poverty line and does not publish this measure.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],

@@ -12,7 +12,7 @@ export const economy: StatSection[] = [
 { ...shared['Unemployment'], note: 'A modelled international figure.' },
 { ...shared['Inflation'], note: 'The last World Bank figure, from before the war. Prices have risen sharply since.' },
 { ...shared['Exports'], note: 'Oil exports have largely stopped during the war.' },
-{ label: 'Public debt', value: 'No comparable figure', note: 'No recent figure. The last one, for 2016, was about two thirds of GDP.', confidence: 'official' },
+{ label: 'Public debt', value: 'No comparable figure', note: 'No recent figure. The last one, for 2016, was about two thirds of GDP.', confidence: 'unavailable' },
 shared['Budget balance'],
 { label: 'Credit rating', value: 'Not rated', note: 'The major agencies give the country no rating.', confidence: 'official' },
 { label: 'Currency', value: 'Yemeni rial', note: 'War split the rial in two. Government and Houthi areas have their own central banks and very different exchange rates. In April 2026 a US dollar bought about 1,560 rials in government areas.', confidence: 'estimate', source: { name: 'Al Jazeera, April 2026', url: 'https://aljazeera.com/features/2026/4/8/yemens-teachers-pushed-to-the-brink-as-salaries-collapse' } },
@@ -45,7 +45,7 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'Large family groups, such as Hayel Saeed Anam, and telecom firms lead business, but none has a published yearly revenue that can be ranked.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'The biggest firms do not publish their revenue.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'The biggest firms do not publish their revenue.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

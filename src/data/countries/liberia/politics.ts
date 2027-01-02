@@ -171,14 +171,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2022 human rights report states that the government did not allow changes to gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2023/03/415610_LIBERIA-2022-HUMAN-RIGHTS-REPORT.pdf#page=22' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The Penal Law makes purposely aiding or soliciting another person’s suicide a criminal offence.',
+      source: { name: 'Penal or criminal code', url: 'https://iccdb.hrlc.net/documents/implementations/pdf/Liberia-PenalLaw_1976_EN.pdf' },
       confidence: 'estimate',
     },
     {
@@ -202,8 +204,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Foreign workers with extensions of stay of up to a year may bring spouses and unmarried minor children, according to IOM\'s 2021 profile.',
+      source: { name: 'IOM Migration Governance Indicators', url: 'https://publications.iom.int/system/files/pdf/MGI-Liberia.pdf' },
       confidence: 'estimate',
     },
     {

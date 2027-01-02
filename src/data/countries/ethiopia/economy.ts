@@ -65,6 +65,6 @@ firm({ name: 'Ethiopian Shipping & Logistics', initials: 'SL', color: '#00736f',
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '14% of GDP', year: '2025', note: 'Revenue of the five firms above, about €15.6 billion, divided by 2025 GDP of €112 billion. Their financial years differ slightly.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

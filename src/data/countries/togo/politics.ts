@@ -159,8 +159,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_TOGO-2023-HUMAN-RIGHTS-REPORT.pdf#page=27' },
       confidence: 'estimate',
     },
     {
@@ -190,7 +191,8 @@ export const politics: Politics = {
     {
       topic: 'Family reunification',
       status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      summary: 'Spouses and descendants of foreigners eligible for a Togolese residence card are subject to residence requirements, with an exemption for minors from presenting the card.',
+      source: { name: 'Togo public services portal', url: 'https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour' },
       confidence: 'estimate',
     },
     {

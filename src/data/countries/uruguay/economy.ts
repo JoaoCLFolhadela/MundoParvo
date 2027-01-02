@@ -56,7 +56,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'The state fuel company ANCAP and power company UTE are among the biggest firms, but their revenue is not shown because no published total could be checked.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenue for some of the largest firms could not be checked, so no total is given.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenue for some of the largest firms could not be checked, so no total is given.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

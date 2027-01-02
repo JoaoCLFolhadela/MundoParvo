@@ -35,7 +35,7 @@ shared['Corruption'],
 { label: 'No religion', value: 1.6, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found. Many of the foreigners are refugees.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found. Many of the foreigners are refugees.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.0 M (1.8%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=KE' } },
 { label: 'Largest foreign group', value: 'Somalia, 425,000', year: '2020', note: 'By country of birth. Many fled war and drought.', confidence: 'estimate', source: UN },
 ], items: [

@@ -18,7 +18,7 @@ longestRiver('TJK', 'Full length of the river; it does not all lie in Tajikistan
 {"label": "Type", "value": "Continental, Semi-arid, Mountain", "note": "Hot dry summers in the low valleys, and very cold high plateaus in the eastern Pamirs.", "confidence": "estimate", "source": {"name": "Wikipedia: Climate of Tajikistan", "url": "https://en.wikipedia.org/wiki/Climate_of_Tajikistan"}},
 { ...shared["Mean temperature"], note: "Average over the whole territory, pulled down by the high mountains." },
 { ...shared["Rainfall"], note: "Average annual rainfall over the whole country." },
-{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "official"},
+{"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found.", "confidence": "unavailable"},
 {"label": "Record low", "value": "−63 °C", "note": "At the village of Bulunkul in the eastern Pamirs.", "confidence": "estimate", "source": {"name": "Wikipedia: Bulunkul", "url": "https://en.wikipedia.org/wiki/Bulunkul"}},
 {"label": "Main hazard", "value": "Earthquakes", "note": "Floods, mudflows, landslides and avalanches also strike.", "confidence": "official", "source": {"name": "CIA World Factbook: Tajikistan", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/ti.json"}},
 ] },

@@ -17,7 +17,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. It has risen strongly since the worst years of HIV.' },
 { label: 'Minimum wage', value: 'From €43 / month', year: '2026', note: 'Set by sector from June 2026. Domestic workers have the lowest floor, 83,720 kwacha; commercial workers get at least 157,500. Converted at 1,959 kwacha per euro.', confidence: 'computed', source: { name: 'The Nation: government gazettes new minimum wage', url: 'https://mwnation.com/govt-gazettes-new-minimum-wage-2/' } },
-{ label: 'Monthly pay', value: none, note: 'Most people farm or work informally, and no recent average full-time wage was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: none, note: 'Most people farm or work informally, and no recent average full-time wage was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '18.5%', year: '2019', note: 'Share of people under 60% of the middle consumption, per person. This measures the gap to others: about half are under the national poverty line.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/country-profiles/MWI' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -40,7 +40,7 @@ shared['Corruption'],
 ], stats: [
 { label: 'Foreign residents', value: '0.3%', year: '2018', note: 'Share of people counted as foreign.', confidence: 'official', source: FB },
 { label: 'Born abroad', value: '187,000 (0.9%)', year: '2024', note: 'United Nations estimate of residents born in another country.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=MW' } },
-{ label: 'Largest foreign group', value: none, note: 'No recent count by country of origin was found.', confidence: 'official' },
+{ label: 'Largest foreign group', value: none, note: 'No recent count by country of origin was found.', confidence: 'unavailable' },
 ], items: [
 { name: 'Mozambique', detail: 'Neighbours with family ties across a long border.' },
 { name: 'DR Congo', detail: 'Most residents of Dzaleka refugee camp.' },

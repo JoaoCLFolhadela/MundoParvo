@@ -16,7 +16,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live several years longer.' },
 { label: 'Minimum wage', value: '€545 / month', year: '2026', note: 'National minimum of 25,383 pesos a month from July 2026. Converted at 46.54 pesos per euro, the 2025 average.', confidence: 'computed', source: { name: 'Government of Uruguay: minimum wage 2026', url: 'https://www.gub.uy/presidencia/comunicacion/noticias/salario-minimo-aumento-enero-julio-2026' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'The statistics office publishes a wage index, not an average full-time wage.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'The statistics office publishes a wage index, not an average full-time wage.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '24.0%', year: '2024', note: 'Share of people under 60% of the middle income, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 52.4, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No checked official count of residents without Uruguayan citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No checked official count of residents without Uruguayan citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '160,000 (4.7%)', year: '2024', note: 'A United Nations figure, which can differ from the national census.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=UY' } },
 { label: 'Largest foreign group', value: 'Argentina, 31,900', year: '2023', note: 'People born in Argentina, from the 2023 census.', confidence: 'official', source: CENSUS },
 ], items: [

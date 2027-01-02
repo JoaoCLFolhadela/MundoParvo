@@ -16,7 +16,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: 'No national minimum', year: '2026', note: 'Wages are set by industry. In clothing factories the floor is 12,500 taka a month, about €91; a rise has been proposed.', confidence: 'official', source: { name: 'Trading Economics: Bangladesh minimum wages', url: 'https://tradingeconomics.com/bangladesh/minimum-wages' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average full-time wage was found. Most work is informal.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average full-time wage was found. Most work is informal.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '13.4%', year: '2022', note: 'Share of people under 60% of the middle consumption, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -35,7 +35,7 @@ shared['Corruption'],
 { label: 'Other religions', value: 0.1, color: '#9a7f6a', icon: 'other' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No official count was found. Refugees from Myanmar are by far the largest group.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No official count was found. Refugees from Myanmar are by far the largest group.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '2.9 M (1.7%)', year: '2024', note: 'International migrants as modelled by the UN, refugees included.', confidence: 'estimate', source: UN },
 { label: 'Largest foreign group', value: 'Myanmar, over 1 M', year: '2024', note: 'Mostly Rohingya refugees in camps around Cox’s Bazar.', confidence: 'estimate', source: UN },
 ], items: [

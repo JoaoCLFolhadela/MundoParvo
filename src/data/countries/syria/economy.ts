@@ -45,7 +45,7 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'No large Syrian firm with a recent, comparable published revenue was found.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent company revenues are not published in a comparable form.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent company revenues are not published in a comparable form.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

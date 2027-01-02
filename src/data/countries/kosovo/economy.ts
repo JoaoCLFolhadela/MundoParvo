@@ -118,7 +118,7 @@ export const economy: StatSection[] = [
     ],
     stats: [
       { label: 'Top 5 firms', value: '14% of GDP', year: '2025', confidence: 'computed', note: '€1,548 million of turnover against a GDP of about €11 billion.', source: TOP_FIRMS },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official', note: 'No official split of value added by firm size was found.' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable', note: 'No official split of value added by firm size was found.' },
     ],
   },
 ];

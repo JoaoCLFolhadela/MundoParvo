@@ -34,7 +34,7 @@ longestRiver('ZAF', 'Full length, from Lesotho to the Atlantic. Sources give dif
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of the country is grassland, scrub and savanna.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly grazing.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

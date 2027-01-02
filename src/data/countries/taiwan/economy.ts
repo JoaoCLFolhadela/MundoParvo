@@ -52,6 +52,6 @@ shared['CO2 per capita'],
 ] },
 ], stats: [
 { label: 'Top 5 firms', value: '60% of GDP', year: '2025', note: 'Revenue of Foxconn, TSMC, Wistron, Quanta and Pegatron, about €492 billion, divided by 2025 GDP of €815 billion. Sales are not value added.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from the IMF', url: 'https://www.imf.org/external/datamapper/NGDPD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

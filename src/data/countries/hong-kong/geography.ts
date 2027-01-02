@@ -10,7 +10,7 @@ export const geography: Geography = { sections: [
 { label: 'Neighbours', value: '1 border', note: 'Mainland China (the city of Shenzhen). Macau lies across the estuary.', confidence: 'official', source: FB },
 { label: 'Land border', value: '33 km', confidence: 'official', source: FB },
 { label: 'Coastline', value: '733 km', note: 'Deeply indented, with many islands.', confidence: 'official', source: FB },
-{ label: 'Sea zone', value: 'No comparable figure', note: 'Hong Kong has no sea zone of its own apart from China’s.', confidence: 'official' },
+{ label: 'Sea zone', value: 'No comparable figure', note: 'Hong Kong has no sea zone of its own apart from China’s.', confidence: 'unavailable' },
 { label: 'Highest point', value: 'Tai Mo Shan, 957 m', note: 'In the New Territories.', confidence: 'estimate', source: { name: 'Wikipedia: Tai Mo Shan', url: 'https://en.wikipedia.org/wiki/Tai_Mo_Shan' } },
 { label: 'Lowest point', value: '0 m', note: 'Sea level on the South China Sea.', confidence: 'official', source: FB },
 { label: 'Longest river', value: 'Shenzhen River, 37 km', note: 'It forms much of the border with mainland China.', confidence: 'estimate', source: { name: 'Wikipedia: Sham Chun River', url: 'https://en.wikipedia.org/wiki/Sham_Chun_River' } },
@@ -24,7 +24,7 @@ export const geography: Geography = { sections: [
 { label: 'Main hazard', value: 'Typhoons', note: 'Rainstorms also bring floods and landslides.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Steep hills fall to a deep harbour, with flatter land in the northwest and on reclaimed shores.', stats: [
-{ label: 'Mean elevation', value: 'No comparable figure', note: 'Not published in the international source used here.', confidence: 'official' },
+{ label: 'Mean elevation', value: 'No comparable figure', note: 'Not published in the international source used here.', confidence: 'unavailable' },
 ], items: [
 { name: 'Victoria Harbour', detail: 'A deep, sheltered channel between the island and Kowloon.' },
 { name: 'New Territories hills', detail: 'Ridges and peaks, including the highest summit.' },
@@ -35,7 +35,7 @@ export const geography: Geography = { sections: [
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'International data count no forest here, though many hills are wooded.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No reliable count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No reliable count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Much of it is country parks.' },
 ], items: [

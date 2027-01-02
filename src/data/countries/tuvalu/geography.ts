@@ -68,10 +68,10 @@ export const geography: Geography = {
           },
           note: 'tropical; moderated by easterly trade winds (March to November); westerly gales and heavy rain (November to March)',
         },
-        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Rainfall', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Rainfall', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Tropical storms',
@@ -113,7 +113,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

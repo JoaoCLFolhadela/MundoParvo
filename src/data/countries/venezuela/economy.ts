@@ -9,7 +9,7 @@ export const economy: StatSection[] = [
 { ...shared["Unemployment"], note: "International modelled measure. Much work is informal." },
 { ...shared["Inflation"], note: "Consumer prices, annual average. Far below the hyperinflation of the late 2010s." },
 { ...shared["Exports"], note: "Goods and services. Oil makes up most of it." },
-{ label: "Public debt", value: "No comparable figure", note: "No current official figure is published. Much of the debt has been in default since 2017.", confidence: 'official', },
+{ label: "Public debt", value: "No comparable figure", note: "No current official figure is published. Much of the debt has been in default since 2017.", confidence: 'unavailable', },
 shared['Budget balance'],
 { label: "Credit rating", value: "C", year: "2026", note: "Moody’s lowest grade, on certain government bonds, held while the default is unresolved. A restructuring was announced in 2026.", confidence: 'official', source: { name: "Bloomberg Línea: Moody’s rating of Venezuelan bonds", url: "https://www.bloomberglinea.com/mercados/bonos-de-venezuela-mantienen-la-calificacion-mas-baja-de-moodys-ante-default-sin-resolver/" }, },
 { label: "Currency", value: "Bolívar", note: "Redenominated in 2008, 2018 and 2021, dropping fourteen zeros in all. US dollars are widely used in daily life.", confidence: 'official', source: { name: "Wikipedia: Venezuelan bol%C3%ADvar", url: "https://en.wikipedia.org/wiki/Venezuelan_bol%C3%ADvar" }, },
@@ -45,7 +45,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'Few large firms publish accounts; only the state oil company has a recent sales figure.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm has a published sales figure, so no total can be worked out.', confidence: 'official', },
-{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: 'official', },
+{ label: "Top 5 firms", value: "No comparable figure", note: 'Only one large firm has a published sales figure, so no total can be worked out.', confidence: 'unavailable', },
+{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: 'unavailable', },
 ] },
 ];

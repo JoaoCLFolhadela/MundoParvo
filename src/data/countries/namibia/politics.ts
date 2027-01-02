@@ -188,8 +188,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'The Immigration Control Act provides domicile for a person ordinarily resident in Namibia by virtue of a good-faith marriage to a Namibian citizen, subject to statutory conditions.',
+      source: { name: 'Namibia Immigration Control Act', url: 'https://www.lac.org.na/laws/annoSTAT/Immigration%20Control%20Act%207%20of%201993.pdf' },
       confidence: 'estimate',
     },
     {

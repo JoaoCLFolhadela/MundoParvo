@@ -149,14 +149,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report states that the law did not allow changes to gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2023-country-reports-on-human-rights-practices/thebahamas/' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The Penal Code makes abetting another person’s suicide an offence whether or not the suicide is completed.',
+      source: { name: 'Bahamas Penal Code', url: 'https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/1873/1873-0015/1873-0015_1.pdf' },
       confidence: 'estimate',
     },
     {
@@ -179,8 +181,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Annual residence is available to qualifying spouses or dependants of Bahamian citizens or permit holders. A resident spouse permit may be issued to a Bahamian citizen\'s spouse.',
+      source: { name: 'Bahamas High Commission London', url: 'https://www.bahamashclondon.net/information-on-residence/' },
       confidence: 'estimate',
     },
     {

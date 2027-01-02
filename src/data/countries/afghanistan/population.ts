@@ -5,7 +5,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared["Population"], note: "World Bank figure. There has been no full census since 1979, and other counts run higher." },
 { ...shared["Births minus deaths"], note: "Families are large, so the country grows fast." },
-{ label: "Net migration", value: "No comparable figure", note: "Millions have been sent or gone back from Iran and Pakistan since 2023, and yearly models do not keep up.", confidence: 'official' },
+{ label: "Net migration", value: "No comparable figure", note: "Millions have been sent or gone back from Iran and Pakistan since 2023, and yearly models do not keep up.", confidence: 'unavailable' },
 { ...shared["Median age"], note: "Half the people are younger than this." },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -14,8 +14,8 @@ export const population: StatSection[] = [
 shared["Human Development Index"],
 { ...shared["Life expectancy"], note: "Average of men and women." },
 { label: "Minimum wage", value: "€77 / month", year: "2024", note: "5,500 afghanis, set for permanent government workers. Most private and informal work has no enforced floor. Converted at 71.3 afghanis per euro, the rate in November 2026.", confidence: 'estimate', source: { name: "WageIndicator: Afghanistan minimum wage (ILOSTAT)", url: "https://wage.is/afghanistan/" } },
-{ label: "Monthly pay", value: "No comparable figure", note: "No official average wage is published.", confidence: 'official' },
-{ label: "At risk of poverty", value: "No comparable figure", note: "No recent survey on a comparable basis. United Nations agencies report that most households struggle to cover basic needs.", confidence: 'official' },
+{ label: "Monthly pay", value: "No comparable figure", note: "No official average wage is published.", confidence: 'unavailable' },
+{ label: "At risk of poverty", value: "No comparable figure", note: "No recent survey on a comparable basis. United Nations agencies report that most households struggle to cover basic needs.", confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -30,7 +30,7 @@ shared['Corruption'],
 { label: "Other religions", value: 0.1, color: '#9a7f6a', icon: 'other' },
 ] },
 ], stats: [
-{ label: "Foreign residents", value: "No comparable figure", note: "No current count of residents without Afghan citizenship.", confidence: 'official' },
+{ label: "Foreign residents", value: "No comparable figure", note: "No current count of residents without Afghan citizenship.", confidence: 'unavailable' },
 { label: "Born abroad", value: "98,000 (0.2%)", year: "2024", note: "International figure. It includes people born to Afghan refugees in other countries only if they are counted as migrants.", confidence: 'estimate', source: { name: "World Bank / UN migrant stock", url: "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=AF" } },
 { label: "Largest foreign group", value: "Pakistan", note: "Mostly families who fled fighting across the border into Khost and Paktika from 2014.", confidence: 'estimate', source: { name: "Wikipedia: Afghanistan–Pakistan relations", url: "https://en.wikipedia.org/wiki/Afghanistan–Pakistan_relations" } },
 ], items: [

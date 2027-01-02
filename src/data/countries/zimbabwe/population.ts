@@ -7,7 +7,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'Many young people keep the population growing.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Many people leave, above all for South Africa and Britain, but the flows are poorly counted.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Many people leave, above all for South Africa and Britain, but the flows are poorly counted.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,8 +16,8 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. It has recovered strongly since the worst years of HIV.' },
 { label: 'Minimum wage', value: '€239 / month', year: '2026', note: 'Set in June 2026 at 270 US dollars for workers without a sector agreement, paid in ZiG. Domestic workers have a lower floor. Converted at 1.13 US dollars per euro.', confidence: 'estimate', source: { name: 'Equity Axis: Zimbabwe raises minimum wage', url: 'https://equityaxis.net/post/19159/2026/6/zimbabwe-raises-minimum-wage-by-80-as-zig-delivers-first-credible-local-currency-wage-floor-since-dollarisation' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent average full-time pay is published on a comparable basis.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Only a national poverty line is published, which is measured differently.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent average full-time pay is published on a comparable basis.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'Only a national poverty line is published, which is measured differently.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -34,8 +34,8 @@ shared['Corruption'],
 { label: 'No religion', value: 10.6, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current official count of residents without Zimbabwean citizenship was found.', confidence: 'official' },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'International figures for residents born abroad are modelled and not charted for this country.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current official count of residents without Zimbabwean citizenship was found.', confidence: 'unavailable' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'International figures for residents born abroad are modelled and not charted for this country.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'Mozambique', note: 'Based on UN migrant figures by country of origin.', confidence: 'estimate', source: UN },
 ], items: [
 { name: 'Mozambique', detail: 'The eastern neighbour' },

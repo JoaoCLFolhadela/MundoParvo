@@ -183,8 +183,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Residence permits may be sought for accompanying spouses and children, with proof of family relationships.',
+      source: { name: 'Government of Botswana', url: 'https://www.gov.bw/residency-and-work/residence-permit-application' },
       confidence: 'estimate',
     },
     {

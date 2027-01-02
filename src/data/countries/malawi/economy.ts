@@ -17,7 +17,7 @@ export const economy: StatSection[] = [
 { ...shared['Exports'], note: 'Goods and services. Tobacco is the main earner.' },
 { ...shared['Public debt'], note: 'Heavy debt, with talks on easing it still under way in recent years.' },
 { ...shared['Budget balance'], note: 'A large gap between spending and revenue.' },
-{ label: 'Credit rating', value: none, note: 'Fitch rated Malawi B in 2009, and the grade has not been updated since, so it says little today.', confidence: 'official', source: { name: 'The Nation: Malawi pays price for outdated credit rating', url: 'https://mwnation.com/malawi-pays-price-for-outdated-credit-rating/' } },
+{ label: 'Credit rating', value: none, note: 'Fitch rated Malawi B in 2009, and the grade has not been updated since, so it says little today.', confidence: 'unavailable', source: { name: 'The Nation: Malawi pays price for outdated credit rating', url: 'https://mwnation.com/malawi-pays-price-for-outdated-credit-rating/' } },
 { label: 'Currency', value: 'Kwacha', note: `Introduced in 1971. The street rate has been far weaker than the official one. ${FX}`, confidence: 'official', source: { name: 'Wikipedia: Malawian kwacha', url: 'https://en.wikipedia.org/wiki/Malawian_kwacha' } },
 ] },
 { title: 'Spending', stats: [
@@ -61,6 +61,6 @@ firm('Standard Bank Malawi', 'SB', '#1c2e6e', 'Banking', '€169 m', 'total inco
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '10% of GDP', year: '2025', note: 'Revenue of the five companies shown, about €1.26 billion, divided by 2025 GDP. Sales are not value added.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: none, note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Large firms', value: none, note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

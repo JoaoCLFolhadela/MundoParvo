@@ -7,7 +7,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'A young population with many births and few deaths.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Movements of refugees make yearly figures swing widely; many Syrians have been going home.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Movements of refugees make yearly figures swing widely; many Syrians have been going home.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are older.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,7 +16,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€361 / month', year: '2025', note: 'National minimum of 290 dinars a month for the private sector. Some trades and foreign workers have other rates. Converted at 0.8023 dinars per euro.', confidence: 'computed', source: { name: 'Jordan Times: minimum wage raised to 290 dinars', url: 'https://jordantimes.com/news/local/jordan-boost-private-sector-minimum-wage-jd290-2025' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average for full-time employees was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average for full-time employees was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '14.9%', year: '2010', note: 'Share of people under 60% of the middle level of consumption, per person. The survey is old.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -36,7 +36,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '30.6%', year: '2015', note: 'Residents without Jordanian citizenship, about 2.9 million people.', confidence: 'computed', source: CENSUS },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'International counts mix in registered refugees born in Jordan.', confidence: 'official' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'International counts mix in registered refugees born in Jordan.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'Syria, 1.27 million', year: '2015', note: 'Counted at the height of the war; many have since returned.', confidence: 'official', source: CENSUS },
 ], items: [
 { name: 'Syria', detail: '1,265,500 (2015)' },

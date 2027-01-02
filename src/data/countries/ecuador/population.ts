@@ -16,7 +16,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€427 / month', year: '2026', note: 'The unified basic wage of 482 US dollars a month, with thirteenth and fourteenth payments on top. Converted at 1.13 US dollars per euro.', confidence: 'computed', source: { name: 'El Universo: basic wage for 2026', url: 'https://www.eluniverso.com/noticias/economia/salario-basico-unificado-2026-482-ecuador-servicio-incrementos-multas-nota/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official mean gross pay for full-time employees was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official mean gross pay for full-time employees was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '26.3%', year: '2025', note: 'Share of people under 60% of the middle income, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'No religion', value: 8.4, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figures found count people born abroad, not citizenship.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figures found count people born abroad, not citizenship.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '425,045 (2.5%)', year: '2022', note: 'Counted by the census. International models give a higher figure.', confidence: 'official', source: CENSUS },
 { label: 'Largest foreign group', value: 'Venezuela, 231,686', year: '2022', note: 'More than half of all residents born abroad.', confidence: 'official', source: CENSUS },
 ], items: [

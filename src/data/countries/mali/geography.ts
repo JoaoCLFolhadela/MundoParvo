@@ -19,7 +19,7 @@ longestRiver('MLI', 'Full length, from Guinea to Nigeria; it does not all lie in
 { ...shared["Mean temperature"], note: "Average over the whole territory. One of the hottest countries." },
 { ...shared["Rainfall"], note: "Average over the whole country. The south gets far more than the north." },
 {"label": "Record high", "value": "48.5 °C", "year": "2024", "note": "Kayes, 3 April 2024.", "confidence": "estimate", "source": {"name": "Wikipedia: Kayes", "url": "https://en.wikipedia.org/wiki/Kayes"}},
-{"label": "Record low", "value": "No comparable figure", "note": "No reliable national record was found.", "confidence": "official"},
+{"label": "Record low", "value": "No comparable figure", "note": "No reliable national record was found.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Drought", "note": "Repeated droughts hit the Sahel. Dust winds and river floods also occur.", "confidence": "official", "source": {"name": "CIA World Factbook: Mali", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json"}},
 ] },
 { title: "Terrain", intro: 'Mostly flat or rolling plains, with sandstone cliffs and a few rugged uplands.', stats: [
@@ -27,7 +27,7 @@ longestRiver('MLI', 'Full length, from Guinea to Nigeria; it does not all lie in
 ], items: [{"name": "Saharan plains", "detail": "Sand and gravel across the north."}, {"name": "Adrar des Ifoghas", "detail": "A rocky upland in the north-east."}, {"name": "Inner Niger Delta", "detail": "A vast seasonal floodplain in the centre."}, {"name": "Bandiagara cliffs", "detail": "A long sandstone escarpment in Dogon country."}, {"name": "Hombori mountains", "detail": "Flat-topped towers of rock rising from the plain."}, {"name": "Manding plateau", "detail": "Hills and tablelands of the south-west."}] },
 { title: "Land & resources", stats: [
 { ...shared["Forest cover"], note: "Mostly open woodland in the south." },
-{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count was found.", "confidence": "official"},
+{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count was found.", "confidence": "unavailable"},
 { ...shared["Agricultural land"], note: "Share of land area, mostly pasture." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [{"name": "Gold", "detail": "The main export, from large mines in the south and west."}, {"name": "Cotton", "detail": "A leading cash crop of the south."}, {"name": "Salt", "detail": "Slabs still come from Taoudenni in the Sahara."}, {"name": "Lithium", "detail": "New mines opened in the south in the mid-2020s."}, {"name": "Livestock", "detail": "Large herds of cattle, sheep, goats and camels."}, {"name": "Phosphates", "detail": "Deposits worked for fertiliser."}] },

@@ -124,14 +124,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'Outright International reports no legal recognition of transgender gender identity.',
+      source: { name: 'Regional legal research', url: 'https://outrightinternational.org/our-work/pacific/tuvalu' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 212 of the Penal Code makes aiding, abetting, counselling or procuring another person’s suicide or attempt a felony.',
+      source: { name: 'Penal or criminal code', url: 'https://derechos.org/intlaw/doc/tuv1.html' },
       confidence: 'estimate',
     },
     {
@@ -148,14 +150,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      status: 'restricted',
+      summary: 'Citizenship is available by descent and through naturalisation. The Citizenship Act sets conditions for naturalisation, including residence and good character.',
+      source: { name: 'Tuvalu Citizenship Act', url: 'https://www.tuvalu-legislation.tv/cms/images/LEGISLATION/PRINCIPAL/1979/1979-0005/1979-0005.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'The immigration regulations permit the immigration officer to issue a residence permit for family reunion, family support or accompanying another entrant, subject to eligibility conditions.',
+      source: { name: 'Tuvalu Immigration Regulations 2014', url: 'https://tuvalu-legislation.tv/cms/images/LEGISLATION/SUBORDINATE/2014/2014-0003/2014-0003_1.pdf' },
       confidence: 'estimate',
     },
     {

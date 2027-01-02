@@ -151,8 +151,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 94 of the Criminal Code makes aiding and abetting suicide an offence, even if the suicide is not completed.',
+      source: { name: 'Penal or criminal code', url: 'https://cdn.nestjs.wipolex.wji.prd.web1.wipo.int/wipolex/en/legislation/details/2799' },
       confidence: 'estimate',
     },
     {
@@ -164,8 +165,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Face coverings',
-      status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      status: 'restricted',
+      summary: 'The Criminal Code penalizes wearing a mask in public, with exceptions for medical reasons, carnival and public performances. Wearing one with intent to commit a crime carries a separate penalty.',
+      source: { name: 'Saint Lucia Criminal Code, section 521', url: 'https://www.attorneygeneralchambers.com/laws-of-saint-lucia/criminal-code/section-521' },
       confidence: 'estimate',
     },
     {
@@ -176,8 +178,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Permanent residents and CARICOM citizens may qualify for family reunification under immigration rules.',
+      source: { name: 'IOM Migration Governance Indicators', url: 'https://publications.iom.int/system/files/pdf/pub2024-057-el_mgi-saint-lucia.pdf' },
       confidence: 'estimate',
     },
     {

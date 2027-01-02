@@ -68,10 +68,10 @@ export const geography: Geography = {
           },
           note: 'tropical; rainy season (June to October)',
         },
-        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Rainfall'],
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Hurricanes',
@@ -85,7 +85,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         { name: 'Terraces', detail: 'Raised reefs form steps above the coast.' },
         { name: 'Gullies', detail: 'Runoff cuts narrow wooded ravines.' },
@@ -99,7 +99,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

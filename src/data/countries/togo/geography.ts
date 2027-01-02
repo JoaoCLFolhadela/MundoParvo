@@ -70,7 +70,7 @@ export const geography: Geography = {
         },
         shared['Mean temperature'],
         shared['Rainfall'],
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Record low',
           value: '9.8 °C',
@@ -119,7 +119,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

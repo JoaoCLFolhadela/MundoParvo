@@ -142,14 +142,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      status: 'restricted',
+      summary: 'The citizenship law provides routes including marriage and adoption. A 2024 law also established an investment-related citizenship programme.',
+      source: { name: 'Nauru Online Legal Database', url: 'https://ronlaw.gov.nr/pdfviewer/docs%252Facts%252F2024%252FNauru%2520Economic%2520and%2520Climate%2520Resilience%2520Citizenship%2520Act%25202024_serv5%2520%282%29%2520%281%29.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A dependent visa application covers spouses, children under 18 and other qualifying dependants of holders of residence, business or employment visas.',
+      source: { name: 'Nauru Department of Justice', url: 'https://justice.gov.nr/wp-content/uploads/2023/12/Application-Form-Dependent-Visa.pdf' },
       confidence: 'estimate',
     },
     {

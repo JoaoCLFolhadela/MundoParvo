@@ -14,7 +14,7 @@ shared['Net migration'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live about five years longer.' },
 { ...shared['Minimum wage'], note: 'Set at 33,030 lira a month from January 2026. The lira has been weakening, so the value in euros can fall fast.' },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure for average gross full-time pay was found that compares fairly with other countries.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure for average gross full-time pay was found that compares fairly with other countries.', confidence: 'unavailable' },
 { ...shared['At risk of poverty'], note: 'Share of people under 60% of the middle income.' }
 ] },
 { title: 'Safety & fairness', stats: [

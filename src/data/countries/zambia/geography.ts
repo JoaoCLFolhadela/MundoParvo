@@ -20,8 +20,8 @@ longestRiver('ZMB', 'Full length to the Atlantic; its headwaters rise in Zambia.
 { label: 'Type', value: 'Subtropical, Tropical savanna, Semi-arid', note: 'Highland humid subtropical (Cwa) over much of the country, savanna (Aw) in places and drier ground in the southern valleys.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Zambia', url: 'https://en.wikipedia.org/wiki/Geography_of_Zambia' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall. The north is much wetter than the south.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. The hottest places are the low Zambezi and Luangwa valleys.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Frost can occur on cold dry-season nights.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. The hottest places are the low Zambezi and Luangwa valleys.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Frost can occur on cold dry-season nights.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Drought', note: 'The 2024 drought was declared a national disaster. Floods also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Mostly high plateau, cut by the deep valleys of the Zambezi and Luangwa.', stats: [

@@ -177,8 +177,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'Article 354 of the Penal Code criminalises inciting or assisting suicide, according to the National Assembly chair.',
+      source: { name: 'Jamaica Gleaner', url: 'https://jamaica-gleaner.com/article/world-news/20260819/assembly-speaker-suriname-wants-legislation-deal-suicide' },
       confidence: 'estimate',
     },
     {
@@ -201,8 +202,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A co-permanent residence permit is available to immigrants whose spouse is Surinamese or holds permanent residence.',
+      source: { name: 'IOM Guide for Immigrants in Suriname', url: 'https://gov.sr/wp-content/uploads/2025/07/IOM_GuideForImmigrants_A4_48p_v3_2025_03_P-web2.pdf' },
       confidence: 'estimate',
     },
     {

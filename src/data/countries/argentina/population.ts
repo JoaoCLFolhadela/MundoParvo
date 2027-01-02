@@ -15,7 +15,7 @@ shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women." },
 { label: "Minimum wage", value: "€290 / month", year: "2026", note: "National minimum of 406,400 pesos a month in December 2026, plus a thirteenth salary each year (not included). Because of inflation, converting at the 2025 rate overstates it. Converted at 1,402 pesos per euro, the 2025 average used across this atlas.", confidence: "computed", source: { name: "Canal 26: minimum wage set by Resolution 4/2026", url: "https://www.canal26.com/economia/2026/11/30/confirmado-por-la-resolucion-42026-el-salario-minimo-vital-y-movil-aumenta-7600-en-diciembre-de-2026-y-supera-los-400000/" } },
 { label: "Monthly pay", value: "€1,165", year: "2025", note: "Average taxable pay of stable registered employees in December 2025, 1,633,547 pesos, before tax. Informal workers earn much less and are not counted. Converted at 1,402 pesos per euro, the 2025 average used across this atlas.", confidence: "computed", source: { name: "iProfesional: RIPTE, Labour Secretariat", url: "https://www.iprofesional.com/economia/466583-salarios-el-promedio-rozo-los-2-millones-pero-perdio-poder-de-compra" } },
-{ label: "At risk of poverty", value: "No comparable figure", note: "No figure on the 60% of middle income basis. By the national poverty line, 32.3% of people were poor in the first half of 2026.", confidence: "official", source: { name: "Chequeado: INDEC poverty, first half of 2026", url: "https://chequeado.com/ultimas-noticias/la-pobreza-aumento-al-323-en-el-primer-semestre-de-2026-y-alcanza-a-15-millones-de-personas-en-todo-el-pais/" } },
+{ label: "At risk of poverty", value: "No comparable figure", note: "No figure on the 60% of middle income basis. By the national poverty line, 32.3% of people were poor in the first half of 2026.", confidence: "unavailable", source: { name: "Chequeado: INDEC poverty, first half of 2026", url: "https://chequeado.com/ultimas-noticias/la-pobreza-aumento-al-323-en-el-primer-semestre-de-2026-y-alcanza-a-15-millones-de-personas-en-todo-el-pais/" } },
 ] },
 { title: "Safety & fairness", stats: [
 shared['Murder rate'],
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: "No religion", value: 9.2, color: "#c9b99a", icon: "none" },
 ] },
 ], stats: [
-{ label: "Foreign residents", value: "No comparable figure", note: "No recent count by citizenship was checked. See born abroad.", confidence: "official", source: { name: "INDEC 2022 census, via Wikipedia: Immigration to Argentina", url: "https://en.wikipedia.org/wiki/Immigration_to_Argentina" } },
+{ label: "Foreign residents", value: "No comparable figure", note: "No recent count by citizenship was checked. See born abroad.", confidence: "unavailable", source: { name: "INDEC 2022 census, via Wikipedia: Immigration to Argentina", url: "https://en.wikipedia.org/wiki/Immigration_to_Argentina" } },
 { label: "Born abroad", value: "1.9 M (4.2%)", year: "2022", note: "Residents born in another country, 2022 census.", confidence: "official", source: { name: "INDEC 2022 census, via Wikipedia: Immigration to Argentina", url: "https://en.wikipedia.org/wiki/Immigration_to_Argentina" } },
 { label: "Largest foreign group", value: "Paraguay, 522,598", year: "2022", note: "People born in Paraguay.", confidence: "official", source: { name: "INDEC 2022 census, via Wikipedia: Immigration to Argentina", url: "https://en.wikipedia.org/wiki/Immigration_to_Argentina" } },
 ], items: [

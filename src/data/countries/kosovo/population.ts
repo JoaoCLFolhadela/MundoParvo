@@ -23,11 +23,11 @@ export const population: StatSection[] = [
     title: 'Standard of living',
     livingTier: true,
     stats: [
-      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'official', note: 'The UN’s global report leaves Kosovo out.' },
+      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'unavailable', note: 'The UN’s global report leaves Kosovo out.' },
       { ...shared['Life expectancy'] },
       { label: 'Minimum wage', value: '€500', year: '2026', confidence: 'official', note: 'Gross a month from July 2026. It was €425 from January and €350 for years before.', source: { name: 'GAP Institute on the 2026 minimum wage', url: 'https://www.institutigap.org/documents/98185_minimum_wage.pdf' } },
       { label: 'Monthly pay', value: '€713', year: '2025', confidence: 'official', note: 'Average gross monthly salary.', source: { name: 'Kosovo Agency of Statistics, as reported by Reporteri', url: 'https://reporteri.net/en/NEWS/The-average-gross-salary-in-Kosovo-increased-to-713-euros-last-year.-These-are-the-highest-paid-jobs./' } },
-      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'official', note: 'No share below 60% of middle income was found. The World Bank counts 38.2% of people below US$8.30 a day (2022).' },
+      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'unavailable', note: 'No share below 60% of middle income was found. The World Bank counts 38.2% of people below US$8.30 a day (2022).' },
     ],
   },
   {
@@ -61,9 +61,9 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'official', note: 'No recent total was found.' },
-      { label: 'Born abroad', value: 'No comparable figure', confidence: 'official', note: 'No recent figure was found.' },
-      { label: 'Largest foreign group', value: 'No comparable figure', confidence: 'official', note: 'No breakdown of foreign residents was found.' },
+      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'unavailable', note: 'No recent total was found.' },
+      { label: 'Born abroad', value: 'No comparable figure', confidence: 'unavailable', note: 'No recent figure was found.' },
+      { label: 'Largest foreign group', value: 'No comparable figure', confidence: 'unavailable', note: 'No breakdown of foreign residents was found.' },
     ],
     items: [
       { name: 'Serbs', detail: '2.3% (2024 census, under-counted)' },

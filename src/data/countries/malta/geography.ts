@@ -109,7 +109,7 @@ export const geography: Geography = {
         {
           label: 'Mean elevation',
           value: 'Not published',
-          confidence: 'estimate',
+          confidence: 'unavailable',
           note: 'No official mean elevation was found: the Factbook gives only the extremes (0 m to 253 m). Most of the land is low plateau below 150 m; the figure should be computed from a digital elevation model.',
           source: FACTBOOK,
         },

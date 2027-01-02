@@ -180,8 +180,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A resident can apply for a dependent permit for an immediate family member if adequate accommodation can be provided.',
+      source: { name: 'Belize Immigration Department', url: 'https://immigration.gov.bz/permits/dependent-permit/' },
       confidence: 'estimate',
     },
     {

@@ -57,7 +57,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'Firms with a published revenue that could be read, from different years. The big copper mines and banks are not included.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenues could not be gathered for the largest firms in one recent year.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Revenues could not be gathered for the largest firms in one recent year.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

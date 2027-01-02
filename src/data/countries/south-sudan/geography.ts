@@ -81,7 +81,7 @@ export const geography: Geography = {
           year: '1985',
           note: 'Reported at Renk.',
         },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Seasonal flooding',
@@ -95,7 +95,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         { name: 'Setting', detail: 'East-Central Africa; south of Sudan, north of Uganda and Kenya, west of Ethiopia' },
         { name: 'Coordinates', detail: '8 00 N, 30 00 E' },
@@ -117,7 +117,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

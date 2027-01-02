@@ -170,8 +170,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Face coverings',
-      status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      status: 'restricted',
+      summary: 'The Small Charges Act penalizes appearing masked or disguised without lawful excuse outside Carnival or Culturama. It also restricts possession of a mask in public without lawful excuse.',
+      source: { name: 'Saint Christopher and Nevis Small Charges Act', url: 'https://www.legal.gov.kn/wp-content/uploads/2020/03/Small-Charges-Act-2017-Revised-Laws.pdf' },
       confidence: 'estimate',
     },
     {
@@ -182,8 +183,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Spouses and minor children of work permit holders may apply for permission to become temporary residents under section 6(4) of the Immigration Act.',
+      source: { name: 'Saint Kitts and Nevis Immigration Act', url: 'https://lawcommission.gov.kn/wp-content/documents/Revised-Acts-of-St-Kitts-and-Nevis/Revised-Acts-of-St-Kitts-and-Nevis-2020/Ch-06_02-Immigration-Act.pdf' },
       confidence: 'estimate',
     },
     {

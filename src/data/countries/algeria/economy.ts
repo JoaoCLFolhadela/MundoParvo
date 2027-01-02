@@ -60,6 +60,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '19% of GDP', note: '(€38.7 + 3.7 + 3.2 + 1.5 + 1.3 bn) = €48.4 bn of revenue and bank income, from different years, ÷ GDP of €254 bn.', confidence: 'estimate', source: { name: 'TSA: African companies ranked by Jeune Afrique, 2024', url: 'https://www.tsa-algerie.com/entreprises-africaines-sonatrach-toujours-en-tete-air-algerie-loin-derriere/' } },
-{ label: 'Large firms', value: NONE, note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: NONE, note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

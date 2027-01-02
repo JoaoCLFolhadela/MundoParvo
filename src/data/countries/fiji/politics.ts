@@ -150,8 +150,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'A regional legal review reports that Fiji does not permit changes to legal gender markers.',
+      source: { name: 'Regional legal research', url: 'https://www.weareaptn.org/resource/legal-gender-recognition-in-fiji-a-legal-and-policy-review-in-the-context-of-human-rights/' },
       confidence: 'estimate',
     },
     {
@@ -181,8 +182,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Dependent family members of legally resident migrants may obtain a special purpose permit. Certain diplomatic and government families are exempt from permits.',
+      source: { name: 'IOM Migration Governance Indicators', url: 'https://publications.iom.int/system/files/pdf/MGI-Fiji-2022.pdf' },
       confidence: 'estimate',
     },
     {

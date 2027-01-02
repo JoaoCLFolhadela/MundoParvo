@@ -150,8 +150,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'restricted',
+      summary: 'The 2023 human rights report says courts permitted gender-marker changes, without describing a self-declaration process.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2023-country-reports-on-human-rights-practices/bahrain/' },
       confidence: 'estimate',
     },
     {
@@ -169,7 +170,8 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      summary: 'The ID authority requires the full face visible in identity-card photographs. At polling centres, female staff verify veiled voters’ identities in a designated private place.',
+      source: { name: 'Bahrain National Institution for Human Rights', url: 'https://www.nihr.org.bh/EN/About/Reports/en/MediaHandler/GenericHandler/documents/download/NIHRReportforElectionsMonitoring-2022.pdf' },
       confidence: 'estimate',
     },
     {
@@ -181,8 +183,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Employers can request residence permits for employees\' spouses, subject to documentation and eligibility rules.',
+      source: { name: 'Bahrain National Portal', url: 'https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=2675' },
       confidence: 'estimate',
     },
     {

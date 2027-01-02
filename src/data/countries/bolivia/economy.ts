@@ -58,6 +58,6 @@ shared['CO2 per capita'],
 ] },
 ], stats: [
 { label: 'Top 5 firms', value: '12% of GDP', year: '2025', note: 'Revenue of the five largest in the ranking, about €6.7 billion, divided by GDP. The fifth is YPFB’s refining arm, so some fuel sales count twice. Sales are not value added.', confidence: 'estimate', source: { name: 'Jornada: ranking of Bolivia’s 500 largest companies, 2025', url: 'https://jornada.com.bo/las-500-empresas-mas-grandes-de-bolivia-multiplican-sus-utilidades-en-24-a-pesar-de-la-contraccion-de-ingresos/' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

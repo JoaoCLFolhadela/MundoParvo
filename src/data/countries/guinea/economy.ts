@@ -53,7 +53,7 @@ shared['Power imports'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'The big names are mining ventures such as the Compagnie des Bauxites de Guinée, half owned by the state. No yearly revenue for them could be confirmed, so none is ranked.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Published revenues for the largest firms could not be confirmed.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Published revenues for the largest firms could not be confirmed.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

@@ -131,8 +131,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'The Narcotic Drugs Act prohibits possession of prohibited drugs except as authorized, including medical use.',
+      source: { name: 'Marshall Islands Judiciary', url: 'https://rmicourts.org/wp-content/uploads/2020/12/PL-2020-12-Prohibited-Drugs-Prohibition-And-Control-Amendment-Act-2020.pdf' },
       confidence: 'estimate',
     },
     {
@@ -149,8 +150,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A G-1 General Visa allows qualifying dependants of people legally working or stationed in the Marshall Islands to reside with them. It does not authorize employment.',
+      source: { name: 'Marshall Islands Division of Immigration', url: 'https://rmiimmigration.org/live-work-permits/' },
       confidence: 'estimate',
     },
     {

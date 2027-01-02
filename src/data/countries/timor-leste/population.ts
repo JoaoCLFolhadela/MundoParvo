@@ -34,7 +34,7 @@ export const population: StatSection[] = [
           url: 'https://rplumber.ilo.org/data/indicator/?id=EAR_INEE_CUR_NB_A&type=label&format=.csv',
         },
       },
-      { label: 'Monthly pay', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Monthly pay', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'At risk of poverty',
         value: '41.8% at the national poverty line',
@@ -51,7 +51,7 @@ export const population: StatSection[] = [
   {
     title: 'Peoples',
     stats: [
-      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'Born abroad',
         value: '8,303',

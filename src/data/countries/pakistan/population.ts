@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'Christian', value: 1.3, color: '#8c3b2e', icon: 'christian' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count of residents without Pakistani citizenship covers both registered and undocumented people.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count of residents without Pakistani citizenship covers both registered and undocumented people.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '3.5 M (1.4%)', year: '2024', note: 'UN estimate. It includes many born in India before or around the 1947 partition and their movement since.', confidence: 'estimate', source: UN },
 { label: 'Largest foreign group', value: 'Afghanistan, 1.9 M', year: '2024', note: 'People born in Afghanistan. Large numbers have been sent or gone back since late 2023.', confidence: 'estimate', source: UN },
 ], items: [

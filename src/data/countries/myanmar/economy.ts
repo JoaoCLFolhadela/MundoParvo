@@ -8,7 +8,7 @@ export const economy: StatSection[] = [
 { ...shared["GDP growth"], note: "Change in output after inflation. A strong earthquake struck in March 2025." },
 { ...shared["Unemployment"], note: "Modelled international figure. It hides much insecure work." },
 { ...shared["Inflation"], note: "Consumer prices. The latest figure in this series is old: prices have risen much faster since the 2021 coup." },
-{"label": "Exports", "value": "No comparable figure", "note": "No recent comparable figure for exports as a share of the economy. China and Thailand are the main buyers of goods.", "confidence": "official"},
+{"label": "Exports", "value": "No comparable figure", "note": "No recent comparable figure for exports as a share of the economy. China and Thailand are the main buyers of goods.", "confidence": "unavailable"},
 { ...shared["Public debt"], note: "IMF figure." },
 shared["Budget balance"],
 {"label": "Credit rating", "value": "Not rated", "note": "S&P, Moody’s and Fitch give the government no grade.", "confidence": "estimate", "source": {"name": "Wikipedia: Credit ratings of countries", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_credit_rating"}},
@@ -41,7 +41,7 @@ shared["CO2 per capita"],
 ], shareTitle: 'Their share of the economy', intro: 'Few firms publish their sales. The big state and military-owned groups, including the oil and gas enterprise, are missing for that reason.', bars: [
 {"title": "Who makes the business economy", "confidence": "official", "note": "No official split by firm size was found.", "segments": []},
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "Five firms with published revenue could not be found.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "Five firms with published revenue could not be found.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "unavailable"},
 ] },
 ];

@@ -18,8 +18,8 @@ longestRiver('LBY', 'There are no rivers that flow all year, only dry valleys th
 {"label": "Type", "value": "Desert, Mediterranean, Semi-arid", "note": "Desert (BWh) inland, Mediterranean in the Jebel Akhdar, semi-arid (BSh) around Tripoli and the Nafusa hills.", "confidence": "estimate", "source": {"name": "Wikipedia: Geography of Libya", "url": "https://en.wikipedia.org/wiki/Geography_of_Libya"}},
 { ...shared["Mean temperature"], note: "Average over the whole territory." },
 { ...shared["Rainfall"], note: "Average annual rainfall over the whole country." },
-{"label": "Record high", "value": "No comparable figure", "note": "The famous 57.8 °C reading at El Azizia in 1922 was rejected in 2012, and no national replacement was confirmed.", "confidence": "official"},
-{"label": "Record low", "value": "No comparable figure", "note": "No confirmed national figure was found.", "confidence": "official"},
+{"label": "Record high", "value": "No comparable figure", "note": "The famous 57.8 °C reading at El Azizia in 1922 was rejected in 2012, and no national replacement was confirmed.", "confidence": "unavailable"},
+{"label": "Record low", "value": "No comparable figure", "note": "No confirmed national figure was found.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Floods", "note": "In 2023 two dams burst above Derna, killing thousands. Dust storms and drought are also common.", "confidence": "estimate", "source": {"name": "Wikipedia: Derna dam collapse", "url": "https://en.wikipedia.org/wiki/Derna_dam_collapse"}},
 ] },
 { title: 'Terrain', intro: 'Flat plains and stony plateaus, sand seas, and hills near the coast.', stats: [
@@ -34,7 +34,7 @@ longestRiver('LBY', 'There are no rivers that flow all year, only dry valleys th
 ] },
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Very little, mostly in the Jebel Akhdar." },
-{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count was found. Date palms and olives are the best-known trees.", "confidence": "official"},
+{"label": "Commonest tree", "value": "No comparable figure", "note": "No national tree count was found. Date palms and olives are the best-known trees.", "confidence": "unavailable"},
 { ...shared["Agricultural land"], note: "Share of land area, mostly grazing." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

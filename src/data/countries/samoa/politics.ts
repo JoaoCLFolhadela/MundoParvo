@@ -148,8 +148,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'ILGA lists legal gender recognition as unavailable, with no self-identification procedure.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/samoa-lgbti' },
       confidence: 'estimate',
     },
     {
@@ -178,8 +179,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Family reunion or support is a temporary resident visa category. Marriage or partnership alone does not automatically confer residence.',
+      source: { name: 'Samoa Immigration Act 2020', url: 'https://www.ag.gov.ws/wp-content/uploads/2024/02/Immigration-Act-2020.pdf' },
       confidence: 'estimate',
     },
     {

@@ -16,7 +16,7 @@ longestRiver('TWN', 'Runs west from the central mountains to the Taiwan Strait.'
 ] },
 { title: 'Climate', intro: 'Subtropical in the north, tropical in the south and cold on the high peaks.', stats: [
 { label: 'Type', value: 'Subtropical, Tropical monsoon, Mountain', note: 'Humid subtropical (Cfa) in the north, tropical monsoon (Am) in much of the south and highland climates in the central range.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Taiwan', url: 'https://en.wikipedia.org/wiki/Climate_of_Taiwan' } },
-{ label: 'Mean temperature', value: 'No comparable figure', note: 'No whole-territory average on the same basis as other countries. Lowland cities are warm while the high peaks see frost and snow.', confidence: 'official' },
+{ label: 'Mean temperature', value: 'No comparable figure', note: 'No whole-territory average on the same basis as other countries. Lowland cities are warm while the high peaks see frost and snow.', confidence: 'unavailable' },
 { label: 'Rainfall', value: '2,500 mm', note: 'Long-term island average. Mountains get far more than the west coast.', confidence: 'estimate', source: { name: 'Wikipedia: Water resources in Taiwan', url: 'https://en.wikipedia.org/wiki/Water_resources_in_Taiwan' } },
 { label: 'Record high', value: '40.2 °C', year: '2020', note: 'Dawu, Taitung County, July 2020.', confidence: 'estimate', source: { name: 'Wikipedia: Dawu, Taitung', url: 'https://en.wikipedia.org/wiki/Dawu,_Taitung' } },
 { label: 'Record low', value: '−18.4 °C', note: 'On Yushan, the highest mountain.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Taiwan', url: 'https://en.wikipedia.org/wiki/Climate_of_Taiwan' } },
@@ -34,9 +34,9 @@ longestRiver('TWN', 'Runs west from the central mountains to the Taiwan Strait.'
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Mostly on the mountains.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No reliable count names one commonest tree. Forests change from tropical lowland trees to cypress and fir with height.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No reliable count names one commonest tree. Forests change from tropical lowland trees to cypress and fir with height.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, with rice, fruit and vegetables.' },
-{ label: 'Protected land', value: 'No comparable figure', note: 'No figure on the same basis as other countries. There are nine national parks.', confidence: 'official' },
+{ label: 'Protected land', value: 'No comparable figure', note: 'No figure on the same basis as other countries. There are nine national parks.', confidence: 'unavailable' },
 ], items: [
 { name: 'Farmland', detail: 'Fertile western plains that grow rice and fruit.' },
 { name: 'Limestone', detail: 'Quarried for cement, mostly in the east.' },

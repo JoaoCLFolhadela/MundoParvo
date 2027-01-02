@@ -57,6 +57,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '16% of GDP', year: '2025', note: '(€1.32 + 0.81 + 0.41 + 0.37 + 0.36 bn) = €3.27 bn of turnover ÷ GDP of €21 bn.', confidence: 'computed', source: { name: 'O.Económico: KPMG 100 largest companies in Mozambique, 2025', url: 'https://www.oeconomico.com/100-maiores-empresas-de-mocambique-facturam-us-962-mil-milhoes-mas-prejuizos-agravam-se-em-1795/' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

@@ -36,7 +36,7 @@ longestRiver('DOM', 'Full length. It rises in the Dominican mountains and runs m
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'From rainforest to pine woods and dry scrub.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found. Hispaniolan pine dominates the high mountains.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found. Hispaniolan pine dominates the high mountains.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Crops and pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

@@ -20,8 +20,8 @@ longestRiver('RWA', 'Full length. Rwandan streams are among its farthest sources
 { label: 'Type', value: 'Tropical savanna, Oceanic', note: 'Savanna (Aw) around Kigali and the east, mild highland climate (Cfb) on the higher ground.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Rwanda', url: 'https://en.wikipedia.org/wiki/Geography_of_Rwanda' } },
 { ...shared['Mean temperature'], note: 'Average over the whole country.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Heavy rain brings floods and landslides on steep slopes, as in May 2023. Droughts strike the east.', confidence: 'estimate', source: { name: 'Wikipedia: 2023 Rwanda floods', url: 'https://en.wikipedia.org/wiki/2023_Rwanda_floods' } },
 ] },
 { title: 'Terrain', intro: 'Grassy uplands and hills, highest in the west and falling towards the east.', stats: [

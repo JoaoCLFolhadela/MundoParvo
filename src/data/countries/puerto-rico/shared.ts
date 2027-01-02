@@ -258,7 +258,7 @@ export const shared: Record<string, Stat> = {
   'Military spending': {
     label: 'Military spending',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
   'Education spending': {
     label: 'Education spending',
@@ -274,12 +274,12 @@ export const shared: Record<string, Stat> = {
   'Health spending': {
     label: 'Health spending',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
   'CO2 per capita': {
     label: 'CO2 per capita',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
   'Murder rate': {
     label: 'Murder rate',
@@ -296,17 +296,17 @@ export const shared: Record<string, Stat> = {
   'Rich–poor gap': {
     label: 'Rich–poor gap',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
   'House price rise': {
     label: 'House price rise',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
   Corruption: {
     label: 'Corruption',
     value: 'No comparable figure',
-    confidence: 'official',
+    confidence: 'unavailable',
   },
 };
 

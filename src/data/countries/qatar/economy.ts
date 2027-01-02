@@ -41,7 +41,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'The state owns or controls most of the biggest firms. QatarEnergy, the gas and oil giant, is left out because no yearly revenue could be confirmed.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "Revenues for the largest firms, above all the gas company, could not be confirmed.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "Revenues for the largest firms, above all the gas company, could not be confirmed.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "unavailable"},
 ] },
 ];

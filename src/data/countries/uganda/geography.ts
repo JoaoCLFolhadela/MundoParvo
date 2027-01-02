@@ -20,12 +20,12 @@ longestRiver('UGA', 'Full length, to the Mediterranean; only part of it crosses 
 { label: 'Type', value: 'Tropical savanna, Tropical rainforest, Semi-arid', note: 'Savanna over most of the country, rainforest climate near Lake Victoria and in parts of the west, semi-arid in the northeast (Karamoja).', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found; the high Rwenzori freezes.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found; the high Rwenzori freezes.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Also droughts, especially in Karamoja, and deadly landslides on the slopes of Mount Elgon.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A high plateau between two branches of the Rift Valley system, ringed by mountains.', stats: [
-{ label: 'Mean elevation', value: 'No comparable figure', note: 'No sourced national average was found. Most of the country is high plateau.', confidence: 'official' },
+{ label: 'Mean elevation', value: 'No comparable figure', note: 'No sourced national average was found. Most of the country is high plateau.', confidence: 'unavailable' },
 ], items: [
 { name: 'Central plateau', detail: 'Rolling hills and swampy valleys.' },
 { name: 'Albertine Rift', detail: 'A deep western trough holding Lakes Albert and Edward.' },
@@ -36,7 +36,7 @@ longestRiver('UGA', 'Full length, to the Mediterranean; only part of it crosses 
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Forests have shrunk with farming and charcoal burning.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count naming one species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count naming one species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

@@ -33,7 +33,7 @@ export const geography: Geography = {
       stats: [
         { label: 'Type', value: 'Continental, Mountain', confidence: 'estimate', note: 'Continental in the lowlands, alpine in the border ranges.', source: FACTBOOK },
         shared['Mean temperature'],
-        { label: 'Rainfall', value: 'No comparable figure', confidence: 'official', note: 'No national average was found. Pristina gets 633 mm a year.' },
+        { label: 'Rainfall', value: 'No comparable figure', confidence: 'unavailable', note: 'No national average was found. Pristina gets 633 mm a year.' },
         { label: 'Record high', value: '41.2 °C', confidence: 'estimate', note: 'Pristina; no national record was found.', source: WIKI_PRISTINA },
         { label: 'Record low', value: '−29.7 °C', confidence: 'estimate', note: 'Pristina; no national record was found.', source: WIKI_PRISTINA },
         { label: 'Main hazard', value: 'Floods', confidence: 'estimate', note: 'River floods, winter snow and summer droughts; earthquakes are also a risk.', source: WIKI_GEO },
@@ -58,7 +58,7 @@ export const geography: Geography = {
         shared['Forest cover'],
         { label: 'Commonest tree', value: 'Beech', confidence: 'estimate', note: 'Beech and oak dominate; no national tree ranking was checked.', source: WIKI_GEO },
         { ...shared['Agricultural land'], note: 'Arable land, crops and pasture.' },
-        { label: 'Protected land', value: 'No comparable figure', confidence: 'official', note: 'Two national parks, Sharr Mountains and Accursed Mountains, and many smaller reserves.' },
+        { label: 'Protected land', value: 'No comparable figure', confidence: 'unavailable', note: 'Two national parks, Sharr Mountains and Accursed Mountains, and many smaller reserves.' },
       ],
       items: [
         { name: 'Lignite', detail: 'Some of Europe’s largest reserves; it fuels nearly all the power.' },

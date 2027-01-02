@@ -61,6 +61,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '12% of GDP', year: '2025', note: 'Revenue of San Miguel, SM, Meralco, Ayala and BDO, about €53 billion, set against GDP. Sales are not value added.', confidence: 'computed', source: FORTUNE },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

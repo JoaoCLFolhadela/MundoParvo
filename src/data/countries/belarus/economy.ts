@@ -133,7 +133,7 @@ export const economy: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Top 5 firms', value: 'Not published', year: '2026', confidence: 'estimate', note: 'State firms publish few accounts, so a share of GDP cannot be computed. Belaruskali alone supplied about 20% of world potash in 2019.', source: WIKI_ECON },
+      { label: 'Top 5 firms', value: 'Not published', year: '2026', confidence: 'unavailable', note: 'State firms publish few accounts, so a share of GDP cannot be computed. Belaruskali alone supplied about 20% of world potash in 2019.', source: WIKI_ECON },
       { label: 'Large firms', value: 'Over 70% of industry', year: '2024', confidence: 'estimate', note: 'Wikipedia reports state-owned firms hold over 70% of industrial output. They employ 38.6% of workers.', source: WIKI_ECON },
     ],
   },

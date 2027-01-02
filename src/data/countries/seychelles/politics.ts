@@ -142,14 +142,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2022 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2023/03/415610_SEYCHELLES-2022-HUMAN-RIGHTS-REPORT.pdf#page=15' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'Section 212 of the Penal Code makes aiding, abetting, counselling or procuring another person’s suicide or attempt a felony.',
+      source: { name: 'Seychelles Penal Code', url: 'https://www.wipo.int/wipolex/fr/text/407506' },
       confidence: 'estimate',
     },
     {
@@ -172,8 +174,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Seychelles citizens may apply for dependent permits for foreign spouses and minor children who will reside with them.',
+      source: { name: 'Seychelles Immigration and Civil Status', url: 'https://www.ics.gov.sc/index.php/faq/immigration-services/dependent-permit' },
       confidence: 'estimate',
     },
     {

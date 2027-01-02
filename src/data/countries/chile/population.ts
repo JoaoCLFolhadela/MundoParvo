@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 30.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current official count of residents without Chilean citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No current official count of residents without Chilean citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.6 M (8.8%)', year: '2024', note: 'Census count of immigrants, about double the 2017 figure.', confidence: 'official', source: CENSUS },
 { label: 'Largest foreign group', value: 'Venezuela, 669,400', year: '2024', note: 'By country of birth. Venezuelans have passed Peruvians.', confidence: 'official', source: { name: 'Emol: 2024 census results', url: 'https://www.emol.com/noticias/Nacional/2025/04/30/1165017/censo-segunda-entrega-fecundidad-migracion.html' } },
 ], items: [

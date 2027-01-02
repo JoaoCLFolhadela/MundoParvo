@@ -8,7 +8,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'Families are large and the population is very young.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'War has moved millions, mostly within the country, and counts are unreliable.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'War has moved millions, mostly within the country, and counts are unreliable.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,9 +16,9 @@ shared['Population'],
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live several years longer.' },
-{ label: 'Minimum wage', value: 'No comparable figure', note: 'A public sector floor exists in law, but the split currency and unpaid salaries leave no figure that can be compared.', confidence: 'official' },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure. Many public workers have gone unpaid or seen pay lose most of its value.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No recent household survey. Aid agencies report that most people need help.', confidence: 'official' },
+{ label: 'Minimum wage', value: 'No comparable figure', note: 'A public sector floor exists in law, but the split currency and unpaid salaries leave no figure that can be compared.', confidence: 'unavailable' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure. Many public workers have gone unpaid or seen pay lose most of its value.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No recent household survey. Aid agencies report that most people need help.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 { ...shared['Murder rate'], note: 'No recent figure, and war deaths are a separate matter.' },
@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'Christian', value: 0.1, color: '#8c3b2e', icon: 'christian' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent census; the last was in 2004.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent census; the last was in 2004.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.0%', year: '2024', note: 'A modelled United Nations figure that includes refugees.', confidence: 'estimate', source: UN },
 { label: 'Largest foreign group', value: 'Somalia', note: 'Somalis are the largest group of registered refugees.', confidence: 'estimate', source: REF },
 ], items: [

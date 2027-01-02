@@ -42,7 +42,7 @@ export const economy: StatSection[] = [
 ], shareTitle: "Their share of the economy", intro: "The largest firms found with a published yearly revenue. Banks and other state giants are missing for lack of figures.", bars: [
  {"title": "Who makes the business economy", "confidence": "official", "note": "No comparable official split by firm size was found.", "segments": []},
 ], stats: [
- {"label": "Top 5 firms", "value": "No comparable figure", "note": "Too few large firms publish a recent yearly revenue to add up a top five.", "confidence": "official"},
- {"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "official"},
+ {"label": "Top 5 firms", "value": "No comparable figure", "note": "Too few large firms publish a recent yearly revenue to add up a top five.", "confidence": "unavailable"},
+ {"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "unavailable"},
 ] },
 ];

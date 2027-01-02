@@ -21,7 +21,7 @@ longestRiver('DZA', 'It reaches the Mediterranean east of Oran.'),
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the coast gets far more.' },
 { label: 'Record high', value: '51.3 °C', year: '2018', note: 'Ouargla, 5 July 2018, among the highest reliable readings in Africa.', confidence: 'official', source: { name: 'Wikipedia: Ouargla', url: 'https://en.wikipedia.org/wiki/Ouargla' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'The mountainous north is at risk, as at Boumerdès in 2003. Floods and droughts also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A narrow coast, mountain chains, high plateaus and then the desert.', stats: [

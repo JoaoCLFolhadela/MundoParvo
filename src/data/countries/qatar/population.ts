@@ -14,8 +14,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women." },
 {"label": "Minimum wage", "value": "€243", "year": "2026", "note": "1,000 riyals basic a month, plus 500 for housing and 300 for food when the employer provides neither.", "confidence": "official", "source": {"name": "MultiScholar: Qatar minimum wage 2026", "url": "https://multischolar.com/qatar-minimum-wage-2026-1000-basic-500-housing-300-food/"}},
-{"label": "Monthly pay", "value": "No comparable figure", "note": "No comparable average of full-time pay was found. Pay differs greatly between jobs and nationalities.", "confidence": "official"},
-{"label": "At risk of poverty", "value": "No comparable figure", "note": "No household income survey is published on a comparable basis.", "confidence": "official"},
+{"label": "Monthly pay", "value": "No comparable figure", "note": "No comparable average of full-time pay was found. Pay differs greatly between jobs and nationalities.", "confidence": "unavailable"},
+{"label": "At risk of poverty", "value": "No comparable figure", "note": "No household income survey is published on a comparable basis.", "confidence": "unavailable"},
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],

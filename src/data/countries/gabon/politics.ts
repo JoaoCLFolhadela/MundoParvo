@@ -172,7 +172,8 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      summary: 'Authorities announced identity checks for people wearing full-face veils. The current scope of any nationwide restrictions remains unverified.',
+      source: { name: 'Saphirnews', url: 'https://www.saphirnews.com/Gabon-les-personnes-en-niqab-systematiquement-controlees-dans-la-rue_a21098.html' },
       confidence: 'estimate',
     },
     {
@@ -183,8 +184,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A Gabonese national with a foreign spouse may request an indefinite entry authorization for family reunification from the immigration directorate.',
+      source: { name: 'Embassy of Gabon', url: 'https://fr.ambagabon.org/index.php/avis-aux-voyageurs/venir-en-france/rentrer-apres-expatriation' },
       confidence: 'estimate',
     },
     {

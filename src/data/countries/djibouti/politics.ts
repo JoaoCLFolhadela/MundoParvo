@@ -161,8 +161,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current penalties and exceptions for personal possession have not been verified.',
+      status: 'banned',
+      summary: 'Illicit possession of controlled drugs is punishable by imprisonment and a fine. Khat is legal.',
+      source: { name: 'US Department of State', url: 'https://travel.state.gov/en/international-travel/travel-advisories/djibouti.html' },
       confidence: 'estimate',
     },
     {
@@ -179,8 +180,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A Djibouti free-zone employee\'s spouse may obtain a residence card without a work permit on proof of the marriage.',
+      source: { name: 'Djibouti Ports and Free Zones Authority', url: 'https://dpfza.gov.dj/fr/visa-dentree/' },
       confidence: 'estimate',
     },
     {

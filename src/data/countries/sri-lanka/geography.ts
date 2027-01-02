@@ -34,7 +34,7 @@ longestRiver('LKA', 'Rises in the central hills and reaches the sea near Trincom
 ] },
 { title: "Land & resources", stats: [
 { ...shared["Forest cover"], note: "Rainforest survives mainly in the southwest; dry forest is in the north and east." },
-{ label: "Commonest tree", value: "No comparable figure", note: "No national count of trees by species was found.", confidence: "official" },
+{ label: "Commonest tree", value: "No comparable figure", note: "No national count of trees by species was found.", confidence: "unavailable" },
 { ...shared["Agricultural land"], note: "Share of land area: rice, tea, rubber and coconut." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

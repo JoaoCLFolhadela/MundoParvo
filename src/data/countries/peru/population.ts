@@ -37,7 +37,7 @@ shared['Corruption'],
 { label: 'No religion', value: 5.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No full recent count of residents by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No full recent count of residents by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.8 M (5.4%)', year: '2024', note: 'A sharp rise, mostly from Venezuela.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=PE' } },
 { label: 'Largest foreign group', value: 'Venezuela, 1.64 M', year: '2026', note: 'Refugees and migrants who have left Venezuela.', confidence: 'official', source: UNHCR },
 ], items: [

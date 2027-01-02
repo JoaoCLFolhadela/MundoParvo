@@ -147,8 +147,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'Illicit possession is a criminal offence under the 2020 Penal Code. Drug offences can lead to imprisonment and heavy fines.',
+      source: { name: 'UK FCDO', url: 'https://www.gov.uk/foreign-travel-advice/comoros/safety-and-security' },
       confidence: 'estimate',
     },
     {
@@ -165,8 +166,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'IOM reports family reunification is limited to holders of diplomatic or service visas, including qualifying spouses and relatives.',
+      source: { name: 'IOM Migration Governance Indicators', url: 'https://publications.iom.int/system/files/pdf/MGI-Comoros-2021_0.pdf' },
       confidence: 'estimate',
     },
     {

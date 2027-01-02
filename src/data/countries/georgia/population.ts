@@ -17,7 +17,7 @@ export const population: StatSection[] = [
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live several years longer.' },
-{ label: 'Minimum wage', value: 'No comparable figure', note: 'There is no working national minimum. An old private-sector floor of 20 lari a month, set in 1999, has no practical effect.', confidence: 'official' },
+{ label: 'Minimum wage', value: 'No comparable figure', note: 'There is no working national minimum. An old private-sector floor of 20 lari a month, set in 1999, has no practical effect.', confidence: 'unavailable' },
 { label: 'Monthly pay', value: '€799', year: '2026', note: `Average monthly salary of employees, 2,475.8 lari, third quarter of 2026. Before tax; it is not limited to full-time workers. ${FX}`, confidence: 'computed', source: { name: 'Geostat, via Georgia Today', url: 'https://georgiatoday.ge/geostat-average-monthly-salary-in-georgia-rises-9-to-gel-2475-8-in-q3-2026/' } },
 { label: 'At risk of poverty', value: '19.2%', year: '2024', note: 'Share of people under 60% of the middle consumption, per person, so a little different from EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
@@ -36,9 +36,9 @@ shared['Corruption'],
 { label: 'No religion', value: 1.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '82,000 (2.1%)', year: '2024', note: 'People living in Georgia who were born elsewhere. A modelled international figure.', confidence: 'estimate', source: UNDESA },
-{ label: 'Largest foreign group', value: 'No comparable figure', note: NONE, confidence: 'official' },
+{ label: 'Largest foreign group', value: 'No comparable figure', note: NONE, confidence: 'unavailable' },
 ], items: [
 { name: 'Russia', detail: 'Many came after 2022.' },
 { name: 'Ukraine', detail: 'Includes people who fled the war.' },

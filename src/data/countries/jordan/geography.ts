@@ -21,8 +21,8 @@ longestRiver('JOR', 'Full length; it also runs along Israel, Syria and the West 
 { label: 'Type', value: 'Desert, Semi-arid, Mediterranean', note: 'Desert over most of the east and south, steppe around it, and a Mediterranean strip on the western hills.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. Amman airport has reached 43.7 °C.', confidence: 'official', source: AMMAN },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Amman airport has fallen to −4.5 °C.', confidence: 'official', source: AMMAN },
+{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found. Amman airport has reached 43.7 °C.', confidence: 'unavailable', source: AMMAN },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Amman airport has fallen to −4.5 °C.', confidence: 'unavailable', source: AMMAN },
 { label: 'Main hazard', value: 'Drought', note: 'Flash floods and earthquakes also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A great rift runs down the west; beyond the highlands the desert stretches east.', stats: [

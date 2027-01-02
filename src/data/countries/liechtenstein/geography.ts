@@ -31,15 +31,15 @@ export const geography: Geography = {
         { label: 'Type', value: 'Continental, Mountain', confidence: 'estimate', note: 'Cold winters and warm, wet summers in the Rhine valley; much colder high up.', source: CLIMATE },
         { label: 'Mean temperature', value: '10.6 °C', year: '1991–2020', confidence: 'official', note: 'At Vaduz, in the valley. The mountains are far colder.', source: CLIMATE },
         { label: 'Rainfall', value: '940 mm', year: '1991–2020', confidence: 'official', note: 'At Vaduz. Some Alpine spots get up to 1,900 mm.', source: CLIMATE },
-        { label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
+        { label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
         { label: 'Main hazard', value: 'Avalanches', confidence: 'official', note: 'Landslides and floods too; the Rhine broke its banks badly in 1927.', source: FACTBOOK },
       ],
     },
     {
       title: 'Terrain',
       intro: 'A flat valley floor in the west, rising steeply to the peaks of the Rätikon.',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', note: 'Not published.', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', note: 'Not published.', confidence: 'unavailable' }],
       items: [
         { name: 'Rhine valley', detail: 'The western third: flat, fertile and home to most people.' },
         { name: 'Eschnerberg', detail: 'A low wooded hill, 698 m, that carries villages of the north above the old marshes.' },

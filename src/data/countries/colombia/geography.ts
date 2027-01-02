@@ -21,7 +21,7 @@ longestRiver('COL', 'Full length; only a short stretch borders Colombia, at Leti
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Among the wettest countries in the world.' },
 { label: 'Record high', value: '45.0 °C', year: '2015', note: 'Puerto Salgar, in the Magdalena valley, December 2015.', confidence: 'estimate', source: { name: 'Wikipedia: Puerto Salgar', url: 'https://en.wikipedia.org/wiki/Puerto_Salgar' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found; high peaks are below freezing but have no long record.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found; high peaks are below freezing but have no long record.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'Volcanoes, floods and landslides also strike. The 1985 eruption of Nevado del Ruiz killed about 23,000 people.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Three Andean ranges in the west and wide lowlands in the east.', stats: [
@@ -36,7 +36,7 @@ longestRiver('COL', 'Full length; only a short stretch borders Colombia, at Leti
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it in the Amazon and along the Pacific.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'The forests are so varied that no national tree count names a clear leader.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'The forests are so varied that no national tree count names a clear leader.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

@@ -42,7 +42,7 @@ shared["CO2 per capita"],
 ], shareTitle: 'Their share of the economy', intro: 'Mining and banking lead the few firms that publish their income.', bars: [
 {"title": "Who makes the business economy", "confidence": "official", "note": "No official split by firm size was found.", "segments": []},
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "Several of the largest mining firms publish no separate revenue for their Congolese business, so a top five cannot be added up.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "Several of the largest mining firms publish no separate revenue for their Congolese business, so a top five cannot be added up.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "unavailable"},
 ] },
 ];

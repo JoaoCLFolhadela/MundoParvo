@@ -21,8 +21,8 @@ longestRiver('NIC', 'Also called the Wangki; it forms part of the border with Ho
 { label: 'Type', value: 'Tropical savanna, Tropical rainforest, Tropical monsoon', note: 'Savanna (Aw) on the Pacific side, rainforest and monsoon towards the Caribbean.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the Caribbean side is far wetter.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record. Managua’s airport has reached 40.0 °C.', confidence: 'official', source: MGA },
-{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record. The northern highlands are far cooler than Managua.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record. Managua’s airport has reached 40.0 °C.', confidence: 'unavailable', source: MGA },
+{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record. The northern highlands are far cooler than Managua.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Hurricanes', note: 'Earthquakes, eruptions and landslides also strike. Hurricanes Eta and Iota hit in 2020.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A narrow Pacific plain with a chain of volcanoes, central mountains, and a wide Caribbean lowland.', stats: [
@@ -37,7 +37,7 @@ longestRiver('NIC', 'Also called the Wangki; it forms part of the border with Ho
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Share of land area; clearing for cattle is a serious pressure.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

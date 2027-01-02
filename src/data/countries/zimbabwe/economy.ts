@@ -54,7 +54,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'A few of the largest listed firms. Mining houses and state companies are not all covered.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Yearly revenues for the five largest firms could not all be confirmed.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Yearly revenues for the five largest firms could not all be confirmed.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];
