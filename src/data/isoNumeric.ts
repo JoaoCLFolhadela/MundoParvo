@@ -216,6 +216,7 @@ export const NUMERIC_TO_ISO3: Record<string, string> = {
   '792': 'TUR',
   '795': 'TKM',
   '796': 'TCA',
+  '798': 'TUV',
   '800': 'UGA',
   '804': 'UKR',
   '807': 'MKD',

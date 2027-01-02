@@ -220,8 +220,8 @@ export function checkLedger(c: CountryProfile): string[] {
   }
   const { composition, parties, seats } = p.parliament;
   if (composition) {
-    // Appointed councils and single-party assemblies list every seat without inventing parties.
-    atLeast('Politics › parliamentary groups', parties.length, 1);
+    // Some elections return fewer than four groups. Require full seat accounting in that case.
+    atLeast('Politics › parliamentary groups', parties.length, composition === 'complete' ? 2 : 1);
     if (parties.reduce((sum, party) => sum + party.seats, 0) !== seats) {
       out.push('Politics › parliamentary groups must account for every seat');
     }
@@ -260,7 +260,12 @@ export function checkLedger(c: CountryProfile): string[] {
 export function shownNumber(value: string): { n: number; half: number } | null {
   const m = value.replace(/−/g, '-').replace(/(\d),(?=\d{3})/g, '$1').match(/-?(\d+)(?:\.(\d+))?/);
   if (!m) return null;
-  const unit = /trillion|tn\b/.test(value) ? 1e12 : /billion|bn\b/.test(value) ? 1e9 : /million/.test(value) ? 1e6 : 1;
+  // The scaffold abbreviates millions only for money. A peak in metres still uses unit 1.
+  const unit = /trillion|tn\b/.test(value) ? 1e12
+    : /billion|bn\b/.test(value) ? 1e9
+    : /million|€[\d,.]+ m$/.test(value) ? 1e6
+    : / GWh$/.test(value) ? 1e-3 // power series are in TWh
+    : 1;
   const step = m[2] ? 10 ** -m[2].length : 10 ** (m[1].match(/0+$/)?.[0].length ?? 0);
   return { n: Number(m[0]) * unit, half: (step * unit) / 2 };
 }

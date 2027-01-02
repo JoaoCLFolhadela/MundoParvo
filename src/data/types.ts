@@ -129,7 +129,7 @@ export interface Politics {
     lastElection: string;
     nextElection: string;
     source: Source;
-    composition?: 'appointed' | 'single-party';
+    composition?: 'appointed' | 'single-party' | 'nonpartisan' | 'complete';
     parties: Party[];
   };
   /** Who actually wields power in this country's version of its system */

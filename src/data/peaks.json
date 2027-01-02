@@ -1,4 +1,6 @@
 {"peaks": {
+"gunnbjorn-fjeld": {"name": "Gunnbjørn Fjeld", "range": "Watkins Range", "m": 3700, "url": "https://en.wikipedia.org/wiki/Gunnbj%C3%B8rn_Fjeld"},
+"cerro-de-punta": {"name": "Cerro de Punta", "range": "Cordillera Central", "m": 1338, "url": "https://en.wikipedia.org/wiki/Cerro_de_Punta"},
 "noshaq": {"name": "Noshaq", "range": "Hindu Kush", "m": 7492, "url": "https://en.wikipedia.org/wiki/Noshaq"},
 "mount-moco": {"name": "Mount Moco", "m": 2620, "url": "https://en.wikipedia.org/wiki/Mount_Moco"},
 "korab": {"name": "Korab", "range": "Šar", "m": 2764, "url": "https://en.wikipedia.org/wiki/Korab_(mountain)"},
@@ -387,5 +389,7 @@
 "ZAF": "mafadi",
 "ZMB": "mafinga-central",
 "ZWE": "mount-nyangani",
-"TWN": "yushan"
+"TWN": "yushan",
+"GRL": "gunnbjorn-fjeld",
+"PRI": "cerro-de-punta"
 }}
