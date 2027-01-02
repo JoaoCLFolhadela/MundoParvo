@@ -18,7 +18,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€97 / month', year: '2025', note: `National minimum of 100,000 kwanzas, in force from September 2025. ${FX}`, confidence: 'computed', source: { name: 'AllAfrica: minimum wage rises to 100,000 kwanzas', url: 'https://allafrica.com/stories/202508270066.html' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'Most work is informal and no official average full-time wage was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'Most work is informal and no official average full-time wage was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '29.2%', year: '2018', note: 'Share under 60% of the middle consumption, per person. Far more live below international poverty lines.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -36,7 +36,7 @@ shared['Corruption'],
 { label: 'No religion', value: 6.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '677,000 (1.8%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: WB_MIG },
 { label: 'Largest foreign group', value: 'DR Congo', year: '2008', note: 'Mostly migrant workers. An old figure; newer counts were not found.', confidence: 'estimate', source: WIKI },
 ], items: [

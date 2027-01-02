@@ -38,7 +38,7 @@ shared["CO2 per capita"],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'No yearly company revenue could be confirmed. The state’s National Oil Corporation dominates the economy.', bars: [
 {"title": "Who makes the business economy", "confidence": "official", "note": "No official split by firm size was found.", "segments": []},
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "No published company revenues were confirmed.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "No published company revenues were confirmed.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size was found.", "confidence": "unavailable"},
 ] },
 ];

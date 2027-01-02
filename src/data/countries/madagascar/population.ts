@@ -7,7 +7,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'Families are large and the population grows fast.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Movement in and out is small compared with the population.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Movement in and out is small compared with the population.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger. One of the youngest populations.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,8 +16,8 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€62 / month', year: '2026', note: 'Private-sector hiring minimum of 315,000 ariary from October 2026. Press reports say it is not yet applied everywhere, and it does not reach informal work. Converted at about 5,120 ariary per euro.', confidence: 'computed', source: { name: 'News Mada: minimum wage from 1 October 2026', url: 'https://newsmada.com/?p=202922' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official average full-time wage was found. Most people farm or work informally.', confidence: 'official' },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'The share under 60% of the middle income was not available. Extreme poverty is very widespread.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official average full-time wage was found. Most people farm or work informally.', confidence: 'unavailable' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'The share under 60% of the middle income was not available. Extreme poverty is very widespread.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 { ...shared['Murder rate'], note: 'No recent comparable count.' },
@@ -35,9 +35,9 @@ shared['Corruption'],
 { label: 'No religion', value: 22.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: NONE_FOREIGN, confidence: 'official' },
-{ label: 'Born abroad', value: 'No comparable figure', note: NONE_FOREIGN, confidence: 'official' },
-{ label: 'Largest foreign group', value: 'No comparable figure', note: 'The communities below are long established; some of their members are Malagasy citizens. They are not ranked.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: NONE_FOREIGN, confidence: 'unavailable' },
+{ label: 'Born abroad', value: 'No comparable figure', note: NONE_FOREIGN, confidence: 'unavailable' },
+{ label: 'Largest foreign group', value: 'No comparable figure', note: 'The communities below are long established; some of their members are Malagasy citizens. They are not ranked.', confidence: 'unavailable' },
 ], items: [
 { name: 'French', detail: 'Residents and families with ties to the former colonial power.' },
 { name: 'Comorians', detail: 'Mostly in the northwest, around Mahajanga.' },

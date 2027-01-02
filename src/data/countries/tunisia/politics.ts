@@ -177,8 +177,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report describes legal gender recognition as unavailable.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_TUNISIA-2023-HUMAN-RIGHTS-REPORT.pdf#page=43' },
       confidence: 'estimate',
     },
     {
@@ -207,8 +208,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Foreign spouses of Tunisian citizens may apply for a residence card, with a marriage certificate issued or legalized by Tunisian authorities.',
+      source: { name: 'Idaraty Tunisia', url: 'https://www.idaraty.tn/fr/public/fr/public/index.php/fr/procedures/obtention-de-la-carte-de-sejour-pour-etrangers-mariage' },
       confidence: 'estimate',
     },
     {

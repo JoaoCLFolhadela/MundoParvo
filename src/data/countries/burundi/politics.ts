@@ -133,8 +133,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'ILGA reports no legal procedure for recognising a transgender identity; changing documents to reflect it may expose a person to forgery charges.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/legal-gender-recognition' },
       confidence: 'estimate',
     },
     {
@@ -164,8 +165,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Burundi\'s immigration law includes the spouse and legal dependants of a foreigner authorized to stay among eligible family members.',
+      source: { name: 'Burundi National Assembly, Law No. 25 of 2021', url: 'https://assemblee.bi/wp-content/uploads/2024/01/n%C2%B025-du-5-novembre-2021.pdf' },
       confidence: 'estimate',
     },
     {

@@ -22,7 +22,7 @@ longestRiver('ARM', 'Full length, to the Caspian basin; it forms Armenia’s bor
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: 'Record high', value: '43.7 °C', year: '2018', note: 'Yerevan, July 2018; Meghri has reached the same.', confidence: 'estimate', source: YER },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Yerevan has fallen to −28.3 °C.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found. Yerevan has fallen to −28.3 °C.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'The 1988 Spitak earthquake killed about 25,000 people. Droughts also strike.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Mountains, high plateaus and deep gorges.', stats: [

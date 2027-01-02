@@ -67,7 +67,7 @@ export const economy: StatSection[] = [
       { label: 'Power produced', value: '0.13 TWh', year: '2025', confidence: 'computed', note: 'Home production covered 23% of the 584 GWh used.', source: FEDA },
       { label: 'Power per capita', value: '1,500 kWh', year: '2025', confidence: 'computed', note: 'Electricity made at home divided by 89,058 residents.', source: FEDA },
       { label: 'Renewable electricity', value: '81%', year: '2025', confidence: 'computed', note: 'Water and sun in the output of the public utility, FEDA (93 of 115 GWh). Counting imports, 75% of the power supplied was renewable.', source: FEDA },
-      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'official', note: 'No total for all fuels is published on the same basis as other countries.' },
+      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'unavailable', note: 'No total for all fuels is published on the same basis as other countries.' },
       shared['CO2 per capita'],
       { label: 'Top power source', value: 'Hydro, 74%', year: '2025', confidence: 'computed', note: 'Share of FEDA’s own output: 85 of 115 GWh.', source: FEDA },
       { label: 'Nuclear reactors', value: 'None, ever', year: '2026', confidence: 'official', note: 'Some nuclear power arrives with imports from France and Spain.', source: FEDA },
@@ -104,8 +104,8 @@ export const economy: StatSection[] = [
       { title: 'Who makes the business economy', confidence: 'estimate', segments: [], note: 'No split of output by firm size is published. In April 2026 only 81 employers had more than 100 workers.' },
     ],
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official', note: 'Revenue figures were found for only four large firms.' },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official', note: 'No figure for their share of output. Employers with over 100 workers numbered 81 of about 19,400 in April 2026.' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'unavailable', note: 'Revenue figures were found for only four large firms.' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable', note: 'No figure for their share of output. Employers with over 100 workers numbered 81 of about 19,400 in April 2026.' },
     ],
   },
 ];

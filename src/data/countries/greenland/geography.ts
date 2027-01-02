@@ -51,7 +51,7 @@ export const geography: Geography = {
             url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json',
           },
         },
-        { label: 'Longest river', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Longest river', value: 'No comparable figure', confidence: 'unavailable' },
       ],
     },
     {
@@ -68,7 +68,7 @@ export const geography: Geography = {
           note: 'arctic to subarctic; cool summers, cold winters',
         },
         shared['Mean temperature'],
-        { label: 'Rainfall', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Rainfall', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Record high',
           value: '25.9 °C',
@@ -139,7 +139,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

@@ -14,7 +14,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€114 / month', year: '2026', note: '75,000 CFA francs, raised from 60,000 at the start of 2023. Farm work has a lower floor. Converted at 657.5 CFA francs per euro, the 2025 average used across this atlas.', confidence: 'computed', source: { name: 'AllAfrica: new minimum wage of 75,000 CFA francs', url: 'https://fr.allafrica.com/stories/202212210548.html' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of full-time pay was found. Most people work informally.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of full-time pay was found. Most people work informally.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '18.1%', year: '2021', note: 'Share of people under 60% of the middle consumption, per person, so not the same as EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [

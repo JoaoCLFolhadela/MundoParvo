@@ -34,7 +34,7 @@ longestRiver('VEN', 'Full length; it rises in Colombia and ends in Brazil. The O
 ] },
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Mostly south of the Orinoco." },
-{ label: "Commonest tree", value: "No comparable figure", note: "No reliable national count of trees by species was found.", confidence: 'official', },
+{ label: "Commonest tree", value: "No comparable figure", note: "No reliable national count of trees by species was found.", confidence: 'unavailable', },
 { ...shared["Agricultural land"], note: "Share of land area, mostly pasture." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

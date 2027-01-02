@@ -12,7 +12,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women." },
 {"label": "Minimum wage", "value": "€124 / month", "year": "2025", "note": "19,550 rupees a month in the private sector, including the living allowance, since July 2025. Converted at 157.19 rupees per euro, the 2025 average.", "confidence": "computed", "source": {"name": "The Kathmandu Post: minimum wages", "url": "https://kathmandupost.com/money/2026/11/16/rs43-500-is-new-minimum-monthly-wage-for-public-project-workers-twice-the-private-sector-rate"}},
-{"label": "Monthly pay", "value": "No comparable figure", "note": "No recent official average of full-time pay was found.", "confidence": "official"},
+{"label": "Monthly pay", "value": "No comparable figure", "note": "No recent official average of full-time pay was found.", "confidence": "unavailable"},
 {"label": "At risk of poverty", "value": "15.6%", "year": "2022", "note": "Share under 60% of the middle level of consumption, per person, so not like EU figures.", "confidence": "computed", "source": {"name": "World Bank Poverty and Inequality Platform", "url": "https://pip.worldbank.org/"}},
 ], livingTier: true },
 { title: "Safety & fairness", stats: [
@@ -22,7 +22,7 @@ shared['House price rise'],
 shared['Corruption'],
 ] },
 { title: "Peoples", intro: "More than a hundred caste and ethnic groups were counted in the 2021 census. The largest are Chhetri (17%), hill Brahmin (11%), Magar, Tharu and Tamang.", stats: [
-{"label": "Foreign residents", "value": "No comparable figure", "note": "No reliable recent count by citizenship was found. Indians cross an open border freely.", "confidence": "official"},
+{"label": "Foreign residents", "value": "No comparable figure", "note": "No reliable recent count by citizenship was found. Indians cross an open border freely.", "confidence": "unavailable"},
 {"label": "Born abroad", "value": "471,000 (1.6%)", "year": "2024", "note": "A modelled international figure.", "confidence": "estimate", "source": {"name": "World Bank / UN migrant stock", "url": "https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=NP"}},
 {"label": "Largest foreign group", "value": "India", "year": "2024", "note": "Most people born abroad were born in India.", "confidence": "estimate", "source": {"name": "UN International Migrant Stock", "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"}},
 ], bars: [

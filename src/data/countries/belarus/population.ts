@@ -86,7 +86,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: 'No recent count', year: '2019', confidence: 'estimate', note: 'Belarus publishes ethnic groups, not a count of foreign citizens. Many Russian and Ukrainian citizens live and work here under the Union State and visa-free rules.', source: WIKI_DEMO },
+      { label: 'Foreign residents', value: 'No recent count', year: '2019', confidence: 'unavailable', note: 'Belarus publishes ethnic groups, not a count of foreign citizens. Many Russian and Ukrainian citizens live and work here under the Union State and visa-free rules.', source: WIKI_DEMO },
       { label: 'Born abroad', value: '11.6%', year: '2024', confidence: 'estimate', note: 'Migrant stock share (UN estimate cited by Wikipedia), about 1.06 million people, most of them born in other Soviet republics.', source: WIKI_DEMO },
       { label: 'Largest foreign group', value: 'Russians, 706,992', year: '2019', confidence: 'official', note: 'By ethnicity (7.5% of the population); most hold Belarusian citizenship, so this is an ethnic minority rather than a count of foreigners.', source: WIKI_DEMO },
     ],

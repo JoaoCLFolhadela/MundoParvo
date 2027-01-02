@@ -21,7 +21,7 @@ longestRiver('KHM', 'Full length, from the Tibetan Plateau to the South China Se
 { ...shared["Mean temperature"], note: "Average over the whole territory." },
 { ...shared["Rainfall"], note: "Average annual rainfall over the whole country." },
 { label: "Record high", value: "42.6 °C", year: "2016", note: "Preah Vihear province, April 2016.", confidence: 'estimate', source: { name: 'Wikipedia: List of countries and territories by extreme temperatures', url: 'https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_extreme_temperatures' } },
-{ label: "Record low", value: "No comparable figure", note: "No reliable national record was found.", confidence: 'official' },
+{ label: "Record low", value: "No comparable figure", note: "No reliable national record was found.", confidence: 'unavailable' },
 { label: "Main hazard", value: "Floods", note: "Monsoon floods are the main danger; droughts also strike.", confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Mostly low, flat plains, with mountains in the southwest and along the north.', stats: [
@@ -36,7 +36,7 @@ longestRiver('KHM', 'Full length, from the Tibetan Plateau to the South China Se
 ] },
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Much has been cleared by logging and plantations." },
-{ label: "Commonest tree", value: "No comparable figure", note: "No national count was found. The sugar palm is the most familiar sight among the rice fields.", confidence: 'official' },
+{ label: "Commonest tree", value: "No comparable figure", note: "No national count was found. The sugar palm is the most familiar sight among the rice fields.", confidence: 'unavailable' },
 { ...shared["Agricultural land"], note: "Share of land area, mostly rice and other crops." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

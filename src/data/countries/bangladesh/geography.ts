@@ -37,7 +37,7 @@ longestRiver('BGD', 'Full length, from Tibet; it is called the Jamuna in Banglad
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Includes the Sundarbans and the hill forests.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly cropland.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

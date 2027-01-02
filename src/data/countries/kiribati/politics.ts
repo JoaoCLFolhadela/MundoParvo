@@ -149,14 +149,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'The Penal Code makes aiding, counselling or procuring another person’s suicide or attempt a felony.',
+      source: { name: 'Penal or criminal code', url: 'https://sherloc.unodc.org/cld/uploads/res/document/kir/penal-code_html/Kiribati_Penal_Code.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'The Dangerous Drugs Ordinance criminalizes possession of cannabis. Other controlled drugs require lawful authority for possession.',
+      source: { name: 'Kiribati Dangerous Drugs Amendment Act', url: 'https://www.paclii.org/ki/legis/num_act/dda2001260.pdf' },
       confidence: 'estimate',
     },
     {
@@ -173,8 +175,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Partners and children under 20 may be included in some visa applications; dependants of work or student visa applicants must apply separately.',
+      source: { name: 'Kiribati Immigration Procedures', url: 'https://mfa.gov.ki/wp-content/uploads/2020/11/Immigration-Procedures-2020.pdf' },
       confidence: 'estimate',
     },
     {

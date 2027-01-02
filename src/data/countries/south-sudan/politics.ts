@@ -113,20 +113,23 @@ export const politics: Politics = {
     },
     {
       topic: "Women's rights",
-      status: 'unverified',
-      summary: "The current rules on women's rights have not been verified.",
+      status: 'restricted',
+      summary: 'The Constitution guarantees equal dignity, but customary rules and gaps in family and property law can limit women’s rights.',
+      source: { name: 'World Bank', url: 'https://documents1.worldbank.org/curated/en/723961596172568911/pdf/Getting-it-Right-Strengthening-Gender-Outcomes-in-South-Sudan.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'The 2022 human rights report states that there is no legal process to update gender markers.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2022-country-reports-on-human-rights-practices/south-sudan/' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
       status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      summary: 'The Penal Code penalises abetting suicide by a minor or a person lacking capacity. This provision does not establish a general medical aid-in-dying regime.',
+      source: { name: 'South Sudan Penal Code Act', url: 'https://www.wipo.int/wipolex/en/legislation/details/11413' },
       confidence: 'estimate',
     },
     {
@@ -150,8 +153,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A residence permit extends to the foreign resident\'s spouse or spouses, children and dependants under the Passport and Immigration Act.',
+      source: { name: 'South Sudan Passport and Immigration Act', url: 'https://mofaic.gov.ss/wp-content/uploads/2023/03/Passport-and-Immigration-Act-2011.pdf' },
       confidence: 'estimate',
     },
     {

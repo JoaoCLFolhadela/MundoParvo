@@ -191,7 +191,9 @@ function checkSection(where: string, s: StatSection, t: SectionTemplate, out: st
   }
 }
 
-/** Every way `c` departs from the ledger template; empty when it matches. */
+const UNAVAILABLE = new Set([
+  'No comparable figure', 'Not published', 'No recent count', 'No official figure', 'Net outflow, not counted',
+]);
 /** A credit rating is one bare grade ("AA−"): the agency and its rivals' grades belong in the note. */
 const RATING = /^(AAA|(AA|A|BBB|BB|B|CCC)[+−]?|CC|C|D|Not rated|No Western rating|No comparable figure)$/;
 
@@ -200,9 +202,15 @@ function checkRating(sections: StatSection[], out: string[]) {
   if (value && !RATING.test(value)) out.push(`Economy › Credit rating: "${value}" must be one bare grade, with a true minus sign (−)`);
 }
 
+/** Every way `c` departs from the ledger template; empty when it matches. */
 export function checkLedger(c: CountryProfile): string[] {
   const out: string[] = [];
   const atLeast = (what: string, n: number, min: number) => n < min && out.push(`${what}: ${n}, need at least ${min}`);
+  for (const stat of ledgerStats(c)) {
+    if (UNAVAILABLE.has(stat.value) && stat.confidence !== 'unavailable') {
+      out.push(`${stat.label} must mark a missing figure as unavailable`);
+    }
+  }
   const L = LEDGER;
   checkSections('Economy', c.economy, L.economy, out);
   checkSections('Population', c.population, L.population, out);
@@ -293,7 +301,7 @@ export function checkSeries(c: CountryProfile, data: IndicatorData): string[] {
     const key = SERIES_ROWS[s.label] ?? s.indicator;
     const last = key && latest(data.indicators[key]?.series[c.iso3]);
     // A source too old for the ledger (scaffold-shared.mjs) says nothing about the country today
-    if (!key || !last || s.value === 'No comparable figure') continue;
+    if (!key || !last || s.confidence === 'unavailable') continue;
     const [year, world] = last;
     const use = `use shared['${s.label}']`;
     // A river or peak is written after its name, which may hold digits (K2)

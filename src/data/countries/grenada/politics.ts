@@ -142,8 +142,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'The Criminal Code contains an offence of abetting another person’s suicide.',
+      source: { name: 'Grenada Criminal Code', url: 'https://images.procon.org/wp-content/uploads/sites/50/grenadacriminalcode.pdf' },
       confidence: 'estimate',
     },
     {
@@ -156,7 +157,8 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      summary: 'Carnival rules prohibit wearing masks or dominoes in public during Carnival. Police have said the rules are applied with discretion according to circumstances.',
+      source: { name: 'Grenada Carnival Rules', url: 'https://www.nowgrenada.com/wp-content/uploads/2017/07/Carnival-Rules-2.pdf' },
       confidence: 'estimate',
     },
     {
@@ -168,8 +170,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Under the Caribbean Community Skilled Nationals Act, spouses and dependent family members of qualifying nationals have freedom of movement during the principal\'s permission, subject to the Act.',
+      source: { name: 'Grenada Parliament', url: 'https://grenadaparliament.gd/wp-content/uploads/2021/08/Cap39B-CARIBBEAN-COMMUNITY-SKILLED-NATIONALS-ACT.pdf' },
       confidence: 'estimate',
     },
     {

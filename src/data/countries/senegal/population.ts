@@ -17,7 +17,7 @@ shared['Population'],
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live longer.' },
 { label: 'Minimum wage', value: '€98 / month', year: '2023', note: 'General minimum of 370.526 CFA francs an hour over a 40-hour week. Farm work has a lower floor. Converted at 655.957 CFA francs per euro.', confidence: 'computed', source: { name: 'Financial Afrik: minimum wage raise of 2023', url: 'https://www.financialafrik.com/2023/08/20/le-senegal-augmente-son-smig-de-11/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of gross full-time pay was found. Much work is informal.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of gross full-time pay was found. Much work is informal.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '18.1%', year: '2021', note: 'Share under 60% of the middle level of consumption, per person, so not the same as the national poverty line.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [

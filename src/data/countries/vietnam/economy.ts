@@ -65,6 +65,6 @@ firm('Viettel', 'VT', '#d9341f', 'Telecoms', '€8.1 bn', 'Army-owned telecoms g
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '17% of GDP', year: '2025', note: 'Revenue of Petrovietnam, Vietnam Electricity, Vingroup, Petrolimex and Viettel, about 2,159 trillion dong, divided by 2025 GDP of 12,848 trillion dong. Sales are not value added.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from the National Statistics Office', url: 'https://www.nso.gov.vn/en/data-and-statistics/2026/01/press-release-social-economic-situation-in-the-fourth-quarter-and-2025/' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

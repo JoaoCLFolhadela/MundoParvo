@@ -14,8 +14,8 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women." },
 {"label": "Minimum wage", "value": "€748", "year": "2026", "note": "325 rials a month for Omani citizens in private firms. Foreign workers are not covered.", "confidence": "estimate", "source": {"name": "Playroll: minimum wage in Oman", "url": "https://www.playroll.com/minimum-wage/oman"}},
-{"label": "Monthly pay", "value": "No comparable figure", "note": "No comparable average of full-time pay was found. Pay differs greatly between citizens and foreign workers.", "confidence": "official"},
-{"label": "At risk of poverty", "value": "No comparable figure", "note": "No household income survey is published on a comparable basis.", "confidence": "official"},
+{"label": "Monthly pay", "value": "No comparable figure", "note": "No comparable average of full-time pay was found. Pay differs greatly between citizens and foreign workers.", "confidence": "unavailable"},
+{"label": "At risk of poverty", "value": "No comparable figure", "note": "No household income survey is published on a comparable basis.", "confidence": "unavailable"},
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],

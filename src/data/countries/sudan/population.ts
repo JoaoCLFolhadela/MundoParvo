@@ -5,7 +5,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: "A projection: the last census was in 2008, when South Sudan was still part of the country." },
 { ...shared['Births minus deaths'], note: "Modelled figure that may not fully reflect wartime deaths." },
-{"label": "Net migration", "value": "No comparable figure", "note": "Millions have been uprooted since 2023, and flows across borders are poorly counted.", "confidence": "official"},
+{"label": "Net migration", "value": "No comparable figure", "note": "Millions have been uprooted since 2023, and flows across borders are poorly counted.", "confidence": "unavailable"},
 { ...shared['Median age'], note: "Half the people are younger." }
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -13,8 +13,8 @@ export const population: StatSection[] = [
 { title: 'Standard of living', livingTier: true, stats: [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women, a modelled figure." },
-{"label": "Minimum wage", "value": "No comparable figure", "note": "The legal floor of 425 pounds a month, set in 2013, is now worth under one euro after years of very high inflation.", "confidence": "official", "source": {"name": "Wikipedia: Minimum wage in Sudan", "url": "https://en.wikipedia.org/wiki/Minimum_wage_in_Sudan"}},
-{"label": "Monthly pay", "value": "No comparable figure", "note": "No recent national figure for average pay was found.", "confidence": "official"},
+{"label": "Minimum wage", "value": "No comparable figure", "note": "The legal floor of 425 pounds a month, set in 2013, is now worth under one euro after years of very high inflation.", "confidence": "unavailable", "source": {"name": "Wikipedia: Minimum wage in Sudan", "url": "https://en.wikipedia.org/wiki/Minimum_wage_in_Sudan"}},
+{"label": "Monthly pay", "value": "No comparable figure", "note": "No recent national figure for average pay was found.", "confidence": "unavailable"},
 {"label": "At risk of poverty", "value": "16.3%", "year": "2014", "note": "Share of people under 60% of the middle level of consumption, per person. Surveyed before the war; hardship is now far wider.", "confidence": "computed", "source": {"name": "World Bank Poverty and Inequality Platform", "url": "https://pip.worldbank.org/"}}
 ] },
 { title: 'Safety & fairness', stats: [
@@ -32,8 +32,8 @@ shared['Corruption']
 { label: 'No religion', value: 0.6, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{"label": "Foreign residents", "value": "No comparable figure", "note": "Residents are not counted regularly by citizenship.", "confidence": "official"},
-{"label": "Born abroad", "value": "No comparable figure", "note": "War has moved people in and out too quickly for a reliable count.", "confidence": "official"},
+{"label": "Foreign residents", "value": "No comparable figure", "note": "Residents are not counted regularly by citizenship.", "confidence": "unavailable"},
+{"label": "Born abroad", "value": "No comparable figure", "note": "War has moved people in and out too quickly for a reliable count.", "confidence": "unavailable"},
 {"label": "Largest foreign group", "value": "South Sudan", "note": "Mostly refugees. Many have left or moved since the war began.", "confidence": "estimate", "source": {"name": "UNHCR: Sudan", "url": "https://www.unhcr.org/countries/sudan"}}
 ], items: [
 { name: 'South Sudan', detail: 'The largest refugee community' },

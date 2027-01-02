@@ -35,7 +35,7 @@ shared['Corruption'],
 { label: 'No religion', value: 3.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figure commonly cited counts people born abroad, not foreign citizens.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census figure commonly cited counts people born abroad, not foreign citizens.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '2.6 M (4.1%)', year: '2024', note: 'International figure. The 2022 census counted fewer, about 2.4 million.', confidence: 'estimate', source: { name: 'World Bank: international migrant stock (SM.POP.TOTL.ZS)', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=ZA' } },
 { label: 'Largest foreign group', value: 'Zimbabwe, 1,012,000', year: '2022', note: 'People born in Zimbabwe.', confidence: 'official', source: { name: 'Wikipedia: 2022 South African census', url: 'https://en.wikipedia.org/wiki/2022_South_African_census' } },
 ], items: [

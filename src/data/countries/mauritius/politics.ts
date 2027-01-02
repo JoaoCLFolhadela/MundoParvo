@@ -177,8 +177,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'ILGA lists no legal gender recognition procedure or self-identification route.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/mauritius-lgbti' },
       confidence: 'estimate',
     },
     {
@@ -208,8 +209,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Non-citizen spouses of Mauritian citizens may apply for residence permits; dependants of eligible expatriates may also reside under applicable rules.',
+      source: { name: 'Mauritius Passport and Immigration Office', url: 'https://dha.govmu.org/Pages/Services/Residence-Permit-and-Visa.aspx' },
       confidence: 'estimate',
     },
     {

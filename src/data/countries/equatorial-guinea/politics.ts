@@ -148,8 +148,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'The law provides for family-reunification residence authorization for eligible relatives of a foreign resident. Its duration matches the sponsor\'s residence authorization.',
+      source: { name: 'Equatorial Guinea Organic Law 3/2010, Refworld', url: 'https://www.refworld.org/sites/default/files/2025-05/ge-loi-organique-2010-droit-des-etrangers-esp.pdf' },
       confidence: 'estimate',
     },
     {

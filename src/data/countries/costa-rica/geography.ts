@@ -20,8 +20,8 @@ longestRiver('CRI', 'Flows from Lake Nicaragua and forms part of the northern bo
 { label: 'Type', value: 'Tropical rainforest, Tropical savanna, Oceanic', note: 'Wet all year on the Caribbean side, seasonal dry on the north Pacific side, mild in the highlands.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Costa Rica', url: 'https://en.wikipedia.org/wiki/Geography_of_Costa_Rica' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found. Frost occurs on the highest peaks.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found. Frost occurs on the highest peaks.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Floods and landslides in the rainy season. Earthquakes and volcanoes also threaten.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Coastal plains split by a spine of mountains and volcanoes.', stats: [
@@ -36,7 +36,7 @@ longestRiver('CRI', 'Flows from Lake Nicaragua and forms part of the northern bo
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Forest has grown back since the 1980s.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of the most numerous tree was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of the most numerous tree was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, much of it pasture.' },
 { ...shared['Protected land'], note: 'National parks, reserves and refuges.' },
 ], items: [

@@ -136,8 +136,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'The 2023 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267-DOMINICA-2023-HUMAN-RIGHTS-REPORT.pdf#page=14' },
       confidence: 'estimate',
     },
     {
@@ -156,7 +157,8 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      summary: 'The 2026 Carnival Order requires masked participants to register and display a number tag. Masks may be worn only between 8 a.m. and 6 p.m. on Carnival days.',
+      source: { name: 'Dominica Carnival Order 2026', url: 'https://natureisle.news/wp-content/uploads/2026/02/Carnival-Order-2026.pdf' },
       confidence: 'estimate',
     },
     {

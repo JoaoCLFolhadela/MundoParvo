@@ -33,8 +33,8 @@ export const population: StatSection[] = [
  {"name": "Ukraine", "detail": "Among the main countries of birth"},
  {"name": "Turkmenistan", "detail": "Among the main countries of birth"},
 ], stats: [
- {"label": "Foreign residents", "value": "No comparable figure", "note": "No recent official count of foreign citizens was found.", "confidence": "official"},
+ {"label": "Foreign residents", "value": "No comparable figure", "note": "No recent official count of foreign citizens was found.", "confidence": "unavailable"},
  {"label": "Born abroad", "value": "1.15 M (3.2%)", "year": "2024", "note": "United Nations figure. Many were born elsewhere in the former Soviet Union.", "confidence": "estimate", "source": {"name": "World Bank / UN population figures", "url": "https://data.worldbank.org/indicator/SM.POP.TOTL?locations=UZ"}},
- {"label": "Largest foreign group", "value": "No comparable figure", "note": "No recent official count by country was found.", "confidence": "official"},
+ {"label": "Largest foreign group", "value": "No comparable figure", "note": "No recent official count by country was found.", "confidence": "unavailable"},
 ] },
 ];

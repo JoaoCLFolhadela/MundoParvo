@@ -62,6 +62,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size on a comparable basis was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '69% of GDP', year: '2025', note: 'Revenue of Trafigura, Wilmar, Olam, DBS and Flex, about €370 billion, divided by 2025 GDP of €534 billion. Sales are not value added, and most are made abroad.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

@@ -26,7 +26,7 @@ longestRiver('CPV', 'Stream beds stay dry except after heavy rain.'),
 { label: 'Main hazard', value: 'Drought', note: 'Long droughts once brought famine. Volcanic eruptions, floods and rare hurricanes also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Steep, rocky volcanic islands, with a few low, sandy ones in the east.', stats: [
-{ label: 'Mean elevation', value: 'No comparable figure', note: 'No figure on the same basis as other countries was found.', confidence: 'official' },
+{ label: 'Mean elevation', value: 'No comparable figure', note: 'No figure on the same basis as other countries was found.', confidence: 'unavailable' },
 ], items: [
 { name: 'Fogo volcano', detail: 'A cone rising from a huge old crater.' },
 { name: 'Santo Antão ravines', detail: 'Deep green valleys cut into high mountains.' },
@@ -37,7 +37,7 @@ longestRiver('CPV', 'Stream beds stay dry except after heavy rain.'),
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it was planted to hold soil and water.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No tree count for the islands was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No tree count for the islands was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

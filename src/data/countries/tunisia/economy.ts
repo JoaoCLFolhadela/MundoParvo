@@ -109,8 +109,8 @@ export const economy: StatSection[] = [
   {
     title: 'Great companies',
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable' },
     ],
     bars: [{ title: 'Who makes the business economy', segments: [], pie: true, confidence: 'estimate' }],
   },

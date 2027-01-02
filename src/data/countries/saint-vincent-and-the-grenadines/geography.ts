@@ -51,7 +51,7 @@ export const geography: Geography = {
             url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/vc.json',
           },
         },
-        { label: 'Longest river', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Longest river', value: 'No comparable figure', confidence: 'unavailable' },
       ],
     },
     {
@@ -69,8 +69,8 @@ export const geography: Geography = {
         },
         shared['Mean temperature'],
         shared['Rainfall'],
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Volcanic eruptions',
@@ -84,7 +84,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         {
           name: 'Setting',
@@ -101,7 +101,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

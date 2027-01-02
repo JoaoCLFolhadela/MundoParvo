@@ -43,6 +43,6 @@ shared["Power imports"],
 {"title": "Who makes the business economy", "confidence": "official", "note": "No comparable official split by firm size was found.", "segments": []},
 ], stats: [
 {"label": "Top 5 firms", "value": "27% of GDP", "year": "2025", "note": "Revenue of the five firms shown, about €72 billion, divided by 2025 GDP. Sales are not value added.", "confidence": "computed", "source": {"name": "Kursiv-100 ranking of the largest companies", "url": "https://kz.kursiv.media/2026-12-25/rmch-vyruchka-krupneyshikh-kompaniy-kazakhstana-po-itogam-2025-goda-vyrosla-na-19/"}},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "official"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "unavailable"},
 ] },
 ];

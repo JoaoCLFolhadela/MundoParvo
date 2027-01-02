@@ -21,8 +21,8 @@ longestRiver('YEM', 'Water runs only in seasonal valleys, the largest being Wadi
 { label: 'Type', value: 'Desert, Semi-arid, Mountain', note: 'Desert (BWh) on the coasts and in the east, semi-arid and cooler in the western highlands.', confidence: 'estimate', source: GEO },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall. The western mountains get far more.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record. The Red Sea plain is extremely hot in summer.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record. The highlands can freeze in winter.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record. The Red Sea plain is extremely hot in summer.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record. The highlands can freeze in winter.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Sudden floods follow heavy rain. Drought, dust storms and the odd cyclone also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A narrow coastal plain, high rugged mountains in the west, and plateaus falling away to the sands of the interior.', stats: [
@@ -37,7 +37,7 @@ longestRiver('YEM', 'Water runs only in seasonal valleys, the largest being Wadi
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Very little woodland survives.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No tree count. African juniper and acacias are typical of the highlands.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No tree count. African juniper and acacias are typical of the highlands.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly rough pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

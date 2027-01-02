@@ -148,14 +148,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_BARBADOS-2023-HUMAN-RIGHTS-REPORT.pdf#page=15' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The Offences Against the Person Act includes an offence of aiding suicide.',
+      source: { name: 'Offences Against the Person Act', url: 'https://www.barbadoslawcourts.gov.bb/assets/content/pdfs/consolidatedlaws/actsofbarbados/OffencesAgainstthePersonCAP141.pdf' },
       confidence: 'estimate',
     },
     {
@@ -166,8 +168,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Face coverings',
-      status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      status: 'restricted',
+      summary: 'The Highways Act requires a police permit to appear masked or disguised on a highway or in a public place. The provision addresses masks and disguises generally.',
+      source: { name: 'Barbados Highways Act, section 37', url: 'https://library.barbadosparliament-laws.com/interactive/Cap_289.html' },
       confidence: 'estimate',
     },
     {
@@ -178,8 +181,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Barbados immigration authorities accept applications for immigrant status from qualifying spouses of Barbadian citizens, with marriage and identity documentation.',
+      source: { name: 'Barbados Immigration Department', url: 'https://immigration.gov.bb/pages/ImmigrantStatus.aspx' },
       confidence: 'estimate',
     },
     {

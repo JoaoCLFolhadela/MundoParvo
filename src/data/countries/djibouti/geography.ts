@@ -81,7 +81,7 @@ export const geography: Geography = {
           year: '1915',
           note: 'Reported at Djibouti-Serpent.',
         },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Earthquakes and drought',
@@ -119,7 +119,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

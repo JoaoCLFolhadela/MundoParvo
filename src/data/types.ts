@@ -20,7 +20,7 @@ export interface Stat {
   value: string;
   year?: string;
   note?: string;
-  confidence: Confidence;
+  confidence: Confidence | 'unavailable';
   source?: Source;
 }
 
@@ -94,6 +94,7 @@ export interface Party {
 export type LawStatus = 'legal' | 'restricted' | 'banned' | 'unverified';
 
 export interface Law {
+  source?: Source;
   topic: string;
   status: LawStatus;
   summary: string;

@@ -64,7 +64,7 @@ export const population: StatSection[] = [
       },
     ],
     stats: [
-      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'official', note: 'Australia publishes who was born overseas far more often than who holds a foreign passport. The 2021 census found 83.8% were citizens; the rest mixes foreigners with people who did not answer.' },
+      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'unavailable', note: 'Australia publishes who was born overseas far more often than who holds a foreign passport. The 2021 census found 83.8% were citizens; the rest mixes foreigners with people who did not answer.' },
       { label: 'Born abroad', value: '8.8 M (32%)', year: '2025', confidence: 'official', note: 'Residents born outside Australia at 30 June 2025 (preliminary).', source: ABS_BIRTH },
       { label: 'Largest foreign group', value: 'Born in India', year: '2025', confidence: 'official', note: '971,020 residents born in India, just ahead of England (970,950): the first time India has led. Counted by birthplace, not passport.', source: ABS_BIRTH },
     ],

@@ -71,8 +71,8 @@ export const geography: Geography = {
         },
         shared['Mean temperature'],
         shared['Rainfall'],
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Drought',
@@ -86,7 +86,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         { name: 'West Bank · Setting', detail: 'Middle East, west of Jordan, east of Israel' },
         { name: 'West Bank · Coordinates', detail: '32 00 N, 35 15 E' },
@@ -107,7 +107,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

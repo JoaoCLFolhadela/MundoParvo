@@ -202,8 +202,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 219 of the Penal Code makes aiding, abetting, counselling or procuring another person’s suicide or attempt a felony.',
+      source: { name: 'Penal or criminal code', url: 'https://derechos.org/intlaw/doc/slb1.html' },
       confidence: 'estimate',
     },
     {
@@ -226,8 +227,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Spouses and children of long-term visa holders may obtain dependent visas to enter and stay; separate family visas exist for citizens\' relatives.',
+      source: { name: 'Solomon Islands Government', url: 'https://commerce.gov.sb/long-term-visa-2/' },
       confidence: 'estimate',
     },
     {

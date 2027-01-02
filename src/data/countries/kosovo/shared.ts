@@ -236,7 +236,7 @@ export const shared: Record<string, Stat> = {
   "Health spending": {
     "label": "Health spending",
     "value": "No comparable figure",
-    "confidence": "official"
+    "confidence": "unavailable"
   },
   "CO2 per capita": {
     "label": "CO2 per capita",
@@ -277,7 +277,7 @@ export const shared: Record<string, Stat> = {
   "House price rise": {
     "label": "House price rise",
     "value": "No comparable figure",
-    "confidence": "official"
+    "confidence": "unavailable"
   },
   "Corruption": {
     "label": "Corruption",

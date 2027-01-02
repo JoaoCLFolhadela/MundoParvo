@@ -8,7 +8,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 shared['Population'],
 { ...shared['Births minus deaths'], note: 'Still large, but births have been falling for several years.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Arrivals from Sudan and returns since have been too large and poorly counted to give one fair yearly figure.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Arrivals from Sudan and returns since have been too large and poorly counted to give one fair yearly figure.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -33,8 +33,8 @@ shared['Corruption'],
 { label: 'Christian', value: 4.8, color: '#8c3b2e', icon: 'christian' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The UN refugee register and migration-agency counts differ many times over.', confidence: 'official' },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'The international series and the migration-agency count differ too widely.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The UN refugee register and migration-agency counts differ many times over.', confidence: 'unavailable' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'The international series and the migration-agency count differ too widely.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'Sudan', year: '2026', note: 'By far the largest group of registered refugees, swelled by the war that began in 2023.', confidence: 'official', source: UNHCR },
 ], items: [
 { name: 'Sudan', detail: '844,000 registered refugees (2026)' },

@@ -34,7 +34,7 @@ shared['Mean temperature'],
 ] },
 { title: "Land & resources", stats: [
 { ...shared['Forest cover'], note: 'Much native forest, especially in the Chaco, has been cleared for farming.' },
-{ label: "Commonest tree", value: "No comparable figure", note: "No national count of trees by species was found.", confidence: "official", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
+{ label: "Commonest tree", value: "No comparable figure", note: "No national count of trees by species was found.", confidence: "unavailable", source: { name: "CIA World Factbook: Argentina", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json" } },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

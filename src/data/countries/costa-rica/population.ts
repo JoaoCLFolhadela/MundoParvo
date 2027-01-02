@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 10.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '628,000 (12.2%)', year: '2024', note: 'People born in another country, a modelled international figure.', confidence: 'estimate', source: UN },
 { label: 'Largest foreign group', value: 'Nicaragua', year: '2024', note: 'Nicaraguans are by far the largest group born abroad.', confidence: 'estimate', source: { name: 'Wikipedia: Immigration to Costa Rica', url: 'https://en.wikipedia.org/wiki/Immigration_to_Costa_Rica' } },
 ], items: [

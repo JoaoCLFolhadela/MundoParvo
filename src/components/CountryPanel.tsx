@@ -73,9 +73,8 @@ function StatRow({ stat, rank }: { stat: Stat; rank?: { rank: number; of: number
   // Grid: rank medal, or the dot where nothing is ranked | name | value
   return (
     <div className="stat ranked" data-row={stat.label}>
-      {ranked ? <RankLaurel rank={ranked.rank} of={ranked.of} />
-        /* A row with no figure has no source to grade */
-        : stat.value === 'No comparable figure' ? <span aria-hidden />
+      {stat.confidence === 'unavailable' ? <span aria-hidden />
+        : ranked ? <RankLaurel rank={ranked.rank} of={ranked.of} />
         : <SourceDot c={stat.confidence} label={stat.label} />}
       <span className="stat-label"><Term text={DEFINITIONS[stat.label]}>{stat.label}</Term></span>
       <span className={`stat-value${value.length <= 18 ? ' short' : ''}`} title={stat.year}>{value}</span>
@@ -514,7 +513,7 @@ function PoliticsView({ country }: { country: CountryProfile }) {
               <Tip as="li" key={l.topic} text={l.summary}>
                 <span className={`law-badge law-${l.status}`}>{l.status}</span>
                 <div>
-                  <strong><SourceDot c={l.confidence} label={l.topic} law /> {l.topic}</strong>
+                  <strong>{l.status !== 'unverified' && <SourceDot c={l.confidence} label={l.topic} law />} {l.topic}</strong>
                   {l.since && <span className="year">{l.since}</span>}
                 </div>
               </Tip>

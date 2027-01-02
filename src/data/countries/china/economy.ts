@@ -188,7 +188,7 @@ export const economy: StatSection[] = [
       {
         label: 'Large firms',
         value: 'No comparable figure',
-        confidence: 'official',
+        confidence: 'unavailable',
         note: 'China does not publish value added of the business economy by firm size in a way that can be compared with EU figures. Officials often say the private sector gives over 60% of GDP, which is a different measure.',
       },
     ],

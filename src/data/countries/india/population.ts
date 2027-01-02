@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'Other religions', value: 2.5, color: '#9a7f6a', icon: 'other' },
 ] },
 ], stats: [
-{ label: "Foreign residents", value: "No comparable figure", note: "No recent official count of residents without Indian citizenship was found.", confidence: "official" },
+{ label: "Foreign residents", value: "No comparable figure", note: "No recent official count of residents without Indian citizenship was found.", confidence: "unavailable" },
 { label: "Born abroad", value: "4.8 M (0.3%)", year: "2024", note: "Many were born in what became Pakistan or Bangladesh.", confidence: "estimate", source: {"name": "World Bank / UN migrant stock", "url": "https://data.worldbank.org/indicator/SM.POP.TOTL?locations=IN"} },
 { label: "Largest foreign group", value: "Bangladesh, 2.3 M", year: "2024", note: "People born in Bangladesh. A UN figure built on old census data.", confidence: "estimate", source: {"name": "UN DESA International Migrant Stock 2024, via Migranto", "url": "https://migranto.io/country/india/immigrants"} },
 ], items: [

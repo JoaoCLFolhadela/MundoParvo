@@ -116,14 +116,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report states that no legal gender recognition mechanism was available.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2023-country-reports-on-human-rights-practices/brunei/' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current legal position on assisted dying needs verification.',
+      status: 'banned',
+      summary: 'The Penal Code criminalises abetment of suicide.',
+      source: { name: 'UUM Journal of Legal Studies', url: 'https://repo.uum.edu.my/31234/1/UUMJLS%252015%252002%25202024%2520707-744.pdf' },
       confidence: 'estimate',
     },
     {
@@ -146,8 +148,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'A dependent visa is issued to spouses and children under 18 of a person working in Brunei, as described by the foreign ministry.',
+      source: { name: 'Brunei Ministry of Foreign Affairs', url: 'https://www.mfa.gov.bn/Pages/Types-of-visa.aspx' },
       confidence: 'estimate',
     },
     {

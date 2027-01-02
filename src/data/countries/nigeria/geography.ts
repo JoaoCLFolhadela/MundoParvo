@@ -20,8 +20,8 @@ longestRiver('NGA', 'Full length, from Guinea to the Atlantic; it does not all l
 { label: 'Type', value: 'Tropical savanna, Tropical monsoon, Semi-arid', note: 'Savanna (Aw) over most of the country, monsoon (Am) near the coast, semi-arid (BS) in the far north.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Nigeria', url: 'https://en.wikipedia.org/wiki/Climate_of_Nigeria' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the south gets far more than the north.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'The 2022 floods killed hundreds and drove over a million from home. Drought and desert spread strike the north.', confidence: 'estimate', source: { name: 'Wikipedia: 2022 Nigeria floods', url: 'https://en.wikipedia.org/wiki/2022_Nigeria_floods' } },
 ] },
 { title: 'Terrain', intro: 'Southern lowlands rise to central plateaus, with mountains in the southeast and plains in the north.', stats: [
@@ -36,7 +36,7 @@ longestRiver('NGA', 'Full length, from Guinea to the Atlantic; it does not all l
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Rainforest survives mainly in the south and southeast.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area used for crops and grazing.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

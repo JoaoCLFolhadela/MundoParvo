@@ -21,7 +21,7 @@ longestRiver('GHA', 'Full length, from its sources in Burkina Faso to the sea.')
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
 { label: 'Record high', value: '43.8 °C', year: '2017', note: 'Navrongo, in the far north.', confidence: 'estimate', source: { name: 'Wikipedia: Navrongo', url: 'https://en.wikipedia.org/wiki/Navrongo' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Floods strike Accra and the Volta basin; the north also suffers droughts.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Ghana', url: 'https://en.wikipedia.org/wiki/Geography_of_Ghana' } },
 ] },
 { title: 'Terrain', intro: 'Mostly low plains, with plateaus and ridges in the south and east.', stats: [
@@ -36,7 +36,7 @@ longestRiver('GHA', 'Full length, from its sources in Burkina Faso to the sea.')
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Rainforest in the south-west and wooded savanna elsewhere.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, including tree crops such as cocoa.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

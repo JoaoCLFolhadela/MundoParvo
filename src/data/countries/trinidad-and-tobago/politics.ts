@@ -150,8 +150,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'A submission to the UN Human Rights Committee reports no government process for transgender people to change legal gender markers.',
+      source: { name: 'UN Human Rights Committee submission', url: 'https://tbinternet.ohchr.org/_layouts/15/TreatyBodyExternal/DownloadDraft.aspx?key=Todm5PXptAqjYDO4Npqw0UUxhsqr%2FVTy9kCpFnPjcUsUq4wKRzbaq5%2FIl29uSvkm#page=10' },
       confidence: 'estimate',
     },
     {
@@ -169,8 +170,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Face coverings',
-      status: 'unverified',
-      summary: 'No nationwide rule has been verified for this entry.',
+      status: 'restricted',
+      summary: 'The Public Holidays and Festivals Act penalizes appearing masked or disguised in public outside authorized festivals. The wording concerns masks and disguises and does not specifically mention religious veils.',
+      source: { name: 'Trinidad and Tobago Attorney General', url: 'https://agla.gov.tt/downloads/laws/19.05.pdf' },
       confidence: 'estimate',
     },
     {
@@ -181,8 +183,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Residence applications may be made on grounds of marriage to a citizen or resident, or sponsorship of a parent or grandparent by a citizen or resident.',
+      source: { name: 'Trinidad and Tobago Ministry of Homeland Security', url: 'https://homelandsecurity.gov.tt/appforms/residence/' },
       confidence: 'estimate',
     },
     {

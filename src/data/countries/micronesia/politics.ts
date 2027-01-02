@@ -131,8 +131,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'Knowing possession of controlled substances is unlawful unless authorized, including by valid prescription. A court may defer judgment for some first offences.',
+      source: { name: 'WIPO Lex, FSM Code', url: 'https://www.wipo.int/wipolex/en/legislation/details/8202' },
       confidence: 'estimate',
     },
     {
@@ -149,8 +150,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A noncitizen spouse of an FSM citizen may receive a spouse permit on proof of marriage. Separate dependent permits are provided under immigration regulations.',
+      source: { name: 'FSM Immigration Regulations', url: 'https://www.fsmlaw.org/fsm/regulations/IMMIGRATION.pdf' },
       confidence: 'estimate',
     },
     {

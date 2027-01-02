@@ -33,7 +33,7 @@ shared['Corruption'],
 { label: 'No religion', value: 9.8, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '40,000 (0.4%)', year: '2024', note: 'UN count of residents born in another country.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=HN' } },
 { label: 'Largest foreign group', value: 'El Salvador, 9,200', year: '2024', note: 'By country of birth.', confidence: 'estimate', source: DESA },
 ], items: [

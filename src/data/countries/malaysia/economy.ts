@@ -67,6 +67,6 @@ firm('CIMB', 'CB', '#a3171f', 'Banking', '€7.8 bn', 'A bank with branches acro
 { title: 'Who makes the business economy', confidence: 'official', note: 'Only the small and medium share is published (39.7% of GDP in 2025); the rest mixes large firms with government.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '25% of GDP', year: '2025', note: 'Revenue of Petronas, Sime Darby, Tenaga Nasional, Maybank and CIMB, about €105 billion, divided by 2025 GDP. Sales are not value added.', confidence: 'computed', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'The statistics office publishes the share of small and medium firms, not of large ones alone.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'The statistics office publishes the share of small and medium firms, not of large ones alone.', confidence: 'unavailable' },
 ] },
 ];

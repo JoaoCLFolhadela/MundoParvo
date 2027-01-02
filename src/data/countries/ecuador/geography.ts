@@ -20,8 +20,8 @@ longestRiver('ECU', 'Full length. It forms part of the border with Colombia and 
 { label: 'Type', value: 'Tropical rainforest, Tropical savanna, Oceanic', note: 'Rainforest (Af) in the Amazon and north coast, savanna and drier land in the southwest, mild highland climate (Cfb) in the Andes.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Ecuador', url: 'https://en.wikipedia.org/wiki/Climate_of_Ecuador' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'A quake in 2016 killed more than 600 people on the coast. Volcanoes, floods and landslides also strike.', confidence: 'estimate', source: { name: 'Wikipedia: 2016 Ecuador earthquake', url: 'https://en.wikipedia.org/wiki/2016_Ecuador_earthquake' } },
 ] },
 { title: 'Terrain', intro: 'A coastal plain, two chains of the Andes with valleys between, and the Amazon lowland.', stats: [

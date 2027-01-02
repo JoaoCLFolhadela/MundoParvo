@@ -21,8 +21,8 @@ longestRiver('GEO', 'Full length, from Turkey to the Caspian Sea; it is called t
 { label: 'Type', value: 'Subtropical, Continental, Mountain', note: 'Humid subtropical in the west, drier and more continental in the east, alpine in the Caucasus.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Georgia', url: 'https://en.wikipedia.org/wiki/Geography_of_Georgia_(country)' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory, mountains included.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the western coast gets far more.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found. Tbilisi has reached 42.0 °C.', confidence: 'official', source: TB },
-{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found. Tbilisi has fallen to −24.4 °C.', confidence: 'official', source: TB },
+{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found. Tbilisi has reached 42.0 °C.', confidence: 'unavailable', source: TB },
+{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found. Tbilisi has fallen to −24.4 °C.', confidence: 'unavailable', source: TB },
 { label: 'Main hazard', value: 'Earthquakes', note: 'Floods, landslides and avalanches also strike the mountain valleys.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'The Greater Caucasus in the north, the Lesser Caucasus in the south and lowlands between.', stats: [

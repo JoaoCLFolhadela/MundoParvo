@@ -21,7 +21,7 @@ longestRiver('PRY', 'Full length; it forms part of the eastern and southern bord
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the east gets far more than the west.' },
 { label: 'Record high', value: '46.4 °C', note: 'Mariscal Estigarribia, in the Chaco.', confidence: 'estimate', source: { name: 'Wikipedia: Mariscal Estigarribia', url: 'https://en.wikipedia.org/wiki/Mariscal_Estigarribia' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No confirmed national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Rivers can stay high for months. Drought and fires strike the Chaco.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Wooded hills and grassland in the east; a vast flat plain in the west.', stats: [
@@ -36,7 +36,7 @@ longestRiver('PRY', 'Full length; it forms part of the eastern and southern bord
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much forest has been cleared for soybeans and cattle.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of tree species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of tree species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

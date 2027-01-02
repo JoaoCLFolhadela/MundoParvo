@@ -18,8 +18,8 @@ export const geography: Geography = { sections: [
  {"label": "Type", "value": "Desert, Semi-arid, Continental", "note": "Desert (BWk) over most of the land, semi-arid foothills, and continental conditions in the mountains and valleys.", "confidence": "estimate", "source": {"name": "Wikipedia: Climate of Uzbekistan", "url": "https://en.wikipedia.org/wiki/Climate_of_Uzbekistan"}},
  { ...shared["Mean temperature"], note: "Average over the whole territory." },
  { ...shared["Rainfall"], note: "Average annual rainfall over the whole country." },
- {"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found. Termez in the far south has reached 47 °C.", "confidence": "official"},
- {"label": "Record low", "value": "No comparable figure", "note": "No confirmed national record was found. Tashkent has fallen to −29.5 °C.", "confidence": "official"},
+ {"label": "Record high", "value": "No comparable figure", "note": "No confirmed national record was found. Termez in the far south has reached 47 °C.", "confidence": "unavailable"},
+ {"label": "Record low", "value": "No comparable figure", "note": "No confirmed national record was found. Tashkent has fallen to −29.5 °C.", "confidence": "unavailable"},
  {"label": "Main hazard", "value": "Droughts", "note": "Earthquakes also strike; one wrecked much of Tashkent in 1966.", "confidence": "estimate", "source": {"name": "CIA World Factbook: Uzbekistan", "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json"}},
 ] },
  { title: "Terrain", intro: "Mostly flat desert, with mountains in the east and south.", items: [
@@ -30,7 +30,7 @@ export const geography: Geography = { sections: [
  {"name": "Amu Darya and Zeravshan lowlands", "detail": "Irrigated river valleys and oases."},
  {"name": "Tian Shan and Gissar ranges", "detail": "Snowy mountains in the east and south."},
 ], stats: [
- {"label": "Mean elevation", "value": "No comparable figure", "note": "No comparable figure was found.", "confidence": "official"},
+ {"label": "Mean elevation", "value": "No comparable figure", "note": "No comparable figure was found.", "confidence": "unavailable"},
 ] },
  { title: "Land & resources", items: [
  {"name": "Gold", "detail": "One of the world’s larger producers."},

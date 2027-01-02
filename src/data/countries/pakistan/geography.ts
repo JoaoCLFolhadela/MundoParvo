@@ -36,7 +36,7 @@ longestRiver('PAK', 'Full length, from Tibet to the Arabian Sea; it does not all
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Among the lowest shares in South Asia.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count of trees by species was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, much of it irrigated from the Indus.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

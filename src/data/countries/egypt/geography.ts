@@ -21,7 +21,7 @@ longestRiver('EGY', 'Full length of the river; only its lower course lies in Egy
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country, among the lowest anywhere.' },
 { label: 'Record high', value: '50.9 °C', year: '2024', note: 'Aswan, June 2024, reported as the hottest June day measured there.', confidence: 'estimate', source: { name: 'ArabiaWeather: Aswan record', url: 'https://arabiaweather.com/en/content/egypt-the-city-of-aswan-recorded-an-absolute-record-and-historic-temperature-of-509-degrees-celsius-on-friday' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found. The Sinai mountains freeze and see snow in winter.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found. The Sinai mountains freeze and see snow in winter.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Heat and dust', note: 'Heat waves, spring sandstorms, flash floods and earthquakes also strike.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A desert plateau cut by the green Nile valley and delta.', stats: [

@@ -63,6 +63,6 @@ firm('Santa Priscila', 'SP', '#00736f', 'Shrimp farming', '€1.46 bn', 'A very 
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '7.2% of GDP', year: '2025', note: 'Revenue of the five companies shown, about €8.3 billion, divided by 2025 GDP. Banks and state companies are left out.', confidence: 'computed', source: FORBES },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

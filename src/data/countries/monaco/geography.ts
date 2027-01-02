@@ -42,7 +42,7 @@ export const geography: Geography = {
     {
       title: 'Terrain',
       intro: 'Steep ground falling to the sea, a rocky headland, and new districts won from the water.',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official', note: 'None is published.' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable', note: 'None is published.' }],
       items: [
         { name: 'The Rock', detail: 'A headland about 60 m high carrying the old town, the palace and the cathedral.' },
         { name: 'La Condamine', detail: 'The low ground around Port Hercule, between the Rock and Monte-Carlo.' },
@@ -56,7 +56,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         { ...shared['Forest cover'], note: 'There is no forest, only parks, gardens and street trees.' },
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official', note: 'With no forest, no inventory names one.' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable', note: 'With no forest, no inventory names one.' },
         { ...shared['Agricultural land'], note: 'No commercial farming at all.' },
         { ...shared['Protected land'], note: 'The sea has protected reserves too, off Larvotto and below the Rock.' },
       ],

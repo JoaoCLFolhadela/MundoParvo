@@ -52,7 +52,7 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'Large names include the state power and water company Jirama and the Ambatovy nickel mine, but no recent published revenue was found to rank them.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent published revenues were not found.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Recent published revenues were not found.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

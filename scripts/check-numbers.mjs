@@ -11,12 +11,21 @@ const name = (iso) => base.countries[iso] ?? iso;
 const people = (iso) => base.indicators.population.series[iso]?.at(-1)?.[1] ?? 0;
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 
+// World Bank API observations verified on 2027-01-02. See LEDGER-REVIEW.md.
+// The atlas stores four significant digits. Recheck a changed value or year.
+const reviewed = JSON.parse(readFileSync(new URL('./reviewed-numbers.json', import.meta.url), 'utf8'));
+export function matchesReview(key, iso, year, value) {
+  const point = reviewed[key]?.[iso];
+  return !!point && point[0] === year && Number(point[1].toPrecision(4)) === value;
+}
+
 export function oddNumbers() {
   const odd = [];
   for (const [key, ind] of Object.entries(series)) {
     for (const [iso, pts] of Object.entries(ind.series)) {
       if (!(iso in base.countries)) continue;
       const [year, v] = pts.at(-1);
+      if (matchesReview(key, iso, year, v)) continue;
       if (!believable(key, v)) {
         odd.push(`${name(iso)}, ${ind.label}: ${v} (${year}) is outside ${RANGE[key].join(' to ')}`);
         continue;

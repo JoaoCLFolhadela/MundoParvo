@@ -128,8 +128,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'Possession of even a small amount of an illegal drug can result in a fine or imprisonment.',
+      source: { name: 'UK FCDO', url: 'https://www.gov.uk/foreign-travel-advice/palau/safety-and-security' },
       confidence: 'estimate',
     },
     {
@@ -140,14 +141,16 @@ export const politics: Politics = {
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      status: 'restricted',
+      summary: 'Citizenship is principally by descent. Naturalisation is limited to applicants with a parent of recognised Palauan ancestry.',
+      source: { name: 'Palau National Code', url: 'https://ministryofhrctd.pw/wp-content/uploads/2021/11/13-PNCA-1.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'A dependent visa may be issued to spouses and children under 21 of foreign nationals holding a valid work permit or other visa. Its validity is tied to the sponsor\'s visa.',
+      source: { name: 'Palau Division of Immigration', url: 'https://bcbp.pw/?page_id=165' },
       confidence: 'estimate',
     },
     {

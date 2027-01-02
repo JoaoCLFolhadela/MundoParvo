@@ -21,11 +21,11 @@ export const population: StatSection[] = [
   {
     title: 'Standard of living',
     stats: [
-      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'unavailable' },
       shared['Life expectancy'],
-      { label: 'Minimum wage', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Monthly pay', value: 'No comparable figure', confidence: 'official' },
-      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Minimum wage', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Monthly pay', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'unavailable' },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const population: StatSection[] = [
   {
     title: 'Peoples',
     stats: [
-      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Foreign residents', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'Born abroad',
         value: '5,812',

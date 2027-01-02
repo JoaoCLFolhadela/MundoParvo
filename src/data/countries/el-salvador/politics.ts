@@ -153,8 +153,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'ILGA lists legal gender recognition as unavailable. A 2022 court ruling allowed name changes, but did not establish a self-identification procedure for gender markers.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/el-salvador-lgbti' },
       confidence: 'estimate',
     },
     {
@@ -183,8 +184,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Temporary residence to accompany a resident family member is available through the immigration authority.',
+      source: { name: 'El Salvador Migration Directorate', url: 'https://www.migracion.gob.sv/wp-content/uploads/2022/01/F.24-PRORROGA-RESIDENCIA-TEMPORAL-PARA-ACOMPANAR-V6.pdf' },
       confidence: 'estimate',
     },
     {

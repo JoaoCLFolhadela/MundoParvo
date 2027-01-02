@@ -85,7 +85,7 @@ for (const arg of process.argv.slice(2)) {
     const ind = data.indicators[key];
     const s = ind?.series[iso];
     if (NEEDED.has(key) && !(s?.at(-1)?.[0] >= OLDEST)) {
-      out[label] = { label, value: 'No comparable figure', confidence: 'official' };
+      out[label] = { label, value: 'No comparable figure', confidence: 'unavailable' };
       continue;
     }
     if (!s?.length) continue;

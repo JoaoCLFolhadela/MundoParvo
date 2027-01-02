@@ -167,8 +167,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 310 of the Criminal Code makes aiding another person’s suicide a criminal offence.',
+      source: { name: 'Penal or criminal code', url: 'https://transparencypng.org.pg/wp-content/uploads/2022/10/Criminal-Code-Act-1974.pdf' },
       confidence: 'estimate',
     },
     {
@@ -191,8 +192,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Visa holders\' spouses and dependent children may apply for permission to live with the principal visa holder.',
+      source: { name: 'Papua New Guinea Immigration and Citizenship Services Authority', url: 'https://icsa.gov.pg/visas/family-and-dependants' },
       confidence: 'estimate',
     },
     {

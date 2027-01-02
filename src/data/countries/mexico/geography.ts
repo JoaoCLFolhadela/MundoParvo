@@ -23,7 +23,7 @@ export const geography: Geography = { sections: [
 { name: 'Yucatán Peninsula', detail: 'A flat limestone shelf full of sinkholes.' },
 { name: 'Coastal plains', detail: 'Lowlands along the Gulf and Pacific shores.' }
 ] },
-{ title: 'Land & resources', stats: [{ ...shared['Forest cover'], note: 'From pine and oak woods in the mountains to tropical forest in the south.' }, { label: 'Commonest tree', value: 'No comparable figure', note: 'Forests are extremely varied, with many pine and oak species and no reliable single leader.', confidence: 'official' }, { ...shared['Agricultural land'], note: 'Share of land area, much of it pasture.' }, { ...shared['Protected land'], note: 'Share of land under protection.' }], items: [
+{ title: 'Land & resources', stats: [{ ...shared['Forest cover'], note: 'From pine and oak woods in the mountains to tropical forest in the south.' }, { label: 'Commonest tree', value: 'No comparable figure', note: 'Forests are extremely varied, with many pine and oak species and no reliable single leader.', confidence: 'unavailable' }, { ...shared['Agricultural land'], note: 'Share of land area, much of it pasture.' }, { ...shared['Protected land'], note: 'Share of land under protection.' }], items: [
 { name: 'Oil', detail: 'Mostly from fields in and along the Gulf.' },
 { name: 'Silver', detail: 'The world’s largest producer.' },
 { name: 'Copper', detail: 'Large mines in Sonora.' },

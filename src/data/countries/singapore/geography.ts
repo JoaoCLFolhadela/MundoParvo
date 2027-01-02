@@ -26,7 +26,7 @@ longestRiver('SGP', 'Flows into the Marina reservoir.'),
 { label: 'Main hazard', value: 'Flash floods', note: 'Sudden downpours; smoke haze from fires in the region also drifts in some years.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Low and gently rolling, much of it now built up.', stats: [
-{ label: 'Mean elevation', value: 'No comparable figure', note: 'No national average on a comparable basis was found.', confidence: 'official' },
+{ label: 'Mean elevation', value: 'No comparable figure', note: 'No national average on a comparable basis was found.', confidence: 'unavailable' },
 ], items: [
 { name: 'Central hills', detail: 'Granite high ground with forest and reservoirs.' },
 { name: 'Western ridges', detail: 'Folded sedimentary ridges and valleys.' },
@@ -37,7 +37,7 @@ longestRiver('SGP', 'Flows into the Marina reservoir.'),
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Old rainforest survives only in small patches.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national forest inventory ranks tree species.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national forest inventory ranks tree species.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Very little; most food is imported.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

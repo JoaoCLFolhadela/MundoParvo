@@ -5,17 +5,17 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared["Population"], note: "An international figure. The last census was held in 2008." },
 { ...shared["Births minus deaths"], note: "Families are small, and the government urges women to have more children." },
-{ label: "Net migration", value: "No comparable figure", note: "Leaving without permission is a crime, and no migration figures are published.", confidence: "official" },
+{ label: "Net migration", value: "No comparable figure", note: "Leaving without permission is a crime, and no migration figures are published.", confidence: "unavailable" },
 { ...shared["Median age"], note: "Half the people are older." },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'International projections.' },
 ] },
 { title: 'Standard of living', livingTier: true, stats: [
-{ label: "Human Development Index", value: "No comparable figure", note: "The United Nations lacks the data to score the country.", confidence: "official" },
+{ label: "Human Development Index", value: "No comparable figure", note: "The United Nations lacks the data to score the country.", confidence: "unavailable" },
 { ...shared["Life expectancy"], note: "A modelled figure. Women live several years longer than men." },
-{ label: "Minimum wage", value: "No comparable figure", note: "No national minimum in money is published. State pay is set centrally and comes with rations.", confidence: "official" },
-{ label: "Monthly pay", value: "No comparable figure", note: "No wage statistics are published. Many households live partly from market trade.", confidence: "official" },
-{ label: "At risk of poverty", value: "No comparable figure", note: "No income survey is published. United Nations agencies have reported widespread food shortage.", confidence: "official" },
+{ label: "Minimum wage", value: "No comparable figure", note: "No national minimum in money is published. State pay is set centrally and comes with rations.", confidence: "unavailable" },
+{ label: "Monthly pay", value: "No comparable figure", note: "No wage statistics are published. Many households live partly from market trade.", confidence: "unavailable" },
+{ label: "At risk of poverty", value: "No comparable figure", note: "No income survey is published. United Nations agencies have reported widespread food shortage.", confidence: "unavailable" },
 ] },
 { title: 'Safety & fairness', stats: [
 { ...shared["Murder rate"], note: "Crime figures are not published." },
@@ -32,8 +32,8 @@ shared['Corruption'],
 { label: 'No religion', value: 72.8, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: "Foreign residents", value: "No comparable figure", note: "No count is published.", confidence: "official" },
-{ label: "Born abroad", value: "No comparable figure", note: "No count is published.", confidence: "official" },
+{ label: "Foreign residents", value: "No comparable figure", note: "No count is published.", confidence: "unavailable" },
+{ label: "Born abroad", value: "No comparable figure", note: "No count is published.", confidence: "unavailable" },
 { label: "Largest foreign group", value: "Chinese", note: "Long-settled families. No current count is published.", confidence: "estimate", source: { name: "CIA World Factbook: North Korea", url: "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/kn.json" } },
 ], items: [
 { name: 'Chinese', detail: 'Long-settled families, the main foreign community' },

@@ -21,7 +21,7 @@ export const population: StatSection[] = [
     title: 'Standard of living',
     livingTier: true,
     stats: [
-      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'official', note: 'The UN does not work out an index for Monaco.' },
+      { label: 'Human Development Index', value: 'No comparable figure', confidence: 'unavailable', note: 'The UN does not work out an index for Monaco.' },
       { ...shared['Life expectancy'], note: 'Among the longest in the world.' },
       {
         label: 'Minimum wage',
@@ -39,7 +39,7 @@ export const population: StatSection[] = [
         note: 'Average gross monthly pay in the private sector. The median, the middle wage, is €3,475.',
         source: { name: 'Monaco Tribune, IMSEE private-sector pay 2025', url: 'https://www.monaco-tribune.com/2026/05/salaires-dans-le-secteur-prive-a-monaco-en-2025-ce-que-revele-limsee/' },
       },
-      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'official', note: 'Monaco runs no income survey of this kind.' },
+      { label: 'At risk of poverty', value: 'No comparable figure', confidence: 'unavailable', note: 'Monaco runs no income survey of this kind.' },
     ],
   },
   {

@@ -68,10 +68,10 @@ export const geography: Geography = {
           },
           note: 'tropical with a monsoonal pattern; rainy season (November to February)',
         },
-        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Rainfall', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record high', value: 'No comparable figure', confidence: 'official' },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Mean temperature', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Rainfall', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record high', value: 'No comparable figure', confidence: 'unavailable' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Drought',
@@ -85,7 +85,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         { name: 'Setting', detail: 'Oceania, island in the South Pacific Ocean, south of the Marshall Islands' },
         { name: 'Coordinates', detail: '0 32 S, 166 55 E' },
@@ -105,7 +105,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

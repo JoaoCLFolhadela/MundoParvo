@@ -129,20 +129,23 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'Outright International reports no legal mechanism for gender recognition for transgender people.',
+      source: { name: 'Regional legal research', url: 'https://outrightinternational.org/our-work/pacific/tonga' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 101 of the Criminal Offences Act makes assisting another person to commit suicide an offence.',
+      source: { name: 'Penal or criminal code', url: 'https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1924/1924-0010/CriminalOffencesAct_2.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'The Illicit Drugs Control Act makes unlawful possession an offence. Penalties depend on the class and quantity of the drug.',
+      source: { name: 'Tonga Attorney General', url: 'https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/2003/2003-0007/IllicitDrugsControlAct_3.pdf' },
       confidence: 'estimate',
     },
     {
@@ -159,8 +162,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'An applicant for a permit to enter and reside may request inclusion of an accompanying spouse and children.',
+      source: { name: 'Tonga Immigration Regulations', url: 'https://ago.gov.to/cms/images/LEGISLATION/SUBORDINATE/2502/2502-0001/ImmigrationRegulations_3.pdf' },
       confidence: 'estimate',
     },
     {

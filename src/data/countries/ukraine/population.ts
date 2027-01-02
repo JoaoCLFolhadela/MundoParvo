@@ -38,7 +38,7 @@ export const population: StatSection[] = [
         label: 'Net migration',
         value: 'Net outflow, not counted',
         year: '2026',
-        confidence: 'estimate',
+        confidence: 'unavailable',
         note: 'No official net figure exists. Eurostat counts 4.43 million Ukrainian citizens under EU temporary protection on 31 July 2026 (Germany 1.29 million, Poland 0.95 million, Czechia 0.40 million). The UN model behind the World Bank series shows +1.70 million for 2025, a sign that does not match the displacement reports and is not used here.',
         source: EU_PROTECTION,
       },

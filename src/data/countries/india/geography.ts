@@ -34,7 +34,7 @@ longestRiver('IND', 'Whole river, from Tibet through India to Bangladesh. The Ga
 ] },
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Share of land under forest, as reported to the UN." },
-{ label: "Commonest tree", value: "No comparable figure", note: "No single national count on a comparable basis was found. Sal and teak are among the main forest trees.", confidence: "official" },
+{ label: "Commonest tree", value: "No comparable figure", note: "No single national count on a comparable basis was found. Sal and teak are among the main forest trees.", confidence: "unavailable" },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly cropland.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

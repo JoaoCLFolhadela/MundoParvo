@@ -13,7 +13,7 @@ export const economy: StatSection[] = [
       shared['Exports'],
       shared['Public debt'],
       shared['Budget balance'],
-      { label: 'Credit rating', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Credit rating', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'Currency',
         value: 'South Sudanese pound',
@@ -93,8 +93,8 @@ export const economy: StatSection[] = [
   {
     title: 'Great companies',
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable' },
     ],
     bars: [
       {

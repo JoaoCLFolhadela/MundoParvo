@@ -44,7 +44,7 @@ shared['CO2 per capita'],
 { title: 'Great companies', companies: [], shareTitle: 'Their share of the economy', intro: 'The large firms, mostly family-owned groups and banks, publish no yearly revenue that could be confirmed.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'No published yearly revenues were found.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'No published yearly revenues were found.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

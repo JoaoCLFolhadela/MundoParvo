@@ -18,8 +18,8 @@ longestRiver('CIV', 'Full length; only the Black Volta branch touches the northe
 { label: 'Type', value: 'Tropical savanna, Tropical monsoon', note: 'Savanna (Aw) over most of the country, monsoon (Am) in the wet south.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Ivory Coast', url: 'https://en.wikipedia.org/wiki/Geography_of_Ivory_Coast' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No checked national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods', note: 'Heavy rains bring floods and landslides, above all in Abidjan.', confidence: 'estimate', source: { name: 'CIA World Factbook: Côte d’Ivoire', url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/africa/iv.json' } },
 ] },
 { title: 'Terrain', intro: 'Mostly low plateaus and plains, with mountains in the west.', stats: [
@@ -34,7 +34,7 @@ longestRiver('CIV', 'Full length; only the Black Volta branch touches the northe
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much forest has been cleared, largely for cocoa.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

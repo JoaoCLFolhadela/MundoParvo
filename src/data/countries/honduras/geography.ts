@@ -20,8 +20,8 @@ longestRiver('HND', 'Also called the Segovia; it forms much of the border with N
 { label: 'Type', value: 'Tropical savanna, Tropical rainforest, Tropical monsoon', note: 'Savanna inland and in the south, wetter rainforest and monsoon climates along the Caribbean, and mild highlands.', confidence: 'estimate', source: { name: 'Wikipedia: Honduras', url: 'https://en.wikipedia.org/wiki/Honduras' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Hurricanes', note: 'Floods and landslides follow them. Mitch in 1998 was the worst.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Rugged ranges cover most of the country, with narrow plains on the coasts.', stats: [

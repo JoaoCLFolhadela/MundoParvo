@@ -135,8 +135,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'The 2023 human rights report found no legal process for changing gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/reports/2023-country-reports-on-human-rights-practices/saint-vincent-and-the-grenadines/' },
       confidence: 'estimate',
     },
     {
@@ -147,8 +148,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'restricted',
+      summary: 'Recreational cannabis possession remains an offence, although small amounts have a reduced penalty. Patients with valid medical authorization may possess prescribed cannabis.',
+      source: { name: 'Saint Vincent Medicinal Cannabis Authority', url: 'https://mca.vc/wp-content/uploads/2021/03/Consumer-Information-Cannabis.pdf' },
       confidence: 'estimate',
     },
     {
@@ -165,8 +167,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Qualifying CARICOM nationals moving under enhanced free movement arrangements may include spouses and eligible dependants when registering, with proof of relationship.',
+      source: { name: 'Saint Vincent and the Grenadines Ministry of Foreign Affairs', url: 'https://www.foreign.gov.vc/foreign/images/PDFDocuments/CSME-FAQ.pdf' },
       confidence: 'estimate',
     },
     {

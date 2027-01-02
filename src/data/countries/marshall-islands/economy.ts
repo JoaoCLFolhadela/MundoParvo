@@ -8,12 +8,12 @@ export const economy: StatSection[] = [
       shared['GDP'],
       shared['GDP per capita'],
       shared['GDP growth'],
-      { label: 'Unemployment', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Unemployment', value: 'No comparable figure', confidence: 'unavailable' },
       shared['Inflation'],
       shared['Exports'],
       shared['Public debt'],
       shared['Budget balance'],
-      { label: 'Credit rating', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Credit rating', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'Currency',
         value: 'US dollar',
@@ -62,12 +62,12 @@ export const economy: StatSection[] = [
   {
     title: 'Energy',
     stats: [
-      { label: 'Power produced', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Power per capita', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Renewable electricity', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Power produced', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Power per capita', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Renewable electricity', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Energy use per capita', value: 'No comparable figure', confidence: 'unavailable' },
       shared['CO2 per capita'],
-      { label: 'Top power source', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Top power source', value: 'No comparable figure', confidence: 'unavailable' },
       {
         label: 'Nuclear reactors',
         value: 'None',
@@ -77,7 +77,7 @@ export const economy: StatSection[] = [
           url: 'https://pris.iaea.org/PRIS/WorldStatistics/OperationalReactorsByCountry.aspx',
         },
       },
-      { label: 'Power imports', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Power imports', value: 'No comparable figure', confidence: 'unavailable' },
     ],
     bars: [
       {
@@ -95,8 +95,8 @@ export const economy: StatSection[] = [
   {
     title: 'Great companies',
     stats: [
-      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'official' },
-      { label: 'Large firms', value: 'No comparable figure', confidence: 'official' },
+      { label: 'Top 5 firms', value: 'No comparable figure', confidence: 'unavailable' },
+      { label: 'Large firms', value: 'No comparable figure', confidence: 'unavailable' },
     ],
     bars: [
       {

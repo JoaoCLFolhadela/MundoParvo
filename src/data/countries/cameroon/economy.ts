@@ -61,6 +61,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '8% of GDP', year: '2025', note: 'Revenue of the five firms shown, about €4.0 billion from different years, divided by 2025 GDP.', confidence: 'estimate', source: JA },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

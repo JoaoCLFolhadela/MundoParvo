@@ -41,7 +41,7 @@ shared['Corruption'],
 ] },
 ], stats: [
 { label: 'Foreign residents', value: '4.4%', year: '2025', note: 'Holders of foreign nationality with residence, about 1,033,000 people.', confidence: 'computed', source: { name: 'National Immigration Agency, via Wikipedia: Demographics of Taiwan', url: 'https://en.wikipedia.org/wiki/Demographics_of_Taiwan' } },
-{ label: 'Born abroad', value: 'No comparable figure', note: 'No current count of everyone born abroad on a comparable basis was found.', confidence: 'official' },
+{ label: 'Born abroad', value: 'No comparable figure', note: 'No current count of everyone born abroad on a comparable basis was found.', confidence: 'unavailable' },
 { label: 'Largest foreign group', value: 'Indonesia, 352,095', year: '2025', note: 'Many work as carers or in factories.', confidence: 'official', source: { name: 'National Immigration Agency, via Wikipedia: Demographics of Taiwan', url: 'https://en.wikipedia.org/wiki/Demographics_of_Taiwan' } },
 ], items: [
 { name: 'Indonesia', detail: '352,095 (2025)' },

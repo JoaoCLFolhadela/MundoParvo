@@ -59,6 +59,6 @@ shared['Power imports'],
 ] },
 ], stats: [
 { label: "Top 5 firms", value: "7% of GDP", year: "2025", note: "Rough figure: YPF, Banco Nación, Mercado Libre, Arcor (nine months scaled to a year) and Vista, about €40 billion, divided by 2025 GDP of €606 billion. Other large firms, such as Pan American Energy, publish no comparable total, so these may not be the true top five.", confidence: "estimate", source: { name: "Mercado: companies that sell the most, 2025", url: "https://mercado.com.ar/historia-economica/las-empresas-que-mas-venden-2025" } },
-{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "official", source: { name: "INDEC: national statistics institute", url: "https://www.indec.gob.ar/" } },
+{ label: "Large firms", value: "No comparable figure", note: "No official share of output by firm size on a comparable basis was found.", confidence: "unavailable", source: { name: "INDEC: national statistics institute", url: "https://www.indec.gob.ar/" } },
 ] },
 ];

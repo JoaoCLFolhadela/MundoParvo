@@ -18,7 +18,7 @@ shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live several years longer.' },
 { label: 'Minimum wage', value: '€4.89 an hour', year: '2026', note: 'The statutory minimum is hourly: 43.1 Hong Kong dollars from 1 May 2026.', confidence: 'computed', source: { name: 'HKSAR Government: new minimum wage rate', url: 'https://www.info.gov.hk/gia/general/202605/01/P2026043000261.htm' } },
 { label: 'Monthly pay', value: '€2,406', year: '2025', note: 'The middle wage, 21,200 Hong Kong dollars, not an average, and counting part-time staff too. May–June 2025, before tax.', confidence: 'computed', source: { name: 'Census and Statistics Department: Annual Earnings and Hours Survey', url: 'https://www.info.gov.hk/gia/general/202603/23/P2026032300370.htm' } },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No figure on the same basis as other countries was found.', confidence: 'official' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No figure on the same basis as other countries was found.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -37,7 +37,7 @@ shared['Corruption'],
 { label: 'No religion', value: 71.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census counts ethnicity, not citizenship: in 2021 about 8% of residents were not ethnic Chinese.', confidence: 'official', source: FB },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'The census counts ethnicity, not citizenship: in 2021 about 8% of residents were not ethnic Chinese.', confidence: 'unavailable', source: FB },
 { label: 'Born abroad', value: '3.06 M (41.3%)', year: '2024', note: 'Born outside Hong Kong, mostly in mainland China.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=HK' } },
 { label: 'Largest foreign group', value: 'Filipinos, 201,000', year: '2021', note: 'By ethnic group, not passport. Most work in private homes on fixed contracts.', confidence: 'official', source: CENSUS },
 ], items: [

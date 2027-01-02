@@ -34,9 +34,9 @@ export const population: StatSection[] = [
     stats: [
       shared['Human Development Index'],
       shared['Life expectancy'],
-      { label: 'Minimum wage', value: 'No comparable figure', note: 'There is no national minimum wage; some trades agree their own.', confidence: 'estimate', source: GOV_DATA },
+      { label: 'Minimum wage', value: 'No comparable figure', note: 'There is no national minimum wage; some trades agree their own.', confidence: 'unavailable', source: GOV_DATA },
       { label: 'Monthly pay', value: '€7,878', year: '2024', confidence: 'computed', note: 'Median gross pay of 7,401 francs a month: half earn more. Counts commuters too.', source: WAGES },
-      { label: 'At risk of poverty', value: 'No comparable figure', note: 'Liechtenstein does not publish the European measure.', confidence: 'official' },
+      { label: 'At risk of poverty', value: 'No comparable figure', note: 'Liechtenstein does not publish the European measure.', confidence: 'unavailable' },
     ],
   },
   {

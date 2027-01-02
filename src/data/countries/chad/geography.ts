@@ -21,7 +21,7 @@ longestRiver('TCD', 'Full length. It feeds Lake Chad.'),
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country; the north gets almost none.' },
 { label: 'Record high', value: '47.6 °C', year: '2010', note: 'Faya-Largeau, June 2010.', confidence: 'estimate', source: { name: 'Wikipedia: 2010 Northern Hemisphere heatwaves', url: 'https://en.wikipedia.org/wiki/2010_Northern_Hemisphere_heatwaves' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record is published.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record is published.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Floods, drought', note: 'The 2024 floods hit nearly two million people; droughts return often.', confidence: 'estimate', source: { name: 'Wikipedia: 2024 Chad floods', url: 'https://en.wikipedia.org/wiki/2024_Chad_floods' } },
 ] },
 { title: 'Terrain', intro: 'A broad shallow basin around Lake Chad, ringed by mountains and plateaus.', stats: [
@@ -36,7 +36,7 @@ longestRiver('TCD', 'Full length. It feeds Lake Chad.'),
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Mostly in the south.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found. Acacias are widespread in the Sahel.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found. Acacias are widespread in the Sahel.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, nearly all of it pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

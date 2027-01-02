@@ -60,6 +60,6 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
 { label: 'Top 5 firms', value: '7.1% of GDP', note: '(€2.31 + 2.05 + 1.78 + 1.21 + 0.72 bn) = €8.07 bn of revenue and bank income, 2024 and 2025, ÷ GDP of €113 bn.', confidence: 'estimate', source: { name: 'Actividades Económicas: largest Dominican companies by revenue', url: 'https://actividadeseconomicas.org/las-10-principales-empresas-mas-grandes-por-ingresos-en-republica-dominicana/' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

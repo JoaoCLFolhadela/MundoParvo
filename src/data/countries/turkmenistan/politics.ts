@@ -146,20 +146,23 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'banned',
+      summary: 'ILGA lists legal gender recognition as unavailable, with no self-identification procedure.',
+      source: { name: 'ILGA World Database', url: 'https://database.ilga.org/turkmenistan-lgbti' },
       confidence: 'estimate',
     },
     {
       topic: 'Assisted dying',
       status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      summary: 'Article 106 of the Criminal Code penalises inducing another person to commit suicide or attempt it.',
+      source: { name: 'Penal or criminal code', url: 'https://radseclexis.stimson.org/wp-content/uploads/2026/03/Criminal-Code-of-Turkmenistan-English.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'restricted',
+      summary: 'Unauthorized possession of small amounts without intent to sell may incur an administrative fine or detention. Repeat offences can be criminal.',
+      source: { name: 'Turkmenistan Ministry of Justice', url: 'https://minjust.gov.tm/ru/hukuk/merkezi/hukuk/768' },
       confidence: 'estimate',
     },
     {
@@ -176,8 +179,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'The government reports that family visas may be issued on request to reunite with migrants, for the duration of the migrant\'s stay.',
+      source: { name: 'Turkmenistan government review, UN ESCAP', url: 'https://www.unescap.org/sites/default/d8files/event-documents/Turkmenistan_Voluntary%20GCM%20Review_ENG.pdf' },
       confidence: 'estimate',
     },
     {

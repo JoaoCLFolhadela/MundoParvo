@@ -14,7 +14,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: "Average of men and women." },
 {"label": "Minimum wage", "value": "No national minimum", "year": "2026", "note": "Only Emiratis in private firms have one: 6,000 dirhams (€1,446) a month since January 2026. Foreign workers have none.", "confidence": "official", "source": {"name": "EY: minimum salary for Emirati private-sector employees", "url": "https://taxnews.ey.com/news/2026-0219-uae-raises-minimum-salary-for-emirati-employees-in-the-private-sector-effective-1-january-2026"}},
-{"label": "Monthly pay", "value": "No comparable figure", "note": "No official national average of full-time pay was found. Pay differs greatly between jobs and nationalities.", "confidence": "official"},
+{"label": "Monthly pay", "value": "No comparable figure", "note": "No official national average of full-time pay was found. Pay differs greatly between jobs and nationalities.", "confidence": "unavailable"},
 {"label": "At risk of poverty", "value": "16.5%", "year": "2018", "note": "Share of people under 60% of the middle income, per person. Household surveys may miss workers in labour camps.", "confidence": "computed", "source": {"name": "World Bank Poverty and Inequality Platform", "url": "https://pip.worldbank.org/"}},
 ] },
 { title: "Safety & fairness", stats: [

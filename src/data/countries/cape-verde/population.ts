@@ -16,7 +16,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live longer.' },
 { label: 'Minimum wage', value: '€154 / month', year: '2025', note: 'Private sector minimum of 17,000 escudos a month from January 2025; the public sector floor is 19,000. Converted at 110.6 escudos per euro.', confidence: 'computed', source: { name: 'Forbes África Lusófona: new minimum wage', url: 'https://forbesafricalusofona.com/cabo-verde-tem-novo-salario-minimo/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official mean pay per full-time employee was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No official mean pay per full-time employee was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '23.9%', year: '2015', note: 'Share of people under 60% of the middle consumption, per person.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [

@@ -62,7 +62,7 @@ firm('BAT Bangladesh', 'BT', '#6b4a2a', 'Tobacco', '€606 m', 'revenue 2025', '
 ], shareTitle: 'Their share of the economy', intro: 'Five large firms that publish sales. The state oil company and the big family groups, such as Meghna and PRAN-RFL, publish no comparable revenue.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Several of the biggest firms publish no revenue, so a top five cannot be ranked fairly.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Several of the biggest firms publish no revenue, so a top five cannot be ranked fairly.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

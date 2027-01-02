@@ -7,7 +7,7 @@ export const population: StatSection[] = [
 { title: 'Census', stats: [
 { ...shared['Population'], note: 'A projection: the last full census was in 2007. Second in Africa after Nigeria.' },
 { ...shared['Births minus deaths'], note: 'Births far outnumber deaths.' },
-{ label: 'Net migration', value: 'No comparable figure', note: 'Flows of refugees and of workers abroad are poorly counted.', confidence: 'official' },
+{ label: 'Net migration', value: 'No comparable figure', note: 'Flows of refugees and of workers abroad are poorly counted.', confidence: 'unavailable' },
 { ...shared['Median age'], note: 'Half the people are younger.' },
 ], bars: [
 { ...sharedCharts['Age structure'], note: 'World Bank figures from UN projections.' },
@@ -16,7 +16,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: 'No national minimum', year: '2025', note: 'Private employers have no legal floor. Federal civil servants have one of 6,000 birr a month, about €44.', confidence: 'official', source: { name: 'Wage.is: Ethiopia', url: 'https://wage.is/ethiopia/' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure for average full-time pay was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official figure for average full-time pay was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '16.4%', year: '2021', note: 'Share of people under 60% of the middle consumption, per person. It measures spread, so it is low even where most people are poor.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 0.1, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'Citizenship is not counted regularly. Refugees alone number about one million.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'Citizenship is not counted regularly. Refugees alone number about one million.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.2 M (0.9%)', year: '2024', note: 'International migrant stock, including refugees.', confidence: 'computed', source: { name: 'World Bank: international migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=ET' } },
 { label: 'Largest foreign group', value: 'South Sudan, 468,777', year: '2026', note: 'Counts only refugees and asylum seekers, as of October 2026.', confidence: 'official', source: UNHCR },
 ], items: [

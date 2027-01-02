@@ -19,7 +19,7 @@ longestRiver('MMR', 'Full length from the Tibetan Plateau; in Myanmar it forms p
 { ...shared["Mean temperature"], note: "Average over the whole territory." },
 { ...shared["Rainfall"], note: "Far more on the coasts than in the central dry zone." },
 {"label": "Record high", "value": "48.2 °C", "year": "2024", "note": "Chauk, in the central dry zone, April 2024.", "confidence": "official", "source": {"name": "The Star: hottest April on record", "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/04/29/myanmar-records-hottest-ever-april-in-its-history-with-a-temperature-of-482-celsius"}},
-{"label": "Record low", "value": "No comparable figure", "note": "No official national record was found. The northern mountains see snow.", "confidence": "official"},
+{"label": "Record low", "value": "No comparable figure", "note": "No official national record was found. The northern mountains see snow.", "confidence": "unavailable"},
 {"label": "Main hazard", "value": "Cyclones", "note": "Cyclone Nargis in 2008 killed well over 100,000 people. Earthquakes and floods also strike.", "confidence": "estimate", "source": {"name": "Wikipedia: Cyclone Nargis", "url": "https://en.wikipedia.org/wiki/Cyclone_Nargis"}},
 ] },
 { title: 'Terrain', intro: 'A long central lowland ringed by steep highlands.', stats: [
@@ -34,7 +34,7 @@ longestRiver('MMR', 'Full length from the Tibetan Plateau; in Myanmar it forms p
 ] },
 { title: 'Land & resources', stats: [
 { ...shared["Forest cover"], note: "Logging and farming have cut it back quickly." },
-{"label": "Commonest tree", "value": "No comparable figure", "note": "No national count by tree species. Teak is the best-known.", "confidence": "official"},
+{"label": "Commonest tree", "value": "No comparable figure", "note": "No national count by tree species. Teak is the best-known.", "confidence": "unavailable"},
 { ...shared["Agricultural land"], note: "Share of land area. Rice leads." },
 { ...shared["Protected land"], note: "Share of land under protection, as reported to international databases." },
 ], items: [

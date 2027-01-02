@@ -21,8 +21,8 @@ longestRiver('PER', 'Full length, to the Atlantic; its farthest sources are in P
 { label: 'Type', value: 'Tropical rainforest, Mountain, Desert', note: 'Rainforest in the Amazon lowland, mountain climates in the Andes and a cool desert along the coast.', confidence: 'estimate', source: { name: 'Wikipedia: Climate of Peru', url: 'https://en.wikipedia.org/wiki/Climate_of_Peru' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'National average; the coast gets almost none.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'The coast faces quakes and tsunamis. El Niño brings floods and landslides.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'Three worlds side by side: coast, mountains and forest.', stats: [

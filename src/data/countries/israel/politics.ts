@@ -217,8 +217,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'The current rules on gender self-identification have not been verified.',
+      status: 'restricted',
+      summary: 'The 2023 human rights report describes gender-marker changes following surgery or approval by a medical committee.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://www.theadvocatesforhumanrights.org/res/USDOS%2BHuman%2BRights%2BReport%2BIsrael%2B2023.pdf#page=94' },
       confidence: 'estimate',
     },
     {
@@ -238,7 +239,8 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      summary: 'At polling stations, women wearing a face veil must remove it for identification. The election authority allows this to take place privately with a female official.',
+      source: { name: 'Israel Central Elections Committee', url: 'https://www.gov.il/en/pages/knesset25-elections-info?chapterIndex=12' },
       confidence: 'estimate',
     },
     {
@@ -250,8 +252,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Israeli citizens and permanent residents can apply for status for a foreign spouse, subject to the marital status procedure and checks.',
+      source: { name: 'Population and Immigration Authority', url: 'https://www.gov.il/en/service/requesting-status-for-foreign-life-partner' },
       confidence: 'estimate',
     },
     {

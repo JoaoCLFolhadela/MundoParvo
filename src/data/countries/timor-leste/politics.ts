@@ -164,8 +164,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Article 144 of the Penal Code criminalises inciting or assisting suicide when it is attempted or completed.',
+      source: { name: 'Penal or criminal code', url: 'https://www.mj.gov.tl/jornal/lawsTL/RDTL-Law/RDTL-Decree-Laws/Decree%20Law%2019-2009.pdf' },
       confidence: 'estimate',
     },
     {
@@ -189,8 +190,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Article 70 recognizes reunification for specified relatives of Timorese citizens and qualifying foreign residents; applicants require valid residence authorization where applicable.',
+      source: { name: 'Timor-Leste Law on Migration and Asylum', url: 'https://migracao.gov.tl/pdf/LIA%202017%20English.pdf' },
       confidence: 'estimate',
     },
     {

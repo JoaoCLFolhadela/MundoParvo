@@ -131,8 +131,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Gender self-identification',
-      status: 'unverified',
-      summary: 'No verified procedure for changing legal gender by declaration is recorded here.',
+      status: 'banned',
+      summary: 'The 2023 human rights report states that individuals could not change gender markers on official documents.',
+      source: { name: 'US Department of State Human Rights Report', url: 'https://2021-2025.state.gov/wp-content/uploads/2024/02/528267_LAOS-2023-HUMAN-RIGHTS-REPORT.pdf#page=29' },
       confidence: 'estimate',
     },
     {
@@ -161,8 +162,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'Eligibility by family relationship and residence status has not been verified.',
+      status: 'restricted',
+      summary: 'Laos issues a spouse visa to foreign nationals legally married to Lao citizens. Labour visas also cover family members of qualifying workers.',
+      source: { name: 'Lao Department of Immigration', url: 'https://immigration.gov.la/en/visas/' },
       confidence: 'estimate',
     },
     {

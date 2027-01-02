@@ -48,7 +48,7 @@ function sectionEntries(s: StatSection): Entry[] {
     source: c.source ?? (c.sourceName ? { name: c.sourceName, url: '' } : undefined),
   }));
   s.bars?.forEach((b) => out.push({ label: b.title, year: b.year, note: b.note, confidence: b.confidence, source: b.source }));
-  s.stats?.forEach((st) => out.push({ label: st.label, year: st.year, note: st.note, confidence: st.confidence, source: st.source }));
+  s.stats?.forEach((st) => out.push({ label: st.label, year: st.year, note: st.note, confidence: st.confidence === 'unavailable' ? undefined : st.confidence, source: st.source }));
   return out;
 }
 
@@ -86,6 +86,7 @@ function groupsFor(c: CountryProfile): Group[] {
     }] : []),
     ...(p.power?.source ? [{ label: 'Who holds power', source: p.power.source }] : []),
     ...p.lawSources.map((s) => ({ label: 'Laws of the realm', source: s })),
+    ...p.laws.flatMap((law) => law.source ? [{ label: law.topic, source: law.source }] : []),
     ...[p.headOfState, p.headOfGovernment].filter((l) => l.wiki).map((l) => ({ label: l.name, source: { name: 'Wikipedia', url: l.wiki! } })),
     ...photoEntries([p.headOfState, p.headOfGovernment].map((l) => ({ name: l.name, credit: l.portraitCredit }))),
   ];

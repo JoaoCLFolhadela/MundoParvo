@@ -20,8 +20,8 @@ longestRiver('GIN', 'Full length, to the delta in Nigeria. It rises in the Guine
 { label: 'Type', value: 'Tropical savanna, Tropical monsoon', note: 'Savanna inland (Aw), monsoon on the drenched coast (Am); the highlands are cooler.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average over the whole country. The coast gets far more.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No verified national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Dust haze', note: 'The harmattan cuts visibility in the dry season. The heavy rains also bring floods.', confidence: 'estimate', source: FB },
 ] },
 { title: 'Terrain', intro: 'A flat coastal plain rising to highlands that send rivers across West Africa.', stats: [
@@ -36,7 +36,7 @@ longestRiver('GIN', 'Full length, to the delta in Nigeria. It rises in the Guine
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'The densest forest is in the south-east.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, much of it pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

@@ -21,8 +21,8 @@ longestRiver('GTM', 'Full length. It forms part of the border with Mexico and en
 { label: 'Type', value: 'Tropical savanna, Oceanic, Tropical monsoon', note: 'Savanna along the Pacific and in parts of Petén, mild highland climate (Cwb) in the mountains, very wet monsoon and rainforest in the north and east.', confidence: 'estimate', source: { name: 'Wikipedia: Geography of Guatemala', url: 'https://en.wikipedia.org/wiki/Geography_of_Guatemala' } },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No official all-time national record was found. The eastern valley of Zacapa passed 42 °C in 2026.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official all-time national record was found. High plateaus do freeze.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No official all-time national record was found. The eastern valley of Zacapa passed 42 °C in 2026.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official all-time national record was found. High plateaus do freeze.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Earthquakes', note: 'The 1976 quake killed about 23,000. Eruptions, hurricanes, floods and drought also strike.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Two chains of mountains cross from west to east, with lowlands to the north and south.', stats: [
@@ -37,7 +37,7 @@ longestRiver('GTM', 'Full length. It forms part of the border with Mexico and en
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'The largest block is in Petén, under pressure from clearing.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count was found. The breadnut (ramón) is abundant in the Petén forest.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national count was found. The breadnut (ramón) is abundant in the Petén forest.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area: crops and pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, including the Maya Biosphere Reserve.' },
 ], items: [

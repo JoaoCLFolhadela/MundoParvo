@@ -6,7 +6,7 @@ const SUPPLEMENT: Source = {
   url: 'https://www.statistica.sm/pub2/StatisticaSM/dam/jcr:8c8d58b8-903e-4fcd-a59b-22314f7f1621/Supplemento_2025.pdf',
 };
 
-const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'official', note });
+const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'unavailable', note });
 
 export const population: StatSection[] = [
   {

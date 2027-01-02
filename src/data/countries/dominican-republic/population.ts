@@ -37,7 +37,7 @@ shared['Corruption'],
 { label: 'No religion', value: 19.6, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count of residents by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count of residents by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '739,000 (6.5%)', year: '2024', note: 'A modelled international figure. The 2017 immigrant survey counted fewer.', confidence: 'estimate', source: { name: 'World Bank / UN migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=DO' } },
 { label: 'Largest foreign group', value: 'Haiti, 497,800', year: '2017', note: 'People born in Haiti. Large deportation drives since then have changed the number.', confidence: 'estimate', source: ENI },
 ], items: [

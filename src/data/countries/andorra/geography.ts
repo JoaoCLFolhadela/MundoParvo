@@ -55,7 +55,7 @@ export const geography: Geography = {
         { ...shared['Forest cover'], note: 'National surveys put dense forest at 43% of the territory.' },
         { label: 'Commonest tree', value: 'Mountain pine', confidence: 'estimate', note: 'Mountain pine clothes the high slopes; Scots pine, oak and silver fir also grow.', source: WIKI },
         shared['Agricultural land'],
-        { label: 'Protected land', value: 'No comparable figure', confidence: 'official', note: 'Protected places include the Sorteny and Comapedrosa parks and the Madriu valley; Ordino is a UNESCO biosphere reserve.', source: AEX },
+        { label: 'Protected land', value: 'No comparable figure', confidence: 'unavailable', note: 'Protected places include the Sorteny and Comapedrosa parks and the Madriu valley; Ordino is a UNESCO biosphere reserve.', source: AEX },
       ],
       items: [
         { name: 'Water power', detail: 'Mountain streams drive the hydro station that makes most home-grown electricity.' },

@@ -169,19 +169,22 @@ export const politics: Politics = {
     {
       topic: 'Face coverings',
       status: 'unverified',
-      summary: 'The current rules on face coverings have not been verified.',
+      summary: 'Penal Code article 248 penalizes disguises used to evade identification while committing an offense, escape custody, or disrupt activities in public education, health or government buildings. Health, sporting and authorized cultural uses are excepted.',
+      source: { name: 'Puerto Rico Penal Code, article 248', url: 'https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/Justicia/146-2012/146-2012.pdf' },
       confidence: 'estimate',
     },
     {
       topic: 'Citizenship',
-      status: 'unverified',
-      summary: 'The current rules on citizenship have not been verified.',
+      status: 'legal',
+      summary: 'People born in Puerto Rico generally acquire US citizenship at birth under federal law.',
+      source: { name: 'US Code, 8 USC 1402', url: 'https://www.govinfo.gov/content/pkg/USCODE-2025-title8/html/USCODE-2025-title8-chap12-subchapIII-partI-sec1402.htm' },
       confidence: 'estimate',
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'US citizens and lawful permanent residents may petition for qualifying relatives under federal immigration law, including spouses. The applicable visa category depends on the relationship and sponsor\'s status.',
+      source: { name: 'US Citizenship and Immigration Services', url: 'https://www.uscis.gov/i-130' },
       confidence: 'estimate',
     },
     {

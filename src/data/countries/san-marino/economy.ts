@@ -10,7 +10,7 @@ const BUDGET_2026: Source = {
   url: 'https://finanze.sm/pub2/FinanzeSM/dam/jcr:d145d090-53e3-43d5-93d7-8d0d0a1cb6a0/BILANCIO%20IN%20BREVE%202026.pdf',
 };
 
-const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'official', note });
+const none = (label: string, note: string): Stat => ({ label, value: 'No comparable figure', confidence: 'unavailable', note });
 const emptyBar = (title: string, note: string): ShareBar => ({ title, confidence: 'official', segments: [], note });
 
 export const economy: StatSection[] = [

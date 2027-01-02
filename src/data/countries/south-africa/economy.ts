@@ -59,6 +59,6 @@ shared['CO2 per capita'],
 ] },
 ], stats: [
 { label: 'Top 5 firms', value: '15% of GDP', year: '2025', note: 'Revenue of Eskom, Shoprite, Sasol, MTN and Bidvest, about €61 billion, divided by GDP of €398 billion. The true top five may be somewhat higher. Sales are not value added.', confidence: 'estimate', source: { name: 'Company results (see each card); GDP from World Bank', url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD' } },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'official' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size on a comparable basis was found.', confidence: 'unavailable' },
 ] },
 ];

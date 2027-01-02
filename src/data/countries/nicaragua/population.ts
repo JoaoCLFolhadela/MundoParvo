@@ -18,7 +18,7 @@ shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Women live a few years longer.' },
 { label: 'Minimum wage', value: '€150–335 / month', year: '2026', note: `Set by sector: lowest in farming (6,188 córdobas, plus food), highest in building and finance (13,848). Free trade zones have their own rate of 9,987. ${FX}`, confidence: 'computed', source: { name: 'La Prensa: 2026 minimum wages', url: 'https://www.laprensani.com/2026/03/05/economia/3643996-con-un-ajuste-del-4-estos-son-los-salarios-minimos-que-regiran-en-2026' } },
 { label: 'Monthly pay', value: '€398', year: '2026', note: `Average wage of workers registered with social security, 16,463 córdobas in September 2026. Informal workers are left out, and it is not limited to full-time jobs. Before tax. ${FX}`, confidence: 'computed', source: { name: 'Central Bank of Nicaragua, via La Prensa', url: 'https://www.laprensani.com/2026/11/19/economia/3814035-salario-promedio-de-los-afiliados-al-inss-se-reduce-436-cordobas-en-cinco-meses-segun-cifras-del-bcn' } },
-{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No recent survey on this measure. The last national poverty rate, 24.9% in 2016, uses a different line.', confidence: 'official' },
+{ label: 'At risk of poverty', value: 'No comparable figure', note: 'No recent survey on this measure. The last national poverty rate, 24.9% in 2016, uses a different line.', confidence: 'unavailable' },
 ] },
 { title: 'Safety & fairness', stats: [
 shared['Murder rate'],
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 13.2, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '42,000 (0.6%)', year: '2020', note: 'People born in another country.', confidence: 'estimate', source: UNDESA },
 { label: 'Largest foreign group', value: 'Honduras, 13,100', year: '2020', note: 'People born in Honduras.', confidence: 'estimate', source: UNDESA },
 ], items: [

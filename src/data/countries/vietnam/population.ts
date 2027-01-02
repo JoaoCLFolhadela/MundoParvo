@@ -36,7 +36,7 @@ shared['Corruption'],
 { label: 'No religion', value: 67.7, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count of all foreign residents was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count of all foreign residents was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '326,000 (0.3%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank / UN migrant figures', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL.ZS?locations=VN' } },
 { label: 'Largest foreign group', value: 'China, 25,700', year: '2015', note: 'Workers only, and an old count. No newer split by nationality was found.', confidence: 'estimate', source: WORKERS },
 ], items: [

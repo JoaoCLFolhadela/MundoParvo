@@ -41,7 +41,7 @@ shared['CO2 per capita'],
 ], shareTitle: 'Their share of the economy', intro: 'The state owns many of the biggest firms. The largest, such as the energy group OQ, the oil producer PDO and the telecom group Omantel, are left out because no yearly revenue could be confirmed, so this is not a full ranking.', bars: [
 { title: 'Who makes the business economy', confidence: 'official', note: 'No comparable official split by firm size was found.', segments: [] },
 ], stats: [
-{"label": "Top 5 firms", "value": "No comparable figure", "note": "Revenues for several of the largest firms could not be confirmed.", "confidence": "official"},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "official"},
+{"label": "Top 5 firms", "value": "No comparable figure", "note": "Revenues for several of the largest firms could not be confirmed.", "confidence": "unavailable"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "unavailable"},
 ] },
 ];

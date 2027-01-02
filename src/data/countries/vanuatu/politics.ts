@@ -257,8 +257,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Assisted dying',
-      status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      status: 'banned',
+      summary: 'Section 116 of the Penal Code makes aiding suicide an offence.',
+      source: { name: 'Penal or criminal code', url: 'https://parliament.gov.vu/index.php/bills-laws/archive/509/file' },
       confidence: 'estimate',
     },
     {
@@ -281,8 +282,9 @@ export const politics: Politics = {
     },
     {
       topic: 'Family reunification',
-      status: 'unverified',
-      summary: 'The current rules on family reunification have not been verified.',
+      status: 'restricted',
+      summary: 'Residence visa applicants may include dependent children, subject to category exceptions. Close family visas are available for qualifying relatives.',
+      source: { name: 'Vanuatu Immigration Department', url: 'https://immigration.gov.vu/wp-content/uploads/2023/09/APPLICATION_FOR_RESIDENCY_VISA.pdf' },
       confidence: 'estimate',
     },
     {

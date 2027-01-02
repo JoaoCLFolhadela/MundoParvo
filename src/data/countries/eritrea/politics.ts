@@ -113,8 +113,9 @@ export const politics: Politics = {
     },
     {
       topic: "Women's rights",
-      status: 'unverified',
-      summary: "The current rules on women's rights have not been verified.",
+      status: 'restricted',
+      summary: 'Women have legal rights, but the World Bank identifies differences from men in laws governing economic opportunity, including marriage.',
+      source: { name: 'World Bank Women, Business and the Law', url: 'https://documents1.worldbank.org/curated/en/099949506302210218/pdf/IDU-4582aaa1-ed83-48c6-bf79-3b3875fafe4b.pdf' },
       confidence: 'estimate',
     },
     {
@@ -127,13 +128,15 @@ export const politics: Politics = {
     {
       topic: 'Assisted dying',
       status: 'unverified',
-      summary: 'The current rules on assisted dying have not been verified.',
+      summary: 'Article 280 of the Penal Code criminalises intentionally assisting or inciting another person to commit suicide in specified circumstances.',
+      source: { name: 'Eritrea Penal Code', url: 'https://eriatlas.com/laws/penal-code/article/280/' },
       confidence: 'estimate',
     },
     {
       topic: 'Drug possession',
-      status: 'unverified',
-      summary: 'The current rules on drug possession have not been verified.',
+      status: 'banned',
+      summary: 'Possessing illegal drugs can result in imprisonment and heavy fines.',
+      source: { name: 'Global Affairs Canada', url: 'https://travel.gc.ca/destinations/eritrea' },
       confidence: 'estimate',
     },
     {

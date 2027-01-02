@@ -152,8 +152,9 @@ export const politics: Politics = {
     },
     {
       topic: "Women's rights",
-      status: 'unverified',
-      summary: "The current rules on women's rights have not been verified.",
+      status: 'restricted',
+      summary: 'The Constitution provides equality, but the Civil Code identifies the husband as head of the family. A 2011 law prohibits female genital mutilation.',
+      source: { name: 'African Development Bank', url: 'https://www.afdb.org/sites/default/files/documents/projects-and-operations/cdn_guineabissau_revised_final.pdf' },
       confidence: 'estimate',
     },
     {

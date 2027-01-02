@@ -15,7 +15,7 @@ export const economy: StatSection[] = [
 {"label": "Currency", "value": "Dirham", "note": "Fixed at 3.6725 to the US dollar since 1997. Converted at 4.15 dirhams per euro, the 2025 average used across this atlas.", "confidence": "official", "source": {"name": "Wikipedia: United Arab Emirates dirham", "url": "https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham"}},
 ] },
 { title: "Spending", stats: [
-{"label": "Military spending", "value": "No comparable figure", "note": "The government has not reported a full figure for years; the last comparable one is from 2014.", "confidence": "official"},
+{"label": "Military spending", "value": "No comparable figure", "note": "The government has not reported a full figure for years; the last comparable one is from 2014.", "confidence": "unavailable"},
 { ...shared['Education spending'], note: "Public spending on education." },
 shared['Health spending'],
 ] },
@@ -45,6 +45,6 @@ shared['CO2 per capita'],
 {"title": "Who makes the business economy", "confidence": "official", "note": "No comparable official split by firm size was found.", "segments": []},
 ], stats: [
 {"label": "Top 5 firms", "value": "23% of GDP", "year": "2025", "note": "Revenue of Emirates Group, International Holding Company, DP World, ADNOC Gas and e&, about €123 billion, divided by 2025 GDP. Sales are not value added.", "confidence": "computed", "source": {"name": "Company results (see each card); GDP from World Bank", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"}},
-{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "official"},
+{"label": "Large firms", "value": "No comparable figure", "note": "No official share of output by firm size on a comparable basis was found.", "confidence": "unavailable"},
 ] },
 ];

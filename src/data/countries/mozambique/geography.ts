@@ -21,7 +21,7 @@ longestRiver('MOZ', 'Full length; it crosses the middle of the country to the se
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country; the north and centre get more than the south.' },
 { label: 'Record high', value: '46.0 °C', year: '1976', note: 'At Tete in November 1976, among a limited set of weather stations.', confidence: 'estimate', source: { name: 'PlantMaps: Mozambique temperature extremes', url: 'https://www.plantmaps.com/en/mz/climate/extremes/f/mozambique-record-high-low-temperatures' } },
-{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'official' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No official national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Cyclones', note: 'Idai in 2019 and Freddy in 2023 brought great destruction. Floods and droughts also strike.', confidence: 'estimate', source: { name: 'Wikipedia: Mozambique', url: 'https://en.wikipedia.org/wiki/Mozambique' } },
 ] },
 { title: 'Terrain', intro: 'Broad coastal lowlands in the south, rising to plateaus and mountains in the north and west.', stats: [
@@ -36,7 +36,7 @@ longestRiver('MOZ', 'Full length; it crosses the middle of the country to the se
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much of it is open miombo woodland.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found; miombo and mopane woodland trees dominate.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found; miombo and mopane woodland trees dominate.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area, mostly rough pasture.' },
 { ...shared['Protected land'], note: 'Share of land under protection, as reported to international databases.' },
 ], items: [

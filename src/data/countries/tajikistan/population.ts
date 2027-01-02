@@ -27,9 +27,9 @@ shared["Corruption"],
 {"title": "Residents by citizenship", "confidence": "official", "note": "No recent official split by citizenship was found.", "segments": []},
 {"title": "Religion", "year": "2020", "confidence": "estimate", "pie": true, "source": {"name": "Pew Research Center, Religious Composition by Country 2010–2020", "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/"}, "note": "Pew figure. Most Muslims are Sunni, with a Shia Ismaili minority in the Pamirs.", "segments": [{"label": "Muslim", "value": 98.9, "color": "#2f6b5a", "icon": "muslim"}, {"label": "Christian", "value": 1.0, "color": "#8c3b2e", "icon": "christian"}]},
 ], stats: [
-{"label": "Foreign residents", "value": "No comparable figure", "note": "No recent official count by citizenship was found.", "confidence": "official"},
+{"label": "Foreign residents", "value": "No comparable figure", "note": "No recent official count by citizenship was found.", "confidence": "unavailable"},
 {"label": "Born abroad", "value": "277,000 (2.6%)", "year": "2024", "note": "Many were born in other Soviet republics. A United Nations figure.", "confidence": "estimate", "source": {"name": "World Bank / UN migrant stock", "url": "https://data.worldbank.org/indicator/SM.POP.TOTL?locations=TJ"}},
-{"label": "Largest foreign group", "value": "No comparable figure", "note": "No recent official count by country was found. Uzbeks, the largest minority, are mostly Tajik citizens.", "confidence": "official"},
+{"label": "Largest foreign group", "value": "No comparable figure", "note": "No recent official count by country was found. Uzbeks, the largest minority, are mostly Tajik citizens.", "confidence": "unavailable"},
 ], items: [
 { name: 'Tajiks', detail: '84.3% (2014), with Pamiris and Yaghnobis' },
 { name: 'Uzbeks', detail: '13.8% (2014)' },

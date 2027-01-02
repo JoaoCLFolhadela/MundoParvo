@@ -16,7 +16,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women. Among the lowest in the world.' },
 { label: 'Minimum wage', value: '€41 / month', year: '2024', note: 'National minimum of 70,000 naira a month, set in July 2024. Converted at 1,715.68 naira per euro, the 2025 average.', confidence: 'computed', source: { name: 'Trading Economics: Nigeria minimum wage', url: 'https://tradingeconomics.com/nigeria/minimum-wages' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'The statistics office publishes no average pay of full-time employees.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'The statistics office publishes no average pay of full-time employees.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '18.3%', year: '2022', note: 'Share under 60% of the middle consumption, per person. A line set by the middle, so it does not show how many are very poor.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'No religion', value: 0.4, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship was found; see those born abroad.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent count by citizenship was found; see those born abroad.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '1.4 M (0.6%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: DESA },
 { label: 'Largest foreign group', value: 'Benin, 404,500', year: '2024', note: 'By country of birth.', confidence: 'estimate', source: DESA },
 ], items: [

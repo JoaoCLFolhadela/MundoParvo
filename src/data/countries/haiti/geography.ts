@@ -20,8 +20,8 @@ longestRiver('HTI', 'It rises in the Dominican Republic and reaches the sea in H
 { label: 'Type', value: 'Tropical savanna, Semi-arid, Tropical monsoon', note: 'Savanna over much of the country, drier in the northwest and in rain shadows, wetter on some mountain slopes and in the far southwest.', confidence: 'estimate', source: FB },
 { ...shared['Mean temperature'], note: 'Average over the whole territory.' },
 { ...shared['Rainfall'], note: 'Average annual rainfall over the whole country.' },
-{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
-{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'official' },
+{ label: 'Record high', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
+{ label: 'Record low', value: 'No comparable figure', note: 'No reliable national record was found.', confidence: 'unavailable' },
 { label: 'Main hazard', value: 'Hurricanes', note: 'The season runs from June to November. Earthquakes, floods and landslides also strike.', confidence: 'official', source: FB },
 ] },
 { title: 'Terrain', intro: 'Steep mountain ranges divided by valleys and coastal plains.', stats: [
@@ -36,7 +36,7 @@ longestRiver('HTI', 'It rises in the Dominican Republic and reaches the sea in H
 ] },
 { title: 'Land & resources', stats: [
 { ...shared['Forest cover'], note: 'Much forest has been cut for farming and charcoal.' },
-{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'official' },
+{ label: 'Commonest tree', value: 'No comparable figure', note: 'No national tree count was found.', confidence: 'unavailable' },
 { ...shared['Agricultural land'], note: 'Share of land area.' },
 { ...shared['Protected land'], note: 'Share of land under protection.' },
 ], items: [

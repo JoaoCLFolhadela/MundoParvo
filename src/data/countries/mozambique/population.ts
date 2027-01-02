@@ -14,7 +14,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: 'From €98 / month', year: '2026', note: 'There is no single national rate: each sector has its own. Farming is 7,072 meticais a month and industry 10,622.50, from April 2026. Much work is informal. Converted at 72.2 meticais per euro, the 2024 average.', confidence: 'computed', source: { name: 'WageIndicator: minimum wage in Mozambique, April 2026', url: 'https://wageindicator.org/work/minimum-wage/updates/2026/minimum-wage-updated-in-mozambique-from-01-april-2026-may-01-2026' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'Most work is informal and no official average full-time wage was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'Most work is informal and no official average full-time wage was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '23.7%', year: '2022', note: 'Share under 60% of the middle consumption, per person. It measures distance from the middle: far more people are poor in absolute terms.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -32,7 +32,7 @@ shared['Corruption'],
 { label: 'No religion', value: 14.3, color: '#c9b99a', icon: 'none' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', value: '353,000 (1.0%)', year: '2024', note: 'A modelled international figure.', confidence: 'estimate', source: { name: 'World Bank: international migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=MZ' } },
 { label: 'Largest foreign group', value: 'Zimbabwe, 101,000', year: '2024', note: 'By country of origin, not citizenship. A modelled UN figure.', confidence: 'estimate', source: { name: 'UN International Migrant Stock 2024, via PopulationPyramid.net', url: 'https://www.populationpyramid.net/immigration-statistics/en/mozambique/2024/' } },
 ], items: [

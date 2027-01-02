@@ -81,7 +81,7 @@ export const geography: Geography = {
           note: 'Reported at Bahrain International Airport.',
           year: '2026',
         },
-        { label: 'Record low', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Record low', value: 'No comparable figure', confidence: 'unavailable' },
         {
           label: 'Main hazard',
           value: 'Dust storms and drought',
@@ -95,7 +95,7 @@ export const geography: Geography = {
     },
     {
       title: 'Terrain',
-      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'official' }],
+      stats: [{ label: 'Mean elevation', value: 'No comparable figure', confidence: 'unavailable' }],
       items: [
         { name: 'Limestone dome', detail: 'Exposed rock rises gently towards the middle of the main island.' },
         { name: 'Northern lowlands', detail: 'Former spring-fed gardens extend along the northern shore.' },
@@ -109,7 +109,7 @@ export const geography: Geography = {
       title: 'Land & resources',
       stats: [
         shared['Forest cover'],
-        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'official' },
+        { label: 'Commonest tree', value: 'No comparable figure', confidence: 'unavailable' },
         shared['Agricultural land'],
         shared['Protected land'],
       ],

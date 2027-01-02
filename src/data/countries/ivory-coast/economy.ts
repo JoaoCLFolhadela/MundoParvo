@@ -57,7 +57,7 @@ shared['CO2 per capita'],
 { title: 'Who makes the business economy', confidence: 'official', note: 'No official split by firm size was found.', segments: [
 ] },
 ], stats: [
-{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Sales of several of the largest companies are not published, so the top five cannot be added up.', confidence: 'official' },
-{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'official' },
+{ label: 'Top 5 firms', value: 'No comparable figure', note: 'Sales of several of the largest companies are not published, so the top five cannot be added up.', confidence: 'unavailable' },
+{ label: 'Large firms', value: 'No comparable figure', note: 'No official share of output by firm size was found.', confidence: 'unavailable' },
 ] },
 ];

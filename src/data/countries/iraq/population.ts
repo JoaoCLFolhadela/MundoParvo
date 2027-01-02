@@ -17,7 +17,7 @@ export const population: StatSection[] = [
 shared['Human Development Index'],
 { ...shared['Life expectancy'], note: 'Average of men and women.' },
 { label: 'Minimum wage', value: '€238 / month', year: '2026', note: `National minimum of 350,000 dinars a month, set in 2018. The Kurdistan Region sets 450,000. ${FX}`, confidence: 'computed', source: { name: 'WageIndicator: minimum wage in Iraq', url: 'https://wageindicator.org/salary/minimum-wage/iraq' } },
-{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of full-time pay was found.', confidence: 'official' },
+{ label: 'Monthly pay', value: 'No comparable figure', note: 'No recent official average of full-time pay was found.', confidence: 'unavailable' },
 { label: 'At risk of poverty', value: '13.9%', year: '2023', note: 'Share of people under 60% of the middle consumption, per person, so not the same as EU figures.', confidence: 'computed', source: { name: 'World Bank Poverty and Inequality Platform', url: 'https://pip.worldbank.org/' } },
 ] },
 { title: 'Safety & fairness', stats: [
@@ -34,7 +34,7 @@ shared['Corruption'],
 { label: 'Other religions', value: 0.1, color: '#9a7f6a', icon: 'other' },
 ] },
 ], stats: [
-{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'official' },
+{ label: 'Foreign residents', value: 'No comparable figure', note: 'No recent official count by citizenship was found.', confidence: 'unavailable' },
 { label: 'Born abroad', indicator: 'bornAbroad', value: '371,000 (0.8%)', year: '2024', note: 'Includes refugees.', confidence: 'estimate', source: { name: 'World Bank: international migrant stock', url: 'https://data.worldbank.org/indicator/SM.POP.TOTL?locations=IQ' } },
 { label: 'Largest foreign group', value: 'Syria, 258,000', year: '2024', note: 'By country of birth, mostly refugees, many of them Syrian Kurds.', confidence: 'estimate', source: UN },
 ], items: [
